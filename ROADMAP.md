@@ -8,8 +8,9 @@ Zakres i warunki odbioru: [specyfikacja, rozdziały A i H](docs/01-Wymagania.md)
 | M0 | 01 · Natywny szkielet | Ukończony |
 | M1 | 02 · Kontrakt treści | Ukończony |
 | M1 | 03 · Baza Room | Ukończony |
-| M1 | 04 · Ocena i terminy | Czeka na odbiór właściciela |
-| M1 | 05–07 · Plan rundy, Ćwicz, Książka | Brak promptów |
+| M1 | 04 · Ocena i terminy | Ukończony |
+| M1 | 05 · Plan rundy | Czeka na odbiór właściciela |
+| M1 | 06–07 · Ćwicz, Książka | Brak promptów |
 | M2 | 08–13 · Import, quizy, biblioteka, postępy, kopie, wydanie | Brak promptów |
 | M3 | 14 · Rozbudowa słownika | Brak promptu |
 | M4 | 15 · Opcjonalny agent | Brak promptu |

@@ -1,28 +1,48 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-20. **Etapy 01–03 ukończone, etap 04 gotowy do odbioru, etap 05 nierozpoczęty.**
+Ostatnia aktualizacja: 2026-12-20. **Etapy 01–04 ukończone, etap 05 gotowy do odbioru, etap 06 nierozpoczęty.**
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
 - Ekran startowy pokazuje te liczby i wybór motywu, który jest zapamiętywany.
 - Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Walencja i Madryt nie są wczytywane.
-- Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Nie ma jeszcze ekranu ani rund, więc w aplikacji tego nie widać.
+- Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 10 pytań, zapisać ją i wznowić. Nie ma jeszcze ekranu ćwiczeń, więc w aplikacji tego nie widać.
 
-Nie ma jeszcze przeglądania słownika na ekranie, ćwiczeń, losowania rund ani importu. Preferowana metoda odpowiedzi jest zapisywana w kodzie, bez przełącznika na ekranie.
+Nie ma jeszcze przeglądania słownika na ekranie, ekranu ćwiczeń ani importu. Preferowana metoda odpowiedzi jest zapisywana w kodzie, bez przełącznika na ekranie.
 
-## Kontrakt dla etapu 05
+## Kontrakt dla etapu 06
 
-`ReviewRepository` (`domain/learning`, w `AppContainer` jako `reviews`):
-- `grade(wystąpienie, odpowiedź)` zapisuje w jednej transakcji ocenę, termin i fazę. Powtórzone wywołanie zwraca pierwszą ocenę (`AlreadyRecorded`) i niczego nie zmienia.
-- `voidAttempt(seq)` unieważnia próbę bez kasowania i przelicza termin z pozostałych prób. `rebuildStates()` odtwarza wszystkie terminy z historii.
-- `ReviewSchedule.status(stan, dzisiaj)` daje: nowa, do poprawy, na dziś, zaplanowana.
+`SessionRepository` (`domain/learning`, w `AppContainer` jako `sessions`):
+- `start(prośba)` planuje i zapisuje całą rundę, zanim ją zwróci. Inne wyniki: `AlreadyOpen` (niedokończona runda tego rodzaju, nic nie wylosowano) i `NothingToAsk` z najbliższym terminem albo bez niego. Przy krótkiej puli runda ma mniej niż 10 pytań.
+- `resume(rodzaj)` zwraca otwartą rundę bez losowania. Wywołuj je przed pokazaniem **każdego** pytania: pomija bez oceny bieżące pytanie, które wycofano lub któremu zmieniono klucz. `current == null` oznacza podsumowanie.
+- `setAnswerMethod(...)` zmienia sposób odpowiedzi dla bieżącego i dalszych pytań, tylko przed odkryciem lub sprawdzeniem.
+- `close(id)` kończy rundę bez oceniania reszty. Zamknij ją po podsumowaniu oraz przed rozpoczęciem rundy z innymi filtrami.
+- „Powtórz błędy” to `start` z `correctionsOnly = true` i filtrem poprzedniej rundy (`session.filter`).
 
-Plan rundy musi zapisać `sessions` i `session_occurrences`, bo ocenianie z nich korzysta:
-- `openKind` równe `kind` i `currentPosition` wskazujące bieżące pytanie.
-- `answerSnapshot`: lista JSON dopuszczalnych odpowiedzi, np. `["hablara","hablase"]`. Dla zdania z podanym czasem tylko odpowiedzi celu, bez podanego czasu suma wszystkich wskazanych form.
+`ReviewRepository` (`reviews`):
 - 👍/👎 wymaga fazy `REVEALED` i metody `IN_MIND`; wpis i „Nie wiem” wymagają `QUESTION` i `TYPED`.
-- 👍/👎 od razu przesuwa `currentPosition`. Po wpisie pytanie zostaje w fazie `CHECKED`, a przesuwa je dopiero „Dalej”.
-- Etapy 05–06 muszą dodać: zapis planu, odkrycie, flagę pomocy, szkic, „Dalej”, zamknięcie rundy oraz pominięcie pytania, którego klucz zmieniono lub wycofano przed oceną.
+- 👍/👎 od razu przesuwa pytanie. Po wpisie zostaje ono w fazie `CHECKED`, a przesuwa je dopiero „Dalej”.
+- `grade`, `voidAttempt`, `rebuildStates` i `ReviewSchedule.status` działają jak w etapie 04.
+
+Etap 06 musi dodać zapis odkrycia, pomocy, szkicu wpisu i „Dalej”.
+
+## Sprawdzone w etapie 05
+
+| Próba | Wynik |
+|---|---|
+| Pełna talia bez historii, ziarna 0–999 | Zawsze 10 różnych czasowników, osoby 2/2/2/2/1/1, żadnych jednakowych osób obok siebie |
+| Te same dane w innej kolejności, ziarna 0–999 | Identyczny plan; plan dla ziarna 7 taki sam na JVM i na Androidzie |
+| 400 nieregularnych pul: dobór kart | Równy najlepszemu ze wszystkich możliwych wyborów |
+| 300 nieregularnych pul: kolejność | Równa najlepszej ze wszystkich permutacji |
+| Jedna osoba, niepełne tabele, formy nieosobowe, rozkazy | Zgodnie z regułami D |
+| Odbiór: błąd w `hacer.pret.2sg` i 9 trafień | „Powtórz błędy” pyta tylko o *hacer · tú*; po restarcie ta sama runda |
+| Ponowne otwarcie pliku bazy | Identyczne ID, kolejność i zaimki |
+| Pula pusta i skrócona | Pusta: brak rundy w bazie i najbliższy termin. Skrócona: 3 karty przy 3 dostępnych |
+| Wycofane pytanie, zmieniony klucz, poprawione tłumaczenie | Dwa pierwsze pominięte bez oceny, trzecie zostaje |
+| Quiz: błąd w zdaniu o hotelu | Raz pyta o muzeum i ocenia muzeum; hotel nadal czeka |
+| Błąd zapisu w środku planu, 6 równoczesnych startów | Brak śladu; jedna runda |
+| Wszystkie testy razem | 88 lokalnych, 53 na emulatorze API 37 |
+| Lint, `INTERNET`, kompilacja release | 0 błędów, brak uprawnienia, powodzenie |
 
 ## Sprawdzone w etapie 04
 
@@ -78,6 +98,7 @@ Plan rundy musi zapisać `sessions` i `session_occurrences`, bo ocenianie z nich
 ## Niesprawdzone
 - Formy talii w słowniku RAE (blokuje automatyczny odczyt). `spanish-checker` potwierdził wszystkie 72 w SpanishDict. Walencja i Madryt nie są jeszcze zatwierdzone.
 - Prawdziwa migracja: wersja 1 bazy nie ma poprzedniczki. Testy pilnują schematu początkowego i odmowy przy nieznanej wersji.
+- Szybkość planowania na telefonie. Sam algorytm dla 216 000 kart (2000 pełnych haseł) zajął na komputerze 0,5 s, a przy obciążeniu 1,5 s; odczytu z bazy nie mierzono. Budżet to 1 s.
 - Szybkość bazy przy 2000 haseł oraz czas i pamięć przy paczce bliskiej 5 MiB.
 - Android 8.0 (API 26) i prywatny telefon.
 - TalkBack.

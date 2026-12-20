@@ -32,6 +32,12 @@
 | 28 | 2026-12-20 | Zbędny lub źle postawiony akcent (*fuí*) to błąd akcentu, a brak `ñ` lub `ü` nie | B03: pomijany jest tylko akcent ostry nad samogłoską |
 | 29 | 2026-12-20 | Wpis oceniany jest względem odpowiedzi zamrożonych w rundzie, a inne formy hasła czytane są z biblioteki | Użytkownik odpowiada na pytanie, które widział |
 | 30 | 2026-12-20 | Pomoc i sposób odpowiedzi pochodzą z zapisanego pytania, nie z wywołania | Błąd ekranu nie zamieni próby z pomocą w samodzielną |
+| 31 | 2026-12-20 | Nowe karty dobiera przepływ o minimalnym koszcie, kolejność przegląd podzbiorów | Algorytm z rozdziału D; zgodności z pełną enumeracją pilnują testy |
+| 32 | 2026-12-20 | Losowość z `java.util.Random`, a nie z `kotlin.random` | Jej algorytm jest udokumentowany, więc ziarno znaczy to samo po aktualizacji Kotlina |
+| 33 | 2026-12-20 | Niedokończona runda blokuje nową tego samego rodzaju, dopóki nie zostanie jawnie zamknięta | Podwójne stuknięcie ani zmiana filtrów nie gubi trwającej rundy |
+| 34 | 2026-12-20 | O zmianie klucza decyduje porównanie odpowiedzi, nie numer wersji treści | Poprawka tłumaczenia nie może usunąć pytania z rundy |
+| 35 | 2026-12-20 | W quizie nie losuje się zaimka, a filtr zaimków przepuszcza zdanie tylko przy wszystkich zaimkach danej osoby | Paczka nie zapisuje, o kim jest zdanie; wylosowane *ella* mogłoby mu przeczyć |
+| 36 | 2026-12-20 | Wylosowany zaimek zachowuje tylko karta „Do poprawy” | Rozdział D mówi o powtórce błędu; zwykła powtórka ma ćwiczyć wszystkie wskazówki |
 
 ## Biblioteki dodane w etapie 03
 
