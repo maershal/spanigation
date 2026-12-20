@@ -53,6 +53,12 @@ interface LibraryDao {
     @Query("SELECT * FROM verbs WHERE active AND id IN (:ids)")
     suspend fun verbsById(ids: Collection<String>): List<VerbEntity>
 
+    @Query("SELECT * FROM verbs WHERE id IN (:ids)")
+    suspend fun verbsEvenWithdrawn(ids: Collection<String>): List<VerbEntity>
+
+    @Query("SELECT * FROM forms WHERE id IN (:ids)")
+    suspend fun formsEvenWithdrawn(ids: Collection<String>): List<FormEntity>
+
     @Transaction
     @Query("SELECT * FROM forms WHERE active AND id IN (:ids)")
     suspend fun formsById(ids: Collection<String>): List<FormWithAnswers>

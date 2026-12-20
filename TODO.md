@@ -18,6 +18,16 @@
 - [ ] Zmierzyć odczyt paczki bliskiej 5 MiB na telefonie.
 
 ## Przed etapem 06
+- [ ] Karta w nowym układzie: rozdział C „Ćwicz”, decyzja 38.
+
+## Przed etapem 07
+- [ ] Sprawdzić, czy telefon właściciela ma głos es-ES działający offline.
+- [ ] Właściciel ocenia na telefonie książkę na jednym ekranie (decyzja 39).
+
+## Przed Biblioteką (etapy 10–11)
+- [ ] Tabela wyłączeń z ćwiczeń i pierwsza prawdziwa migracja bazy (decyzja 41). Wcześniej nie pokazywać przełącznika.
+
+## Prompty
 - [ ] Prompt 06. Prompt 05 nie jest zapisany w `docs/prompty/`; był tylko w rozmowie.
 
 ## Przed quizami (etap 09)

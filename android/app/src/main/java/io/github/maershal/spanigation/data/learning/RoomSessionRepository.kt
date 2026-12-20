@@ -6,6 +6,8 @@ import io.github.maershal.spanigation.data.db.PlanningStateRow
 import io.github.maershal.spanigation.data.db.SessionEntity
 import io.github.maershal.spanigation.data.db.SessionKind
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.domain.learning.Attempt
+import io.github.maershal.spanigation.domain.learning.Draft
 import io.github.maershal.spanigation.domain.learning.ItemKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
@@ -13,6 +15,7 @@ import io.github.maershal.spanigation.domain.learning.OccurrencePhase
 import io.github.maershal.spanigation.domain.learning.PlanCandidate
 import io.github.maershal.spanigation.domain.learning.PlanRequest
 import io.github.maershal.spanigation.domain.learning.PlannedQuestion
+import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.ReviewSchedule
 import io.github.maershal.spanigation.domain.learning.ReviewState
 import io.github.maershal.spanigation.domain.learning.ReviewStatus
@@ -29,6 +32,8 @@ import java.time.Clock
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.UUID
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
 
 /** [library] must read from the same [database], so that a plan and its content come from one transaction. */
@@ -41,12 +46,25 @@ class RoomSessionRepository(
 ) : SessionRepository {
     private val dao = database.learningDao()
 
-    override suspend fun start(request: SessionRequest): StartResult = database.withTransaction {
-        openSession(request.kind)?.let { open ->
-            if (open.current != null) return@withTransaction StartResult.AlreadyOpen(open)
-            // Nothing is left to answer, so a round whose summary was never dismissed must not block a new one.
-            dao.closeSession(open.id, clock.millis())
+    override fun overview(kind: ItemKind, filter: SessionFilter): Flow<PracticeOverview> =
+        database.invalidationTracker.createFlow(*OVERVIEW_TABLES).map {
+            database.withTransaction {
+                val today = clock.instant().atZone(zone()).toLocalDate()
+                val candidates = candidates(kind, filter)
+                val statuses = candidates.map { ReviewSchedule.status(it.state, today) }
+                PracticeOverview(
+                    open = openSession(kind)?.takeIf { it.current != null },
+                    toFix = statuses.count { it == ReviewStatus.TO_FIX },
+                    available = statuses.count { it != ReviewStatus.SCHEDULED },
+                    nextDueDay = nextDueDay(candidates, today),
+                    categories = candidates.map { it.slot.category }.distinct().sorted(),
+                )
+            }
         }
+
+    override suspend fun start(request: SessionRequest): StartResult = database.withTransaction {
+        val open = openSession(request.kind)
+        if (open?.current != null) return@withTransaction StartResult.AlreadyOpen(open)
 
         val now = clock.instant()
         val today = now.atZone(zone()).toLocalDate()
@@ -55,6 +73,8 @@ class RoomSessionRepository(
         val plan = SessionPlanner.plan(PlanRequest(request.kind, candidates, request.correctionsOnly, today, seed))
         if (plan.isEmpty()) return@withTransaction StartResult.NothingToAsk(nextDueDay(candidates, today))
 
+        // Nothing is left to answer there, so a round whose summary was never dismissed must not block a new one.
+        open?.let { dao.closeSession(it.id, clock.millis()) }
         val row = SessionEntity(
             id = UUID.randomUUID().toString(),
             kind = request.kind.toSessionKind(),
@@ -84,7 +104,35 @@ class RoomSessionRepository(
         true
     }
 
+    override suspend fun reveal(question: OccurrenceKey): Boolean = database.withTransaction {
+        val row = currentOf(question)
+        if (row?.phase != OccurrencePhase.QUESTION || row.answerMethod != AnswerMethod.IN_MIND) {
+            return@withTransaction false
+        }
+        dao.setPhase(question.sessionId, question.position, OccurrencePhase.REVEALED)
+        true
+    }
+
+    override suspend fun saveDraft(question: OccurrenceKey, draft: Draft): Boolean =
+        dao.saveDraft(question.sessionId, question.position, draft.text, draft.cursor, draft.version) == 1
+
+    override suspend fun advance(question: OccurrenceKey): Boolean = database.withTransaction {
+        if (currentOf(question)?.phase != OccurrencePhase.CHECKED) return@withTransaction false
+        dao.setPhase(question.sessionId, question.position, OccurrencePhase.DONE)
+        dao.moveTo(question.sessionId, question.position + 1)
+        true
+    }
+
+    override suspend fun attempts(sessionId: String): List<Attempt> = dao.validAttempts(sessionId).map { it.toDomain() }
+
     override suspend fun close(sessionId: String): Boolean = dao.closeSession(sessionId, clock.millis()) == 1
+
+    /** The stored question, or null unless an open round is at it right now. */
+    private suspend fun currentOf(question: OccurrenceKey): OccurrenceEntity? {
+        val session = dao.session(question.sessionId)
+        if (session?.openKind == null || session.currentPosition != question.position) return null
+        return dao.occurrence(question.sessionId, question.position)
+    }
 
     /** Reads the open round after skipping every current question that can no longer be asked as planned. */
     private suspend fun openSession(kind: ItemKind): Session? {
@@ -169,6 +217,13 @@ class RoomSessionRepository(
             bookFormId = null,
         )
     }
+
+    private companion object {
+        val OVERVIEW_TABLES = arrayOf(
+            "verbs", "forms", "answers", "exercises", "exercise_forms",
+            "sessions", "session_occurrences", "attempts", "review_states",
+        )
+    }
 }
 
 private fun ItemKind.toSessionKind() = when (this) {
@@ -199,6 +254,7 @@ private fun SessionEntity.toDomain(questions: List<OccurrenceEntity>, position: 
             phase = it.phase,
             answerMethod = it.answerMethod,
             helped = it.helped,
+            draft = Draft(it.draftText, it.draftCursor, it.draftVersion),
         )
     },
     position = position,

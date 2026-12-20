@@ -107,6 +107,17 @@ interface LearningDao {
     )
     suspend fun keepGradedText(sessionId: String, position: Int, text: String, cursor: Int)
 
+    @Query(
+        """
+        UPDATE session_occurrences SET draftText = :text, draftCursor = :cursor, draftVersion = :version
+        WHERE sessionId = :sessionId AND position = :position AND phase = 'QUESTION' AND draftVersion < :version
+        """,
+    )
+    suspend fun saveDraft(sessionId: String, position: Int, text: String, cursor: Int, version: Long): Int
+
+    @Query("SELECT * FROM attempts WHERE sessionId = :sessionId AND voidedAt IS NULL ORDER BY seq")
+    suspend fun validAttempts(sessionId: String): List<AttemptEntity>
+
     @Query("UPDATE sessions SET currentPosition = :position WHERE id = :id")
     suspend fun moveTo(id: String, position: Int)
 

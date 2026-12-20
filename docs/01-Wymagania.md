@@ -95,7 +95,7 @@ Wynik w każdej grupie: 0–1/3 bez pomocy → zaproponuj podstawy, 2/3 → utrw
 
 ## C · Wygląd i obsługa aplikacji
 
-Na ekranie telefonu najwięcej miejsca zajmuje pytanie. Hiszpańskie słowo, polskie znaczenie, kategoria i osoba tworzą jedną kartę. **W trybie domyślnym wystarczają dwa stuknięcia:** pierwsze odsłania odpowiedź, drugie ją ocenia. Książka jest zawsze pod ręką, ale tabela odmiany nie zastępuje kolejnych, wymieszanych pytań.
+Na ekranie telefonu najwięcej miejsca zajmuje pytanie. Polskie znaczenie i hiszpańskie słowo stoją nad kartą, a kategoria i osoba na niej. **W trybie domyślnym wystarczają dwa stuknięcia:** pierwsze odsłania odpowiedź, drugie ją ocenia. Książka jest zawsze pod ręką, ale tabela odmiany nie zastępuje kolejnych, wymieszanych pytań.
 
 Interfejs powstaje natywnie w Kotlinie, w Jetpack Compose z Material 3. Polskie polecenia, hiszpańskie przykłady, ikony i objaśnienia są dostępne offline. Makiety pokazują kolejność elementów, nie narzucają stałych wysokości. Nawiasy kwadratowe oznaczają przyciski, znak ✓ przy opcji oznacza wybór.
 
@@ -159,23 +159,29 @@ Na karcie kontrast tekstu głównego wynosi około **14,5:1** w motywie jasnym i
 ### Ćwicz — od pytania do oceny
 
 ```text
-[←] Ćwicz                              [Książka]
+[←] Ćwicz
 Karta 1 z 10                          Oceniono: 0
 [—] · · · · · · · · ·
 [✓ W myślach      ] [      Wpisuję       ]
 
-              conseguir
            zdobyć, uzyskać
-        ─────────────────────
-             Indicativo
-         Pretérito indefinido
-              él ____
+              conseguir
 
+  ┌─[ Indicativo · Pretérito indefinido ]─┐
+  │                                       │
+  │                  él                   │
+  │              __________               │
+  │                                       │
+  └───────────────────────────────────────┘
 [   Stuknij, aby pokazać odpowiedź      ]
 Najpierw odpowiedz w myślach lub na głos.
 
+        [Książka]      [Posłuchaj]
+
         Mieszane czasowniki i osoby
 ```
+
+Układ wzorowany na [inspiracji](04-Inspiracja-wyglad.md), w kolorach z tabeli powyżej. Znaczenie jest mniejsze i w kolorze dopisków, bezokolicznik duży i pogrubiony. Nazwa kategorii tworzy plakietkę na górnej krawędzi karty, na tle zaznaczenia; długa zawija się, nie jest skracana.
 
 Licznik pozycji nie jest licznikiem ocen. Bieżący odcinek wyróżnia obrys, wypełnione odcinki oznaczają zakończone próby. Pasek nie służy do skakania między pytaniami. Podpis pod kartą opisuje rzeczywisty zestaw, np. „Tylko vosotros" lub „Powtórka trudnych form". W zwykłej rundzie po *conseguir · él* mogą nastąpić *comer · vosotros*, *hacer · tú*, *hablar · yo*. Przy formie nieosobowej znika zaimek, pozostaje nazwa kategorii i miejsce na odpowiedź.
 
@@ -191,35 +197,49 @@ Przełącznik **W myślach / Wpisuję** pozostaje nad kartą. Przed odkryciem zm
 ### Książka — jedno stuknięcie od karty
 
 ```text
-[← Wróć do karty]                         Książka
-conseguir · Indicativo
-Pretérito indefinido
-[✓ Budowa formy      ] [    O czasie    ]
+[← Wróć do karty]     conseguir       [Posłuchaj]
+zdobyć, uzyskać
 
-            él / ella / usted
-                consiguió
-   cons  ·  e → i  ·  gu  ·  ir  +  ió
+Indicativo · Pretérito indefinido
+  > yo                              conseguí
+  > tú                           conseguiste
+✓ v él / ella / usted             consiguió
+      cons  ·  e → i  ·  gu  ·  ir  +  ió
+      Zmień e na i, odrzuć -ir i dodaj -ió.
+      [Posłuchaj]
+  > nosotros/as                 conseguimos
+  > vosotros/as               conseguisteis
+  > ellos / ellas / ustedes    consiguieron
 
-Zmień e na i, odrzuć -ir i dodaj -ió.
+O czasie
+Sens · Wskazówki · Pułapka · Przykłady
 
-Porównaj osoby
-  yo                                conseguí
-  tú                             conseguiste
-✓ él / ella / usted                consiguió
-  nosotros/as                   conseguimos
-  vosotros/as                 conseguisteis
-  ellos / ellas / ustedes     consiguieron
+[              Wróć do karty              ]
 ```
 
-„Budowa formy" otwiera się na osobie z karty. Każda zachowana część ma neutralne tło. Zamianę pokazują strzałka i bursztynowy napis. Usunięty fragment jest przekreślony, a dodaną końcówkę wyróżniają plus i zieleń. Wybór wiersza aktualizuje cały wynik, bloki i regułę, nie pytanie. W *indefinido* wymianę **e → i** widać tylko przy *consiguió* i *consiguieron*. Dla *habéis conseguido* widać dwie części, dla *levántate* miejsce zaimka. Bez sprawdzonego rozkładu pokaż pełną formę z podpisem „Brak objaśnienia budowy".
+Książka to **jeden przewijany ekran**: tabela osób, niżej „O czasie". Wiersz osoby z karty jest od razu rozwinięty i stale oznaczony ✓. Stuknięcie innego wiersza rozwija jego bloki i regułę, a zwija poprzedni; nie zmienia pytania. To układ próbny: właściciel ocenia go na telefonie przy odbiorze etapu 07. Jeśli się nie sprawdzi, wracają dwie zakładki: „Budowa formy" i „O czasie".
+
+Każda zachowana część ma neutralne tło. Zamianę pokazują strzałka i bursztynowy napis. Usunięty fragment jest przekreślony, a dodaną końcówkę wyróżniają plus i zieleń. Litery z bloku zamiany są też w tabeli bursztynowe i pogrubione. W *indefinido* wymianę **e → i** widać tylko przy *consiguió* i *consiguieron*. Dla *habéis conseguido* widać dwie części, dla *levántate* miejsce zaimka. Bez sprawdzonego rozkładu pokaż pełną formę z podpisem „Brak objaśnienia budowy".
 
 „O czasie" zawiera sens, wskazówki, pułapkę i kontrast, np. *imperfecto* jako tło, *indefinido* jako wydarzenie. Dalej przynajmniej dwa przykłady: zdanie po hiszpańsku z wyróżnioną formą, tłumaczenie i „Dlaczego?". Na końcu ponownie „Wróć do karty". Wgląd w rozwiązanie przed odpowiedzią dodaje do karty trwały komunikat „Z pomocą książki · wróci do powtórki". Po odkryciu nie zmienia wyniku.
+
+### Wymowa
+
+„Posłuchaj" odtwarza tekst systemowym syntezatorem Androida. Nic nie odzywa się samo i nic nie wpływa na ocenę.
+
+- **Na karcie** przed odkryciem lub sprawdzeniem czyta wyłącznie bezokolicznik, potem wzorcową formę. Nigdy nie czyta wpisu użytkownika.
+- **W książce** czyta bezokolicznik, formę z rozwiniętego wiersza albo zdanie z przykładu. Forma i tak jest tam widoczna, więc reguła pomocy się nie zmienia.
+- Użyj wyłącznie zainstalowanego głosu `es-ES`, który nie wymaga sieci. Nie zastępuj go innym wariantem hiszpańskiego. Gdy go brak, nie pokazuj przycisków; Ustawienia wyjaśniają, że głos można doinstalować w systemie.
+- Przejście do innej karty, wyjście z ekranu i ponowne stuknięcie zatrzymują odtwarzanie. Błąd syntezatora nie blokuje nauki.
+- Aplikacja nadal nie ma uprawnienia `INTERNET`. Manifest deklaruje jedynie zapytanie o systemową usługę syntezy mowy.
 
 ### Zestawy i quizy
 
 „Zmień zestaw" otwiera pełny ekran. U góry „Łatwo / Standardowo / Trudno / Własny", niżej rozwijane grupy: częstość, osoby, kategorie, regularność, czasowniki zaimkowe, ulubione i ostatnie błędy. Nazwa grupy pokazuje liczbę wyborów. Można zaznaczyć całe *Indicativo*, pojedyncze czasy albo konstrukcje z *haber* osobno dla każdego trybu. *Vosotros* i *ustedes* są niezależne. Przy rozkazach *yo* jest niedostępne z objaśnieniem. W quizie dochodzą temat i poziom zdania.
 
 Po każdym wyborze na dole ekranu aktualizuje się liczba dostępnych kart lub zdań. Obok są „Zapisz zestaw" i „Zastosuj". Przy małej puli: „Dostępne 4 karty. Ćwicz 4 / Zmień filtry". Przy zerowej: „Brak pasujących kart" i możliwość wyczyszczenia ograniczeń. Anulowanie nie zmienia aktywnego zestawu. Zmiany dotyczą nowej rundy, nie tasują trwającej.
+
+**Wyłączenie z ćwiczeń.** Cały czasownik albo jedną jego formę można wyłączyć widocznym przełącznikiem „W ćwiczeniach": czasownik w haśle Biblioteki, formę w rozwiniętym wierszu tabeli, także w książce. Przesunięcie wiersza może być skrótem, nigdy jedynym sposobem. Wyłączenie działa od następnej rundy, również dla „Powtórz błędy" i zdań, których celem jest ta forma. Treść pozostaje w Bibliotece i wyszukiwaniu, a wyniki i terminy czekają bez zmian na ponowne włączenie. Oba przełączniki są niezależne: włączenie czasownika nie włącza form wyłączonych osobno. Przy zerowej puli wskaż wyłączenia jako możliwy powód i prowadź do ich listy.
 
 ```text
 [←] Zdania z lukami                      3 z 10
@@ -258,6 +278,7 @@ TalkBack odczytuje pozycję, hasło, znaczenie, kategorię i osobę. Rozwiązani
 - [ ] Z TalkBack można ukończyć rundę bez przedwczesnego usłyszenia formy. Powrót z książki przywraca wpis, kursor i fokus przy przycisku książki.
 - [ ] Obrót, wyjście i ponowne uruchomienie offline przywracają kolejność, pozycję, tryb, wpis, oznaczenie pomocy i stan odkrycia lub sprawdzenia. Nie powstaje dodatkowa ocena.
 - [ ] W mieszanej rundzie po zmianie sposobu odpowiedzi i wizycie w książce pozostaje ta sama kombinacja. Po jednym 👎 dla *hacer · tú* i dziewięciu samodzielnych 👍 wraca wyłącznie *hacer · tú*.
+- [ ] „Posłuchaj" przed odkryciem nie zdradza formy. W trybie samolotowym działa z głosem offline, a bez głosu es-ES przycisku nie ma.
 - [ ] Nieudany zapis próby pozostawia widoczną kartę z „Spróbuj ponownie". Błędny import nie zmienia biblioteki. Pusty bank zdań nie blokuje kart odmiany.
 
 ## D · Powtórki i mieszanie kart
@@ -317,7 +338,7 @@ Domyślnie runda liczy 10 pytań. Każdy klucz występuje w niej najwyżej raz. 
 
 ```text
 planuj(rodzaj, filtry, tylkoPoprawki, D, seed):
-    pula = aktywne i zatwierdzone po zastosowaniu wszystkich filtrów
+    pula = aktywne, zatwierdzone i niewyłączone z ćwiczeń po zastosowaniu wszystkich filtrów
     kolejka = z puli: Do poprawy oraz, o ile nie tylkoPoprawki, Na dziś
     ustalone = pierwsze 10 z kolejki według priorytetu
     jeśli rodzaj = Quizy: dobierzInneZdania(ustalone, pula)
@@ -481,6 +502,7 @@ Jeśli błąd dotyczy **samej treści już ocenionej** i użytkownik unieważnia
 | Quiz | `Exercise(id)`, `ExerciseForm(exerciseId, position, formId)` z kluczem `(exerciseId, position)` i unikatową parą pytanie-forma. Odwrotny indeks po `formId`. Lokalne zgody na ukrywanie wskazówek dotyczą konkretnej wersji. |
 | Książka | `Note(category)`, `NoteExample(category, position)`, `Build(formId, answer)` i uporządkowane bloki przypisane do budowy. |
 | Zmiany | `Draft`, `ImportBatch(batchId, packId, source, …)`, `Change(batchId, rodzaj, klucz, przed, po)`. `packId` grupuje poprawki; lokalny `batchId` odróżnia zatwierdzenia. |
+| Wyłączenia | `PracticeExclusion(rodzaj, id)` dla hasła lub formy. To ustawienie właściciela, odrębne od aktywności treści: nie występuje w paczce, a import ani cofnięcie go nie zmieniają. |
 | Nauka | Stan powtórek, sesje i próby odwołują się do stabilnych ID, nie do numerów wierszy importu. Szczegóły w rozdziale o powtórkach. |
 
 W v1 cofaj zmiany treści od najnowszej. Jeśli po imporcie ręcznie poprawiono wpis, przed wycofaniem importu trzeba najpierw cofnąć tę poprawkę. Pokaż skutki przed potwierdzeniem. Przywróć poprzednie wersje w jednej transakcji; wpisy bez poprzednika oznacz jako nieaktywne. Nie usuwaj kaskadowo ocen ani terminów. Wycofana karta nie wchodzi do kolejki, a przywrócenie tej samej umiejętności przywraca jej historię. Sesja pamięta wersję klucza: nieocenione pytanie wycofane lub ze zmienionym kluczem pomiń bez kary. Nie przeliczaj wstecz ocenionych prób.
@@ -624,7 +646,7 @@ Przykład: 6 trafień samodzielnych, 1 poprawna odpowiedź po zajrzeniu do ksią
 |---|---|---|
 | Import treści | Hasła, formy, przykłady, reguły i notki | Nie może ustawiać terminów, ocen ani zaufania. |
 | Eksport do agenta | Tylko zaznaczone cele, ID, dopuszczalne odpowiedzi i parametry ćwiczenia | Nie wysyła historii, pełnej kopii ani danych w tle. |
-| Kopia prywatna | Dane aktywne, szkice, rewizje, wycofane rekordy potrzebne historii, dziennik importów, sesje i próby, harmonogram, zestawy, postęp, preferencje i pochodzenie | Nie jest formatem dla agenta. Nie zawiera kluczy podpisu ani poświadczeń. |
+| Kopia prywatna | Dane aktywne, szkice, rewizje, wycofane rekordy potrzebne historii, dziennik importów, sesje i próby, harmonogram, zestawy, wyłączenia z ćwiczeń, postęp, preferencje i pochodzenie | Nie jest formatem dla agenta. Nie zawiera kluczy podpisu ani poświadczeń. |
 
 **Decyzja dla v1:** osobny strumieniowy format UTF-8 JSON Lines. Pierwszy wiersz to nagłówek z `kind = personal-backup`, `backupVersion = 1`, czasem UTC, wersjami aplikacji, danych i SRS. Każdy kolejny zawiera typ rekordu oraz `payload`. Ostatni wiersz ma `kind = end` i liczby rekordów na typ. Format nie zastępuje autoryzacji i sam nie szyfruje pliku. Dla użytkownika: „Ta kopia zawiera Twoją historię. Zapisz ją w prywatnym miejscu". Nie udostępniaj jej agentowi. Na ekranie wyjaśnij, że systemowy selektor może wskazać również zewnętrznego dostawcę plików. Odtwarzanie wyłącznie w ustawieniach, nigdy w importerze paczek.
 
@@ -674,9 +696,9 @@ Trzy hasła i jedna forma Madrytu są już w talii. Walencja samodzielnie w pust
 | H02 · 02-03 | Specyfikacja i [schemat v1](paczka-v1.schema.json) zgodne; błędny identyfikator, powtórzony klucz JSON, zły typ, obce pole, niewłaściwa osoba i niezgodne bloki są odrzucane. Restart nie powiela startowych danych. |
 | H03 · 04-05 | Przetestuj dokładne daty z D, zmianę strefy i czasu letniego, wyczerpaną pulę, filtry, deterministyczne ziarna i brak łamania ograniczeń. Dla pełnych tabel w pierwszej rundzie sprawdź 10 różnych haseł, 6 osób, brak identycznych sąsiadów. |
 | H04 · 06 | Po 👍 i 👎 dla *hacer · tú* na **różnych wystąpieniach** dokładnie dwie próby. Podwójne kliknięcie, obrót i przywrócenie procesu nie dokładają trzeciej. Obie metody dzielą termin. |
-| H05 · 07 | Każdy z 72 rozkładów odtwarza bezokolicznik i odpowiedź. Zmiana osoby w książce nie zmienia pytania. Otwarcie przed i po odkryciu daje różny skutek. |
+| H05 · 07 | Każdy z 72 rozkładów odtwarza bezokolicznik i odpowiedź. Zmiana osoby w książce nie zmienia pytania. Otwarcie przed i po odkryciu daje różny skutek. Wymowa: przed odkryciem tylko bezokolicznik, brak głosu es-ES, tryb samolotowy. Właściciel ocenia układ książki na telefonie. |
 | H06 · 08-09 | Tabela stanów powyżej; podgląd bez zapisu, przywrócenie po przerwanym imporcie, poprawka przyrostowa, konflikt, cofnięcie z zależnością. W quizie z jawnym czasem nie akceptuj innego czasu. Zgłoszenie niejasności nie karze. |
-| H07 · 10-11 | Liczniki rozróżniają brak, niedopuszczalność i pokrycie. Test można pominąć, nie ustawia postępów. Przywrócenia ustawień nie modyfikuje trwającej rundy. Bez odpowiedzi nie pokazuj 0% skuteczności. |
+| H07 · 10-11 | Liczniki rozróżniają brak, niedopuszczalność i pokrycie. Test można pominąć, nie ustawia postępów. Przywrócenia ustawień nie modyfikuje trwającej rundy. Wyłączona forma nie trafia do nowej rundy, a po włączeniu wraca z tym samym terminem. Bez odpowiedzi nie pokazuj 0% skuteczności. |
 | H08 · 12 | Odtworzenie na drugiej instalacji i po przerwanym zapisie, migracja z poprzedniej bazy, obcięty plik i nowsza wersja. Dowód: porównanie identyfikatorów, liczników i terminów, nie samo „plik zapisano". |
 | H09 · 13 | Czysty start oraz aktualizacja podpisanym APK na urządzeniu testowym. Tryb samolotowy od pierwszego startu. Mały ekran, duże litery, ciemny motyw, TalkBack, klawiatura i brak miejsca. Sprawdź budżety G02. |
 | H10 · 14-15 | Dla każdej większej partii: źródła i uprawnienia, próbka językowa, wydajność i cofnięcie. Dla adaptera: odmowa zgody, odłączenie, duplikat i brak automatycznej publikacji. |

@@ -14,7 +14,10 @@ import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.VerbForm
 import kotlinx.coroutines.flow.Flow
 
-/** Reads active content only. Withdrawn entries stay stored for the sake of learning history. */
+/**
+ * Reads active content only, except for [formTitles].
+ * Withdrawn entries stay stored for the sake of learning history.
+ */
 interface LibraryRepository {
     val summary: Flow<LibrarySummary>
 
@@ -29,6 +32,9 @@ interface LibraryRepository {
     suspend fun note(category: VerbCategory): CategoryNote?
 
     suspend fun builds(formId: String): List<FormBuild>
+
+    /** Names of forms by form ID, without their answers. Withdrawn ones too, because past grades refer to them. */
+    suspend fun formTitles(formIds: Collection<String>): Map<String, FormTitle>
 
     /** Light keys for planning a round, ordered by form ID. Answers and explanations are not loaded. */
     suspend fun formCandidates(filter: FormFilter = FormFilter()): List<FormCandidate>
@@ -57,6 +63,9 @@ data class LibrarySummary(
 data class Page(val limit: Int = 50, val offset: Int = 0)
 
 data class VerbEntry(val verb: Verb, val forms: List<VerbForm>, val notApplicable: List<NotApplicable>)
+
+/** What a question may show before it is answered. */
+data class FormTitle(val slot: FormSlot, val verb: Verb)
 
 data class FormMatch(val slot: FormSlot, val lemma: String, val pl: String, val answer: String)
 

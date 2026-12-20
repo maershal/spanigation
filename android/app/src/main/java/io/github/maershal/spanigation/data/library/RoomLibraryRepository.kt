@@ -16,6 +16,7 @@ import io.github.maershal.spanigation.domain.library.ExerciseCandidate
 import io.github.maershal.spanigation.domain.library.FormCandidate
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.FormMatch
+import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.Page
@@ -59,6 +60,15 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
     override suspend fun builds(formId: String): List<FormBuild> = database.withTransaction {
         val blocks = dao.buildBlocks(formId).groupBy { it.answer }
         dao.builds(formId).map { it.toDomain(blocks[it.answer].orEmpty()) }
+    }
+
+    override suspend fun formTitles(formIds: Collection<String>): Map<String, FormTitle> = database.withTransaction {
+        val forms = formIds.distinct().chunked(MAX_VARIABLES).flatMap { dao.formsEvenWithdrawn(it) }
+        val verbs = forms.map { it.verbId }.distinct().chunked(MAX_VARIABLES)
+            .flatMap { dao.verbsEvenWithdrawn(it) }.associateBy { it.id }
+        forms.associate {
+            it.id to FormTitle(slotOf(it.verbId, it.category, it.person), verbs.getValue(it.verbId).toDomain())
+        }
     }
 
     override suspend fun formCandidates(filter: FormFilter): List<FormCandidate> = dao.formCandidates(
