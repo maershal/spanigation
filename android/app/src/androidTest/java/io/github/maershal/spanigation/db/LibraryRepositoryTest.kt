@@ -1,0 +1,108 @@
+package io.github.maershal.spanigation.db
+
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.domain.content.BuildBlock
+import io.github.maershal.spanigation.domain.content.PackReferences
+import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.content.Regularity
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.Page
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class LibraryRepositoryTest {
+    @get:Rule
+    val db = TestDatabase()
+
+    @Test
+    fun verbsAreFoundWithoutAccentsAndLoadedInPages() = runBlocking {
+        db.import(MIXED_PACK)
+        assertEquals(listOf("ir", "levantarse", "oir", "ser"), db.repository.verbs().map { it.id })
+        assertEquals(listOf("oír"), db.repository.verbs("OI").map { it.lemma })
+        assertEquals(listOf("levantarse", "oir"), db.repository.verbs(page = Page(limit = 2, offset = 1)).map { it.id })
+        assertEquals(emptyList<Any>(), db.repository.verbs("%"))
+    }
+
+    @Test
+    fun oneAnswerFindsFormsOfEveryVerb() = runBlocking {
+        db.import(MIXED_PACK)
+        assertEquals(listOf("ir" to "fui", "ser" to "fui"), db.repository.formsByAnswer("fui").map { it.lemma to it.answer })
+        assertEquals(listOf("os levantáis"), db.repository.formsByAnswer("os levantais").map { it.answer })
+    }
+
+    @Test
+    fun orderOfAnswersBlocksAndExamplesIsKept() = runBlocking {
+        db.import(MIXED_PACK)
+        val ser = checkNotNull(db.repository.verbEntry("ser"))
+        assertEquals(listOf("ser.pret.1sg", "ser.subj.impf.1sg"), ser.forms.map { it.id })
+        assertEquals(listOf("fuera", "fuese"), ser.forms.last().answers)
+
+        val builds = db.repository.builds("ser.subj.impf.1sg").associateBy { it.answer }
+        assertEquals(setOf("fuera", "fuese"), builds.keys)
+        assertEquals(
+            listOf(BuildBlock.Remove("ser"), BuildBlock.Add("fue"), BuildBlock.Add("ra")),
+            builds.getValue("fuera").blocks,
+        )
+        assertEquals(listOf(BuildBlock.Replace("ser", "fuese")), builds.getValue("fuese").blocks)
+        assertEquals(listOf("Iba.", "Era."), db.repository.note(VerbCategory.IMPERFECT)?.examples?.map { it.es })
+        assertEquals("Przykład", db.repository.verbEntry("oir")?.notApplicable?.single()?.reasonPl)
+    }
+
+    @Test
+    fun candidatesFollowFilters() = runBlocking {
+        db.import(MIXED_PACK)
+        suspend fun ids(filter: FormFilter) = db.repository.formCandidates(filter).map { it.formId }
+
+        assertEquals(6, ids(FormFilter()).size)
+        assertEquals(
+            listOf("ir.pret.1sg", "ser.pret.1sg"),
+            ids(FormFilter(categories = setOf(VerbCategory.PRETERITE), persons = setOf(Person.FIRST_SINGULAR))),
+        )
+        assertEquals(listOf("levantarse.pres.2pl"), ids(FormFilter(persons = setOf(Person.SECOND_PLURAL))))
+        assertEquals(listOf("levantarse.pres.2pl"), ids(FormFilter(regularities = setOf(Regularity.REGULAR))))
+        val unknownRegularity = listOf("ir.impf.1sg", "ir.pret.1sg", "oir.nf.ger.none")
+        assertEquals(unknownRegularity, ids(FormFilter(regularities = setOf(null))))
+        assertEquals(unknownRegularity, ids(FormFilter(pronominal = setOf(null))))
+        assertEquals(listOf("levantarse.pres.2pl"), ids(FormFilter(pronominal = setOf(true))))
+        assertEquals(listOf("ser.pret.1sg", "ser.subj.impf.1sg"), ids(FormFilter(maxRank = 10)))
+        assertEquals(
+            listOf("levantarse.pres.2pl", "oir.nf.ger.none", "ser.pret.1sg", "ser.subj.impf.1sg"),
+            ids(FormFilter(maxRank = 10, includeUnranked = true)),
+        )
+    }
+
+    @Test
+    fun withdrawnContentIsHiddenButKept() = runBlocking {
+        db.import(MIXED_PACK)
+        db.execute("UPDATE verbs SET active = 0 WHERE id = 'ir'")
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'ser.pret.1sg'")
+
+        assertNull(db.repository.verbEntry("ir"))
+        assertEquals(emptyList<Any>(), db.repository.formsByAnswer("fui"))
+        assertEquals(
+            listOf("levantarse.pres.2pl", "oir.nf.ger.none", "ser.subj.impf.1sg"),
+            db.repository.formCandidates().map { it.formId },
+        )
+        assertEquals(6, db.long("SELECT COUNT(*) FROM forms"))
+    }
+
+    @Test
+    fun packsMayReferToStoredContent() = runBlocking {
+        db.import(TestDatabase.sample("madryt-demo.json"))
+        val missing = PackReferences(setOf("tener", "xyz"), setOf("tener.pres.2pl"))
+        val known = db.repository.knownContent(missing)
+        assertEquals(setOf("tener"), known.verbs.keys)
+        assertEquals(listOf("tenéis"), known.forms.getValue("tener.pres.2pl").answers)
+
+        db.import(TestDatabase.sample("walencja-01.json"))
+        val summary = db.repository.summary.first()
+        assertEquals(listOf(6, 8, 18), summary.run { listOf(verbs, forms, exercises) })
+    }
+}

@@ -1,0 +1,123 @@
+package io.github.maershal.spanigation.data.db
+
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
+
+// Learning history. `itemId` is a stable form or exercise ID, not a foreign key: which table it
+// belongs to depends on the kind, and changes of content must never touch results.
+
+/** Which queue an item belongs to. A form and an exercise never share progress. */
+enum class ItemKind { FORM, EXERCISE }
+
+enum class SessionKind { PRACTICE, QUIZ, PLACEMENT_TEST }
+
+/** [dueDay] is a local calendar day counted from 1970-01-01. No row means the item is new. */
+@Entity(
+    tableName = "review_states",
+    primaryKeys = ["kind", "itemId"],
+    foreignKeys = [ForeignKey(AttemptEntity::class, ["seq"], ["lastSeq"])],
+    indices = [Index("kind", "dueDay", "step", "lastSeq"), Index("lastSeq")],
+)
+data class ReviewStateEntity(
+    val kind: ItemKind,
+    val itemId: String,
+    val step: Int,
+    val dueDay: Long,
+    val lastSeq: Long,
+)
+
+/** A planned round. Its filters and order are frozen, so resuming never draws again. */
+@Entity(
+    tableName = "sessions",
+    // SQLite allows many nulls in a unique index, so this permits one open session of each kind.
+    indices = [Index("openKind", unique = true), Index("startedAt")],
+)
+data class SessionEntity(
+    @PrimaryKey val id: String,
+    val kind: SessionKind,
+    /** Same as [kind] while the session is open, null afterwards. */
+    val openKind: SessionKind?,
+    val correctionsOnly: Boolean,
+    /** Frozen filters as JSON. */
+    val filters: String,
+    val seed: Long,
+    val plannerVersion: Int,
+    val answerMethod: AnswerMethod,
+    val currentPosition: Int,
+    val startedAt: Long,
+    val endedAt: Long?,
+)
+
+enum class OccurrencePhase { QUESTION, REVEALED, CHECKED, DONE, SKIPPED }
+
+/** One question of a session together with everything needed to show it again after a restart. */
+@Entity(
+    tableName = "session_occurrences",
+    primaryKeys = ["sessionId", "position"],
+    foreignKeys = [ForeignKey(SessionEntity::class, ["id"], ["sessionId"])],
+    indices = [Index("kind", "itemId")],
+)
+data class OccurrenceEntity(
+    val sessionId: String,
+    val position: Int,
+    val kind: ItemKind,
+    val itemId: String,
+    /** The sentence due for correction that this one stands in for. */
+    val substituteFor: String?,
+    val contentRevision: Int,
+    /** Accepted answers as JSON. A difference from the library means the key changed after planning. */
+    val answerSnapshot: String,
+    /** Drawn person label, e.g. *ella*; null for non-finite forms. */
+    val pronoun: String?,
+    val phase: OccurrencePhase,
+    val answerMethod: AnswerMethod,
+    val helped: Boolean,
+    val draftText: String,
+    val draftCursor: Int,
+    /** A save with a lower version is stale and must be ignored. */
+    val draftVersion: Long,
+    /** Form shown in the open book; null when the book is closed. */
+    val bookFormId: String?,
+)
+
+enum class AttemptResult { CORRECT, WRONG, ACCENT, OTHER_FORM, DONT_KNOW }
+
+/**
+ * A grade. [seq] only grows and is never reused; it decides the order of attempts, not the clock.
+ * The unique index makes a second grade for one occurrence impossible.
+ */
+@Entity(
+    tableName = "attempts",
+    foreignKeys = [
+        ForeignKey(OccurrenceEntity::class, ["sessionId", "position"], ["sessionId", "position"]),
+    ],
+    indices = [
+        Index("sessionId", "position", unique = true),
+        Index("kind", "itemId", "seq"),
+        Index("localDay"),
+    ],
+)
+data class AttemptEntity(
+    @PrimaryKey(autoGenerate = true) val seq: Long = 0,
+    val sessionId: String,
+    val position: Int,
+    val kind: ItemKind,
+    val itemId: String,
+    val result: AttemptResult,
+    val helped: Boolean,
+    val answerMethod: AnswerMethod,
+    val gradedAt: Long,
+    val zoneId: String,
+    /** Local calendar day of grading, counted from 1970-01-01. */
+    val localDay: Long,
+    val gradingVersion: Int,
+    val scheduleVersion: Int,
+    // State before this attempt, restored when the attempt is voided. All null for a new item.
+    val previousStep: Int?,
+    val previousDueDay: Long?,
+    val previousSeq: Long?,
+    val voidedAt: Long?,
+)

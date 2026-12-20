@@ -1,0 +1,134 @@
+package io.github.maershal.spanigation.data.db
+
+import androidx.room.Dao
+import androidx.room.Embedded
+import androidx.room.Query
+import androidx.room.Relation
+import androidx.room.Transaction
+import kotlinx.coroutines.flow.Flow
+
+/** Read-only queries over active content. */
+@Dao
+interface LibraryDao {
+    @Query(
+        """
+        SELECT
+            (SELECT COUNT(*) FROM verbs WHERE active) AS verbs,
+            (SELECT COUNT(*) FROM forms WHERE active) AS forms,
+            (SELECT COUNT(*) FROM builds WHERE active) AS builds,
+            (SELECT COUNT(*) FROM notes WHERE active) AS notes,
+            (SELECT COUNT(*) FROM exercises WHERE active) AS exercises,
+            EXISTS(
+                SELECT 1 FROM import_batches b WHERE b.trust = 'EXAMPLE' AND (
+                    EXISTS(SELECT 1 FROM verbs WHERE batchId = b.id AND active) OR
+                    EXISTS(SELECT 1 FROM forms WHERE batchId = b.id AND active) OR
+                    EXISTS(SELECT 1 FROM builds WHERE batchId = b.id AND active) OR
+                    EXISTS(SELECT 1 FROM notes WHERE batchId = b.id AND active) OR
+                    EXISTS(SELECT 1 FROM exercises WHERE batchId = b.id AND active)
+                )
+            ) AS hasExamples
+        """,
+    )
+    fun summary(): Flow<SummaryRow>
+
+    // The range works like a prefix match, but unlike LIKE it uses the index and needs no escaping.
+    @Query(
+        """
+        SELECT * FROM verbs WHERE active AND searchKey BETWEEN :from AND :to
+        ORDER BY searchKey, id LIMIT :limit OFFSET :offset
+        """,
+    )
+    suspend fun verbs(from: String, to: String, limit: Int, offset: Int): List<VerbEntity>
+
+    @Query(
+        """
+        SELECT f.verbId, f.category, f.person, v.lemma, v.pl, a.text AS answer
+        FROM answers a JOIN forms f ON f.id = a.formId JOIN verbs v ON v.id = f.verbId
+        WHERE f.active AND v.active AND a.searchKey BETWEEN :from AND :to
+        ORDER BY a.searchKey, f.id, a.position LIMIT :limit OFFSET :offset
+        """,
+    )
+    suspend fun formsByAnswer(from: String, to: String, limit: Int, offset: Int): List<FormMatchRow>
+
+    @Query("SELECT * FROM verbs WHERE active AND id IN (:ids)")
+    suspend fun verbsById(ids: Collection<String>): List<VerbEntity>
+
+    @Transaction
+    @Query("SELECT * FROM forms WHERE active AND id IN (:ids)")
+    suspend fun formsById(ids: Collection<String>): List<FormWithAnswers>
+
+    @Transaction
+    @Query("SELECT * FROM forms WHERE active AND verbId = :verbId")
+    suspend fun formsOfVerb(verbId: String): List<FormWithAnswers>
+
+    @Query("SELECT * FROM not_applicable WHERE active AND verbId = :verbId")
+    suspend fun notApplicable(verbId: String): List<NotApplicableEntity>
+
+    @Transaction
+    @Query("SELECT * FROM notes WHERE active AND category = :category")
+    suspend fun note(category: String): NoteWithExamples?
+
+    @Query("SELECT * FROM builds WHERE active AND formId = :formId ORDER BY answer")
+    suspend fun builds(formId: String): List<BuildEntity>
+
+    @Query("SELECT * FROM build_blocks WHERE formId = :formId ORDER BY position")
+    suspend fun buildBlocks(formId: String): List<BuildBlockEntity>
+
+    /** Lists are ignored when their `any` flag is set. Unknown regularity is `''`, unknown pronominal is -1. */
+    @Query(
+        """
+        SELECT f.id, f.verbId, f.category, f.person
+        FROM forms f JOIN verbs v ON v.id = f.verbId
+        WHERE f.active AND v.active
+            AND (:anyCategory OR f.category IN (:categories))
+            AND (:anyPerson OR f.person IN (:persons))
+            AND (:anyRegularity OR COALESCE(v.regularity, '') IN (:regularities))
+            AND (:anyPronominal OR COALESCE(v.pronominal, -1) IN (:pronominal))
+            AND (:maxRank IS NULL OR v.rank <= :maxRank OR (:includeUnranked AND v.rank IS NULL))
+        ORDER BY f.id
+        """,
+    )
+    suspend fun formCandidates(
+        anyCategory: Boolean,
+        categories: List<String>,
+        anyPerson: Boolean,
+        persons: List<String>,
+        anyRegularity: Boolean,
+        regularities: List<String>,
+        anyPronominal: Boolean,
+        pronominal: List<Int>,
+        maxRank: Int?,
+        includeUnranked: Boolean,
+    ): List<CandidateRow>
+}
+
+data class SummaryRow(
+    val verbs: Int,
+    val forms: Int,
+    val builds: Int,
+    val notes: Int,
+    val exercises: Int,
+    val hasExamples: Boolean,
+)
+
+data class FormMatchRow(
+    val verbId: String,
+    val category: String,
+    val person: String,
+    val lemma: String,
+    val pl: String,
+    val answer: String,
+)
+
+data class CandidateRow(val id: String, val verbId: String, val category: String, val person: String)
+
+/** Room does not promise any order of related rows; sort them by position. */
+data class FormWithAnswers(
+    @Embedded val form: FormEntity,
+    @Relation(parentColumn = "id", entityColumn = "formId") val answers: List<AnswerEntity>,
+)
+
+data class NoteWithExamples(
+    @Embedded val note: NoteEntity,
+    @Relation(parentColumn = "category", entityColumn = "category") val examples: List<NoteExampleEntity>,
+)
