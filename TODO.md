@@ -5,7 +5,8 @@
 - [ ] Porównać formy z dle.rae.es w przeglądarce; strona blokuje automatyczny odczyt.
 - [ ] Zgoda na poprawki polskich tekstów pochodzących z `docs/`: Madryt 01.09 (przekład *salir por*), Madryt 01.01 i Walencja 01.01 („akcent nad e”).
 
-- [ ] Po zatwierdzeniu talii ustawić `StarterDeckLoader.LANGUAGE_APPROVED = true`. Wersja próbna z wczytanym przykładem zachowa oznaczenie; wystarczy wyczyścić jej dane.
+- [x] Talia startowa zatwierdzona i włączona. Wersja próbna, która wczytała ją wcześniej jako przykład, zachowa stare oznaczenie do wyczyszczenia danych.
+- [ ] Opcjonalne uwagi subagenta do talii: przykład w pułapce i kontrast z *perfecto compuesto* w notce, pełniejsze znaczenia *aprender* i *conseguir*, powód pisowni *hizo*, zbieżność form *nosotros* z presente.
 
 ## Przed etapem 08
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.

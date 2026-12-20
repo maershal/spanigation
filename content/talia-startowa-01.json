@@ -3,7 +3,7 @@
   "packId": "talia-startowa-01",
   "titlePl": "Talia startowa – 12 czasowników w indefinido",
   "locale": "es-ES",
-  "source": "AI: przykłady do sprawdzenia językowego. Formy i znaczenia z prototypu demo.html, notka z rozdziału B02 specyfikacji.",
+  "source": "Formy i znaczenia z prototypu demo.html, notka z rozdziału B02 specyfikacji. Sprawdzone przez AI (spanish-checker) 2026-12-20, formy porównane ze SpanishDict.",
   "verbs": [
     {"id":"conseguir","lemma":"conseguir","pl":"zdobyć, uzyskać","regularity":"irregular"},
     {"id":"hablar","lemma":"hablar","pl":"mówić, rozmawiać","regularity":"regular"},

@@ -84,8 +84,8 @@ class StarterDeckLoader(
         const val PACK_ID = "talia-startowa-01"
         const val ASSET_PATH = "packs/talia-startowa-01.json"
 
-        /** Switch to true only after a person has approved the Spanish content of the deck. */
-        const val LANGUAGE_APPROVED = false
+        /** Approved by the owner after a clean spanish-checker report. Repeat the check when the deck changes. */
+        const val LANGUAGE_APPROVED = true
     }
 }
 

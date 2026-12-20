@@ -1,11 +1,11 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-20. **Etapy 01 i 02 ukończone, etap 03 gotowy do odbioru, etap 04 nierozpoczęty.**
+Ostatnia aktualizacja: 2026-12-20. **Etapy 01–03 ukończone, etap 04 nierozpoczęty.**
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
-- Ekran startowy pokazuje te liczby, oznaczenie przykładu i wybór motywu, który jest zapamiętywany.
-- W wersji próbnej talia jest oznaczonym przykładem. Wersja codzienna jej nie wczyta, dopóki człowiek nie zatwierdzi języka.
+- Ekran startowy pokazuje te liczby i wybór motywu, który jest zapamiętywany.
+- Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Walencja i Madryt nie są wczytywane.
 - Baza ma już tabele rund, pytań, ocen i powtórek, ale nic ich jeszcze nie używa.
 
 Nie ma jeszcze przeglądania słownika na ekranie, ćwiczeń, importu ani powtórek. Preferowana metoda odpowiedzi jest zapisywana w kodzie, bez przełącznika na ekranie.
@@ -33,7 +33,7 @@ Nie ma jeszcze przeglądania słownika na ekranie, ćwiczeń, importu ani powtó
 | Plik bazy z nowszej wersji | Odmowa otwarcia, dane zachowane |
 | Lint | 0 błędów, 5 ostrzeżeń o nowszych wersjach |
 | Scalony manifest debug i release | Bez uprawnienia `INTERNET` |
-| Release po R8, na emulatorze, podpis próbny | Uruchamia się i informuje, że talia czeka na sprawdzenie |
+| Release po R8, na emulatorze, podpis próbny | Uruchamia się i wczytuje zatwierdzoną talię |
 
 ## Sprawdzone w etapie 02
 
@@ -59,7 +59,7 @@ Nie ma jeszcze przeglądania słownika na ekranie, ćwiczeń, importu ani powtó
 | Wzrokowo, w trybie samolotowym | Oba motywy; szerokość 320 dp z tekstem 200% w ciemnym |
 
 ## Niesprawdzone
-- Zatwierdzenie językowe przez człowieka. Agent `spanish-checker` nie znalazł błędów w trzech paczkach, a 72 formy talii porównał z Wikisłownikiem; RAE było niedostępne.
+- Formy talii w słowniku RAE (blokuje automatyczny odczyt). `spanish-checker` potwierdził wszystkie 72 w SpanishDict. Walencja i Madryt nie są jeszcze zatwierdzone.
 - Prawdziwa migracja: wersja 1 bazy nie ma poprzedniczki. Testy pilnują schematu początkowego i odmowy przy nieznanej wersji.
 - Szybkość bazy przy 2000 haseł oraz czas i pamięć przy paczce bliskiej 5 MiB.
 - Android 8.0 (API 26) i prywatny telefon.
