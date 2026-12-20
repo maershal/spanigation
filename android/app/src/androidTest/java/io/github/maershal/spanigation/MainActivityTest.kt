@@ -32,12 +32,11 @@ class MainActivityTest {
     }
 
     @Test
-    fun starterDeckIsShownAsAnExample() {
+    fun approvedStarterDeckIsShownWithoutExampleNotice() {
         val counts = composeRule.activity.getString(R.string.library_counts, 12, 72, 72, 1, 0)
-        for (text in listOf(counts, "Przykład do prób. Treść czeka na sprawdzenie językowe.")) {
-            waitFor(text)
-            composeRule.onNodeWithText(text).performScrollTo().assertIsDisplayed()
-        }
+        waitFor(counts)
+        composeRule.onNodeWithText(counts).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText(composeRule.activity.getString(R.string.library_example_notice)).assertDoesNotExist()
     }
 
     @Test

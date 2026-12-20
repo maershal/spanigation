@@ -23,7 +23,7 @@ APK: `android/app/build/outputs/apk/debug/app-debug.apk`. Raport lint: `android/
 
 ## Paczki treści
 
-[content/](content/) zawiera talię startową i Walencję w formacie [paczka-v1](docs/paczka-v1.schema.json). To materiał do sprawdzenia językowego. Po zmianie treści uruchom agenta Claude Code [spanish-checker](.claude/agents/spanish-checker.md). Testy lokalne czytają te pliki oraz [Madryt](docs/madryt-demo.json).
+[content/](content/) zawiera talię startową i Walencję w formacie [paczka-v1](docs/paczka-v1.schema.json). Talia startowa jest zatwierdzona, Walencja jeszcze nie. Po zmianie treści uruchom agenta Claude Code [spanish-checker](.claude/agents/spanish-checker.md). Testy lokalne czytają te pliki oraz [Madryt](docs/madryt-demo.json).
 
 Talię startową kopiuje do APK zadanie Gradle, więc poprawiaj tylko plik w `content/`.
 
