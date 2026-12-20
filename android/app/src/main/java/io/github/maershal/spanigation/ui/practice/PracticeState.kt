@@ -1,0 +1,98 @@
+package io.github.maershal.spanigation.ui.practice
+
+import androidx.compose.foundation.text.input.TextFieldState
+import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.learning.AnswerDifference
+import io.github.maershal.spanigation.domain.learning.OccurrenceKey
+import io.github.maershal.spanigation.domain.learning.PracticeOverview
+import io.github.maershal.spanigation.domain.learning.RoundSummary
+import io.github.maershal.spanigation.domain.library.FormTitle
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
+
+data class PracticeState(
+    val step: PracticeStep = PracticeStep.Loading,
+    /** The last command has failed. The step stays as it was and the command can be repeated safely. */
+    val failed: Boolean = false,
+    /** "Sprawdź" was used with nothing typed. Cleared by typing. */
+    val blankAnswer: Boolean = false,
+)
+
+sealed interface PracticeStep {
+    data object Loading : PracticeStep
+
+    /** No round is open any more. */
+    data object Closed : PracticeStep
+
+    /** [graded] counts stored grades, which is not the same as the position. */
+    data class Card(
+        val key: OccurrenceKey,
+        val title: FormTitle,
+        val pronoun: String?,
+        val marks: List<Mark>,
+        val graded: Int,
+        val correctionsOnly: Boolean,
+        val stage: CardStage,
+    ) : PracticeStep
+
+    data class Finished(
+        val summary: RoundSummary,
+        val toRepeat: List<CardName>,
+        val skipped: Int,
+        val overview: PracticeOverview,
+    ) : PracticeStep
+}
+
+/** State of one question in the progress bar. */
+enum class Mark { WAITING, GRADED, SKIPPED }
+
+data class CardName(val title: FormTitle, val pronoun: String?)
+
+/** Only the two stages after answering carry the solution, so no screen can show it or read it out too early. */
+sealed interface CardStage {
+    val method: AnswerMethod
+
+    data object InMind : CardStage {
+        override val method get() = AnswerMethod.IN_MIND
+    }
+
+    data class Typing(val field: TextFieldState) : CardStage {
+        override val method get() = AnswerMethod.TYPED
+    }
+
+    /** Not graded yet. */
+    data class Revealed(val answers: List<String>) : CardStage {
+        override val method get() = AnswerMethod.IN_MIND
+    }
+
+    /** Graded already; the only way out is the next card. */
+    data class Checked(val answers: List<String>, val feedback: Feedback) : CardStage {
+        override val method get() = AnswerMethod.TYPED
+    }
+}
+
+sealed interface Feedback {
+    data class Right(val helped: Boolean) : Feedback
+
+    data class Accent(val typed: String, val expected: String) : Feedback
+
+    /** [matches] is empty when the typed form has left the library since. */
+    data class OtherForm(val typed: String, val matches: List<FormSlot>) : Feedback
+
+    data class Wrong(val typed: String, val difference: AnswerDifference?) : Feedback
+
+    data object DontKnow : Feedback
+}
+
+/** Commands name the question they were meant for, so a late tap never reaches another one. */
+interface PracticeActions {
+    fun setMethod(method: AnswerMethod)
+    fun reveal(question: OccurrenceKey)
+    fun rate(question: OccurrenceKey, knewIt: Boolean)
+    fun insert(char: Char)
+    fun check(question: OccurrenceKey)
+    fun dontKnow(question: OccurrenceKey)
+    fun next(question: OccurrenceKey)
+    fun startAnother(correctionsOnly: Boolean)
+    fun finish()
+    fun retry()
+}

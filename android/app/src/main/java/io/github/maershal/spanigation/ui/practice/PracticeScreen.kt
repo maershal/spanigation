@@ -1,0 +1,529 @@
+package io.github.maershal.spanigation.ui.practice
+
+import android.view.accessibility.AccessibilityManager
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextFieldLabelPosition
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
+import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.CategoryGroup
+import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.AnswerDifference
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
+import io.github.maershal.spanigation.ui.MainButton
+import io.github.maershal.spanigation.ui.ScreenColumn
+import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.SpanishLocale
+import io.github.maershal.spanigation.ui.slotLabel
+import io.github.maershal.spanigation.ui.spanish
+import io.github.maershal.spanigation.ui.theme.LocalPalette
+
+private const val SPANISH_KEYS = "áéíóúüñ"
+
+/** Above this text scale, pairs of buttons are stacked instead of squeezed. */
+private const val STACKING_SCALE = 1.3f
+
+@Composable
+fun PracticeScreen(state: PracticeState, actions: PracticeActions, onBack: () -> Unit, modifier: Modifier = Modifier) {
+    // A new question starts at the top of the page.
+    key((state.step as? PracticeStep.Card)?.key) {
+        // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
+        ScreenColumn(modifier, spacing = 8.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onBack) {
+                    Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.practice_back))
+                }
+                Text(
+                    text = stringResource(R.string.practice_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
+            when (val step = state.step) {
+                PracticeStep.Loading, PracticeStep.Closed -> Unit
+                is PracticeStep.Card -> Question(step, state, actions)
+                is PracticeStep.Finished -> SummaryCard(step, actions)
+            }
+            // On a card the notice belongs next to the button that has failed.
+            if (state.failed && state.step !is PracticeStep.Card) FailureNotice(actions::retry)
+        }
+    }
+}
+
+@Composable
+private fun Question(card: PracticeStep.Card, state: PracticeState, actions: PracticeActions) {
+    val stage = card.stage
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(
+                text = stringResource(R.string.practice_position, card.key.position + 1, card.marks.size),
+                style = MaterialTheme.typography.labelMedium,
+            )
+            Text(
+                text = stringResource(R.string.practice_graded, card.graded),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        ProgressBar(card.marks, card.key.position)
+        val isAnswered = stage is CardStage.Revealed || stage is CardStage.Checked
+        MethodSwitch(stage.method, enabled = !isAnswered, actions::setMethod)
+    }
+
+    val questionFocus = remember { FocusRequester() }
+    val answerFocus = remember { FocusRequester() }
+    VerbHeading(card.title.verb, Modifier.focusRequester(questionFocus).focusable())
+    CardWithBadge(card.title.slot.category) {
+        if (card.pronoun != null) {
+            Text(spanish(card.pronoun), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+        }
+        when (stage) {
+            CardStage.InMind -> Gap()
+            is CardStage.Typing -> AnswerField(card, stage.field, state.blankAnswer, answerFocus, actions)
+            is CardStage.Revealed -> Solution(stage.answers, Modifier.focusRequester(answerFocus))
+            is CardStage.Checked -> {
+                Solution(stage.answers, Modifier.focusRequester(answerFocus))
+                FeedbackText(stage.feedback)
+            }
+        }
+    }
+    when (stage) {
+        CardStage.InMind -> {
+            MainButton(stringResource(R.string.practice_reveal), onClick = { actions.reveal(card.key) })
+            Hint(stringResource(R.string.practice_reveal_hint), Modifier.fillMaxWidth())
+        }
+        is CardStage.Typing -> {
+            SpanishKeys(actions::insert)
+            MainButton(stringResource(R.string.practice_check), onClick = { actions.check(card.key) })
+            TextButton(
+                onClick = { actions.dontKnow(card.key) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.practice_dont_know), textDecoration = TextDecoration.Underline)
+            }
+        }
+        is CardStage.Revealed -> SelfAssessment(onRate = { actions.rate(card.key, it) })
+        is CardStage.Checked -> {
+            val isLast = card.key.position == card.marks.lastIndex
+            MainButton(
+                text = stringResource(if (isLast) R.string.practice_to_summary else R.string.practice_next),
+                onClick = { actions.next(card.key) },
+            )
+        }
+    }
+    if (state.failed) FailureNotice(actions::retry)
+    Hint(
+        text = stringResource(if (card.correctionsOnly) R.string.practice_corrections else R.string.practice_mixed),
+        modifier = Modifier.fillMaxWidth(),
+    )
+
+    val accessibility = LocalContext.current.getSystemService(AccessibilityManager::class.java)
+    LaunchedEffect(card.key, stage::class) {
+        // A screen reader has to read the new question first. Everyone else can start typing at once.
+        val readQuestion = stage == CardStage.InMind ||
+            stage is CardStage.Typing && accessibility?.isTouchExplorationEnabled == true
+        (if (readQuestion) questionFocus else answerFocus).requestFocus()
+    }
+}
+
+/** Decorative: the same facts are given as text above it. Never shows which answers were right. */
+@Composable
+private fun ProgressBar(marks: List<Mark>, position: Int) {
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(4.dp)
+    Row(
+        modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        marks.forEachIndexed { index, mark ->
+            val fill = when {
+                mark == Mark.GRADED -> colors.primary
+                index == position -> Color.Transparent
+                else -> colors.outline.copy(alpha = if (mark == Mark.SKIPPED) 0.1f else 0.3f)
+            }
+            Box(
+                Modifier
+                    .weight(1f)
+                    .height(10.dp)
+                    .background(fill, shape)
+                    .then(if (index == position) Modifier.border(2.dp, colors.primary, shape) else Modifier),
+            )
+        }
+    }
+}
+
+@Composable
+private fun MethodSwitch(selected: AnswerMethod, enabled: Boolean, onSelect: (AnswerMethod) -> Unit) {
+    val shape = MaterialTheme.shapes.small
+    SideBySide(Modifier.selectableGroup().alpha(if (enabled) 1f else 0.5f)) { itemModifier ->
+        for (method in AnswerMethod.entries) {
+            val isSelected = method == selected
+            val label = stringResource(
+                when (method) {
+                    AnswerMethod.IN_MIND -> R.string.practice_in_mind
+                    AnswerMethod.TYPED -> R.string.practice_typed
+                },
+            )
+            val background = if (isSelected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent
+            Box(
+                modifier = itemModifier
+                    .heightIn(min = 48.dp)
+                    .clip(shape)
+                    .background(background)
+                    .border(1.dp, MaterialTheme.colorScheme.outline, shape)
+                    .selectable(isSelected, enabled, Role.RadioButton) { if (!isSelected) onSelect(method) }
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = if (isSelected) stringResource(R.string.practice_selected, label) else label,
+                    style = MaterialTheme.typography.labelLarge,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
+    }
+}
+
+/** Two equal elements in a row, or one under another when the text is enlarged. */
+@Composable
+private fun SideBySide(modifier: Modifier = Modifier, content: @Composable (itemModifier: Modifier) -> Unit) {
+    if (LocalDensity.current.fontScale > STACKING_SCALE) {
+        Column(modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { content(Modifier.fillMaxWidth()) }
+    } else {
+        Row(modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { content(Modifier.weight(1f)) }
+    }
+}
+
+@Composable
+private fun VerbHeading(verb: Verb, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(verb.pl, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        Text(
+            text = spanish(verb.lemma),
+            style = MaterialTheme.typography.headlineLarge,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** A card with the name of [category] as a badge lying across its top edge, however many lines the name takes. */
+@Composable
+private fun CardWithBadge(category: VerbCategory, content: @Composable ColumnScope.() -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Layout(
+        content = {
+            Box(Modifier.background(colors.surface, MaterialTheme.shapes.medium))
+            Text(
+                text = spanish(listOfNotNull(category.group.mood, category.nameEs).joinToString(" · ")),
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.onPrimaryContainer,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .padding(horizontal = 20.dp)
+                    .background(colors.primaryContainer, MaterialTheme.shapes.small)
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+            Column(
+                modifier = Modifier.padding(start = 20.dp, top = 8.dp, end = 20.dp, bottom = 16.dp).fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                content = content,
+            )
+        },
+    ) { (background, badge, body), constraints ->
+        val width = constraints.maxWidth
+        val badgePart = badge.measure(Constraints(maxWidth = width))
+        val bodyPart = body.measure(Constraints.fixedWidth(width))
+        val top = badgePart.height / 2
+        val height = badgePart.height + bodyPart.height
+        val backgroundPart = background.measure(Constraints.fixed(width, height - top))
+        layout(width, height) {
+            backgroundPart.place(0, top)
+            badgePart.place((width - badgePart.width) / 2, 0)
+            bodyPart.place(0, badgePart.height)
+        }
+    }
+}
+
+/** Other groups name the mood in the category itself, or have none. */
+private val CategoryGroup.mood: String?
+    get() = when (this) {
+        CategoryGroup.INDICATIVO_START, CategoryGroup.INDICATIVO_FURTHER -> "Indicativo"
+        else -> null
+    }
+
+/** Always of the same width, so it says nothing about the solution. */
+@Composable
+private fun Gap() {
+    Box(Modifier.height(48.dp).width(160.dp), contentAlignment = Alignment.BottomCenter) {
+        Box(Modifier.padding(bottom = 8.dp).fillMaxWidth().height(2.dp).background(MaterialTheme.colorScheme.onSurface))
+    }
+}
+
+@Composable
+private fun Solution(answers: List<String>, modifier: Modifier = Modifier) {
+    Text(
+        text = spanish(answers.first()),
+        style = MaterialTheme.typography.headlineMedium,
+        color = MaterialTheme.colorScheme.primary,
+        textAlign = TextAlign.Center,
+        textDecoration = TextDecoration.Underline,
+        modifier = modifier.focusable(),
+    )
+    if (answers.size > 1) {
+        SpanishInPolish(R.string.practice_also_correct, answers.drop(1).joinToString(", "))
+    }
+}
+
+@Composable
+private fun SelfAssessment(onRate: (knewIt: Boolean) -> Unit) {
+    Text(stringResource(R.string.practice_judge), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+    SideBySide { itemModifier ->
+        RateButton("👎", stringResource(R.string.practice_again), LocalPalette.current.error, itemModifier) { onRate(false) }
+        RateButton("👍", stringResource(R.string.practice_knew), LocalPalette.current.success, itemModifier) { onRate(true) }
+    }
+}
+
+@Composable
+private fun RateButton(icon: String, label: String, color: Color, modifier: Modifier, onClick: () -> Unit) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier.heightIn(min = 56.dp),
+        shape = MaterialTheme.shapes.small,
+        border = BorderStroke(2.dp, color),
+    ) {
+        Text(icon, Modifier.padding(end = 8.dp).clearAndSetSemantics {})
+        Text(label, color = color)
+    }
+}
+
+@Composable
+private fun ColumnScope.AnswerField(
+    card: PracticeStep.Card,
+    field: TextFieldState,
+    blankAnswer: Boolean,
+    focus: FocusRequester,
+    actions: PracticeActions,
+) {
+    val blankMessage = stringResource(R.string.practice_blank)
+    OutlinedTextField(
+        state = field,
+        modifier = Modifier
+            .fillMaxWidth()
+            .focusRequester(focus)
+            .semantics { if (blankAnswer) error(blankMessage) },
+        textStyle = MaterialTheme.typography.titleLarge.copy(localeList = SpanishLocale),
+        labelPosition = TextFieldLabelPosition.Above(),
+        label = {
+            if (card.pronoun == null) {
+                Text(stringResource(R.string.practice_field))
+            } else {
+                SpanishInPolish(R.string.practice_field_without, card.pronoun)
+            }
+        },
+        isError = blankAnswer,
+        inputTransformation = InputTransformation.maxLength(PracticeViewModel.MAX_ANSWER_LENGTH),
+        keyboardOptions = KeyboardOptions(
+            capitalization = KeyboardCapitalization.None,
+            autoCorrectEnabled = false,
+            imeAction = ImeAction.Done,
+            hintLocales = SpanishLocale,
+        ),
+        onKeyboardAction = { actions.check(card.key) },
+        lineLimits = TextFieldLineLimits.SingleLine,
+    )
+    if (blankAnswer) {
+        Text(
+            text = blankMessage,
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.align(Alignment.Start).semantics { liveRegion = LiveRegionMode.Polite },
+        )
+    }
+    if (card.title.verb.pronominal == true) {
+        SpanishInPolish(R.string.practice_keep_reflexive, "me, te, se, nos, os")
+    }
+}
+
+/** Each key takes the full 48 dp for touch but looks smaller, so seven of them fit in one row on most phones. */
+@Composable
+private fun SpanishKeys(onInsert: (Char) -> Unit) {
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+        for (char in SPANISH_KEYS) {
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(role = Role.Button) { onInsert(char) }
+                    .padding(3.dp)
+                    .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(10.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(spanish(char.toString()), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+    }
+}
+
+@Composable
+private fun FeedbackText(feedback: Feedback) {
+    val palette = LocalPalette.current
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        when (feedback) {
+            is Feedback.Right -> if (feedback.helped) {
+                Verdict(R.string.result_helped, palette.help)
+            } else {
+                Verdict(R.string.result_right, palette.success)
+            }
+            is Feedback.Accent -> {
+                Verdict(R.string.result_accent, palette.error)
+                Text(spanish("${feedback.typed} → ${feedback.expected}"), textAlign = TextAlign.Center)
+            }
+            is Feedback.OtherForm -> {
+                Verdict(R.string.result_other_form, palette.error)
+                SpanishInPolish(R.string.result_typed, feedback.typed)
+                for (slot in feedback.matches) SpanishInPolish(R.string.result_matched, feedback.typed, slotLabel(slot))
+            }
+            is Feedback.Wrong -> {
+                Verdict(R.string.result_wrong, palette.error)
+                SpanishInPolish(R.string.result_typed, feedback.typed)
+                feedback.difference?.let { DifferenceText(it) }
+            }
+            Feedback.DontKnow -> Verdict(R.string.result_wrong, palette.error)
+        }
+    }
+}
+
+@Composable
+private fun DifferenceText(difference: AnswerDifference) {
+    val (typed, expected) = difference
+    when {
+        // A space on its own would be invisible in the sentence.
+        typed.isEmpty() && expected.isBlank() -> Text(stringResource(R.string.result_missing_space))
+        expected.isEmpty() && typed.isBlank() -> Text(stringResource(R.string.result_extra_space))
+        typed.isBlank() -> SpanishInPolish(R.string.result_missing, expected)
+        expected.isEmpty() -> SpanishInPolish(R.string.result_extra, typed)
+        expected.isBlank() -> SpanishInPolish(R.string.result_space_instead, typed)
+        else -> SpanishInPolish(R.string.result_replace, typed, expected)
+    }
+}
+
+@Composable
+private fun Verdict(text: Int, color: Color) {
+    Text(stringResource(text), style = MaterialTheme.typography.titleLarge, color = color, textAlign = TextAlign.Center)
+}
+
+/** Puts Spanish words into a Polish sentence and marks them as Spanish. */
+@Composable
+private fun SpanishInPolish(sentence: Int, vararg words: String) {
+    // Placeholders are first replaced by characters that no text contains, then by the words themselves.
+    val template = stringResource(sentence, *Array(words.size) { Char(PLACEHOLDER + it).toString() })
+    Text(
+        text = buildAnnotatedString {
+            for (char in template) {
+                val word = words.getOrNull(char.code - PLACEHOLDER)
+                if (word == null) {
+                    append(char)
+                } else {
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold, localeList = SpanishLocale)) { append(word) }
+                }
+            }
+        },
+        textAlign = TextAlign.Center,
+    )
+}
+
+/** Start of the Unicode private use area. */
+private const val PLACEHOLDER = 0xE000
+
+@Composable
+private fun FailureNotice(onRetry: () -> Unit) {
+    Text(
+        text = stringResource(R.string.practice_failed),
+        color = MaterialTheme.colorScheme.error,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Assertive },
+    )
+    SideButton(stringResource(R.string.practice_retry), onRetry)
+}
+
+@Composable
+private fun Hint(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        modifier = modifier,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+    )
+}

@@ -3,18 +3,27 @@ package io.github.maershal.spanigation.ui.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.AppInfo
+import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.PracticeOverview
+import io.github.maershal.spanigation.domain.learning.SessionRepository
+import io.github.maershal.spanigation.domain.learning.SessionRequest
+import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** [summary] is null until the library has been read, or when it cannot be read. */
@@ -23,24 +32,76 @@ data class HomeState(
     val deck: StarterDeckState = StarterDeckState.Preparing,
     val summary: LibrarySummary? = null,
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
+    val practice: PracticeInfo = PracticeInfo.Loading,
+    val command: CommandState = CommandState(),
 )
+
+sealed interface PracticeInfo {
+    data object Loading : PracticeInfo
+
+    data object Failed : PracticeInfo
+
+    data class Ready(val overview: PracticeOverview) : PracticeInfo
+}
+
+/** [openPractice] asks the screen to navigate once; [failed] means that the last command stored nothing. */
+data class CommandState(val openPractice: Boolean = false, val failed: Boolean = false)
 
 class HomeViewModel(
     appInfo: AppInfo,
     library: LibraryRepository,
     starterDeck: StateFlow<StarterDeckState>,
+    private val sessions: SessionRepository,
     private val settings: SettingsRepository,
 ) : ViewModel() {
     // A database that cannot be opened is reported through starterDeck and must not crash the screen.
     private val summary: Flow<LibrarySummary?> =
         library.summary.map<LibrarySummary, LibrarySummary?> { it }.catch { emit(null) }
 
+    private val practice: Flow<PracticeInfo> =
+        sessions.overview(ItemKind.FORM).map<PracticeOverview, PracticeInfo> { PracticeInfo.Ready(it) }
+            .catch { emit(PracticeInfo.Failed) }
+
+    private val command = MutableStateFlow(CommandState())
+    private var busy = false
+
     val state: StateFlow<HomeState> =
-        combine(starterDeck, summary, settings.settings) { deck, summary, settings ->
-            HomeState(appInfo, deck, summary, settings.theme)
+        combine(starterDeck, summary, settings.settings, practice, command) { deck, summary, settings, practice, command ->
+            HomeState(appInfo, deck, summary, settings.theme, practice, command)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState(appInfo))
 
     fun setTheme(theme: ThemeChoice) {
         viewModelScope.launch { settings.setTheme(theme) }
+    }
+
+    /** Opens the stored round; a second tap finds the round planned by the first one. */
+    fun start(correctionsOnly: Boolean) = execute {
+        val method = settings.settings.first().answerMethod
+        val request = SessionRequest(ItemKind.FORM, correctionsOnly = correctionsOnly, answerMethod = method)
+        sessions.start(request) !is StartResult.NothingToAsk
+    }
+
+    fun endRound(sessionId: String) = execute {
+        sessions.close(sessionId)
+        false
+    }
+
+    fun practiceOpened() = command.update { it.copy(openPractice = false) }
+
+    /** [action] returns whether the practice screen should open. */
+    private fun execute(action: suspend () -> Boolean) {
+        if (busy) return
+        busy = true
+        viewModelScope.launch {
+            command.value = try {
+                CommandState(openPractice = action())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                CommandState(failed = true)
+            } finally {
+                busy = false
+            }
+        }
     }
 }

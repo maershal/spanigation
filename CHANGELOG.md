@@ -14,3 +14,5 @@
 - Ekran startowy pokazuje zawartość biblioteki i pozwala wybrać motyw.
 - Ocenianie odpowiedzi z rozpoznaniem braku akcentu i innej formy oraz terminy powtórek 1–120 dni (jeszcze bez ekranu).
 - Układanie rund do 10 pytań: powtórki według terminu, różne czasowniki, wyrównane osoby, zapis i wznawianie bez ponownego losowania (jeszcze bez ekranu).
+- Ekran „Dzisiaj”: rozpoczęcie, wznowienie i zakończenie rundy oraz powtórka błędów.
+- Ekran „Ćwicz”: karty w myślach i wpisywane, hiszpańskie znaki, wskazanie różnicy w odpowiedzi, podsumowanie. Przerwana runda wraca razem z wpisywanym tekstem.

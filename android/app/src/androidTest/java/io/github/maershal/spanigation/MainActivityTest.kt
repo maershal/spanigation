@@ -1,14 +1,18 @@
 package io.github.maershal.spanigation
 
+import android.database.DatabaseUtils
+import android.database.sqlite.SQLiteDatabase
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -21,7 +25,7 @@ class MainActivityTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun startScreenShowsTrialBuildAndSpanishCharacters() {
+    fun startScreenShowsPracticeAndTrialBuild() {
         assertStartScreen()
     }
 
@@ -48,6 +52,57 @@ class MainActivityTest {
         choose("Jak w systemie")
     }
 
+    /** Acceptance test of stage 06 in the installed app, with its own database and navigation. */
+    @Test
+    fun wholeRoundGivesTenAttemptsAndSurvivesRecreation() {
+        startRound()
+        val before = storedAttempts()
+        for (number in 1..10) {
+            waitFor("Karta $number z 10")
+            tap("Stuknij, aby pokazać odpowiedź")
+            waitFor("Umiem")
+            if (number == 4) {
+                composeRule.activityRule.scenario.recreate()
+                waitFor("Karta 4 z 10")
+                waitFor("Oceniono: 3")
+                assertEquals(before + 3, storedAttempts())
+            }
+            if (number == 7) {
+                composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+                tap("Wznów · karta 7/10")
+            }
+            tap(if (number == 5) "Powtórz" else "Umiem")
+        }
+        waitFor("Samodzielnie poprawne: 9 z 10")
+        assertEquals(before + 10, storedAttempts())
+        tap("Zakończ")
+        waitFor("Dzisiaj")
+        waitFor("Powtórz błędy · 1 forma")
+    }
+
+    private fun startRound() {
+        waitFor("Zestaw")
+        if (composeRule.onAllNodesWithText("Zakończ rundę").fetchSemanticsNodes().isNotEmpty()) tap("Zakończ rundę")
+        tap("Ćwicz")
+        // The app remembers the answer method of earlier rounds. The chosen one has a tick in its name.
+        waitFor("Karta 1 z 10")
+        if (composeRule.onAllNodesWithText("W myślach").fetchSemanticsNodes().isNotEmpty()) tap("W myślach")
+    }
+
+    private fun tap(text: String) {
+        waitFor(text)
+        // Longer than a double tap, which the app ignores on purpose.
+        Thread.sleep(350)
+        composeRule.onNodeWithText(text).performScrollTo().performClick()
+    }
+
+    private fun storedAttempts(): Long {
+        val file = composeRule.activity.getDatabasePath(SpanigationDatabase.FILE_NAME).path
+        return SQLiteDatabase.openDatabase(file, null, SQLiteDatabase.OPEN_READWRITE).use {
+            DatabaseUtils.longForQuery(it, "SELECT COUNT(*) FROM attempts", null)
+        }
+    }
+
     @Test
     fun debugBuildHasSeparateApplicationId() {
         assertEquals("io.github.maershal.spanigation.debug", composeRule.activity.packageName)
@@ -64,7 +119,7 @@ class MainActivityTest {
     private fun assertStartScreen() {
         val versionText = composeRule.activity.getString(R.string.home_version, BuildConfig.VERSION_NAME)
         waitFor(versionText)
-        for (text in listOf("Trener hiszpańskiego", "Wersja próbna", versionText, "á é í ó ú ü ñ ¿ ¡")) {
+        for (text in listOf("Dzisiaj", "Zestaw", "Wersja próbna", versionText)) {
             composeRule.onNodeWithText(text).performScrollTo().assertIsDisplayed()
         }
     }

@@ -1,9 +1,10 @@
-<resources>
+<!-- PluralsCandidate: Polish plurals are picked in code, because <plurals> would follow the language of the phone. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">
     <string name="app_name">Spanigation</string>
-    <string name="home_title">Trener hiszpańskiego</string>
+    <string name="home_title">Dzisiaj</string>
     <string name="home_trial_title">Wersja próbna</string>
     <string name="home_build_title">O aplikacji</string>
-    <string name="home_status_body">Ćwiczeń jeszcze tu nie ma, pojawią się w kolejnych etapach. Aplikacja działa bez internetu i konta.</string>
+    <string name="home_status_body">Aplikacja działa bez internetu i konta.</string>
     <string name="home_version">Wersja %1$s</string>
     <string name="library_title">Biblioteka</string>
     <string name="library_preparing">Przygotowuję talię startową…</string>
@@ -15,6 +16,78 @@
     <string name="theme_system">Jak w systemie</string>
     <string name="theme_light">Jasny</string>
     <string name="theme_dark">Ciemny</string>
-    <string name="home_characters_title">Hiszpańskie znaki</string>
-    <string name="home_characters_sample" translatable="false">á é í ó ú ü ñ ¿ ¡</string>
+
+    <string name="today_set_title">Zestaw</string>
+    <string name="today_mixed">Różne czasowniki i osoby</string>
+    <string name="today_start">Ćwicz</string>
+    <string name="today_start_short">Ćwicz %1$d</string>
+    <string name="today_resume">Wznów · karta %1$d/%2$d</string>
+    <string name="today_end_round">Zakończ rundę</string>
+    <string name="today_end_round_hint">Oceny z tej rundy pozostaną zapisane.</string>
+    <string name="today_all_done">Na dziś wszystko. Najbliższa powtórka: %1$s.</string>
+    <string name="today_nothing">Brak materiałów do ćwiczeń.</string>
+    <string name="today_read_failed">Nie udało się odczytać postępów. Zamknij aplikację i otwórz ją ponownie.</string>
+    <string name="today_save_failed">Nie udało się zapisać. Spróbuj ponownie.</string>
+    <string name="cards_one">%1$d karta</string>
+    <string name="cards_few">%1$d karty</string>
+    <string name="cards_many">%1$d kart</string>
+
+    <string name="repeat_mistakes_one">Powtórz błędy · %1$d forma</string>
+    <string name="repeat_mistakes_few">Powtórz błędy · %1$d formy</string>
+    <string name="repeat_mistakes_many">Powtórz błędy · %1$d form</string>
+    <string name="no_mistakes">Brak błędów do powtórki</string>
+
+    <string name="practice_title">Ćwicz</string>
+    <string name="practice_back">Wróć do ekranu Dzisiaj</string>
+    <string name="practice_position">Karta %1$d z %2$d</string>
+    <string name="practice_graded">Oceniono: %1$d</string>
+    <string name="practice_in_mind">W myślach</string>
+    <string name="practice_typed">Wpisuję</string>
+    <string name="practice_selected" translatable="false">✓ %1$s</string>
+    <string name="practice_reveal">Stuknij, aby pokazać odpowiedź</string>
+    <string name="practice_reveal_hint">Najpierw odpowiedz w myślach lub na głos.</string>
+    <string name="practice_judge">Czy Twoja odpowiedź była poprawna?</string>
+    <string name="practice_again">Powtórz</string>
+    <string name="practice_knew">Umiem</string>
+    <string name="practice_also_correct">Poprawne też: %1$s</string>
+    <string name="practice_field">Wpisz formę</string>
+    <string name="practice_field_without">Wpisz formę bez %1$s</string>
+    <string name="practice_keep_reflexive">Zachowaj %1$s, jeśli należą do odpowiedzi.</string>
+    <string name="practice_blank">Wpisz formę albo wybierz „Nie wiem”.</string>
+    <string name="practice_check">Sprawdź</string>
+    <string name="practice_dont_know">Nie wiem</string>
+    <string name="practice_next">Dalej</string>
+    <string name="practice_to_summary">Podsumowanie</string>
+    <string name="practice_mixed">Mieszane czasowniki i osoby</string>
+    <string name="practice_corrections">Powtórka trudnych form</string>
+    <string name="practice_failed">Nie udało się zapisać lub wczytać danych. Ponowienie nie naliczy oceny drugi raz.</string>
+    <string name="practice_retry">Spróbuj ponownie</string>
+
+    <string name="result_right">Dobrze!</string>
+    <string name="result_helped">Poprawnie z pomocą. Wróci do powtórki.</string>
+    <string name="result_accent">Sprawdź akcent</string>
+    <string name="result_other_form">Inna forma. Wróci do powtórki.</string>
+    <string name="result_wrong">Do powtórki</string>
+    <string name="result_typed">Twoja odpowiedź: %1$s</string>
+    <string name="result_replace">Zamiast %1$s powinno być %2$s.</string>
+    <string name="result_missing">Brakuje: %1$s.</string>
+    <string name="result_missing_space">Brakuje spacji.</string>
+    <string name="result_space_instead">Zamiast %1$s powinna być spacja.</string>
+    <string name="result_extra_space">Zbędna spacja.</string>
+    <string name="result_extra">Zbędne: %1$s.</string>
+    <string name="result_matched">%1$s to: %2$s.</string>
+
+    <string name="summary_title">Koniec sesji</string>
+    <string name="summary_score">Samodzielnie poprawne: %1$d z %2$d</string>
+    <string name="summary_no_answers">Jeszcze bez odpowiedzi</string>
+    <string name="summary_self_assessed">Samoocena</string>
+    <string name="summary_typed">Odpowiedzi wpisane</string>
+    <string name="summary_quiz">Quizy</string>
+    <string name="summary_ratio">%1$d z %2$d</string>
+    <string name="summary_helped">Z pomocą</string>
+    <string name="summary_accents">Błędy akcentu</string>
+    <string name="summary_skipped">Pominięte bez oceny</string>
+    <string name="summary_to_repeat">Do powtórki</string>
+    <string name="summary_new_round">Nowa runda</string>
+    <string name="summary_finish">Zakończ</string>
 </resources>

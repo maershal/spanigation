@@ -31,10 +31,12 @@ import kotlinx.coroutines.launch
 /** The single place where dependencies are created and wired by hand. Create it once per process. */
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
-    private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val database = SpanigationDatabase.open(appContext)
     private val packReader: ContentPackReader = JsonContentPackReader()
     private val starterDeckState = MutableStateFlow<StarterDeckState>(StarterDeckState.Preparing)
+
+    /** For writes that must finish even when the screen that asked for them is gone. */
+    val storageScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     val appInfo: AppInfo = readBuildAppInfo()
     val library: LibraryRepository = RoomLibraryRepository(database)
@@ -42,7 +44,7 @@ class AppContainer(context: Context) {
     val sessions: SessionRepository =
         RoomSessionRepository(database, library, Clock.systemUTC(), ZoneId::systemDefault, Random.Default::nextLong)
     val settings: SettingsRepository = DataStoreSettingsRepository(
-        DataStoreSettingsRepository.createStore(ioScope) { appContext.preferencesDataStoreFile("settings") },
+        DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("settings") },
     )
     val starterDeck: StateFlow<StarterDeckState> = starterDeckState
 
@@ -50,7 +52,7 @@ class AppContainer(context: Context) {
         val loader = StarterDeckLoader(database, packReader, Clock.systemUTC()) {
             appContext.assets.open(StarterDeckLoader.ASSET_PATH)
         }
-        ioScope.launch {
+        storageScope.launch {
             starterDeckState.value = loader.load(
                 starterDeckTrust(StarterDeckLoader.LANGUAGE_APPROVED, appInfo.isTrialBuild),
             )

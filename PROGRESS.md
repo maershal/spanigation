@@ -1,30 +1,43 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-20. **Etapy 01–04 ukończone, etap 05 gotowy do odbioru, etap 06 nierozpoczęty.**
+Ostatnia aktualizacja: 2026-12-20. **Etapy 01–04 ukończone, etapy 05 i 06 gotowe do odbioru, etap 07 nierozpoczęty.**
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
-- Ekran startowy pokazuje te liczby i wybór motywu, który jest zapamiętywany.
+- Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki i wybór motywu.
+- Ekran „Ćwicz” prowadzi rundę do 10 kart: w myślach z oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Kończy ją podsumowanie.
+- Każda odpowiedź i wpisywany tekst są od razu w bazie, więc przerwana runda wraca w to samo miejsce.
 - Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Walencja i Madryt nie są wczytywane.
-- Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 10 pytań, zapisać ją i wznowić. Nie ma jeszcze ekranu ćwiczeń, więc w aplikacji tego nie widać.
+- Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 10 pytań, zapisać ją i wznowić.
 
-Nie ma jeszcze przeglądania słownika na ekranie, ekranu ćwiczeń ani importu. Preferowana metoda odpowiedzi jest zapisywana w kodzie, bez przełącznika na ekranie.
+Nie ma jeszcze książki, wymowy, przeglądania słownika, wyboru zestawu, quizów ani importu.
 
-## Kontrakt dla etapu 06
+## Kontrakt dla etapu 07
 
-`SessionRepository` (`domain/learning`, w `AppContainer` jako `sessions`):
-- `start(prośba)` planuje i zapisuje całą rundę, zanim ją zwróci. Inne wyniki: `AlreadyOpen` (niedokończona runda tego rodzaju, nic nie wylosowano) i `NothingToAsk` z najbliższym terminem albo bez niego. Przy krótkiej puli runda ma mniej niż 10 pytań.
-- `resume(rodzaj)` zwraca otwartą rundę bez losowania. Wywołuj je przed pokazaniem **każdego** pytania: pomija bez oceny bieżące pytanie, które wycofano lub któremu zmieniono klucz. `current == null` oznacza podsumowanie.
-- `setAnswerMethod(...)` zmienia sposób odpowiedzi dla bieżącego i dalszych pytań, tylko przed odkryciem lub sprawdzeniem.
-- `close(id)` kończy rundę bez oceniania reszty. Zamknij ją po podsumowaniu oraz przed rozpoczęciem rundy z innymi filtrami.
-- „Powtórz błędy” to `start` z `correctionsOnly = true` i filtrem poprzedniej rundy (`session.filter`).
+- Karta i pytania: `ui/practice`. `PracticeViewModel` po każdym poleceniu zapisuje je w bazie i czyta rundę od nowa, więc ekran zawsze pokazuje stan z bazy. Nowe polecenia dodawaj przez `command { … }`.
+- Przed odkryciem lub sprawdzeniem `CardStage` nie zawiera rozwiązania. Zachowaj to, bo inaczej trafi do drzewa dostępności.
+- `PracticeStep.Card.key` wskazuje wystąpienie, a identyfikator formy do książki jest w `SessionQuestion.item`.
+- Baza ma już miejsce na pomoc (`helped`), a wynik i podsumowanie ją uwzględniają. Brakuje polecenia, które ją zapisuje: dodaj je razem z książką, bo w etapie 06 nic nie udziela pomocy.
+- Przyciski „Książka” i „Posłuchaj” z rozdziału C czekają na działającą książkę i wymowę.
+- `SessionRepository`: `overview` (ekran Dzisiaj), `start`, `resume`, `reveal`, `saveDraft`, `advance`, `attempts`, `setAnswerMethod`, `close`. „Powtórz błędy” to `start` z `correctionsOnly = true`.
 
-`ReviewRepository` (`reviews`):
-- 👍/👎 wymaga fazy `REVEALED` i metody `IN_MIND`; wpis i „Nie wiem” wymagają `QUESTION` i `TYPED`.
-- 👍/👎 od razu przesuwa pytanie. Po wpisie zostaje ono w fazie `CHECKED`, a przesuwa je dopiero „Dalej”.
-- `grade`, `voidAttempt`, `rebuildStates` i `ReviewSchedule.status` działają jak w etapie 04.
+## Sprawdzone w etapie 06
 
-Etap 06 musi dodać zapis odkrycia, pomocy, szkicu wpisu i „Dalej”.
+Emulator API 37, tryb samolotowy, wersja próbna.
+
+| Próba | Wynik |
+|---|---|
+| Odbiór ręczny: 10 kart na przemian w myślach i wpisywanych | Dokładnie 10 prób w bazie, liczone po każdej karcie |
+| Podwójne stuknięcie „Umiem” | Jedna próba, następna karta nieodkryta |
+| Zabicie procesu na karcie 5 z wpisanym „habl” | Wraca karta 5, ocenione 4, tekst zachowany |
+| Puste pole, klawisz ñ, Enter, „Nie wiem” | Puste nie ocenia; reszta działa |
+| „Powtórz błędy” po rundzie z 7 błędami | Runda z 7 kart |
+| Rozwiązanie w drzewie dostępności przed odkryciem | Brak (test i `uiautomator`) |
+| 320 dp, tekst 200%, otwarta klawiatura | Pole, znaki i „Sprawdź” osiągalne po przewinięciu |
+| Zwykły ekran 1080 × 2400, otwarta klawiatura | „Sprawdź” widoczne w całości bez przewijania |
+| Jasny i ciemny motyw | Obejrzane na zrzutach |
+| Wszystkie testy razem | 94 lokalne, 70 na emulatorze |
+| Lint, `INTERNET`, kompilacja release | 0 błędów, brak uprawnienia, powodzenie |
 
 ## Sprawdzone w etapie 05
 

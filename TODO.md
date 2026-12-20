@@ -17,10 +17,13 @@
 - [ ] Ponowna kontrola objaśnień i zdań już będących w bibliotece, gdy paczka zmienia ich hasło lub formę.
 - [ ] Zmierzyć odczyt paczki bliskiej 5 MiB na telefonie.
 
-## Przed etapem 06
-- [ ] Karta w nowym układzie: rozdział C „Ćwicz”, decyzja 38.
+## Po etapie 06
+- [x] Karta w nowym układzie: rozdział C „Ćwicz”, decyzja 38.
+- [ ] Decyzja właściciela: przy wpisie będącym inną formą rozdział C podaje polski sens (*hablo* „mówię”, *habló* „mówił/mówiła”). Dane nie mają znaczeń poszczególnych form, więc ekran podaje osobę i czas.
+- [ ] Decyzja właściciela: plakietka pokazuje pełną nazwę z rejestru, „Pretérito perfecto simple (indefinido)”, a przykłady w rozdziale C krótszą, „Pretérito indefinido”.
 
 ## Przed etapem 07
+- [ ] Dodać „Książka” i „Posłuchaj” na karcie oraz zapis pomocy.
 - [ ] Sprawdzić, czy telefon właściciela ma głos es-ES działający offline.
 - [ ] Właściciel ocenia na telefonie książkę na jednym ekranie (decyzja 39).
 
@@ -28,7 +31,7 @@
 - [ ] Tabela wyłączeń z ćwiczeń i pierwsza prawdziwa migracja bazy (decyzja 41). Wcześniej nie pokazywać przełącznika.
 
 ## Prompty
-- [ ] Prompt 06. Prompt 05 nie jest zapisany w `docs/prompty/`; był tylko w rozmowie.
+- [ ] Prompt 07. Prompty 05 i 06 nie są zapisane w `docs/prompty/`; były tylko w rozmowie.
 
 ## Przed quizami (etap 09)
 - [ ] Zdanie nie mówi, którego zaimka dotyczy, np. *ellos* czy *ustedes*. Filtr samego *ustedes* pomija więc zdania w 3. osobie. Ustalić, jak to oznaczać.
