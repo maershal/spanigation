@@ -1,0 +1,284 @@
+package io.github.maershal.spanigation.db
+
+import android.database.sqlite.SQLiteException
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.data.learning.RoomReviewRepository
+import io.github.maershal.spanigation.domain.learning.Answer
+import io.github.maershal.spanigation.domain.learning.AnswerSource
+import io.github.maershal.spanigation.domain.learning.Grade
+import io.github.maershal.spanigation.domain.learning.GradingResult
+import io.github.maershal.spanigation.domain.learning.ItemKey
+import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.Mistake
+import io.github.maershal.spanigation.domain.learning.OccurrenceKey
+import io.github.maershal.spanigation.domain.learning.RefusalReason
+import io.github.maershal.spanigation.domain.learning.ReviewState
+import java.time.Clock
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZoneOffset
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** Grading against a real database file. The rules themselves are covered by JVM tests of the domain. */
+@RunWith(AndroidJUnit4::class)
+class ReviewRepositoryTest {
+    @get:Rule
+    val db = TestDatabase()
+
+    private var now: Instant = Instant.parse("2027-03-26T11:00:00Z")
+    private var zone: ZoneId = ZoneId.of("Europe/Madrid")
+    private var sessions = 0
+
+    private val reviews get() = RoomReviewRepository(
+        db.database,
+        object : Clock() {
+            override fun instant() = now
+            override fun getZone(): ZoneId = ZoneOffset.UTC
+            override fun withZone(zone: ZoneId) = this
+        },
+    ) { zone }
+
+    private val form = ItemKey(ItemKind.FORM, "ser.pret.1sg")
+    private val knewIt = Answer.SelfAssessed(knewIt = true)
+    private val forgot = Answer.SelfAssessed(knewIt = false)
+
+    @Before
+    fun addContent() {
+        runBlocking { db.import(MIXED_PACK) }
+    }
+
+    @Test
+    fun simulationFromTheSpecificationSurvivesRestarts() = runBlocking {
+        suspend fun answer(date: String, answer: Answer, helped: Boolean = false): ReviewState? {
+            now = Instant.parse("${date}T11:00:00Z")
+            val result = reviews.grade(question(typed = answer is Answer.Typed, helped = helped), answer)
+            db.reopen()
+            assertEquals((result as GradingResult.Recorded).state, reviews.state(form))
+            return result.state
+        }
+
+        assertEquals(state(0, "2027-03-26", 1), answer("2027-03-26", forgot))
+        assertEquals(state(1, "2027-03-27", 2), answer("2027-03-26", Answer.Typed("fui")))
+        assertEquals(state(2, "2027-03-30", 3), answer("2027-03-27", knewIt))
+        assertEquals(state(3, "2027-04-07", 4), answer("2027-03-31", Answer.Typed("fui")))
+        assertEquals(state(0, "2027-04-07", 5), answer("2027-04-07", knewIt, helped = true))
+        assertEquals(state(1, "2027-04-09", 6), answer("2027-04-08", Answer.Typed("fui")))
+
+        val before = db.dump()
+        reviews.rebuildStates()
+        assertEquals("Replaying history must give the same schedule", before, db.dump())
+    }
+
+    @Test
+    fun repeatedCommandHasExactlyOneEffect() = runBlocking {
+        val first = question()
+        addOccurrence(first.sessionId, position = 1, itemId = "ir.pret.1sg", phase = "REVEALED")
+        val recorded = reviews.grade(first, knewIt) as GradingResult.Recorded
+        assertEquals(1, currentPosition(first))
+        val before = db.dump()
+
+        assertEquals(GradingResult.AlreadyRecorded(recorded.attempt, recorded.state), reviews.grade(first, knewIt))
+        // Not even a different answer may replace the grade, also after a restart.
+        db.reopen()
+        assertEquals(GradingResult.AlreadyRecorded(recorded.attempt, recorded.state), reviews.grade(first, forgot))
+        assertEquals("The next question must stay untouched", before, db.dump())
+    }
+
+    @Test
+    fun simultaneousCommandsHaveExactlyOneEffect() = runBlocking {
+        val question = question(typed = true)
+        val repository = reviews
+        val results = List(8) { async(Dispatchers.IO) { repository.grade(question, Answer.Typed("fui")) } }.awaitAll()
+
+        assertEquals(1, results.count { it is GradingResult.Recorded })
+        assertEquals(7, results.count { it is GradingResult.AlreadyRecorded })
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts"))
+        assertEquals(state(1, "2027-03-27", 1), reviews.state(form))
+    }
+
+    @Test
+    fun checkedTextStaysUntilTheUserGoesOn() = runBlocking {
+        val question = question(typed = true, helped = true)
+        val attempt = (reviews.grade(question, Answer.Typed(" FUÍ ")) as GradingResult.Recorded).attempt
+        assertEquals(Grade.Miss(Mistake.ACCENT), attempt.grade)
+        assertEquals(AnswerSource.TYPED, attempt.source)
+        assertTrue("A mistake with help keeps both facts", attempt.helped)
+        assertEquals(0, currentPosition(question))
+        assertEquals(1, db.long("SELECT COUNT(*) FROM session_occurrences WHERE phase = 'CHECKED' AND draftText = ' FUÍ ' AND draftVersion = 1"))
+    }
+
+    @Test
+    fun otherFormsComeFromTheLibrary() = runBlocking {
+        suspend fun grade(itemId: String, answers: String, text: String) =
+            (reviews.grade(question(itemId = itemId, answers = answers, typed = true), Answer.Typed(text)) as GradingResult.Recorded)
+                .attempt.grade
+
+        assertEquals(Grade.Miss(Mistake.OTHER_FORM), grade("ser.pret.1sg", """["fui"]""", "fuese"))
+        assertEquals(Grade.Miss(Mistake.OTHER), grade("ser.pret.1sg", """["fui"]""", "iba"))
+        assertEquals(Grade.Hit, grade("ser.subj.impf.1sg", """["fuera","fuese"]""", "fuese"))
+        assertEquals(Grade.Miss(Mistake.ACCENT), grade("levantarse.pres.2pl", """["os levantáis"]""", "os levantais"))
+    }
+
+    @Test
+    fun quizAndPracticeHaveSeparateSchedules() = runBlocking {
+        val quiz = question(itemId = "mixed-01.01", itemKind = "EXERCISE", sessionKind = "QUIZ", typed = true)
+        val result = reviews.grade(quiz, Answer.Typed("iba")) as GradingResult.Recorded
+        // "iba" is the alternative form, not accepted because the round froze only the target's answers.
+        assertEquals(Grade.Miss(Mistake.OTHER_FORM), result.attempt.grade)
+        assertEquals(AnswerSource.QUIZ, result.attempt.source)
+        assertEquals(state(0, "2027-03-26", 1), reviews.state(ItemKey(ItemKind.EXERCISE, "mixed-01.01")))
+        assertNull(reviews.state(ItemKey(ItemKind.FORM, "ir.pret.1sg")))
+        assertEquals(1, db.long("SELECT COUNT(*) FROM review_states"))
+    }
+
+    @Test
+    fun placementTestDoesNotTouchTheSchedule() = runBlocking {
+        reviews.grade(question(), knewIt)
+        val test = question(sessionKind = "PLACEMENT_TEST", typed = true)
+        val result = reviews.grade(test, Answer.DontKnow) as GradingResult.Recorded
+        assertNull(result.state)
+        assertEquals(GradingResult.AlreadyRecorded(result.attempt, null), reviews.grade(test, Answer.DontKnow))
+        assertEquals(state(1, "2027-03-27", 1), reviews.state(form))
+
+        reviews.rebuildStates()
+        assertEquals(state(1, "2027-03-27", 1), reviews.state(form))
+    }
+
+    @Test
+    fun voidingKeepsHistoryAndRestoresTheSchedule() = runBlocking {
+        reviews.grade(question(), knewIt)
+        now = Instant.parse("2027-03-27T11:00:00Z")
+        reviews.grade(question(), forgot)
+        now = Instant.parse("2027-03-28T11:00:00Z")
+        val last = question()
+        reviews.grade(last, knewIt)
+        assertEquals(state(1, "2027-03-29", 3), reviews.state(form))
+
+        // Without the mistake in the middle, the remaining attempts are hits on 26 and 28 March.
+        assertTrue(reviews.voidAttempt(2))
+        assertEquals(state(2, "2027-03-31", 3), reviews.state(form))
+        assertFalse("A second request changes nothing", reviews.voidAttempt(2))
+        assertTrue(reviews.voidAttempt(3))
+        assertEquals(state(1, "2027-03-27", 1), reviews.state(form))
+        assertTrue(reviews.voidAttempt(1))
+        assertNull("The item is new again", reviews.state(form))
+        assertFalse(reviews.voidAttempt(99))
+
+        assertEquals(3, db.long("SELECT COUNT(*) FROM attempts WHERE voidedAt IS NOT NULL"))
+        val repeated = reviews.grade(last, knewIt) as GradingResult.AlreadyRecorded
+        assertTrue("A voided question cannot be graded again", repeated.attempt.isVoided)
+
+        reviews.grade(question(), knewIt)
+        assertEquals("Numbers are never reused", state(1, "2027-03-29", 4), reviews.state(form))
+    }
+
+    @Test
+    fun failedWriteLeavesNoTrace() {
+        val question = question(typed = true)
+        db.execute("CREATE TRIGGER fail_state BEFORE INSERT ON review_states BEGIN SELECT RAISE(ABORT, 'test'); END")
+        val before = db.dump()
+        assertThrows(SQLiteException::class.java) { runBlocking { reviews.grade(question, Answer.Typed("fui")) } }
+        assertEquals(before, db.dump())
+
+        db.execute("DROP TRIGGER fail_state")
+        assertTrue(runBlocking { reviews.grade(question, Answer.Typed("fui")) } is GradingResult.Recorded)
+    }
+
+    @Test
+    fun commandsThatDoNotFitAreRefused() = runBlocking {
+        val hidden = question(phase = "QUESTION")
+        addOccurrence(hidden.sessionId, position = 1, itemId = "ir.pret.1sg", phase = "REVEALED")
+        suspend fun refused(reason: RefusalReason, occurrence: OccurrenceKey, answer: Answer) {
+            val before = db.dump()
+            assertEquals(GradingResult.Refused(reason), reviews.grade(occurrence, answer))
+            assertEquals(before, db.dump())
+        }
+        refused(RefusalReason.WRONG_PHASE, hidden, knewIt)
+        refused(RefusalReason.WRONG_PHASE, hidden, Answer.Typed("fui"))
+        refused(RefusalReason.NOT_CURRENT, hidden.copy(position = 1), knewIt)
+        refused(RefusalReason.UNKNOWN_QUESTION, hidden.copy(position = 7), knewIt)
+        refused(RefusalReason.UNKNOWN_QUESTION, OccurrenceKey("none", 0), knewIt)
+        refused(RefusalReason.BLANK_ANSWER, question(typed = true), Answer.Typed("  "))
+
+        val closed = question()
+        closeSessions()
+        refused(RefusalReason.SESSION_CLOSED, closed, knewIt)
+    }
+
+    @Test
+    fun dayIsTheLocalDateInTheCurrentZone() = runBlocking {
+        now = Instant.parse("2026-12-31T23:30:00Z")
+        val inMadrid = (reviews.grade(question(), knewIt) as GradingResult.Recorded)
+        assertEquals(LocalDate.parse("2027-01-01"), inMadrid.attempt.day)
+        assertEquals(state(1, "2027-01-02", 1), inMadrid.state)
+
+        zone = ZoneId.of("America/New_York")
+        val inNewYork = (reviews.grade(question(), knewIt) as GradingResult.Recorded)
+        assertEquals(LocalDate.parse("2026-12-31"), inNewYork.attempt.day)
+        assertEquals("America/New_York", inNewYork.attempt.zone.id)
+        assertEquals("Early in the new zone, so the date stays", state(1, "2027-01-02", 2), inNewYork.state)
+    }
+
+    private fun state(step: Int, due: String, lastSeq: Long) = ReviewState(step, LocalDate.parse(due), lastSeq)
+
+    private fun currentPosition(question: OccurrenceKey) =
+        db.long("SELECT currentPosition FROM sessions WHERE id = '${question.sessionId}'").toInt()
+
+    private fun closeSessions() = db.execute("UPDATE sessions SET openKind = NULL, endedAt = 1")
+
+    /** Opens a new round with one question, closing the previous one. Planning rounds is a later stage. */
+    private fun question(
+        itemId: String = form.id,
+        itemKind: String = "FORM",
+        sessionKind: String = "PRACTICE",
+        answers: String = """["fui"]""",
+        typed: Boolean = false,
+        helped: Boolean = false,
+        phase: String = if (typed) "QUESTION" else "REVEALED",
+    ): OccurrenceKey {
+        closeSessions()
+        val id = "s${++sessions}"
+        db.execute(
+            """
+            INSERT INTO sessions(id, kind, openKind, correctionsOnly, filters, seed, plannerVersion, answerMethod,
+                currentPosition, startedAt, endedAt)
+            VALUES ('$id', '$sessionKind', '$sessionKind', 0, '{}', 7, 1, '${method(typed)}', 0, 0, NULL)
+            """,
+        )
+        addOccurrence(id, 0, itemId, phase, itemKind, answers, typed, helped)
+        return OccurrenceKey(id, 0)
+    }
+
+    private fun addOccurrence(
+        sessionId: String,
+        position: Int,
+        itemId: String,
+        phase: String,
+        itemKind: String = "FORM",
+        answers: String = """["fui"]""",
+        typed: Boolean = false,
+        helped: Boolean = false,
+    ) = db.execute(
+        """
+        INSERT INTO session_occurrences(sessionId, position, kind, itemId, contentRevision, answerSnapshot, phase,
+            answerMethod, helped, draftText, draftCursor, draftVersion)
+        VALUES ('$sessionId', $position, '$itemKind', '$itemId', 1, '$answers', '$phase', '${method(typed)}',
+            ${if (helped) 1 else 0}, '', 0, 0)
+        """,
+    )
+
+    private fun method(typed: Boolean) = if (typed) "TYPED" else "IN_MIND"
+}

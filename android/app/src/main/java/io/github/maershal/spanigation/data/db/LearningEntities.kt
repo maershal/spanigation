@@ -4,13 +4,11 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 
 // Learning history. `itemId` is a stable form or exercise ID, not a foreign key: which table it
 // belongs to depends on the kind, and changes of content must never touch results.
-
-/** Which queue an item belongs to. A form and an exercise never share progress. */
-enum class ItemKind { FORM, EXERCISE }
 
 enum class SessionKind { PRACTICE, QUIZ, PLACEMENT_TEST }
 
@@ -115,7 +113,7 @@ data class AttemptEntity(
     val localDay: Long,
     val gradingVersion: Int,
     val scheduleVersion: Int,
-    // State before this attempt, restored when the attempt is voided. All null for a new item.
+    // State before this attempt as it was then, kept for inspection. Voiding replays valid attempts instead.
     val previousStep: Int?,
     val previousDueDay: Long?,
     val previousSeq: Long?,
