@@ -1,9 +1,11 @@
 package io.github.maershal.spanigation.domain.learning
 
 import io.github.maershal.spanigation.domain.content.Level
+import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.LocalDate
+import kotlinx.coroutines.flow.Flow
 
 /** [levels] and [topics] matter only for exercises; an empty set means no restriction. */
 data class SessionFilter(
@@ -26,6 +28,9 @@ data class SessionRequest(
  */
 enum class OccurrencePhase { QUESTION, REVEALED, CHECKED, DONE, SKIPPED }
 
+/** An unfinished typed answer. Of two saves the one with the higher [version] wins, whichever comes first. */
+data class Draft(val text: String = "", val cursor: Int = 0, val version: Long = 0)
+
 /** A question exactly as it was planned. [answers] are the accepted answers frozen with the plan. */
 data class SessionQuestion(
     val key: OccurrenceKey,
@@ -37,6 +42,8 @@ data class SessionQuestion(
     val phase: OccurrencePhase,
     val answerMethod: AnswerMethod,
     val helped: Boolean,
+    /** After grading it holds the graded text. */
+    val draft: Draft = Draft(),
 )
 
 data class Session(
@@ -65,7 +72,26 @@ sealed interface StartResult {
     data class NothingToAsk(val nextDueDay: LocalDate?) : StartResult
 }
 
+/** What can be practised today within given filters. */
+data class PracticeOverview(
+    /** The unfinished round, if it still has a question to answer. */
+    val open: Session?,
+    /** Unresolved corrections. */
+    val toFix: Int,
+    /** Everything a new round could ask today, corrections included. */
+    val available: Int,
+    /** The nearest date among items that are not due yet. */
+    val nextDueDay: LocalDate?,
+    /** Categories of all items that pass the filters, in display order. */
+    val categories: List<VerbCategory>,
+) {
+    val nextRoundSize: Int get() = minOf(available, SessionPlanner.MAX_QUESTIONS)
+}
+
 interface SessionRepository {
+    /** Emits again after every change of content, rounds or grades. */
+    fun overview(kind: ItemKind, filter: SessionFilter = SessionFilter()): Flow<PracticeOverview>
+
     /** Plans a round and stores it completely before returning it. */
     suspend fun start(request: SessionRequest): StartResult
 
@@ -80,6 +106,21 @@ interface SessionRepository {
      * Returns false and changes nothing once the solution of the current question is visible.
      */
     suspend fun setAnswerMethod(sessionId: String, method: AnswerMethod): Boolean
+
+    /**
+     * Uncovers the solution in self-assessment. Records no grade.
+     * Returns false when the question is not the current unanswered one.
+     */
+    suspend fun reveal(question: OccurrenceKey): Boolean
+
+    /** Ignored, with false as the result, when a newer draft is stored or the question has been graded. */
+    suspend fun saveDraft(question: OccurrenceKey, draft: Draft): Boolean
+
+    /** Leaves a checked question for the next one. Repeating it does not skip another question. */
+    suspend fun advance(question: OccurrenceKey): Boolean
+
+    /** Valid grades of one round in the order they were given. */
+    suspend fun attempts(sessionId: String): List<Attempt>
 
     /** Ends the round. Questions without a grade stay ungraded. Returns false when it is not open. */
     suspend fun close(sessionId: String): Boolean
