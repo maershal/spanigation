@@ -26,6 +26,7 @@
 | 22 | 2026-12-20 | Talia wbudowana wczytuje się raz; zmieniona wersja nie jest nakładana | Różnice wymagają podglądu i reguł konfliktów z etapu 08 |
 | 23 | 2026-12-20 | Talię i paczki testowe kopiuje do zasobów zadanie Gradle | Jedno źródło w `content/`; Madryt i Walencja trafiają tylko do APK testowego |
 | 24 | 2026-12-20 | Wybór motywu na ekranie startowym do czasu ekranu Ustawień | Ustawienie ma widoczny skutek; metoda odpowiedzi nie ma jeszcze przełącznika, bo nic by nie robił |
+| 25 | 2026-12-20 | Hiszpański sprawdza subagent `spanish-checker` | Decyzja właściciela; jedna stała procedura dla każdej zmiany treści |
 
 ## Biblioteki dodane w etapie 03
 

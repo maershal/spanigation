@@ -1,7 +1,7 @@
 # Do zrobienia i znane problemy
 
 ## Przed codziennym użyciem
-- [ ] Decyzja: kto sprawdza hiszpański w `content/` i `docs/madryt-demo.json`.
+- [x] Decyzja: hiszpański sprawdza subagent `spanish-checker` (reguła w CLAUDE.md).
 - [ ] Porównać formy z dle.rae.es w przeglądarce; strona blokuje automatyczny odczyt.
 - [ ] Zgoda na poprawki polskich tekstów pochodzących z `docs/`: Madryt 01.09 (przekład *salir por*), Madryt 01.01 i Walencja 01.01 („akcent nad e”).
 
