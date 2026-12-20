@@ -1,0 +1,41 @@
+# Spanigation
+
+Prywatny, natywny trener hiszpańskiego (es-ES) na Androida, z polskim interfejsem. Działa bez internetu, konta i serwera.
+
+Wymagania: [docs/01-Wymagania.md](docs/01-Wymagania.md). Stan prac: [PROGRESS.md](PROGRESS.md).
+
+## Uruchomienie
+
+W Android Studio otwórz katalog `android/`, poczekaj na Gradle Sync, wybierz emulator i **Run**.
+
+W PowerShell, z katalogu `android/`:
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+.\gradlew.bat :app:assembleDebug
+.\gradlew.bat :app:testDebugUnitTest :app:lintDebug
+.\gradlew.bat :app:connectedDebugAndroidTest
+```
+
+Ostatnie polecenie wymaga włączonego emulatora i odinstalowuje z niego wersję próbną po testach. Przy kilku urządzeniach ustaw `$env:ANDROID_SERIAL`, żeby testy nie trafiły na prywatny telefon.
+
+APK: `android/app/build/outputs/apk/debug/app-debug.apk`. Raport lint: `android/app/build/reports/lint-results-debug.html`.
+
+## Warianty
+
+| Wariant | Identyfikator | Do czego |
+|---|---|---|
+| debug | `io.github.maershal.spanigation.debug` | Próby; ma osobne dane |
+| release | `io.github.maershal.spanigation` | Codzienna nauka; wymaga stałego klucza podpisu (jeszcze nie utworzony) |
+
+## Wersje narzędzi
+
+| Element | Wersja |
+|---|---|
+| Android Studio | 2026.2.3 Patch 1 |
+| JDK | 25 (JBR z Android Studio) |
+| Gradle / AGP | 9.6.0 / 9.5.3 |
+| Kotlin i wtyczka Compose | 2.2.10 (Kotlin wbudowany w AGP) |
+| compileSdk / targetSdk / minSdk | 37.0 / 37 / 26 |
+
+Wersje bibliotek: [libs.versions.toml](android/gradle/libs.versions.toml). Uzasadnienia: [DECISIONS.md](DECISIONS.md).
