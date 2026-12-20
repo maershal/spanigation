@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "packId": "madryt-demo-01",
+  "titlePl": "Weekend w Madrycie – 10 luk",
+  "locale": "es-ES",
+  "source": "AI: przykład do sprawdzenia",
+  "verbs": [
+    {"id": "tener", "lemma": "tener", "pl": "mieć"},
+    {"id": "levantarse", "lemma": "levantarse", "pl": "wstawać"},
+    {"id": "hacer", "lemma": "hacer", "pl": "robić"},
+    {"id": "ir", "lemma": "ir", "pl": "iść, jechać"},
+    {"id": "volver", "lemma": "volver", "pl": "wracać"},
+    {"id": "salir", "lemma": "salir", "pl": "wychodzić"}
+  ],
+  "forms": [
+    {"id": "tener.pres.2pl", "verbId": "tener", "category": "ind.pres", "person": "2pl", "answers": ["tenéis"]},
+    {"id": "tener.pres.3pl", "verbId": "tener", "category": "ind.pres", "person": "3pl", "answers": ["tienen"]},
+    {"id": "levantarse.pres.2pl", "verbId": "levantarse", "category": "ind.pres", "person": "2pl", "answers": ["os levantáis"]},
+    {"id": "hacer.pret.2pl", "verbId": "hacer", "category": "ind.pret", "person": "2pl", "answers": ["hicisteis"]},
+    {"id": "ir.impf.2sg", "verbId": "ir", "category": "ind.impf", "person": "2sg", "answers": ["ibas"]},
+    {"id": "ir.pret.2sg", "verbId": "ir", "category": "ind.pret", "person": "2sg", "answers": ["fuiste"]},
+    {"id": "volver.perf.2pl", "verbId": "volver", "category": "ind.perf", "person": "2pl", "answers": ["habéis vuelto"]},
+    {"id": "salir.impf.2pl", "verbId": "salir", "category": "ind.impf", "person": "2pl", "answers": ["salíais"]}
+  ],
+  "exercises": [
+    {
+      "id": "madryt-demo-01.01", "level": "A1", "topic": "hotel", "formIds": ["tener.pres.2pl"],
+      "es": "¿Vosotros ___ la llave de la habitación?",
+      "pl": "Czy macie klucz do pokoju?",
+      "whyPl": "Pytasz grupę znajomych. Dla vosotros w czasie teraźniejszym użyj tenéis, z akcentem nad é."
+    },
+    {
+      "id": "madryt-demo-01.02", "level": "A1", "topic": "hotel", "formIds": ["tener.pres.3pl"],
+      "es": "¿Ustedes ___ una reserva a nombre de García?",
+      "pl": "Czy mają Państwo rezerwację na nazwisko García?",
+      "whyPl": "Ustedes oznacza tu grzecznościowe „państwo”, ale łączy się z trzecią osobą liczby mnogiej: tienen, nie tenéis."
+    },
+    {
+      "id": "madryt-demo-01.03", "level": "A1", "topic": "poranek", "formIds": ["levantarse.pres.2pl"],
+      "es": "¿A qué hora ___ vosotros los domingos?",
+      "pl": "O której wstajecie w niedziele?",
+      "whyPl": "Przy levantarse zaimek dla vosotros to os. W tym zdaniu stoi przed odmienionym czasownikiem: os levantáis."
+    },
+    {
+      "id": "madryt-demo-01.04", "level": "A1", "topic": "muzeum", "formIds": ["tener.pres.2pl"],
+      "es": "Yo ya tengo mi entrada para el Prado. ¿Y vosotros, ya ___ las vuestras?",
+      "pl": "Mam już bilet do Prado. A wy macie już swoje?",
+      "whyPl": "W pierwszym zdaniu mówi jedna osoba: yo tengo. W pytaniu podmiotem jest vosotros, więc forma zmienia się na tenéis."
+    },
+    {
+      "id": "madryt-demo-01.05", "level": "A2", "topic": "zwiedzanie", "formIds": ["hacer.pret.2pl"],
+      "es": "¿Qué ___ vosotros ayer después de visitar el Palacio Real?",
+      "pl": "Co zrobiliście wczoraj po zwiedzeniu Pałacu Królewskiego?",
+      "whyPl": "Pytasz o zakończone wydarzenie z wczoraj. W indefinido czasownik hacer ma dla vosotros nieregularną formę hicisteis."
+    },
+    {
+      "id": "madryt-demo-01.06", "level": "A2", "topic": "transport", "formIds": ["ir.impf.2sg"],
+      "es": "Cuando vivías en Madrid, ¿cómo ___ normalmente al trabajo?",
+      "pl": "Kiedy mieszkałeś w Madrycie, jak zwykle jeździłeś do pracy?",
+      "whyPl": "Pytanie dotyczy dawnego zwyczaju, a nie pojedynczej podróży. Dla tú w imperfecto czasownik ir ma formę ibas."
+    },
+    {
+      "id": "madryt-demo-01.07", "level": "A2", "topic": "transport", "formIds": ["ir.pret.2sg"],
+      "es": "Ayer perdiste el último metro. ¿Cómo ___ al hotel al final?",
+      "pl": "Wczoraj spóźniłeś się na ostatnie metro. Jak w końcu dotarłeś do hotelu?",
+      "whyPl": "Pytasz o jedną zakończoną podróż: fuiste. Forma ibas opisywałaby zwyczaj lub czynność w toku."
+    },
+    {
+      "id": "madryt-demo-01.08", "level": "A2", "topic": "zwiedzanie", "formIds": ["volver.perf.2pl"],
+      "es": "¿Vosotros ya ___ de la excursión a Toledo?",
+      "pl": "Czy wróciliście już z wycieczki do Toledo?",
+      "whyPl": "W ćwiczonym perfecto compuesto potrzebujesz dwóch słów: habéis dla vosotros i nieregularnego imiesłowu vuelto, nie volvido."
+    },
+    {
+      "id": "madryt-demo-01.09", "level": "A2", "topic": "wieczór", "formIds": ["salir.impf.2pl"],
+      "es": "Cuando estudiabais en Madrid, ¿por qué barrio ___ vosotros los viernes?",
+      "pl": "Kiedy studiowaliście w Madrycie, do której dzielnicy chodziliście w piątki wieczorem?",
+      "whyPl": "Chodzi o powtarzający się zwyczaj z czasów studiów. W imperfecto końcówka dla vosotros w czasowniku salir to -íais."
+    },
+    {
+      "id": "madryt-demo-01.10", "level": "A2", "topic": "restauracja", "formIds": ["hacer.pret.2pl"],
+      "es": "¿Vosotros ___ la reserva por teléfono o por internet el sábado pasado?",
+      "pl": "Czy w zeszłą sobotę zrobiliście rezerwację telefonicznie czy przez internet?",
+      "whyPl": "Rezerwacja to pojedyncza zakończona czynność. Dla vosotros w indefinido użyj hicisteis; hiciste to forma dla tú."
+    }
+  ]
+}

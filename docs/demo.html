@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ćwicz</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f6f5f1;color:#1d1d1b;line-height:1.45}
+.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+main{max-width:640px;margin:0 auto;padding:16px}
+button{font:inherit;font-size:16px;padding:10px 14px;border:1px solid #c9c6bb;border-radius:10px;background:#fff;color:inherit;cursor:pointer;transition:background .15s}
+button:hover{background:#efede6}
+button:focus-visible,input:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:#1d1d1b;color:#fff;border-color:#1d1d1b}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.head h1{margin:0;font-size:24px}
+.plain{background:transparent;border-color:transparent;text-decoration:underline}
+.primary{background:#1d4ed8;border-color:#1d4ed8;color:#fff;width:100%;margin-top:12px}
+.primary:hover{background:#1e40af}
+.textbutton{background:transparent;border:0;text-decoration:underline;width:100%;margin-top:6px}
+.number{font-weight:700;margin:8px 0}
+.quiet,.aside,.hint,.foot{color:#6b6a63;font-size:14px;margin:6px 0}
+.center{text-align:center}
+.panel{background:#fff;border:1px solid #e1ded3;border-radius:16px;padding:18px;margin:12px 0}
+#road{display:flex;gap:4px;margin:8px 0}
+#road span{flex:1;height:8px;border-radius:4px;background:#ddd9cc}
+#road .ok{background:#2f9e5b}
+#road .oops{background:#d9534f}
+#road .help{background:#e3a008}
+#road .here{background:#1d4ed8}
+.switcher{display:flex;gap:6px;margin:8px 0}
+.switcher button{flex:1}
+.word{font-size:34px;margin:4px 0}
+.meaning{margin:0 0 12px;color:#6b6a63}
+.tense{margin:8px 0}
+.smallcap{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b6a63}
+.pronoun{font-size:24px;margin:14px 0}
+.gap{display:inline-block;min-width:90px;border-bottom:2px solid #1d1d1b;vertical-align:baseline}
+#solution{font-weight:700;color:#1d4ed8}
+.labeltext{display:block;font-size:14px;margin-bottom:6px;text-align:left}
+input[type=text]{width:100%;font:inherit;font-size:20px;padding:10px;border:1px solid #c9c6bb;border-radius:10px}
+input[aria-invalid=true]{border-color:#d9534f}
+.notice{background:#fff4d6;border-radius:8px;padding:6px 10px;font-size:14px;margin:8px 0}
+.keys{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.keys button{padding:6px 12px}
+.pair{display:flex;gap:8px}
+.pair button{flex:1}
+.negative{border-color:#d9534f;color:#a12622}
+.positive{border-color:#2f9e5b;color:#1d6e3e}
+#feedback{font-size:20px;font-weight:700;margin:10px 0}
+#attempt{font-size:14px;font-weight:400;margin:4px 0}
+.foot{text-align:center}
+.back{margin-bottom:8px}
+.bigform{font-size:32px;margin:6px 0}
+.blocks{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:20px}
+.blocks span{padding:4px 10px;border-radius:8px;background:#ece9dd}
+.blocks .swap{background:#fde8c8}
+.blocks .suffix{background:#cfe3ff;font-weight:700}
+.blocks del{padding:4px 10px;border-radius:8px;background:#f8d4d3}
+hr.line{border:0;border-top:1px solid #e1ded3;margin:16px 0}
+.inflect{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.inflect button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.inflect button span:first-child{font-size:13px;opacity:.75}
+.reading h3{margin:10px 0 6px}
+.film{background:#eef4ff;border-radius:12px;padding:8px 14px;margin:12px 0}
+.example{border-left:3px solid #1d4ed8;padding:2px 12px;margin:12px 0}
+.example p{margin:4px 0}
+.score{font-size:22px;font-weight:700}
+.res p{display:flex;justify-content:space-between;margin:6px 0;border-bottom:1px solid #eee;padding-bottom:4px}
+.retry{width:100%;margin-top:10px}
+@media(max-width:480px){button{padding:6px;font-size:14px}.inflect button span:first-child{font-size:13px}.switcher button{font-size:14px}}@media(prefers-reduced-motion:reduce){button{transition:none}}@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight}button{border:1px solid ButtonText}}
+.mt-2{margin-top:8px}</style>
+</head>
+<body class="antialiased">
+<main>
+<header class="row head"><h1 id="heading">Ćwicz</h1><button type="button" class="plain" id="book"><span aria-hidden="true">📖</span> Książka</button></header>
+<section id="training" aria-label="Karty odmiany">
+ <div class="row"><p id="count" class="number"></p><p class="quiet" id="done"></p></div>
+ <div id="road" aria-hidden="true"></div>
+ <div class="switcher" role="group" aria-label="Sposób odpowiedzi"><button type="button" id="mind" aria-pressed="true">W myślach</button><button type="button" id="type" aria-pressed="false">Wpisuję</button></div>
+ <div class="panel center">
+  <h2 class="word" id="word" lang="es" tabindex="-1"></h2><p class="meaning" id="meaning"></p>
+  <div class="tense" lang="es"><p class="smallcap">Indicativo</p><strong>Pretérito indefinido</strong></div>
+  <p class="pronoun" id="cue" tabindex="-1" lang="es"><span id="who"></span> <span class="gap" id="gap" aria-hidden="true"></span><span id="solution"></span></p>
+  <div id="mental"><button type="button" id="reveal" class="primary">Stuknij, aby pokazać odpowiedź</button><p class="aside">Najpierw odpowiedz w myślach lub na głos.</p></div>
+  <form id="writing" hidden>
+   <label class="labeltext" for="entry">Twoja odpowiedź · bez zaimka</label>
+   <input id="entry" type="text" autocapitalize="off" spellcheck="false" autocomplete="off" maxlength="60" enterkeyhint="done" aria-describedby="word who error" lang="es" required>
+   <p role="alert" id="error" class="notice" hidden></p>
+   <div id="keys" class="keys" lang="es"></div>
+   <button class="primary" id="check" type="submit">Sprawdź</button><button type="button" class="textbutton" id="skip">Nie wiem</button>
+  </form>
+  <div hidden id="judge"><p class="quiet">Czy Twoja odpowiedź była poprawna?</p><div class="pair"><button type="button" class="negative" id="down"><span class="reaction" aria-hidden="true">👎</span> Powtórz</button><button type="button" class="positive" id="up"><span class="reaction" aria-hidden="true">👍</span> Umiem</button></div></div>
+  <div hidden id="checked"><div id="feedback" role="status"><span id="result"></span><p id="attempt"></p></div><button type="button" id="next" class="primary">Dalej</button></div>
+  <p class="notice" hidden id="assisted">Z pomocą książki · wróci do powtórki</p>
+ </div>
+ <p class="foot" id="deckLabel">Mieszane czasowniki i osoby</p>
+</section>
+<section hidden id="reference" aria-label="Książka gramatyczna">
+ <button type="button" class="plain back" id="back">← Wróć do karty</button>
+ <h2 lang="es" id="bookWord"></h2><p class="quiet" lang="es">Indicativo · Pretérito indefinido</p>
+ <div class="switcher" role="group" aria-label="Część książki"><button type="button" aria-pressed="true" id="how">Budowa formy</button><button type="button" aria-pressed="false" id="when">O czasie</button></div>
+ <div class="panel" id="structure">
+  <div aria-live="polite" aria-atomic="true"><p class="center quiet" id="personName" lang="es"></p><h3 id="whole" lang="es" class="bigform center"></h3>
+  <div class="blocks" id="blocks" aria-hidden="true" lang="es"></div>
+  <p id="rule"></p></div>
+  <hr class="line"><h3>Porównaj osoby</h3><div class="inflect" role="group" aria-label="Pokaż budowę dla wybranej osoby" id="persons" lang="es"></div>
+  <p class="hint mt-2">Wybór osoby tutaj nie zmieni pytania na karcie.</p>
+ </div>
+ <article hidden class="panel reading" id="note">
+  <h3>Kiedy użyć <i lang="es">indefinido</i>?</h3>
+  <p>Gdy patrzysz na przeszłe zdarzenie jako na zamkniętą całość. Może trwać sekundę albo kilka lat. <i lang="es">Ayer, anoche, el año pasado, a las ocho</i> podpowiadają kiedy, ale same nie decydują o czasie.</p>
+  <div class="film"><h3>Reguła filmu</h3><p><b lang="es">Imperfecto</b> pokazuje tło. Co się działo lub co zwykle się zdarzało?</p><p><b lang="es">Indefinido</b> przesuwa akcję. Co się wydarzyło?</p></div>
+  <p>Nie tłumacz tego mechanicznie na polski aspekt. „Jadłem” może opisywać zarówno cały posiłek, jak i to, co działo się w tle.</p>
+  <div class="example"><p lang="es">Ayer <b>comí</b> pizza.</p><p>Wczoraj jadłem pizzę.</p><p class="quiet">Opowiadam o jednym posiłku jako o całości.</p></div>
+  <div class="example"><p lang="es">Javier <b>llegó</b> a las ocho.</p><p>Javier przyjechał o ósmej.</p><p class="quiet">Przyjazd jest pojedynczym wydarzeniem.</p></div>
+  <div class="example"><p lang="es">A las ocho <b>comía</b> pizza cuando <b>llegó</b> Javier.</p><p>O ósmej jadłem pizzę, kiedy przyjechał Javier.</p><p class="quiet">Ten sam posiłek jest teraz tłem dla przyjazdu. Sama godzina nie wybiera czasu.</p></div>
+  <div class="example"><p lang="es">Después de tres intentos, él <b>consiguió</b> una entrada.</p><p>Po trzech próbach zdobył bilet.</p><p class="quiet">Opowiadam o wyniku starań: w końcu dostał bilet.</p></div>
+  <div class="example"><p lang="es"><b>Viví</b> tres años en Madrid.</p><p>Mieszkałem trzy lata w Madrycie.</p><p class="quiet">Długi okres też można przedstawić jako zamknięty rozdział.</p></div>
+ </article>
+ <button type="button" class="plain again" id="backBottom">Wróć do karty</button>
+</section>
+<section hidden id="summary" class="panel" aria-labelledby="endTitle"><h2 tabindex="-1" id="endTitle">Koniec sesji</h2><p id="score" class="score"></p><div class="res" id="rows"></div>
+<p class="quiet" id="reviewList"></p><button type="button" id="repeat" class="primary retry">Powtórz trudne formy</button><button type="button" class="plain retry" id="start">Wylosuj nowe 10 kart</button><p class="aside">Wyniki tej demonstracji znikną po zamknięciu podglądu.</p></section>
+</main>
+<script id="logic">
+const people=['yo','tú','él / ella / usted','nosotros / nosotras','vosotros / vosotras','ellos / ellas / ustedes'];
+const verbs=[
+ ['conseguir','zdobyć, uzyskać'],['hablar','mówić, rozmawiać'],['comer','jeść'],
+ ['hacer','robić'],['trabajar','pracować'],['tener','mieć'],['beber','pić'],
+ ['comprar','kupować'],['salir','wychodzić'],['escribir','pisać'],
+ ['vivir','mieszkać, żyć'],['aprender','uczyć się']
+].map(([word,pl])=>({word,pl}));
+const regularAR=['é','aste','ó','amos','asteis','aron'];
+const regularERIR=['í','iste','ió','imos','isteis','ieron'];
+const strong=['e','iste','o','imos','isteis','ieron'];
+function shuffle(list,avoidFirst){
+ const a=list.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ if(a.length>1&&a[0]===avoidFirst){const j=1+Math.floor(Math.random()*(a.length-1));[a[0],a[j]]=[a[j],a[0]]}
+ return a;
+}
+function newDeck(previous){
+ const words=shuffle(verbs,previous?.verb).slice(0,10);
+ const slots=people.map((_,i)=>i);
+ const first=shuffle(slots,previous?.person);
+ const persons=first.concat(shuffle(slots,first[first.length-1]));
+ return words.map((verb,i)=>{
+  const person=persons[i], labels=people[person].split(' / ');
+  return {verb,person,who:labels[Math.floor(Math.random()*labels.length)]};
+ });
+}
+function parts({verb,person}){
+ const word=verb.word,original=word.slice(0,-2),removed=word.slice(-2);
+ let stem=original,blocks=[original],rule='Odmiana regularna w tym czasie.',endings=removed==='ar'?regularAR:regularERIR;
+ if(word==='conseguir'){
+  const swap=person===2||person===5;
+  stem=swap?'consigu':'consegu';blocks=['cons',swap?'e → i':'e','gu'];
+  rule=swap?'W trzeciej osobie liczby pojedynczej i mnogiej e zmienia się w i.':'Tu e zostaje. W tym czasie conseguir zmienia e na i tylko w trzeciej osobie.';
+ }else if(word==='hacer'||word==='tener'){
+  stem=word==='tener'?'tuv':person===2?'hiz':'hic';endings=strong;blocks=[original+' → '+stem];
+  rule=word==='tener'?'W tym czasie tener przyjmuje nieregularny temat tuv-.':'W tym czasie hacer ma temat hic-, a dla él, ella i usted piszemy hiz-: hizo.';
+ }
+ const suffix=endings[person];
+ return {blocks,removed,suffix,form:stem+suffix,rule:rule+' Odrzuć -'+removed+' i do '+stem+' dodaj -'+suffix+'.'};
+}
+function answer(card){return parts(card).form}
+function clean(s){return s.trim().replace(/\s+/g,' ').toLocaleLowerCase('es-ES').normalize('NFC')}
+function noAccent(s){return s.normalize('NFD').replace(/\u0301/g,'').normalize('NFC')}
+function mark(s,f){const a=clean(s), b=answer(f);return !a?'skip':a===b?'ok':noAccent(a)===noAccent(b)?'accent':'oops'}
+function session(cards,mode='mind',isReview=false){return {cards:cards.slice(),mode,isReview,history:[],phase:'ask',help:false,guess:'',grade:null}}
+function current(s){return s.cards[s.history.length]}
+function consult(s){if(s.phase==='ask')s.help=true}
+function changeMode(s,mode){if(s.phase==='ask')s.mode=mode}
+function show(s,text){if(s.phase!=='ask')return;s.phase='shown';if(s.mode==='type'){s.guess=text;s.grade=mark(text,current(s))}}
+function advance(s,judgment){if(s.phase!=='shown')return;
+ const grade=s.mode==='mind'?judgment:s.grade;
+ if(!grade||s.mode==='mind'&&!['ok','oops'].includes(grade))return;
+ s.history.push({card:current(s),mode:s.mode,grade,help:s.help});s.grade=null;s.help=false;s.guess='';s.phase=s.history.length===s.cards.length?'end':'ask'}
+function review(s){return s.history.filter(r=>r.help||r.grade!=='ok').map(r=>r.card)}
+</script>
+<script id="interface">
+const by=id=>document.getElementById(id);
+const visible=(id,on)=>{by(id).hidden=!on};
+const pressed=(id,on)=>by(id).setAttribute('aria-pressed',String(on));
+const fill=(id,value)=>{by(id).textContent=value};
+const click=(id,fn)=>by(id).addEventListener('click',fn);
+let state=session(newDeck()), reading=false;
+function paint(){
+ const s=state,end=s.phase==='end',shown=s.phase==='shown',mental=s.mode==='mind';
+ visible('book',!end);visible('training',!end);visible('summary',end);
+ if(end){summarize();return}
+ const f=current(s);
+ fill('word',f.verb.word);fill('meaning',f.verb.pl);
+ fill('deckLabel',s.isReview?'Powtórka trudnych form':'Mieszane czasowniki i osoby');
+ fill('count','Karta '+(s.history.length+1)+' z '+s.cards.length);fill('done','Oceniono: '+s.history.length);
+ by('road').replaceChildren(...s.cards.map((id,i)=>{const seg=document.createElement('span'),r=s.history[i];seg.className=r?(r.help?'help':r.grade==='ok'?'ok':'oops'):i===s.history.length?'here':'';return seg}));
+ pressed('mind',mental);pressed('type',!mental);by('mind').disabled=by('type').disabled=shown;
+ fill('who',f.who);fill('solution',shown?answer(f):'');
+ visible('mental',mental&&!shown);visible('gap',!shown);visible('writing',!mental&&!shown);visible('judge',mental&&shown);visible('checked',!mental&&shown);visible('assisted',s.help);
+ if(!mental&&shown){fill('result',({ok:'Dobrze!',oops:'Inna forma – do powtórki',accent:'Sprawdź akcent',skip:'Do powtórki'})[s.grade]);fill('attempt',s.guess?'Twoja odpowiedź: '+s.guess:'');fill('next',s.history.length+1===s.cards.length?'Podsumowanie':'Dalej')}
+}
+function selectMode(mode){changeMode(state,mode);paint();by(mode==='type'?'entry':'reveal').focus()}
+click('mind',()=>selectMode('mind'));click('type',()=>selectMode('type'));
+function reveal(text){show(state,text);paint();by('cue').focus()}
+click('reveal',()=>reveal(''));click('skip',()=>reveal(''));
+function clearError(){visible('error',false);by('entry').removeAttribute('aria-invalid')}
+by('entry').addEventListener('input',clearError);
+by('writing').addEventListener('submit',event=>{event.preventDefault();const val=by('entry').value.trim();if(!val){fill('error','Wpisz formę albo wybierz „Nie wiem”.');visible('error',true);by('entry').setAttribute('aria-invalid','true');by('entry').focus();return}reveal(val)});
+for(const char of 'áéíóúüñ'){const btn=document.createElement('button');btn.type='button';btn.textContent=char;btn.addEventListener('click',()=>{const input=by('entry');input.setRangeText(char,input.selectionStart,input.selectionEnd,'end');clearError();input.focus()});by('keys').append(btn)}
+function nextCard(){by('entry').value='';clearError();paint();if(state.phase!=='end')by(state.mode==='type'?'entry':'word').focus()}
+function grade(g){advance(state,g);nextCard()}
+click('down',()=>grade('oops'));click('up',()=>grade('ok'));click('next',()=>grade());
+function seePerson(i){
+ const info=parts({verb:current(state).verb,person:i});
+ fill('whole',info.form);fill('personName',people[i]);fill('rule',info.rule);
+ const container=by('blocks');container.replaceChildren();
+ for(const text of info.blocks){const el=document.createElement('span');el.textContent=text;if(text.includes('→'))el.className='swap';container.append(el)}
+ const cut=document.createElement('del'),add=document.createElement('span');cut.textContent=info.removed;add.className='suffix';add.textContent=info.suffix;
+ container.append(cut,' + ',add);people.forEach((_,j)=>pressed('form'+j,i===j));
+}
+function buildPersons(){
+ const card=current(state);fill('bookWord',card.verb.word);
+ by('persons').replaceChildren();
+ people.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.id='form'+i;const who=document.createElement('span'),result=document.createElement('span');who.textContent=name;result.textContent=answer({verb:card.verb,person:i});b.append(who,result);b.addEventListener('click',()=>seePerson(i));by('persons').append(b)});
+ seePerson(card.person);
+}
+function pane(how){pressed('how',how);pressed('when',!how);visible('structure',how);visible('note',!how)}
+click('how',()=>pane(true));click('when',()=>pane(false));
+click('book',()=>{reading=true;consult(state);visible('training',false);visible('book',false);visible('reference',true);fill('heading','Książka');buildPersons();pane(true);by('back').focus()});
+function back(){reading=false;visible('reference',false);fill('heading','Ćwicz');paint();by('book').focus()}
+click('back',back);click('backBottom',back);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&reading)back()});
+function summarize(){const h=state.history, retry=review(state);fill('score','Samodzielnie poprawne: '+(h.length-retry.length)+' z '+h.length);by('rows').replaceChildren();
+ for(const [label,value] of [['👍 Umiem · bez pomocy',h.filter(r=>r.mode==='mind'&&r.grade==='ok'&&!r.help).length],['Poprawnie wpisane · bez pomocy',h.filter(r=>r.mode==='type'&&r.grade==='ok'&&!r.help).length],['Z pomocą książki',h.filter(r=>r.help).length],['Błędy akcentu',h.filter(r=>r.grade==='accent').length],['Łącznie do powtórki',retry.length]]){const row=document.createElement('p'),num=document.createElement('b');num.textContent=value;row.append(label,num);by('rows').append(row)}
+ fill('reviewList',retry.length?'Do powtórki: '+retry.map(c=>c.verb.word+' · '+c.who).join(', ')+'.':'Wszystkie formy opanowane w tej rundzie!');visible('repeat',!!retry.length);by('endTitle').focus()}
+function start(cards,isReview=false){state=session(cards,state.mode,isReview);nextCard()}
+click('repeat',()=>start(review(state),true));
+click('start',()=>start(newDeck(state.cards[state.cards.length-1])));paint();
+</script>
+</body>
+</html>
