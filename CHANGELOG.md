@@ -12,3 +12,4 @@
 - Baza Room: słownik, książka, zdania, historia zmian oraz miejsce na rundy, oceny i powtórki.
 - Talia startowa, po kontroli językowej, wczytuje się przy pierwszym uruchomieniu obu wersji.
 - Ekran startowy pokazuje zawartość biblioteki i pozwala wybrać motyw.
+- Ocenianie odpowiedzi z rozpoznaniem braku akcentu i innej formy oraz terminy powtórek 1–120 dni (jeszcze bez ekranu).

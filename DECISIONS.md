@@ -28,6 +28,10 @@
 | 24 | 2026-12-20 | Wybór motywu na ekranie startowym do czasu ekranu Ustawień | Ustawienie ma widoczny skutek; metoda odpowiedzi nie ma jeszcze przełącznika, bo nic by nie robił |
 | 25 | 2026-12-20 | Hiszpański sprawdza subagent `spanish-checker` | Decyzja właściciela; jedna stała procedura dla każdej zmiany treści |
 | 26 | 2026-12-20 | Pozytywny raport `spanish-checker` wystarcza do włączenia talii startowej w wersji codziennej | Decyzja właściciela; raport bez błędów, 72 formy potwierdzone w SpanishDict, RAE było niedostępne |
+| 27 | 2026-12-20 | Unieważnienie odtwarza termin z pozostałych ważnych prób, a nie z kopii stanu sprzed oceny | Działa też dla próby w środku historii i jest zgodne z B03 |
+| 28 | 2026-12-20 | Zbędny lub źle postawiony akcent (*fuí*) to błąd akcentu, a brak `ñ` lub `ü` nie | B03: pomijany jest tylko akcent ostry nad samogłoską |
+| 29 | 2026-12-20 | Wpis oceniany jest względem odpowiedzi zamrożonych w rundzie, a inne formy hasła czytane są z biblioteki | Użytkownik odpowiada na pytanie, które widział |
+| 30 | 2026-12-20 | Pomoc i sposób odpowiedzi pochodzą z zapisanego pytania, nie z wywołania | Błąd ekranu nie zamieni próby z pomocą w samodzielną |
 
 ## Biblioteki dodane w etapie 03
 

@@ -9,6 +9,7 @@
 - [ ] Opcjonalne uwagi subagenta do talii: przykład w pułapce i kontrast z *perfecto compuesto* w notce, pełniejsze znaczenia *aprender* i *conseguir*, powód pisowni *hizo*, zbieżność form *nosotros* z presente.
 
 ## Przed etapem 08
+- [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.
 - [ ] Nakładanie nowszej wersji talii wbudowanej; skrót treści jest już zapisywany w `import_batches`.
 - [ ] Format wartości „przed” i „po” w tabeli `changes`. Wczytanie talii startowej nie tworzy tych wpisów.
@@ -16,10 +17,8 @@
 - [ ] Ponowna kontrola objaśnień i zdań już będących w bibliotece, gdy paczka zmienia ich hasło lub formę.
 - [ ] Zmierzyć odczyt paczki bliskiej 5 MiB na telefonie.
 
-## Przed etapem 04
-- [ ] Pełny prompt 04 (punkty 1 i 2 mają urwane fragmenty).
-
 ## Przed etapem 05
+- [ ] Prompt 05.
 - [ ] Zapytania o kandydatów do quizu i dołączenie terminów do kandydatów; dziś są tylko lekkie klucze form.
 
 ## Przed odbiorem M1

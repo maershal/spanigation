@@ -1,0 +1,81 @@
+package io.github.maershal.spanigation.domain.learning
+
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
+/** Which queue an item belongs to. A form and an exercise never share progress. */
+enum class ItemKind { FORM, EXERCISE }
+
+/** [id] is a form ID or an exercise ID, depending on [kind]. */
+data class ItemKey(val kind: ItemKind, val id: String)
+
+/** One question of one round. It can be graded only once. */
+data class OccurrenceKey(val sessionId: String, val position: Int)
+
+enum class AnswerSource { SELF_ASSESSED, TYPED, QUIZ }
+
+/** A stored grade. Voided attempts stay in history but count neither for the schedule nor for statistics. */
+data class Attempt(
+    val seq: Long,
+    val occurrence: OccurrenceKey,
+    val item: ItemKey,
+    val grade: Grade,
+    val source: AnswerSource,
+    val helped: Boolean,
+    val gradedAt: Instant,
+    val zone: ZoneId,
+    val day: LocalDate,
+    val isVoided: Boolean,
+)
+
+sealed interface Answer {
+    /** 👍 or 👎 after the solution was revealed. */
+    data class SelfAssessed(val knewIt: Boolean) : Answer
+
+    data class Typed(val text: String) : Answer
+
+    data object DontKnow : Answer
+}
+
+sealed interface GradingResult {
+    /** [state] is null for a placement test, which never affects the schedule. */
+    data class Recorded(val attempt: Attempt, val state: ReviewState?) : GradingResult
+
+    /** The question had been graded before; [attempt] is that first grade and nothing has changed. */
+    data class AlreadyRecorded(val attempt: Attempt, val state: ReviewState?) : GradingResult
+
+    /** Nothing was stored. */
+    data class Refused(val reason: RefusalReason) : GradingResult
+}
+
+enum class RefusalReason {
+    BLANK_ANSWER,
+    UNKNOWN_QUESTION,
+    SESSION_CLOSED,
+
+    /** The round is at another question. */
+    NOT_CURRENT,
+
+    /** E.g. 👍 before the solution was revealed, or a typed text in self-assessment. */
+    WRONG_PHASE,
+}
+
+interface ReviewRepository {
+    /**
+     * Stores the grade, the new schedule and the new phase of the question together or not at all.
+     * Whether help was used is taken from the stored question, not from the caller.
+     */
+    suspend fun grade(occurrence: OccurrenceKey, answer: Answer): GradingResult
+
+    /**
+     * Takes an attempt at a faulty question out of the schedule and recomputes the item from what remains.
+     * Returns false when there is no such attempt or it has been voided before.
+     */
+    suspend fun voidAttempt(seq: Long): Boolean
+
+    suspend fun state(item: ItemKey): ReviewState?
+
+    /** Recomputes every schedule from valid attempts, e.g. after restoring a backup. */
+    suspend fun rebuildStates()
+}
