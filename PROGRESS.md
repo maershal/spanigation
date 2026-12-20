@@ -1,23 +1,40 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-20. **Etapy 01–03 ukończone, etap 04 nierozpoczęty.**
+Ostatnia aktualizacja: 2026-12-20. **Etapy 01–03 ukończone, etap 04 gotowy do odbioru, etap 05 nierozpoczęty.**
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
 - Ekran startowy pokazuje te liczby i wybór motywu, który jest zapamiętywany.
 - Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Walencja i Madryt nie są wczytywane.
-- Baza ma już tabele rund, pytań, ocen i powtórek, ale nic ich jeszcze nie używa.
+- Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Nie ma jeszcze ekranu ani rund, więc w aplikacji tego nie widać.
 
-Nie ma jeszcze przeglądania słownika na ekranie, ćwiczeń, importu ani powtórek. Preferowana metoda odpowiedzi jest zapisywana w kodzie, bez przełącznika na ekranie.
+Nie ma jeszcze przeglądania słownika na ekranie, ćwiczeń, losowania rund ani importu. Preferowana metoda odpowiedzi jest zapisywana w kodzie, bez przełącznika na ekranie.
 
-## Kontrakt dla etapu 04
+## Kontrakt dla etapu 05
 
-- Odczyt treści: `LibraryRepository` (`domain/library`), ustawienia: `SettingsRepository` (`domain/settings`). Oba tworzy `AppContainer`.
-- Tabele nauki: [LearningEntities.kt](android/app/src/main/java/io/github/maershal/spanigation/data/db/LearningEntities.kt). Nie mają jeszcze DAO ani repozytorium.
-- Ocena w jednej transakcji: najpierw `attempts` (daje `seq`), potem `review_states` z `lastSeq`, na końcu faza w `session_occurrences`. Druga ocena tego samego wystąpienia jest odrzucana przez bazę.
-- `dueDay` i `localDay` to liczba dni od 1970-01-01 (`LocalDate.toEpochDay()`). Próba pamięta stan sprzed oceny, żeby dało się ją unieważnić.
-- `searchKey` służy tylko do wyszukiwania. Do oceniania używaj `answerKey`.
-- Zmiana encji wymaga nowej wersji bazy, migracji i testu.
+`ReviewRepository` (`domain/learning`, w `AppContainer` jako `reviews`):
+- `grade(wystąpienie, odpowiedź)` zapisuje w jednej transakcji ocenę, termin i fazę. Powtórzone wywołanie zwraca pierwszą ocenę (`AlreadyRecorded`) i niczego nie zmienia.
+- `voidAttempt(seq)` unieważnia próbę bez kasowania i przelicza termin z pozostałych prób. `rebuildStates()` odtwarza wszystkie terminy z historii.
+- `ReviewSchedule.status(stan, dzisiaj)` daje: nowa, do poprawy, na dziś, zaplanowana.
+
+Plan rundy musi zapisać `sessions` i `session_occurrences`, bo ocenianie z nich korzysta:
+- `openKind` równe `kind` i `currentPosition` wskazujące bieżące pytanie.
+- `answerSnapshot`: lista JSON dopuszczalnych odpowiedzi, np. `["hablara","hablase"]`. Dla zdania z podanym czasem tylko odpowiedzi celu, bez podanego czasu suma wszystkich wskazanych form.
+- 👍/👎 wymaga fazy `REVEALED` i metody `IN_MIND`; wpis i „Nie wiem” wymagają `QUESTION` i `TYPED`.
+- 👍/👎 od razu przesuwa `currentPosition`. Po wpisie pytanie zostaje w fazie `CHECKED`, a przesuwa je dopiero „Dalej”.
+- Etapy 05–06 muszą dodać: zapis planu, odkrycie, flagę pomocy, szkic, „Dalej”, zamknięcie rundy oraz pominięcie pytania, którego klucz zmieniono lub wycofano przed oceną.
+
+## Sprawdzone w etapie 04
+
+| Próba | Wynik |
+|---|---|
+| Czysta domena na JVM: ocena wpisu i terminy | 13 z 13 nowych testów |
+| Trwałość na emulatorze API 37, baza w pliku | 11 z 11 nowych testów |
+| Cała symulacja dat z rozdziału D | Na JVM oraz w bazie z ponownym otwarciem pliku po każdej ocenie |
+| To samo zdarzenie wysłane ponownie, po restarcie i 8 razy równocześnie | Jedna ocena, jeden termin |
+| Błąd zapisu w środku oceniania | Brak śladu, ponowienie działa |
+| Wszystkie testy razem | 66 lokalnych, 39 na emulatorze |
+| Lint, `INTERNET`, kompilacja release | 0 błędów, brak uprawnienia, powodzenie |
 
 ## Sprawdzone w etapie 03
 
