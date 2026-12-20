@@ -21,6 +21,10 @@ Ostatnie polecenie wymaga włączonego emulatora i odinstalowuje z niego wersję
 
 APK: `android/app/build/outputs/apk/debug/app-debug.apk`. Raport lint: `android/app/build/reports/lint-results-debug.html`.
 
+## Paczki treści
+
+[content/](content/) zawiera talię startową i Walencję w formacie [paczka-v1](docs/paczka-v1.schema.json). To materiał do sprawdzenia językowego. Testy lokalne czytają te pliki oraz [Madryt](docs/madryt-demo.json).
+
 ## Warianty
 
 | Wariant | Identyfikator | Do czego |

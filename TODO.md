@@ -1,12 +1,16 @@
 # Do zrobienia i znane problemy
 
-## Przed etapem 02
-- [ ] Talia startowa 12 × 6 jako paczka JSON (dziś istnieje tylko w kodzie prototypu).
-- [ ] Walencja jako JSON (dziś tylko Markdown).
-- [ ] Decyzja: kto sprawdza hiszpański przed codziennym użyciem.
+## Przed codziennym użyciem
+- [ ] Decyzja: kto sprawdza hiszpański w `content/` i `docs/madryt-demo.json`.
+- [ ] Uzupełnić `regularity` w talii startowej; źródła jej nie podają, więc pole pominięto.
 
 ## Przed etapem 03
 - [ ] Dobrać KSP2 i Room 2.x do AGP 9.5.3 i Kotlina 2.2.10, potwierdzić kompilacją.
+- [ ] Utworzyć `JsonContentPackReader` w `AppContainer` i dołączyć talię startową do APK.
+
+## Przed etapem 08
+- [ ] Ponowna kontrola objaśnień i zdań już będących w bibliotece, gdy paczka zmienia ich hasło lub formę.
+- [ ] Zmierzyć odczyt paczki bliskiej 5 MiB na telefonie.
 
 ## Przed etapem 04
 - [ ] Pełny prompt 04 (punkty 1 i 2 mają urwane fragmenty).
