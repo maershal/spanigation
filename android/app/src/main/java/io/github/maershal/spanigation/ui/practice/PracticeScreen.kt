@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.ui.practice
 
 import android.view.accessibility.AccessibilityManager
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -36,13 +37,16 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldLabelPosition
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
@@ -68,7 +72,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
-import io.github.maershal.spanigation.domain.content.CategoryGroup
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
@@ -77,6 +80,7 @@ import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
+import io.github.maershal.spanigation.ui.categoryLabel
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.LocalPalette
@@ -88,33 +92,53 @@ private const val STACKING_SCALE = 1.3f
 
 @Composable
 fun PracticeScreen(state: PracticeState, actions: PracticeActions, onBack: () -> Unit, modifier: Modifier = Modifier) {
-    // A new question starts at the top of the page.
-    key((state.step as? PracticeStep.Card)?.key) {
+    val step = state.step
+    // Consumed by the card that appears once the book is closed.
+    val returning = remember { mutableStateOf(false) }
+    if (step is PracticeStep.Book) {
+        BackHandler { actions.closeBook(step.key) }
+        LaunchedEffect(step.key) { returning.value = true }
+    }
+    // A new question and the book start at the top of the page.
+    key((step as? PracticeStep.Card)?.key, (step as? PracticeStep.Book)?.key) {
         // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
         ScreenColumn(modifier, spacing = 8.dp) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) {
-                    Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.practice_back))
+            if (step !is PracticeStep.Book) Header(onBack)
+            when (step) {
+                PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
+                is PracticeStep.Card -> Question(step, state, actions, returning)
+                is PracticeStep.Book -> BookContent(step, state, actions)
+                is PracticeStep.Finished -> {
+                    SummaryCard(step, actions)
+                    if (state.failed) FailureNotice(actions::retry)
                 }
-                Text(
-                    text = stringResource(R.string.practice_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.semantics { heading() },
-                )
             }
-            when (val step = state.step) {
-                PracticeStep.Loading, PracticeStep.Closed -> Unit
-                is PracticeStep.Card -> Question(step, state, actions)
-                is PracticeStep.Finished -> SummaryCard(step, actions)
-            }
-            // On a card the notice belongs next to the button that has failed.
-            if (state.failed && state.step !is PracticeStep.Card) FailureNotice(actions::retry)
         }
     }
 }
 
 @Composable
-private fun Question(card: PracticeStep.Card, state: PracticeState, actions: PracticeActions) {
+private fun Header(onBack: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = onBack) {
+            Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.practice_back))
+        }
+        Text(
+            text = stringResource(R.string.practice_title),
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.semantics { heading() },
+        )
+    }
+}
+
+/** [returning] says that the book has just been closed; the focus then goes back to its button. */
+@Composable
+private fun Question(
+    card: PracticeStep.Card,
+    state: PracticeState,
+    actions: PracticeActions,
+    returning: MutableState<Boolean>,
+) {
     val stage = card.stage
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -135,6 +159,7 @@ private fun Question(card: PracticeStep.Card, state: PracticeState, actions: Pra
 
     val questionFocus = remember { FocusRequester() }
     val answerFocus = remember { FocusRequester() }
+    val bookFocus = remember { FocusRequester() }
     VerbHeading(card.title.verb, Modifier.focusRequester(questionFocus).focusable())
     CardWithBadge(card.title.slot.category) {
         if (card.pronoun != null) {
@@ -175,6 +200,24 @@ private fun Question(card: PracticeStep.Card, state: PracticeState, actions: Pra
         }
     }
     if (state.failed) FailureNotice(actions::retry)
+    if (card.helped) {
+        Text(
+            text = stringResource(R.string.practice_helped),
+            color = LocalPalette.current.help,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+    SideBySide { itemModifier ->
+        SideButton(
+            text = stringResource(R.string.practice_book),
+            onClick = { actions.openBook(card.key) },
+            // Buttons normally take no focus on a touch screen.
+            modifier = itemModifier.focusRequester(bookFocus).focusProperties { canFocus = true },
+        )
+        if (state.canListen) SideButton(stringResource(R.string.listen), { actions.listen(card.spoken) }, itemModifier)
+    }
     Hint(
         text = stringResource(if (card.correctionsOnly) R.string.practice_corrections else R.string.practice_mixed),
         modifier = Modifier.fillMaxWidth(),
@@ -182,6 +225,11 @@ private fun Question(card: PracticeStep.Card, state: PracticeState, actions: Pra
 
     val accessibility = LocalContext.current.getSystemService(AccessibilityManager::class.java)
     LaunchedEffect(card.key, stage::class) {
+        if (returning.value) {
+            returning.value = false
+            bookFocus.requestFocus()
+            return@LaunchedEffect
+        }
         // A screen reader has to read the new question first. Everyone else can start typing at once.
         val readQuestion = stage == CardStage.InMind ||
             stage is CardStage.Typing && accessibility?.isTouchExplorationEnabled == true
@@ -259,7 +307,7 @@ private fun SideBySide(modifier: Modifier = Modifier, content: @Composable (item
 }
 
 @Composable
-private fun VerbHeading(verb: Verb, modifier: Modifier = Modifier) {
+internal fun VerbHeading(verb: Verb, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -281,7 +329,7 @@ private fun CardWithBadge(category: VerbCategory, content: @Composable ColumnSco
         content = {
             Box(Modifier.background(colors.surface, MaterialTheme.shapes.medium))
             Text(
-                text = spanish(listOfNotNull(category.group.mood, category.nameEs).joinToString(" · ")),
+                text = spanish(categoryLabel(category)),
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.onPrimaryContainer,
                 textAlign = TextAlign.Center,
@@ -311,13 +359,6 @@ private fun CardWithBadge(category: VerbCategory, content: @Composable ColumnSco
         }
     }
 }
-
-/** Other groups name the mood in the category itself, or have none. */
-private val CategoryGroup.mood: String?
-    get() = when (this) {
-        CategoryGroup.INDICATIVO_START, CategoryGroup.INDICATIVO_FURTHER -> "Indicativo"
-        else -> null
-    }
 
 /** Always of the same width, so it says nothing about the solution. */
 @Composable
@@ -507,7 +548,7 @@ private fun SpanishInPolish(sentence: Int, vararg words: String) {
 private const val PLACEHOLDER = 0xE000
 
 @Composable
-private fun FailureNotice(onRetry: () -> Unit) {
+internal fun FailureNotice(onRetry: () -> Unit) {
     Text(
         text = stringResource(R.string.practice_failed),
         color = MaterialTheme.colorScheme.error,

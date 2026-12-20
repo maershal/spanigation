@@ -116,6 +116,20 @@ class RoomSessionRepository(
     override suspend fun saveDraft(question: OccurrenceKey, draft: Draft): Boolean =
         dao.saveDraft(question.sessionId, question.position, draft.text, draft.cursor, draft.version) == 1
 
+    override suspend fun openBook(question: OccurrenceKey): Boolean = database.withTransaction {
+        val row = currentOf(question) ?: return@withTransaction false
+        val formId = if (row.kind == ItemKind.FORM) row.itemId else dao.targetForm(row.itemId)
+        if (formId == null) return@withTransaction false
+        if (row.bookFormId == null) dao.openBook(question.sessionId, question.position, formId)
+        true
+    }
+
+    override suspend fun showInBook(question: OccurrenceKey, formId: String): Boolean =
+        dao.setBookForm(question.sessionId, question.position, formId) == 1
+
+    override suspend fun closeBook(question: OccurrenceKey): Boolean =
+        dao.setBookForm(question.sessionId, question.position, null) == 1
+
     override suspend fun advance(question: OccurrenceKey): Boolean = database.withTransaction {
         if (currentOf(question)?.phase != OccurrencePhase.CHECKED) return@withTransaction false
         dao.setPhase(question.sessionId, question.position, OccurrencePhase.DONE)
@@ -255,6 +269,7 @@ private fun SessionEntity.toDomain(questions: List<OccurrenceEntity>, position: 
             answerMethod = it.answerMethod,
             helped = it.helped,
             draft = Draft(it.draftText, it.draftCursor, it.draftVersion),
+            bookFormId = it.bookFormId,
         )
     },
     position = position,

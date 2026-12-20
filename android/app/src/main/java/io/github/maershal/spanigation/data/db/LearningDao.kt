@@ -115,6 +115,24 @@ interface LearningDao {
     )
     suspend fun saveDraft(sessionId: String, position: Int, text: String, cursor: Int, version: Long): Int
 
+    /** One statement, so the book can never be open before the help is recorded. */
+    @Query(
+        """
+        UPDATE session_occurrences SET bookFormId = :formId, helped = (helped OR phase = 'QUESTION')
+        WHERE sessionId = :sessionId AND position = :position
+        """,
+    )
+    suspend fun openBook(sessionId: String, position: Int, formId: String)
+
+    /** Changes nothing when the book is closed. A null [formId] closes it. */
+    @Query(
+        """
+        UPDATE session_occurrences SET bookFormId = :formId
+        WHERE sessionId = :sessionId AND position = :position AND bookFormId IS NOT NULL
+        """,
+    )
+    suspend fun setBookForm(sessionId: String, position: Int, formId: String?): Int
+
     @Query("SELECT * FROM attempts WHERE sessionId = :sessionId AND voidedAt IS NULL ORDER BY seq")
     suspend fun validAttempts(sessionId: String): List<AttemptEntity>
 

@@ -28,6 +28,7 @@ import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import io.github.maershal.spanigation.domain.speech.Speaker
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CancellationException
@@ -56,6 +57,7 @@ class PracticeViewModel(
     private val library: LibraryRepository,
     private val settings: SettingsRepository,
     private val storageScope: CoroutineScope,
+    private val speaker: Speaker,
 ) : ViewModel(), PracticeActions {
     private val mutableState = MutableStateFlow(PracticeState())
     val state: StateFlow<PracticeState> = mutableState.asStateFlow()
@@ -75,6 +77,9 @@ class PracticeViewModel(
 
     init {
         execute {}
+        viewModelScope.launch {
+            speaker.isAvailable.collect { available -> mutableState.update { it.copy(canListen = available) } }
+        }
         viewModelScope.launch {
             state.map { ((it.step as? PracticeStep.Card)?.stage as? CardStage.Typing)?.field }
                 .distinctUntilChanged { old, new -> old === new }
@@ -122,6 +127,20 @@ class PracticeViewModel(
 
     override fun dontKnow(question: OccurrenceKey) = command { reviews.grade(question, Answer.DontKnow) }
 
+    override fun openBook(question: OccurrenceKey) = command {
+        // The very last keystroke may not have been stored yet.
+        editor?.takeIf { it.question == question }?.field?.let { saveDraft(it.text.toString(), it.selection.end) }
+        sessions.openBook(question)
+    }
+
+    override fun showInBook(question: OccurrenceKey, formId: String) = command { sessions.showInBook(question, formId) }
+
+    override fun closeBook(question: OccurrenceKey) = command { sessions.closeBook(question) }
+
+    override fun listen(text: String) = speaker.toggle(text)
+
+    override fun onCleared() = speaker.stop()
+
     override fun next(question: OccurrenceKey) = command { sessions.advance(question) }
 
     override fun startAnother(correctionsOnly: Boolean) {
@@ -165,7 +184,13 @@ class PracticeViewModel(
     }
 
     private fun show(step: PracticeStep) {
-        if (step != state.value.step) shownAt = TimeSource.Monotonic.markNow()
+        val previous = state.value.step
+        if (step != previous) {
+            speaker.stop()
+            // Persons in the book may be compared as fast as the user likes.
+            val isSameBook = step is PracticeStep.Book && previous is PracticeStep.Book && step.key == previous.key
+            if (!isSameBook) shownAt = TimeSource.Monotonic.markNow()
+        }
         mutableState.update { it.copy(step = step, failed = false) }
     }
 
@@ -193,9 +218,14 @@ class PracticeViewModel(
         val attempts = sessions.attempts(session.id)
         val titles = library.formTitles(session.questions.map { it.item.id })
         val question = session.current ?: return finished(session, attempts, titles)
+        val title = titles.getValue(question.item.id)
+        if (question.bookFormId != null) {
+            val page = library.bookPage(title.verb.id, title.slot.category)
+            return PracticeStep.Book(question.key, page, question.item.id, question.bookFormId)
+        }
         return PracticeStep.Card(
             key = question.key,
-            title = titles.getValue(question.item.id),
+            title = title,
             pronoun = question.pronoun,
             marks = session.questions.map {
                 when (it.phase) {
@@ -206,7 +236,8 @@ class PracticeViewModel(
             },
             graded = attempts.size,
             correctionsOnly = session.correctionsOnly,
-            stage = stage(question, attempts, titles.getValue(question.item.id)),
+            stage = stage(question, attempts, title),
+            helped = question.helped,
         )
     }
 

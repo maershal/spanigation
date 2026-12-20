@@ -62,6 +62,32 @@
     <string name="practice_corrections">Powtórka trudnych form</string>
     <string name="practice_failed">Nie udało się zapisać lub wczytać danych. Ponowienie nie naliczy oceny drugi raz.</string>
     <string name="practice_retry">Spróbuj ponownie</string>
+    <string name="practice_book">Książka</string>
+    <string name="practice_helped">Z pomocą książki · wróci do powtórki</string>
+    <string name="listen">Posłuchaj</string>
+
+    <string name="book_back_top">← Wróć do karty</string>
+    <string name="book_back">Wróć do karty</string>
+    <string name="book_build_title">Budowa formy</string>
+    <string name="book_note_title">O czasie</string>
+    <string name="book_row_open">rozwinięta</string>
+    <string name="book_row_closed">zwinięta</string>
+    <string name="book_asked">Osoba z karty</string>
+    <string name="book_no_person">Forma nieosobowa</string>
+    <string name="book_not_applicable">Nie dotyczy: %1$s</string>
+    <string name="book_no_data">Brak danych</string>
+    <string name="book_no_build">Brak objaśnienia budowy</string>
+    <string name="book_no_note">Brak notki o tym czasie.</string>
+    <string name="block_keep">stałe</string>
+    <string name="block_replace">zamień</string>
+    <string name="block_remove">usuń</string>
+    <string name="block_add">dodaj</string>
+    <string name="note_meaning">Sens</string>
+    <string name="note_cues">Wskazówki</string>
+    <string name="note_pitfall">Pułapka</string>
+    <string name="note_contrast">Kontrast</string>
+    <string name="note_examples">Przykłady</string>
+    <string name="note_why">Dlaczego? %1$s</string>
 
     <string name="result_right">Dobrze!</string>
     <string name="result_helped">Poprawnie z pomocą. Wróci do powtórki.</string>

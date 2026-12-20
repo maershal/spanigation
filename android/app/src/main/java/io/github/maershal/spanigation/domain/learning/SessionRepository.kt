@@ -44,6 +44,8 @@ data class SessionQuestion(
     val helped: Boolean,
     /** After grading it holds the graded text. */
     val draft: Draft = Draft(),
+    /** The form unfolded in the open book; null when the book is closed. */
+    val bookFormId: String? = null,
 )
 
 data class Session(
@@ -115,6 +117,17 @@ interface SessionRepository {
 
     /** Ignored, with false as the result, when a newer draft is stored or the question has been graded. */
     suspend fun saveDraft(question: OccurrenceKey, draft: Draft): Boolean
+
+    /**
+     * Opens the book at the form of the current question. Before the solution is visible this marks the question
+     * as helped for good; later it changes nothing about the grade. Returns false when it is not the current one.
+     */
+    suspend fun openBook(question: OccurrenceKey): Boolean
+
+    /** Unfolds another form in the open book. The question stays the same. */
+    suspend fun showInBook(question: OccurrenceKey, formId: String): Boolean
+
+    suspend fun closeBook(question: OccurrenceKey): Boolean
 
     /** Leaves a checked question for the next one. Repeating it does not skip another question. */
     suspend fun advance(question: OccurrenceKey): Boolean

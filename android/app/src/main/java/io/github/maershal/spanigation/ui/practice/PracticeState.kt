@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.domain.learning.AnswerDifference
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.RoundSummary
+import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 
@@ -15,6 +16,8 @@ data class PracticeState(
     val failed: Boolean = false,
     /** "Sprawdź" was used with nothing typed. Cleared by typing. */
     val blankAnswer: Boolean = false,
+    /** The phone has a suitable voice. */
+    val canListen: Boolean = false,
 )
 
 sealed interface PracticeStep {
@@ -32,6 +35,24 @@ sealed interface PracticeStep {
         val graded: Int,
         val correctionsOnly: Boolean,
         val stage: CardStage,
+        /** The book was used before answering, so even a correct answer comes back as a correction. */
+        val helped: Boolean,
+    ) : PracticeStep {
+        /** What may be read aloud now: the solution only once it is visible. */
+        val spoken: String
+            get() = when (stage) {
+                CardStage.InMind, is CardStage.Typing -> title.verb.lemma
+                is CardStage.Revealed -> stage.answers.first()
+                is CardStage.Checked -> stage.answers.first()
+            }
+    }
+
+    /** The book opened from the question [key]. [openForm] is unfolded, [questionForm] is what the question asks for. */
+    data class Book(
+        val key: OccurrenceKey,
+        val page: BookPage,
+        val questionForm: String,
+        val openForm: String,
     ) : PracticeStep
 
     data class Finished(
@@ -91,6 +112,10 @@ interface PracticeActions {
     fun insert(char: Char)
     fun check(question: OccurrenceKey)
     fun dontKnow(question: OccurrenceKey)
+    fun openBook(question: OccurrenceKey)
+    fun showInBook(question: OccurrenceKey, formId: String)
+    fun closeBook(question: OccurrenceKey)
+    fun listen(text: String)
     fun next(question: OccurrenceKey)
     fun startAnother(correctionsOnly: Boolean)
     fun finish()

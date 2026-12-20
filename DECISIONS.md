@@ -48,6 +48,11 @@
 | 44 | 2026-12-20 | Pasek postępu pokazuje tylko ocenione karty, bez kolorów wyniku | Wynik rundy należy do podsumowania |
 | 45 | 2026-12-20 | Polską odmianę liczebników wybiera kod, nie `plurals` | Androidowe `plurals` idą za językiem telefonu, a interfejs jest zawsze polski |
 | 46 | 2026-12-20 | „Książka” i „Posłuchaj” pojawią się na karcie dopiero w etapie 07 | Nie pokazujemy nieaktywnych przycisków |
+| 47 | 2026-12-20 | „Budowa formy” i „O czasie” to dwie części jednego ekranu, choć prompt 07 mówi o dwóch widokach | Rozdział C i decyzja 39 są nadrzędne; ocena na telefonie |
+| 48 | 2026-12-20 | Czytnik ekranu dostaje zdanie reguły z danych, a bloki są dla niego ukryte | Jedna instrukcja zamiast listy fragmentów (C „Dostępność”) |
+| 49 | 2026-12-20 | Każdy blok ma podpis: stałe, zamień, usuń, dodaj; spacja w bloku to ␣ | Kolor nie może być jedyną informacją, a spacja w *habéis vuelto* byłaby niewidoczna |
+| 50 | 2026-12-20 | Po powrocie z książki fokus ma przycisk „Książka”, a nie pole | Wymaganie z rozdziału C; wpis i kursor czekają w polu |
+| 51 | 2026-12-20 | Testy przepływu ćwiczeń wyłączają systemową klawiaturę, poza próbą małego ekranu | Klawiatura pojawiała się z losowym opóźnieniem i przesuwała przyciski pod stuknięciem testu; tekst wpisują same testy |
 
 ## Biblioteki dodane w etapie 03
 

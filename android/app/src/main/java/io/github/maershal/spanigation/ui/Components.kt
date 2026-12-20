@@ -32,7 +32,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.CategoryGroup
 import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.content.VerbCategory
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -123,6 +125,12 @@ private val dayAndMonth = DateTimeFormatter.ofPattern("d MMMM", Locale.forLangua
 
 /** E.g. *21 grudnia*. */
 fun polishDay(day: LocalDate): String = dayAndMonth.format(day)
+
+/** E.g. *Indicativo · Presente*. Other groups name the mood in the category itself, or have none. */
+fun categoryLabel(category: VerbCategory): String = when (category.group) {
+    CategoryGroup.INDICATIVO_START, CategoryGroup.INDICATIVO_FURTHER -> "Indicativo · ${category.nameEs}"
+    else -> category.nameEs
+}
 
 /** E.g. *tú · Presente*. A [pronoun] narrows the person down to the cue that was really shown. */
 fun slotLabel(slot: FormSlot, pronoun: String? = null): String {
