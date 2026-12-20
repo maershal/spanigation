@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trener hiszpańskiego – paczka treści v1",
+  "description": "Format es-ES z opisami po polsku. Po walidacji struktury importer sprawdza klucze, powiązania, odtworzenie form z bloków i konflikty z biblioteką.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "packId", "titlePl", "locale", "source", "verbs", "forms", "exercises"],
+  "properties": {
+    "schemaVersion": {"type": "integer", "const": 1},
+    "packId": {"$ref": "#/$defs/shortId"},
+    "titlePl": {"$ref": "#/$defs/text"},
+    "locale": {"const": "es-ES"},
+    "source": {"$ref": "#/$defs/text"},
+    "verbs": {"type": "array", "items": {"$ref": "#/$defs/verb"}},
+    "forms": {"type": "array", "items": {"$ref": "#/$defs/form"}},
+    "exercises": {"type": "array", "items": {"$ref": "#/$defs/exercise"}},
+    "notes": {"type": "array", "items": {"$ref": "#/$defs/note"}},
+    "builds": {"type": "array", "items": {"$ref": "#/$defs/build"}},
+    "notApplicable": {"type": "array", "items": {"$ref": "#/$defs/exception"}}
+  },
+  "anyOf": [
+    {"required": ["verbs"], "properties": {"verbs": {"minItems": 1}}},
+    {"required": ["forms"], "properties": {"forms": {"minItems": 1}}},
+    {"required": ["exercises"], "properties": {"exercises": {"minItems": 1}}},
+    {"required": ["notes"], "properties": {"notes": {"minItems": 1}}},
+    {"required": ["builds"], "properties": {"builds": {"minItems": 1}}},
+    {"required": ["notApplicable"], "properties": {"notApplicable": {"minItems": 1}}}
+  ],
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "maxLength": 4000, "pattern": "\\S"},
+    "shortId": {"type": "string", "maxLength": 64, "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "exerciseId": {"type": "string", "maxLength": 96, "pattern": "^[a-z0-9][a-z0-9_-]*(\\.[a-z0-9][a-z0-9_-]*)*$"},
+    "formId": {
+      "type": "string",
+      "maxLength": 96,
+      "description": "verbId + kropka + kod kategorii bez prefiksu ind. + kropka + osoba. Zgodność z polami danego rekordu sprawdza importer.",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}\\.((pres|pret|impf|perf|plup|fut|futperf|cond|condperf|subj\\.(pres|perf|impf|plup)|peri\\.(ir_a|estar_ger|acabar_de))\\.[123](sg|pl)|imp\\.(aff|neg)\\.(2sg|3sg|[123]pl)|nf\\.(ger|part)\\.none)$"
+    },
+    "answer": {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[^\\s_]+( [^\\s_]+)*$"},
+    "category": {
+      "type": "string",
+      "enum": [
+        "ind.pres", "ind.pret", "ind.impf", "ind.perf", "ind.plup", "ind.fut", "ind.futperf", "ind.cond", "ind.condperf",
+        "subj.pres", "subj.perf", "subj.impf", "subj.plup",
+        "imp.aff", "imp.neg", "nf.ger", "nf.part", "peri.ir_a", "peri.estar_ger", "peri.acabar_de"
+      ]
+    },
+    "person": {"type": "string", "enum": ["1sg", "2sg", "3sg", "1pl", "2pl", "3pl", "none"]},
+    "personRule": {
+      "if": {"properties": {"category": {"enum": ["nf.ger", "nf.part"]}}},
+      "then": {"properties": {"person": {"const": "none"}}},
+      "else": {
+        "if": {"properties": {"category": {"enum": ["imp.aff", "imp.neg"]}}},
+        "then": {"properties": {"person": {"enum": ["2sg", "3sg", "1pl", "2pl", "3pl"]}}},
+        "else": {"properties": {"person": {"enum": ["1sg", "2sg", "3sg", "1pl", "2pl", "3pl"]}}}
+      }
+    },
+    "verb": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "lemma", "pl"],
+      "properties": {
+        "id": {"$ref": "#/$defs/shortId"},
+        "lemma": {"$ref": "#/$defs/text"},
+        "pl": {"$ref": "#/$defs/text"},
+        "rank": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+        "regularity": {"enum": ["regular", "irregular"]},
+        "pronominal": {"type": "boolean"}
+      }
+    },
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "verbId", "category", "person", "answers"],
+      "properties": {
+        "id": {"$ref": "#/$defs/formId"},
+        "verbId": {"$ref": "#/$defs/shortId"},
+        "category": {"$ref": "#/$defs/category"},
+        "person": {"$ref": "#/$defs/person"},
+        "answers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/answer"}}
+      },
+      "allOf": [{"$ref": "#/$defs/personRule"}]
+    },
+    "exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verbId", "category", "person", "reasonPl"],
+      "properties": {
+        "verbId": {"$ref": "#/$defs/shortId"},
+        "category": {"$ref": "#/$defs/category"},
+        "person": {"$ref": "#/$defs/person"},
+        "reasonPl": {"$ref": "#/$defs/text"}
+      },
+      "allOf": [{"$ref": "#/$defs/personRule"}]
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "level", "topic", "formIds", "es", "pl", "whyPl"],
+      "properties": {
+        "id": {"$ref": "#/$defs/exerciseId"},
+        "level": {"enum": ["A1", "A2", "B1", "B2", "C1", "C2"]},
+        "topic": {"$ref": "#/$defs/text"},
+        "formIds": {
+          "type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true,
+          "description": "Najpierw forma docelowa, potem dopuszczalne alternatywy dla pytania bez wskazanej kategorii.",
+          "items": {"$ref": "#/$defs/formId"}
+        },
+        "es": {"type": "string", "maxLength": 4000, "pattern": "^[^_]*___[^_]*$", "allOf": [{"pattern": "[^\\s_]"}]},
+        "pl": {"$ref": "#/$defs/text"},
+        "whyPl": {"$ref": "#/$defs/text"}
+      }
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "meaningPl", "cuesPl", "pitfallPl", "contrastPl", "examples"],
+      "properties": {
+        "category": {"$ref": "#/$defs/category"},
+        "meaningPl": {"$ref": "#/$defs/text"},
+        "cuesPl": {"$ref": "#/$defs/text"},
+        "pitfallPl": {"$ref": "#/$defs/text"},
+        "contrastPl": {"$ref": "#/$defs/text"},
+        "examples": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/example"}}
+      }
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["es", "pl", "whyPl"],
+      "properties": {
+        "es": {"type": "string", "maxLength": 4000, "pattern": "\\S", "not": {"pattern": "_"}},
+        "pl": {"$ref": "#/$defs/text"},
+        "whyPl": {"$ref": "#/$defs/text"}
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formId", "answer", "rulePl", "blocks"],
+      "properties": {
+        "formId": {"$ref": "#/$defs/formId"},
+        "answer": {"$ref": "#/$defs/answer"},
+        "rulePl": {"$ref": "#/$defs/text"},
+        "blocks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/block"}}
+      }
+    },
+    "fragment": {"type": "string", "minLength": 1, "maxLength": 120},
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "text"],
+          "properties": {"op": {"enum": ["keep", "remove", "add"]}, "text": {"$ref": "#/$defs/fragment"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "from", "to"],
+          "properties": {"op": {"const": "replace"}, "from": {"$ref": "#/$defs/fragment"}, "to": {"$ref": "#/$defs/fragment"}}
+        }
+      ]
+    }
+  }
+}

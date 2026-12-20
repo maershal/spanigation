@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Spanigation</string>
+    <string name="home_title">Trener hiszpańskiego</string>
+    <string name="home_trial_title">Wersja próbna</string>
+    <string name="home_build_title">O aplikacji</string>
+    <string name="home_status_body">To szkielet aplikacji. Ćwiczeń jeszcze tu nie ma, pojawią się w kolejnych etapach. Aplikacja działa bez internetu i konta.</string>
+    <string name="home_version">Wersja %1$s</string>
+    <string name="home_characters_title">Hiszpańskie znaki</string>
+    <string name="home_characters_sample" translatable="false">á é í ó ú ü ñ ¿ ¡</string>
+</resources>
