@@ -1,0 +1,131 @@
+package io.github.maershal.spanigation.ui
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.FormSlot
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+val SpanishLocale = LocaleList("es-ES")
+
+/** A span rather than a text style, because only spans tell TalkBack to change the language. */
+fun spanish(text: String) = AnnotatedString(text, SpanStyle(localeList = SpanishLocale))
+
+/**
+ * One scrolling column, centred on wide screens and kept clear of system bars and the keyboard.
+ * [spacing] separates the elements and the content from the top and bottom edges.
+ */
+@Composable
+fun ScreenColumn(modifier: Modifier = Modifier, spacing: Dp = 16.dp, content: @Composable ColumnScope.() -> Unit) {
+    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .safeDrawingPadding()
+                .verticalScroll(rememberScrollState()),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            Column(
+                modifier = Modifier
+                    .widthIn(max = 560.dp)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = spacing),
+                verticalArrangement = Arrangement.spacedBy(spacing),
+                content = content,
+            )
+        }
+    }
+}
+
+@Composable
+fun InfoCard(title: String, content: @Composable ColumnScope.() -> Unit) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.semantics { heading() },
+            )
+            content()
+        }
+    }
+}
+
+@Composable
+fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Button(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().heightIn(min = 56.dp),
+        shape = MaterialTheme.shapes.small,
+    ) { Text(text, textAlign = TextAlign.Center) }
+}
+
+@Composable
+fun SideButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
+        shape = MaterialTheme.shapes.small,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+    ) { Text(text, textAlign = TextAlign.Center) }
+}
+
+/**
+ * Picks the Polish plural of a counted noun. Android plurals would follow the language of the phone,
+ * while this interface is always Polish.
+ */
+@StringRes
+fun polishPlural(count: Int, @StringRes one: Int, @StringRes few: Int, @StringRes many: Int): Int = when {
+    count == 1 -> one
+    count % 10 in 2..4 && count % 100 !in 12..14 -> few
+    else -> many
+}
+
+fun repeatMistakesLabel(count: Int): Int = polishPlural(
+    count, R.string.repeat_mistakes_one, R.string.repeat_mistakes_few, R.string.repeat_mistakes_many,
+)
+
+private val dayAndMonth = DateTimeFormatter.ofPattern("d MMMM", Locale.forLanguageTag("pl-PL"))
+
+/** E.g. *21 grudnia*. */
+fun polishDay(day: LocalDate): String = dayAndMonth.format(day)
+
+/** E.g. *tú · Presente*. A [pronoun] narrows the person down to the cue that was really shown. */
+fun slotLabel(slot: FormSlot, pronoun: String? = null): String {
+    val person = pronoun ?: slot.category.pronouns(slot.person).joinToString("/")
+    return listOf(person, slot.category.nameEs).filter { it.isNotEmpty() }.joinToString(" · ")
+}

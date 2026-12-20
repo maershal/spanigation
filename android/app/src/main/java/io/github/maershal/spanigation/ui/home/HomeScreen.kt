@@ -1,73 +1,140 @@
 package io.github.maershal.spanigation.ui.home
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.AppInfo
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.PracticeOverview
+import io.github.maershal.spanigation.domain.learning.SessionPlanner
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import io.github.maershal.spanigation.ui.InfoCard
+import io.github.maershal.spanigation.ui.MainButton
+import io.github.maershal.spanigation.ui.ScreenColumn
+import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.polishDay
+import io.github.maershal.spanigation.ui.polishPlural
+import io.github.maershal.spanigation.ui.repeatMistakesLabel
+import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 
-private val MaxContentWidth = 560.dp
-private val SpanishLocale = LocaleList("es-ES")
+class HomeActions(
+    val onStart: (correctionsOnly: Boolean) -> Unit = {},
+    val onResume: () -> Unit = {},
+    val onEndRound: (sessionId: String) -> Unit = {},
+    val onThemeChange: (ThemeChoice) -> Unit = {},
+)
 
+/** "Dzisiaj". Links to other sections are added together with those sections. */
 @Composable
-fun HomeScreen(state: HomeState, onThemeChange: (ThemeChoice) -> Unit, modifier: Modifier = Modifier) {
-    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .safeDrawingPadding()
-                .verticalScroll(rememberScrollState()),
-            contentAlignment = Alignment.TopCenter,
-        ) {
-            Column(
-                modifier = Modifier
-                    .widthIn(max = MaxContentWidth)
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.home_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.semantics { heading() },
-                )
-                BuildStatusCard(state.appInfo)
-                LibraryCard(state.deck, state.summary)
-                ThemeCard(state.theme, onThemeChange)
-                SpanishCharactersCard()
+fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modifier) {
+    ScreenColumn(modifier) {
+        Text(
+            text = stringResource(R.string.home_title),
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.semantics { heading() },
+        )
+        when (val practice = state.practice) {
+            PracticeInfo.Loading -> Unit
+            PracticeInfo.Failed -> Text(
+                text = stringResource(R.string.today_read_failed),
+                color = MaterialTheme.colorScheme.error,
+            )
+            // While the deck is being prepared, the library card below says so.
+            is PracticeInfo.Ready -> if (state.deck != StarterDeckState.Preparing) {
+                PracticeCard(practice.overview, state.command.failed, actions)
             }
         }
+        LibraryCard(state.deck, state.summary)
+        ThemeCard(state.theme, actions.onThemeChange)
+        BuildStatusCard(state.appInfo)
     }
+}
+
+@Composable
+private fun PracticeCard(overview: PracticeOverview, failed: Boolean, actions: HomeActions) {
+    InfoCard(title = stringResource(R.string.today_set_title)) {
+        if (overview.categories.isNotEmpty()) {
+            Text(spanish(overview.categories.joinToString(", ") { it.nameEs }))
+        }
+        val open = overview.open
+        if (open != null) {
+            MainButton(
+                text = stringResource(R.string.today_resume, open.position + 1, open.questions.size),
+                onClick = actions.onResume,
+            )
+            SideButton(stringResource(R.string.today_end_round), onClick = { actions.onEndRound(open.id) })
+            SecondaryText(stringResource(R.string.today_end_round_hint))
+        } else {
+            NewRound(overview, actions.onStart)
+        }
+        if (failed) {
+            Text(
+                text = stringResource(R.string.today_save_failed),
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+    }
+}
+
+@Composable
+private fun NewRound(overview: PracticeOverview, onStart: (Boolean) -> Unit) {
+    val size = overview.nextRoundSize
+    val nextDueDay = overview.nextDueDay
+    when {
+        size > 0 -> {
+            val cards = polishPlural(size, R.string.cards_one, R.string.cards_few, R.string.cards_many)
+            SecondaryText("${stringResource(cards, size)} · ${stringResource(R.string.today_mixed)}")
+            MainButton(
+                text = if (size == SessionPlanner.MAX_QUESTIONS) {
+                    stringResource(R.string.today_start)
+                } else {
+                    stringResource(R.string.today_start_short, size)
+                },
+                onClick = { onStart(false) },
+            )
+        }
+        nextDueDay != null -> Text(stringResource(R.string.today_all_done, polishDay(nextDueDay)))
+        else -> Text(stringResource(R.string.today_nothing))
+    }
+    when {
+        overview.toFix > 0 -> SideButton(
+            text = stringResource(repeatMistakesLabel(overview.toFix), overview.toFix),
+            onClick = { onStart(true) },
+        )
+        size > 0 || nextDueDay != null -> SecondaryText(stringResource(R.string.no_mistakes))
+    }
+}
+
+@Composable
+private fun SecondaryText(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Composable
@@ -78,11 +145,7 @@ private fun BuildStatusCard(appInfo: AppInfo) {
         ),
     ) {
         Text(stringResource(R.string.home_status_body))
-        Text(
-            text = stringResource(R.string.home_version, appInfo.versionName),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        SecondaryText(stringResource(R.string.home_version, appInfo.versionName))
     }
 }
 
@@ -146,44 +209,22 @@ private val ThemeChoice.label: Int
         ThemeChoice.DARK -> R.string.theme_dark
     }
 
-@Composable
-private fun SpanishCharactersCard() {
-    InfoCard(title = stringResource(R.string.home_characters_title)) {
-        Text(
-            text = stringResource(R.string.home_characters_sample),
-            style = MaterialTheme.typography.titleLarge.copy(localeList = SpanishLocale),
-        )
-    }
-}
-
-@Composable
-private fun InfoCard(title: String, content: @Composable () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.semantics { heading() },
-            )
-            content()
-        }
-    }
-}
-
 private val PreviewState = HomeState(
     appInfo = AppInfo(versionName = "0.1.0", isTrialBuild = true),
     deck = StarterDeckState.Ready(loadedNow = true),
     summary = LibrarySummary(verbs = 12, forms = 72, builds = 72, notes = 1, exercises = 0, hasExamples = true),
+    practice = PracticeInfo.Ready(
+        PracticeOverview(
+            open = null, toFix = 3, available = 72, nextDueDay = null, categories = listOf(VerbCategory.PRETERITE),
+        ),
+    ),
 )
 
 @Preview(locale = "pl")
 @Composable
 private fun HomeScreenPreview() {
     SpanigationTheme(darkTheme = false) {
-        HomeScreen(PreviewState, onThemeChange = {})
+        HomeScreen(PreviewState, HomeActions())
     }
 }
 
@@ -191,6 +232,6 @@ private fun HomeScreenPreview() {
 @Composable
 private fun HomeScreenDarkLargeTextPreview() {
     SpanigationTheme(darkTheme = true) {
-        HomeScreen(PreviewState, onThemeChange = {})
+        HomeScreen(PreviewState, HomeActions())
     }
 }

@@ -43,6 +43,11 @@
 | 39 | 2026-12-20 | Książka jako jeden przewijany ekran z rozwijanymi osobami, na próbę | Decyzja właściciela „spróbujemy”; ocena na telefonie w etapie 07, w razie czego wracają dwie zakładki |
 | 40 | 2026-12-20 | Wymowa przez systemowy syntezator, tylko głos es-ES działający offline | Decyzja właściciela; nie wymaga `INTERNET` ani nowej biblioteki |
 | 41 | 2026-12-20 | Wyłączenie czasownika lub formy z ćwiczeń zapisywane osobno, nie przez `active` | Decyzja właściciela; nieaktywna treść znika też z wyszukiwania, a wyłączona ma w nim zostać |
+| 42 | 2026-12-20 | Po zmianie ekranu ćwiczeń stuknięcia są pomijane przez 300 ms | Drugie stuknięcie celowało w poprzedni ekran; bez tego odkryłoby następną kartę |
+| 43 | 2026-12-20 | Wpisywany tekst zapisuje zakres korutyn aplikacji, a nie ekranu | Ostatnie znaki mają się zapisać także przy zamykaniu ekranu |
+| 44 | 2026-12-20 | Pasek postępu pokazuje tylko ocenione karty, bez kolorów wyniku | Wynik rundy należy do podsumowania |
+| 45 | 2026-12-20 | Polską odmianę liczebników wybiera kod, nie `plurals` | Androidowe `plurals` idą za językiem telefonu, a interfejs jest zawsze polski |
+| 46 | 2026-12-20 | „Książka” i „Posłuchaj” pojawią się na karcie dopiero w etapie 07 | Nie pokazujemy nieaktywnych przycisków |
 
 ## Biblioteki dodane w etapie 03
 

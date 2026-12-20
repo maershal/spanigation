@@ -1,0 +1,281 @@
+package io.github.maershal.spanigation.ui.practice
+
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.text.TextRange
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import io.github.maershal.spanigation.domain.learning.Answer
+import io.github.maershal.spanigation.domain.learning.AnswerCheck
+import io.github.maershal.spanigation.domain.learning.AnswerDifference
+import io.github.maershal.spanigation.domain.learning.AnswerGrader
+import io.github.maershal.spanigation.domain.learning.Attempt
+import io.github.maershal.spanigation.domain.learning.Draft
+import io.github.maershal.spanigation.domain.learning.Grade
+import io.github.maershal.spanigation.domain.learning.GradingResult
+import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.Mistake
+import io.github.maershal.spanigation.domain.learning.OccurrenceKey
+import io.github.maershal.spanigation.domain.learning.OccurrencePhase
+import io.github.maershal.spanigation.domain.learning.RefusalReason
+import io.github.maershal.spanigation.domain.learning.ReviewRepository
+import io.github.maershal.spanigation.domain.learning.RoundSummary
+import io.github.maershal.spanigation.domain.learning.Session
+import io.github.maershal.spanigation.domain.learning.SessionQuestion
+import io.github.maershal.spanigation.domain.learning.SessionRepository
+import io.github.maershal.spanigation.domain.learning.SessionRequest
+import io.github.maershal.spanigation.domain.library.FormTitle
+import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
+import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeSource
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/**
+ * Shows the open practice round. The database is the only source of truth: every command is stored first
+ * and then the round is read again, so a restart at any moment leads back to the same screen.
+ *
+ * [storageScope] outlives the screen, so that the last keystrokes are stored even when the screen closes.
+ */
+class PracticeViewModel(
+    private val sessions: SessionRepository,
+    private val reviews: ReviewRepository,
+    private val library: LibraryRepository,
+    private val settings: SettingsRepository,
+    private val storageScope: CoroutineScope,
+) : ViewModel(), PracticeActions {
+    private val mutableState = MutableStateFlow(PracticeState())
+    val state: StateFlow<PracticeState> = mutableState.asStateFlow()
+
+    private var round: Session? = null
+    private var editor: Editor? = null
+
+    private var busy = false
+    private var failedCommand: suspend () -> Unit = {}
+    private var shownAt = TimeSource.Monotonic.markNow()
+
+    /** Kept while the same question is open, so switching to self-assessment and back loses nothing. */
+    private class Editor(val question: OccurrenceKey, draft: Draft) {
+        val field = TextFieldState(draft.text, TextRange(draft.cursor.coerceIn(0, draft.text.length)))
+        var saved = draft
+    }
+
+    init {
+        execute {}
+        viewModelScope.launch {
+            state.map { ((it.step as? PracticeStep.Card)?.stage as? CardStage.Typing)?.field }
+                .distinctUntilChanged { old, new -> old === new }
+                .collectLatest { field ->
+                    if (field != null) {
+                        snapshotFlow { field.text.toString() to field.selection.end }
+                            .collect { (text, cursor) -> saveDraft(text, cursor) }
+                    }
+                }
+        }
+    }
+
+    override fun setMethod(method: AnswerMethod) {
+        val session = round ?: return
+        command {
+            if (sessions.setAnswerMethod(session.id, method)) settings.setAnswerMethod(method)
+        }
+    }
+
+    override fun reveal(question: OccurrenceKey) = command { sessions.reveal(question) }
+
+    override fun rate(question: OccurrenceKey, knewIt: Boolean) =
+        command { reviews.grade(question, Answer.SelfAssessed(knewIt)) }
+
+    override fun insert(char: Char) {
+        editor?.field?.edit {
+            val start = selection.min
+            if (length - selection.length < MAX_ANSWER_LENGTH) {
+                replace(start, selection.max, char.toString())
+                selection = TextRange(start + 1)
+            }
+        }
+    }
+
+    override fun check(question: OccurrenceKey) {
+        val field = editor?.takeIf { it.question == question }?.field ?: return
+        command {
+            // Read when the command runs: after a failed save the text may have been corrected.
+            val result = reviews.grade(question, Answer.Typed(field.text.toString()))
+            if (result == GradingResult.Refused(RefusalReason.BLANK_ANSWER)) {
+                mutableState.update { it.copy(blankAnswer = true) }
+            }
+        }
+    }
+
+    override fun dontKnow(question: OccurrenceKey) = command { reviews.grade(question, Answer.DontKnow) }
+
+    override fun next(question: OccurrenceKey) = command { sessions.advance(question) }
+
+    override fun startAnother(correctionsOnly: Boolean) {
+        val finished = round ?: return
+        command {
+            sessions.start(SessionRequest(ItemKind.FORM, finished.filter, correctionsOnly, finished.answerMethod))
+        }
+    }
+
+    override fun finish() {
+        val finished = round ?: return
+        command { sessions.close(finished.id) }
+    }
+
+    override fun retry() = execute(failedCommand)
+
+    /** Ignores a tap that follows a change of screen too closely: it was aimed at what had been there before. */
+    private fun command(action: suspend () -> Unit) {
+        if (shownAt.elapsedNow() >= DOUBLE_TAP) execute(action)
+    }
+
+    /** One at a time. Every action may be repeated, because the repositories recognise what is already stored. */
+    private fun execute(action: suspend () -> Unit) {
+        if (busy) return
+        busy = true
+        mutableState.update { it.copy(blankAnswer = false) }
+        viewModelScope.launch {
+            try {
+                // A grade given just before leaving the screen still has to be stored.
+                withContext(NonCancellable) { action() }
+                show(readStep())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                failedCommand = action
+                mutableState.update { it.copy(failed = true) }
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    private fun show(step: PracticeStep) {
+        if (step != state.value.step) shownAt = TimeSource.Monotonic.markNow()
+        mutableState.update { it.copy(step = step, failed = false) }
+    }
+
+    private fun saveDraft(text: String, cursor: Int) {
+        val editor = editor ?: return
+        if (text == editor.saved.text && cursor == editor.saved.cursor) return
+        if (text != editor.saved.text) mutableState.update { it.copy(blankAnswer = false) }
+        val draft = Draft(text, cursor, editor.saved.version + 1)
+        editor.saved = draft
+        storageScope.launch {
+            try {
+                sessions.saveDraft(editor.question, draft)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // The text is still on screen, the next change saves it again and grading stores it as well.
+            }
+        }
+    }
+
+    private suspend fun readStep(): PracticeStep {
+        val session = sessions.resume(ItemKind.FORM)
+        round = session
+        if (session == null) return PracticeStep.Closed
+        val attempts = sessions.attempts(session.id)
+        val titles = library.formTitles(session.questions.map { it.item.id })
+        val question = session.current ?: return finished(session, attempts, titles)
+        return PracticeStep.Card(
+            key = question.key,
+            title = titles.getValue(question.item.id),
+            pronoun = question.pronoun,
+            marks = session.questions.map {
+                when (it.phase) {
+                    OccurrencePhase.QUESTION, OccurrencePhase.REVEALED -> Mark.WAITING
+                    OccurrencePhase.CHECKED, OccurrencePhase.DONE -> Mark.GRADED
+                    OccurrencePhase.SKIPPED -> Mark.SKIPPED
+                }
+            },
+            graded = attempts.size,
+            correctionsOnly = session.correctionsOnly,
+            stage = stage(question, attempts, titles.getValue(question.item.id)),
+        )
+    }
+
+    private suspend fun stage(question: SessionQuestion, attempts: List<Attempt>, title: FormTitle): CardStage =
+        when (question.phase) {
+            OccurrencePhase.QUESTION -> when (question.answerMethod) {
+                AnswerMethod.IN_MIND -> CardStage.InMind
+                AnswerMethod.TYPED -> CardStage.Typing(fieldFor(question))
+            }
+            OccurrencePhase.REVEALED -> CardStage.Revealed(question.answers)
+            OccurrencePhase.CHECKED -> CardStage.Checked(
+                answers = question.answers,
+                feedback = feedback(question, attempts.single { it.occurrence == question.key }, title),
+            )
+            OccurrencePhase.DONE, OccurrencePhase.SKIPPED -> error("The round stands at a finished question")
+        }
+
+    private fun fieldFor(question: SessionQuestion): TextFieldState {
+        val current = editor?.takeIf { it.question == question.key }
+            ?: Editor(question.key, question.draft).also { editor = it }
+        return current.field
+    }
+
+    /** Built from what is stored, so it looks the same after a restart. The grade itself is never recomputed. */
+    private suspend fun feedback(question: SessionQuestion, attempt: Attempt, title: FormTitle): Feedback {
+        val typed = question.draft.text.trim()
+        val grade = attempt.grade as? Grade.Miss ?: return Feedback.Right(attempt.helped)
+        return when (grade.mistake) {
+            Mistake.DONT_KNOW -> Feedback.DontKnow
+            Mistake.ACCENT -> Feedback.Accent(
+                typed = typed,
+                expected = question.answers.find {
+                    AnswerGrader.check(typed, listOf(it), emptyList()) == AnswerCheck.Graded(grade)
+                } ?: question.answers.first(),
+            )
+            Mistake.OTHER_FORM -> {
+                val others = library.verbEntry(title.verb.id)?.forms.orEmpty().filter { it.id != question.item.id }
+                val check = AnswerGrader.check(typed, question.answers, others) as? AnswerCheck.Graded
+                Feedback.OtherForm(typed, check?.matchedForms.orEmpty().map { it.slot })
+            }
+            Mistake.OTHER -> Feedback.Wrong(
+                typed = typed,
+                difference = question.answers.firstNotNullOfOrNull { AnswerDifference.between(typed, it) },
+            )
+        }
+    }
+
+    private suspend fun finished(
+        session: Session,
+        attempts: List<Attempt>,
+        titles: Map<String, FormTitle>,
+    ): PracticeStep.Finished {
+        val summary = RoundSummary.of(attempts)
+        val questions = session.questions.associateBy { it.key }
+        return PracticeStep.Finished(
+            summary = summary,
+            toRepeat = summary.toRepeat.map { key ->
+                val question = questions.getValue(key)
+                CardName(titles.getValue(question.item.id), question.pronoun)
+            },
+            skipped = session.questions.count { it.phase == OccurrencePhase.SKIPPED },
+            overview = sessions.overview(ItemKind.FORM, session.filter).first(),
+        )
+    }
+
+    companion object {
+        const val MAX_ANSWER_LENGTH = 60
+
+        /** The same limit Android uses to tell a double tap from two taps. */
+        private val DOUBLE_TAP = 300.milliseconds
+    }
+}
