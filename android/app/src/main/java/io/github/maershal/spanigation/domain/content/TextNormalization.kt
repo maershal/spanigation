@@ -1,0 +1,34 @@
+package io.github.maershal.spanigation.domain.content
+
+import java.text.Normalizer
+import java.util.Locale
+
+private val spanish = Locale.forLanguageTag("es-ES")
+
+/** Keeps case, accents and spaces; only unifies the Unicode representation. */
+fun normalizeNfc(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFC)
+
+/** Key for comparing answers: outer and repeated whitespace, case and Unicode form do not matter; accents do. */
+fun answerKey(text: String): String =
+    normalizeNfc(text.trim { it.isPatternSpace() }.collapseSpaces().lowercase(spanish))
+
+private fun String.collapseSpaces(): String = buildString(length) {
+    var pendingSpace = false
+    for (char in this@collapseSpaces) {
+        if (char.isPatternSpace()) {
+            pendingSpace = true
+        } else {
+            if (pendingSpace) append(' ')
+            pendingSpace = false
+            append(char)
+        }
+    }
+}
+
+/**
+ * Whitespace as `\s` means it in JSON Schema patterns (ECMA-262).
+ * A regex would not do: `\s` covers different characters on the JVM and on Android.
+ */
+fun Char.isPatternSpace(): Boolean =
+    this in '\t'..'\r' || this == '\u2028' || this == '\u2029' || this == '\uFEFF' ||
+        Character.getType(this) == Character.SPACE_SEPARATOR.toInt()
