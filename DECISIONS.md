@@ -38,6 +38,7 @@
 | 34 | 2026-12-20 | O zmianie klucza decyduje porównanie odpowiedzi, nie numer wersji treści | Poprawka tłumaczenia nie może usunąć pytania z rundy |
 | 35 | 2026-12-20 | W quizie nie losuje się zaimka, a filtr zaimków przepuszcza zdanie tylko przy wszystkich zaimkach danej osoby | Paczka nie zapisuje, o kim jest zdanie; wylosowane *ella* mogłoby mu przeczyć |
 | 36 | 2026-12-20 | Wylosowany zaimek zachowuje tylko karta „Do poprawy” | Rozdział D mówi o powtórce błędu; zwykła powtórka ma ćwiczyć wszystkie wskazówki |
+| 37 | 2026-12-20 | Ostatnie zdanie notki o *pretérito indefinido* brzmi „Nie utożsamiaj mechanicznie hiszpańskiego czasu z polskim aspektem. Nawet kilka lat można ująć jako całość.” (B02, `talia-startowa-01.json`) | Decyzja właściciela; zastępuje „To nie jest prosty odpowiednik polskiego aspektu.”, bo mówi, czego unikać, i pasuje do przykładu *Viví tres años*; `spanish-checker` nie zgłosił błędów |
 
 ## Biblioteki dodane w etapie 03
 

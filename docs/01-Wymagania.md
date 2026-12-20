@@ -69,7 +69,7 @@ Wejście zaczyna od wskazanej osoby. Na górze pełna forma, pod nią segmenty i
 
 Dla *él*: „W tym czasie *conseguir* zmienia **e** na **i** tylko w trzeciej osobie obu liczb. Odrzuć *-ir*, do *consigu-* dodaj *-ió*". Dla *vosotros*: „Tutaj **e** zostaje. Do *consegu-* dodaj *-isteis*". Przy *hiciste/hizo* wyjaśnij nieregularny temat. Dla *habéis vuelto* pokaż formę *haber* i nieregularny imiesłów, dla *levántate/no te levantes* miejsce zaimka i akcent. Nie wymyślaj pozornej regularności dla *fui*. Bez sprawdzonych bloków pokaż pełną odpowiedź oraz uczciwy brak analizy.
 
-**Notka dla czasu, niezależna od czasownika.** *Pretérito indefinido* przedstawia zdarzenie jako zamkniętą całość, od pojedynczego faktu po kilkuletni okres. Określenia *ayer, anoche, el año pasado, a las ocho* sugerują ramy, ale same nie wybierają czasu. Reguła filmu: *imperfecto* buduje tło (co trwało lub zwykle się działo?), *indefinido* przesuwa akcję (co się wydarzyło?). To nie jest prosty odpowiednik polskiego aspektu.
+**Notka dla czasu, niezależna od czasownika.** *Pretérito indefinido* przedstawia zdarzenie jako zamkniętą całość, od pojedynczego faktu po kilkuletni okres. Określenia *ayer, anoche, el año pasado, a las ocho* sugerują ramy, ale same nie wybierają czasu. Reguła filmu: *imperfecto* buduje tło (co trwało lub zwykle się działo?), *indefinido* przesuwa akcję (co się wydarzyło?). Nie utożsamiaj mechanicznie hiszpańskiego czasu z polskim aspektem. Nawet kilka lat można ująć jako całość.
 
 | Przykład | Tłumaczenie | Dlaczego |
 |---|---|---|

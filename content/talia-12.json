@@ -1,0 +1,2195 @@
+{
+  "schemaVersion": 1,
+  "packId": "talia-12",
+  "titlePl": "Talia startowa – 12 czasowników w indefinido",
+  "locale": "es-ES",
+  "source": "Odtworzone ze zdjęć ekranu pliku talia-12.json (2026-12-20); brakujące fragmenty uzupełnione z talia-startowa-01.json. Sprawdzone przez AI (spanish-checker); 72 formy porównane ze SpanishDict 2026-12-20.",
+  "verbs": [
+    {
+      "id": "conseguir",
+      "lemma": "conseguir",
+      "pl": "zdobyć, uzyskać",
+      "regularity": "irregular"
+    },
+    {
+      "id": "hablar",
+      "lemma": "hablar",
+      "pl": "mówić, rozmawiać",
+      "regularity": "regular"
+    },
+    {
+      "id": "comer",
+      "lemma": "comer",
+      "pl": "jeść",
+      "regularity": "regular"
+    },
+    {
+      "id": "hacer",
+      "lemma": "hacer",
+      "pl": "robić",
+      "regularity": "irregular"
+    },
+    {
+      "id": "trabajar",
+      "lemma": "trabajar",
+      "pl": "pracować",
+      "regularity": "regular"
+    },
+    {
+      "id": "tener",
+      "lemma": "tener",
+      "pl": "mieć",
+      "regularity": "irregular"
+    },
+    {
+      "id": "beber",
+      "lemma": "beber",
+      "pl": "pić",
+      "regularity": "regular"
+    },
+    {
+      "id": "comprar",
+      "lemma": "comprar",
+      "pl": "kupować",
+      "regularity": "regular"
+    },
+    {
+      "id": "salir",
+      "lemma": "salir",
+      "pl": "wychodzić",
+      "regularity": "irregular"
+    },
+    {
+      "id": "escribir",
+      "lemma": "escribir",
+      "pl": "pisać",
+      "regularity": "irregular"
+    },
+    {
+      "id": "vivir",
+      "lemma": "vivir",
+      "pl": "mieszkać, żyć",
+      "regularity": "regular"
+    },
+    {
+      "id": "aprender",
+      "lemma": "aprender",
+      "pl": "uczyć się",
+      "regularity": "regular"
+    }
+  ],
+  "forms": [
+    {
+      "id": "conseguir.pret.1sg",
+      "verbId": "conseguir",
+      "category": "ind.pret",
+      "person": "1sg",
+      "answers": [
+        "conseguí"
+      ]
+    },
+    {
+      "id": "conseguir.pret.2sg",
+      "verbId": "conseguir",
+      "category": "ind.pret",
+      "person": "2sg",
+      "answers": [
+        "conseguiste"
+      ]
+    },
+    {
+      "id": "conseguir.pret.3sg",
+      "verbId": "conseguir",
+      "category": "ind.pret",
+      "person": "3sg",
+      "answers": [
+        "consiguió"
+      ]
+    },
+    {
+      "id": "conseguir.pret.1pl",
+      "verbId": "conseguir",
+      "category": "ind.pret",
+      "person": "1pl",
+      "answers": [
+        "conseguimos"
+      ]
+    },
+    {
+      "id": "conseguir.pret.2pl",
+      "verbId": "conseguir",
+      "category": "ind.pret",
+      "person": "2pl",
+      "answers": [
+        "conseguisteis"
+      ]
+    },
+    {
+      "id": "conseguir.pret.3pl",
+      "verbId": "conseguir",
+      "category": "ind.pret",
+      "person": "3pl",
+      "answers": [
+        "consiguieron"
+      ]
+    },
+    {
+      "id": "hablar.pret.1sg",
+      "verbId": "hablar",
+      "category": "ind.pret",
+      "person": "1sg",
+      "answers": [
+        "hablé"
+      ]
+    },
+    {
+      "id": "hablar.pret.2sg",
+      "verbId": "hablar",
+      "category": "ind.pret",
+      "person": "2sg",
+      "answers": [
+        "hablaste"
+      ]
+    },
+    {
+      "id": "hablar.pret.3sg",
+      "verbId": "hablar",
+      "category": "ind.pret",
+      "person": "3sg",
+      "answers": [
+        "habló"
+      ]
+    },
+    {
+      "id": "hablar.pret.1pl",
+      "verbId": "hablar",
+      "category": "ind.pret",
+      "person": "1pl",
+      "answers": [
+        "hablamos"
+      ]
+    },
+    {
+      "id": "hablar.pret.2pl",
+      "verbId": "hablar",
+      "category": "ind.pret",
+      "person": "2pl",
+      "answers": [
+        "hablasteis"
+      ]
+    },
+    {
+      "id": "hablar.pret.3pl",
+      "verbId": "hablar",
+      "category": "ind.pret",
+      "person": "3pl",
+      "answers": [
+        "hablaron"
+      ]
+    },
+    {
+      "id": "comer.pret.1sg",
+      "verbId": "comer",
+      "category": "ind.pret",
+      "person": "1sg",
+      "answers": [
+        "comí"
+      ]
+    },
+    {
+      "id": "comer.pret.2sg",
+      "verbId": "comer",
+      "category": "ind.pret",
+      "person": "2sg",
+      "answers": [
+        "comiste"
+      ]
+    },
+    {
+      "id": "comer.pret.3sg",
+      "verbId": "comer",
+      "category": "ind.pret",
+      "person": "3sg",
+      "answers": [
+        "comió"
+      ]
+    },
+    {
+      "id": "comer.pret.1pl",
+      "verbId": "comer",
+      "category": "ind.pret",
+      "person": "1pl",
+      "answers": [
+        "comimos"
+      ]
+    },
+    {
+      "id": "comer.pret.2pl",
+      "verbId": "comer",
+      "category": "ind.pret",
+      "person": "2pl",
+      "answers": [
+        "comisteis"
+      ]
+    },
+    {
+      "id": "comer.pret.3pl",
+      "verbId": "comer",
+      "category": "ind.pret",
+      "person": "3pl",
+      "answers": [
+        "comieron"
+      ]
+    },
+    {
+      "id": "hacer.pret.1sg",
+      "verbId": "hacer",
+      "category": "ind.pret",
+      "person": "1sg",
+      "answers": [
+        "hice"
+      ]
+    },
+    {
+      "id": "hacer.pret.2sg",
+      "verbId": "hacer",
+      "category": "ind.pret",
+      "person": "2sg",
+      "answers": [
+        "hiciste"
+      ]
+    },
+    {
+      "id": "hacer.pret.3sg",
+      "verbId": "hacer",
+      "category": "ind.pret",
+      "person": "3sg",
+      "answers": [
+        "hizo"
+      ]
+    },
+    {
+      "id": "hacer.pret.1pl",
+      "verbId": "hacer",
+      "category": "ind.pret",
+      "person": "1pl",
+      "answers": [
+        "hicimos"
+      ]
+    },
+    {
+      "id": "hacer.pret.2pl",
+      "verbId": "hacer",
+      "category": "ind.pret",
+      "person": "2pl",
+      "answers": [
+        "hicisteis"
+      ]
+    },
+    {
+      "id": "hacer.pret.3pl",
+      "verbId": "hacer",
+      "category": "ind.pret",
+      "person": "3pl",
+      "answers": [
+        "hicieron"
+      ]
+    },
+    {
+      "id": "trabajar.pret.1sg",
+      "verbId": "trabajar",
+      "category": "ind.pret",
+      "person": "1sg",
+      "answers": [
+        "trabajé"
+      ]
+    },
+    {
+      "id": "trabajar.pret.2sg",
+      "verbId": "trabajar",
+      "category": "ind.pret",
+      "person": "2sg",
+      "answers": [
+        "trabajaste"
+      ]
+    },
+    {
+      "id": "trabajar.pret.3sg",
+      "verbId": "trabajar",
+      "category": "ind.pret",
+      "person": "3sg",
+      "answers": [
+        "trabajó"
+      ]
+    },
+    {
+      "id": "trabajar.pret.1pl",
+      "verbId": "trabajar",
+      "category": "ind.pret",
+      "person": "1pl",
+      "answers": [
+        "trabajamos"
+      ]
+    },
+    {
+      "id": "trabajar.pret.2pl",
+      "verbId": "trabajar",
+      "category": "ind.pret",
+      "person": "2pl",
+      "answers": [
+        "trabajasteis"
+      ]
+    },
+    {
+      "id": "trabajar.pret.3pl",
+      "verbId": "trabajar",
+      "category": "ind.pret",
+      "person": "3pl",
+      "answers": [
+        "trabajaron"
+      ]
+    },
+    {
+      "id": "tener.pret.1sg",
+      "verbId": "tener",
+      "category": "ind.pret",
+      "person": "1sg",
+      "answers": [
+        "tuve"
+      ]
+    },
+    {
+      "id": "tener.pret.2sg",
+      "verbId": "tener",
+      "category": "ind.pret",
+      "person": "2sg",
+      "answers": [
+        "tuviste"
+      ]
+    },
+    {
+      "id": "tener.pret.3sg",
+      "verbId": "tener",
+      "category": "ind.pret",
+      "person": "3sg",
+      "answers": [
+        "tuvo"
+      ]
+    },
+    {
+      "id": "tener.pret.1pl",
+      "verbId": "tener",
+      "category": "ind.pret",
+      "person": "1pl",
+      "answers": [
+        "tuvimos"
+      ]
+    },
+    {
+      "id": "tener.pret.2pl",
+      "verbId": "tener",
+      "category": "ind.pret",
+      "person": "2pl",
+      "answers": [
+        "tuvisteis"
+      ]
+    },
+    {
+      "id": "tener.pret.3pl",
+      "verbId": "tener",
+      "category": "ind.pret",
+      "person": "3pl",
+      "answers": [
+        "tuvieron"
+      ]
+    },
+    {
+      "id": "beber.pret.1sg",
+      "verbId": "beber",
+      "category": "ind.pret",
+      "person": "1sg",
+      "answers": [
+        "bebí"
+      ]
+    },
+    {
+      "id": "beber.pret.2sg",
+      "verbId": "beber",
+      "category": "ind.pret",
+      "person": "2sg",
+      "answers": [
+        "bebiste"
+      ]
+    },
+    {
+      "id": "beber.pret.3sg",
+      "verbId": "beber",
+      "category": "ind.pret",
+      "person": "3sg",
+      "answers": [
+        "bebió"
+      ]
+    },
+    {
+      "id": "beber.pret.1pl",
+      "verbId": "beber",
+      "category": "ind.pret",
+      "person": "1pl",
+      "answers": [
+        "bebimos"
+      ]
+    },
+    {
+      "id": "beber.pret.2pl",
+      "verbId": "beber",
+      "category": "ind.pret",
+      "person": "2pl",
+      "answers": [
+        "bebisteis"
+      ]
+    },
+    {
+      "id": "beber.pret.3pl",
+      "verbId": "beber",
+      "category": "ind.pret",
+      "person": "3pl",
+      "answers": [
+        "bebieron"
+      ]
+    },
+    {
+      "id": "comprar.pret.1sg",
+      "verbId": "comprar",
+      "category": "ind.pret",
+      "person": "1sg",
+      "answers": [
+        "compré"
+      ]
+    },
+    {
+      "id": "comprar.pret.2sg",
+      "verbId": "comprar",
+      "category": "ind.pret",
+      "person": "2sg",
+      "answers": [
+        "compraste"
+      ]
+    },
+    {
+      "id": "comprar.pret.3sg",
+      "verbId": "comprar",
+      "category": "ind.pret",
+      "person": "3sg",
+      "answers": [
+        "compró"
+      ]
+    },
+    {
+      "id": "comprar.pret.1pl",
+      "verbId": "comprar",
+      "category": "ind.pret",
+      "person": "1pl",
+      "answers": [
+        "compramos"
+      ]
+    },
+    {
+      "id": "comprar.pret.2pl",
+      "verbId": "comprar",
+      "category": "ind.pret",
+      "person": "2pl",
+      "answers": [
+        "comprasteis"
+      ]
+    },
+    {
+      "id": "comprar.pret.3pl",
+      "verbId": "comprar",
+      "category": "ind.pret",
+      "person": "3pl",
+      "answers": [
+        "compraron"
+      ]
+    },
+    {
+      "id": "salir.pret.1sg",
+      "verbId": "salir",
+      "category": "ind.pret",
+      "person": "1sg",
+      "answers": [
+        "salí"
+      ]
+    },
+    {
+      "id": "salir.pret.2sg",
+      "verbId": "salir",
+      "category": "ind.pret",
+      "person": "2sg",
+      "answers": [
+        "saliste"
+      ]
+    },
+    {
+      "id": "salir.pret.3sg",
+      "verbId": "salir",
+      "category": "ind.pret",
+      "person": "3sg",
+      "answers": [
+        "salió"
+      ]
+    },
+    {
+      "id": "salir.pret.1pl",
+      "verbId": "salir",
+      "category": "ind.pret",
+      "person": "1pl",
+      "answers": [
+        "salimos"
+      ]
+    },
+    {
+      "id": "salir.pret.2pl",
+      "verbId": "salir",
+      "category": "ind.pret",
+      "person": "2pl",
+      "answers": [
+        "salisteis"
+      ]
+    },
+    {
+      "id": "salir.pret.3pl",
+      "verbId": "salir",
+      "category": "ind.pret",
+      "person": "3pl",
+      "answers": [
+        "salieron"
+      ]
+    },
+    {
+      "id": "escribir.pret.1sg",
+      "verbId": "escribir",
+      "category": "ind.pret",
+      "person": "1sg",
+      "answers": [
+        "escribí"
+      ]
+    },
+    {
+      "id": "escribir.pret.2sg",
+      "verbId": "escribir",
+      "category": "ind.pret",
+      "person": "2sg",
+      "answers": [
+        "escribiste"
+      ]
+    },
+    {
+      "id": "escribir.pret.3sg",
+      "verbId": "escribir",
+      "category": "ind.pret",
+      "person": "3sg",
+      "answers": [
+        "escribió"
+      ]
+    },
+    {
+      "id": "escribir.pret.1pl",
+      "verbId": "escribir",
+      "category": "ind.pret",
+      "person": "1pl",
+      "answers": [
+        "escribimos"
+      ]
+    },
+    {
+      "id": "escribir.pret.2pl",
+      "verbId": "escribir",
+      "category": "ind.pret",
+      "person": "2pl",
+      "answers": [
+        "escribisteis"
+      ]
+    },
+    {
+      "id": "escribir.pret.3pl",
+      "verbId": "escribir",
+      "category": "ind.pret",
+      "person": "3pl",
+      "answers": [
+        "escribieron"
+      ]
+    },
+    {
+      "id": "vivir.pret.1sg",
+      "verbId": "vivir",
+      "category": "ind.pret",
+      "person": "1sg",
+      "answers": [
+        "viví"
+      ]
+    },
+    {
+      "id": "vivir.pret.2sg",
+      "verbId": "vivir",
+      "category": "ind.pret",
+      "person": "2sg",
+      "answers": [
+        "viviste"
+      ]
+    },
+    {
+      "id": "vivir.pret.3sg",
+      "verbId": "vivir",
+      "category": "ind.pret",
+      "person": "3sg",
+      "answers": [
+        "vivió"
+      ]
+    },
+    {
+      "id": "vivir.pret.1pl",
+      "verbId": "vivir",
+      "category": "ind.pret",
+      "person": "1pl",
+      "answers": [
+        "vivimos"
+      ]
+    },
+    {
+      "id": "vivir.pret.2pl",
+      "verbId": "vivir",
+      "category": "ind.pret",
+      "person": "2pl",
+      "answers": [
+        "vivisteis"
+      ]
+    },
+    {
+      "id": "vivir.pret.3pl",
+      "verbId": "vivir",
+      "category": "ind.pret",
+      "person": "3pl",
+      "answers": [
+        "vivieron"
+      ]
+    },
+    {
+      "id": "aprender.pret.1sg",
+      "verbId": "aprender",
+      "category": "ind.pret",
+      "person": "1sg",
+      "answers": [
+        "aprendí"
+      ]
+    },
+    {
+      "id": "aprender.pret.2sg",
+      "verbId": "aprender",
+      "category": "ind.pret",
+      "person": "2sg",
+      "answers": [
+        "aprendiste"
+      ]
+    },
+    {
+      "id": "aprender.pret.3sg",
+      "verbId": "aprender",
+      "category": "ind.pret",
+      "person": "3sg",
+      "answers": [
+        "aprendió"
+      ]
+    },
+    {
+      "id": "aprender.pret.1pl",
+      "verbId": "aprender",
+      "category": "ind.pret",
+      "person": "1pl",
+      "answers": [
+        "aprendimos"
+      ]
+    },
+    {
+      "id": "aprender.pret.2pl",
+      "verbId": "aprender",
+      "category": "ind.pret",
+      "person": "2pl",
+      "answers": [
+        "aprendisteis"
+      ]
+    },
+    {
+      "id": "aprender.pret.3pl",
+      "verbId": "aprender",
+      "category": "ind.pret",
+      "person": "3pl",
+      "answers": [
+        "aprendieron"
+      ]
+    }
+  ],
+  "exercises": [],
+  "notes": [
+    {
+      "category": "ind.pret",
+      "meaningPl": "Przedstawiasz wydarzenie lub okres z przeszłości jako zamkniętą całość.",
+      "cuesPl": "Ayer, anoche, el año pasado i a las ocho są wskazówkami, a nie regułą wyboru czasu.",
+      "pitfallPl": "Nie utożsamiaj mechanicznie hiszpańskiego czasu z polskim aspektem. Nawet kilka lat można ująć jako całość.",
+      "contrastPl": "Reguła filmu: imperfecto pokazuje tło i zwyczaje. Indefinido opowiada, co się wydarzyło i co było dalej.",
+      "examples": [
+        {
+          "es": "Ayer comí pizza.",
+          "pl": "Wczoraj jadłem pizzę.",
+          "whyPl": "Jeden posiłek jako zamknięta całość."
+        },
+        {
+          "es": "Javier llegó a las ocho.",
+          "pl": "Javier przyjechał o ósmej.",
+          "whyPl": "Przyjazd to konkretne zdarzenie."
+        },
+        {
+          "es": "A las ocho comía pizza cuando llegó Javier.",
+          "pl": "O ósmej jadłem pizzę, kiedy przyjechał Javier.",
+          "whyPl": "Jedzenie trwało w tle, kiedy nastąpił przyjazd."
+        },
+        {
+          "es": "Viví tres años en Madrid.",
+          "pl": "Mieszkałem trzy lata w Madrycie.",
+          "whyPl": "Cały okres ma określoną długość i jest przedstawiony jako zakończony."
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "formId": "conseguir.pret.1sg",
+      "answer": "conseguí",
+      "rulePl": "Tutaj e zostaje. W tym czasie conseguir zmienia e na i tylko w trzeciej osobie. Odrzuć -ir, do consegu- dodaj -í.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "cons"
+        },
+        {
+          "op": "keep",
+          "text": "e"
+        },
+        {
+          "op": "keep",
+          "text": "gu"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "í"
+        }
+      ]
+    },
+    {
+      "formId": "conseguir.pret.2sg",
+      "answer": "conseguiste",
+      "rulePl": "Tutaj e zostaje. W tym czasie conseguir zmienia e na i tylko w trzeciej osobie. Odrzuć -ir, do consegu- dodaj -iste.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "cons"
+        },
+        {
+          "op": "keep",
+          "text": "e"
+        },
+        {
+          "op": "keep",
+          "text": "gu"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "iste"
+        }
+      ]
+    },
+    {
+      "formId": "conseguir.pret.3sg",
+      "answer": "consiguió",
+      "rulePl": "W tym czasie conseguir zmienia e na i tylko w trzeciej osobie obu liczb. Odrzuć -ir, do consigu- dodaj -ió.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "cons"
+        },
+        {
+          "op": "replace",
+          "from": "e",
+          "to": "i"
+        },
+        {
+          "op": "keep",
+          "text": "gu"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "ió"
+        }
+      ]
+    },
+    {
+      "formId": "conseguir.pret.1pl",
+      "answer": "conseguimos",
+      "rulePl": "Tutaj e zostaje. W tym czasie conseguir zmienia e na i tylko w trzeciej osobie. Odrzuć -ir, do consegu- dodaj -imos.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "cons"
+        },
+        {
+          "op": "keep",
+          "text": "e"
+        },
+        {
+          "op": "keep",
+          "text": "gu"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "imos"
+        }
+      ]
+    },
+    {
+      "formId": "conseguir.pret.2pl",
+      "answer": "conseguisteis",
+      "rulePl": "Tutaj e zostaje. W tym czasie conseguir zmienia e na i tylko w trzeciej osobie. Odrzuć -ir, do consegu- dodaj -isteis.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "cons"
+        },
+        {
+          "op": "keep",
+          "text": "e"
+        },
+        {
+          "op": "keep",
+          "text": "gu"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "isteis"
+        }
+      ]
+    },
+    {
+      "formId": "conseguir.pret.3pl",
+      "answer": "consiguieron",
+      "rulePl": "W tym czasie conseguir zmienia e na i tylko w trzeciej osobie obu liczb. Odrzuć -ir, do consigu- dodaj -ieron.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "cons"
+        },
+        {
+          "op": "replace",
+          "from": "e",
+          "to": "i"
+        },
+        {
+          "op": "keep",
+          "text": "gu"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "ieron"
+        }
+      ]
+    },
+    {
+      "formId": "hablar.pret.1sg",
+      "answer": "hablé",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do habl- dodaj -é.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "habl"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "é"
+        }
+      ]
+    },
+    {
+      "formId": "hablar.pret.2sg",
+      "answer": "hablaste",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do habl- dodaj -aste.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "habl"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "aste"
+        }
+      ]
+    },
+    {
+      "formId": "hablar.pret.3sg",
+      "answer": "habló",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do habl- dodaj -ó.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "habl"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "ó"
+        }
+      ]
+    },
+    {
+      "formId": "hablar.pret.1pl",
+      "answer": "hablamos",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do habl- dodaj -amos.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "habl"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "amos"
+        }
+      ]
+    },
+    {
+      "formId": "hablar.pret.2pl",
+      "answer": "hablasteis",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do habl- dodaj -asteis.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "habl"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "asteis"
+        }
+      ]
+    },
+    {
+      "formId": "hablar.pret.3pl",
+      "answer": "hablaron",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do habl- dodaj -aron.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "habl"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "aron"
+        }
+      ]
+    },
+    {
+      "formId": "comer.pret.1sg",
+      "answer": "comí",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do com- dodaj -í.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "com"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "í"
+        }
+      ]
+    },
+    {
+      "formId": "comer.pret.2sg",
+      "answer": "comiste",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do com- dodaj -iste.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "com"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "iste"
+        }
+      ]
+    },
+    {
+      "formId": "comer.pret.3sg",
+      "answer": "comió",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do com- dodaj -ió.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "com"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "ió"
+        }
+      ]
+    },
+    {
+      "formId": "comer.pret.1pl",
+      "answer": "comimos",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do com- dodaj -imos.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "com"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "imos"
+        }
+      ]
+    },
+    {
+      "formId": "comer.pret.2pl",
+      "answer": "comisteis",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do com- dodaj -isteis.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "com"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "isteis"
+        }
+      ]
+    },
+    {
+      "formId": "comer.pret.3pl",
+      "answer": "comieron",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do com- dodaj -ieron.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "com"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "ieron"
+        }
+      ]
+    },
+    {
+      "formId": "hacer.pret.1sg",
+      "answer": "hice",
+      "rulePl": "W tym czasie hacer przyjmuje nieregularny temat hic-. Odrzuć -er, do hic- dodaj -e.",
+      "blocks": [
+        {
+          "op": "replace",
+          "from": "hac",
+          "to": "hic"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "e"
+        }
+      ]
+    },
+    {
+      "formId": "hacer.pret.2sg",
+      "answer": "hiciste",
+      "rulePl": "W tym czasie hacer przyjmuje nieregularny temat hic-. Odrzuć -er, do hic- dodaj -iste.",
+      "blocks": [
+        {
+          "op": "replace",
+          "from": "hac",
+          "to": "hic"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "iste"
+        }
+      ]
+    },
+    {
+      "formId": "hacer.pret.3sg",
+      "answer": "hizo",
+      "rulePl": "W tym czasie hacer ma temat hic-, a dla él, ella i usted piszemy hiz-. Odrzuć -er, do hiz- dodaj -o.",
+      "blocks": [
+        {
+          "op": "replace",
+          "from": "hac",
+          "to": "hiz"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "o"
+        }
+      ]
+    },
+    {
+      "formId": "hacer.pret.1pl",
+      "answer": "hicimos",
+      "rulePl": "W tym czasie hacer przyjmuje nieregularny temat hic-. Odrzuć -er, do hic- dodaj -imos.",
+      "blocks": [
+        {
+          "op": "replace",
+          "from": "hac",
+          "to": "hic"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "imos"
+        }
+      ]
+    },
+    {
+      "formId": "hacer.pret.2pl",
+      "answer": "hicisteis",
+      "rulePl": "W tym czasie hacer przyjmuje nieregularny temat hic-. Odrzuć -er, do hic- dodaj -isteis.",
+      "blocks": [
+        {
+          "op": "replace",
+          "from": "hac",
+          "to": "hic"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "isteis"
+        }
+      ]
+    },
+    {
+      "formId": "hacer.pret.3pl",
+      "answer": "hicieron",
+      "rulePl": "W tym czasie hacer przyjmuje nieregularny temat hic-. Odrzuć -er, do hic- dodaj -ieron.",
+      "blocks": [
+        {
+          "op": "replace",
+          "from": "hac",
+          "to": "hic"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "ieron"
+        }
+      ]
+    },
+    {
+      "formId": "trabajar.pret.1sg",
+      "answer": "trabajé",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do trabaj- dodaj -é.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "trabaj"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "é"
+        }
+      ]
+    },
+    {
+      "formId": "trabajar.pret.2sg",
+      "answer": "trabajaste",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do trabaj- dodaj -aste.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "trabaj"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "aste"
+        }
+      ]
+    },
+    {
+      "formId": "trabajar.pret.3sg",
+      "answer": "trabajó",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do trabaj- dodaj -ó.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "trabaj"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "ó"
+        }
+      ]
+    },
+    {
+      "formId": "trabajar.pret.1pl",
+      "answer": "trabajamos",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do trabaj- dodaj -amos.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "trabaj"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "amos"
+        }
+      ]
+    },
+    {
+      "formId": "trabajar.pret.2pl",
+      "answer": "trabajasteis",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do trabaj- dodaj -asteis.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "trabaj"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "asteis"
+        }
+      ]
+    },
+    {
+      "formId": "trabajar.pret.3pl",
+      "answer": "trabajaron",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do trabaj- dodaj -aron.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "trabaj"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "aron"
+        }
+      ]
+    },
+    {
+      "formId": "tener.pret.1sg",
+      "answer": "tuve",
+      "rulePl": "W tym czasie tener przyjmuje nieregularny temat tuv-. Odrzuć -er, do tuv- dodaj -e.",
+      "blocks": [
+        {
+          "op": "replace",
+          "from": "ten",
+          "to": "tuv"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "e"
+        }
+      ]
+    },
+    {
+      "formId": "tener.pret.2sg",
+      "answer": "tuviste",
+      "rulePl": "W tym czasie tener przyjmuje nieregularny temat tuv-. Odrzuć -er, do tuv- dodaj -iste.",
+      "blocks": [
+        {
+          "op": "replace",
+          "from": "ten",
+          "to": "tuv"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "iste"
+        }
+      ]
+    },
+    {
+      "formId": "tener.pret.3sg",
+      "answer": "tuvo",
+      "rulePl": "W tym czasie tener przyjmuje nieregularny temat tuv-. Odrzuć -er, do tuv- dodaj -o.",
+      "blocks": [
+        {
+          "op": "replace",
+          "from": "ten",
+          "to": "tuv"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "o"
+        }
+      ]
+    },
+    {
+      "formId": "tener.pret.1pl",
+      "answer": "tuvimos",
+      "rulePl": "W tym czasie tener przyjmuje nieregularny temat tuv-. Odrzuć -er, do tuv- dodaj -imos.",
+      "blocks": [
+        {
+          "op": "replace",
+          "from": "ten",
+          "to": "tuv"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "imos"
+        }
+      ]
+    },
+    {
+      "formId": "tener.pret.2pl",
+      "answer": "tuvisteis",
+      "rulePl": "W tym czasie tener przyjmuje nieregularny temat tuv-. Odrzuć -er, do tuv- dodaj -isteis.",
+      "blocks": [
+        {
+          "op": "replace",
+          "from": "ten",
+          "to": "tuv"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "isteis"
+        }
+      ]
+    },
+    {
+      "formId": "tener.pret.3pl",
+      "answer": "tuvieron",
+      "rulePl": "W tym czasie tener przyjmuje nieregularny temat tuv-. Odrzuć -er, do tuv- dodaj -ieron.",
+      "blocks": [
+        {
+          "op": "replace",
+          "from": "ten",
+          "to": "tuv"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "ieron"
+        }
+      ]
+    },
+    {
+      "formId": "beber.pret.1sg",
+      "answer": "bebí",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do beb- dodaj -í.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "beb"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "í"
+        }
+      ]
+    },
+    {
+      "formId": "beber.pret.2sg",
+      "answer": "bebiste",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do beb- dodaj -iste.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "beb"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "iste"
+        }
+      ]
+    },
+    {
+      "formId": "beber.pret.3sg",
+      "answer": "bebió",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do beb- dodaj -ió.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "beb"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "ió"
+        }
+      ]
+    },
+    {
+      "formId": "beber.pret.1pl",
+      "answer": "bebimos",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do beb- dodaj -imos.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "beb"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "imos"
+        }
+      ]
+    },
+    {
+      "formId": "beber.pret.2pl",
+      "answer": "bebisteis",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do beb- dodaj -isteis.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "beb"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "isteis"
+        }
+      ]
+    },
+    {
+      "formId": "beber.pret.3pl",
+      "answer": "bebieron",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do beb- dodaj -ieron.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "beb"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "ieron"
+        }
+      ]
+    },
+    {
+      "formId": "comprar.pret.1sg",
+      "answer": "compré",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do compr- dodaj -é.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "compr"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "é"
+        }
+      ]
+    },
+    {
+      "formId": "comprar.pret.2sg",
+      "answer": "compraste",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do compr- dodaj -aste.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "compr"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "aste"
+        }
+      ]
+    },
+    {
+      "formId": "comprar.pret.3sg",
+      "answer": "compró",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do compr- dodaj -ó.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "compr"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "ó"
+        }
+      ]
+    },
+    {
+      "formId": "comprar.pret.1pl",
+      "answer": "compramos",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do compr- dodaj -amos.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "compr"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "amos"
+        }
+      ]
+    },
+    {
+      "formId": "comprar.pret.2pl",
+      "answer": "comprasteis",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do compr- dodaj -asteis.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "compr"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "asteis"
+        }
+      ]
+    },
+    {
+      "formId": "comprar.pret.3pl",
+      "answer": "compraron",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar i do compr- dodaj -aron.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "compr"
+        },
+        {
+          "op": "remove",
+          "text": "ar"
+        },
+        {
+          "op": "add",
+          "text": "aron"
+        }
+      ]
+    },
+    {
+      "formId": "salir.pret.1sg",
+      "answer": "salí",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do sal- dodaj -í.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "sal"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "í"
+        }
+      ]
+    },
+    {
+      "formId": "salir.pret.2sg",
+      "answer": "saliste",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do sal- dodaj -iste.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "sal"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "iste"
+        }
+      ]
+    },
+    {
+      "formId": "salir.pret.3sg",
+      "answer": "salió",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do sal- dodaj -ió.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "sal"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "ió"
+        }
+      ]
+    },
+    {
+      "formId": "salir.pret.1pl",
+      "answer": "salimos",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do sal- dodaj -imos.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "sal"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "imos"
+        }
+      ]
+    },
+    {
+      "formId": "salir.pret.2pl",
+      "answer": "salisteis",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do sal- dodaj -isteis.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "sal"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "isteis"
+        }
+      ]
+    },
+    {
+      "formId": "salir.pret.3pl",
+      "answer": "salieron",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do sal- dodaj -ieron.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "sal"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "ieron"
+        }
+      ]
+    },
+    {
+      "formId": "escribir.pret.1sg",
+      "answer": "escribí",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do escrib- dodaj -í.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "escrib"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "í"
+        }
+      ]
+    },
+    {
+      "formId": "escribir.pret.2sg",
+      "answer": "escribiste",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do escrib- dodaj -iste.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "escrib"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "iste"
+        }
+      ]
+    },
+    {
+      "formId": "escribir.pret.3sg",
+      "answer": "escribió",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do escrib- dodaj -ió.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "escrib"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "ió"
+        }
+      ]
+    },
+    {
+      "formId": "escribir.pret.1pl",
+      "answer": "escribimos",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do escrib- dodaj -imos.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "escrib"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "imos"
+        }
+      ]
+    },
+    {
+      "formId": "escribir.pret.2pl",
+      "answer": "escribisteis",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do escrib- dodaj -isteis.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "escrib"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "isteis"
+        }
+      ]
+    },
+    {
+      "formId": "escribir.pret.3pl",
+      "answer": "escribieron",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do escrib- dodaj -ieron.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "escrib"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "ieron"
+        }
+      ]
+    },
+    {
+      "formId": "vivir.pret.1sg",
+      "answer": "viví",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do viv- dodaj -í.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "viv"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "í"
+        }
+      ]
+    },
+    {
+      "formId": "vivir.pret.2sg",
+      "answer": "viviste",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do viv- dodaj -iste.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "viv"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "iste"
+        }
+      ]
+    },
+    {
+      "formId": "vivir.pret.3sg",
+      "answer": "vivió",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do viv- dodaj -ió.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "viv"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "ió"
+        }
+      ]
+    },
+    {
+      "formId": "vivir.pret.1pl",
+      "answer": "vivimos",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do viv- dodaj -imos.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "viv"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "imos"
+        }
+      ]
+    },
+    {
+      "formId": "vivir.pret.2pl",
+      "answer": "vivisteis",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do viv- dodaj -isteis.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "viv"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "isteis"
+        }
+      ]
+    },
+    {
+      "formId": "vivir.pret.3pl",
+      "answer": "vivieron",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir i do viv- dodaj -ieron.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "viv"
+        },
+        {
+          "op": "remove",
+          "text": "ir"
+        },
+        {
+          "op": "add",
+          "text": "ieron"
+        }
+      ]
+    },
+    {
+      "formId": "aprender.pret.1sg",
+      "answer": "aprendí",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do aprend- dodaj -í.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "aprend"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "í"
+        }
+      ]
+    },
+    {
+      "formId": "aprender.pret.2sg",
+      "answer": "aprendiste",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do aprend- dodaj -iste.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "aprend"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "iste"
+        }
+      ]
+    },
+    {
+      "formId": "aprender.pret.3sg",
+      "answer": "aprendió",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do aprend- dodaj -ió.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "aprend"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "ió"
+        }
+      ]
+    },
+    {
+      "formId": "aprender.pret.1pl",
+      "answer": "aprendimos",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do aprend- dodaj -imos.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "aprend"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "imos"
+        }
+      ]
+    },
+    {
+      "formId": "aprender.pret.2pl",
+      "answer": "aprendisteis",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do aprend- dodaj -isteis.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "aprend"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "isteis"
+        }
+      ]
+    },
+    {
+      "formId": "aprender.pret.3pl",
+      "answer": "aprendieron",
+      "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er i do aprend- dodaj -ieron.",
+      "blocks": [
+        {
+          "op": "keep",
+          "text": "aprend"
+        },
+        {
+          "op": "remove",
+          "text": "er"
+        },
+        {
+          "op": "add",
+          "text": "ieron"
+        }
+      ]
+    }
+  ]
+}
