@@ -3,8 +3,18 @@
     <string name="home_title">Trener hiszpańskiego</string>
     <string name="home_trial_title">Wersja próbna</string>
     <string name="home_build_title">O aplikacji</string>
-    <string name="home_status_body">To szkielet aplikacji. Ćwiczeń jeszcze tu nie ma, pojawią się w kolejnych etapach. Aplikacja działa bez internetu i konta.</string>
+    <string name="home_status_body">Ćwiczeń jeszcze tu nie ma, pojawią się w kolejnych etapach. Aplikacja działa bez internetu i konta.</string>
     <string name="home_version">Wersja %1$s</string>
+    <string name="library_title">Biblioteka</string>
+    <string name="library_preparing">Przygotowuję talię startową…</string>
+    <string name="library_awaiting_approval">Talia startowa czeka na sprawdzenie językowe. Na razie nie ma tu gotowych materiałów.</string>
+    <string name="library_failed">Nie udało się wczytać talii startowej. Wcześniejsze dane pozostały bez zmian.</string>
+    <string name="library_example_notice">Przykład do prób. Treść czeka na sprawdzenie językowe.</string>
+    <string name="library_counts">Hasła: %1$d\nFormy: %2$d\nObjaśnienia form: %3$d\nNotki: %4$d\nZdania z luką: %5$d</string>
+    <string name="theme_title">Motyw</string>
+    <string name="theme_system">Jak w systemie</string>
+    <string name="theme_light">Jasny</string>
+    <string name="theme_dark">Ciemny</string>
     <string name="home_characters_title">Hiszpańskie znaki</string>
     <string name="home_characters_sample" translatable="false">á é í ó ú ü ñ ¿ ¡</string>
 </resources>

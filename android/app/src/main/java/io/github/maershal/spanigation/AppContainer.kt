@@ -1,9 +1,50 @@
 package io.github.maershal.spanigation
 
+import android.content.Context
+import androidx.datastore.preferences.preferencesDataStoreFile
+import io.github.maershal.spanigation.data.content.JsonContentPackReader
+import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.data.library.RoomLibraryRepository
+import io.github.maershal.spanigation.data.library.StarterDeckLoader
 import io.github.maershal.spanigation.data.readBuildAppInfo
+import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
 import io.github.maershal.spanigation.domain.AppInfo
+import io.github.maershal.spanigation.domain.content.ContentPackReader
+import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.library.starterDeckTrust
+import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import java.time.Clock
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
-/** The single place where dependencies are created and wired by hand. */
-class AppContainer(
-    val appInfo: AppInfo = readBuildAppInfo(),
-)
+/** The single place where dependencies are created and wired by hand. Create it once per process. */
+class AppContainer(context: Context) {
+    private val appContext = context.applicationContext
+    private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val database = SpanigationDatabase.open(appContext)
+    private val packReader: ContentPackReader = JsonContentPackReader()
+    private val starterDeckState = MutableStateFlow<StarterDeckState>(StarterDeckState.Preparing)
+
+    val appInfo: AppInfo = readBuildAppInfo()
+    val library: LibraryRepository = RoomLibraryRepository(database)
+    val settings: SettingsRepository = DataStoreSettingsRepository(
+        DataStoreSettingsRepository.createStore(ioScope) { appContext.preferencesDataStoreFile("settings") },
+    )
+    val starterDeck: StateFlow<StarterDeckState> = starterDeckState
+
+    init {
+        val loader = StarterDeckLoader(database, packReader, Clock.systemUTC()) {
+            appContext.assets.open(StarterDeckLoader.ASSET_PATH)
+        }
+        ioScope.launch {
+            starterDeckState.value = loader.load(
+                starterDeckTrust(StarterDeckLoader.LANGUAGE_APPROVED, appInfo.isTrialBuild),
+            )
+        }
+    }
+}
