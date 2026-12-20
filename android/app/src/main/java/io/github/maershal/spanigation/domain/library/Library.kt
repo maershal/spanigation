@@ -4,6 +4,7 @@ import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.KnownContent
+import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.PackReferences
 import io.github.maershal.spanigation.domain.content.Person
@@ -32,6 +33,13 @@ interface LibraryRepository {
     /** Light keys for planning a round, ordered by form ID. Answers and explanations are not loaded. */
     suspend fun formCandidates(filter: FormFilter = FormFilter()): List<FormCandidate>
 
+    /** The same for exercises. [filter] applies to the target form; empty [levels] or [topics] mean any. */
+    suspend fun exerciseCandidates(
+        filter: FormFilter = FormFilter(),
+        levels: Set<Level> = emptySet(),
+        topics: Set<String> = emptySet(),
+    ): List<ExerciseCandidate>
+
     /** What the validator needs in order to check a pack that refers to existing content. */
     suspend fun knownContent(references: PackReferences): KnownContent
 }
@@ -52,7 +60,10 @@ data class VerbEntry(val verb: Verb, val forms: List<VerbForm>, val notApplicabl
 
 data class FormMatch(val slot: FormSlot, val lemma: String, val pl: String, val answer: String)
 
-data class FormCandidate(val formId: String, val slot: FormSlot)
+data class FormCandidate(val formId: String, val slot: FormSlot, val revision: Int)
+
+/** [target] is the slot of the first form of the exercise. */
+data class ExerciseCandidate(val exerciseId: String, val target: FormSlot, val revision: Int)
 
 /**
  * An empty set or a null [maxRank] means no restriction.
@@ -61,9 +72,25 @@ data class FormCandidate(val formId: String, val slot: FormSlot)
 data class FormFilter(
     val categories: Set<VerbCategory> = emptySet(),
     val persons: Set<Person> = emptySet(),
+    /** Narrows persons further, e.g. *usted* without *él*. Forms without a person then need [Person.NONE] in [persons]. */
+    val pronouns: Set<String> = emptySet(),
     val regularities: Set<Regularity?> = emptySet(),
     val pronominal: Set<Boolean?> = emptySet(),
     val maxRank: Int? = null,
     /** Only matters together with [maxRank]. */
     val includeUnranked: Boolean = false,
-)
+) {
+    /** Cues that may be shown for [slot], or null when [pronouns] rule the form out. */
+    fun allowedPronouns(slot: FormSlot): List<String>? {
+        val all = slot.category.pronouns(slot.person)
+        return when {
+            pronouns.isEmpty() -> all
+            slot.person == Person.NONE -> all.takeIf { Person.NONE in persons }
+            else -> all.filter { it in pronouns }.ifEmpty { null }
+        }
+    }
+
+    /** A pack does not say which pronoun a sentence implies, so every cue of its person has to be allowed. */
+    fun allowsSentence(target: FormSlot): Boolean =
+        allowedPronouns(target) == target.category.pronouns(target.person)
+}

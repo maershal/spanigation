@@ -1,0 +1,363 @@
+package io.github.maershal.spanigation.db
+
+import android.database.sqlite.SQLiteException
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.data.learning.RoomReviewRepository
+import io.github.maershal.spanigation.data.learning.RoomSessionRepository
+import io.github.maershal.spanigation.domain.content.Level
+import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.content.Regularity
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.Answer
+import io.github.maershal.spanigation.domain.learning.GradingResult
+import io.github.maershal.spanigation.domain.learning.ItemKey
+import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.OccurrencePhase
+import io.github.maershal.spanigation.domain.learning.ReviewState
+import io.github.maershal.spanigation.domain.learning.Session
+import io.github.maershal.spanigation.domain.learning.SessionFilter
+import io.github.maershal.spanigation.domain.learning.SessionRequest
+import io.github.maershal.spanigation.domain.learning.StartResult
+import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
+import java.time.Clock
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZoneOffset
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** Planning and resuming against a real database file. The planner itself is covered by JVM tests. */
+@RunWith(AndroidJUnit4::class)
+class SessionRepositoryTest {
+    @get:Rule
+    val db = TestDatabase()
+
+    private var now: Instant = Instant.parse("2026-12-20T11:00:00Z")
+    private var seed = 7L
+    private val zone = ZoneId.of("Europe/Madrid")
+    private val clock = object : Clock() {
+        override fun instant() = now
+        override fun getZone(): ZoneId = ZoneOffset.UTC
+        override fun withZone(zone: ZoneId) = this
+    }
+
+    private val sessions get() = RoomSessionRepository(db.database, db.repository, clock, { zone }) { seed++ }
+    private val reviews get() = RoomReviewRepository(db.database, clock) { zone }
+
+    private val practice = SessionRequest(ItemKind.FORM)
+    private val quiz = SessionRequest(ItemKind.EXERCISE, answerMethod = AnswerMethod.TYPED)
+
+    // Practice
+
+    @Test
+    fun wholePlanIsStoredAndSurvivesRestart() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(practice)
+        assertEquals("The same plan as on the JVM", JVM_PLAN_FOR_SEED_7, session.questions.map { "${it.item.id}/${it.pronoun}" })
+        assertTrue(session.questions.all { it.phase == OccurrencePhase.QUESTION && it.answers.isNotEmpty() && it.revision == 1 })
+        assertEquals(10, db.long("SELECT COUNT(*) FROM session_occurrences"))
+
+        val stored = db.dump()
+        db.reopen()
+        assertEquals(session, sessions.resume(ItemKind.FORM))
+        assertEquals(StartResult.AlreadyOpen(session), sessions.start(practice))
+        assertEquals("Opening again must not write anything", stored, db.dump())
+        assertNull("Quizzes have their own round", sessions.resume(ItemKind.EXERCISE))
+    }
+
+    @Test
+    fun simultaneousStartsOpenOneRound() = runBlocking {
+        db.loadStarterDeck()
+        val repository = sessions
+        val results = List(6) { async(Dispatchers.IO) { repository.start(practice) } }.awaitAll()
+        val session = results.filterIsInstance<StartResult.Started>().single().session
+        assertEquals(5, results.count { it == StartResult.AlreadyOpen(session) })
+    }
+
+    /** Acceptance test of stage 05. */
+    @Test
+    fun oneMistakeIsTheOnlyCardToRepeat() = runBlocking {
+        db.loadStarterDeck()
+        val failed = "hacer.pret.2sg"
+        startedWith(practice, failed)
+        val graded = gradeAll { it != failed }
+        assertEquals(10, graded.size)
+        assertNull("The mistake is not added to the round", checkNotNull(sessions.resume(ItemKind.FORM)).current)
+        db.reopen()
+
+        val corrections = started(practice.copy(correctionsOnly = true))
+        val question = corrections.questions.single()
+        assertEquals(failed to "tú", question.item.id to question.pronoun)
+        db.reopen()
+        assertEquals(corrections, sessions.resume(ItemKind.FORM))
+
+        gradeAll { true }
+        assertEquals(
+            "Nothing left to correct",
+            StartResult.NothingToAsk(LocalDate.parse("2026-12-21")),
+            sessions.start(practice.copy(correctionsOnly = true)),
+        )
+        assertEquals(11, db.long("SELECT COUNT(*) FROM attempts"))
+    }
+
+    @Test
+    fun emptyAndShortPoolsAreReportedHonestly() = runBlocking {
+        assertEquals(StartResult.NothingToAsk(null), sessions.start(practice))
+        db.loadStarterDeck()
+        val gerunds = SessionFilter(FormFilter(categories = setOf(VerbCategory.GERUND)))
+        val before = db.dump()
+        assertEquals(StartResult.NothingToAsk(null), sessions.start(practice.copy(filter = gerunds)))
+        assertEquals(StartResult.NothingToAsk(null), sessions.start(quiz))
+        assertEquals(StartResult.NothingToAsk(null), sessions.start(practice.copy(correctionsOnly = true)))
+        assertEquals("No empty rounds in the database", before, db.dump())
+
+        db.execute("UPDATE verbs SET active = 0 WHERE id NOT IN ('hacer', 'comer', 'hablar')")
+        val ustedOnly = SessionFilter(FormFilter(persons = setOf(Person.THIRD_SINGULAR), pronouns = setOf("usted")))
+        val short = started(practice.copy(filter = ustedOnly))
+        assertEquals(setOf("hacer.pret.3sg", "comer.pret.3sg", "hablar.pret.3sg"), short.questions.map { it.item.id }.toSet())
+        assertTrue(short.questions.all { it.pronoun == "usted" })
+
+        gradeAll { true }
+        assertEquals(StartResult.NothingToAsk(LocalDate.parse("2026-12-21")), sessions.start(practice.copy(filter = ustedOnly)))
+    }
+
+    @Test
+    fun dueCardOutsideTheFilterWaits() = runBlocking {
+        db.loadStarterDeck()
+        fun only(person: Person) = SessionFilter(FormFilter(persons = setOf(person)))
+        startedWith(practice.copy(filter = only(Person.SECOND_SINGULAR)), "hacer.pret.2sg")
+        gradeAll { it != "hacer.pret.2sg" }
+        val waiting = reviews.state(form("hacer.pret.2sg"))
+
+        val vosotros = started(practice.copy(filter = only(Person.SECOND_PLURAL)))
+        assertTrue(vosotros.questions.all { it.item.id.endsWith(".2pl") })
+        sessions.close(vosotros.id)
+
+        assertEquals(0, waiting?.step)
+        assertEquals(waiting, reviews.state(form("hacer.pret.2sg")))
+        val back = started(practice.copy(filter = only(Person.SECOND_SINGULAR)))
+        assertTrue(back.questions.any { it.item.id == "hacer.pret.2sg" })
+        assertTrue(back.questions.all { it.item.id.endsWith(".2sg") })
+    }
+
+    @Test
+    fun changingTheWayOfAnsweringKeepsThePlan() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(practice)
+        gradeCurrent(session, knewIt = true)
+        assertTrue(sessions.setAnswerMethod(session.id, AnswerMethod.TYPED))
+        db.reopen()
+
+        val typed = checkNotNull(sessions.resume(ItemKind.FORM))
+        assertEquals(AnswerMethod.TYPED, typed.answerMethod)
+        assertEquals(session.questions.map { it.item to it.pronoun }, typed.questions.map { it.item to it.pronoun })
+        assertEquals(listOf(AnswerMethod.IN_MIND) + List(9) { AnswerMethod.TYPED }, typed.questions.map { it.answerMethod })
+
+        val question = checkNotNull(typed.current)
+        assertTrue(reviews.grade(question.key, Answer.Typed(question.answers.first())) is GradingResult.Recorded)
+        val before = db.dump()
+        assertFalse("The solution is already visible", sessions.setAnswerMethod(session.id, AnswerMethod.IN_MIND))
+        assertFalse(sessions.setAnswerMethod("none", AnswerMethod.IN_MIND))
+        assertEquals(before, db.dump())
+    }
+
+    @Test
+    fun withdrawnOrChangedQuestionsAreSkippedWithoutPenalty() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(practice)
+        val ids = session.questions.map { it.item.id }
+        reveal(session, 0)
+        db.execute("UPDATE forms SET active = 0 WHERE id = '${ids[0]}'")
+        db.execute("UPDATE answers SET text = 'changed' WHERE formId = '${ids[1]}'")
+        db.execute("UPDATE verbs SET active = 0 WHERE id = '${ids[2].substringBefore('.')}'")
+        // A corrected translation raises the revision but does not change the key.
+        db.execute("UPDATE forms SET revision = 2 WHERE id = '${ids[3]}'")
+        db.execute("UPDATE verbs SET pl = 'inaczej' WHERE id = '${ids[3].substringBefore('.')}'")
+
+        val resumed = checkNotNull(sessions.resume(ItemKind.FORM))
+        assertEquals(ids[3], resumed.current?.item?.id)
+        assertEquals(List(3) { OccurrencePhase.SKIPPED } + List(7) { OccurrencePhase.QUESTION }, resumed.questions.map { it.phase })
+        assertEquals(ids, resumed.questions.map { it.item.id })
+        assertEquals(0, db.long("SELECT COUNT(*) FROM attempts"))
+        assertEquals(0, db.long("SELECT COUNT(*) FROM review_states"))
+        assertEquals(resumed, sessions.resume(ItemKind.FORM))
+
+        // A graded question stays as it is, even when its content goes away while the result is on screen.
+        sessions.setAnswerMethod(session.id, AnswerMethod.TYPED)
+        reviews.grade(checkNotNull(resumed.current).key, Answer.DontKnow)
+        db.execute("UPDATE forms SET active = 0")
+        val checked = checkNotNull(sessions.resume(ItemKind.FORM))
+        assertEquals(OccurrencePhase.CHECKED, checked.current?.phase)
+        assertEquals(1, db.long("SELECT COUNT(*) FROM review_states"))
+    }
+
+    @Test
+    fun roundWithNothingLeftDoesNotBlockANewOne() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(practice)
+        db.execute("UPDATE verbs SET active = 0")
+        assertNull(checkNotNull(sessions.resume(ItemKind.FORM)).current)
+        db.execute("UPDATE verbs SET active = 1")
+        assertNotEquals(session.id, started(practice).id)
+        assertFalse("Closed already", sessions.close(session.id))
+    }
+
+    @Test
+    fun failedWriteLeavesNoRound() {
+        runBlocking { db.loadStarterDeck() }
+        db.execute(
+            """
+            CREATE TRIGGER fail_plan BEFORE INSERT ON session_occurrences WHEN NEW.position = 5
+            BEGIN SELECT RAISE(ABORT, 'test'); END
+            """,
+        )
+        val before = db.dump()
+        assertThrows(SQLiteException::class.java) { runBlocking { sessions.start(practice) } }
+        assertEquals(before, db.dump())
+        db.execute("DROP TRIGGER fail_plan")
+        runBlocking { started(practice) }
+    }
+
+    @Test
+    fun filtersAreFrozenWithTheRound() = runBlocking {
+        db.import(MIXED_PACK)
+        val filter = SessionFilter(
+            FormFilter(
+                categories = setOf(VerbCategory.PRETERITE, VerbCategory.IMPERFECT),
+                persons = setOf(Person.FIRST_SINGULAR),
+                pronouns = setOf("yo"),
+                regularities = setOf(null, Regularity.IRREGULAR),
+                pronominal = setOf(null, false),
+                maxRank = 100,
+                includeUnranked = true,
+            ),
+            levels = setOf(Level.A2),
+            topics = setOf("podróż"),
+        )
+        started(practice.copy(filter = filter))
+        started(quiz.copy(filter = filter))
+        db.reopen()
+        assertEquals(filter, sessions.resume(ItemKind.FORM)?.filter)
+        assertEquals(filter, sessions.resume(ItemKind.EXERCISE)?.filter)
+    }
+
+    // Quiz
+
+    /** The example from chapter D: after a mistake in the hotel sentence, the museum one is asked. */
+    @Test
+    fun otherSentenceIsGradedInsteadOfTheFailedOne() = runBlocking {
+        val hotel = "madryt-demo-01.01"
+        val museum = "madryt-demo-01.04"
+        db.import(TestDatabase.sample("madryt-demo.json"))
+        val tener = quiz.copy(filter = SessionFilter(FormFilter(categories = setOf(VerbCategory.PRESENT), persons = setOf(Person.SECOND_PLURAL))))
+        val atHotel = tener.copy(filter = tener.filter.copy(topics = setOf("hotel")))
+
+        val first = started(atHotel)
+        assertEquals(listOf(hotel), first.questions.map { it.item.id })
+        assertNull("The sentence itself says who it is about", first.questions.single().pronoun)
+        reviews.grade(checkNotNull(first.current).key, Answer.Typed("teneis"))
+        sessions.close(first.id)
+
+        val sameTopic = started(atHotel.copy(correctionsOnly = true)).questions.single()
+        assertEquals("No other sentence about a hotel", hotel to null, sameTopic.item.id to sameTopic.substituteFor)
+        sessions.close(sameTopic.key.sessionId)
+
+        val corrections = tener.copy(correctionsOnly = true)
+        val substitute = started(corrections).questions.single()
+        assertEquals(museum to hotel, substitute.item.id to substitute.substituteFor)
+        // Choosing it changes nothing yet, and an unanswered round does not use up the turn.
+        assertEquals(ReviewState(0, LocalDate.parse("2026-12-20"), 1), reviews.state(exercise(hotel)))
+        assertNull(reviews.state(exercise(museum)))
+        sessions.close(substitute.key.sessionId)
+
+        val again = started(corrections).questions.single()
+        assertEquals(museum, again.item.id)
+        reviews.grade(again.key, Answer.Typed("tenéis"))
+        sessions.close(again.key.sessionId)
+        assertEquals("The hotel still waits", ReviewState(0, LocalDate.parse("2026-12-20"), 1), reviews.state(exercise(hotel)))
+        assertEquals(ReviewState(1, LocalDate.parse("2026-12-21"), 2), reviews.state(exercise(museum)))
+        assertNull("Practice is not affected", reviews.state(form("tener.pres.2pl")))
+
+        val back = started(corrections).questions.single()
+        assertEquals("Now it is the hotel's turn", hotel to null, back.item.id to back.substituteFor)
+        sessions.close(back.key.sessionId)
+
+        // The grade of the museum counts even when a filter hides it and offers a new beach sentence instead.
+        db.import(TestDatabase.sample("walencja-01.json"))
+        val withoutMuseum = corrections.copy(filter = tener.filter.copy(topics = setOf("hotel", "plaża")))
+        val filtered = started(withoutMuseum).questions.single()
+        assertEquals(hotel to null, filtered.item.id to filtered.substituteFor)
+    }
+
+    @Test
+    fun quizFreezesOnlyTheAnswersOfItsTarget() = runBlocking {
+        db.import(MIXED_PACK)
+        val question = started(quiz).questions.single()
+        assertEquals("mixed-01.01", question.item.id)
+        assertEquals(listOf("fui"), question.answers)
+        db.execute("UPDATE exercises SET active = 0")
+        assertEquals(OccurrencePhase.SKIPPED, sessions.resume(ItemKind.EXERCISE)?.questions?.single()?.phase)
+    }
+
+    private fun form(id: String) = ItemKey(ItemKind.FORM, id)
+
+    private fun exercise(id: String) = ItemKey(ItemKind.EXERCISE, id)
+
+    private suspend fun started(request: SessionRequest): Session {
+        val result = sessions.start(request)
+        assertTrue("$result", result is StartResult.Started)
+        return (result as StartResult.Started).session
+    }
+
+    /** Draws rounds until one of them has [itemId]. Rounds without it are closed ungraded. */
+    private suspend fun startedWith(request: SessionRequest, itemId: String): Session {
+        repeat(50) {
+            val session = started(request)
+            if (session.questions.any { it.item.id == itemId }) return session
+            sessions.close(session.id)
+        }
+        throw AssertionError("$itemId was not drawn in 50 rounds")
+    }
+
+    /** Revealing belongs to the practice screen of stage 06, so the tests do it directly. */
+    private fun reveal(session: Session, position: Int) = db.execute(
+        "UPDATE session_occurrences SET phase = 'REVEALED' WHERE sessionId = '${session.id}' AND position = $position",
+    )
+
+    private suspend fun gradeCurrent(session: Session, knewIt: Boolean) {
+        reveal(session, session.position)
+        val result = reviews.grade(checkNotNull(session.current).key, Answer.SelfAssessed(knewIt))
+        assertTrue("$result", result is GradingResult.Recorded)
+    }
+
+    /** Answers the rest of the open practice round and returns the graded IDs. */
+    private suspend fun gradeAll(knewIt: (String) -> Boolean): List<String> = buildList {
+        while (true) {
+            val session = checkNotNull(sessions.resume(ItemKind.FORM))
+            val question = session.current ?: break
+            gradeCurrent(session, knewIt(question.item.id))
+            add(question.item.id)
+        }
+    }
+
+    private companion object {
+        val JVM_PLAN_FOR_SEED_7 = listOf(
+            "conseguir.pret.1sg/yo", "aprender.pret.3sg/él", "hacer.pret.1sg/yo", "comprar.pret.1pl/nosotros",
+            "beber.pret.2pl/vosotros", "vivir.pret.1pl/nosotros", "trabajar.pret.3sg/ella", "comer.pret.2sg/tú",
+            "escribir.pret.3pl/ustedes", "hablar.pret.2pl/vosotras",
+        )
+    }
+}

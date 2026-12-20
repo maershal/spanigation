@@ -13,3 +13,4 @@
 - Talia startowa, po kontroli językowej, wczytuje się przy pierwszym uruchomieniu obu wersji.
 - Ekran startowy pokazuje zawartość biblioteki i pozwala wybrać motyw.
 - Ocenianie odpowiedzi z rozpoznaniem braku akcentu i innej formy oraz terminy powtórek 1–120 dni (jeszcze bez ekranu).
+- Układanie rund do 10 pytań: powtórki według terminu, różne czasowniki, wyrównane osoby, zapis i wznawianie bez ponownego losowania (jeszcze bez ekranu).

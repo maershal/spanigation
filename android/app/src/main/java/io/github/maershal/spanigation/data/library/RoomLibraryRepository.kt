@@ -7,10 +7,12 @@ import io.github.maershal.spanigation.data.db.toDomain
 import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.KnownContent
+import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.PackReferences
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.searchKey
+import io.github.maershal.spanigation.domain.library.ExerciseCandidate
 import io.github.maershal.spanigation.domain.library.FormCandidate
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.FormMatch
@@ -70,7 +72,30 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
         pronominal = filter.pronominal.map { if (it == null) -1 else if (it) 1 else 0 },
         maxRank = filter.maxRank,
         includeUnranked = filter.includeUnranked,
-    ).map { FormCandidate(it.id, slotOf(it.verbId, it.category, it.person)) }
+    ).map { FormCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
+        .filter { filter.allowedPronouns(it.slot) != null }
+
+    override suspend fun exerciseCandidates(
+        filter: FormFilter,
+        levels: Set<Level>,
+        topics: Set<String>,
+    ): List<ExerciseCandidate> = dao.exerciseCandidates(
+        anyCategory = filter.categories.isEmpty(),
+        categories = filter.categories.map { it.code },
+        anyPerson = filter.persons.isEmpty(),
+        persons = filter.persons.map { it.code },
+        anyRegularity = filter.regularities.isEmpty(),
+        regularities = filter.regularities.map { it?.code.orEmpty() },
+        anyPronominal = filter.pronominal.isEmpty(),
+        pronominal = filter.pronominal.map { if (it == null) -1 else if (it) 1 else 0 },
+        maxRank = filter.maxRank,
+        includeUnranked = filter.includeUnranked,
+        anyLevel = levels.isEmpty(),
+        levels = levels.map { it.name },
+        anyTopic = topics.isEmpty(),
+        topics = topics.toList(),
+    ).map { ExerciseCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
+        .filter { filter.allowsSentence(it.target) }
 
     override suspend fun knownContent(references: PackReferences): KnownContent = database.withTransaction {
         KnownContent(

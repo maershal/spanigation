@@ -1,0 +1,61 @@
+package io.github.maershal.spanigation.data.learning
+
+import io.github.maershal.spanigation.domain.content.Level
+import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.content.Regularity
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.SessionFilter
+import io.github.maershal.spanigation.domain.library.FormFilter
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+/**
+ * Filters of a stored round. Uses content codes instead of names of Kotlin constants, and every field has
+ * a default, so old rounds stay readable after a constant is renamed or a filter is added.
+ */
+@Serializable
+internal data class FilterSnapshot(
+    val categories: List<String> = emptyList(),
+    val persons: List<String> = emptyList(),
+    val pronouns: List<String> = emptyList(),
+    val regularities: List<String?> = emptyList(),
+    val pronominal: List<Boolean?> = emptyList(),
+    val maxRank: Int? = null,
+    val includeUnranked: Boolean = false,
+    val levels: List<String> = emptyList(),
+    val topics: List<String> = emptyList(),
+) {
+    fun toDomain() = SessionFilter(
+        forms = FormFilter(
+            categories = categories.mapTo(mutableSetOf()) { known(it, VerbCategory.fromCode(it)) },
+            persons = persons.mapTo(mutableSetOf()) { known(it, Person.fromCode(it)) },
+            pronouns = pronouns.toSet(),
+            regularities = regularities.mapTo(mutableSetOf()) { code -> code?.let { known(it, Regularity.fromCode(it)) } },
+            pronominal = pronominal.toSet(),
+            maxRank = maxRank,
+            includeUnranked = includeUnranked,
+        ),
+        levels = levels.mapTo(mutableSetOf()) { Level.valueOf(it) },
+        topics = topics.toSet(),
+    )
+
+    private fun <T : Any> known(code: String, value: T?): T = checkNotNull(value) { "Unknown code in a stored filter: $code" }
+
+    companion object {
+        fun encode(filter: SessionFilter): String = Json.encodeToString(
+            FilterSnapshot(
+                categories = filter.forms.categories.map { it.code },
+                persons = filter.forms.persons.map { it.code },
+                pronouns = filter.forms.pronouns.toList(),
+                regularities = filter.forms.regularities.map { it?.code },
+                pronominal = filter.forms.pronominal.toList(),
+                maxRank = filter.forms.maxRank,
+                includeUnranked = filter.forms.includeUnranked,
+                levels = filter.levels.map { it.name },
+                topics = filter.topics.toList(),
+            ),
+        )
+
+        fun decode(text: String): SessionFilter = Json.decodeFromString<FilterSnapshot>(text).toDomain()
+    }
+}

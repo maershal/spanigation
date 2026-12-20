@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.db
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.domain.content.BuildBlock
+import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.PackReferences
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
@@ -76,6 +77,37 @@ class LibraryRepositoryTest {
             listOf("levantarse.pres.2pl", "oir.nf.ger.none", "ser.pret.1sg", "ser.subj.impf.1sg"),
             ids(FormFilter(maxRank = 10, includeUnranked = true)),
         )
+    }
+
+    @Test
+    fun pronounsNarrowCandidates() = runBlocking {
+        db.import(MIXED_PACK)
+        suspend fun ids(filter: FormFilter) = db.repository.formCandidates(filter).map { it.formId }
+        assertEquals(listOf("levantarse.pres.2pl"), ids(FormFilter(pronouns = setOf("vosotros", "usted"))))
+        assertEquals(
+            listOf("levantarse.pres.2pl", "oir.nf.ger.none"),
+            ids(FormFilter(persons = setOf(Person.SECOND_PLURAL, Person.NONE), pronouns = setOf("vosotros"))),
+        )
+    }
+
+    @Test
+    fun exerciseCandidatesFollowTheTargetForm() = runBlocking {
+        db.import(TestDatabase.sample("madryt-demo.json"))
+        suspend fun ids(filter: FormFilter = FormFilter(), levels: Set<Level> = emptySet(), topics: Set<String> = emptySet()) =
+            db.repository.exerciseCandidates(filter, levels, topics).map { it.exerciseId.removePrefix("madryt-demo-01.") }
+
+        assertEquals(10, ids().size)
+        assertEquals(listOf("01", "02", "03", "04"), ids(levels = setOf(Level.A1)))
+        assertEquals(listOf("06", "07"), ids(topics = setOf("transport")))
+        assertEquals(listOf("06"), ids(FormFilter(categories = setOf(VerbCategory.IMPERFECT)), topics = setOf("transport")))
+        // A sentence for the third person plural does not say whether it is about ustedes.
+        val plural = FormFilter(persons = setOf(Person.THIRD_PLURAL))
+        assertEquals(listOf("02"), ids(plural))
+        assertEquals(emptyList<String>(), ids(plural.copy(pronouns = setOf("ustedes"))))
+
+        db.execute("UPDATE verbs SET active = 0 WHERE id = 'ir'")
+        db.execute("UPDATE exercises SET active = 0 WHERE id = 'madryt-demo-01.01'")
+        assertEquals(listOf("02", "03", "04", "05", "08", "09", "10"), ids())
     }
 
     @Test

@@ -17,9 +17,15 @@
 - [ ] Ponowna kontrola objaśnień i zdań już będących w bibliotece, gdy paczka zmienia ich hasło lub formę.
 - [ ] Zmierzyć odczyt paczki bliskiej 5 MiB na telefonie.
 
-## Przed etapem 05
-- [ ] Prompt 05.
-- [ ] Zapytania o kandydatów do quizu i dołączenie terminów do kandydatów; dziś są tylko lekkie klucze form.
+## Przed etapem 06
+- [ ] Prompt 06. Prompt 05 nie jest zapisany w `docs/prompty/`; był tylko w rozmowie.
+
+## Przed quizami (etap 09)
+- [ ] Zdanie nie mówi, którego zaimka dotyczy, np. *ellos* czy *ustedes*. Filtr samego *ustedes* pomija więc zdania w 3. osobie. Ustalić, jak to oznaczać.
+- [ ] Runda zamraża tylko odpowiedzi formy docelowej, czyli zakłada pytanie z podanym czasem. Przy ukrywaniu czasu dodać pozostałe dopuszczone formy.
+
+## Przed etapem 14
+- [ ] Zmierzyć planowanie na telefonie przy 2000 haseł; w razie potrzeby grupować kandydatów już w zapytaniu.
 
 ## Przed odbiorem M1
 - [ ] Model telefonu i wersja Androida właściciela.
@@ -28,7 +34,7 @@
 
 ## Dokumentacja źródłowa
 - [ ] Urwany tekst w `docs/01-Wymagania.md`, wiersze 430 i 474, oraz w `docs/02-Przygotowanie.md`.
-- [ ] Brak dokumentów 00 i 03 oraz promptów od 05.
+- [ ] Brak dokumentów 00 i 03 oraz promptów od 06.
 
 ## Znane ostrzeżenia
 - Lint proponuje nowszy Compose i Kotlin. Wersje są celowe, patrz [DECISIONS.md](DECISIONS.md) 5 i 6.
