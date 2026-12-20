@@ -1,0 +1,43 @@
+package io.github.maershal.spanigation
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import io.github.maershal.spanigation.ui.theme.DarkPalette
+import io.github.maershal.spanigation.ui.theme.LightPalette
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class PaletteContrastTest {
+    @Test
+    fun textRolesReachRequiredContrast() {
+        for ((name, p) in mapOf("light" to LightPalette, "dark" to DarkPalette)) {
+            val pairs = mapOf(
+                "text on background" to (p.text to p.background),
+                "text on card" to (p.text to p.card),
+                "text on selection" to (p.text to p.selection),
+                "secondary text on background" to (p.secondaryText to p.background),
+                "secondary text on card" to (p.secondaryText to p.card),
+                "label on primary" to (p.onPrimary to p.primary),
+                "success on card" to (p.success to p.card),
+                "error on card" to (p.error to p.card),
+                "help on card" to (p.help to p.card),
+            )
+            for ((pair, colors) in pairs) {
+                val ratio = contrast(colors.first, colors.second)
+                assertTrue("$name: $pair is $ratio:1", ratio >= 4.5f)
+            }
+        }
+    }
+
+    @Test
+    fun mainTextMatchesValuesFromSpecification() {
+        assertEquals(14.5f, contrast(LightPalette.text, LightPalette.card), 0.1f)
+        assertEquals(13.4f, contrast(DarkPalette.text, DarkPalette.card), 0.1f)
+    }
+
+    private fun contrast(a: Color, b: Color): Float {
+        val (darker, lighter) = listOf(a.luminance(), b.luminance()).sorted()
+        return (lighter + 0.05f) / (darker + 0.05f)
+    }
+}
