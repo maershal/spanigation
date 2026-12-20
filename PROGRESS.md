@@ -1,25 +1,39 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-20. **Etap 01 ukończony, etap 02 gotowy do odbioru, etap 03 nierozpoczęty.**
+Ostatnia aktualizacja: 2026-12-20. **Etapy 01 i 02 ukończone, etap 03 gotowy do odbioru, etap 04 nierozpoczęty.**
 
 ## Co działa
-- Aplikacja uruchamia się na emulatorze i pokazuje jeden ekran z informacją o wersji próbnej.
-- Jasny i ciemny motyw podąża za systemem.
-- Jest podział na pakiety `ui`, `domain`, `data` oraz `AppContainer`.
-- Warstwa Kotlin czyta i sprawdza paczki treści v1. Nie jest jeszcze podłączona do ekranu ani bazy, więc w aplikacji nic się nie zmieniło.
-- W `content/` są talia startowa (12 haseł, 72 formy, 72 objaśnienia, 1 notka) i Walencja (8 zdań). **Treść czeka na sprawdzenie językowe.**
+- Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
+- Ekran startowy pokazuje te liczby, oznaczenie przykładu i wybór motywu, który jest zapamiętywany.
+- W wersji próbnej talia jest oznaczonym przykładem. Wersja codzienna jej nie wczyta, dopóki człowiek nie zatwierdzi języka.
+- Baza ma już tabele rund, pytań, ocen i powtórek, ale nic ich jeszcze nie używa.
 
-Nie ma jeszcze słownika, bazy, ćwiczeń, ustawień ani powtórek.
+Nie ma jeszcze przeglądania słownika na ekranie, ćwiczeń, importu ani powtórek. Preferowana metoda odpowiedzi jest zapisywana w kodzie, bez przełącznika na ekranie.
 
-## Kontrakt dla etapu 03
+## Kontrakt dla etapu 04
 
-Pakiet `domain/content`, wywołania blokujące, poza głównym wątkiem:
+- Odczyt treści: `LibraryRepository` (`domain/library`), ustawienia: `SettingsRepository` (`domain/settings`). Oba tworzy `AppContainer`.
+- Tabele nauki: [LearningEntities.kt](android/app/src/main/java/io/github/maershal/spanigation/data/db/LearningEntities.kt). Nie mają jeszcze DAO ani repozytorium.
+- Ocena w jednej transakcji: najpierw `attempts` (daje `seq`), potem `review_states` z `lastSeq`, na końcu faza w `session_occurrences`. Druga ocena tego samego wystąpienia jest odrzucana przez bazę.
+- `dueDay` i `localDay` to liczba dni od 1970-01-01 (`LocalDate.toEpochDay()`). Próba pamięta stan sprzed oceny, żeby dało się ją unieważnić.
+- `searchKey` służy tylko do wyszukiwania. Do oceniania używaj `answerKey`.
+- Zmiana encji wymaga nowej wersji bazy, migracji i testu.
 
-1. `ContentPackReader.read(plik lub tekst)` sprawdza odczyt i strukturę, zwraca `ParsedPack`. Implementacja: `data/content/JsonContentPackReader`.
-2. `PackValidator.missingFrom(paczka)` podaje ID haseł i form, które trzeba wczytać z bazy do `KnownContent`.
-3. `PackValidator.validate(paczka, znane)` sprawdza spójność, zwraca `ValidPack`.
+## Sprawdzone w etapie 03
 
-Do bazy zapisuj wyłącznie `ValidPack`, w jednej transakcji. Odrzucenie (`PackResult.Rejected`) zawiera etap kontroli oraz usterki: kod, ścieżkę, ID i polski komunikat. Walidator nie porównuje paczki z wcześniejszą treścią i nie zastępuje zatwierdzenia przez człowieka.
+| Próba | Wynik |
+|---|---|
+| Zgodność Room 2.8.5, KSP 2.3.16, DataStore 1.3.0 z AGP 9.5.3 i Kotlinem 2.2.10 | Kompilacja bez flag obejściowych. KSP 2.2.10-2.0.2 przypięte przez AGP nie działa |
+| `assembleDebug`, testy lokalne | Powodzenie, 53 z 53 |
+| Testy na emulatorze API 37, baza w pliku na dysku | 28 z 28 |
+| Ponowne otwarcie pliku bazy i ponowne wczytanie talii | Wszystkie wiersze bez zmian |
+| Zabicie procesu i nowy start w trybie samolotowym | Te same liczby, jeden wpis wczytania |
+| Błąd w środku wczytywania, kolizja, uszkodzona paczka | Wcześniejsze dane bez zmian |
+| Relacje, błędna unikalność, druga ocena, druga otwarta runda | Odrzucone przez bazę |
+| Plik bazy z nowszej wersji | Odmowa otwarcia, dane zachowane |
+| Lint | 0 błędów, 5 ostrzeżeń o nowszych wersjach |
+| Scalony manifest debug i release | Bez uprawnienia `INTERNET` |
+| Release po R8, na emulatorze, podpis próbny | Uruchamia się i informuje, że talia czeka na sprawdzenie |
 
 ## Sprawdzone w etapie 02
 
@@ -46,10 +60,11 @@ Do bazy zapisuj wyłącznie `ValidPack`, w jednej transakcji. Odrzucenie (`PackR
 
 ## Niesprawdzone
 - Zatwierdzenie językowe przez człowieka. Agent `spanish-checker` nie znalazł błędów w trzech paczkach, a 72 formy talii porównał z Wikisłownikiem; RAE było niedostępne.
-- Odczyt paczek na urządzeniu z Androidem oraz czas i pamięć przy paczce bliskiej 5 MiB; testy działają na komputerze.
+- Prawdziwa migracja: wersja 1 bazy nie ma poprzedniczki. Testy pilnują schematu początkowego i odmowy przy nieznanej wersji.
+- Szybkość bazy przy 2000 haseł oraz czas i pamięć przy paczce bliskiej 5 MiB.
 - Android 8.0 (API 26) i prywatny telefon.
 - TalkBack.
-- Pełna kompilacja i podpis wersji release.
+- Podpis wersji release stałym kluczem.
 
 ## Uwaga o środowisku
 Emulator na tym komputerze startuje powoli (pierwszy raz ok. 6 minut) i bywa, że pokazuje „System UI isn't responding". To okno systemu emulatora: wybierz „Wait".
