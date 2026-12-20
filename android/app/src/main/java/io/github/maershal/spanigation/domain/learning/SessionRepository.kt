@@ -1,0 +1,86 @@
+package io.github.maershal.spanigation.domain.learning
+
+import io.github.maershal.spanigation.domain.content.Level
+import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
+import java.time.LocalDate
+
+/** [levels] and [topics] matter only for exercises; an empty set means no restriction. */
+data class SessionFilter(
+    val forms: FormFilter = FormFilter(),
+    val levels: Set<Level> = emptySet(),
+    val topics: Set<String> = emptySet(),
+)
+
+data class SessionRequest(
+    val kind: ItemKind,
+    val filter: SessionFilter = SessionFilter(),
+    /** "Repeat mistakes": only unresolved corrections, never filled up with other cards. */
+    val correctionsOnly: Boolean = false,
+    val answerMethod: AnswerMethod = AnswerMethod.IN_MIND,
+)
+
+/**
+ * QUESTION → REVEALED → DONE in self-assessment, QUESTION → CHECKED → DONE when typing.
+ * SKIPPED questions were never graded because their content had been withdrawn or its key changed.
+ */
+enum class OccurrencePhase { QUESTION, REVEALED, CHECKED, DONE, SKIPPED }
+
+/** A question exactly as it was planned. [answers] are the accepted answers frozen with the plan. */
+data class SessionQuestion(
+    val key: OccurrenceKey,
+    val item: ItemKey,
+    val pronoun: String?,
+    val revision: Int,
+    val answers: List<String>,
+    val substituteFor: String?,
+    val phase: OccurrencePhase,
+    val answerMethod: AnswerMethod,
+    val helped: Boolean,
+)
+
+data class Session(
+    val id: String,
+    val kind: ItemKind,
+    val filter: SessionFilter,
+    val correctionsOnly: Boolean,
+    val seed: Long,
+    val plannerVersion: Int,
+    val answerMethod: AnswerMethod,
+    val questions: List<SessionQuestion>,
+    val position: Int,
+) {
+    /** Null when every question has been graded or skipped. */
+    val current: SessionQuestion? get() = questions.getOrNull(position)
+}
+
+sealed interface StartResult {
+    /** The whole plan is already stored. It may have fewer than ten questions. */
+    data class Started(val session: Session) : StartResult
+
+    /** An unfinished round of this kind exists and nothing new was drawn. Resume it or close it first. */
+    data class AlreadyOpen(val session: Session) : StartResult
+
+    /** Nothing to ask and nothing stored. [nextDueDay] is the nearest date among items that pass the filters. */
+    data class NothingToAsk(val nextDueDay: LocalDate?) : StartResult
+}
+
+interface SessionRepository {
+    /** Plans a round and stores it completely before returning it. */
+    suspend fun start(request: SessionRequest): StartResult
+
+    /**
+     * The open round of [kind], or null. Call it before showing any question: it first skips the current
+     * question, without a grade, as long as its content has been withdrawn or its key has changed.
+     */
+    suspend fun resume(kind: ItemKind): Session?
+
+    /**
+     * Changes how the current and later questions are answered, never which questions they are.
+     * Returns false and changes nothing once the solution of the current question is visible.
+     */
+    suspend fun setAnswerMethod(sessionId: String, method: AnswerMethod): Boolean
+
+    /** Ends the round. Questions without a grade stay ungraded. Returns false when it is not open. */
+    suspend fun close(sessionId: String): Boolean
+}

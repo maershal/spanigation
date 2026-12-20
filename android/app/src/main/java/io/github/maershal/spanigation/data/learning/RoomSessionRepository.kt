@@ -1,0 +1,205 @@
+package io.github.maershal.spanigation.data.learning
+
+import androidx.room.withTransaction
+import io.github.maershal.spanigation.data.db.OccurrenceEntity
+import io.github.maershal.spanigation.data.db.PlanningStateRow
+import io.github.maershal.spanigation.data.db.SessionEntity
+import io.github.maershal.spanigation.data.db.SessionKind
+import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.domain.learning.ItemKey
+import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.OccurrenceKey
+import io.github.maershal.spanigation.domain.learning.OccurrencePhase
+import io.github.maershal.spanigation.domain.learning.PlanCandidate
+import io.github.maershal.spanigation.domain.learning.PlanRequest
+import io.github.maershal.spanigation.domain.learning.PlannedQuestion
+import io.github.maershal.spanigation.domain.learning.ReviewSchedule
+import io.github.maershal.spanigation.domain.learning.ReviewState
+import io.github.maershal.spanigation.domain.learning.ReviewStatus
+import io.github.maershal.spanigation.domain.learning.Session
+import io.github.maershal.spanigation.domain.learning.SessionFilter
+import io.github.maershal.spanigation.domain.learning.SessionPlanner
+import io.github.maershal.spanigation.domain.learning.SessionQuestion
+import io.github.maershal.spanigation.domain.learning.SessionRepository
+import io.github.maershal.spanigation.domain.learning.SessionRequest
+import io.github.maershal.spanigation.domain.learning.StartResult
+import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
+import java.time.Clock
+import java.time.LocalDate
+import java.time.ZoneId
+import java.util.UUID
+import kotlinx.serialization.json.Json
+
+/** [library] must read from the same [database], so that a plan and its content come from one transaction. */
+class RoomSessionRepository(
+    private val database: SpanigationDatabase,
+    private val library: LibraryRepository,
+    private val clock: Clock,
+    private val zone: () -> ZoneId,
+    private val newSeed: () -> Long,
+) : SessionRepository {
+    private val dao = database.learningDao()
+
+    override suspend fun start(request: SessionRequest): StartResult = database.withTransaction {
+        openSession(request.kind)?.let { open ->
+            if (open.current != null) return@withTransaction StartResult.AlreadyOpen(open)
+            // Nothing is left to answer, so a round whose summary was never dismissed must not block a new one.
+            dao.closeSession(open.id, clock.millis())
+        }
+
+        val now = clock.instant()
+        val today = now.atZone(zone()).toLocalDate()
+        val candidates = candidates(request.kind, request.filter)
+        val seed = newSeed()
+        val plan = SessionPlanner.plan(PlanRequest(request.kind, candidates, request.correctionsOnly, today, seed))
+        if (plan.isEmpty()) return@withTransaction StartResult.NothingToAsk(nextDueDay(candidates, today))
+
+        val row = SessionEntity(
+            id = UUID.randomUUID().toString(),
+            kind = request.kind.toSessionKind(),
+            openKind = request.kind.toSessionKind(),
+            correctionsOnly = request.correctionsOnly,
+            filters = FilterSnapshot.encode(request.filter),
+            seed = seed,
+            plannerVersion = SessionPlanner.VERSION,
+            answerMethod = request.answerMethod,
+            currentPosition = 0,
+            startedAt = now.toEpochMilli(),
+            endedAt = null,
+        )
+        dao.insertSession(row)
+        dao.insertOccurrences(plan.mapIndexed { position, question -> question.toEntity(row, position) })
+        StartResult.Started(checkNotNull(openSession(request.kind)))
+    }
+
+    override suspend fun resume(kind: ItemKind): Session? = database.withTransaction { openSession(kind) }
+
+    override suspend fun setAnswerMethod(sessionId: String, method: AnswerMethod): Boolean = database.withTransaction {
+        val session = dao.session(sessionId)?.takeIf { it.openKind != null } ?: return@withTransaction false
+        val current = dao.occurrence(sessionId, session.currentPosition)
+        if (current?.phase != OccurrencePhase.QUESTION) return@withTransaction false
+        dao.setSessionMethod(sessionId, method)
+        dao.setQuestionMethods(sessionId, session.currentPosition, method)
+        true
+    }
+
+    override suspend fun close(sessionId: String): Boolean = dao.closeSession(sessionId, clock.millis()) == 1
+
+    /** Reads the open round after skipping every current question that can no longer be asked as planned. */
+    private suspend fun openSession(kind: ItemKind): Session? {
+        val row = dao.openSession(kind.toSessionKind()) ?: return null
+        val questions = dao.occurrences(row.id).toMutableList()
+        var position = row.currentPosition
+        while (true) {
+            val question = questions.getOrNull(position) ?: break
+            val isUngraded = question.phase == OccurrencePhase.QUESTION || question.phase == OccurrencePhase.REVEALED
+            if (!isUngraded || currentAnswers(question.kind, question.itemId) == question.frozenAnswers()) break
+            dao.setPhase(row.id, position, OccurrencePhase.SKIPPED)
+            questions[position] = question.copy(phase = OccurrencePhase.SKIPPED)
+            position++
+        }
+        if (position != row.currentPosition) dao.moveTo(row.id, position)
+        return row.toDomain(questions, position)
+    }
+
+    private suspend fun candidates(kind: ItemKind, filter: SessionFilter): List<PlanCandidate> {
+        val states = dao.statesForPlanning(kind).associateBy { it.itemId }
+        return when (kind) {
+            ItemKind.FORM -> library.formCandidates(filter.forms).map { form ->
+                val known = states[form.formId]
+                PlanCandidate(
+                    item = ItemKey(kind, form.formId),
+                    slot = form.slot,
+                    revision = form.revision,
+                    pronouns = filter.forms.allowedPronouns(form.slot).orEmpty(),
+                    state = known?.toState(),
+                    lastPronoun = known?.pronoun,
+                )
+            }
+            ItemKind.EXERCISE -> {
+                val latest = dao.latestByTarget().associate { it.formId to it.lastSeq }
+                library.exerciseCandidates(filter.forms, filter.levels, filter.topics).map { exercise ->
+                    PlanCandidate(
+                        item = ItemKey(kind, exercise.exerciseId),
+                        slot = exercise.target,
+                        revision = exercise.revision,
+                        // The sentence decides who it is about; a drawn cue could contradict it.
+                        pronouns = emptyList(),
+                        state = states[exercise.exerciseId]?.toState(),
+                        targetLastSeq = latest[exercise.target.formId],
+                    )
+                }
+            }
+        }
+    }
+
+    private fun nextDueDay(candidates: List<PlanCandidate>, today: LocalDate): LocalDate? = candidates
+        .mapNotNull { it.state }
+        .filter { ReviewSchedule.status(it, today) == ReviewStatus.SCHEDULED }
+        .minOfOrNull { it.dueDay }
+
+    /**
+     * Empty when the content is withdrawn. For an exercise these are the answers of the target form only,
+     * which is right as long as the question states the tense.
+     */
+    private suspend fun currentAnswers(kind: ItemKind, itemId: String): List<String> {
+        val formId = if (kind == ItemKind.FORM) itemId else dao.activeTargetForm(itemId)
+        return formId?.let { dao.activeAnswers(it) }.orEmpty()
+    }
+
+    private suspend fun PlannedQuestion.toEntity(session: SessionEntity, position: Int): OccurrenceEntity {
+        val answers = currentAnswers(item.kind, item.id)
+        check(answers.isNotEmpty()) { "A planned question has no answer" }
+        return OccurrenceEntity(
+            sessionId = session.id,
+            position = position,
+            kind = item.kind,
+            itemId = item.id,
+            substituteFor = substituteFor,
+            contentRevision = revision,
+            answerSnapshot = Json.encodeToString(answers),
+            pronoun = pronoun,
+            phase = OccurrencePhase.QUESTION,
+            answerMethod = session.answerMethod,
+            helped = false,
+            draftText = "",
+            draftCursor = 0,
+            draftVersion = 0,
+            bookFormId = null,
+        )
+    }
+}
+
+private fun ItemKind.toSessionKind() = when (this) {
+    ItemKind.FORM -> SessionKind.PRACTICE
+    ItemKind.EXERCISE -> SessionKind.QUIZ
+}
+
+private fun PlanningStateRow.toState() = ReviewState(step, LocalDate.ofEpochDay(dueDay), lastSeq)
+
+private fun OccurrenceEntity.frozenAnswers(): List<String> = Json.decodeFromString(answerSnapshot)
+
+private fun SessionEntity.toDomain(questions: List<OccurrenceEntity>, position: Int) = Session(
+    id = id,
+    kind = if (kind == SessionKind.QUIZ) ItemKind.EXERCISE else ItemKind.FORM,
+    filter = FilterSnapshot.decode(filters),
+    correctionsOnly = correctionsOnly,
+    seed = seed,
+    plannerVersion = plannerVersion,
+    answerMethod = answerMethod,
+    questions = questions.map {
+        SessionQuestion(
+            key = OccurrenceKey(it.sessionId, it.position),
+            item = ItemKey(it.kind, it.itemId),
+            pronoun = it.pronoun,
+            revision = it.contentRevision,
+            answers = it.frozenAnswers(),
+            substituteFor = it.substituteFor,
+            phase = it.phase,
+            answerMethod = it.answerMethod,
+            helped = it.helped,
+        )
+    },
+    position = position,
+)

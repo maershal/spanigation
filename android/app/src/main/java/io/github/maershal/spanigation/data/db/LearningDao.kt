@@ -6,9 +6,77 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
 import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.OccurrencePhase
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
 
 @Dao
 interface LearningDao {
+    @Insert
+    suspend fun insertSession(row: SessionEntity)
+
+    @Insert
+    suspend fun insertOccurrences(rows: List<OccurrenceEntity>)
+
+    @Query("SELECT * FROM sessions WHERE openKind = :kind")
+    suspend fun openSession(kind: SessionKind): SessionEntity?
+
+    @Query("UPDATE sessions SET openKind = NULL, endedAt = :now WHERE id = :id AND openKind IS NOT NULL")
+    suspend fun closeSession(id: String, now: Long): Int
+
+    @Query("UPDATE sessions SET answerMethod = :method WHERE id = :id")
+    suspend fun setSessionMethod(id: String, method: AnswerMethod)
+
+    @Query(
+        """
+        UPDATE session_occurrences SET answerMethod = :method
+        WHERE sessionId = :sessionId AND position >= :from AND phase = 'QUESTION'
+        """,
+    )
+    suspend fun setQuestionMethods(sessionId: String, from: Int, method: AnswerMethod)
+
+    @Query("SELECT * FROM session_occurrences WHERE sessionId = :sessionId ORDER BY position")
+    suspend fun occurrences(sessionId: String): List<OccurrenceEntity>
+
+    /** Every known state with the cue shown at the attempt that produced it. */
+    @Query(
+        """
+        SELECT s.itemId, s.step, s.dueDay, s.lastSeq, o.pronoun
+        FROM review_states s JOIN attempts a ON a.seq = s.lastSeq
+            JOIN session_occurrences o ON o.sessionId = a.sessionId AND o.position = a.position
+        WHERE s.kind = :kind
+        """,
+    )
+    suspend fun statesForPlanning(kind: ItemKind): List<PlanningStateRow>
+
+    /** The latest valid attempt at any sentence with the given target form, even a withdrawn sentence. */
+    @Query(
+        """
+        SELECT ef.formId, MAX(s.lastSeq) AS lastSeq
+        FROM review_states s JOIN exercise_forms ef ON ef.exerciseId = s.itemId AND ef.position = 0
+        WHERE s.kind = 'EXERCISE'
+        GROUP BY ef.formId
+        """,
+    )
+    suspend fun latestByTarget(): List<TargetSeqRow>
+
+    /** The target form of an exercise that can still be asked, or null when it is withdrawn. */
+    @Query(
+        """
+        SELECT ef.formId FROM exercises e JOIN exercise_forms ef ON ef.exerciseId = e.id AND ef.position = 0
+        WHERE e.active AND e.id = :exerciseId
+        """,
+    )
+    suspend fun activeTargetForm(exerciseId: String): String?
+
+    /** In display order; empty when the form or its verb is withdrawn. */
+    @Query(
+        """
+        SELECT a.text FROM answers a JOIN forms f ON f.id = a.formId JOIN verbs v ON v.id = f.verbId
+        WHERE f.active AND v.active AND f.id = :formId ORDER BY a.position
+        """,
+    )
+    suspend fun activeAnswers(formId: String): List<String>
+
     @Query("SELECT * FROM sessions WHERE id = :id")
     suspend fun session(id: String): SessionEntity?
 
@@ -88,6 +156,16 @@ interface LearningDao {
     )
     suspend fun allEvents(): List<EventRow>
 }
+
+data class PlanningStateRow(
+    val itemId: String,
+    val step: Int,
+    val dueDay: Long,
+    val lastSeq: Long,
+    val pronoun: String?,
+)
+
+data class TargetSeqRow(val formId: String, val lastSeq: Long)
 
 data class EventRow(
     val kind: ItemKind,

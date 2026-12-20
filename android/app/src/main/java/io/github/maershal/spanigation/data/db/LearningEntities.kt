@@ -5,6 +5,7 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.OccurrencePhase
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 
 // Learning history. `itemId` is a stable form or exercise ID, not a foreign key: which table it
@@ -48,8 +49,6 @@ data class SessionEntity(
     val startedAt: Long,
     val endedAt: Long?,
 )
-
-enum class OccurrencePhase { QUESTION, REVEALED, CHECKED, DONE, SKIPPED }
 
 /** One question of a session together with everything needed to show it again after a restart. */
 @Entity(

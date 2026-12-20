@@ -3,7 +3,6 @@ package io.github.maershal.spanigation.data.learning
 import androidx.room.withTransaction
 import io.github.maershal.spanigation.data.db.AttemptEntity
 import io.github.maershal.spanigation.data.db.OccurrenceEntity
-import io.github.maershal.spanigation.data.db.OccurrencePhase
 import io.github.maershal.spanigation.data.db.SessionKind
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.db.toDomain
@@ -17,6 +16,7 @@ import io.github.maershal.spanigation.domain.learning.ItemKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.Mistake
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
+import io.github.maershal.spanigation.domain.learning.OccurrencePhase
 import io.github.maershal.spanigation.domain.learning.RefusalReason
 import io.github.maershal.spanigation.domain.learning.ReviewEvent
 import io.github.maershal.spanigation.domain.learning.ReviewRepository

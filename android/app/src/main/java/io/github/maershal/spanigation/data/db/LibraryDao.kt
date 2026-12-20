@@ -77,14 +77,9 @@ interface LibraryDao {
     /** Lists are ignored when their `any` flag is set. Unknown regularity is `''`, unknown pronominal is -1. */
     @Query(
         """
-        SELECT f.id, f.verbId, f.category, f.person
+        SELECT f.id, f.verbId, f.category, f.person, f.revision
         FROM forms f JOIN verbs v ON v.id = f.verbId
-        WHERE f.active AND v.active
-            AND (:anyCategory OR f.category IN (:categories))
-            AND (:anyPerson OR f.person IN (:persons))
-            AND (:anyRegularity OR COALESCE(v.regularity, '') IN (:regularities))
-            AND (:anyPronominal OR COALESCE(v.pronominal, -1) IN (:pronominal))
-            AND (:maxRank IS NULL OR v.rank <= :maxRank OR (:includeUnranked AND v.rank IS NULL))
+        WHERE $FORM_FILTER
         ORDER BY f.id
         """,
     )
@@ -100,7 +95,45 @@ interface LibraryDao {
         maxRank: Int?,
         includeUnranked: Boolean,
     ): List<CandidateRow>
+
+    /** The form columns describe the target form of the exercise. */
+    @Query(
+        """
+        SELECT e.id, f.verbId, f.category, f.person, e.revision
+        FROM exercises e JOIN exercise_forms ef ON ef.exerciseId = e.id AND ef.position = 0
+            JOIN forms f ON f.id = ef.formId JOIN verbs v ON v.id = f.verbId
+        WHERE e.active AND $FORM_FILTER
+            AND (:anyLevel OR e.level IN (:levels))
+            AND (:anyTopic OR e.topic IN (:topics))
+        ORDER BY e.id
+        """,
+    )
+    suspend fun exerciseCandidates(
+        anyCategory: Boolean,
+        categories: List<String>,
+        anyPerson: Boolean,
+        persons: List<String>,
+        anyRegularity: Boolean,
+        regularities: List<String>,
+        anyPronominal: Boolean,
+        pronominal: List<Int>,
+        maxRank: Int?,
+        includeUnranked: Boolean,
+        anyLevel: Boolean,
+        levels: List<String>,
+        anyTopic: Boolean,
+        topics: List<String>,
+    ): List<CandidateRow>
 }
+
+/** Shared by candidates of both kinds, so that the same filter always means the same. */
+private const val FORM_FILTER = """
+            f.active AND v.active
+            AND (:anyCategory OR f.category IN (:categories))
+            AND (:anyPerson OR f.person IN (:persons))
+            AND (:anyRegularity OR COALESCE(v.regularity, '') IN (:regularities))
+            AND (:anyPronominal OR COALESCE(v.pronominal, -1) IN (:pronominal))
+            AND (:maxRank IS NULL OR v.rank <= :maxRank OR (:includeUnranked AND v.rank IS NULL))"""
 
 data class SummaryRow(
     val verbs: Int,
@@ -120,7 +153,13 @@ data class FormMatchRow(
     val answer: String,
 )
 
-data class CandidateRow(val id: String, val verbId: String, val category: String, val person: String)
+data class CandidateRow(
+    val id: String,
+    val verbId: String,
+    val category: String,
+    val person: String,
+    val revision: Int,
+)
 
 /** Room does not promise any order of related rows; sort them by position. */
 data class FormWithAnswers(
