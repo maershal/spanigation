@@ -17,6 +17,7 @@
 | 13 | 2026-12-20 | Treść w domenie zapisywana w Unicode NFC | Ten sam tekst w innym zapisie nie tworzy pozornej zmiany |
 | 14 | 2026-12-20 | Paczki wejściowe w `content/`, poza `docs/` | `docs/` to niezmieniane materiały źródłowe |
 | 15 | 2026-12-20 | kotlinx.serialization 1.9.0 zamiast nowszej | Ostatnia zbudowana z Kotlinem 2.2; od 1.10 wymaga biblioteki standardowej 2.3 |
+| 16 | 2026-12-20 | `regularity` opisuje całą odmianę; *escribir* jest `irregular` | Nieregularny imiesłów *escrito*; filtr nie może sugerować pełnej regularności |
 
 ## Biblioteki dodane w etapie 02
 

@@ -2,7 +2,8 @@
 
 ## Przed codziennym użyciem
 - [ ] Decyzja: kto sprawdza hiszpański w `content/` i `docs/madryt-demo.json`.
-- [ ] Uzupełnić `regularity` w talii startowej; źródła jej nie podają, więc pole pominięto.
+- [ ] Porównać formy z dle.rae.es w przeglądarce; strona blokuje automatyczny odczyt.
+- [ ] Zgoda na poprawki polskich tekstów pochodzących z `docs/`: Madryt 01.09 (przekład *salir por*), Madryt 01.01 i Walencja 01.01 („akcent nad e”).
 
 ## Przed etapem 03
 - [ ] Dobrać KSP2 i Room 2.x do AGP 9.5.3 i Kotlina 2.2.10, potwierdzić kompilacją.

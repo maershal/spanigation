@@ -45,7 +45,7 @@ Do bazy zapisuj wyłącznie `ValidPack`, w jednej transakcji. Odrzucenie (`PackR
 | Wzrokowo, w trybie samolotowym | Oba motywy; szerokość 320 dp z tekstem 200% w ciemnym |
 
 ## Niesprawdzone
-- Poprawność językowa talii startowej, Madrytu i Walencji.
+- Zatwierdzenie językowe przez człowieka. Agent `spanish-checker` nie znalazł błędów w trzech paczkach, a 72 formy talii porównał z Wikisłownikiem; RAE było niedostępne.
 - Odczyt paczek na urządzeniu z Androidem oraz czas i pamięć przy paczce bliskiej 5 MiB; testy działają na komputerze.
 - Android 8.0 (API 26) i prywatny telefon.
 - TalkBack.
