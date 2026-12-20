@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "packId": "walencja-01",
+  "titlePl": "Weekend w Walencji",
+  "locale": "es-ES",
+  "source": "AI: przykłady do sprawdzenia. Wymaga zatwierdzonych form z paczki madryt-demo-01.",
+  "verbs": [],
+  "forms": [],
+  "exercises": [
+    {"id":"walencja-01.01","level":"A2","topic":"plaża","formIds":["tener.pres.2pl"],"es":"¿Vosotros ___ una sombrilla para la playa?","pl":"Czy macie parasol plażowy?","whyPl":"Pytasz grupę znajomych. Użyj tenéis z akcentem nad é."},
+    {"id":"walencja-01.02","level":"A2","topic":"przejazd","formIds":["hacer.pret.2pl"],"es":"¿Qué ___ vosotros ayer al bajar del tren en Valencia?","pl":"Co zrobiliście wczoraj po wyjściu z pociągu w Walencji?","whyPl":"Pytasz o kolejny krok po przyjeździe. Dla vosotros użyj hicisteis."},
+    {"id":"walencja-01.03","level":"A2","topic":"transport","formIds":["ir.impf.2sg"],"es":"Cuando vivías en Valencia, ¿cómo ___ normalmente a la universidad?","pl":"Kiedy mieszkałeś w Walencji, jak zwykle jeździłeś na uczelnię?","whyPl":"Dawny zwyczaj wyrażasz przez ibas w imperfecto."},
+    {"id":"walencja-01.04","level":"A2","topic":"transport","formIds":["ir.pret.2sg"],"es":"El sábado pasado no había autobuses. ¿Cómo ___ al puerto al final?","pl":"W zeszłą sobotę nie było autobusów. Jak w końcu dotarłeś do portu?","whyPl":"Brak autobusów to tło. Pytanie dotyczy jednej zakończonej podróży: fuiste."},
+    {"id":"walencja-01.05","level":"A2","topic":"zwiedzanie","formIds":["tener.pres.2pl"],"es":"¿Vosotros ___ tiempo para visitar el mercado esta mañana?","pl":"Czy macie dziś rano czas, żeby odwiedzić targ?","whyPl":"Do vosotros pasuje tenéis, nie tienen."},
+    {"id":"walencja-01.06","level":"A2","topic":"kuchnia","formIds":["hacer.pret.2pl"],"es":"¿Dónde ___ vosotros el curso de paella el domingo pasado?","pl":"Gdzie w zeszłą niedzielę odbyliście kurs przygotowywania paelli?","whyPl":"Pytasz o ukończony kurs. Hacer ma tu temat hic- i końcówkę -isteis."},
+    {"id":"walencja-01.07","level":"A2","topic":"wycieczka","formIds":["ir.impf.2sg"],"es":"De pequeño, ¿a qué playa ___ cada verano con tus padres?","pl":"Na którą plażę jeździłeś w dzieciństwie co lato z rodzicami?","whyPl":"To powtarzający się wyjazd w dzieciństwie. Dla tú używamy ibas."},
+    {"id":"walencja-01.08","level":"A2","topic":"wycieczka","formIds":["ir.pret.2sg"],"es":"Ayer saliste del hotel a las nueve. ¿Adónde ___ después?","pl":"Wczoraj wyszedłeś z hotelu o dziewiątej. Dokąd potem poszedłeś?","whyPl":"Pytanie o kolejny krok opowieści. Pytasz o cel ruchu, więc fuiste jest tu formą ir."}
+  ]
+}

@@ -7,3 +7,5 @@
 - Ekran startowy z informacją o wersji próbnej.
 - Osobny identyfikator wersji próbnej.
 - Wyłączone systemowe kopie danych w chmurze.
+- Odczyt i kontrola paczek treści v1 z polskim raportem błędów (jeszcze bez ekranu).
+- Talia startowa i Walencja jako paczki JSON, do sprawdzenia językowego.

@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -40,6 +41,19 @@ android {
         buildConfig = true
         compose = true
     }
+    testOptions {
+        unitTests.all { test ->
+            // Sample packs live outside the module, so Gradle has to track them explicitly.
+            val repository = rootDir.parentFile
+            test.systemProperty("spanigation.repository", repository.path)
+            test.inputs.files(
+                fileTree(repository.resolve("content")),
+                repository.resolve("docs/madryt-demo.json"),
+                repository.resolve("docs/paczka-v1.schema.json"),
+                repository.resolve("docs/walencja-01.md"),
+            ).withPathSensitivity(PathSensitivity.RELATIVE)
+        }
+    }
 }
 
 dependencies {
@@ -52,7 +66,9 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
+    testImplementation(libs.json.schema.validator)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
