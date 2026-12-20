@@ -13,6 +13,10 @@ Na początku sesji przeczytaj [PROGRESS.md](PROGRESS.md) i [TODO.md](TODO.md), p
 - Bez zgody: żadnego commitowania, publikowania, instalowania oprogramowania, usuwania danych ani instalacji na prywatnym telefonie.
 - Po etapie zaktualizuj PROGRESS, ROADMAP, TODO i CHANGELOG, a ważne decyzje dopisz do DECISIONS.
 
+## Język hiszpański
+- Hiszpański sprawdza zdefiniowany subagent [spanish-checker](.claude/agents/spanish-checker.md), nie główna sesja. Uruchom go po każdej zmianie hiszpańskiej treści lub jej polskich objaśnień i przed jej zatwierdzeniem.
+- Subagent tylko raportuje. Poprawki nanosi główna sesja, potem uruchamia go ponownie.
+
 ## Kod
 - Jeden moduł `android/app`, pakiet `io.github.maershal.spanigation`: `ui` → `domain` ← `data`.
 - `domain` to czysty Kotlin: bez importów Androida, Compose, Room i DTO.

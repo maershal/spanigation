@@ -25,6 +25,12 @@ APK: `android/app/build/outputs/apk/debug/app-debug.apk`. Raport lint: `android/
 
 [content/](content/) zawiera talię startową i Walencję w formacie [paczka-v1](docs/paczka-v1.schema.json). To materiał do sprawdzenia językowego. Po zmianie treści uruchom agenta Claude Code [spanish-checker](.claude/agents/spanish-checker.md). Testy lokalne czytają te pliki oraz [Madryt](docs/madryt-demo.json).
 
+Talię startową kopiuje do APK zadanie Gradle, więc poprawiaj tylko plik w `content/`.
+
+## Baza danych
+
+Schematy Room leżą w [android/app/schemas](android/app/schemas) i są częścią repozytorium. Przy zmianie encji podnieś `VERSION`, dodaj migrację i test; zasady są w [SpanigationDatabase.kt](android/app/src/main/java/io/github/maershal/spanigation/data/db/SpanigationDatabase.kt). Nie edytuj zapisanych schematów.
+
 ## Warianty
 
 | Wariant | Identyfikator | Do czego |
@@ -40,6 +46,7 @@ APK: `android/app/build/outputs/apk/debug/app-debug.apk`. Raport lint: `android/
 | JDK | 25 (JBR z Android Studio) |
 | Gradle / AGP | 9.6.0 / 9.5.3 |
 | Kotlin i wtyczka Compose | 2.2.10 (Kotlin wbudowany w AGP) |
+| KSP / Room | 2.3.16 / 2.8.5 |
 | compileSdk / targetSdk / minSdk | 37.0 / 37 / 26 |
 
 Wersje bibliotek: [libs.versions.toml](android/gradle/libs.versions.toml). Uzasadnienia: [DECISIONS.md](DECISIONS.md).

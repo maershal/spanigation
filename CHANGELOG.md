@@ -9,3 +9,6 @@
 - Wyłączone systemowe kopie danych w chmurze.
 - Odczyt i kontrola paczek treści v1 z polskim raportem błędów (jeszcze bez ekranu).
 - Talia startowa i Walencja jako paczki JSON, do sprawdzenia językowego.
+- Baza Room: słownik, książka, zdania, historia zmian oraz miejsce na rundy, oceny i powtórki.
+- Talia startowa wczytuje się przy pierwszym uruchomieniu wersji próbnej, oznaczona jako przykład.
+- Ekran startowy pokazuje zawartość biblioteki i pozwala wybrać motyw.

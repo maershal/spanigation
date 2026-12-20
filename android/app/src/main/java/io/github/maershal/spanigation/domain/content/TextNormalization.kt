@@ -32,3 +32,8 @@ private fun String.collapseSpaces(): String = buildString(length) {
 fun Char.isPatternSpace(): Boolean =
     this in '\t'..'\r' || this == '\u2028' || this == '\u2029' || this == '\uFEFF' ||
         Character.getType(this) == Character.SPACE_SEPARATOR.toInt()
+
+/** Key for finding entries without typing accents. Never use it to grade an answer: *año* and *ano* share one key. */
+fun searchKey(text: String): String =
+    Normalizer.normalize(answerKey(text), Normalizer.Form.NFD)
+        .filterNot { Character.getType(it) == Character.NON_SPACING_MARK.toInt() }

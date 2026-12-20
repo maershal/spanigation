@@ -18,6 +18,24 @@
 | 14 | 2026-12-20 | Paczki wejściowe w `content/`, poza `docs/` | `docs/` to niezmieniane materiały źródłowe |
 | 15 | 2026-12-20 | kotlinx.serialization 1.9.0 zamiast nowszej | Ostatnia zbudowana z Kotlinem 2.2; od 1.10 wymaga biblioteki standardowej 2.3 |
 | 16 | 2026-12-20 | `regularity` opisuje całą odmianę; *escribir* jest `irregular` | Nieregularny imiesłów *escrito*; filtr nie może sugerować pełnej regularności |
+| 17 | 2026-12-20 | KSP 2.3.16 zamiast 2.2.10-2.0.2 przypiętego przez AGP 9.5.3 | Starsze KSP nie działa z wbudowanym Kotlinem bez flagi obejściowej; AGP 9.5.3 przyjmuje nowsze |
+| 18 | 2026-12-20 | Żaden klucz obcy nie kasuje kaskadowo; treść się wyłącza, nie usuwa | Wyniki nauki nie mogą zniknąć razem z treścią (E) |
+| 19 | 2026-12-20 | Stan powtórek, wystąpienia i próby trzymają ID treści bez klucza obcego | ID wskazuje formę albo zdanie, zależnie od rodzaju; zmiana treści nie rusza wyników |
+| 20 | 2026-12-20 | Jedna ocena na wystąpienie i jedna otwarta runda danego rodzaju pilnowane indeksem bazy | Błąd w kodzie ekranu nie zapisze drugiej oceny |
+| 21 | 2026-12-20 | „Przykład” albo „zatwierdzone” to cecha paczki zapisana lokalnie, nie pole JSON | Paczka nie może sama nadać sobie zaufania (G01) |
+| 22 | 2026-12-20 | Talia wbudowana wczytuje się raz; zmieniona wersja nie jest nakładana | Różnice wymagają podglądu i reguł konfliktów z etapu 08 |
+| 23 | 2026-12-20 | Talię i paczki testowe kopiuje do zasobów zadanie Gradle | Jedno źródło w `content/`; Madryt i Walencja trafiają tylko do APK testowego |
+| 24 | 2026-12-20 | Wybór motywu na ekranie startowym do czasu ekranu Ustawień | Ustawienie ma widoczny skutek; metoda odpowiedzi nie ma jeszcze przełącznika, bo nic by nie robił |
+| 25 | 2026-12-20 | Hiszpański sprawdza subagent `spanish-checker` | Decyzja właściciela; jedna stała procedura dla każdej zmiany treści |
+
+## Biblioteki dodane w etapie 03
+
+| Biblioteka | Po co |
+|---|---|
+| Room 2.8.5 i wtyczka Gradle, KSP 2.3.16 | Baza, eksport schematów, generowanie kodu |
+| DataStore Preferences 1.3.0 | Motyw i preferowana metoda odpowiedzi |
+| Lifecycle ViewModel Compose i Runtime Compose | Stan ekranu; wcześniej przychodziły pośrednio |
+| Room Testing (tylko testy) | Test schematów i migracji |
 
 ## Biblioteki dodane w etapie 02
 
