@@ -29,6 +29,7 @@ import io.github.maershal.spanigation.domain.learning.SessionPlanner
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import io.github.maershal.spanigation.ui.FoldedCard
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
@@ -139,7 +140,7 @@ private fun SecondaryText(text: String) {
 
 @Composable
 private fun BuildStatusCard(appInfo: AppInfo) {
-    InfoCard(
+    FoldedCard(
         title = stringResource(
             if (appInfo.isTrialBuild) R.string.home_trial_title else R.string.home_build_title,
         ),
@@ -179,7 +180,7 @@ private fun LibraryCard(deck: StarterDeckState, summary: LibrarySummary?) {
 
 @Composable
 private fun ThemeCard(selected: ThemeChoice, onThemeChange: (ThemeChoice) -> Unit) {
-    InfoCard(title = stringResource(R.string.theme_title)) {
+    FoldedCard(title = stringResource(R.string.theme_title)) {
         Column(Modifier.selectableGroup()) {
             for (choice in ThemeChoice.entries) {
                 Row(

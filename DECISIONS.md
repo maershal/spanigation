@@ -62,6 +62,7 @@
 | 58 | 2026-12-21 | W4: przy pomyłce formy podajemy osobę i czas, bez polskiego znaczenia tej formy | Decyzja właściciela; danych o znaczeniach form nie ma, a tłumaczeń nie zgadujemy. Zastępuje przykład „mówię / mówił” w C i D |
 | 59 | 2026-12-21 | W5: wszystkie czasy hasła w zakładkach Oznajmujący, Łączący, Inne; „?” tylko przy notce, link z książki od dwóch kategorii | Decyzja właściciela po porównaniu z Z04; nazwy i osoby z rejestru, bez martwych ikon i pustych tabel |
 | 60 | 2026-12-21 | W6: lista A–Z z filtrami Wszystkie, Włączone, Wyłączone; wyłączenie działa od następnej rundy, a formy mają osobną drogę powrotu | Decyzja właściciela po porównaniu z Z05; doprecyzowuje 41. Zero form to „Brak danych”, nie wyłączenie |
+| 61 | 2026-12-21 | Pole odpowiedzi zgłasza klawiaturze typ „hasło widoczne”, a „Sprawdź” samo przewija się nad klawiaturę | Podpowiedź „comí” zdradza akcent, a Gboard ignoruje samą flagę „bez podpowiedzi”. Koszt widoczny w Gboard: dodatkowy rząd cyfr i wyłączony mikrofon klawiatury. Wygląd pola i zapis bez zmian |
 
 ## Biblioteki dodane w etapie 03
 

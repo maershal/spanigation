@@ -92,7 +92,8 @@ sealed interface CardStage {
 }
 
 sealed interface Feedback {
-    data class Right(val helped: Boolean) : Feedback
+    /** [typedVariant] is what was typed when it is another accepted answer than the one shown, otherwise null. */
+    data class Right(val helped: Boolean, val typedVariant: String?) : Feedback
 
     data class Accent(val typed: String, val expected: String) : Feedback
 
