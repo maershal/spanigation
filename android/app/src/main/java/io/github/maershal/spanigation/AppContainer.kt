@@ -11,6 +11,7 @@ import io.github.maershal.spanigation.data.library.StarterDeckLoader
 import io.github.maershal.spanigation.data.readBuildAppInfo
 import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
 import io.github.maershal.spanigation.data.speech.AndroidSpeaker
+import io.github.maershal.spanigation.data.timeChanges
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
@@ -27,8 +28,10 @@ import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 
 /** The single place where dependencies are created and wired by hand. Create it once per process. */
@@ -41,17 +44,28 @@ class AppContainer(context: Context) {
     /** For work, mostly writes, that must finish even when the screen that asked for them is gone. */
     val storageScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
+    private val resumes = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     val appInfo: AppInfo = readBuildAppInfo()
     val library: LibraryRepository = RoomLibraryRepository(database)
     val reviews: ReviewRepository = RoomReviewRepository(database, Clock.systemUTC(), ZoneId::systemDefault)
-    val sessions: SessionRepository =
-        RoomSessionRepository(database, library, Clock.systemUTC(), ZoneId::systemDefault, Random.Default::nextLong)
+    val sessions: SessionRepository = RoomSessionRepository(
+        database, library, Clock.systemUTC(), ZoneId::systemDefault,
+        // A broadcast can be late or missed in the background, so returning to the app checks the date again.
+        timeSignals = merge(resumes, appContext.timeChanges()),
+        newSeed = Random.Default::nextLong,
+    )
     val drafts = DraftKeeper(sessions::saveDraft, storageScope)
     val settings: SettingsRepository = DataStoreSettingsRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("settings") },
     )
     val speaker: Speaker = AndroidSpeaker(appContext, storageScope)
     val starterDeck: StateFlow<StarterDeckState> = starterDeckState
+
+    /** Call it whenever the app returns to the front. */
+    fun onResume() {
+        resumes.tryEmit(Unit)
+    }
 
     init {
         val loader = StarterDeckLoader(database, packReader, Clock.systemUTC()) {

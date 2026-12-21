@@ -86,12 +86,14 @@ data class PracticeOverview(
     val nextDueDay: LocalDate?,
     /** Categories of all items that pass the filters, in display order. */
     val categories: List<VerbCategory>,
+    /** The next round would hold several verbs and several persons. */
+    val nextRoundIsMixed: Boolean = false,
 ) {
     val nextRoundSize: Int get() = minOf(available, SessionPlanner.MAX_QUESTIONS)
 }
 
 interface SessionRepository {
-    /** Emits again after every change of content, rounds or grades. */
+    /** Emits again after every change of content, rounds, grades or the local date. */
     fun overview(kind: ItemKind, filter: SessionFilter = SessionFilter()): Flow<PracticeOverview>
 
     /** Plans a round and stores it completely before returning it. */

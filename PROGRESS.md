@@ -4,7 +4,7 @@ Ostatnia aktualizacja: 2026-12-22. **Etapy 01–04 ukończone, etapy 05–07 got
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
-- Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji.
+- Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - Ekran „Ćwicz” prowadzi rundę do 10 kart: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Kończy ją podsumowanie.
 - „Książka” na karcie pokazuje odmianę czasownika w danym czasie, budowę formy i notkę „O czasie”. Otwarta przed odpowiedzią liczy się jako pomoc, po odkryciu niczego nie zmienia.
 - „Posłuchaj” czyta głosem es-ES działającym offline. Bez takiego głosu przycisku nie ma.
@@ -26,6 +26,24 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 | W4 · O czasie | Uzgodnione | Gotowe | Czeka |
 | W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
 | W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; są zapytania po bezokoliczniku i formie | Nie |
+
+## Sprawdzone przy aktualnych terminach (02b)
+
+Emulator API 37, wersja próbna, 2026-12-22.
+
+| Próba | Wynik |
+|---|---|
+| Testy: cała pula na jutro, 23:59 → 00:01, strefa w obie strony, doby 23- i 25-godzinna, ta sama subskrypcja | Właściwa runda lub najbliższy termin |
+| Testy: nowy dzień przy rozpoczętej rundzie | Te same karty i zaimki |
+| Testy: podsumowanie po zmianie dnia | Wyniki bez zmian, dostępność kolejnej rundy się aktualizuje |
+| Testy: 12 zaległych błędów | „Powtórz błędy · 10 z 12 form”, runda 10 kart |
+| Ręcznie: zmiana strefy emulatora przy otwartym podsumowaniu i Dzisiaj, także przy aplikacji w tle | Ekran przelicza się w obie strony bez ponownego uruchomienia |
+| Ręcznie: katalog ustawień tylko do odczytu → wybór motywu → przywrócenie → „Ponów” | Zostaje poprzedni motyw, komunikat widać także po zwinięciu, ponowienie zapisuje wybór |
+| Test całej rundy: na karcie 4 wpis z kursorem → Dzisiaj → zmiana motywu → „Wznów” | Ta sama karta, wpis i kursor, bez nowej oceny |
+| Wszystkie testy razem | 108 lokalnych, 104 na emulatorze |
+| Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak |
+
+Prawdziwej północy nie czekano: ręcznie datę zmieniała strefa. Testy lokalne nie dostały nowych przypadków, bo nowe zachowanie sprawdza się na bazie i ekranie. Nie obejrzano nowych tekstów przy 320 dp z tekstem 200% ani podsumowania z 12 błędami. Kompilacji release nie powtarzano.
 
 ## Sprawdzone przy ochronie szkicu (02a)
 

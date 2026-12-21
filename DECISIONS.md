@@ -67,6 +67,10 @@
 | 63 | 2026-12-22 | „Twój wpis” widać, gdy różni się od wzorca czymkolwiek poza odstępami i zapisem Unicode, więc także wielkością liter | Polecenie właściciela z przykładem *APRENDISTE*; doprecyzowuje 53. Ocena bez zmian, nadal pomija wielkość liter |
 | 64 | 2026-12-22 | Tekst wpisu czyści to samo polecenie SQL, które zmienia fazę, a przy zamknięciu rundy ta sama transakcja | G02: próba tekstowa służy tylko bieżącej informacji zwrotnej. Nie da się zmienić fazy i zapomnieć o tekście |
 | 65 | 2026-12-22 | Szkice zapisuje po kolei jeden `DraftKeeper` na aplikację, a ekran przed odczytem rundy czeka na trwający zapis | Uzupełnia 43: nowo otwarty ekran nie może wczytać starszego tekstu niż ten, który jest w drodze. Po awarii tekst czeka w pamięci, więc zakończenie procesu go gubi |
+| 66 | 2026-12-22 | „Dzisiaj” i podsumowanie przeliczają dostępność po zmianie bazy oraz po sygnale systemu o nowym dniu, zmianie zegara lub strefy i po powrocie do aplikacji. Bez odpytywania, alarmów i pracy w tle | Samo przejście północy niczego nie zapisuje w bazie, więc ekran pokazywał wczorajszy stan. Plan rundy, terminy i otwarta runda bez zmian |
+| 67 | 2026-12-22 | „Różne czasowniki i osoby” widać tylko, gdy następna runda ma co najmniej dwa czasowniki i dwie osoby; inaczej sama liczba kart | Obietnica przy jednym czasowniku lub jednej osobie była nieprawdziwa. Sprawdza to ten sam planer, bez zapisu |
+| 68 | 2026-12-22 | Przy ponad 10 zaległych przycisk brzmi „Powtórz błędy · 10 z 12 form”, a podsumowanie osobno nazywa wyniki rundy i wszystkie zaległe błędy w zestawie | Runda ma najwyżej 10 pytań; lista w podsumowaniu dotyczy tylko jednej rundy |
+| 69 | 2026-12-22 | Nieudany zapis motywu zostawia poprzedni, pokazuje komunikat także przy zwiniętej karcie i przycisk ponowienia | `IOException` z DataStore zamykał dotąd aplikację |
 
 ## Biblioteki dodane w etapie 03
 

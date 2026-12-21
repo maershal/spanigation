@@ -2,15 +2,22 @@ package io.github.maershal.spanigation
 
 import android.database.DatabaseUtils
 import android.database.sqlite.SQLiteDatabase
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextInputSelection
+import androidx.compose.ui.text.TextRange
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import org.junit.Assert.assertEquals
@@ -62,6 +69,7 @@ class MainActivityTest {
         val before = storedAttempts()
         for (number in 1..10) {
             waitFor("Karta $number z 10")
+            if (number == 4) changeThemeWithTextHalfTyped(before + 3)
             tap("Stuknij, aby pokazać odpowiedź")
             waitFor("Umiem")
             if (number == 4) {
@@ -81,6 +89,30 @@ class MainActivityTest {
         tap("Zakończ")
         waitFor("Dzisiaj")
         waitFor("Powtórz błędy · 1 forma")
+        // The theme card has stayed unfolded since card 4.
+        choose("Jak w systemie")
+    }
+
+    /** Leaving the round, changing the theme and coming back keeps the card, the text and the cursor. */
+    private fun changeThemeWithTextHalfTyped(attempts: Long) {
+        tap("Wpisuję")
+        composeRule.waitUntilExactlyOneExists(hasSetTextAction(), TIMEOUT)
+        composeRule.onNode(hasSetTextAction()).performTextInput("cons")
+        composeRule.onNode(hasSetTextAction()).performTextInputSelection(TextRange(2))
+        composeRule.waitForIdle()
+        composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+
+        waitFor("Wznów · karta 4/10")
+        tap("Motyw")
+        choose("Ciemny")
+        tap("Wznów · karta 4/10")
+
+        waitFor("Karta 4 z 10")
+        composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("cons"), TIMEOUT)
+        composeRule.onNode(hasSetTextAction())
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.TextSelectionRange, TextRange(2)))
+        assertEquals(attempts, storedAttempts())
+        tap("W myślach")
     }
 
     private fun startRound() {

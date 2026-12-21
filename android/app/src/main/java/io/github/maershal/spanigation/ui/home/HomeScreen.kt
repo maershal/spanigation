@@ -36,7 +36,7 @@ import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.polishPlural
-import io.github.maershal.spanigation.ui.repeatMistakesLabel
+import io.github.maershal.spanigation.ui.repeatMistakesText
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 
@@ -68,7 +68,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
             }
         }
         LibraryCard(state.deck, state.summary)
-        ThemeCard(state.theme, actions.onThemeChange)
+        ThemeCard(state.theme, state.unsavedTheme, actions.onThemeChange)
         BuildStatusCard(state.appInfo)
     }
 }
@@ -107,7 +107,10 @@ private fun NewRound(overview: PracticeOverview, onStart: (Boolean) -> Unit) {
     when {
         size > 0 -> {
             val cards = polishPlural(size, R.string.cards_one, R.string.cards_few, R.string.cards_many)
-            SecondaryText("${stringResource(cards, size)} · ${stringResource(R.string.today_mixed)}")
+            val count = stringResource(cards, size)
+            SecondaryText(
+                if (overview.nextRoundIsMixed) "$count · ${stringResource(R.string.today_mixed)}" else count,
+            )
             MainButton(
                 text = if (size == SessionPlanner.MAX_QUESTIONS) {
                     stringResource(R.string.today_start)
@@ -122,7 +125,7 @@ private fun NewRound(overview: PracticeOverview, onStart: (Boolean) -> Unit) {
     }
     when {
         overview.toFix > 0 -> SideButton(
-            text = stringResource(repeatMistakesLabel(overview.toFix), overview.toFix),
+            text = repeatMistakesText(overview.toFix),
             onClick = { onStart(true) },
         )
         size > 0 || nextDueDay != null -> SecondaryText(stringResource(R.string.no_mistakes))
@@ -179,8 +182,21 @@ private fun LibraryCard(deck: StarterDeckState, summary: LibrarySummary?) {
 }
 
 @Composable
-private fun ThemeCard(selected: ThemeChoice, onThemeChange: (ThemeChoice) -> Unit) {
-    FoldedCard(title = stringResource(R.string.theme_title)) {
+private fun ThemeCard(selected: ThemeChoice, unsaved: ThemeChoice?, onThemeChange: (ThemeChoice) -> Unit) {
+    FoldedCard(
+        title = stringResource(R.string.theme_title),
+        // Stays visible when the card is folded again before the write has failed.
+        notice = unsaved?.let { choice ->
+            {
+                Text(
+                    text = stringResource(R.string.theme_save_failed),
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
+                SideButton(stringResource(R.string.theme_retry), onClick = { onThemeChange(choice) })
+            }
+        },
+    ) {
         Column(Modifier.selectableGroup()) {
             for (choice in ThemeChoice.entries) {
                 Row(
@@ -217,6 +233,7 @@ private val PreviewState = HomeState(
     practice = PracticeInfo.Ready(
         PracticeOverview(
             open = null, toFix = 3, available = 72, nextDueDay = null, categories = listOf(VerbCategory.PRETERITE),
+            nextRoundIsMixed = true,
         ),
     ),
 )

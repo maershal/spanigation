@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.data.db.PlanningStateRow
 import io.github.maershal.spanigation.data.db.SessionEntity
 import io.github.maershal.spanigation.data.db.SessionKind
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.learning.Attempt
 import io.github.maershal.spanigation.domain.learning.Draft
 import io.github.maershal.spanigation.domain.learning.ItemKey
@@ -33,21 +34,32 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.UUID
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.serialization.json.Json
 
-/** [library] must read from the same [database], so that a plan and its content come from one transaction. */
+/**
+ * [library] must read from the same [database], so that a plan and its content come from one transaction.
+ * [timeSignals] emits whenever the local date may have changed without any write to the database.
+ */
 class RoomSessionRepository(
     private val database: SpanigationDatabase,
     private val library: LibraryRepository,
     private val clock: Clock,
     private val zone: () -> ZoneId,
+    private val timeSignals: Flow<Unit> = emptyFlow(),
     private val newSeed: () -> Long,
 ) : SessionRepository {
     private val dao = database.learningDao()
 
     override fun overview(kind: ItemKind, filter: SessionFilter): Flow<PracticeOverview> =
-        database.invalidationTracker.createFlow(*OVERVIEW_TABLES).map {
+        combine(
+            database.invalidationTracker.createFlow(*OVERVIEW_TABLES),
+            timeSignals.onStart { emit(Unit) },
+        ) { _, _ -> }.map {
             database.withTransaction {
                 val today = clock.instant().atZone(zone()).toLocalDate()
                 val candidates = candidates(kind, filter)
@@ -58,9 +70,21 @@ class RoomSessionRepository(
                     available = statuses.count { it != ReviewStatus.SCHEDULED },
                     nextDueDay = nextDueDay(candidates, today),
                     categories = candidates.map { it.slot.category }.distinct().sorted(),
+                    nextRoundIsMixed = isMixed(kind, candidates, today),
                 )
             }
-        }
+        }.distinctUntilChanged()
+
+    /**
+     * Whether the next round would really hold several verbs and several persons. The seed only breaks ties,
+     * so any one shows how varied a round can be.
+     */
+    private fun isMixed(kind: ItemKind, candidates: List<PlanCandidate>, today: LocalDate): Boolean {
+        val round = SessionPlanner.plan(PlanRequest(kind, candidates, correctionsOnly = false, today, seed = 0))
+        val verbs = round.map { it.slot.verbId }.distinct()
+        val persons = round.map { it.slot.person }.filter { it != Person.NONE }.distinct()
+        return verbs.size > 1 && persons.size > 1
+    }
 
     override suspend fun start(request: SessionRequest): StartResult = database.withTransaction {
         val open = openSession(request.kind)

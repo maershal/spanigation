@@ -34,14 +34,20 @@ import io.github.maershal.spanigation.domain.speech.Speaker
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -52,6 +58,7 @@ import kotlinx.coroutines.withContext
  *
  * [drafts] outlives the screen, so that the last keystrokes are stored even when the screen closes.
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 class PracticeViewModel(
     private val sessions: SessionRepository,
     private val reviews: ReviewRepository,
@@ -61,7 +68,8 @@ class PracticeViewModel(
     private val speaker: Speaker,
 ) : ViewModel(), PracticeActions {
     private val mutableState = MutableStateFlow(PracticeState())
-    val state: StateFlow<PracticeState> = mutableState.asStateFlow()
+    val state: StateFlow<PracticeState> = mutableState.flatMapLatest(::withCurrentOverview)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PracticeState())
 
     private var round: Session? = null
     private var editor: Editor? = null
@@ -89,7 +97,7 @@ class PracticeViewModel(
             }
         }
         viewModelScope.launch {
-            state.map { ((it.step as? PracticeStep.Card)?.stage as? CardStage.Typing)?.field }
+            mutableState.map { ((it.step as? PracticeStep.Card)?.stage as? CardStage.Typing)?.field }
                 .distinctUntilChanged { old, new -> old === new }
                 .collectLatest { field ->
                     if (field != null) {
@@ -199,7 +207,7 @@ class PracticeViewModel(
     }
 
     private fun show(step: PracticeStep) {
-        val previous = state.value.step
+        val previous = mutableState.value.step
         if (step != previous) {
             speaker.stop()
             // Persons in the book may be compared as fast as the user likes.
@@ -322,7 +330,17 @@ class PracticeViewModel(
             },
             skipped = session.questions.count { it.phase == OccurrencePhase.SKIPPED },
             overview = sessions.overview(ItemKind.FORM, session.filter).first(),
+            filter = session.filter,
         )
+    }
+
+    /** A summary stays on screen for a long time, and what can be practised next may change under it. */
+    private fun withCurrentOverview(state: PracticeState): Flow<PracticeState> {
+        val step = state.step as? PracticeStep.Finished ?: return flowOf(state)
+        return sessions.overview(ItemKind.FORM, step.filter)
+            .map { state.copy(step = step.copy(overview = it)) }
+            // The numbers read with the results stay.
+            .catch { emit(state) }
     }
 
     companion object {

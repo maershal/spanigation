@@ -13,6 +13,7 @@ import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,6 +33,8 @@ data class HomeState(
     val deck: StarterDeckState = StarterDeckState.Preparing,
     val summary: LibrarySummary? = null,
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
+    /** The last chosen theme that could not be stored; [theme] is still the stored one. */
+    val unsavedTheme: ThemeChoice? = null,
     val practice: PracticeInfo = PracticeInfo.Loading,
     val command: CommandState = CommandState(),
 )
@@ -64,14 +67,25 @@ class HomeViewModel(
 
     private val command = MutableStateFlow(CommandState())
     private var busy = false
+    private val unsavedTheme = MutableStateFlow<ThemeChoice?>(null)
+
+    private val theme = combine(settings.settings, unsavedTheme) { stored, unsaved -> stored.theme to unsaved }
 
     val state: StateFlow<HomeState> =
-        combine(starterDeck, summary, settings.settings, practice, command) { deck, summary, settings, practice, command ->
-            HomeState(appInfo, deck, summary, settings.theme, practice, command)
+        combine(starterDeck, summary, theme, practice, command) { deck, summary, theme, practice, command ->
+            HomeState(appInfo, deck, summary, theme.first, theme.second, practice, command)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState(appInfo))
 
+    /** Also retries a failed choice: storing the same theme again changes nothing. */
     fun setTheme(theme: ThemeChoice) {
-        viewModelScope.launch { settings.setTheme(theme) }
+        viewModelScope.launch {
+            unsavedTheme.value = try {
+                settings.setTheme(theme)
+                null
+            } catch (_: IOException) {
+                theme
+            }
+        }
     }
 
     /** Opens the stored round; a second tap finds the round planned by the first one. */

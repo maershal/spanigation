@@ -16,6 +16,8 @@
     <string name="theme_system">Jak w systemie</string>
     <string name="theme_light">Jasny</string>
     <string name="theme_dark">Ciemny</string>
+    <string name="theme_save_failed">Nie udało się zapisać motywu. Został poprzedni.</string>
+    <string name="theme_retry">Ponów zapis motywu</string>
 
     <string name="unfolded">rozwinięta</string>
     <string name="folded">zwinięta</string>
@@ -38,6 +40,7 @@
     <string name="repeat_mistakes_one">Powtórz błędy · %1$d forma</string>
     <string name="repeat_mistakes_few">Powtórz błędy · %1$d formy</string>
     <string name="repeat_mistakes_many">Powtórz błędy · %1$d form</string>
+    <string name="repeat_mistakes_part">Powtórz błędy · %1$d z %2$d form</string>
     <string name="no_mistakes">Brak błędów do powtórki</string>
 
     <string name="practice_title">Ćwicz</string>
@@ -116,7 +119,8 @@
     <string name="summary_helped">Z pomocą</string>
     <string name="summary_accents">Błędy akcentu</string>
     <string name="summary_skipped">Pominięte bez oceny</string>
-    <string name="summary_to_repeat">Do powtórki</string>
+    <string name="summary_to_repeat">Do powtórki z tej rundy</string>
+    <string name="summary_all_mistakes">Wszystkie zaległe błędy w tym zestawie: %1$d</string>
     <string name="summary_new_round">Nowa runda</string>
     <string name="summary_finish">Zakończ</string>
 </resources>
