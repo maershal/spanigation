@@ -50,6 +50,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i czekają na odbiór właściciel
 
 ## Odłożone do osobnej decyzji
 - [ ] Cel dzienny i historia kart (W2).
+- [ ] Kiedyś: usunąć rząd cyfr z klawiatury przy wpisywaniu (skutek decyzji 61). Najpierw wypróbować inny typ pola, np. adres strony lub e-mail, i sprawdzić, czy Gboard nadal nie podpowiada „comí”.
 
 ## Prompty
 - [ ] Prompt 08. Prompty 05–07 nie są zapisane w `docs/prompty/`; były tylko w rozmowie.
