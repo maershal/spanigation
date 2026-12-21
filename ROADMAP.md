@@ -11,7 +11,7 @@ Zakres i warunki odbioru: [specyfikacja, rozdziały A i H](docs/01-Wymagania.md)
 | M1 | 04 · Ocena i terminy | Ukończony |
 | M1 | 05 · Plan rundy | Czeka na odbiór właściciela |
 | M1 | 06 · Ćwicz | Czeka na odbiór właściciela |
-| M1 | 07 · Książka | Brak promptu |
+| M1 | 07 · Książka i wymowa | Czeka na odbiór właściciela |
 | M2 | 08–13 · Import, quizy, biblioteka, postępy, kopie, wydanie | Brak promptów |
 | M3 | 14 · Rozbudowa słownika | Brak promptu |
 | M4 | 15 · Opcjonalny agent | Brak promptu |

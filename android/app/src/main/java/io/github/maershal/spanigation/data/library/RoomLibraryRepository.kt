@@ -12,6 +12,7 @@ import io.github.maershal.spanigation.domain.content.PackReferences
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.searchKey
+import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.ExerciseCandidate
 import io.github.maershal.spanigation.domain.library.FormCandidate
 import io.github.maershal.spanigation.domain.library.FormFilter
@@ -60,6 +61,19 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
     override suspend fun builds(formId: String): List<FormBuild> = database.withTransaction {
         val blocks = dao.buildBlocks(formId).groupBy { it.answer }
         dao.builds(formId).map { it.toDomain(blocks[it.answer].orEmpty()) }
+    }
+
+    override suspend fun bookPage(verbId: String, category: VerbCategory): BookPage = database.withTransaction {
+        val entry = verbEntry(verbId)
+        val forms = entry?.forms.orEmpty().filter { it.slot.category == category }
+        BookPage.of(
+            verb = entry?.verb ?: dao.verbsEvenWithdrawn(listOf(verbId)).single().toDomain(),
+            category = category,
+            forms = forms,
+            notApplicable = entry?.notApplicable.orEmpty(),
+            builds = forms.flatMap { builds(it.id) },
+            note = note(category),
+        )
     }
 
     override suspend fun formTitles(formIds: Collection<String>): Map<String, FormTitle> = database.withTransaction {

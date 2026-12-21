@@ -33,6 +33,9 @@ interface LibraryRepository {
 
     suspend fun builds(formId: String): List<FormBuild>
 
+    /** [verbId] must be known. Once withdrawn, it gives a page without any forms. */
+    suspend fun bookPage(verbId: String, category: VerbCategory): BookPage
+
     /** Names of forms by form ID, without their answers. Withdrawn ones too, because past grades refer to them. */
     suspend fun formTitles(formIds: Collection<String>): Map<String, FormTitle>
 

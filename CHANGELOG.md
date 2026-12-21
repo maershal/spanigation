@@ -16,3 +16,5 @@
 - Układanie rund do 10 pytań: powtórki według terminu, różne czasowniki, wyrównane osoby, zapis i wznawianie bez ponownego losowania (jeszcze bez ekranu).
 - Ekran „Dzisiaj”: rozpoczęcie, wznowienie i zakończenie rundy oraz powtórka błędów.
 - Ekran „Ćwicz”: karty w myślach i wpisywane, hiszpańskie znaki, wskazanie różnicy w odpowiedzi, podsumowanie. Przerwana runda wraca razem z wpisywanym tekstem.
+- Książka otwierana z karty: odmiana sześciu osób, bloki budowy z regułą, notka o czasie z przykładami. Zajrzenie przed odpowiedzią oznacza powtórkę.
+- „Posłuchaj” na karcie i w książce, jeśli telefon ma głos es-ES działający bez internetu.

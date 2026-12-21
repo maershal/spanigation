@@ -7,12 +7,14 @@ import io.github.maershal.spanigation.domain.content.PackReferences
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.Page
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -123,6 +125,26 @@ class LibraryRepositoryTest {
             db.repository.formCandidates().map { it.formId },
         )
         assertEquals(6, db.long("SELECT COUNT(*) FROM forms"))
+    }
+
+    @Test
+    fun bookPagesComeFromStoredContent() = runBlocking {
+        db.loadStarterDeck()
+        db.reopen()
+        val pages = db.repository.verbs().map { db.repository.bookPage(it.id, VerbCategory.PRETERITE) }
+        val builds = pages.flatMap { page ->
+            page.rows.flatMap { (it as BookRow.Form).answers }.map { answer ->
+                val build = checkNotNull(answer.build)
+                assertEquals(page.verb.lemma to answer.answer, build.input to build.output)
+                build.formId
+            }
+        }
+        assertEquals(72, builds.toSet().size)
+        assertTrue(pages.all { it.note?.examples?.size == 4 })
+
+        db.execute("UPDATE verbs SET active = 0 WHERE id = 'hacer'")
+        val withdrawn = db.repository.bookPage("hacer", VerbCategory.PRETERITE)
+        assertTrue(withdrawn.rows.size == 6 && withdrawn.rows.all { it is BookRow.NoData })
     }
 
     @Test

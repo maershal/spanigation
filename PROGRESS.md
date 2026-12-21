@@ -1,25 +1,47 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-20. **Etapy 01–04 ukończone, etapy 05 i 06 gotowe do odbioru, etap 07 nierozpoczęty.**
+Ostatnia aktualizacja: 2026-12-20. **Etapy 01–04 ukończone, etapy 05–07 gotowe do odbioru, etap 08 nierozpoczęty.**
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki i wybór motywu.
 - Ekran „Ćwicz” prowadzi rundę do 10 kart: w myślach z oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Kończy ją podsumowanie.
+- „Książka” na karcie pokazuje odmianę czasownika w danym czasie, budowę formy i notkę „O czasie”. Otwarta przed odpowiedzią liczy się jako pomoc, po odkryciu niczego nie zmienia.
+- „Posłuchaj” czyta głosem es-ES działającym offline. Bez takiego głosu przycisku nie ma.
 - Każda odpowiedź i wpisywany tekst są od razu w bazie, więc przerwana runda wraca w to samo miejsce.
 - Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Walencja i Madryt nie są wczytywane.
 - Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 10 pytań, zapisać ją i wznowić.
 
-Nie ma jeszcze książki, wymowy, przeglądania słownika, wyboru zestawu, quizów ani importu.
+Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 
-## Kontrakt dla etapu 07
+## Kontrakt dla etapu 08
 
-- Karta i pytania: `ui/practice`. `PracticeViewModel` po każdym poleceniu zapisuje je w bazie i czyta rundę od nowa, więc ekran zawsze pokazuje stan z bazy. Nowe polecenia dodawaj przez `command { … }`.
-- Przed odkryciem lub sprawdzeniem `CardStage` nie zawiera rozwiązania. Zachowaj to, bo inaczej trafi do drzewa dostępności.
-- `PracticeStep.Card.key` wskazuje wystąpienie, a identyfikator formy do książki jest w `SessionQuestion.item`.
-- Baza ma już miejsce na pomoc (`helped`), a wynik i podsumowanie ją uwzględniają. Brakuje polecenia, które ją zapisuje: dodaj je razem z książką, bo w etapie 06 nic nie udziela pomocy.
-- Przyciski „Książka” i „Posłuchaj” z rozdziału C czekają na działającą książkę i wymowę.
-- `SessionRepository`: `overview` (ekran Dzisiaj), `start`, `resume`, `reveal`, `saveDraft`, `advance`, `attempts`, `setAnswerMethod`, `close`. „Powtórz błędy” to `start` z `correctionsOnly = true`.
+- `BookPage.of` (`domain/library`) składa stronę książki z danych. Rozkład, który nie odtwarza bezokolicznika i odpowiedzi, jest pomijany, a ekran pisze „Brak objaśnienia budowy”.
+- `LibraryRepository.bookPage` czyta wszystko w jednej transakcji. Po wycofaniu czasownika strona zostaje, ale bez form.
+- `SessionRepository`: `openBook` zapisuje pomoc i otwarcie jednym poleceniem SQL, dalej `showInBook` i `closeBook`. Otwarta strona jest w `session_occurrences.bookFormId`, więc schemat bazy się nie zmienił.
+- Książka to krok ekranu ćwiczeń (`PracticeStep.Book`), a nie osobny adres nawigacji.
+- `Speaker` (`domain/speech`) czyta tekst. `PracticeStep.Card.spoken` pilnuje, żeby przed odkryciem był to tylko bezokolicznik.
+
+## Sprawdzone w etapie 07
+
+Emulator API 37, wersja próbna. Próby ręczne w trybie samolotowym.
+
+| Próba | Wynik |
+|---|---|
+| 72 rozkłady przez stronę książki, na JVM i z bazy po ponownym otwarciu | Wszystkie odtwarzają bezokolicznik i odpowiedź |
+| *conseguir*: e → i tylko w obu trzecich osobach, *vosotros* bez zmiany; *hizo*, *hiciste*, *hablé*, *comieron* | Zgodnie z tabelą B02 |
+| Wpis „cosegu” z kursorem po 2. znaku → książka → inna osoba → odtworzenie z pliku bazy → powrót | To samo pytanie, wpis i kursor; fokus na „Książka” |
+| Książka przed odpowiedzią i po odkryciu | Przed: próba z pomocą. Po: bez wpływu |
+| Błąd zapisu pomocy | Książka się nie otwiera; ponowienie działa |
+| *habéis vuelto* w dwóch częściach, *fui* bez rozkładu, *fuera/fuese* z jednym objaśnieniem, brak form, „nie dotyczy”, brak notki | Pokazane wprost, nic nie jest dopowiadane |
+| Forma nieosobowa na stronie książki | Tylko test danych na JVM |
+| Bloki w drzewie dostępności | Brak; zostaje jedno zdanie reguły |
+| Zabicie procesu w książce na innej osobie | Wraca ta sama strona i osoba |
+| 320 dp, tekst 200%; jasny i ciemny motyw | Obejrzane na zrzutach |
+| „Posłuchaj” przed odkryciem i po nim (głos zastępczy w teście) | Najpierw bezokolicznik, potem forma |
+| Wybór głosu na prawdziwej liście 473 głosów emulatora | Żaden es-ES nie jest zainstalowany, przycisku nie ma |
+| Wszystkie testy razem | 101 lokalnych, 79 na emulatorze, dwa pełne przebiegi |
+| Lint, `INTERNET`, kompilacja release | 0 błędów, brak uprawnienia, powodzenie |
 
 ## Sprawdzone w etapie 06
 
@@ -115,7 +137,11 @@ Emulator API 37, tryb samolotowy, wersja próbna.
 - Szybkość bazy przy 2000 haseł oraz czas i pamięć przy paczce bliskiej 5 MiB.
 - Android 8.0 (API 26) i prywatny telefon.
 - TalkBack.
+- Prawdziwy dźwięk „Posłuchaj”: emulator nie ma głosu es-ES.
+- Znak spacji ␣ w blokach na starszych Androidach (na API 37 jest w czcionce).
 - Podpis wersji release stałym kluczem.
 
 ## Uwaga o środowisku
+Po kilku godzinach testów emulator potrafi zgubić usługi systemu (`Can't find service: activity`), a testy zaczynają wtedy przypadkowo nie przechodzić. Pomaga `adb emu kill` i ponowne uruchomienie.
+
 Emulator na tym komputerze startuje powoli (pierwszy raz ok. 6 minut) i bywa, że pokazuje „System UI isn't responding". To okno systemu emulatora: wybierz „Wait".

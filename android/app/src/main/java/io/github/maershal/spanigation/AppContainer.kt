@@ -10,6 +10,7 @@ import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.StarterDeckLoader
 import io.github.maershal.spanigation.data.readBuildAppInfo
 import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
+import io.github.maershal.spanigation.data.speech.AndroidSpeaker
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
@@ -18,6 +19,7 @@ import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.starterDeckTrust
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import io.github.maershal.spanigation.domain.speech.Speaker
 import java.time.Clock
 import java.time.ZoneId
 import kotlin.random.Random
@@ -35,7 +37,7 @@ class AppContainer(context: Context) {
     private val packReader: ContentPackReader = JsonContentPackReader()
     private val starterDeckState = MutableStateFlow<StarterDeckState>(StarterDeckState.Preparing)
 
-    /** For writes that must finish even when the screen that asked for them is gone. */
+    /** For work, mostly writes, that must finish even when the screen that asked for them is gone. */
     val storageScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     val appInfo: AppInfo = readBuildAppInfo()
@@ -46,6 +48,7 @@ class AppContainer(context: Context) {
     val settings: SettingsRepository = DataStoreSettingsRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("settings") },
     )
+    val speaker: Speaker = AndroidSpeaker(appContext, storageScope)
     val starterDeck: StateFlow<StarterDeckState> = starterDeckState
 
     init {

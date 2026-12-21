@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -52,7 +53,12 @@ fun SpanigationApp(container: AppContainer) {
             val viewModel = viewModel {
                 PracticeViewModel(
                     container.sessions, container.reviews, container.library, container.settings, container.storageScope,
+                    container.speaker,
                 )
+            }
+            LifecycleResumeEffect(container.speaker) {
+                container.speaker.prepare()
+                onPauseOrDispose { container.speaker.stop() }
             }
             val state by viewModel.state.collectAsStateWithLifecycle()
             // Names the target, so a double tap cannot leave the app without any screen.

@@ -22,6 +22,9 @@ class PaletteContrastTest {
                 "success on card" to (p.success to p.card),
                 "error on card" to (p.error to p.card),
                 "help on card" to (p.help to p.card),
+                "success on block" to (p.success to p.background),
+                "error on block" to (p.error to p.background),
+                "help on block" to (p.help to p.background),
             )
             for ((pair, colors) in pairs) {
                 val ratio = contrast(colors.first, colors.second)

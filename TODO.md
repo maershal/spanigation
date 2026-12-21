@@ -22,16 +22,18 @@
 - [ ] Decyzja właściciela: przy wpisie będącym inną formą rozdział C podaje polski sens (*hablo* „mówię”, *habló* „mówił/mówiła”). Dane nie mają znaczeń poszczególnych form, więc ekran podaje osobę i czas.
 - [ ] Decyzja właściciela: plakietka pokazuje pełną nazwę z rejestru, „Pretérito perfecto simple (indefinido)”, a przykłady w rozdziale C krótszą, „Pretérito indefinido”.
 
-## Przed etapem 07
-- [ ] Dodać „Książka” i „Posłuchaj” na karcie oraz zapis pomocy.
-- [ ] Sprawdzić, czy telefon właściciela ma głos es-ES działający offline.
+## Po etapie 07
+- [x] „Książka” i „Posłuchaj” na karcie oraz zapis pomocy.
+- [ ] Sprawdzić, czy telefon właściciela ma głos es-ES działający offline, i posłuchać go.
+- [ ] Decyzja właściciela: rozdział C chce wyróżnić formę w przykładach notki, ale paczka v1 nie mówi, które to słowo. Potrzebne nowe pole w formacie albo rezygnacja. Na razie całe zdanie jest pogrubione.
+- [ ] Ustawienia mają wyjaśniać, jak doinstalować głos es-ES (rozdział C „Wymowa”). Zrobić razem z ekranem Ustawień.
 - [ ] Właściciel ocenia na telefonie książkę na jednym ekranie (decyzja 39).
 
 ## Przed Biblioteką (etapy 10–11)
 - [ ] Tabela wyłączeń z ćwiczeń i pierwsza prawdziwa migracja bazy (decyzja 41). Wcześniej nie pokazywać przełącznika.
 
 ## Prompty
-- [ ] Prompt 07. Prompty 05 i 06 nie są zapisane w `docs/prompty/`; były tylko w rozmowie.
+- [ ] Prompt 08. Prompty 05–07 nie są zapisane w `docs/prompty/`; były tylko w rozmowie.
 
 ## Przed quizami (etap 09)
 - [ ] Zdanie nie mówi, którego zaimka dotyczy, np. *ellos* czy *ustedes*. Filtr samego *ustedes* pomija więc zdania w 3. osobie. Ustalić, jak to oznaczać.
@@ -43,7 +45,8 @@
 ## Przed odbiorem M1
 - [ ] Model telefonu i wersja Androida właściciela.
 - [ ] Próba na Androidzie 8.0 (API 26); brak obrazu emulatora.
-- [ ] TalkBack na ekranie ćwiczeń.
+- [ ] TalkBack na ekranie ćwiczeń i w książce.
+- [ ] Próba na telefonie: pomyłka → książka → powrót → powtórka.
 
 ## Dokumentacja źródłowa
 - [ ] Urwany tekst w `docs/01-Wymagania.md`, wiersze 430 i 474, oraz w `docs/02-Przygotowanie.md`.

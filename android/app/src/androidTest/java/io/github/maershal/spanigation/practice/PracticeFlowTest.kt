@@ -5,6 +5,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -12,13 +13,17 @@ import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.doubleClick
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
@@ -40,12 +45,14 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.AppInfo
+import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.SessionQuestion
 import io.github.maershal.spanigation.domain.learning.SessionRequest
@@ -55,6 +62,7 @@ import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.ui.home.HomeActions
 import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
@@ -65,6 +73,7 @@ import java.time.ZoneId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
@@ -99,6 +108,15 @@ class PracticeFlowTest {
         override suspend fun setAnswerMethod(method: AnswerMethod) = settings.update { it.copy(answerMethod = method) }
     }
 
+    private class FakeSpeaker : Speaker {
+        override val isAvailable = MutableStateFlow(true)
+        val heard = mutableListOf<String>()
+        override fun prepare() = Unit
+        override fun toggle(text: String) = heard.plusAssign(text)
+        override fun stop() = Unit
+    }
+
+    private val speaker = FakeSpeaker()
     private val settings = MemorySettings()
     private val storage = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var owner by mutableStateOf<Owner?>(null)
@@ -292,9 +310,9 @@ class PracticeFlowTest {
     @Test
     fun helpIsCountedOnceAndNotAsIndependent() {
         openRound()
-        waitFor(REVEAL)
-        // The book that sets this flag comes with stage 07.
-        db.execute("UPDATE session_occurrences SET helped = 1 WHERE position = 0")
+        tap("Książka")
+        tap("Wróć do karty")
+        waitFor(HELPED)
         for (number in 1..10) {
             waitFor("Karta $number z 10")
             tap(REVEAL)
@@ -304,6 +322,151 @@ class PracticeFlowTest {
         compose.onNode(hasText("Z pomocą") and hasText("1")).assertExists()
         assertEquals(1, allTexts().count { it.startsWith("conseguir · ") })
         waitFor("Powtórz błędy · 1 forma")
+    }
+
+    // The book
+
+    /** Acceptance test of stage 07: the question, the text and the cursor wait behind the book. */
+    @Test
+    fun bookKeepsQuestionDraftAndCursor() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        field().performTextInput("cosegu")
+        compose.waitForIdle()
+        field().performTextInputSelection(TextRange(2))
+        val asked = question()
+        tap("Książka")
+        waitFor("Budowa formy")
+        waitFor("O czasie")
+        assertTrue("Help is stored before the solution is shown", question().helped)
+        waitFor("Tutaj e zostaje. W tym czasie conseguir zmienia e na i tylko w trzeciej osobie. Odrzuć -ir, do consegu- dodaj -í.")
+
+        openRow("consiguió")
+        waitFor("W tym czasie conseguir zmienia e na i tylko w trzeciej osobie obu liczb. Odrzuć -ir, do consigu- dodaj -ió.")
+        assertOnlyVisible("e → i")
+        openRow("conseguisteis")
+        waitFor("Tutaj e zostaje. W tym czasie conseguir zmienia e na i tylko w trzeciej osobie. Odrzuć -ir, do consegu- dodaj -isteis.")
+        compose.onNode(rowOf("conseguí")).assert(hasContentDescription("Osoba z karty"))
+
+        restart()
+        waitFor("Tutaj e zostaje. W tym czasie conseguir zmienia e na i tylko w trzeciej osobie. Odrzuć -ir, do consegu- dodaj -isteis.")
+        tap("Wróć do karty")
+        waitForField("cosegu")
+        waitFor(HELPED)
+        compose.onNodeWithText("Książka").assertIsFocused()
+        assertEquals(asked.item to asked.pronoun, question().let { it.item to it.pronoun })
+        tapKey("ñ")
+        waitForField("coñsegu")
+        assertEquals(0, attempts())
+
+        type("conseguí")
+        tap("Sprawdź")
+        waitFor("Poprawnie z pomocą. Wróci do powtórki.")
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE helped"))
+    }
+
+    @Test
+    fun bookAfterRevealingChangesNothing() {
+        openRound()
+        tap(REVEAL)
+        waitFor("Umiem")
+        tap("Książka")
+        openRow("consiguieron")
+        Espresso.pressBack()
+        waitFor("Umiem")
+        compose.onNodeWithText(HELPED).assertDoesNotExist()
+        tap("Umiem")
+        waitFor("Karta 2 z 10")
+        assertEquals(0, db.long("SELECT COUNT(*) FROM attempts WHERE helped"))
+        assertEquals(1, attempts())
+    }
+
+    @Test
+    fun bookDoesNotOpenUntilHelpIsStored() {
+        openRound()
+        waitFor(REVEAL)
+        db.execute("CREATE TRIGGER fail_help BEFORE UPDATE ON session_occurrences BEGIN SELECT RAISE(ABORT, 'test'); END")
+        tap("Książka")
+        waitFor(RETRY)
+        assertFalse(allTexts().any { "conseguí" in it })
+        db.execute("DROP TRIGGER fail_help")
+        tap(RETRY)
+        waitFor("Budowa formy")
+        assertTrue(question().helped)
+    }
+
+    @Test
+    fun listeningNeverGivesTheAnswerAway() {
+        openRound()
+        tap("Posłuchaj")
+        assertEquals(listOf("conseguir"), speaker.heard)
+        tap(REVEAL)
+        waitFor("Umiem")
+        tap("Posłuchaj")
+        assertEquals(listOf("conseguir", "conseguí"), speaker.heard)
+        assertEquals(0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE helped"))
+
+        speaker.isAvailable.value = false
+        waitUntilGone("Posłuchaj")
+        tap("Książka")
+        waitFor("Budowa formy")
+        compose.onNodeWithText("Posłuchaj").assertDoesNotExist()
+    }
+
+    @Test
+    fun noteShowsEverySectionAndExample() {
+        openRound()
+        tap("Książka")
+        for (text in listOf("Sens", "Wskazówki", "Pułapka", "Kontrast", "Przykłady")) waitFor(text)
+        val note = checkNotNull(runBlocking { db.repository.note(VerbCategory.PRETERITE) })
+        val texts = allTexts()
+        for (example in note.examples) {
+            assertTrue(texts.containsAll(listOf(example.es, example.pl, "Dlaczego? ${example.whyPl}")))
+        }
+    }
+
+    @Test
+    fun bookIsHonestAboutCompoundUnexplainedAndMissingForms() {
+        runBlocking { db.import(GAPS_PACK) }
+        show(AnswerMethod.IN_MIND)
+        val seen = mutableSetOf<String>()
+        for (number in 1..4) {
+            waitFor("Karta $number z 4")
+            val item = question().item.id
+            seen += item
+            tap("Książka")
+            waitFor("Brak notki o tym czasie.")
+            when (item) {
+                "volver.perf.2pl" -> {
+                    waitFor("Pomocnicze haber i nieregularny imiesłów.")
+                    assertOnlyVisible("+ habéis␣")
+                    assertOnlyVisible("volver → vuelto")
+                    assertEquals(5, allTexts().count { it == "Brak danych" })
+                }
+                "ir.pret.1sg" -> waitFor("Brak objaśnienia budowy")
+                "ser.subj.impf.1sg" -> {
+                    waitFor("Pierwsza")
+                    waitFor("Brak objaśnienia budowy")
+                }
+                "volver.imp.aff.2sg" -> waitFor("Nie dotyczy: Przykład")
+            }
+            tap("Wróć do karty")
+            tap(REVEAL)
+            tap("Umiem")
+        }
+        assertEquals(4, seen.size)
+    }
+
+    @Test
+    fun bookIsReachableOnSmallScreenWithLargeText() {
+        forcedSize = DpSize(320.dp, 560.dp)
+        openRound()
+        compose.onNodeWithText("Książka").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        tap("Książka")
+        openRow("consiguieron")
+        for (text in listOf("← Wróć do karty", "Wróć do karty")) {
+            compose.onNodeWithText(text).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
     }
 
     // Today
@@ -368,6 +531,7 @@ class PracticeFlowTest {
         }
         tap("W myślach")
         tap(REVEAL)
+        waitFor("Umiem")
         for (button in listOf("Powtórz", "Umiem")) {
             compose.onNodeWithText(button).performScrollTo().assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(56.dp)
         }
@@ -435,7 +599,8 @@ class PracticeFlowTest {
             val size = forcedSize
             CompositionLocalProvider(LocalViewModelStoreOwner provides current) {
                 if (size == null) {
-                    Screen()
+                    // The keyboard of the device opens after a random delay and moves buttons away from taps.
+                    InterceptPlatformTextInput({ _, _ -> awaitCancellation() }) { Screen() }
                 } else {
                     DeviceConfigurationOverride(
                         DeviceConfigurationOverride.ForcedSize(size) then DeviceConfigurationOverride.FontScale(2f),
@@ -455,7 +620,7 @@ class PracticeFlowTest {
             val state by model.state.collectAsStateWithLifecycle()
             HomeScreen(state, HomeActions(onStart = model::start, onEndRound = model::endRound))
         } else {
-            val model = viewModel { PracticeViewModel(sessions, reviews, db.repository, settings, storage) }
+            val model = viewModel { PracticeViewModel(sessions, reviews, db.repository, settings, storage, speaker) }
             val state by model.state.collectAsStateWithLifecycle()
             PracticeScreen(state, model, onBack = {})
         }
@@ -491,9 +656,29 @@ class PracticeFlowTest {
 
     private fun tap(text: String) {
         waitFor(text)
-        pause()
+        // Wait for the layout to settle, or the tap could miss.
+        do {
+            val before = top(text)
+            pause()
+        } while (top(text) != before)
         compose.onNodeWithText(text).performScrollTo().performClick()
     }
+
+    /** Drawn, but replaced by one sentence for a screen reader, which uses the merged tree. */
+    private fun assertOnlyVisible(block: String) {
+        compose.onNodeWithText(block, useUnmergedTree = true).assertExists()
+        compose.onNodeWithText(block).assertDoesNotExist()
+    }
+
+    private fun rowOf(answer: String) = hasText(answer) and hasClickAction()
+
+    private fun openRow(answer: String) {
+        compose.waitUntilExactlyOneExists(rowOf(answer), TIMEOUT)
+        pause()
+        compose.onNode(rowOf(answer)).performScrollTo().performClick()
+    }
+
+    private fun top(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().positionInRoot.y
 
     private fun tapKey(key: String) {
         compose.onNodeWithText(key).performScrollTo().performClick()
@@ -523,6 +708,33 @@ class PracticeFlowTest {
         const val TIMEOUT = 10_000L
         const val REVEAL = "Stuknij, aby pokazać odpowiedź"
         const val BLANK = "Wpisz formę albo wybierz „Nie wiem”."
+        const val HELPED = "Z pomocą książki · wróci do powtórki"
         const val RETRY = "Spróbuj ponownie"
     }
 }
+
+/** One compound form, one without any explanation, one with a half-explained variant and a confirmed gap. */
+private val GAPS_PACK = """
+    {
+      "schemaVersion": 1, "packId": "gaps-01", "titlePl": "Luki", "locale": "es-ES", "source": "test",
+      "verbs": [
+        {"id": "volver", "lemma": "volver", "pl": "wracać"},
+        {"id": "ir", "lemma": "ir", "pl": "iść"},
+        {"id": "ser", "lemma": "ser", "pl": "być"}
+      ],
+      "forms": [
+        {"id": "volver.perf.2pl", "verbId": "volver", "category": "ind.perf", "person": "2pl", "answers": ["habéis vuelto"]},
+        {"id": "volver.imp.aff.2sg", "verbId": "volver", "category": "imp.aff", "person": "2sg", "answers": ["vuelve"]},
+        {"id": "ir.pret.1sg", "verbId": "ir", "category": "ind.pret", "person": "1sg", "answers": ["fui"]},
+        {"id": "ser.subj.impf.1sg", "verbId": "ser", "category": "subj.impf", "person": "1sg", "answers": ["fuera", "fuese"]}
+      ],
+      "exercises": [],
+      "builds": [
+        {"formId": "volver.perf.2pl", "answer": "habéis vuelto", "rulePl": "Pomocnicze haber i nieregularny imiesłów.",
+         "blocks": [{"op": "add", "text": "habéis "}, {"op": "replace", "from": "volver", "to": "vuelto"}]},
+        {"formId": "ser.subj.impf.1sg", "answer": "fuera", "rulePl": "Pierwsza",
+         "blocks": [{"op": "replace", "from": "ser", "to": "fuera"}]}
+      ],
+      "notApplicable": [{"verbId": "volver", "category": "imp.aff", "person": "1pl", "reasonPl": "Przykład"}]
+    }
+""".trimIndent()

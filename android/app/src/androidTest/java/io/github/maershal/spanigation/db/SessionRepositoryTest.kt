@@ -175,6 +175,42 @@ class SessionRepositoryTest {
     }
 
     @Test
+    fun bookBeforeTheAnswerIsHelpAndAfterwardsIsNot() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(practice)
+        val (first, second, third) = session.questions
+        assertFalse("Not the current question", sessions.openBook(second.key))
+        assertFalse("The book is closed", sessions.showInBook(first.key, "hacer.pret.1sg"))
+
+        assertTrue(sessions.openBook(first.key))
+        assertTrue(sessions.showInBook(first.key, "conseguir.pret.2pl"))
+        assertTrue("A repeated command does not turn the page back", sessions.openBook(first.key))
+        db.reopen()
+        val open = checkNotNull(sessions.resume(ItemKind.FORM)?.current)
+        assertEquals(first.copy(helped = true, bookFormId = "conseguir.pret.2pl"), open)
+        assertTrue(sessions.closeBook(first.key))
+        assertFalse(sessions.closeBook(first.key))
+        assertEquals(first.copy(helped = true), sessions.resume(ItemKind.FORM)?.current)
+        assertEquals("Looking things up is not a grade", 0, db.long("SELECT COUNT(*) FROM attempts"))
+        gradeCurrent(session, knewIt = true)
+
+        assertTrue(sessions.reveal(second.key))
+        assertTrue(sessions.openBook(second.key))
+        assertTrue(sessions.closeBook(second.key))
+        assertFalse(checkNotNull(sessions.resume(ItemKind.FORM)?.current).helped)
+        reviews.grade(second.key, Answer.SelfAssessed(true))
+
+        sessions.setAnswerMethod(session.id, AnswerMethod.TYPED)
+        reviews.grade(third.key, Answer.Typed(third.answers.first()))
+        assertTrue(sessions.openBook(third.key))
+        assertTrue(sessions.closeBook(third.key))
+        assertEquals(listOf(true, false, false), sessions.attempts(session.id).map { it.helped })
+        assertEquals(listOf(true, false, false), db.database.openHelper.readableDatabase
+            .query("SELECT helped FROM session_occurrences WHERE position < 3 ORDER BY position")
+            .use { rows -> buildList { while (rows.moveToNext()) add(rows.getInt(0) == 1) } })
+    }
+
+    @Test
     fun withdrawnOrChangedQuestionsAreSkippedWithoutPenalty() = runBlocking {
         db.loadStarterDeck()
         val session = started(practice)
