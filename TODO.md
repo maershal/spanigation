@@ -19,18 +19,36 @@
 
 ## Po etapie 06
 - [x] Karta w nowym układzie: rozdział C „Ćwicz”, decyzja 38.
-- [ ] Decyzja właściciela: przy wpisie będącym inną formą rozdział C podaje polski sens (*hablo* „mówię”, *habló* „mówił/mówiła”). Dane nie mają znaczeń poszczególnych form, więc ekran podaje osobę i czas.
-- [ ] Decyzja właściciela: plakietka pokazuje pełną nazwę z rejestru, „Pretérito perfecto simple (indefinido)”, a przykłady w rozdziale C krótszą, „Pretérito indefinido”.
+- [x] Decyzja właściciela: przy wpisie będącym inną formą ekran podaje osobę i czas, bez polskiego znaczenia (decyzja 58). Kod już tak działa.
+- [x] Decyzja właściciela: plakietka zachowuje pełną nazwę z rejestru (decyzja 53). Przykłady w specyfikacji poprawione.
 
 ## Po etapie 07
 - [x] „Książka” i „Posłuchaj” na karcie oraz zapis pomocy.
 - [ ] Sprawdzić, czy telefon właściciela ma głos es-ES działający offline, i posłuchać go.
-- [ ] Decyzja właściciela: rozdział C chce wyróżnić formę w przykładach notki, ale paczka v1 nie mówi, które to słowo. Potrzebne nowe pole w formacie albo rezygnacja. Na razie całe zdanie jest pogrubione.
+- [x] Decyzja właściciela: w przykładach notki wyróżnione jest całe zdanie (decyzja 57).
+- [ ] Później, osobna zmiana formatu paczki: zakres wyróżnianej formy w zdaniu.
 - [ ] Ustawienia mają wyjaśniać, jak doinstalować głos es-ES (rozdział C „Wymowa”). Zrobić razem z ekranem Ustawień.
 - [ ] Właściciel ocenia na telefonie książkę na jednym ekranie (decyzja 39).
 
+## Poprawki po porównaniu z wzorcami (przed odbiorem M1)
+Wymagania uzgodnione 2026-12-21, kod jeszcze niezmieniony. Warunki odbioru: rozdział H, H04 i H05.
+- [ ] W1: cała karta jako przycisk odkrycia, stała wysokość karty.
+- [ ] W1: pokazać wpis, gdy jest innym poprawnym wariantem niż wzorzec.
+- [ ] W1: ograniczyć podpowiedzi klawiatury. Na nagraniu (V11) pasek podpowiada „comí”, więc może zdradzić akcent. Sprawdzić, co da się wyłączyć bez utraty hiszpańskich znaków.
+- [ ] W2: zwinąć motyw i szczegóły wersji na Dzisiaj; „Wersja próbna” zostaje widoczna.
+- [ ] W3: **osobna zgoda właściciela na migrację bazy 1 → 2**, przed kodowaniem.
+- [ ] W3: kilka rozwiniętych osób, zapis zbioru, test otwartej książki ze starej bazy.
+- [ ] W3 i W4: różne nazwy przycisków „Posłuchaj” dla czytnika ekranu.
+- [ ] W4: kontrast przed pułapką.
+
 ## Przed Biblioteką (etapy 10–11)
-- [ ] Tabela wyłączeń z ćwiczeń i pierwsza prawdziwa migracja bazy (decyzja 41). Wcześniej nie pokazywać przełącznika.
+- [ ] W5: tabela wszystkich czasów, sprawdzana na jawnych danych testowych.
+- [ ] W6: lista z wyszukiwaniem; szukania po polskim znaczeniu nie ma jeszcze w `LibraryRepository`.
+- [ ] W2: dolny pasek razem z drugą działającą sekcją.
+- [ ] W6: tabela wyłączeń z ćwiczeń i kolejna migracja bazy (decyzje 41, 56 i 60). Wcześniej nie pokazywać przełącznika ani filtrów włączenia.
+
+## Odłożone do osobnej decyzji
+- [ ] Cel dzienny i historia kart (W2).
 
 ## Prompty
 - [ ] Prompt 08. Prompty 05–07 nie są zapisane w `docs/prompty/`; były tylko w rozmowie.
@@ -49,7 +67,7 @@
 - [ ] Próba na telefonie: pomyłka → książka → powrót → powtórka.
 
 ## Dokumentacja źródłowa
-- [ ] Urwany tekst w `docs/01-Wymagania.md`, wiersze 430 i 474, oraz w `docs/02-Przygotowanie.md`.
+- [ ] Urwany tekst w `docs/01-Wymagania.md`, wiersze 476 i 520, oraz w `docs/02-Przygotowanie.md`.
 - [ ] Brak dokumentów 00 i 03 oraz promptów od 06.
 
 ## Znane ostrzeżenia

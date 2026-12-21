@@ -18,3 +18,11 @@
 - Ekran „Ćwicz”: karty w myślach i wpisywane, hiszpańskie znaki, wskazanie różnicy w odpowiedzi, podsumowanie. Przerwana runda wraca razem z wpisywanym tekstem.
 - Książka otwierana z karty: odmiana sześciu osób, bloki budowy z regułą, notka o czasie z przykładami. Zajrzenie przed odpowiedzią oznacza powtórkę.
 - „Posłuchaj” na karcie i w książce, jeśli telefon ma głos es-ES działający bez internetu.
+
+### Uzgodnione wymagania, jeszcze nie w aplikacji
+
+- Odkrywanie odpowiedzi stuknięciem całej karty.
+- Prostszy ekran „Dzisiaj” i docelowo cztery sekcje.
+- Kilka rozwiniętych osób naraz w książce.
+- Kontrast przed pułapką w notce o czasie.
+- Tabela wszystkich czasów, lista czasowników i wyłączanie z ćwiczeń.
