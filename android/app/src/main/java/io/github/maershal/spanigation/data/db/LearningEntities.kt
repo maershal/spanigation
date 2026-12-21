@@ -76,8 +76,8 @@ data class OccurrenceEntity(
     val draftCursor: Int,
     /** A save with a lower version is stale and must be ignored. */
     val draftVersion: Long,
-    /** Form shown in the open book; null when the book is closed. */
-    val bookFormId: String?,
+    /** Forms unfolded in the open book as a JSON list, possibly empty; null when the book is closed. */
+    val openBookForms: String?,
 )
 
 enum class AttemptResult { CORRECT, WRONG, ACCENT, OTHER_FORM, DONT_KNOW }

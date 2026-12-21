@@ -134,7 +134,8 @@ class PracticeViewModel(
         sessions.openBook(question)
     }
 
-    override fun showInBook(question: OccurrenceKey, formId: String) = command { sessions.showInBook(question, formId) }
+    override fun setUnfolded(question: OccurrenceKey, formId: String, isUnfolded: Boolean) =
+        command { sessions.setUnfolded(question, formId, isUnfolded) }
 
     override fun closeBook(question: OccurrenceKey) = command { sessions.closeBook(question) }
 
@@ -220,9 +221,9 @@ class PracticeViewModel(
         val titles = library.formTitles(session.questions.map { it.item.id })
         val question = session.current ?: return finished(session, attempts, titles)
         val title = titles.getValue(question.item.id)
-        if (question.bookFormId != null) {
+        if (question.openBookForms != null) {
             val page = library.bookPage(title.verb.id, title.slot.category)
-            return PracticeStep.Book(question.key, page, question.item.id, question.bookFormId)
+            return PracticeStep.Book(question.key, page, question.item.id, question.openBookForms)
         }
         return PracticeStep.Card(
             key = question.key,

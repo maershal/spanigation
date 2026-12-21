@@ -120,15 +120,22 @@ class RoomSessionRepository(
         val row = currentOf(question) ?: return@withTransaction false
         val formId = if (row.kind == ItemKind.FORM) row.itemId else dao.targetForm(row.itemId)
         if (formId == null) return@withTransaction false
-        if (row.bookFormId == null) dao.openBook(question.sessionId, question.position, formId)
+        if (row.openBookForms == null) {
+            dao.openBook(question.sessionId, question.position, Json.encodeToString(setOf(formId)))
+        }
         true
     }
 
-    override suspend fun showInBook(question: OccurrenceKey, formId: String): Boolean =
-        dao.setBookForm(question.sessionId, question.position, formId) == 1
+    override suspend fun setUnfolded(question: OccurrenceKey, formId: String, isUnfolded: Boolean): Boolean =
+        database.withTransaction {
+            val forms = dao.occurrence(question.sessionId, question.position)?.unfoldedForms()
+                ?: return@withTransaction false
+            val changed = if (isUnfolded) forms + formId else forms - formId
+            dao.setBookForms(question.sessionId, question.position, Json.encodeToString(changed)) == 1
+        }
 
     override suspend fun closeBook(question: OccurrenceKey): Boolean =
-        dao.setBookForm(question.sessionId, question.position, null) == 1
+        dao.setBookForms(question.sessionId, question.position, null) == 1
 
     override suspend fun advance(question: OccurrenceKey): Boolean = database.withTransaction {
         if (currentOf(question)?.phase != OccurrencePhase.CHECKED) return@withTransaction false
@@ -228,7 +235,7 @@ class RoomSessionRepository(
             draftText = "",
             draftCursor = 0,
             draftVersion = 0,
-            bookFormId = null,
+            openBookForms = null,
         )
     }
 
@@ -248,6 +255,8 @@ private fun ItemKind.toSessionKind() = when (this) {
 private fun PlanningStateRow.toState() = ReviewState(step, LocalDate.ofEpochDay(dueDay), lastSeq)
 
 private fun OccurrenceEntity.frozenAnswers(): List<String> = Json.decodeFromString(answerSnapshot)
+
+private fun OccurrenceEntity.unfoldedForms(): Set<String>? = openBookForms?.let { Json.decodeFromString(it) }
 
 private fun SessionEntity.toDomain(questions: List<OccurrenceEntity>, position: Int) = Session(
     id = id,
@@ -269,7 +278,7 @@ private fun SessionEntity.toDomain(questions: List<OccurrenceEntity>, position: 
             answerMethod = it.answerMethod,
             helped = it.helped,
             draft = Draft(it.draftText, it.draftCursor, it.draftVersion),
-            bookFormId = it.bookFormId,
+            openBookForms = it.unfoldedForms(),
         )
     },
     position = position,

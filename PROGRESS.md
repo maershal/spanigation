@@ -16,13 +16,13 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 
 ## Zmiany W1–W6
 
-2026-12-21 właściciel zatwierdził zmiany wymagań W1–W6 po porównaniu wzorców Z01–Z05 ze zrzutami i nagraniem ([mapa](docs/04-Inspiracja-wyglad.md), [decyzje](DECISIONS.md) 52–60). W1, W4 i zwijane sekcje z W2 są już w kodzie.
+2026-12-21 właściciel zatwierdził zmiany wymagań W1–W6 po porównaniu wzorców Z01–Z05 ze zrzutami i nagraniem ([mapa](docs/04-Inspiracja-wyglad.md), [decyzje](DECISIONS.md) 52–60). W1, W3, W4 i zwijane sekcje z W2 są już w kodzie.
 
 | Zmiana | Wymagania | Kod | Odbiór właściciela |
 |---|---|---|---|
 | W1 · Karta | Uzgodnione | Gotowe | Czeka |
 | W2 · Nawigacja | Uzgodnione | Zwijane sekcje gotowe; pasek i Ustawienia później | Czeka |
-| W3 · Kilka osób w książce | Uzgodnione; migracja czeka na osobną zgodę | Jeden otwarty wiersz | Nie |
+| W3 · Kilka osób w książce | Uzgodnione, zgoda na migrację 2026-12-21 | Gotowe, baza w wersji 2 | Czeka |
 | W4 · O czasie | Uzgodnione | Gotowe | Czeka |
 | W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
 | W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; są zapytania po bezokoliczniku i formie | Nie |
@@ -31,9 +31,26 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 
 - `BookPage.of` (`domain/library`) składa stronę książki z danych. Rozkład, który nie odtwarza bezokolicznika i odpowiedzi, jest pomijany, a ekran pisze „Brak objaśnienia budowy”.
 - `LibraryRepository.bookPage` czyta wszystko w jednej transakcji. Po wycofaniu czasownika strona zostaje, ale bez form.
-- `SessionRepository`: `openBook` zapisuje pomoc i otwarcie jednym poleceniem SQL, dalej `showInBook` i `closeBook`. Otwarta strona jest w `session_occurrences.bookFormId`, więc schemat bazy się nie zmienił.
+- `SessionRepository`: `openBook` zapisuje pomoc i otwarcie jednym poleceniem SQL, dalej `setUnfolded` i `closeBook`. Zbiór rozwiniętych form jest w `session_occurrences.openBookForms` jako lista JSON: brak wartości to zamknięta książka, pusta lista to otwarta ze zwiniętymi wierszami.
 - Książka to krok ekranu ćwiczeń (`PracticeStep.Book`), a nie osobny adres nawigacji.
 - `Speaker` (`domain/speech`) czyta tekst. `PracticeStep.Card.spoken` pilnuje, żeby przed odkryciem był to tylko bezokolicznik.
+
+## Sprawdzone przy W3
+
+Emulator API 37, wersja próbna, 2026-12-21.
+
+| Próba | Wynik |
+|---|---|
+| Plik bazy w wersji 1 z otwartą książką, oceną, terminem i wpisem | Ta sama osoba rozwinięta, reszta bez zmian |
+| Rzeczywista runda z wersji 1 (4 oceny, 10 kart, książka zamknięta) po aktualizacji aplikacji | Wszystkie tabele z danymi identyczne, powiązania poprawne, „Wznów · karta 5/10” |
+| Trzy osoby rozwinięte, odtworzenie z pliku bazy; ręcznie także zabicie procesu | Wraca ten sam zbiór; ✓ przy osobie z karty |
+| Wszystkie zwinięte, odtworzenie z pliku bazy | Książka nadal otwarta i zwinięta |
+| Powtórzone polecenia zwijania i rozwijania | Bez zmiany wyniku |
+| Wpis z kursorem → książka → kilka osób → powrót | Ta sama karta, wpis i kursor |
+| 320 dp z tekstem 200%, dwie osoby (test) | Oba powroty osiągalne |
+| Jasny i ciemny motyw | Obejrzane na zrzutach |
+| Wszystkie testy razem | 101 lokalnych, 86 na emulatorze |
+| Lint, `INTERNET`, kompilacja release | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak uprawnienia, powodzenie |
 
 ## Sprawdzone przy poprawkach W1, W2 i W4
 

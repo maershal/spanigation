@@ -4,7 +4,11 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.room.testing.MigrationTestHelper
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import io.github.maershal.spanigation.data.db.AttemptResult
+import io.github.maershal.spanigation.data.db.ReviewStateEntity
+import io.github.maershal.spanigation.data.db.SessionKind
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import kotlinx.coroutines.flow.first
@@ -16,9 +20,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Version 1 has no predecessor, so there is no real migration to run yet. These tests guard the starting
- * point: the committed schema of every version must lead to the current one without losing rows, and a file
- * of a newer version must be refused instead of being erased.
+ * The committed schema of every version must lead to the current one without losing rows, and a file of a newer
+ * version must be refused instead of being erased.
  */
 @RunWith(AndroidJUnit4::class)
 class MigrationTest {
@@ -57,6 +60,64 @@ class MigrationTest {
                 opened.close()
                 db.context.deleteDatabase(name)
             }
+        }
+    }
+
+    /** Version 1 knew only one unfolded form. Grades, due days, help and the typed text must stay as they were. */
+    @Test
+    fun openBookOfVersion1KeepsItsFormAndEverythingElse() {
+        val name = "migration-book.db"
+        db.context.deleteDatabase(name)
+        helper.createDatabase(name, 1).use {
+            it.execSQL(
+                """
+                INSERT INTO sessions(id, kind, openKind, correctionsOnly, filters, seed, plannerVersion, answerMethod,
+                    currentPosition, startedAt, endedAt)
+                VALUES ('s', 'PRACTICE', 'PRACTICE', 0, '{}', 7, 1, 'TYPED', 1, 5, NULL)
+                """,
+            )
+            for ((position, rest) in listOf(
+                "'DONE', 'TYPED', 0, 'comí', 4, 3, NULL",
+                "'QUESTION', 'TYPED', 1, 'cosegu', 2, 9, 'conseguir.pret.1sg'",
+                "'QUESTION', 'TYPED', 0, '', 0, 0, NULL",
+            ).withIndex()) {
+                it.execSQL(
+                    """
+                    INSERT INTO session_occurrences(sessionId, position, kind, itemId, substituteFor, contentRevision,
+                        answerSnapshot, pronoun, phase, answerMethod, helped, draftText, draftCursor, draftVersion,
+                        bookFormId)
+                    VALUES ('s', $position, 'FORM', 'item.$position', NULL, 1, '["x"]', 'yo', $rest)
+                    """,
+                )
+            }
+            it.execSQL(
+                """
+                INSERT INTO attempts(seq, sessionId, position, kind, itemId, result, helped, answerMethod, gradedAt,
+                    zoneId, localDay, gradingVersion, scheduleVersion)
+                VALUES (4, 's', 0, 'FORM', 'item.0', 'CORRECT', 0, 'TYPED', 6, 'UTC', 20000, 1, 1)
+                """,
+            )
+            it.execSQL("INSERT INTO review_states(kind, itemId, step, dueDay, lastSeq) VALUES ('FORM', 'item.0', 2, 20003, 4)")
+        }
+
+        val opened = SpanigationDatabase.open(db.context, name)
+        try {
+            runBlocking {
+                val dao = opened.learningDao()
+                val rows = dao.occurrences("s")
+                assertEquals(listOf(null, """["conseguir.pret.1sg"]""", null), rows.map { it.openBookForms })
+                assertEquals(listOf(false, true, false), rows.map { it.helped })
+                assertEquals(listOf("comí", "cosegu", ""), rows.map { it.draftText })
+                assertEquals(listOf(4, 2, 0), rows.map { it.draftCursor })
+                assertEquals(listOf(3L, 9L, 0L), rows.map { it.draftVersion })
+                assertEquals(listOf("item.0", "item.1", "item.2"), rows.map { it.itemId })
+                assertEquals(1, dao.openSession(SessionKind.PRACTICE)?.currentPosition)
+                assertEquals(AttemptResult.CORRECT, dao.attempt("s", 0)?.result)
+                assertEquals(ReviewStateEntity(ItemKind.FORM, "item.0", 2, 20003, 4), dao.state(ItemKind.FORM, "item.0"))
+            }
+        } finally {
+            opened.close()
+            db.context.deleteDatabase(name)
         }
     }
 

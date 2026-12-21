@@ -31,14 +31,14 @@
 - [ ] Właściciel ocenia na telefonie książkę na jednym ekranie (decyzja 39).
 
 ## Poprawki po porównaniu z wzorcami (przed odbiorem M1)
-W1, W2 (zwijane sekcje) i W4 są w kodzie i czekają na odbiór właściciela. W3 czeka na zgodę. Warunki odbioru: rozdział H, H04 i H05.
+W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i czekają na odbiór właściciela. Warunki odbioru: rozdział H, H04 i H05.
 - [x] W1: cała karta jako przycisk odkrycia, stała wysokość karty.
 - [x] W1: pokazać wpis, gdy jest innym poprawnym wariantem niż wzorzec.
 - [x] W1: podpowiedzi klawiatury wyłączone w Gboard na emulatorze (decyzja 61).
 - [ ] W1: sprawdzić na telefonie właściciela, czy klawiatura też nie podpowiada i czy wygodnie wpisuje się *ñ* oraz akcenty.
 - [x] W2: zwinąć motyw i szczegóły wersji na Dzisiaj; „Wersja próbna” zostaje widoczna.
-- [ ] W3: **osobna zgoda właściciela na migrację bazy 1 → 2**, przed kodowaniem.
-- [ ] W3: kilka rozwiniętych osób, zapis zbioru, test otwartej książki ze starej bazy.
+- [x] W3: zgoda właściciela na migrację bazy 1 → 2 (2026-12-21).
+- [x] W3: kilka rozwiniętych osób, zapis zbioru, test otwartej książki ze starej bazy.
 - [x] W3 i W4: różne nazwy przycisków „Posłuchaj” dla czytnika ekranu.
 - [x] W4: kontrast przed pułapką.
 

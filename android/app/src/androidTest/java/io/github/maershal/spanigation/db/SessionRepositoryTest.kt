@@ -180,14 +180,21 @@ class SessionRepositoryTest {
         val session = started(practice)
         val (first, second, third) = session.questions
         assertFalse("Not the current question", sessions.openBook(second.key))
-        assertFalse("The book is closed", sessions.showInBook(first.key, "hacer.pret.1sg"))
+        assertFalse("The book is closed", sessions.setUnfolded(first.key, "hacer.pret.1sg", true))
 
         assertTrue(sessions.openBook(first.key))
-        assertTrue(sessions.showInBook(first.key, "conseguir.pret.2pl"))
-        assertTrue("A repeated command does not turn the page back", sessions.openBook(first.key))
+        // Every command may be repeated without changing the result.
+        repeat(2) { assertTrue(sessions.setUnfolded(first.key, "conseguir.pret.2pl", true)) }
+        assertTrue("A repeated command does not fold anything", sessions.openBook(first.key))
         db.reopen()
-        val open = checkNotNull(sessions.resume(ItemKind.FORM)?.current)
-        assertEquals(first.copy(helped = true, bookFormId = "conseguir.pret.2pl"), open)
+        val both = setOf("conseguir.pret.1sg", "conseguir.pret.2pl")
+        assertEquals(first.copy(helped = true, openBookForms = both), sessions.resume(ItemKind.FORM)?.current)
+        for (form in both) repeat(2) { assertTrue(sessions.setUnfolded(first.key, form, false)) }
+        db.reopen()
+        assertEquals(
+            "Open with every row folded is not closed",
+            first.copy(helped = true, openBookForms = emptySet()), sessions.resume(ItemKind.FORM)?.current,
+        )
         assertTrue(sessions.closeBook(first.key))
         assertFalse(sessions.closeBook(first.key))
         assertEquals(first.copy(helped = true), sessions.resume(ItemKind.FORM)?.current)

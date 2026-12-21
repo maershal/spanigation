@@ -44,8 +44,8 @@ data class SessionQuestion(
     val helped: Boolean,
     /** After grading it holds the graded text. */
     val draft: Draft = Draft(),
-    /** The form unfolded in the open book; null when the book is closed. */
-    val bookFormId: String? = null,
+    /** Forms unfolded in the open book, possibly none; null when the book is closed. */
+    val openBookForms: Set<String>? = null,
 )
 
 data class Session(
@@ -124,8 +124,8 @@ interface SessionRepository {
      */
     suspend fun openBook(question: OccurrenceKey): Boolean
 
-    /** Unfolds another form in the open book. The question stays the same. */
-    suspend fun showInBook(question: OccurrenceKey, formId: String): Boolean
+    /** Folds or unfolds one form in the open book. The question and the other forms stay the same. */
+    suspend fun setUnfolded(question: OccurrenceKey, formId: String, isUnfolded: Boolean): Boolean
 
     suspend fun closeBook(question: OccurrenceKey): Boolean
 
