@@ -9,7 +9,8 @@
 - [ ] Opcjonalne uwagi subagenta do talii: przykład w pułapce i kontrast z *perfecto compuesto* w notce, pełniejsze znaczenia *aprender* i *conseguir*, powód pisowni *hizo*, zbieżność form *nosotros* z presente.
 
 ## Po ochronie szkicu (02a)
-- [ ] Uruchomić 96 testów na emulatorze: zgoda właściciela, odłączony telefon, czysty AVD.
+- [x] 96 testów na emulatorze (2026-12-22).
+- [ ] Obejrzeć komunikat o niezapisanym tekście w obu motywach i na 320 dp z tekstem 200%.
 - [ ] Decyzja właściciela: jednorazowe porządki w tekstach pozostawionych przez wcześniejsze wersje. Gotowe polecenie SQL jest w `PracticeStorageTest` (`PROPOSED_CLEANUP`); aplikacja go nie wykonuje.
 - [ ] Zgoda na doprecyzowanie `docs/01-Wymagania.md`, B03: zdanie „Gdy po normalizacji różni się…” pomija wielkość liter, a decyzja 63 każe pokazać *APRENDISTE* obok *aprendiste*. Propozycja: „Gdy różni się od pokazanego wzorca czymś więcej niż odstępami…”.
 

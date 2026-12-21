@@ -29,7 +29,7 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 
 ## Sprawdzone przy ochronie szkicu (02a)
 
-2026-12-22. **Testy na emulatorze jeszcze nieuruchomione**: podłączony był tylko prywatny telefon właściciela.
+Emulator API 37, wersja próbna, 2026-12-22.
 
 | Próba | Przed | Po |
 |---|---|---|
@@ -39,10 +39,10 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 | Zapis starszej lub równej wersji | Odrzucony | Odrzucony |
 | Proponowane porządki na 12 sztucznych wierszach | — | 10 wyczyszczonych, powtórka nie zmienia nic, zostają bieżące pytanie i wynik |
 | Testy lokalne | 101 | 108, w tym 7 nowych: kolejność zapisów, awaria, ponowienie, odmowa, zamknięcie ekranu |
-| Testy na emulatorze | 86 | 96 napisanych i skompilowanych, **nieuruchomionych** |
+| Testy na emulatorze | 86 | 96 z 96, w tym 10 nowych; jeden pełny przebieg |
 | Lint, `INTERNET` | 0 błędów, brak | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak |
 
-Cztery pierwsze wiersze i porządki sprawdzono poleceniami SQL z kodu na oddzielnej, pustej bazie SQLite na komputerze, bez Room. Zachowanie ekranu przy błędzie i szybkim powrocie wynika na razie z kodu i testów lokalnych.
+Stan „przed” w czterech pierwszych wierszach pochodzi z poleceń SQL starego kodu na oddzielnej bazie SQLite na komputerze. Błąd zapisu, książkę i szybki powrót sprawdzają testy na emulatorze, tylko na nowym kodzie. Wyglądu nowego komunikatu nie obejrzano na zrzutach.
 
 ## Kontrakt dla etapu 08
 
