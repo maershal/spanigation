@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.domain.learning.AnswerDifference
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.RoundSummary
+import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
@@ -61,7 +62,9 @@ sealed interface PracticeStep {
         val summary: RoundSummary,
         val toRepeat: List<CardName>,
         val skipped: Int,
+        /** What can be practised next within [filter]. Unlike the results, it keeps changing. */
         val overview: PracticeOverview,
+        val filter: SessionFilter,
     ) : PracticeStep
 }
 

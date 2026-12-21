@@ -14,6 +14,10 @@
 - [ ] Decyzja właściciela: jednorazowe porządki w tekstach pozostawionych przez wcześniejsze wersje. Gotowe polecenie SQL jest w `PracticeStorageTest` (`PROPOSED_CLEANUP`); aplikacja go nie wykonuje.
 - [ ] Zgoda na doprecyzowanie `docs/01-Wymagania.md`, B03: zdanie „Gdy po normalizacji różni się…” pomija wielkość liter, a decyzja 63 każe pokazać *APRENDISTE* obok *aprendiste*. Propozycja: „Gdy różni się od pokazanego wzorca czymś więcej niż odstępami…”.
 
+## Po aktualnych terminach (02b)
+- [ ] Zrzut `docs/Screenshots/01-home.png` pokazuje rozwinięty motyw i szczegóły wersji; od W2 są zwinięte. Nowy zrzut wymaga zgody na zmianę w `docs/`.
+- [ ] Napis „Mieszane czasowniki i osoby” pod kartą pojawia się także przy jednym czasowniku. Użyć tego samego warunku co na Dzisiaj (decyzja 67).
+
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.

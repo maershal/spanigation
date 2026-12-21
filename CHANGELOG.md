@@ -28,6 +28,10 @@
 - Wpisywany tekst jest usuwany z bazy, gdy przestaje być potrzebny: po „Dalej”, „Nie wiem”, odkryciu, pominięciu pytania i zakończeniu rundy.
 - Gdy wpisywanego tekstu nie uda się zapisać, karta mówi o tym i pozwala ponowić zapis. Książka otwiera się dopiero po zapisaniu tekstu.
 - Szybki powrót do rundy nie gubi ostatnich znaków, których zapis jeszcze trwał.
+- „Dzisiaj” i podsumowanie same pokazują nową rundę lub najbliższy termin po północy, zmianie zegara lub strefy i po powrocie do aplikacji.
+- „Różne czasowniki i osoby” widać tylko wtedy, gdy runda naprawdę taka jest.
+- Przy ponad 10 zaległych błędach przycisk mówi, ile z nich weźmie runda, a podsumowanie oddziela wyniki rundy od wszystkich zaległych.
+- Nieudany zapis motywu nie zamyka aplikacji: zostaje poprzedni motyw i można ponowić zapis.
 - Poprawna odpowiedź zapisana inaczej niż wzorzec, np. wielkimi literami, jest pokazana jako „Twój wpis”.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji

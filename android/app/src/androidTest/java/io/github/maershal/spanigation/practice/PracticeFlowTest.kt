@@ -56,9 +56,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.db.MIXED_PACK
+import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.SessionQuestion
@@ -76,12 +78,14 @@ import io.github.maershal.spanigation.ui.home.HomeViewModel
 import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
+import java.io.IOException
 import java.time.ZoneId
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
@@ -112,7 +116,11 @@ class PracticeFlowTest {
 
     private class MemorySettings : SettingsRepository {
         override val settings = MutableStateFlow(Settings())
-        override suspend fun setTheme(theme: ThemeChoice) = settings.update { it.copy(theme = theme) }
+        var failThemeWrites = false
+        override suspend fun setTheme(theme: ThemeChoice) {
+            if (failThemeWrites) throw IOException("test")
+            settings.update { it.copy(theme = theme) }
+        }
         override suspend fun setAnswerMethod(method: AnswerMethod) = settings.update { it.copy(answerMethod = method) }
     }
 
@@ -131,9 +139,12 @@ class PracticeFlowTest {
     private var drafts = newDraftKeeper()
     private var owner by mutableStateOf<Owner?>(null)
 
+    private val time = MovableClock("2026-12-20T10:00", ZoneId.of("UTC"))
+    private val timeSignals = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     private val sessions
-        get() = RoomSessionRepository(db.database, db.repository, TestDatabase.clock, { ZoneId.of("UTC") }) { 7 }
-    private val reviews get() = RoomReviewRepository(db.database, TestDatabase.clock) { ZoneId.of("UTC") }
+        get() = RoomSessionRepository(db.database, db.repository, time, { time.zone }, timeSignals) { 7 }
+    private val reviews get() = RoomReviewRepository(db.database, time) { time.zone }
 
     private fun newDraftKeeper() = DraftKeeper(
         store = { question, draft ->
@@ -711,12 +722,13 @@ class PracticeFlowTest {
 
         runBlocking { db.loadStarterDeck() }
         waitFor("Ćwicz")
+        waitFor("10 kart · Różne czasowniki i osoby")
         db.execute("UPDATE verbs SET active = 0 WHERE id NOT IN ('hacer')")
         db.execute("UPDATE forms SET active = 0 WHERE person NOT IN ('1sg', '2sg', '2pl')")
         // Raw SQL bypasses Room, so it has to be told that tables have changed.
         db.database.invalidationTracker.refreshAsync()
         waitFor("Ćwicz 3")
-        waitFor("3 karty · Różne czasowniki i osoby")
+        waitFor("3 karty")
         tap("Ćwicz 3")
         waitFor("Wznów · karta 1/3")
 
@@ -728,6 +740,77 @@ class PracticeFlowTest {
         }
         waitFor("Na dziś wszystko. Najbliższa powtórka: 21 grudnia.")
         compose.onNodeWithText("Nowa runda").assertDoesNotExist()
+    }
+
+    @Test
+    fun summaryAndTodayFollowTheDayWithoutBeingReopened() {
+        runBlocking { db.loadStarterDeck() }
+        db.execute("UPDATE forms SET active = 0 WHERE id NOT IN ('hacer.pret.1sg', 'hacer.pret.2sg')")
+        show(AnswerMethod.IN_MIND)
+        repeat(2) {
+            waitFor("Karta ${it + 1} z 2")
+            tap(REVEAL)
+            tap("Umiem")
+        }
+        val tomorrow = "Na dziś wszystko. Najbliższa powtórka: 21 grudnia."
+        waitFor(tomorrow)
+
+        moveTo("2026-12-21T00:01")
+        waitFor("Nowa runda")
+        waitUntilGone(tomorrow)
+        compose.onNodeWithText("Samodzielnie poprawne: 2 z 2").assertExists()
+
+        showHome()
+        waitFor("Ćwicz 2")
+        moveTo("2026-12-20T23:59")
+        waitFor(tomorrow)
+        compose.onNodeWithText("Ćwicz 2").assertDoesNotExist()
+    }
+
+    @Test
+    fun longQueueOfMistakesIsNotPromisedAtOnce() {
+        runBlocking {
+            db.loadStarterDeck()
+            val first = answerRound(wrong = 10)
+            // Hidden for one round, so that other cards can fail too.
+            db.execute("UPDATE forms SET active = 0 WHERE id IN (${first.joinToString { "'$it'" }})")
+            answerRound(wrong = 2)
+            db.execute("UPDATE forms SET active = 1")
+        }
+        val button = "Powtórz błędy · 10 z 12 form"
+
+        display(home = false)
+        waitFor("Samodzielnie poprawne: 8 z 10")
+        waitFor("Do powtórki z tej rundy")
+        waitFor("Wszystkie zaległe błędy w tym zestawie: 12")
+        waitFor(button)
+
+        showHome()
+        waitFor(button)
+        tap(button)
+        waitFor("Wznów · karta 1/10")
+    }
+
+    @Test
+    fun themeThatCannotBeStoredKeepsTheOldOneAndCanBeRetried() {
+        val message = "Nie udało się zapisać motywu. Został poprzedni."
+        runBlocking { db.loadStarterDeck() }
+        showHome()
+        tap("Motyw")
+        settings.failThemeWrites = true
+        tap("Ciemny")
+        waitFor(message)
+        compose.onNodeWithText("Jak w systemie").assertIsSelected()
+        compose.onNodeWithText("Ćwicz").assertIsEnabled()
+
+        tap("Motyw")
+        waitFor(message)
+        settings.failThemeWrites = false
+        tap("Ponów zapis motywu")
+        waitUntilGone(message)
+        assertEquals(ThemeChoice.DARK, settings.settings.value.theme)
+        tap("Motyw")
+        compose.onNodeWithText("Ciemny").assertIsSelected()
     }
 
     @Test
@@ -856,7 +939,10 @@ class PracticeFlowTest {
                 HomeViewModel(AppInfo("test", isTrialBuild = true), db.repository, deck, sessions, settings)
             }
             val state by model.state.collectAsStateWithLifecycle()
-            HomeScreen(state, HomeActions(onStart = model::start, onEndRound = model::endRound))
+            HomeScreen(
+                state,
+                HomeActions(onStart = model::start, onEndRound = model::endRound, onThemeChange = model::setTheme),
+            )
         } else {
             val model = viewModel { PracticeViewModel(sessions, reviews, db.repository, settings, drafts, speaker) }
             val state by model.state.collectAsStateWithLifecycle()
@@ -886,6 +972,23 @@ class PracticeFlowTest {
     )
 
     private fun typedTexts() = allTexts().filter { it.startsWith("Twój wpis") }
+
+    /** As the app hears about a new day: the clock has moved and a signal arrives, nothing is written. */
+    private fun moveTo(local: String) {
+        time.moveTo(local)
+        assertTrue(timeSignals.tryEmit(Unit))
+    }
+
+    /** A whole typed round without the screen. Returns what was asked. */
+    private suspend fun answerRound(wrong: Int): List<String> {
+        val request = SessionRequest(ItemKind.FORM, answerMethod = AnswerMethod.TYPED)
+        val questions = (sessions.start(request) as StartResult.Started).session.questions
+        questions.forEachIndexed { index, question ->
+            reviews.grade(question.key, if (index < wrong) Answer.DontKnow else Answer.Typed(question.answers.first()))
+            sessions.advance(question.key)
+        }
+        return questions.map { it.item.id }
+    }
 
     private fun question(): SessionQuestion =
         checkNotNull(runBlocking { sessions.resume(ItemKind.FORM) }?.current)

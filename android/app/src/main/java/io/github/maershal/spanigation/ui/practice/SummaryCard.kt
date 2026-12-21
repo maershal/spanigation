@@ -22,7 +22,7 @@ import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.polishDay
-import io.github.maershal.spanigation.ui.repeatMistakesLabel
+import io.github.maershal.spanigation.ui.repeatMistakesText
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 
@@ -62,8 +62,10 @@ fun SummaryCard(step: PracticeStep.Finished, actions: PracticeActions) {
     }
     val overview = step.overview
     if (overview.toFix > 0) {
+        // The list above covers this round only; the button takes from every mistake still open.
+        Text(stringResource(R.string.summary_all_mistakes, overview.toFix))
         MainButton(
-            text = stringResource(repeatMistakesLabel(overview.toFix), overview.toFix),
+            text = repeatMistakesText(overview.toFix),
             onClick = { actions.startAnother(correctionsOnly = true) },
         )
     } else {

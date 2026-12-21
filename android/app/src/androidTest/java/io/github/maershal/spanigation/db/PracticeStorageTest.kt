@@ -11,17 +11,24 @@ import io.github.maershal.spanigation.domain.learning.GradingResult
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.OccurrencePhase
+import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.Session
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.ZoneOffset
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -219,6 +226,75 @@ class PracticeStorageTest {
     }
 
     @Test
+    fun overviewFollowsTheLocalDateWithoutAnyWrite() = watchingOverview("2027-03-27T12:00") { phone ->
+        // The whole pool is due tomorrow.
+        assertEquals(0, phone.next().available)
+
+        phone.at("2027-03-27T23:59")
+        phone.at("2027-03-28T00:01")
+        // Had 23:59 changed anything, it would arrive here instead.
+        assertEquals(72 to null, phone.next().let { it.available to it.nextDueDay })
+
+        phone.zone("America/New_York")
+        assertEquals(0 to LocalDate.parse("2027-03-28"), phone.next().let { it.available to it.nextDueDay })
+        phone.zone("Europe/Warsaw")
+        assertEquals(72 to null, phone.next().let { it.available to it.nextDueDay })
+    }
+
+    /** 28 March 2027 has 23 hours in Warsaw and 31 October has 25; a day is still a calendar day. */
+    @Test
+    fun springDayWith23HoursIsOneDay() = assertOneDayLong("2027-03-28", "2027-03-29")
+
+    @Test
+    fun autumnDayWith25HoursIsOneDay() = assertOneDayLong("2027-10-31", "2027-11-01")
+
+    private fun assertOneDayLong(day: String, after: String) = watchingOverview("${day}T00:30") { phone ->
+        assertEquals(0 to LocalDate.parse(after), phone.next().let { it.available to it.nextDueDay })
+        phone.at("${day}T23:59")
+        phone.at("${after}T00:01")
+        assertEquals(72, phone.next().available)
+    }
+
+    @Test
+    fun newDayLeavesTheStartedRoundAsItWas() = runBlocking {
+        val time = MovableClock("2026-12-20T23:59", ZoneId.of("Europe/Warsaw"))
+        val signals = MutableSharedFlow<Unit>()
+        val repository = repository(time, signals)
+        val session = (repository.start(SessionRequest(ItemKind.FORM)) as StartResult.Started).session
+        repository.reveal(key(session))
+        RoomReviewRepository(db.database, time) { time.zone }.grade(key(session), Answer.SelfAssessed(knewIt = true))
+        val seen = Channel<PracticeOverview>(Channel.UNLIMITED)
+        val collecting = launch(Dispatchers.IO) { repository.overview(ItemKind.FORM).collect { seen.send(it) } }
+        val before = withTimeout(TIMEOUT) { seen.receive() }
+        signals.subscriptionCount.first { it > 0 }
+
+        time.moveTo("2026-12-22T00:01")
+        signals.emit(Unit)
+        val after = withTimeout(TIMEOUT) { seen.receive() }
+        assertEquals(before.available + 1, after.available)
+        assertEquals(before.open, after.open)
+        collecting.cancel()
+    }
+
+    @Test
+    fun roundIsCalledMixedOnlyWithSeveralVerbsAndPersons() = runBlocking {
+        assertTrue(overview().nextRoundIsMixed)
+
+        db.execute("UPDATE forms SET active = 0 WHERE person <> '1sg'")
+        refresh()
+        assertFalse("One person", overview().nextRoundIsMixed)
+
+        db.execute("UPDATE forms SET active = 1")
+        db.execute("UPDATE verbs SET active = 0 WHERE id <> 'hacer'")
+        refresh()
+        assertFalse("One verb", overview().nextRoundIsMixed)
+
+        db.execute("UPDATE forms SET active = 0 WHERE id <> 'hacer.pret.1sg'")
+        refresh()
+        assertEquals(1 to false, overview().let { it.nextRoundSize to it.nextRoundIsMixed })
+    }
+
+    @Test
     fun summaryStaysWhenThereIsNothingToStart() = runBlocking {
         val session = start(AnswerMethod.TYPED)
         for (question in session.questions) {
@@ -248,6 +324,52 @@ class PracticeStorageTest {
 
     private fun key(session: Session) = OccurrenceKey(session.id, 0)
 
+    /** Raw SQL bypasses Room, so it has to be told that tables have changed. */
+    private fun refresh() = db.database.invalidationTracker.refreshAsync()
+
+    private fun repository(time: MovableClock, signals: Flow<Unit>) =
+        RoomSessionRepository(db.database, db.repository, time, { time.zone }, signals) { 7 }
+
+    private class Phone(
+        private val time: MovableClock,
+        private val signals: MutableSharedFlow<Unit>,
+        private val seen: Channel<PracticeOverview>,
+    ) {
+        suspend fun at(local: String) {
+            time.moveTo(local)
+            signals.emit(Unit)
+        }
+
+        suspend fun zone(id: String) {
+            time.zone = ZoneId.of(id)
+            signals.emit(Unit)
+        }
+
+        /** The next overview that differs from the previous one, from the same subscription. */
+        suspend fun next(): PracticeOverview = withTimeout(TIMEOUT) { seen.receive() }
+    }
+
+    /** Answers every card correctly at [local] in Warsaw, then watches the overview while [block] runs. */
+    private fun watchingOverview(local: String, block: suspend (Phone) -> Unit) = runBlocking {
+        val time = MovableClock(local, ZoneId.of("Europe/Warsaw"))
+        val signals = MutableSharedFlow<Unit>()
+        val repository = repository(time, signals)
+        val grading = RoomReviewRepository(db.database, time) { time.zone }
+        while (true) {
+            val request = SessionRequest(ItemKind.FORM, answerMethod = AnswerMethod.TYPED)
+            val round = repository.start(request) as? StartResult.Started ?: break
+            for (question in round.session.questions) {
+                grading.grade(question.key, Answer.Typed(question.answers.first()))
+                repository.advance(question.key)
+            }
+        }
+        val seen = Channel<PracticeOverview>(Channel.UNLIMITED)
+        val collecting = launch(Dispatchers.IO) { repository.overview(ItemKind.FORM).collect { seen.send(it) } }
+        signals.subscriptionCount.first { it > 0 }
+        block(Phone(time, signals, seen))
+        collecting.cancel()
+    }
+
     /** Straight from the table, with the cursor. */
     private fun storedText(key: OccurrenceKey): Pair<String, Long> {
         val row = "FROM session_occurrences WHERE sessionId = '${key.sessionId}' AND position = ${key.position}"
@@ -259,6 +381,8 @@ class PracticeStorageTest {
     }
 
     private companion object {
+        const val TIMEOUT = 10_000L
+
         val PROPOSED_CLEANUP = """
             UPDATE session_occurrences SET draftText = '', draftCursor = 0
             WHERE (draftText <> '' OR draftCursor <> 0) AND (

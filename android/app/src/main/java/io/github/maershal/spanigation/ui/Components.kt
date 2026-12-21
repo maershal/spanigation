@@ -45,6 +45,7 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.CategoryGroup
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.SessionPlanner
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -97,9 +98,13 @@ fun InfoCard(title: String, content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
-/** A card showing only its [title] until it is tapped. */
+/** A card showing only its [title], and a [notice] if there is one, until it is tapped. */
 @Composable
-fun FoldedCard(title: String, content: @Composable ColumnScope.() -> Unit) {
+fun FoldedCard(
+    title: String,
+    notice: (@Composable ColumnScope.() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     var isOpen by rememberSaveable { mutableStateOf(false) }
     val openState = stringResource(if (isOpen) R.string.unfolded else R.string.folded)
     Card(modifier = Modifier.fillMaxWidth()) {
@@ -123,6 +128,13 @@ fun FoldedCard(title: String, content: @Composable ColumnScope.() -> Unit) {
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 content = content,
+            )
+        }
+        if (notice != null) {
+            Column(
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                content = notice,
             )
         }
     }
@@ -158,9 +170,17 @@ fun polishPlural(count: Int, @StringRes one: Int, @StringRes few: Int, @StringRe
     else -> many
 }
 
-fun repeatMistakesLabel(count: Int): Int = polishPlural(
-    count, R.string.repeat_mistakes_one, R.string.repeat_mistakes_few, R.string.repeat_mistakes_many,
-)
+/** One round takes at most [SessionPlanner.MAX_QUESTIONS] mistakes, so a longer queue is named as such. */
+@Composable
+fun repeatMistakesText(toFix: Int): String {
+    if (toFix > SessionPlanner.MAX_QUESTIONS) {
+        return stringResource(R.string.repeat_mistakes_part, SessionPlanner.MAX_QUESTIONS, toFix)
+    }
+    val label = polishPlural(
+        toFix, R.string.repeat_mistakes_one, R.string.repeat_mistakes_few, R.string.repeat_mistakes_many,
+    )
+    return stringResource(label, toFix)
+}
 
 private val dayAndMonth = DateTimeFormatter.ofPattern("d MMMM", Locale.forLanguageTag("pl-PL"))
 

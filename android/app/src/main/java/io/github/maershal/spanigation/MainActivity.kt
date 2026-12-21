@@ -35,6 +35,11 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        (application as SpanigationApplication).container.onResume()
+    }
+
     /** Keeps system bar icons readable when the chosen theme differs from the system one. */
     private fun matchSystemBars(darkTheme: Boolean) {
         val style = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme }
