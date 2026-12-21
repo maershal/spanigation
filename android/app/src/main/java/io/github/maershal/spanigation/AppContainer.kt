@@ -13,6 +13,7 @@ import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
 import io.github.maershal.spanigation.data.speech.AndroidSpeaker
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.ContentPackReader
+import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.library.LibraryRepository
@@ -45,6 +46,7 @@ class AppContainer(context: Context) {
     val reviews: ReviewRepository = RoomReviewRepository(database, Clock.systemUTC(), ZoneId::systemDefault)
     val sessions: SessionRepository =
         RoomSessionRepository(database, library, Clock.systemUTC(), ZoneId::systemDefault, Random.Default::nextLong)
+    val drafts = DraftKeeper(sessions::saveDraft, storageScope)
     val settings: SettingsRepository = DataStoreSettingsRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("settings") },
     )

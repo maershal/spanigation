@@ -95,22 +95,37 @@ interface LearningDao {
     @Query("UPDATE attempts SET voidedAt = :now WHERE seq = :seq AND voidedAt IS NULL")
     suspend fun voidAttempt(seq: Long, now: Long): Int
 
-    @Query("UPDATE session_occurrences SET phase = :phase WHERE sessionId = :sessionId AND position = :position")
-    suspend fun setPhase(sessionId: String, position: Int, phase: OccurrencePhase)
-
-    /** Raises the version as well, so that a draft save still on its way cannot replace the graded text. */
+    /** Also clears the typed text: only an open question and a checked text, see [setChecked], still need it. */
     @Query(
         """
-        UPDATE session_occurrences SET draftText = :text, draftCursor = :cursor, draftVersion = draftVersion + 1
+        UPDATE session_occurrences SET phase = :phase, draftText = '', draftCursor = 0
         WHERE sessionId = :sessionId AND position = :position
         """,
     )
-    suspend fun keepGradedText(sessionId: String, position: Int, text: String, cursor: Int)
+    suspend fun setPhase(sessionId: String, position: Int, phase: OccurrencePhase)
 
+    /** Keeps the graded text for the feedback, which is shown until the user goes on. */
+    @Query(
+        """
+        UPDATE session_occurrences
+        SET phase = 'CHECKED', draftText = :text, draftCursor = :cursor, draftVersion = draftVersion + 1
+        WHERE sessionId = :sessionId AND position = :position
+        """,
+    )
+    suspend fun setChecked(sessionId: String, position: Int, text: String, cursor: Int)
+
+    @Query("UPDATE session_occurrences SET draftText = '', draftCursor = 0 WHERE sessionId = :sessionId")
+    suspend fun clearDrafts(sessionId: String)
+
+    /** Changes nothing unless the version is newer and an open round is at this question, still unanswered. */
     @Query(
         """
         UPDATE session_occurrences SET draftText = :text, draftCursor = :cursor, draftVersion = :version
         WHERE sessionId = :sessionId AND position = :position AND phase = 'QUESTION' AND draftVersion < :version
+            AND EXISTS (
+                SELECT 1 FROM sessions
+                WHERE id = :sessionId AND openKind IS NOT NULL AND currentPosition = :position
+            )
         """,
     )
     suspend fun saveDraft(sessionId: String, position: Int, text: String, cursor: Int, version: Long): Int

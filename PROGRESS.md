@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-21. **Etapy 01–04 ukończone, etapy 05–07 gotowe do odbioru, etap 08 nierozpoczęty.**
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–04 ukończone, etapy 05–07 gotowe do odbioru, etap 08 nierozpoczęty.**
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -8,7 +8,7 @@ Ostatnia aktualizacja: 2026-12-21. **Etapy 01–04 ukończone, etapy 05–07 got
 - Ekran „Ćwicz” prowadzi rundę do 10 kart: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Kończy ją podsumowanie.
 - „Książka” na karcie pokazuje odmianę czasownika w danym czasie, budowę formy i notkę „O czasie”. Otwarta przed odpowiedzią liczy się jako pomoc, po odkryciu niczego nie zmienia.
 - „Posłuchaj” czyta głosem es-ES działającym offline. Bez takiego głosu przycisku nie ma.
-- Każda odpowiedź i wpisywany tekst są od razu w bazie, więc przerwana runda wraca w to samo miejsce.
+- Każda odpowiedź i wpisywany tekst są na bieżąco zapisywane w bazie, więc przerwana runda wraca w to samo miejsce. Tekst znika z bazy, gdy przestaje być potrzebny; nieudany zapis widać na karcie i można go ponowić.
 - Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Walencja i Madryt nie są wczytywane.
 - Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 10 pytań, zapisać ją i wznowić.
 
@@ -27,8 +27,27 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 | W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
 | W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; są zapytania po bezokoliczniku i formie | Nie |
 
+## Sprawdzone przy ochronie szkicu (02a)
+
+2026-12-22. **Testy na emulatorze jeszcze nieuruchomione**: podłączony był tylko prywatny telefon właściciela.
+
+| Próba | Przed | Po |
+|---|---|---|
+| Tekst w bazie po „Dalej”, odkryciu, „Nie wiem”, pominięciu i zamknięciu rundy | Zostawał | Pusty, kursor 0 |
+| Tekst ocenionej odpowiedzi przed „Dalej” | Zachowany | Zachowany |
+| Spóźniony zapis do zamkniętej rundy lub niebieżącej pozycji | Przyjęty | Odrzucony |
+| Zapis starszej lub równej wersji | Odrzucony | Odrzucony |
+| Proponowane porządki na 12 sztucznych wierszach | — | 10 wyczyszczonych, powtórka nie zmienia nic, zostają bieżące pytanie i wynik |
+| Testy lokalne | 101 | 108, w tym 7 nowych: kolejność zapisów, awaria, ponowienie, odmowa, zamknięcie ekranu |
+| Testy na emulatorze | 86 | 96 napisanych i skompilowanych, **nieuruchomionych** |
+| Lint, `INTERNET` | 0 błędów, brak | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak |
+
+Cztery pierwsze wiersze i porządki sprawdzono poleceniami SQL z kodu na oddzielnej, pustej bazie SQLite na komputerze, bez Room. Zachowanie ekranu przy błędzie i szybkim powrocie wynika na razie z kodu i testów lokalnych.
+
 ## Kontrakt dla etapu 08
 
+- `DraftKeeper` (`domain/learning`) jest jeden na aplikację i zapisuje wpisywany tekst po kolei. `unsaved` to tekst jeszcze niepotwierdzony przez bazę. Ma jedno miejsce, bo tekst przyjmuje tylko pytanie na ekranie; quizy mają to uwzględnić.
+- `LearningDao.setPhase` zmienia fazę i czyści tekst. Wyjątkiem jest `setChecked`, który zachowuje oceniony wpis.
 - `BookPage.of` (`domain/library`) składa stronę książki z danych. Rozkład, który nie odtwarza bezokolicznika i odpowiedzi, jest pomijany, a ekran pisze „Brak objaśnienia budowy”.
 - `LibraryRepository.bookPage` czyta wszystko w jednej transakcji. Po wycofaniu czasownika strona zostaje, ale bez form.
 - `SessionRepository`: `openBook` zapisuje pomoc i otwarcie jednym poleceniem SQL, dalej `setUnfolded` i `closeBook`. Zbiór rozwiniętych form jest w `session_occurrences.openBookForms` jako lista JSON: brak wartości to zamknięta książka, pusta lista to otwarta ze zwiniętymi wierszami.

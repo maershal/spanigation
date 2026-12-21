@@ -25,6 +25,10 @@
 - W notce o czasie kontrast stoi przed pułapką, a przyciski „Posłuchaj” w książce mają różne nazwy dla czytnika ekranu.
 - W książce można rozwinąć kilka osób naraz albo zwinąć wszystkie, a układ wraca po ponownym uruchomieniu.
 - Baza przechodzi z wersji 1 do 2 bez utraty rund, ocen i terminów. Starsza wersja aplikacji nie otworzy już takiej bazy.
+- Wpisywany tekst jest usuwany z bazy, gdy przestaje być potrzebny: po „Dalej”, „Nie wiem”, odkryciu, pominięciu pytania i zakończeniu rundy.
+- Gdy wpisywanego tekstu nie uda się zapisać, karta mówi o tym i pozwala ponowić zapis. Książka otwiera się dopiero po zapisaniu tekstu.
+- Szybki powrót do rundy nie gubi ostatnich znaków, których zapis jeszcze trwał.
+- Poprawna odpowiedź zapisana inaczej niż wzorzec, np. wielkimi literami, jest pokazana jako „Twój wpis”.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

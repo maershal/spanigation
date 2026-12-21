@@ -121,6 +121,28 @@ class ReviewRepositoryTest {
     }
 
     @Test
+    fun onlyATypedAnswerKeepsItsText() = runBlocking {
+        fun withText(question: OccurrenceKey) = question.also {
+            db.execute("UPDATE session_occurrences SET draftText = 'fu', draftCursor = 1 WHERE sessionId = '${it.sessionId}'")
+        }
+        val leftover = "SELECT COUNT(*) FROM session_occurrences WHERE draftText <> '' OR draftCursor <> 0"
+
+        val typed = withText(question(typed = true))
+        reviews.grade(typed, Answer.Typed("FUI"))
+        db.reopen()
+        assertTrue(reviews.grade(typed, Answer.Typed("other")) is GradingResult.AlreadyRecorded)
+        assertEquals(1, db.long("SELECT COUNT(*) FROM session_occurrences WHERE draftText = 'FUI'"))
+        db.execute("UPDATE session_occurrences SET draftText = '', draftCursor = 0")
+
+        reviews.grade(withText(question(typed = true)), Answer.DontKnow)
+        assertEquals(0, db.long(leftover))
+        // Rounds revealed by an older version may still hold a text.
+        reviews.grade(withText(question()), knewIt)
+        assertEquals(0, db.long(leftover))
+        assertEquals(3, db.long("SELECT COUNT(*) FROM attempts"))
+    }
+
+    @Test
     fun otherFormsComeFromTheLibrary() = runBlocking {
         suspend fun grade(itemId: String, answers: String, text: String) =
             (reviews.grade(question(itemId = itemId, answers = answers, typed = true), Answer.Typed(text)) as GradingResult.Recorded)

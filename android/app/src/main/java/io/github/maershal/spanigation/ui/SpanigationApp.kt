@@ -52,7 +52,7 @@ fun SpanigationApp(container: AppContainer) {
         composable(PRACTICE_ROUTE) {
             val viewModel = viewModel {
                 PracticeViewModel(
-                    container.sessions, container.reviews, container.library, container.settings, container.storageScope,
+                    container.sessions, container.reviews, container.library, container.settings, container.drafts,
                     container.speaker,
                 )
             }

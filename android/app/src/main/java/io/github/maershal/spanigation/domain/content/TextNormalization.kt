@@ -12,6 +12,11 @@ fun normalizeNfc(text: String): String = Normalizer.normalize(text, Normalizer.F
 fun answerKey(text: String): String =
     normalizeNfc(text.trim { it.isPatternSpace() }.collapseSpaces().lowercase(spanish))
 
+/** The same text as far as a reader can see: unlike in [answerKey], case matters. Never use it to grade an answer. */
+fun looksTheSame(first: String, second: String): Boolean = visibleText(first) == visibleText(second)
+
+private fun visibleText(text: String): String = normalizeNfc(text.trim { it.isPatternSpace() }.collapseSpaces())
+
 private fun String.collapseSpaces(): String = buildString(length) {
     var pendingSpace = false
     for (char in this@collapseSpaces) {

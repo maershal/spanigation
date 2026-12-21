@@ -59,6 +59,7 @@ import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.SessionQuestion
 import io.github.maershal.spanigation.domain.learning.SessionRequest
@@ -76,6 +77,7 @@ import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import java.time.ZoneId
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -125,11 +127,21 @@ class PracticeFlowTest {
     private val speaker = FakeSpeaker()
     private val settings = MemorySettings()
     private val storage = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var beforeDraftWrite: suspend () -> Unit = {}
+    private var drafts = newDraftKeeper()
     private var owner by mutableStateOf<Owner?>(null)
 
     private val sessions
         get() = RoomSessionRepository(db.database, db.repository, TestDatabase.clock, { ZoneId.of("UTC") }) { 7 }
     private val reviews get() = RoomReviewRepository(db.database, TestDatabase.clock) { ZoneId.of("UTC") }
+
+    private fun newDraftKeeper() = DraftKeeper(
+        store = { question, draft ->
+            beforeDraftWrite()
+            sessions.saveDraft(question, draft)
+        },
+        scope = storage,
+    )
 
     // Self-assessment
 
@@ -259,7 +271,7 @@ class PracticeFlowTest {
         waitFor("Karta 3 z 10")
         type("hi ce")
         tap("Sprawdź")
-        waitFor("Twoja odpowiedź: hi ce")
+        waitFor("Twój wpis: hi ce")
         waitFor("Zbędna spacja.")
         tap("Dalej")
 
@@ -285,24 +297,28 @@ class PracticeFlowTest {
         waitFor("Powtórz błędy · 4 formy")
     }
 
-    /** An identical answer is not repeated, another accepted one is shown next to the model answer. */
+    /** An identical answer is not repeated; one written differently is shown next to the model answer. */
     @Test
-    fun typedVariantIsShownAndIdenticalAnswerIsNot() {
+    fun typedTextIsShownOnlyWhenItLooksDifferent() {
         runBlocking { db.import(GAPS_PACK) }
         show(AnswerMethod.TYPED)
         for (number in 1..4) {
             waitFor("Karta $number z 4")
             val question = question()
-            type(" ${question.answers.last().uppercase()} ")
+            val different = when (question.item.id) {
+                "ser.subj.impf.1sg" -> "fuese"
+                "ir.pret.1sg" -> "FUI"
+                else -> null
+            }
+            type(different ?: " ${question.answers.first()} ")
             tap("Sprawdź")
             waitFor("Dobrze!")
-            val typed = allTexts().filter { it.startsWith("Twoja odpowiedź") }
-            if (question.item.id == "ser.subj.impf.1sg") {
-                assertEquals(listOf("Twoja odpowiedź: FUESE"), typed)
-                waitFor("fuera")
-            } else {
-                assertEquals(emptyList<String>(), typed)
+            repeat(2) { round ->
+                waitFor(question.answers.first())
+                assertEquals(listOfNotNull(different?.let { "Twój wpis: $it" }), typedTexts())
+                if (round == 0) restart()
             }
+            assertEquals(number.toLong(), attempts())
             tap(if (number == 4) "Podsumowanie" else "Dalej")
         }
     }
@@ -314,7 +330,7 @@ class PracticeFlowTest {
         type("comi")
         tap("Sprawdź")
         waitFor("Do powtórki")
-        waitFor("Twoja odpowiedź: comi")
+        waitFor("Twój wpis: comi")
         waitFor("conseguí")
         compose.onNodeWithText("Sprawdź akcent").assertDoesNotExist()
     }
@@ -357,6 +373,72 @@ class PracticeFlowTest {
         compose.onNodeWithText("✓ Wpisuję").assertIsSelected()
         tapKey("á")
         waitForField("coñíásegu")
+        assertEquals(0, attempts())
+    }
+
+    @Test
+    fun unansweredTextIsNeverShownAsAnAnswer() {
+        openRound(AnswerMethod.TYPED)
+        type("habl")
+        tap("Nie wiem")
+        waitFor("conseguí")
+        assertEquals(emptyList<String>(), typedTexts())
+        assertFalse(allTexts().any { "habl" in it })
+        assertEquals("", question().draft.text)
+        restart()
+        waitFor("Do powtórki")
+        assertEquals(emptyList<String>(), typedTexts())
+        tap("Dalej")
+
+        waitFor("Karta 2 z 10")
+        type("apre")
+        tap("W myślach")
+        tap(REVEAL)
+        waitFor("Umiem")
+        assertEquals("", question().draft.text)
+        assertEquals(1, attempts())
+    }
+
+    /** The screen is opened again while the last write is still on its way. */
+    @Test
+    fun quickReturnWaitsForTheTextOnItsWay() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        val gate = CompletableDeferred<Unit>()
+        beforeDraftWrite = { gate.await() }
+        type("cosegu")
+        field().performTextInputSelection(TextRange(2))
+        leaveScreen(waitForWrites = false)
+        owner = Owner()
+        compose.waitForIdle()
+        assertEquals("Nothing is stored yet", "", question().draft.text)
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+
+        gate.complete(Unit)
+        waitForField("cosegu")
+        tapKey("ñ")
+        waitForField("coñsegu")
+        restart()
+        waitForField("coñsegu")
+        assertEquals(0, attempts())
+    }
+
+    @Test
+    fun textThatCouldNotBeStoredWaitsForTheNextScreen() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        failDraftWrites()
+        type("cosegu")
+        waitFor(DRAFT_FAILED)
+        leaveScreen()
+        owner = Owner()
+        waitForField("cosegu")
+        waitFor(DRAFT_FAILED)
+        db.execute("DROP TRIGGER fail_draft")
+        tap(RETRY)
+        waitUntilGone(DRAFT_FAILED)
+        restart()
+        waitForField("cosegu")
         assertEquals(0, attempts())
     }
 
@@ -489,6 +571,41 @@ class PracticeFlowTest {
         tap(RETRY)
         waitFor("Budowa formy")
         assertTrue(question().helped)
+    }
+
+    /** No further key is pressed after the failure, so nothing but the retry can store the text. */
+    @Test
+    fun bookDoesNotOpenAtTheCostOfTheDraft() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        type("coseg")
+        failDraftWrites()
+        type("cosegu")
+        field().performTextInputSelection(TextRange(2))
+        waitFor(DRAFT_FAILED)
+        tap("Książka")
+        pause()
+        waitFor(DRAFT_FAILED)
+        waitForField("cosegu")
+        compose.onNodeWithText("Budowa formy").assertDoesNotExist()
+        assertFalse(question().helped)
+        assertEquals("coseg", question().draft.text)
+
+        db.execute("DROP TRIGGER fail_draft")
+        tap(RETRY)
+        waitUntilGone(DRAFT_FAILED)
+        assertEquals("cosegu" to 2, question().draft.let { it.text to it.cursor })
+        assertFalse(question().helped)
+        tap("Książka")
+        waitFor("Budowa formy")
+        restart()
+        tap("Wróć do karty")
+        waitForField("cosegu")
+        waitFor(HELPED)
+        compose.onNodeWithText("Książka").assertIsFocused()
+        tapKey("ñ")
+        waitForField("coñsegu")
+        assertEquals(0, attempts())
     }
 
     @Test
@@ -741,7 +858,7 @@ class PracticeFlowTest {
             val state by model.state.collectAsStateWithLifecycle()
             HomeScreen(state, HomeActions(onStart = model::start, onEndRound = model::endRound))
         } else {
-            val model = viewModel { PracticeViewModel(sessions, reviews, db.repository, settings, storage, speaker) }
+            val model = viewModel { PracticeViewModel(sessions, reviews, db.repository, settings, drafts, speaker) }
             val state by model.state.collectAsStateWithLifecycle()
             PracticeScreen(state, model, onBack = {})
         }
@@ -751,17 +868,24 @@ class PracticeFlowTest {
     private fun restart() {
         leaveScreen()
         db.reopen()
+        drafts = newDraftKeeper()
         owner = Owner()
     }
 
-    private fun leaveScreen() {
+    private fun leaveScreen(waitForWrites: Boolean = true) {
         compose.waitForIdle()
         val old = owner ?: return
         owner = null
         compose.waitForIdle()
         compose.runOnUiThread { old.viewModelStore.clear() }
-        runBlocking { storage.coroutineContext.job.children.forEach { it.join() } }
+        if (waitForWrites) runBlocking { storage.coroutineContext.job.children.forEach { it.join() } }
     }
+
+    private fun failDraftWrites() = db.execute(
+        "CREATE TRIGGER fail_draft BEFORE UPDATE OF draftText ON session_occurrences BEGIN SELECT RAISE(ABORT, 'test'); END",
+    )
+
+    private fun typedTexts() = allTexts().filter { it.startsWith("Twój wpis") }
 
     private fun question(): SessionQuestion =
         checkNotNull(runBlocking { sessions.resume(ItemKind.FORM) }?.current)
@@ -838,6 +962,7 @@ class PracticeFlowTest {
         const val BLANK = "Wpisz formę albo wybierz „Nie wiem”."
         const val HELPED = "Z pomocą książki · wróci do powtórki"
         const val RETRY = "Spróbuj ponownie"
+        const val DRAFT_FAILED = "Nie udało się zapisać wpisanego tekstu. Nadal jest w polu, a ponowienie niczego nie ocenia."
     }
 }
 
