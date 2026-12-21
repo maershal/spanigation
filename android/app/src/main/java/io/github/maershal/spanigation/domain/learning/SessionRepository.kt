@@ -42,7 +42,7 @@ data class SessionQuestion(
     val phase: OccurrencePhase,
     val answerMethod: AnswerMethod,
     val helped: Boolean,
-    /** After grading it holds the graded text. */
+    /** What is being typed, then the graded text until the user goes on. Empty in every other phase. */
     val draft: Draft = Draft(),
     /** Forms unfolded in the open book, possibly none; null when the book is closed. */
     val openBookForms: Set<String>? = null,
@@ -110,12 +110,15 @@ interface SessionRepository {
     suspend fun setAnswerMethod(sessionId: String, method: AnswerMethod): Boolean
 
     /**
-     * Uncovers the solution in self-assessment. Records no grade.
+     * Uncovers the solution in self-assessment and drops anything typed before. Records no grade.
      * Returns false when the question is not the current unanswered one.
      */
     suspend fun reveal(question: OccurrenceKey): Boolean
 
-    /** Ignored, with false as the result, when a newer draft is stored or the question has been graded. */
+    /**
+     * Returns false and changes nothing when the stored draft is as new or newer, or when the question no longer
+     * takes any text: it has been answered or skipped, is not the current one or its round is closed.
+     */
     suspend fun saveDraft(question: OccurrenceKey, draft: Draft): Boolean
 
     /**
@@ -135,6 +138,6 @@ interface SessionRepository {
     /** Valid grades of one round in the order they were given. */
     suspend fun attempts(sessionId: String): List<Attempt>
 
-    /** Ends the round. Questions without a grade stay ungraded. Returns false when it is not open. */
+    /** Ends the round. Questions without a grade stay ungraded, typed texts are dropped. Returns false when it is not open. */
     suspend fun close(sessionId: String): Boolean
 }

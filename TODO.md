@@ -8,6 +8,12 @@
 - [x] Talia startowa zatwierdzona i włączona. Wersja próbna, która wczytała ją wcześniej jako przykład, zachowa stare oznaczenie do wyczyszczenia danych.
 - [ ] Opcjonalne uwagi subagenta do talii: przykład w pułapce i kontrast z *perfecto compuesto* w notce, pełniejsze znaczenia *aprender* i *conseguir*, powód pisowni *hizo*, zbieżność form *nosotros* z presente.
 
+## Po ochronie szkicu (02a)
+- [x] 96 testów na emulatorze (2026-12-22).
+- [ ] Obejrzeć komunikat o niezapisanym tekście w obu motywach i na 320 dp z tekstem 200%.
+- [ ] Decyzja właściciela: jednorazowe porządki w tekstach pozostawionych przez wcześniejsze wersje. Gotowe polecenie SQL jest w `PracticeStorageTest` (`PROPOSED_CLEANUP`); aplikacja go nie wykonuje.
+- [ ] Zgoda na doprecyzowanie `docs/01-Wymagania.md`, B03: zdanie „Gdy po normalizacji różni się…” pomija wielkość liter, a decyzja 63 każe pokazać *APRENDISTE* obok *aprendiste*. Propozycja: „Gdy różni się od pokazanego wzorca czymś więcej niż odstępami…”.
+
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.

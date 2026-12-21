@@ -64,6 +64,7 @@
     <string name="practice_mixed">Mieszane czasowniki i osoby</string>
     <string name="practice_corrections">Powtórka trudnych form</string>
     <string name="practice_failed">Nie udało się zapisać lub wczytać danych. Ponowienie nie naliczy oceny drugi raz.</string>
+    <string name="practice_draft_failed">Nie udało się zapisać wpisanego tekstu. Nadal jest w polu, a ponowienie niczego nie ocenia.</string>
     <string name="practice_retry">Spróbuj ponownie</string>
     <string name="practice_book">Książka</string>
     <string name="practice_helped">Z pomocą książki · wróci do powtórki</string>
@@ -96,7 +97,7 @@
     <string name="result_accent">Sprawdź akcent</string>
     <string name="result_other_form">Inna forma. Wróci do powtórki.</string>
     <string name="result_wrong">Do powtórki</string>
-    <string name="result_typed">Twoja odpowiedź: %1$s</string>
+    <string name="result_typed">Twój wpis: %1$s</string>
     <string name="result_replace">Zamiast %1$s powinno być %2$s.</string>
     <string name="result_missing">Brakuje: %1$s.</string>
     <string name="result_missing_space">Brakuje spacji.</string>

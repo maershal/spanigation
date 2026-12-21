@@ -64,6 +64,9 @@
 | 60 | 2026-12-21 | W6: lista A–Z z filtrami Wszystkie, Włączone, Wyłączone; wyłączenie działa od następnej rundy, a formy mają osobną drogę powrotu | Decyzja właściciela po porównaniu z Z05; doprecyzowuje 41. Zero form to „Brak danych”, nie wyłączenie |
 | 61 | 2026-12-21 | Pole odpowiedzi zgłasza klawiaturze typ „hasło widoczne”, a „Sprawdź” samo przewija się nad klawiaturę | Podpowiedź „comí” zdradza akcent, a Gboard ignoruje samą flagę „bez podpowiedzi”. Koszt widoczny w Gboard: dodatkowy rząd cyfr i wyłączony mikrofon klawiatury. Wygląd pola i zapis bez zmian |
 | 62 | 2026-12-21 | Właściciel zgodził się na migrację 1 → 2. Room sam przebudowuje tabelę, a krok po niej zamienia jedną formę na listę JSON w `openBookForms` | Zmiana nazwy kolumny poleceniem SQL nie działa na Androidzie 8.0, a Room kopiuje wiersze i sprawdza powiązania. Osobna tabela dla kilku ID byłaby nadmiarem |
+| 63 | 2026-12-22 | „Twój wpis” widać, gdy różni się od wzorca czymkolwiek poza odstępami i zapisem Unicode, więc także wielkością liter | Polecenie właściciela z przykładem *APRENDISTE*; doprecyzowuje 53. Ocena bez zmian, nadal pomija wielkość liter |
+| 64 | 2026-12-22 | Tekst wpisu czyści to samo polecenie SQL, które zmienia fazę, a przy zamknięciu rundy ta sama transakcja | G02: próba tekstowa służy tylko bieżącej informacji zwrotnej. Nie da się zmienić fazy i zapomnieć o tekście |
+| 65 | 2026-12-22 | Szkice zapisuje po kolei jeden `DraftKeeper` na aplikację, a ekran przed odczytem rundy czeka na trwający zapis | Uzupełnia 43: nowo otwarty ekran nie może wczytać starszego tekstu niż ten, który jest w drodze. Po awarii tekst czeka w pamięci, więc zakończenie procesu go gubi |
 
 ## Biblioteki dodane w etapie 03
 

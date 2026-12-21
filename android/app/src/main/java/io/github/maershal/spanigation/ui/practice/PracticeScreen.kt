@@ -228,7 +228,11 @@ private fun Question(
             )
         }
     }
-    if (state.failed) FailureNotice(actions::retry)
+    if (state.failed) {
+        FailureNotice(actions::retry)
+    } else if (state.unsavedDraft == card.key) {
+        FailureNotice({ actions.retryDraft(card.key) }, R.string.practice_draft_failed)
+    }
     if (card.helped) {
         Text(
             text = stringResource(R.string.practice_helped),
@@ -659,9 +663,9 @@ internal fun spanishInPolish(sentence: Int, vararg words: String): AnnotatedStri
 private const val PLACEHOLDER = 0xE000
 
 @Composable
-internal fun FailureNotice(onRetry: () -> Unit) {
+internal fun FailureNotice(onRetry: () -> Unit, message: Int = R.string.practice_failed) {
     Text(
-        text = stringResource(R.string.practice_failed),
+        text = stringResource(message),
         color = MaterialTheme.colorScheme.error,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Assertive },

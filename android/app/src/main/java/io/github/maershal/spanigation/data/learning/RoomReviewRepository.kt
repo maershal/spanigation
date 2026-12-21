@@ -66,10 +66,7 @@ class RoomReviewRepository(
                 dao.moveTo(sessionId, position + 1)
             }
             // The question stays on screen with its feedback until the user goes on.
-            is Answer.Typed -> {
-                dao.keepGradedText(sessionId, position, answer.text, answer.text.length)
-                dao.setPhase(sessionId, position, OccurrencePhase.CHECKED)
-            }
+            is Answer.Typed -> dao.setChecked(sessionId, position, answer.text, answer.text.length)
             Answer.DontKnow -> dao.setPhase(sessionId, position, OccurrencePhase.CHECKED)
         }
         GradingResult.Recorded(attempt, state)

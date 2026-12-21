@@ -14,6 +14,8 @@ data class PracticeState(
     val step: PracticeStep = PracticeStep.Loading,
     /** The last command has failed. The step stays as it was and the command can be repeated safely. */
     val failed: Boolean = false,
+    /** The question whose typed text could not be stored. The text is still in the field. */
+    val unsavedDraft: OccurrenceKey? = null,
     /** "Sprawdź" was used with nothing typed. Cleared by typing. */
     val blankAnswer: Boolean = false,
     /** The phone has a suitable voice. */
@@ -92,7 +94,7 @@ sealed interface CardStage {
 }
 
 sealed interface Feedback {
-    /** [typedVariant] is what was typed when it is another accepted answer than the one shown, otherwise null. */
+    /** [typedVariant] is what was typed when it does not look like the answer shown, otherwise null. */
     data class Right(val helped: Boolean, val typedVariant: String?) : Feedback
 
     data class Accent(val typed: String, val expected: String) : Feedback
@@ -121,4 +123,5 @@ interface PracticeActions {
     fun startAnother(correctionsOnly: Boolean)
     fun finish()
     fun retry()
+    fun retryDraft(question: OccurrenceKey)
 }

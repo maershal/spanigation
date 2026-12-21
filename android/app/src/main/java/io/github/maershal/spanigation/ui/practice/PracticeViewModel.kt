@@ -5,13 +5,14 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.text.TextRange
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.maershal.spanigation.domain.content.answerKey
+import io.github.maershal.spanigation.domain.content.looksTheSame
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.AnswerCheck
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
 import io.github.maershal.spanigation.domain.learning.AnswerGrader
 import io.github.maershal.spanigation.domain.learning.Attempt
 import io.github.maershal.spanigation.domain.learning.Draft
+import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.Grade
 import io.github.maershal.spanigation.domain.learning.GradingResult
 import io.github.maershal.spanigation.domain.learning.ItemKind
@@ -33,7 +34,6 @@ import io.github.maershal.spanigation.domain.speech.Speaker
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -50,14 +50,14 @@ import kotlinx.coroutines.withContext
  * Shows the open practice round. The database is the only source of truth: every command is stored first
  * and then the round is read again, so a restart at any moment leads back to the same screen.
  *
- * [storageScope] outlives the screen, so that the last keystrokes are stored even when the screen closes.
+ * [drafts] outlives the screen, so that the last keystrokes are stored even when the screen closes.
  */
 class PracticeViewModel(
     private val sessions: SessionRepository,
     private val reviews: ReviewRepository,
     private val library: LibraryRepository,
     private val settings: SettingsRepository,
-    private val storageScope: CoroutineScope,
+    private val drafts: DraftKeeper,
     private val speaker: Speaker,
 ) : ViewModel(), PracticeActions {
     private val mutableState = MutableStateFlow(PracticeState())
@@ -73,7 +73,9 @@ class PracticeViewModel(
     /** Kept while the same question is open, so switching to self-assessment and back loses nothing. */
     private class Editor(val question: OccurrenceKey, draft: Draft) {
         val field = TextFieldState(draft.text, TextRange(draft.cursor.coerceIn(0, draft.text.length)))
-        var saved = draft
+
+        /** The newest version handed over to [drafts], which knows whether it has been stored. */
+        var edited = draft
     }
 
     init {
@@ -82,12 +84,17 @@ class PracticeViewModel(
             speaker.isAvailable.collect { available -> mutableState.update { it.copy(canListen = available) } }
         }
         viewModelScope.launch {
+            drafts.unsaved.collect { unsaved ->
+                mutableState.update { it.copy(unsavedDraft = unsaved?.takeIf { it.failed }?.question) }
+            }
+        }
+        viewModelScope.launch {
             state.map { ((it.step as? PracticeStep.Card)?.stage as? CardStage.Typing)?.field }
                 .distinctUntilChanged { old, new -> old === new }
                 .collectLatest { field ->
                     if (field != null) {
                         snapshotFlow { field.text.toString() to field.selection.end }
-                            .collect { (text, cursor) -> saveDraft(text, cursor) }
+                            .collect { keepTyped() }
                     }
                 }
         }
@@ -129,9 +136,10 @@ class PracticeViewModel(
     override fun dontKnow(question: OccurrenceKey) = command { reviews.grade(question, Answer.DontKnow) }
 
     override fun openBook(question: OccurrenceKey) = command {
-        // The very last keystroke may not have been stored yet.
-        editor?.takeIf { it.question == question }?.field?.let { saveDraft(it.text.toString(), it.selection.end) }
-        sessions.openBook(question)
+        // The book covers the field, so the very last keystroke has to be stored first. If that fails,
+        // the card stays with a notice of its own.
+        keepTyped()
+        if (drafts.save()) sessions.openBook(question)
     }
 
     override fun setUnfolded(question: OccurrenceKey, formId: String, isUnfolded: Boolean) =
@@ -141,7 +149,10 @@ class PracticeViewModel(
 
     override fun listen(text: String) = speaker.toggle(text)
 
-    override fun onCleared() = speaker.stop()
+    override fun onCleared() {
+        keepTyped()
+        speaker.stop()
+    }
 
     override fun next(question: OccurrenceKey) = command { sessions.advance(question) }
 
@@ -158,6 +169,8 @@ class PracticeViewModel(
     }
 
     override fun retry() = execute(failedCommand)
+
+    override fun retryDraft(question: OccurrenceKey) = drafts.retry(question)
 
     /** Ignores a tap that follows a change of screen too closely: it was aimed at what had been there before. */
     private fun command(action: suspend () -> Unit) {
@@ -196,26 +209,26 @@ class PracticeViewModel(
         mutableState.update { it.copy(step = step, failed = false) }
     }
 
-    private fun saveDraft(text: String, cursor: Int) {
+    /** Hands over whatever has changed in the field since the last time. */
+    private fun keepTyped() {
         val editor = editor ?: return
-        if (text == editor.saved.text && cursor == editor.saved.cursor) return
-        if (text != editor.saved.text) mutableState.update { it.copy(blankAnswer = false) }
-        val draft = Draft(text, cursor, editor.saved.version + 1)
-        editor.saved = draft
-        storageScope.launch {
-            try {
-                sessions.saveDraft(editor.question, draft)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                // The text is still on screen, the next change saves it again and grading stores it as well.
-            }
-        }
+        val text = editor.field.text.toString()
+        val cursor = editor.field.selection.end
+        if (text == editor.edited.text && cursor == editor.edited.cursor) return
+        if (text != editor.edited.text) mutableState.update { it.copy(blankAnswer = false) }
+        editor.edited = Draft(text, cursor, editor.edited.version + 1)
+        drafts.edit(editor.question, editor.edited)
     }
 
     private suspend fun readStep(): PracticeStep {
+        // Text typed just before leaving may still be on its way, and the round must not be read without it.
+        // A failure has its own notice.
+        drafts.save()
         val session = sessions.resume(ItemKind.FORM)
         round = session
+        val typing = session?.current?.takeIf { it.phase == OccurrencePhase.QUESTION }?.key
+        if (editor?.question != typing) editor = null
+        drafts.forgetOthers(typing)
         if (session == null) return PracticeStep.Closed
         val attempts = sessions.attempts(session.id)
         val titles = library.formTitles(session.questions.map { it.item.id })
@@ -259,16 +272,20 @@ class PracticeViewModel(
 
     private fun fieldFor(question: SessionQuestion): TextFieldState {
         val current = editor?.takeIf { it.question == question.key }
-            ?: Editor(question.key, question.draft).also { editor = it }
+            ?: Editor(question.key, unsavedDraft(question) ?: question.draft).also { editor = it }
         return current.field
     }
+
+    /** Left by an earlier screen that could not store it. */
+    private fun unsavedDraft(question: SessionQuestion): Draft? =
+        drafts.unsaved.value?.takeIf { it.question == question.key }?.draft
 
     /** Built from what is stored, so it looks the same after a restart. The grade itself is never recomputed. */
     private suspend fun feedback(question: SessionQuestion, attempt: Attempt, title: FormTitle): Feedback {
         val typed = question.draft.text.trim()
         val grade = attempt.grade as? Grade.Miss ?: return Feedback.Right(
             helped = attempt.helped,
-            typedVariant = typed.takeIf { answerKey(it) != answerKey(question.answers.first()) },
+            typedVariant = typed.takeIf { !looksTheSame(it, question.answers.first()) },
         )
         return when (grade.mistake) {
             Mistake.DONT_KNOW -> Feedback.DontKnow

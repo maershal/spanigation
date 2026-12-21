@@ -1,11 +1,13 @@
 package io.github.maershal.spanigation.db
 
+import android.database.sqlite.SQLiteException
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.Draft
+import io.github.maershal.spanigation.domain.learning.GradingResult
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.OccurrencePhase
@@ -15,11 +17,15 @@ import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.LocalDate
 import java.time.ZoneOffset
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -72,6 +78,119 @@ class PracticeStorageTest {
         assertFalse("Repeated, it does not skip the next question", sessions.advance(key))
         assertEquals(1, resumed().position)
         assertEquals(Draft(), resumed().current?.draft)
+    }
+
+    @Test
+    fun checkedTextSurvivesReopeningAndGoesAwayWithNext() = runBlocking {
+        val session = start(AnswerMethod.TYPED)
+        val key = key(session)
+        val typed = session.questions.first().answers.first().uppercase()
+        sessions.saveDraft(key, Draft("cons", 2, version = 1))
+        val state = (reviews.grade(key, Answer.Typed(typed)) as GradingResult.Recorded).state
+        db.reopen()
+        assertEquals(OccurrencePhase.CHECKED to typed, resumed().current?.let { it.phase to it.draft.text })
+
+        assertTrue(sessions.advance(key))
+        db.reopen()
+        assertEquals("" to 0L, storedText(key))
+        assertFalse(sessions.saveDraft(key, Draft("late", 4, version = 99)))
+        assertEquals("" to 0L, storedText(key))
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts"))
+        assertEquals(1, db.long("SELECT COUNT(*) FROM review_states"))
+        assertEquals(state, reviews.state(session.questions.first().item))
+    }
+
+    @Test
+    fun textIsDroppedOnceNothingNeedsIt() = runBlocking {
+        val session = start(AnswerMethod.TYPED)
+        suspend fun typeAt(position: Int) = OccurrenceKey(session.id, position).also {
+            assertTrue(sessions.saveDraft(it, Draft("habl", 2, version = 1)))
+        }
+
+        val unknown = typeAt(0)
+        reviews.grade(unknown, Answer.DontKnow)
+        assertEquals("" to 0L, storedText(unknown))
+        sessions.advance(unknown)
+
+        val revealed = typeAt(1)
+        assertTrue(sessions.setAnswerMethod(session.id, AnswerMethod.IN_MIND))
+        assertEquals("Switching alone drops nothing", "habl" to 2L, storedText(revealed))
+        assertTrue(sessions.reveal(revealed))
+        assertEquals("" to 0L, storedText(revealed))
+        reviews.grade(revealed, Answer.SelfAssessed(knewIt = true))
+
+        val skipped = typeAt(2)
+        db.execute("UPDATE forms SET active = 0 WHERE id = '${session.questions[2].item.id}'")
+        assertEquals(3, resumed().position)
+        assertEquals("" to 0L, storedText(skipped))
+
+        val closed = typeAt(3)
+        val answers = db.long("SELECT SUM(LENGTH(answerSnapshot)) FROM session_occurrences")
+        assertTrue(sessions.close(session.id))
+        db.reopen()
+        assertEquals("" to 0L, storedText(closed))
+        for (key in listOf(unknown, revealed, skipped, closed)) {
+            assertFalse(sessions.saveDraft(key, Draft("late", 4, version = 99)))
+        }
+        assertEquals(0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE draftText <> '' OR draftCursor <> 0"))
+        assertEquals(2, db.long("SELECT COUNT(*) FROM attempts"))
+        assertEquals(2, db.long("SELECT COUNT(*) FROM review_states"))
+        assertEquals(answers, db.long("SELECT SUM(LENGTH(answerSnapshot)) FROM session_occurrences"))
+    }
+
+    @Test
+    fun onlyTheNewestTextOfTheCurrentQuestionIsStored() = runBlocking {
+        val session = start(AnswerMethod.TYPED)
+        assertFalse("Not its turn", sessions.saveDraft(OccurrenceKey(session.id, 1), Draft("a", 1, version = 1)))
+
+        val repository = sessions
+        (1L..20L).shuffled().map { version ->
+            async(Dispatchers.IO) { repository.saveDraft(key(session), Draft("v$version", 1, version)) }
+        }.awaitAll()
+        assertEquals(Draft("v20", 1, 20), resumed().current?.draft)
+        assertFalse("The same version", sessions.saveDraft(key(session), Draft("other", 1, version = 20)))
+        assertEquals("v20", resumed().current?.draft?.text)
+    }
+
+    /** A broken write must be told apart from a refused one, and moving on must drop the text or not happen. */
+    @Test
+    fun brokenWriteThrowsAndChangesNothing() {
+        val key = runBlocking { key(start(AnswerMethod.TYPED)) }
+        runBlocking { reviews.grade(key, Answer.Typed("consegui")) }
+        db.execute("CREATE TRIGGER fail_text BEFORE UPDATE OF draftText ON session_occurrences BEGIN SELECT RAISE(ABORT, 'test'); END")
+        val before = db.dump()
+        assertThrows(SQLiteException::class.java) { runBlocking { sessions.advance(key) } }
+        assertThrows(SQLiteException::class.java) { runBlocking { sessions.close(key.sessionId) } }
+        assertEquals(before, db.dump())
+        db.execute("DROP TRIGGER fail_text")
+        assertTrue(runBlocking { sessions.advance(key) })
+    }
+
+    /** Only a proposal: the app does not run it, because it needs the owner's consent. */
+    @Test
+    fun proposedCleanupRemovesOnlyLeftoverTexts() = runBlocking {
+        val old = start(AnswerMethod.TYPED)
+        reviews.grade(key(old), Answer.Typed("consegui"))
+        sessions.close(old.id)
+        val open = start(AnswerMethod.TYPED)
+        reviews.grade(key(open), Answer.DontKnow)
+        sessions.advance(key(open))
+        reviews.grade(OccurrenceKey(open.id, 1), Answer.Typed("x"))
+        // What versions before this change left behind.
+        db.execute("UPDATE session_occurrences SET draftText = 'old', draftCursor = 3 WHERE sessionId = '${old.id}' OR position = 0")
+        db.execute("UPDATE session_occurrences SET phase = 'SKIPPED', draftText = 'old' WHERE sessionId = '${open.id}' AND position = 5")
+        val before = db.dump()
+
+        db.execute(PROPOSED_CLEANUP)
+        val after = db.dump()
+        assertEquals(before - "session_occurrences", after - "session_occurrences")
+        assertEquals(
+            "Only the text shown with the feedback stays",
+            1, db.long("SELECT COUNT(*) FROM session_occurrences WHERE draftText <> '' OR draftCursor <> 0"),
+        )
+        assertEquals("x", resumed().current?.draft?.text)
+        db.execute(PROPOSED_CLEANUP)
+        assertEquals("Repeating it changes nothing", after, db.dump())
     }
 
     @Test
@@ -128,4 +247,30 @@ class PracticeStorageTest {
     private suspend fun overview() = sessions.overview(ItemKind.FORM).first()
 
     private fun key(session: Session) = OccurrenceKey(session.id, 0)
+
+    /** Straight from the table, with the cursor. */
+    private fun storedText(key: OccurrenceKey): Pair<String, Long> {
+        val row = "FROM session_occurrences WHERE sessionId = '${key.sessionId}' AND position = ${key.position}"
+        val text = db.database.openHelper.readableDatabase.query("SELECT draftText $row").use {
+            it.moveToFirst()
+            it.getString(0)
+        }
+        return text to db.long("SELECT draftCursor $row")
+    }
+
+    private companion object {
+        val PROPOSED_CLEANUP = """
+            UPDATE session_occurrences SET draftText = '', draftCursor = 0
+            WHERE (draftText <> '' OR draftCursor <> 0) AND (
+                phase IN ('REVEALED', 'DONE', 'SKIPPED')
+                OR EXISTS (
+                    SELECT 1 FROM sessions s WHERE s.id = session_occurrences.sessionId AND s.openKind IS NULL
+                )
+                OR phase = 'CHECKED' AND EXISTS (
+                    SELECT 1 FROM attempts a WHERE a.sessionId = session_occurrences.sessionId
+                        AND a.position = session_occurrences.position AND a.result = 'DONT_KNOW'
+                )
+            )
+        """.trimIndent()
+    }
 }

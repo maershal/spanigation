@@ -74,7 +74,7 @@ class RoomSessionRepository(
         if (plan.isEmpty()) return@withTransaction StartResult.NothingToAsk(nextDueDay(candidates, today))
 
         // Nothing is left to answer there, so a round whose summary was never dismissed must not block a new one.
-        open?.let { dao.closeSession(it.id, clock.millis()) }
+        open?.let { closeAndClear(it.id) }
         val row = SessionEntity(
             id = UUID.randomUUID().toString(),
             kind = request.kind.toSessionKind(),
@@ -146,7 +146,14 @@ class RoomSessionRepository(
 
     override suspend fun attempts(sessionId: String): List<Attempt> = dao.validAttempts(sessionId).map { it.toDomain() }
 
-    override suspend fun close(sessionId: String): Boolean = dao.closeSession(sessionId, clock.millis()) == 1
+    override suspend fun close(sessionId: String): Boolean = database.withTransaction { closeAndClear(sessionId) }
+
+    /** Call it in a transaction. Grades, frozen answers and everything else about the round stay. */
+    private suspend fun closeAndClear(sessionId: String): Boolean {
+        if (dao.closeSession(sessionId, clock.millis()) == 0) return false
+        dao.clearDrafts(sessionId)
+        return true
+    }
 
     /** The stored question, or null unless an open round is at it right now. */
     private suspend fun currentOf(question: OccurrenceKey): OccurrenceEntity? {
@@ -165,7 +172,7 @@ class RoomSessionRepository(
             val isUngraded = question.phase == OccurrencePhase.QUESTION || question.phase == OccurrencePhase.REVEALED
             if (!isUngraded || currentAnswers(question.kind, question.itemId) == question.frozenAnswers()) break
             dao.setPhase(row.id, position, OccurrencePhase.SKIPPED)
-            questions[position] = question.copy(phase = OccurrencePhase.SKIPPED)
+            questions[position] = question.copy(phase = OccurrencePhase.SKIPPED, draftText = "", draftCursor = 0)
             position++
         }
         if (position != row.currentPosition) dao.moveTo(row.id, position)
