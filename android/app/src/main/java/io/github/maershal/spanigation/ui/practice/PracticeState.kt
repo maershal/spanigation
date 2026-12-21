@@ -47,12 +47,12 @@ sealed interface PracticeStep {
             }
     }
 
-    /** The book opened from the question [key]. [openForm] is unfolded, [questionForm] is what the question asks for. */
+    /** The book opened from the question [key]. [openForms] are unfolded, [questionForm] is what it asks for. */
     data class Book(
         val key: OccurrenceKey,
         val page: BookPage,
         val questionForm: String,
-        val openForm: String,
+        val openForms: Set<String>,
     ) : PracticeStep
 
     data class Finished(
@@ -114,7 +114,7 @@ interface PracticeActions {
     fun check(question: OccurrenceKey)
     fun dontKnow(question: OccurrenceKey)
     fun openBook(question: OccurrenceKey)
-    fun showInBook(question: OccurrenceKey, formId: String)
+    fun setUnfolded(question: OccurrenceKey, formId: String, isUnfolded: Boolean)
     fun closeBook(question: OccurrenceKey)
     fun listen(text: String)
     fun next(question: OccurrenceKey)

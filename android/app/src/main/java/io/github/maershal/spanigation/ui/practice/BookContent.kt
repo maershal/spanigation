@@ -20,7 +20,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,7 +58,7 @@ import io.github.maershal.spanigation.ui.categoryLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.LocalPalette
 
-/** The whole tense of one verb with one person unfolded, and below it the note about the tense. */
+/** The whole tense of one verb with any number of persons unfolded, and below it the note about the tense. */
 @Composable
 internal fun BookContent(book: PracticeStep.Book, state: PracticeState, actions: PracticeActions) {
     val close = { actions.closeBook(book.key) }
@@ -82,8 +85,8 @@ internal fun BookContent(book: PracticeStep.Book, state: PracticeState, actions:
                 is BookRow.Form -> FormRow(
                     row = row,
                     isAsked = isAsked,
-                    isOpen = row.slot.formId == book.openForm,
-                    onOpen = { actions.showInBook(book.key, row.slot.formId) },
+                    isOpen = row.slot.formId in book.openForms,
+                    onToggle = { isOpen -> actions.setUnfolded(book.key, row.slot.formId, isOpen) },
                     listen = listen,
                 )
                 is BookRow.DoesNotExist -> EmptyRow(row.slot, isAsked, stringResource(R.string.book_not_applicable, row.reasonPl))
@@ -105,7 +108,7 @@ private fun FormRow(
     row: BookRow.Form,
     isAsked: Boolean,
     isOpen: Boolean,
-    onOpen: () -> Unit,
+    onToggle: (Boolean) -> Unit,
     listen: ((String) -> Unit)?,
 ) {
     val openState = stringResource(if (isOpen) R.string.unfolded else R.string.folded)
@@ -115,7 +118,7 @@ private fun FormRow(
         FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(role = Role.Button) { if (!isOpen) onOpen() }
+                .clickable(role = Role.Button) { onToggle(!isOpen) }
                 .semantics { stateDescription = openState }
                 .heightIn(min = 48.dp)
                 .padding(vertical = 8.dp),
@@ -141,8 +144,12 @@ private fun FormRow(
             Explanation(answer, row.slot, showAnswer = row.answers.size > 1, listen)
         }
     }
+    // A book opened again with several persons unfolded starts at the person of the question.
+    var wasOpen by remember { mutableStateOf(isOpen && !isAsked) }
     LaunchedEffect(isOpen) {
-        if (isOpen) {
+        val hasJustOpened = isOpen && !wasOpen
+        wasOpen = isOpen
+        if (hasJustOpened) {
             // The details are not laid out before the next frame.
             withFrameNanos {}
             view.bringIntoView()
