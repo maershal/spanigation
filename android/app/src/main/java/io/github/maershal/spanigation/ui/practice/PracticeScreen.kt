@@ -1,24 +1,32 @@
 package io.github.maershal.spanigation.ui.practice
 
+import android.text.InputType
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -50,6 +58,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -61,6 +70,7 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -84,11 +94,19 @@ import io.github.maershal.spanigation.ui.categoryLabel
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.LocalPalette
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
 
 private const val SPANISH_KEYS = "áéíóúüñ"
 
+private const val NO_SUGGESTIONS = InputType.TYPE_CLASS_TEXT or
+    InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or
+    InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+
 /** Above this text scale, pairs of buttons are stacked instead of squeezed. */
 private const val STACKING_SCALE = 1.3f
+
+private val KEYBOARD_SETTLED = 100.milliseconds
 
 @Composable
 fun PracticeScreen(state: PracticeState, actions: PracticeActions, onBack: () -> Unit, modifier: Modifier = Modifier) {
@@ -161,28 +179,39 @@ private fun Question(
     val answerFocus = remember { FocusRequester() }
     val bookFocus = remember { FocusRequester() }
     VerbHeading(card.title.verb, Modifier.focusRequester(questionFocus).focusable())
-    CardWithBadge(card.title.slot.category) {
+    val reveal = { actions.reveal(card.key) }
+    CardWithBadge(card.title.slot.category, onClick = reveal.takeIf { stage == CardStage.InMind }) {
         if (card.pronoun != null) {
             Text(spanish(card.pronoun), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         }
         when (stage) {
-            CardStage.InMind -> Gap()
+            CardStage.InMind -> {
+                AnswerLine { Gap() }
+                RevealPrompt()
+            }
             is CardStage.Typing -> AnswerField(card, stage.field, state.blankAnswer, answerFocus, actions)
-            is CardStage.Revealed -> Solution(stage.answers, Modifier.focusRequester(answerFocus))
+            is CardStage.Revealed -> {
+                AnswerLine { Solution(stage.answers, Modifier.focusRequester(answerFocus)) }
+                // Keeps the place of the prompt, so that the card does not change its height.
+                Box(contentAlignment = Alignment.Center) {
+                    RevealPrompt(Modifier.alpha(0f).clearAndSetSemantics {})
+                    OtherVariants(stage.answers)
+                }
+            }
             is CardStage.Checked -> {
                 Solution(stage.answers, Modifier.focusRequester(answerFocus))
+                OtherVariants(stage.answers)
                 FeedbackText(stage.feedback)
             }
         }
     }
     when (stage) {
-        CardStage.InMind -> {
-            MainButton(stringResource(R.string.practice_reveal), onClick = { actions.reveal(card.key) })
-            Hint(stringResource(R.string.practice_reveal_hint), Modifier.fillMaxWidth())
-        }
+        CardStage.InMind -> Hint(stringResource(R.string.practice_reveal_hint), Modifier.fillMaxWidth())
         is CardStage.Typing -> {
             SpanishKeys(actions::insert)
-            MainButton(stringResource(R.string.practice_check), onClick = { actions.check(card.key) })
+            AboveKeyboard {
+                MainButton(stringResource(R.string.practice_check), onClick = { actions.check(card.key) })
+            }
             TextButton(
                 onClick = { actions.dontKnow(card.key) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
@@ -321,13 +350,28 @@ internal fun VerbHeading(verb: Verb, modifier: Modifier = Modifier) {
     }
 }
 
-/** A card with the name of [category] as a badge lying across its top edge, however many lines the name takes. */
+/**
+ * A card with the name of [category] as a badge lying across its top edge, however many lines the name takes.
+ * With [onClick] the whole card, badge included, is one button.
+ */
 @Composable
-private fun CardWithBadge(category: VerbCategory, content: @Composable ColumnScope.() -> Unit) {
+private fun CardWithBadge(category: VerbCategory, onClick: (() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val touches = remember { MutableInteractionSource() }
     Layout(
+        // The reaction to a touch is drawn by the background, which has the shape of the card.
+        modifier = if (onClick == null) {
+            Modifier
+        } else {
+            Modifier.clickable(touches, indication = null, role = Role.Button, onClick = onClick)
+        },
         content = {
-            Box(Modifier.background(colors.surface, MaterialTheme.shapes.medium))
+            Box(
+                Modifier
+                    .clip(MaterialTheme.shapes.medium)
+                    .background(colors.surface)
+                    .indication(touches, LocalIndication.current),
+            )
             Text(
                 text = spanish(categoryLabel(category)),
                 style = MaterialTheme.typography.labelLarge,
@@ -360,6 +404,24 @@ private fun CardWithBadge(category: VerbCategory, content: @Composable ColumnSco
     }
 }
 
+/** The gap and the solution take the same height, unless the solution needs more than one line. */
+@Composable
+private fun AnswerLine(content: @Composable () -> Unit) {
+    val line = with(LocalDensity.current) { MaterialTheme.typography.headlineMedium.lineHeight.toDp() }
+    Box(Modifier.heightIn(min = maxOf(48.dp, line)), contentAlignment = Alignment.Center) { content() }
+}
+
+@Composable
+private fun RevealPrompt(modifier: Modifier = Modifier) {
+    Text(
+        text = stringResource(R.string.practice_reveal),
+        modifier = modifier,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        textAlign = TextAlign.Center,
+    )
+}
+
 /** Always of the same width, so it says nothing about the solution. */
 @Composable
 private fun Gap() {
@@ -378,6 +440,10 @@ private fun Solution(answers: List<String>, modifier: Modifier = Modifier) {
         textDecoration = TextDecoration.Underline,
         modifier = modifier.focusable(),
     )
+}
+
+@Composable
+private fun OtherVariants(answers: List<String>) {
     if (answers.size > 1) {
         SpanishInPolish(R.string.practice_also_correct, answers.drop(1).joinToString(", "))
     }
@@ -414,32 +480,34 @@ private fun ColumnScope.AnswerField(
     actions: PracticeActions,
 ) {
     val blankMessage = stringResource(R.string.practice_blank)
-    OutlinedTextField(
-        state = field,
-        modifier = Modifier
-            .fillMaxWidth()
-            .focusRequester(focus)
-            .semantics { if (blankAnswer) error(blankMessage) },
-        textStyle = MaterialTheme.typography.titleLarge.copy(localeList = SpanishLocale),
-        labelPosition = TextFieldLabelPosition.Above(),
-        label = {
-            if (card.pronoun == null) {
-                Text(stringResource(R.string.practice_field))
-            } else {
-                SpanishInPolish(R.string.practice_field_without, card.pronoun)
-            }
-        },
-        isError = blankAnswer,
-        inputTransformation = InputTransformation.maxLength(PracticeViewModel.MAX_ANSWER_LENGTH),
-        keyboardOptions = KeyboardOptions(
-            capitalization = KeyboardCapitalization.None,
-            autoCorrectEnabled = false,
-            imeAction = ImeAction.Done,
-            hintLocales = SpanishLocale,
-        ),
-        onKeyboardAction = { actions.check(card.key) },
-        lineLimits = TextFieldLineLimits.SingleLine,
-    )
+    WithoutSuggestions {
+        OutlinedTextField(
+            state = field,
+            modifier = Modifier
+                .fillMaxWidth()
+                .focusRequester(focus)
+                .semantics { if (blankAnswer) error(blankMessage) },
+            textStyle = MaterialTheme.typography.titleLarge.copy(localeList = SpanishLocale),
+            labelPosition = TextFieldLabelPosition.Above(),
+            label = {
+                if (card.pronoun == null) {
+                    Text(stringResource(R.string.practice_field))
+                } else {
+                    SpanishInPolish(R.string.practice_field_without, card.pronoun)
+                }
+            },
+            isError = blankAnswer,
+            inputTransformation = InputTransformation.maxLength(PracticeViewModel.MAX_ANSWER_LENGTH),
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.None,
+                autoCorrectEnabled = false,
+                imeAction = ImeAction.Done,
+                hintLocales = SpanishLocale,
+            ),
+            onKeyboardAction = { actions.check(card.key) },
+            lineLimits = TextFieldLineLimits.SingleLine,
+        )
+    }
     if (blankAnswer) {
         Text(
             text = blankMessage,
@@ -449,6 +517,45 @@ private fun ColumnScope.AnswerField(
     }
     if (card.title.verb.pronominal == true) {
         SpanishInPolish(R.string.practice_keep_reflexive, "me, te, se, nos, os")
+    }
+}
+
+/**
+ * Asks the keyboard not to suggest words, because *comí* offered for "comi" gives the accent away.
+ * Compose can only turn autocorrection off, and Gboard ignores the plain "no suggestions" flag. It does respect
+ * the type meant for a password shown openly, which changes neither the look of the field nor what is stored.
+ * Another keyboard may still ignore both.
+ */
+@Composable
+private fun WithoutSuggestions(content: @Composable () -> Unit) {
+    InterceptPlatformTextInput(
+        interceptor = { request, next ->
+            next.startInputMethod { info ->
+                request.createInputConnection(info).also {
+                    info.inputType = NO_SUGGESTIONS
+                }
+            }
+        },
+        content = content,
+    )
+}
+
+/**
+ * Scrolls [content] into view once the keyboard has opened, because a keyboard without suggestions has a row of
+ * digits and is taller. With enlarged text the screen may be too small for that, and then the field matters more.
+ */
+@Composable
+private fun AboveKeyboard(content: @Composable () -> Unit) {
+    val view = remember { BringIntoViewRequester() }
+    val density = LocalDensity.current
+    val keyboardHeight = WindowInsets.ime.getBottom(density)
+    Box(Modifier.bringIntoViewRequester(view)) { content() }
+    LaunchedEffect(keyboardHeight) {
+        if (keyboardHeight > 0 && density.fontScale <= STACKING_SCALE) {
+            // Every step of the opening animation starts this again, so only the last one gets through.
+            delay(KEYBOARD_SETTLED)
+            view.bringIntoView()
+        }
     }
 }
 
@@ -481,10 +588,13 @@ private fun FeedbackText(feedback: Feedback) {
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         when (feedback) {
-            is Feedback.Right -> if (feedback.helped) {
-                Verdict(R.string.result_helped, palette.help)
-            } else {
-                Verdict(R.string.result_right, palette.success)
+            is Feedback.Right -> {
+                if (feedback.helped) {
+                    Verdict(R.string.result_helped, palette.help)
+                } else {
+                    Verdict(R.string.result_right, palette.success)
+                }
+                feedback.typedVariant?.let { SpanishInPolish(R.string.result_typed, it) }
             }
             is Feedback.Accent -> {
                 Verdict(R.string.result_accent, palette.error)
@@ -524,24 +634,25 @@ private fun Verdict(text: Int, color: Color) {
     Text(stringResource(text), style = MaterialTheme.typography.titleLarge, color = color, textAlign = TextAlign.Center)
 }
 
+@Composable
+private fun SpanishInPolish(sentence: Int, vararg words: String) =
+    Text(spanishInPolish(sentence, *words), textAlign = TextAlign.Center)
+
 /** Puts Spanish words into a Polish sentence and marks them as Spanish. */
 @Composable
-private fun SpanishInPolish(sentence: Int, vararg words: String) {
+internal fun spanishInPolish(sentence: Int, vararg words: String): AnnotatedString {
     // Placeholders are first replaced by characters that no text contains, then by the words themselves.
     val template = stringResource(sentence, *Array(words.size) { Char(PLACEHOLDER + it).toString() })
-    Text(
-        text = buildAnnotatedString {
-            for (char in template) {
-                val word = words.getOrNull(char.code - PLACEHOLDER)
-                if (word == null) {
-                    append(char)
-                } else {
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold, localeList = SpanishLocale)) { append(word) }
-                }
+    return buildAnnotatedString {
+        for (char in template) {
+            val word = words.getOrNull(char.code - PLACEHOLDER)
+            if (word == null) {
+                append(char)
+            } else {
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold, localeList = SpanishLocale)) { append(word) }
             }
-        },
-        textAlign = TextAlign.Center,
-    )
+        }
+    }
 }
 
 /** Start of the Unicode private use area. */

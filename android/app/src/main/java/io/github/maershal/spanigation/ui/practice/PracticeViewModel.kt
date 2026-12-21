@@ -5,6 +5,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.text.TextRange
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.maershal.spanigation.domain.content.answerKey
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.AnswerCheck
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
@@ -264,7 +265,10 @@ class PracticeViewModel(
     /** Built from what is stored, so it looks the same after a restart. The grade itself is never recomputed. */
     private suspend fun feedback(question: SessionQuestion, attempt: Attempt, title: FormTitle): Feedback {
         val typed = question.draft.text.trim()
-        val grade = attempt.grade as? Grade.Miss ?: return Feedback.Right(attempt.helped)
+        val grade = attempt.grade as? Grade.Miss ?: return Feedback.Right(
+            helped = attempt.helped,
+            typedVariant = typed.takeIf { answerKey(it) != answerKey(question.answers.first()) },
+        )
         return when (grade.mistake) {
             Mistake.DONT_KNOW -> Feedback.DontKnow
             Mistake.ACCENT -> Feedback.Accent(

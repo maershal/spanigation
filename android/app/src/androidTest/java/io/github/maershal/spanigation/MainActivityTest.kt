@@ -45,6 +45,9 @@ class MainActivityTest {
 
     @Test
     fun chosenThemeIsKept() {
+        waitFor("Motyw")
+        composeRule.onNodeWithText("Ciemny").assertDoesNotExist()
+        tap("Motyw")
         choose("Ciemny")
         composeRule.activityRule.scenario.recreate()
         waitFor("Ciemny")
@@ -118,10 +121,14 @@ class MainActivityTest {
 
     private fun assertStartScreen() {
         val versionText = composeRule.activity.getString(R.string.home_version, BuildConfig.VERSION_NAME)
-        waitFor(versionText)
-        for (text in listOf("Dzisiaj", "Zestaw", "Wersja próbna", versionText)) {
+        for (text in listOf("Dzisiaj", "Zestaw", "Wersja próbna")) {
+            waitFor(text)
             composeRule.onNodeWithText(text).performScrollTo().assertIsDisplayed()
         }
+        composeRule.onNodeWithText(versionText).assertDoesNotExist()
+        tap("Wersja próbna")
+        waitFor(versionText)
+        composeRule.onNodeWithText(versionText).performScrollTo().assertIsDisplayed()
     }
 
     /** Settings and the library are read from disk, which the Compose test clock does not wait for. */

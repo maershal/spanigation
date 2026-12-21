@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -67,7 +68,7 @@ internal fun BookContent(book: PracticeStep.Book, state: PracticeState, actions:
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         TextButton(close, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.book_back_top)) }
-        ListenButton(book.page.verb.lemma, listen)
+        ListenButton(book.page.verb.lemma, book.page.verb.lemma, listen)
     }
     VerbHeading(book.page.verb, Modifier.focusRequester(focus).focusable())
     if (state.failed) FailureNotice(actions::retry)
@@ -107,7 +108,7 @@ private fun FormRow(
     onOpen: () -> Unit,
     listen: ((String) -> Unit)?,
 ) {
-    val openState = stringResource(if (isOpen) R.string.book_row_open else R.string.book_row_closed)
+    val openState = stringResource(if (isOpen) R.string.unfolded else R.string.folded)
     val view = remember { BringIntoViewRequester() }
     val helpColor = LocalPalette.current.help
     Column(Modifier.bringIntoViewRequester(view), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -136,7 +137,9 @@ private fun FormRow(
                 style = MaterialTheme.typography.bodyLarge,
             )
         }
-        if (isOpen) for (answer in row.answers) Explanation(answer, showAnswer = row.answers.size > 1, listen)
+        if (isOpen) for (answer in row.answers) {
+            Explanation(answer, row.slot, showAnswer = row.answers.size > 1, listen)
+        }
     }
     LaunchedEffect(isOpen) {
         if (isOpen) {
@@ -163,14 +166,21 @@ private fun PersonLabel(slot: FormSlot, isAsked: Boolean) {
             val description = stringResource(R.string.book_asked)
             Text("✓ ", Modifier.clearAndSetSemantics { contentDescription = description }, fontWeight = FontWeight.Bold)
         }
-        val pronouns = slot.category.pronouns(slot.person)
-        val weight = if (isAsked) FontWeight.Bold else FontWeight.Normal
-        when {
-            pronouns.isEmpty() -> Text(stringResource(R.string.book_no_person), fontWeight = weight)
-            // Short for nosotros, nosotras and for vosotros, vosotras.
-            pronouns.size == 2 -> Text(spanish("${pronouns.first()}/as"), fontWeight = weight)
-            else -> Text(spanish(pronouns.joinToString(" / ")), fontWeight = weight)
-        }
+        Text(
+            text = personName(slot)?.let(::spanish) ?: AnnotatedString(stringResource(R.string.book_no_person)),
+            fontWeight = if (isAsked) FontWeight.Bold else FontWeight.Normal,
+        )
+    }
+}
+
+/** Null for a form without a person. */
+private fun personName(slot: FormSlot): String? {
+    val pronouns = slot.category.pronouns(slot.person)
+    return when (pronouns.size) {
+        0 -> null
+        // Short for nosotros, nosotras and for vosotros, vosotras.
+        2 -> "${pronouns.first()}/as"
+        else -> pronouns.joinToString(" / ")
     }
 }
 
@@ -190,7 +200,7 @@ private fun withChangesMarked(answer: ExplainedAnswer, color: Color): AnnotatedS
 }
 
 @Composable
-private fun Explanation(answer: ExplainedAnswer, showAnswer: Boolean, listen: ((String) -> Unit)?) {
+private fun Explanation(answer: ExplainedAnswer, slot: FormSlot, showAnswer: Boolean, listen: ((String) -> Unit)?) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (showAnswer) Text(spanish(answer.answer), fontWeight = FontWeight.Bold)
         val build = answer.build
@@ -207,7 +217,8 @@ private fun Explanation(answer: ExplainedAnswer, showAnswer: Boolean, listen: ((
             }
             Text(build.rulePl)
         }
-        ListenButton(answer.answer, listen)
+        // The form alone would not do: one form often serves several persons.
+        ListenButton(answer.answer, listOfNotNull(answer.answer, personName(slot)).joinToString(), listen)
     }
 }
 
@@ -259,8 +270,8 @@ private fun Note(note: CategoryNote, listen: ((String) -> Unit)?) {
     val sections = listOf(
         R.string.note_meaning to note.meaningPl,
         R.string.note_cues to note.cuesPl,
-        R.string.note_pitfall to note.pitfallPl,
         R.string.note_contrast to note.contrastPl,
+        R.string.note_pitfall to note.pitfallPl,
     )
     for ((title, text) in sections) {
         NoteHeading(title)
@@ -277,7 +288,7 @@ private fun Note(note: CategoryNote, listen: ((String) -> Unit)?) {
             Text(example.pl, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(stringResource(R.string.note_why, example.whyPl))
         }
-        ListenButton(example.es, listen)
+        ListenButton(example.es, example.es, listen)
     }
 }
 
@@ -291,11 +302,19 @@ private fun NoteHeading(title: Int) {
     )
 }
 
-/** Absent when the phone has no suitable voice, which is when [listen] is null. */
+/**
+ * Absent when the phone has no suitable voice, which is when [listen] is null.
+ * A screen reader hears [name] as well, because the book has many of these buttons.
+ */
 @Composable
-private fun ListenButton(text: String, listen: ((String) -> Unit)?) {
+private fun ListenButton(text: String, name: String, listen: ((String) -> Unit)?) {
     if (listen == null) return
+    val label = spanishInPolish(R.string.listen_to, name)
     TextButton(onClick = { listen(text) }, modifier = Modifier.heightIn(min = 48.dp)) {
-        Text(stringResource(R.string.listen), textDecoration = TextDecoration.Underline)
+        Text(
+            text = stringResource(R.string.listen),
+            modifier = Modifier.clearAndSetSemantics { this.text = label },
+            textDecoration = TextDecoration.Underline,
+        )
     }
 }

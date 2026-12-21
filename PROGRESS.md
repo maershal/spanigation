@@ -4,8 +4,8 @@ Ostatnia aktualizacja: 2026-12-21. **Etapy 01–04 ukończone, etapy 05–07 got
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
-- Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki i wybór motywu.
-- Ekran „Ćwicz” prowadzi rundę do 10 kart: w myślach z oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Kończy ją podsumowanie.
+- Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji.
+- Ekran „Ćwicz” prowadzi rundę do 10 kart: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Kończy ją podsumowanie.
 - „Książka” na karcie pokazuje odmianę czasownika w danym czasie, budowę formy i notkę „O czasie”. Otwarta przed odpowiedzią liczy się jako pomoc, po odkryciu niczego nie zmienia.
 - „Posłuchaj” czyta głosem es-ES działającym offline. Bez takiego głosu przycisku nie ma.
 - Każda odpowiedź i wpisywany tekst są od razu w bazie, więc przerwana runda wraca w to samo miejsce.
@@ -14,16 +14,16 @@ Ostatnia aktualizacja: 2026-12-21. **Etapy 01–04 ukończone, etapy 05–07 got
 
 Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 
-## Uzgodnione, jeszcze niewdrożone
+## Zmiany W1–W6
 
-2026-12-21 właściciel zatwierdził zmiany wymagań W1–W6 po porównaniu wzorców Z01–Z05 ze zrzutami i nagraniem ([mapa](docs/04-Inspiracja-wyglad.md), [decyzje](DECISIONS.md) 52–60). Zmieniła się tylko dokumentacja. Żadnego testu aplikacji przy tym nie wykonano.
+2026-12-21 właściciel zatwierdził zmiany wymagań W1–W6 po porównaniu wzorców Z01–Z05 ze zrzutami i nagraniem ([mapa](docs/04-Inspiracja-wyglad.md), [decyzje](DECISIONS.md) 52–60). W1, W4 i zwijane sekcje z W2 są już w kodzie.
 
 | Zmiana | Wymagania | Kod | Odbiór właściciela |
 |---|---|---|---|
-| W1 · Karta | Uzgodnione | Działa wcześniejszy układ z osobnym przyciskiem | Nie |
-| W2 · Nawigacja | Uzgodnione | Dwa ekrany, bez paska; motyw i wersja rozwinięte | Nie |
+| W1 · Karta | Uzgodnione | Gotowe | Czeka |
+| W2 · Nawigacja | Uzgodnione | Zwijane sekcje gotowe; pasek i Ustawienia później | Czeka |
 | W3 · Kilka osób w książce | Uzgodnione; migracja czeka na osobną zgodę | Jeden otwarty wiersz | Nie |
-| W4 · O czasie | Uzgodnione | Cała notka działa; do zmiany kolejność i nazwy przycisków odsłuchu | Nie |
+| W4 · O czasie | Uzgodnione | Gotowe | Czeka |
 | W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
 | W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; są zapytania po bezokoliczniku i formie | Nie |
 
@@ -34,6 +34,25 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 - `SessionRepository`: `openBook` zapisuje pomoc i otwarcie jednym poleceniem SQL, dalej `showInBook` i `closeBook`. Otwarta strona jest w `session_occurrences.bookFormId`, więc schemat bazy się nie zmienił.
 - Książka to krok ekranu ćwiczeń (`PracticeStep.Book`), a nie osobny adres nawigacji.
 - `Speaker` (`domain/speech`) czyta tekst. `PracticeStep.Card.spoken` pilnuje, żeby przed odkryciem był to tylko bezokolicznik.
+
+## Sprawdzone przy poprawkach W1, W2 i W4
+
+Emulator API 37, wersja próbna, 2026-12-21.
+
+| Próba | Wynik |
+|---|---|
+| Stuknięcie brzegu karty; podwójne stuknięcie | Odkrywa bez oceny; pytanie i wysokość karty bez zmian |
+| Karta w drzewie dostępności | Jeden przycisk z kategorią, osobą i instrukcją, bez rozwiązania |
+| Wpis: identyczny, inny poprawny wariant (*fuese*), „comi” | Pierwszy bez powtórzenia, dwa pozostałe obok wzorca; „comi” bez wzmianki o akcencie |
+| Wpis „comi” w Gboard | Brak paska podpowiedzi; „Sprawdź” samo wsuwa się nad wyższą klawiaturę |
+| Motyw i szczegóły wersji | Zwinięte, „Wersja próbna” widoczna, wybór motywu zostaje |
+| Notka | Sens, wskazówki, kontrast, pułapka, 4 przykłady |
+| Przyciski „Posłuchaj” w książce (głos zastępczy w teście) | Każdy ma inną nazwę |
+| Oba motywy; 320 dp z tekstem 200% w ciemnym | Obejrzane na zrzutach |
+| Wszystkie testy razem | 101 lokalnych, 84 na emulatorze |
+| Lint, `INTERNET`, kompilacja release | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak uprawnienia, powodzenie |
+
+Przy tekście 200% bardzo długa forma może zająć dwa wiersze i wtedy karta rośnie po odkryciu.
 
 ## Sprawdzone w etapie 07
 

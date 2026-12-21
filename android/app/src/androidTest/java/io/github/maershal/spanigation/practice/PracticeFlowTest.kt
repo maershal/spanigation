@@ -1,11 +1,15 @@
 package io.github.maershal.spanigation.practice
 
+import android.text.InputType
+import android.view.inputmethod.EditorInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.InterceptPlatformTextInput
+import androidx.compose.ui.platform.PlatformTextInputMethodRequest
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -21,6 +25,7 @@ import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -182,6 +187,27 @@ class PracticeFlowTest {
     }
 
     @Test
+    fun wholeCardIsTheOnlyRevealButtonAndKeepsItsPlace() {
+        openRound()
+        waitFor(REVEAL)
+        // One button with everything a screen reader needs, and no solution.
+        val card = compose.onNode(hasText(REVEAL) and hasClickAction())
+        card.assert(hasText("yo")).assert(hasText("Indicativo · Pretérito perfecto simple (indefinido)"))
+        assertFalse(allTexts().any { "conseguí" in it })
+        val bottom = card.fetchSemanticsNode().boundsInRoot.bottom
+        val hintGap = top("Najpierw odpowiedz w myślach lub na głos.") - bottom
+        val person = top("yo", unmerged = true)
+
+        pause()
+        card.performTouchInput { click(Offset(width - 8f, height / 2f)) }
+        waitFor("Umiem")
+        waitUntilGone(REVEAL)
+        assertEquals(person, top("yo", unmerged = true), 0.5f)
+        assertEquals("The card has kept its height", bottom + hintGap, top("Czy Twoja odpowiedź była poprawna?"), 0.5f)
+        assertEquals(0, attempts())
+    }
+
+    @Test
     fun revealedCardSurvivesRestartUngraded() {
         openRound()
         tap(REVEAL)
@@ -256,6 +282,54 @@ class PracticeFlowTest {
         waitFor("Odpowiedzi wpisane")
         compose.onNodeWithText("Samoocena").assertDoesNotExist()
         waitFor("Powtórz błędy · 4 formy")
+    }
+
+    /** An identical answer is not repeated, another accepted one is shown next to the model answer. */
+    @Test
+    fun typedVariantIsShownAndIdenticalAnswerIsNot() {
+        runBlocking { db.import(GAPS_PACK) }
+        show(AnswerMethod.TYPED)
+        for (number in 1..4) {
+            waitFor("Karta $number z 4")
+            val question = question()
+            type(" ${question.answers.last().uppercase()} ")
+            tap("Sprawdź")
+            waitFor("Dobrze!")
+            val typed = allTexts().filter { it.startsWith("Twoja odpowiedź") }
+            if (question.item.id == "ser.subj.impf.1sg") {
+                assertEquals(listOf("Twoja odpowiedź: FUESE"), typed)
+                waitFor("fuera")
+            } else {
+                assertEquals(emptyList<String>(), typed)
+            }
+            tap(if (number == 4) "Podsumowanie" else "Dalej")
+        }
+    }
+
+    @Test
+    fun wrongAnswerIsShownNextToTheModelAnswer() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        type("comi")
+        tap("Sprawdź")
+        waitFor("Do powtórki")
+        waitFor("Twoja odpowiedź: comi")
+        waitFor("conseguí")
+        compose.onNodeWithText("Sprawdź akcent").assertDoesNotExist()
+    }
+
+    @Test
+    fun keyboardIsAskedNotToSuggestWords() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        compose.waitUntil(TIMEOUT) { keyboardRequest != null }
+        val info = EditorInfo()
+        compose.runOnUiThread { checkNotNull(keyboardRequest).createInputConnection(info) }
+        assertTrue(info.inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS != 0)
+        assertEquals(0, info.inputType and InputType.TYPE_TEXT_FLAG_AUTO_CORRECT)
+        assertEquals(
+            InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD, info.inputType and InputType.TYPE_MASK_VARIATION,
+        )
     }
 
     @Test
@@ -410,16 +484,34 @@ class PracticeFlowTest {
         waitUntilGone("Posłuchaj")
         tap("Książka")
         waitFor("Budowa formy")
-        compose.onNodeWithText("Posłuchaj").assertDoesNotExist()
+        compose.onNodeWithText("Posłuchaj", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun listeningButtonsInTheBookHaveDifferentNames() {
+        openRound()
+        tap("Książka")
+        waitFor("Posłuchaj: conseguí, yo")
+        openRow("consiguió")
+        waitFor("Posłuchaj: consiguió, él / ella / usted")
+        waitUntilGone("Posłuchaj: conseguí, yo")
+        val names = allTexts().filter { it.startsWith("Posłuchaj") }
+        assertEquals("The infinitive, the open form and four examples", 6, names.size)
+        assertEquals(names.size, names.toSet().size)
+        tap("Posłuchaj: consiguió, él / ella / usted")
+        tap("Posłuchaj: Ayer comí pizza.")
+        assertEquals(listOf("consiguió", "Ayer comí pizza."), speaker.heard)
     }
 
     @Test
     fun noteShowsEverySectionAndExample() {
         openRound()
         tap("Książka")
-        for (text in listOf("Sens", "Wskazówki", "Pułapka", "Kontrast", "Przykłady")) waitFor(text)
+        val sections = listOf("Sens", "Wskazówki", "Kontrast", "Pułapka", "Przykłady")
+        for (text in sections) waitFor(text)
         val note = checkNotNull(runBlocking { db.repository.note(VerbCategory.PRETERITE) })
         val texts = allTexts()
+        assertEquals(sections, texts.filter { it in sections })
         for (example in note.examples) {
             assertTrue(texts.containsAll(listOf(example.es, example.pl, "Dlaczego? ${example.whyPl}")))
         }
@@ -568,6 +660,7 @@ class PracticeFlowTest {
 
     // Harness
 
+    private var keyboardRequest: PlatformTextInputMethodRequest? = null
     private var isHome by mutableStateOf(false)
     private var forcedSize: DpSize? = null
     private var hasContent = false
@@ -600,7 +693,12 @@ class PracticeFlowTest {
             CompositionLocalProvider(LocalViewModelStoreOwner provides current) {
                 if (size == null) {
                     // The keyboard of the device opens after a random delay and moves buttons away from taps.
-                    InterceptPlatformTextInput({ _, _ -> awaitCancellation() }) { Screen() }
+                    InterceptPlatformTextInput(
+                        interceptor = { request, _ ->
+                            keyboardRequest = request
+                            awaitCancellation()
+                        },
+                    ) { Screen() }
                 } else {
                     DeviceConfigurationOverride(
                         DeviceConfigurationOverride.ForcedSize(size) then DeviceConfigurationOverride.FontScale(2f),
@@ -678,7 +776,8 @@ class PracticeFlowTest {
         compose.onNode(rowOf(answer)).performScrollTo().performClick()
     }
 
-    private fun top(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().positionInRoot.y
+    private fun top(text: String, unmerged: Boolean = false) =
+        compose.onNodeWithText(text, useUnmergedTree = unmerged).fetchSemanticsNode().positionInRoot.y
 
     private fun tapKey(key: String) {
         compose.onNodeWithText(key).performScrollTo().performClick()

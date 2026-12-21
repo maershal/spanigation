@@ -18,9 +18,9 @@ Zakres i warunki odbioru: [specyfikacja, rozdziały A i H](docs/01-Wymagania.md)
 
 ## Kolejność najbliższych zadań
 
-Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](DECISIONS.md) 52–60), jeszcze bez kodu.
+Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](DECISIONS.md) 52–60). Stan kodu: [PROGRESS](PROGRESS.md).
 
-1. **Przed odbiorem M1:** poprawki W1, W4 i zwinięte sekcje z W2. W3 po osobnej zgodzie na migrację bazy.
+1. **Przed odbiorem M1:** poprawki W1, W4 i zwinięte sekcje z W2 są w kodzie. W3 po osobnej zgodzie na migrację bazy.
 2. **Odbiór etapów 05–07** przez właściciela na telefonie.
 3. **Import** (etap 08).
 4. **Lista czasowników i tabele czasów** (W6 bez wyłączeń, W5). Z drugą działającą sekcją pojawia się dolny pasek (W2).
