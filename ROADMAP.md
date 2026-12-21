@@ -15,3 +15,14 @@ Zakres i warunki odbioru: [specyfikacja, rozdziały A i H](docs/01-Wymagania.md)
 | M2 | 08–13 · Import, quizy, biblioteka, postępy, kopie, wydanie | Brak promptów |
 | M3 | 14 · Rozbudowa słownika | Brak promptu |
 | M4 | 15 · Opcjonalny agent | Brak promptu |
+
+## Kolejność najbliższych zadań
+
+Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](DECISIONS.md) 52–60), jeszcze bez kodu.
+
+1. **Przed odbiorem M1:** poprawki W1, W4 i zwinięte sekcje z W2. W3 po osobnej zgodzie na migrację bazy.
+2. **Odbiór etapów 05–07** przez właściciela na telefonie.
+3. **Import** (etap 08).
+4. **Lista czasowników i tabele czasów** (W6 bez wyłączeń, W5). Z drugą działającą sekcją pojawia się dolny pasek (W2).
+5. **Wyłączenia z ćwiczeń** (reszta W6), po kolejnej migracji.
+6. **Quizy** (etap 09).

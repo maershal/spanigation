@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-20. **Etapy 01–04 ukończone, etapy 05–07 gotowe do odbioru, etap 08 nierozpoczęty.**
+Ostatnia aktualizacja: 2026-12-21. **Etapy 01–04 ukończone, etapy 05–07 gotowe do odbioru, etap 08 nierozpoczęty.**
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -13,6 +13,19 @@ Ostatnia aktualizacja: 2026-12-20. **Etapy 01–04 ukończone, etapy 05–07 got
 - Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 10 pytań, zapisać ją i wznowić.
 
 Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
+
+## Uzgodnione, jeszcze niewdrożone
+
+2026-12-21 właściciel zatwierdził zmiany wymagań W1–W6 po porównaniu wzorców Z01–Z05 ze zrzutami i nagraniem ([mapa](docs/04-Inspiracja-wyglad.md), [decyzje](DECISIONS.md) 52–60). Zmieniła się tylko dokumentacja. Żadnego testu aplikacji przy tym nie wykonano.
+
+| Zmiana | Wymagania | Kod | Odbiór właściciela |
+|---|---|---|---|
+| W1 · Karta | Uzgodnione | Działa wcześniejszy układ z osobnym przyciskiem | Nie |
+| W2 · Nawigacja | Uzgodnione | Dwa ekrany, bez paska; motyw i wersja rozwinięte | Nie |
+| W3 · Kilka osób w książce | Uzgodnione; migracja czeka na osobną zgodę | Jeden otwarty wiersz | Nie |
+| W4 · O czasie | Uzgodnione | Cała notka działa; do zmiany kolejność i nazwy przycisków odsłuchu | Nie |
+| W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
+| W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; są zapytania po bezokoliczniku i formie | Nie |
 
 ## Kontrakt dla etapu 08
 

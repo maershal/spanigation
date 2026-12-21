@@ -53,6 +53,15 @@
 | 49 | 2026-12-20 | Każdy blok ma podpis: stałe, zamień, usuń, dodaj; spacja w bloku to ␣ | Kolor nie może być jedyną informacją, a spacja w *habéis vuelto* byłaby niewidoczna |
 | 50 | 2026-12-20 | Po powrocie z książki fokus ma przycisk „Książka”, a nie pole | Wymaganie z rozdziału C; wpis i kursor czekają w polu |
 | 51 | 2026-12-20 | Testy przepływu ćwiczeń wyłączają systemową klawiaturę, poza próbą małego ekranu | Klawiatura pojawiała się z losowym opóźnieniem i przesuwała przyciski pod stuknięciem testu; tekst wpisują same testy |
+| 52 | 2026-12-21 | W1: cała karta jest jedynym przyciskiem odkrycia, z instrukcją w środku i stałą wysokością | Decyzja właściciela po porównaniu z Z01; zastępuje osobny przycisk z makiety w C, reszta układu z decyzji 38 zostaje |
+| 53 | 2026-12-21 | W1: wpis widać obok wzorca, gdy się od niego różni, także jako inny poprawny wariant; plakietka zachowuje pełną nazwę czasu z rejestru | Decyzja właściciela; powtórzenie identycznego wpisu nic nie wnosi. Rozstrzyga otwartą sprawę nazwy na plakietce |
+| 54 | 2026-12-21 | W2: cztery sekcje docelowo, pasek dopiero od dwóch działających; Ustawienia z Dzisiaj, a do ich powstania motyw zwinięty na Dzisiaj | Decyzja właściciela; bez pustych zakładek i „Kup Pro”. Doprecyzowuje 24; cel dzienny i historia odłożone |
+| 55 | 2026-12-21 | W3: w książce można rozwinąć kilka osób naraz, a ich zbiór przetrwa zakończenie procesu | Decyzja właściciela po porównaniu z Z02; zastępuje jeden otwarty wiersz. Próba jednego ekranu z decyzji 39 trwa |
+| 56 | 2026-12-21 | W3 wymaga pierwszej migracji bazy, z wersji 1 do 2, a wyłączenia dostaną następną | Kolumna `bookFormId` mieści jedną osobę i nie odróżnia „wszystkie zwinięte” od „zamknięta”. Zmienia tylko kolejność migracji z planu do decyzji 41. **Kod migracji wymaga osobnej zgody właściciela** |
+| 57 | 2026-12-21 | W4: notka w kolejności sens, wskazówki, kontrast, pułapka, wszystkie przykłady; wyróżnione jest całe zdanie hiszpańskie | Decyzja właściciela; paczka v1 nie wskazuje formy w zdaniu, precyzyjne wyróżnienie to osobna zmiana danych |
+| 58 | 2026-12-21 | W4: przy pomyłce formy podajemy osobę i czas, bez polskiego znaczenia tej formy | Decyzja właściciela; danych o znaczeniach form nie ma, a tłumaczeń nie zgadujemy. Zastępuje przykład „mówię / mówił” w C i D |
+| 59 | 2026-12-21 | W5: wszystkie czasy hasła w zakładkach Oznajmujący, Łączący, Inne; „?” tylko przy notce, link z książki od dwóch kategorii | Decyzja właściciela po porównaniu z Z04; nazwy i osoby z rejestru, bez martwych ikon i pustych tabel |
+| 60 | 2026-12-21 | W6: lista A–Z z filtrami Wszystkie, Włączone, Wyłączone; wyłączenie działa od następnej rundy, a formy mają osobną drogę powrotu | Decyzja właściciela po porównaniu z Z05; doprecyzowuje 41. Zero form to „Brak danych”, nie wyłączenie |
 
 ## Biblioteki dodane w etapie 03
 
