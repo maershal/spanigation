@@ -66,8 +66,11 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
+import io.github.maershal.spanigation.data.library.RoomChangeHistory
+import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
@@ -81,8 +84,10 @@ import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionQuestion
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
+import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.library.UndoResult
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
@@ -109,6 +114,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
@@ -1215,6 +1221,74 @@ class PracticeFlowTest {
             tap("Umiem")
         }
         assertEquals(4, seen.size)
+    }
+
+    /** Approved in the app, so unlike [TestDatabase.import] it can be undone. */
+    private fun approveGaps() = runBlocking {
+        val imports = RoomPackImport(db.database, db.repository, JsonContentPackReader(), time)
+        val pack = TestDatabase.accepted(imports.check(GAPS_PACK))
+        assertEquals(ApprovalResult.Approved(10, 0), imports.approve(imports.save(pack).id, pack, emptyMap()))
+    }
+
+    private fun undoGaps() = runBlocking {
+        val history = RoomChangeHistory(db.database, time)
+        val preview = checkNotNull(history.preview(history.undoable.first().single().batchId))
+        assertTrue(history.undo(preview) is UndoResult.Undone)
+    }
+
+    @Test
+    fun checkedCardAndItsBookOutliveTheirWithdrawnForm() {
+        approveGaps()
+        show(AnswerMethod.TYPED)
+        waitFor("Karta 1 z 4")
+        val answer = question().answers.first()
+        type("zzzz")
+        tap("Sprawdź")
+        waitFor("Do powtórki")
+        tap("Książka")
+        waitFor("Wróć do karty")
+        undoGaps()
+        restart()
+
+        waitFor("Wróć do karty")
+        assertTrue("Nothing is made up about withdrawn forms", "Brak danych" in allTexts())
+        assertFalse(allTexts().any { answer in it })
+        tap("Wróć do karty")
+        waitFor("Do powtórki")
+        waitFor("Twój wpis: zzzz")
+        waitFor(answer)
+        tap("Dalej")
+        waitFor("Koniec sesji")
+        waitFor("Pominięte bez oceny")
+        assertEquals(1, attempts())
+        assertEquals(3, db.long("SELECT COUNT(*) FROM session_occurrences WHERE phase = 'SKIPPED'"))
+    }
+
+    @Test
+    fun openBookOfAWithdrawnUnansweredCardIsLeftWithoutAGrade() {
+        approveGaps()
+        show(AnswerMethod.IN_MIND)
+        tap("Książka")
+        waitFor("Wróć do karty")
+        undoGaps()
+        restart()
+        waitFor("Koniec sesji")
+        waitFor("Jeszcze bez odpowiedzi")
+        compose.onNodeWithText("Wróć do karty").assertDoesNotExist()
+        assertEquals(0, attempts())
+        assertEquals(0, db.long("SELECT COUNT(*) FROM review_states"))
+    }
+
+    @Test
+    fun undoingIsOfferedOnlyWhenThereIsAChange() {
+        runBlocking { db.loadStarterDeck() }
+        showHome()
+        waitFor("Importuj paczkę")
+        compose.onNodeWithText("Cofnij zmianę treści").assertDoesNotExist()
+        approveGaps()
+        waitFor("Cofnij zmianę treści")
+        undoGaps()
+        waitUntilGone("Cofnij zmianę treści")
     }
 
     @Test

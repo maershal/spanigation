@@ -122,7 +122,7 @@ class RoomPackImport(
                 draftId = draftId,
                 createdAt = clock.millis(),
             )
-            ApprovedImportWriter(database).write(batch, plan, decisions.filterKeys(comparison.conflicts.toSet()::contains))
+            PlanWriter(database).approve(batch, plan, decisions.filterKeys(comparison.conflicts.toSet()::contains))
             approved(checkNotNull(dao.approvedAs(draftId)))
         }
     }

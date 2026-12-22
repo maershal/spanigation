@@ -26,7 +26,11 @@ interface LibraryDao {
                     EXISTS(SELECT 1 FROM notes WHERE batchId = b.id AND active) OR
                     EXISTS(SELECT 1 FROM exercises WHERE batchId = b.id AND active)
                 )
-            ) AS hasExamples
+            ) AS hasExamples,
+            EXISTS(
+                SELECT 1 FROM changes c JOIN import_batches b ON b.id = c.batchId
+                WHERE b.revertedAt IS NULL AND c.recordType <> '${ChangeEntity.DECISION}'
+            ) AS canUndo
         """,
     )
     fun summary(): Flow<SummaryRow>
@@ -148,6 +152,7 @@ data class SummaryRow(
     val notes: Int,
     val exercises: Int,
     val hasExamples: Boolean,
+    val canUndo: Boolean,
 )
 
 data class FormMatchRow(

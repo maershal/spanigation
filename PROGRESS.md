@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c) oraz zatwierdzanie (08a). Cofania paczek nie ma.
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a) oraz cofanie ostatniej zmiany (08b).
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -13,8 +13,9 @@ Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 10 pytań, zapisać ją i wznowić.
 - „Importuj paczkę” na karcie Biblioteka przyjmuje JSON ze schowka lub z pliku i pokazuje różnice albo usterki. Poprawną paczkę można zapisać jako szkic, wznowić po restarcie i odrzucić. Szkic nie zmienia biblioteki ani nauki.
 - Szkic można zatwierdzić na końcu podglądu, po decyzji przy każdym konflikcie i potwierdzeniu. Nowe karty odmiany wchodzą wtedy do nauki; zdania poczekają na quizy.
+- „Cofnij zmianę treści” na karcie Biblioteka pojawia się, gdy jest co cofnąć. Pokazuje skutki i po potwierdzeniu cofa tylko najnowszą zmianę. Przy starszej podaje, co ją blokuje i w jakiej kolejności cofać. Oceny, terminy i dziennik zmian zostają.
 
-Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani cofania paczek.
+Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani ręcznego poprawiania wpisów.
 
 ## Zmiany W1–W6
 
@@ -45,6 +46,26 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy cofaniu (08b)
+
+Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu, 2026-12-22. Baza zostaje w wersji 2, pliki schematów bez zmian. Wszystkie próby to testy automatyczne.
+
+| Próba | Wynik |
+|---|---|
+| Talia → Madryt → Walencja → ocena luki Walencji → cofnięcie i ponowne otwarcie bazy | 15/79/18 → 15/79/10; te same ID zdań, próby, terminy i dziennik |
+| Ponowne dodanie tych samych ID i drugie cofnięcie | Historia nauki wraca do tych samych wpisów, numery wersji tylko rosną |
+| Madryt przed Walencją | Zablokowany, z listą 6 zdań i kolejnością |
+| Późniejsza ręczna korekta (wpisana przez test), z dziennikiem i bez | Blokuje starszą zmianę; bez dziennika zostaje nietknięta |
+| Wielokrotne stuknięcie i ponowienie po restarcie | Cofnięta jedna partia |
+| Awaria w połowie i zmiana biblioteki pod podglądem | Baza jak przed próbą |
+| Powrót dawnego klucza, poprawka tłumaczenia | Pytanie pominięte bez oceny, zgoda na ukrywanie wskazówek znika; samo tłumaczenie nie rusza planu |
+| Oceniona i nieoceniona karta z otwartą książką, po cofnięciu i restarcie | „Brak danych” i zachowana ocena; nieoceniona pominięta bez kary |
+| 320 dp z tekstem 200%, ciemny motyw | Podgląd i potwierdzenie osiągalne |
+| Wszystkie testy razem | 164 lokalne. Pełny przebieg na emulatorze: 176 z 178, 1 pominięty (prawdziwy głos), 1 nieudany: `UndoFlowTest` na końcu zamykał przyciskiem „Wstecz” własną aktywność. Test poprawiony, cała klasa przechodzi, 6 z 6; pełnego przebiegu nie powtarzano |
+| Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak |
+
+Nie sprawdzano telefonu, TalkBacka, wyglądu ekranu okiem ani kompilacji release.
 
 ## Sprawdzone przy zatwierdzaniu (08a)
 
@@ -257,7 +278,8 @@ Stan „przed” w czterech pierwszych wierszach pochodzi z poleceń SQL starego
 
 ## Kontrakt dla cofania i quizów
 
-- `PackImport.approve` to jedyna droga ze szkicu do biblioteki. W jednej transakcji rozpoznaje ponowienie, liczy porównanie od nowa, sprawdza cały wynik (`PackResolver`) i zapisuje go (`ApprovedImportWriter`).
+- `PackImport.approve` to jedyna droga ze szkicu do biblioteki. W jednej transakcji rozpoznaje ponowienie, liczy porównanie od nowa, sprawdza cały wynik (`PackResolver`) i zapisuje go (`PlanWriter`).
+- `ChangeHistory` to jedyna droga cofania. `undo` przyjmuje obejrzany podgląd, w transakcji liczy go od nowa i przy każdej różnicy niczego nie zapisuje. Ręczna korekta (etapy 10–11) ma zapisywać partię z wpisami `changes`, inaczej nie da się jej cofnąć i zablokuje cofnięcie wcześniejszej zmiany.
 - `changes`: `recordType` to nazwa `RecordType`, a `before` i `after` mają format z `recordSnapshot`, z numerem wersji, aktywnością i partią. Wiersze `DECISION` to wybory użytkownika, nie zmiany.
 - Edycja ręczna ma tworzyć partię `MANUAL`; po niej import pyta o zgodę na zastąpienie wpisu.
 

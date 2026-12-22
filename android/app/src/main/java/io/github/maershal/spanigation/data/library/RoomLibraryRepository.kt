@@ -32,7 +32,7 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
     private val dao = database.libraryDao()
 
     override val summary: Flow<LibrarySummary> = dao.summary().map {
-        LibrarySummary(it.verbs, it.forms, it.builds, it.notes, it.exercises, it.hasExamples)
+        LibrarySummary(it.verbs, it.forms, it.builds, it.notes, it.exercises, it.hasExamples, it.canUndo)
     }
 
     override suspend fun verbs(prefix: String, page: Page): List<Verb> {
@@ -134,15 +134,12 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
     }
 
     override suspend fun excerptFor(parsed: ParsedPack, draftBase: Long): LibraryExcerpt = database.withTransaction {
-        ExcerptReader(database.excerptDao(), MAX_VARIABLES, draftBase)
+        ExcerptReader(database.excerptDao(), draftBase)
             .read(parsed.content, knownContent(PackValidator.missingFrom(parsed)))
     }
 
     private companion object {
         /** Sorts after every letter, so `key..key + RANGE_END` covers all texts starting with `key`. */
         const val RANGE_END = "\uFFFF"
-
-        /** SQLite in Android 8 accepts at most 999 bound values. */
-        const val MAX_VARIABLES = 900
     }
 }

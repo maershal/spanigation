@@ -25,8 +25,19 @@ data class RecordSource(val batchId: Long, val titlePl: String, val source: Stri
 /** Whether accepting [proposed] would change nothing. */
 fun <T> StoredRecord<T>.holds(proposed: T): Boolean = isActive && value == proposed
 
+/** Only the content in use. */
+internal fun <K, T> Map<K, StoredRecord<T>>.active(): Map<K, T> =
+    filterValues { it.isActive }.mapValues { it.value.value }
+
 data class BuildKey(val formId: String, val answer: String) {
-    val text get() = "$formId · $answer"
+    val text get() = "$formId$SEPARATOR$answer"
+
+    companion object {
+        /** The change log keeps keys written this way, so it must never change. No form ID contains a space. */
+        private const val SEPARATOR = " · "
+
+        fun parse(text: String) = BuildKey(text.substringBefore(SEPARATOR), text.substringAfter(SEPARATOR))
+    }
 }
 
 /**
@@ -122,6 +133,9 @@ data class ComparedRecord<out T>(
 
 /** [sentences] are complete: the gap is filled with every accepted answer, starting with the target form. */
 data class FilledExercise(val exercise: Exercise, val sentences: List<String>)
+
+internal fun Exercise.sentences(formOf: (String) -> VerbForm?): List<String> =
+    formIds.mapNotNull(formOf).flatMap { it.answers }.distinct().map { sentenceEs.replace(Exercise.GAP, it) }
 
 /** Other records that the proposal would touch, whether they come from the library or from the pack itself. */
 data class Affected(

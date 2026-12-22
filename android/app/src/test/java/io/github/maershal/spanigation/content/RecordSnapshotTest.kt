@@ -1,6 +1,10 @@
 package io.github.maershal.spanigation.content
 
+import io.github.maershal.spanigation.data.content.readSnapshot
 import io.github.maershal.spanigation.data.content.recordSnapshot
+import io.github.maershal.spanigation.domain.library.RecordSource
+import io.github.maershal.spanigation.domain.library.RecordType
+import io.github.maershal.spanigation.domain.library.StoredRecord
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
@@ -21,6 +25,25 @@ class RecordSnapshotTest {
                 "builds" to pack.builds, "notApplicable" to pack.notApplicable,
             ).mapValues { (_, records) -> kotlinx.serialization.json.JsonArray(records.map(::record)) }
             assertEquals(pack, parsed(JsonObject(fields).toString()).content)
+        }
+    }
+
+    @Test
+    fun everyRecordIsReadBackWithItsState() {
+        val source = RecordSource(7, "test", "test", isManual = false)
+        for (text in listOf(Packs.complete, Packs.starter, Packs.madrid, Packs.valencia)) {
+            val pack = parsed(text).content
+            val records = mapOf(
+                RecordType.VERB to pack.verbs, RecordType.FORM to pack.forms, RecordType.EXERCISE to pack.exercises,
+                RecordType.NOTE to pack.notes, RecordType.BUILD to pack.builds, RecordType.NOT_APPLICABLE to pack.notApplicable,
+            )
+            for ((type, values) in records) for (value in values) {
+                val read = readSnapshot(type, recordSnapshot(value, 3, isActive = false, batchId = 7)) {
+                    assertEquals(7L, it)
+                    source
+                }
+                assertEquals(StoredRecord(value, isActive = false, revision = 3, source), read)
+            }
         }
     }
 
