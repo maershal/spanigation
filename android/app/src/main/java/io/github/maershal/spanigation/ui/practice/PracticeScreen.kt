@@ -34,7 +34,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.maxLength
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -84,6 +83,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.MAX_ANSWER_LENGTH
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
@@ -215,7 +215,7 @@ private fun ColumnScope.Question(
                 AnswerLine { Gap() }
                 RevealPrompt()
             }
-            is CardStage.Typing -> AnswerField(card, stage.field, state.blankAnswer, answerFocus, actions)
+            is CardStage.Typing -> AnswerField(card, stage.field, state.problem, state.problemCount, answerFocus, actions)
             is CardStage.Revealed -> {
                 AnswerLine { Solution(stage.answers, Modifier.focusRequester(answerFocus)) }
                 // Keeps the place of the prompt, so that the card does not change its height.
@@ -239,7 +239,7 @@ private fun ColumnScope.Question(
         }
         is CardStage.Typing -> {
             SpanishKeys(actions::insert)
-            AboveKeyboard {
+            AboveKeyboard(state.problemCount) {
                 MainButton(stringResource(R.string.practice_check), onClick = { actions.check(card.key) })
             }
             TextButton(
@@ -540,18 +540,25 @@ private fun RateButton(
 private fun ColumnScope.AnswerField(
     card: PracticeStep.Card,
     field: TextFieldState,
-    blankAnswer: Boolean,
+    problem: TypingProblem?,
+    problemCount: Int,
     focus: FocusRequester,
     actions: PracticeActions,
 ) {
-    val blankMessage = stringResource(R.string.practice_blank)
+    val message = when (problem) {
+        null -> null
+        TypingProblem.BLANK -> stringResource(R.string.practice_blank)
+        TypingProblem.TOO_LONG -> stringResource(R.string.practice_too_long, MAX_ANSWER_LENGTH)
+    }
+    // Covers the keyboard and pasting; the Spanish keys follow the same limit in the view model.
+    val limit = remember(actions) { InputTransformation { if (!keepWithinLimit()) actions.refuseTooLong() } }
     WithoutSuggestions {
         OutlinedTextField(
             state = field,
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(focus)
-                .semantics { if (blankAnswer) error(blankMessage) },
+                .semantics { if (message != null) error(message) },
             textStyle = MaterialTheme.typography.titleLarge.copy(localeList = SpanishLocale),
             labelPosition = TextFieldLabelPosition.Above(),
             label = {
@@ -561,8 +568,8 @@ private fun ColumnScope.AnswerField(
                     SpanishInPolish(R.string.practice_field_without, card.pronoun)
                 }
             },
-            isError = blankAnswer,
-            inputTransformation = InputTransformation.maxLength(PracticeViewModel.MAX_ANSWER_LENGTH),
+            isError = message != null,
+            inputTransformation = limit,
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.None,
                 autoCorrectEnabled = false,
@@ -573,12 +580,19 @@ private fun ColumnScope.AnswerField(
             lineLimits = TextFieldLineLimits.SingleLine,
         )
     }
-    if (blankAnswer) {
+    if (message != null) {
+        val view = remember { BringIntoViewRequester() }
+        val fontScale = LocalDensity.current.fontScale
         Text(
-            text = blankMessage,
+            text = message,
             color = MaterialTheme.colorScheme.error,
-            modifier = Modifier.align(Alignment.Start).semantics { liveRegion = LiveRegionMode.Polite },
+            modifier = Modifier
+                .align(Alignment.Start)
+                .bringIntoViewRequester(view)
+                .semantics { liveRegion = LiveRegionMode.Polite },
         )
+        // With ordinary text [AboveKeyboard] shows this together with "Sprawdź".
+        LaunchedEffect(problemCount) { if (fontScale > STACKING_SCALE) view.bringIntoView() }
     }
     if (card.title.verb.pronominal == true) {
         SpanishInPolish(R.string.practice_keep_reflexive, "me, te, se, nos, os")
@@ -607,15 +621,16 @@ private fun WithoutSuggestions(content: @Composable () -> Unit) {
 
 /**
  * Scrolls [content] into view once the keyboard has opened, because a keyboard without suggestions has a row of
- * digits and is taller. With enlarged text the screen may be too small for that, and then the field matters more.
+ * digits and is taller. A notice about a problem pushes it down, so every new [problemCount] scrolls again. With enlarged text
+ * the screen may be too small for that, and then the field matters more.
  */
 @Composable
-private fun AboveKeyboard(content: @Composable () -> Unit) {
+private fun AboveKeyboard(problemCount: Int, content: @Composable () -> Unit) {
     val view = remember { BringIntoViewRequester() }
     val density = LocalDensity.current
     val keyboardHeight = WindowInsets.ime.getBottom(density)
     Box(Modifier.bringIntoViewRequester(view)) { content() }
-    LaunchedEffect(keyboardHeight) {
+    LaunchedEffect(keyboardHeight, problemCount) {
         if (keyboardHeight > 0 && density.fontScale <= STACKING_SCALE) {
             // Every step of the opening animation starts this again, so only the last one gets through.
             delay(KEYBOARD_SETTLED)

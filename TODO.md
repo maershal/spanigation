@@ -36,6 +36,10 @@
 - [ ] Właściciel, na telefonie w trybie samolotowym: czy na karcie widać „Posłuchaj”; przed odkryciem słychać bezokolicznik, po odkryciu formę; w książce formę i zdanie z przykładu. Czy wymowa jest z Hiszpanii (*c* w *hiciste* jak angielskie *th* w *think*). Drugie stuknięcie i wyjście z aplikacji mają uciszać.
 - [ ] Gdy przycisku nie ma: telefon nie ma głosu es-ES bez sieci. Jego instalacja w ustawieniach systemu należy do właściciela.
 
+## Po limicie odpowiedzi (07b)
+- [ ] Na telefonie: wkleić do pola za długi tekst i sprawdzić, czy komunikat widać nad klawiaturą, a TalkBack go czyta.
+- [ ] Gdy komunikat o limicie już widać, TalkBack nie powtarza go przy kolejnym odrzuconym znaku.
+
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.
@@ -84,6 +88,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Prompt 08. Prompty 05–07 nie są zapisane w `docs/prompty/`; były tylko w rozmowie.
 
 ## Przed quizami (etap 09)
+- [ ] Pole luki ma użyć `fitsAnswer` i `keepWithinLimit` (decyzja 79), bez własnego limitu.
 - [ ] Zdanie nie mówi, którego zaimka dotyczy, np. *ellos* czy *ustedes*. Filtr samego *ustedes* pomija więc zdania w 3. osobie. Ustalić, jak to oznaczać.
 - [ ] Runda zamraża tylko odpowiedzi formy docelowej, czyli zakłada pytanie z podanym czasem. Przy ukrywaniu czasu dodać pozostałe dopuszczone formy.
 

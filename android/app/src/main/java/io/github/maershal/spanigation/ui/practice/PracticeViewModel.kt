@@ -123,14 +123,25 @@ class PracticeViewModel(
         command { reviews.grade(question, Answer.SelfAssessed(knewIt)) }
 
     override fun insert(char: Char) {
-        editor?.field?.edit {
+        val field = editor?.field ?: return
+        var fits = true
+        field.edit {
             val start = selection.min
-            if (length - selection.length < MAX_ANSWER_LENGTH) {
-                replace(start, selection.max, char.toString())
-                selection = TextRange(start + 1)
-            }
+            replace(start, selection.max, char.toString())
+            selection = TextRange(start + 1)
+            fits = keepWithinLimit()
         }
+        if (!fits) refuseTooLong()
     }
+
+    override fun refuseTooLong() {
+        // Keystrokes accepted just before must not clear the notice when they are noticed later.
+        keepTyped()
+        report(TypingProblem.TOO_LONG)
+    }
+
+    private fun report(problem: TypingProblem) =
+        mutableState.update { it.copy(problem = problem, problemCount = it.problemCount + 1) }
 
     override fun check(question: OccurrenceKey) {
         val field = editor?.takeIf { it.question == question }?.field ?: return
@@ -138,7 +149,7 @@ class PracticeViewModel(
             // Read when the command runs: after a failed save the text may have been corrected.
             val result = reviews.grade(question, Answer.Typed(field.text.toString()))
             if (result == GradingResult.Refused(RefusalReason.BLANK_ANSWER)) {
-                mutableState.update { it.copy(blankAnswer = true) }
+                report(TypingProblem.BLANK)
             }
         }
     }
@@ -194,7 +205,7 @@ class PracticeViewModel(
     private fun execute(action: suspend () -> Unit) {
         if (busy) return
         busy = true
-        mutableState.update { it.copy(blankAnswer = false) }
+        mutableState.update { it.copy(problem = null) }
         viewModelScope.launch {
             try {
                 // A grade given just before leaving the screen still has to be stored.
@@ -228,7 +239,7 @@ class PracticeViewModel(
         val text = editor.field.text.toString()
         val cursor = editor.field.selection.end
         if (text == editor.edited.text && cursor == editor.edited.cursor) return
-        if (text != editor.edited.text) mutableState.update { it.copy(blankAnswer = false) }
+        if (text != editor.edited.text) mutableState.update { it.copy(problem = null) }
         editor.edited = Draft(text, cursor, editor.edited.version + 1)
         drafts.edit(editor.question, editor.edited)
     }
@@ -348,10 +359,8 @@ class PracticeViewModel(
             .catch { emit(state) }
     }
 
-    companion object {
-        const val MAX_ANSWER_LENGTH = 60
-
+    private companion object {
         /** The same limit Android uses to tell a double tap from two taps. */
-        private val DOUBLE_TAP = 300.milliseconds
+        val DOUBLE_TAP = 300.milliseconds
     }
 }

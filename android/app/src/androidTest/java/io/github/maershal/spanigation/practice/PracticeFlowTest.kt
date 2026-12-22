@@ -1,5 +1,7 @@
 package io.github.maershal.spanigation.practice
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
 import androidx.compose.foundation.layout.WindowInsets
@@ -14,6 +16,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.PlatformTextInputMethodRequest
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -43,6 +46,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.test.performTextReplacement
@@ -558,6 +562,135 @@ class PracticeFlowTest {
         tapKey("á")
         waitForField("coñíásegu")
         assertEquals(0, attempts())
+    }
+
+    // The longest answers. The texts are made up and only their length matters.
+
+    /** Typed, pasted and sent with Enter or the button: every answer a pack may hold can be given. */
+    @Test
+    fun everyAnswerAPackMayHoldCanBeGiven() {
+        runBlocking { db.import(LONG_PACK) }
+        show(AnswerMethod.TYPED)
+        for (number in 1..4) {
+            waitFor("Karta $number z 4")
+            val answer = question().answers.first()
+            if (number % 2 == 0) paste(answer) else type(answer)
+            waitForField(answer)
+            compose.onNodeWithText(TOO_LONG).assertDoesNotExist()
+            pause()
+            if (number % 2 == 0) {
+                field().performImeAction()
+            } else {
+                compose.onNodeWithText("Sprawdź").performScrollTo().performTouchInput { doubleClick() }
+            }
+            waitFor("Dobrze!")
+            assertEquals("Graded once", number.toLong(), attempts())
+            tap(if (number == 4) "Podsumowanie" else "Dalej")
+            waitUntilGone("Dobrze!")
+            assertEquals("No text stays behind", 0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE draftText <> ''"))
+        }
+        waitFor("Samodzielnie poprawne: 4 z 4")
+    }
+
+    @Test
+    fun textOverTheLimitIsRefusedWholeWithANotice() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        val almost = "a".repeat(119)
+        type(almost)
+        tapKey("ñ")
+        waitForField(almost + "ñ")
+        compose.onNodeWithText(TOO_LONG).assertDoesNotExist()
+
+        // Every way in is refused, and the cursor stays where it was.
+        field().performTextInputSelection(TextRange(2))
+        val ways = listOf({ tapKey("á") }, { field().performTextInput("x") }, { paste("xyz") })
+        for (way in ways) {
+            way()
+            waitFor(TOO_LONG)
+            assertField(almost + "ñ", TextRange(2))
+            // A shorter text takes the notice away.
+            field().performTextInputSelection(TextRange(0, 2))
+            tapKey("é")
+            waitUntilGone(TOO_LONG)
+            assertField("é" + "a".repeat(117) + "ñ", TextRange(1))
+            type(almost + "ñ")
+            field().performTextInputSelection(TextRange(2))
+        }
+
+        // A selection makes room for exactly as much as it holds.
+        field().performTextInputSelection(TextRange(0, 3))
+        paste("wxyz")
+        waitFor(TOO_LONG)
+        assertField(almost + "ñ", TextRange(0, 3))
+        paste("xyz")
+        waitUntilGone(TOO_LONG)
+        assertField("xyz" + "a".repeat(116) + "ñ", TextRange(3))
+
+        // The notice does not stand in the way of an answer.
+        tapKey("á")
+        waitFor(TOO_LONG)
+        pause()
+        field().performImeAction()
+        waitFor("Do powtórki")
+        assertEquals(1, attempts())
+        compose.onNodeWithText(TOO_LONG).assertDoesNotExist()
+    }
+
+    @Test
+    fun lengthIsCountedInCharactersAndNotInUnits() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        for (letter in listOf("😀", "e\u0301")) {
+            type(letter.repeat(120))
+            waitForField(letter.repeat(120))
+            compose.onNodeWithText(TOO_LONG).assertDoesNotExist()
+            field().performTextInput(letter)
+            waitFor(TOO_LONG)
+            assertField(letter.repeat(120), TextRange(240))
+            type("")
+            waitUntilGone(TOO_LONG)
+        }
+        // An accent added to the last letter does not make the text longer.
+        type("e".repeat(120))
+        field().performTextInput("\u0301")
+        waitForField("e".repeat(120) + "\u0301")
+        compose.onNodeWithText(TOO_LONG).assertDoesNotExist()
+    }
+
+    @Test
+    fun longDraftAndItsCursorSurviveRestartAndTheBook() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        val text = "😀".repeat(60) + "b".repeat(60)
+        type(text)
+        field().performTextInputSelection(TextRange(122))
+        restart()
+        waitForField(text)
+        assertField(text, TextRange(122))
+
+        tap("Książka")
+        waitFor("Budowa formy")
+        restart()
+        waitFor("Budowa formy")
+        tap("Wróć do karty")
+        waitForField(text)
+        assertField(text, TextRange(122))
+        tapKey("ñ")
+        waitFor(TOO_LONG)
+        assertField(text, TextRange(122))
+        assertEquals(0, attempts())
+
+        pause()
+        compose.onNodeWithText("Sprawdź").performScrollTo().performTouchInput { doubleClick() }
+        waitFor("Do powtórki")
+        assertEquals(text, question().draft.text)
+        assertEquals(1, attempts())
+        tap("Dalej")
+        waitFor("Karta 2 z 10")
+        assertField("", TextRange(0))
+        assertEquals(0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE draftText <> ''"))
+        assertEquals(1, attempts())
     }
 
     @Test
@@ -1243,6 +1376,49 @@ class PracticeFlowTest {
         }
     }
 
+    /** With the real keyboard open. Nothing is scrolled by the test before the notice is looked for. */
+    @Test
+    fun noticeIsVisibleOnSmallScreenWithLargeText() {
+        forcedSize = DpSize(320.dp, 560.dp)
+        refuseWithKeyboardOpen()
+        // The notice stays, but may be scrolled away before the next refusal.
+        compose.onNodeWithText("conseguir").performScrollTo()
+        assertFalse(isShownWhole(TOO_LONG))
+        field().performTextInput("m")
+        compose.waitUntil(TIMEOUT) { isShownWhole(TOO_LONG) }
+        compose.onNodeWithText("Sprawdź").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        tap("Sprawdź")
+        waitFor("Do powtórki")
+        assertEquals(1, attempts())
+    }
+
+    @Test
+    fun noticeAndCheckButtonAreVisibleTogetherOnOrdinaryScreen() {
+        forcedSize = DpSize(411.dp, 860.dp)
+        fontScale = 1f
+        refuseWithKeyboardOpen()
+        compose.waitUntil(TIMEOUT) { isShownWhole("Sprawdź") }
+        assertTrue(isShownWhole(TOO_LONG))
+    }
+
+    private fun refuseWithKeyboardOpen() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        waitForKeyboard()
+        val full = "m".repeat(120)
+        type(full)
+        field().performTextInput("m")
+        waitFor(TOO_LONG)
+        compose.waitUntil(TIMEOUT) { isShownWhole(TOO_LONG) }
+        assertField(full, TextRange(120))
+    }
+
+    /** Not cut off by the edge of the scrolled area, which ends above the keyboard. */
+    private fun isShownWhole(text: String): Boolean {
+        val node = compose.onNodeWithText(text).fetchSemanticsNode()
+        return node.boundsInRoot.height >= node.size.height - 1f
+    }
+
     @Test
     fun nonFiniteFormsHaveNoPronounAndVariantsAreShown() {
         runBlocking { db.import(MIXED_PACK) }
@@ -1414,6 +1590,21 @@ class PracticeFlowTest {
         compose.waitForIdle()
     }
 
+    private fun paste(text: String) {
+        compose.runOnUiThread {
+            db.context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("test", text))
+        }
+        field().performSemanticsAction(SemanticsActions.PasteText)
+        compose.waitForIdle()
+    }
+
+    private fun assertField(text: String, selection: TextRange) {
+        compose.waitForIdle()
+        val config = field().fetchSemanticsNode().config
+        assertEquals(text, config[SemanticsProperties.EditableText].text)
+        assertEquals(selection, config[SemanticsProperties.TextSelectionRange])
+    }
+
     private fun tap(text: String) {
         waitFor(text)
         // Wait for the layout to settle, or the tap could miss.
@@ -1495,6 +1686,7 @@ class PracticeFlowTest {
         const val TIMEOUT = 10_000L
         const val REVEAL = "Stuknij, aby pokazać odpowiedź"
         const val BLANK = "Wpisz formę albo wybierz „Nie wiem”."
+        const val TOO_LONG = "Tekst bez zmian. Limit: 120 znaków."
         const val HELPED = "Z pomocą książki · wróci do powtórki"
         const val RETRY = "Spróbuj ponownie"
         const val DRAFT_FAILED = "Nie udało się zapisać wpisanego tekstu. Nadal jest w polu, a ponowienie niczego nie ocenia."
@@ -1539,6 +1731,21 @@ private val CONSEGUIR_PACK = """
         {"id": "conseguir.pret.1pl", "verbId": "conseguir", "category": "ind.pret", "person": "1pl", "answers": ["conseguimos"]},
         {"id": "conseguir.pret.2pl", "verbId": "conseguir", "category": "ind.pret", "person": "2pl", "answers": ["conseguisteis"]},
         {"id": "conseguir.pret.3pl", "verbId": "conseguir", "category": "ind.pret", "person": "3pl", "answers": ["consiguieron"]}
+      ],
+      "exercises": []
+    }
+""".trimIndent()
+
+/** Made-up answers at the limits: 60, 61 and 120 characters, the last also as 240 units of UTF-16. */
+private val LONG_PACK = """
+    {
+      "schemaVersion": 1, "packId": "long-01", "titlePl": "Długie", "locale": "es-ES", "source": "test",
+      "verbs": [{"id": "x", "lemma": "x", "pl": "test"}],
+      "forms": [
+        {"id": "x.pret.1sg", "verbId": "x", "category": "ind.pret", "person": "1sg", "answers": ["${"a".repeat(60)}"]},
+        {"id": "x.pret.2sg", "verbId": "x", "category": "ind.pret", "person": "2sg", "answers": ["${"b".repeat(61)}"]},
+        {"id": "x.pret.3sg", "verbId": "x", "category": "ind.pret", "person": "3sg", "answers": ["${"ñ".repeat(120)}"]},
+        {"id": "x.pret.1pl", "verbId": "x", "category": "ind.pret", "person": "1pl", "answers": ["${"😀".repeat(120)}"]}
       ],
       "exercises": []
     }

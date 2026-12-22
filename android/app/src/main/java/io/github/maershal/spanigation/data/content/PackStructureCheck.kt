@@ -22,6 +22,7 @@ import io.github.maershal.spanigation.domain.content.IssueCode.WRONG_COUNT
 import io.github.maershal.spanigation.domain.content.IssueCode.WRONG_TYPE
 import io.github.maershal.spanigation.domain.content.IssueCollector
 import io.github.maershal.spanigation.domain.content.Level
+import io.github.maershal.spanigation.domain.content.MAX_ANSWER_LENGTH
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
@@ -230,7 +231,7 @@ internal class PackStructureCheck(private val root: JsonElement, private val iss
             report(EMPTY_TEXT, path, "Odpowiedź nie może być pusta.")
             return
         }
-        maxLength(answer, path, MAX_FRAGMENT)
+        maxLength(answer, path, MAX_ANSWER_LENGTH)
         val isClean = answer.split(' ').all { word ->
             word.isNotEmpty() && word.none { it == '_' || it.isPatternSpace() }
         }
