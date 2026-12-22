@@ -9,6 +9,8 @@ import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.PackReferences
+import io.github.maershal.spanigation.domain.content.PackValidator
+import io.github.maershal.spanigation.domain.content.ParsedPack
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.searchKey
@@ -18,6 +20,7 @@ import io.github.maershal.spanigation.domain.library.FormCandidate
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.FormMatch
 import io.github.maershal.spanigation.domain.library.FormTitle
+import io.github.maershal.spanigation.domain.library.LibraryExcerpt
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.Page
@@ -128,6 +131,11 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
             forms = references.formIds.chunked(MAX_VARIABLES)
                 .flatMap { dao.formsById(it) }.associate { it.form.id to it.toDomain() },
         )
+    }
+
+    override suspend fun excerptFor(parsed: ParsedPack): LibraryExcerpt = database.withTransaction {
+        ExcerptReader(database.excerptDao(), MAX_VARIABLES)
+            .read(parsed.content, knownContent(PackValidator.missingFrom(parsed)))
     }
 
     private companion object {

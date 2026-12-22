@@ -1,15 +1,25 @@
 package io.github.maershal.spanigation.db
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.domain.content.BuildBlock
+import io.github.maershal.spanigation.domain.content.IssueCode
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.PackReferences
+import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.AffectedExercise
 import io.github.maershal.spanigation.domain.library.BookRow
+import io.github.maershal.spanigation.domain.library.Conflict
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.PackComparer
+import io.github.maershal.spanigation.domain.library.PackComparison
 import io.github.maershal.spanigation.domain.library.Page
+import io.github.maershal.spanigation.domain.library.RecordCounts
+import io.github.maershal.spanigation.domain.library.RecordStatus
+import io.github.maershal.spanigation.domain.library.RecordType
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -159,4 +169,125 @@ class LibraryRepositoryTest {
         val summary = db.repository.summary.first()
         assertEquals(listOf(6, 8, 18), summary.run { listOf(verbs, forms, exercises) })
     }
+
+    // Comparing a pack with the library
+
+    private suspend fun compare(text: String): PackResult<PackComparison> {
+        val parsed = TestDatabase.accepted(JsonContentPackReader().read(text))
+        return PackComparer.compare(parsed, db.repository.excerptFor(parsed))
+    }
+
+    /** Fails if comparing has written anything, also after the file has been opened again. */
+    private suspend fun compared(text: String): PackComparison {
+        val before = db.dump()
+        val result = TestDatabase.accepted(compare(text))
+        assertTrue("Comparing must not change the library", before == db.dump())
+        db.reopen()
+        assertTrue("Comparing must not change the file", before == db.dump())
+        assertEquals("The same after a restart", result, TestDatabase.accepted(compare(text)))
+        return result
+    }
+
+    @Test
+    fun madridIsComparedWithTheStarterDeck() = runBlocking {
+        db.loadStarterDeck()
+        val result = compared(TestDatabase.sample("madryt-demo.json"))
+        assertEquals(RecordCounts(added = 3, identical = 3), result.counts(RecordType.VERB))
+        assertEquals(RecordCounts(added = 7, identical = 1), result.counts(RecordType.FORM))
+        assertEquals(RecordCounts(added = 10), result.counts(RecordType.EXERCISE))
+        assertEquals(1L, result.baseBatchId)
+        assertEquals(Regularity.IRREGULAR, result.verbs.single { it.key == "hacer" }.after.regularity)
+        assertEquals("hacer.pret.2pl", result.forms.single { it.status == RecordStatus.IDENTICAL }.key)
+    }
+
+    @Test
+    fun valenciaIsComparedOnlyOnceMadridIsStored() = runBlocking {
+        val valencia = TestDatabase.sample("walencja-01.json")
+        val empty = db.dump()
+        val refused = compare(valencia) as PackResult.Rejected
+        assertEquals(setOf(IssueCode.MISSING_REFERENCE), refused.issues.map { it.code }.toSet())
+        assertTrue(empty == db.dump())
+
+        db.import(TestDatabase.sample("madryt-demo.json"))
+        val result = compared(valencia)
+        assertEquals(RecordCounts(added = 8), result.counts(RecordType.EXERCISE))
+        assertTrue(result.exercises.all { it.after.sentences.isNotEmpty() && it.after.sentences.none { "___" in it } })
+        db.import(valencia)
+        assertEquals(RecordCounts(identical = 8), compared(valencia).counts(RecordType.EXERCISE))
+    }
+
+    @Test
+    fun everyKindOfStoredRecordIsRecognised() = runBlocking {
+        db.import(MIXED_PACK)
+        val same = compared(MIXED_PACK)
+        for (type in RecordType.entries) assertEquals(type.name, same.records(type).size, same.counts(type).identical)
+
+        // Fewer answers, one build and nothing else in the pack: the rest has to come from the library.
+        val changed = compared(
+            pack("""{"id": "ser.subj.impf.1sg", "verbId": "ser", "category": "subj.impf", "person": "1sg", "answers": ["fuese"]},
+                {"id": "ir.impf.1sg", "verbId": "ir", "category": "ind.impf", "person": "1sg", "answers": ["iba yo"]},
+                {"id": "oir.imp.aff.1pl", "verbId": "oir", "category": "imp.aff", "person": "1pl", "answers": ["oigamos"]}"""),
+        ).forms.associateBy { it.key }
+        val ser = changed.getValue("ser.subj.impf.1sg")
+        assertEquals(listOf(Conflict.AnswersChanged(listOf("fuera", "fuese"), listOf("fuese"))), ser.conflicts)
+        assertEquals(listOf("fuera"), ser.affected.builds.map { it.answer })
+        assertEquals(
+            listOf(
+                AffectedExercise(
+                    "mixed-01.01", listOf("Ayer fui a Toledo.", "Ayer iba a Toledo."),
+                    listOf("Ayer fui a Toledo.", "Ayer iba yo a Toledo."),
+                ),
+            ),
+            changed.getValue("ir.impf.1sg").affected.exercises,
+        )
+        assertEquals("Przykład", (changed.getValue("oir.imp.aff.1pl").conflicts.single() as Conflict.FormMeetsException).exception.reasonPl)
+
+        val exception = compared(
+            pack(notApplicable = """{"verbId": "ir", "category": "ind.pret", "person": "1sg", "reasonPl": "Test"}"""),
+        ).notApplicable.single()
+        assertEquals("ir.pret.1sg", (exception.conflicts.single() as Conflict.ExceptionMeetsForm).form.id)
+        assertEquals(listOf("Ayer iba a Toledo."), exception.affected.exercises.single().after)
+
+        val renamed = compared(pack(verbs = """{"id": "ser", "lemma": "serse", "pl": "być"}""")).verbs.single()
+        assertEquals(listOf("fuera", "fuese"), renamed.affected.builds.map { it.answer }.sorted())
+
+        val copy = compared(
+            pack(exercises = """{"id": "test-01.01", "level": "A2", "topic": "podróż", "formIds": ["ir.pret.1sg"],
+                "es": "Ayer ___ a Toledo.", "pl": "Test", "whyPl": "Test"}"""),
+        ).exercises.single()
+        assertEquals(listOf(Conflict.PossibleCopy(listOf("mixed-01.01"))), copy.conflicts)
+    }
+
+    @Test
+    fun withdrawnRecordsAreFoundByTheComparison() = runBlocking {
+        db.import(MIXED_PACK)
+        db.execute("UPDATE exercises SET active = 0")
+        db.execute("UPDATE not_applicable SET active = 0")
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'ser.pret.1sg'")
+        val result = compared(MIXED_PACK)
+        val restored = RecordType.entries.flatMap { result.records(it) }.filter { it.restores }
+        assertEquals(setOf("mixed-01.01", "oir.imp.aff.1pl", "ser.pret.1sg"), restored.map { it.key }.toSet())
+        assertTrue(restored.all { it.status == RecordStatus.CHANGED && it.before == it.after })
+    }
+
+    /** More records than SQLite in Android 8 can bind in one query. */
+    @Test
+    fun largePackIsComparedInChunks() = runBlocking {
+        val ids = (1..1000).map { "v$it" }
+        val large = pack(
+            verbs = ids.joinToString { """{"id": "$it", "lemma": "$it", "pl": "test"}""" },
+            forms = ids.joinToString { """{"id": "$it.pret.1sg", "verbId": "$it", "category": "ind.pret", "person": "1sg", "answers": ["$it"]}""" },
+        )
+        db.import(large)
+        val result = compared(large)
+        assertEquals(RecordCounts(identical = 1000), result.counts(RecordType.VERB))
+        assertEquals(RecordCounts(identical = 1000), result.counts(RecordType.FORM))
+        val changed = compared(large.replace("\"]}", " x\"]}"))
+        assertEquals(RecordCounts(conflicting = 1000), changed.counts(RecordType.FORM))
+    }
+
+    private fun pack(forms: String = "", verbs: String = "", exercises: String = "", notApplicable: String = "") = """
+        {"schemaVersion": 1, "packId": "test-01", "titlePl": "Test", "locale": "es-ES", "source": "test",
+         "verbs": [$verbs], "forms": [$forms], "exercises": [$exercises], "notApplicable": [$notApplicable]}
+    """.trimIndent()
 }

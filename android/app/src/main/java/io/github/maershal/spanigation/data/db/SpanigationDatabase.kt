@@ -45,6 +45,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 abstract class SpanigationDatabase : RoomDatabase() {
     abstract fun libraryDao(): LibraryDao
 
+    abstract fun excerptDao(): ExcerptDao
+
     abstract fun contentInsertDao(): ContentInsertDao
 
     abstract fun learningDao(): LearningDao

@@ -38,6 +38,7 @@
 - Sekcje notki „O czasie” są wyraźniej oddzielone.
 - „Posłuchaj” działa znowu po awarii silnika mowy, a po powrocie do aplikacji pojawia się dopiero po potwierdzeniu głosu es-ES. Na karcie czytnik ekranu mówi, co zostanie przeczytane.
 - Wpisywana odpowiedź może mieć do 120 znaków, tyle samo co w paczce. Dłuższy tekst nie jest ucinany: pole zostaje bez zmian, a aplikacja podaje limit.
+- Porównanie paczki z biblioteką: nowe, zmienione, identyczne i konfliktowe wpisy, wartości przed i po oraz zależne zdania i objaśnienia. Niczego nie zapisuje (jeszcze bez ekranu).
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

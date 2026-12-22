@@ -7,6 +7,7 @@ import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.PackReferences
+import io.github.maershal.spanigation.domain.content.ParsedPack
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.Verb
@@ -15,7 +16,7 @@ import io.github.maershal.spanigation.domain.content.VerbForm
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Reads active content only, except for [formTitles].
+ * Reads active content only, except for [formTitles] and [excerptFor].
  * Withdrawn entries stay stored for the sake of learning history.
  */
 interface LibraryRepository {
@@ -51,6 +52,9 @@ interface LibraryRepository {
 
     /** What the validator needs in order to check a pack that refers to existing content. */
     suspend fun knownContent(references: PackReferences): KnownContent
+
+    /** Everything needed to compare [parsed] with the library, withdrawn records included, read in one go. */
+    suspend fun excerptFor(parsed: ParsedPack): LibraryExcerpt
 }
 
 /** [hasExamples] means that some content is a trial sample whose language nobody has approved. */
