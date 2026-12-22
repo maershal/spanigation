@@ -1,7 +1,12 @@
 package io.github.maershal.spanigation.db
 
+import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
+import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.data.library.RoomChangeHistory
+import io.github.maershal.spanigation.data.library.RoomLibraryRepository
+import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.domain.content.BuildBlock
 import io.github.maershal.spanigation.domain.content.IssueCode
 import io.github.maershal.spanigation.domain.content.Level
@@ -11,6 +16,7 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.AffectedExercise
+import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.Conflict
 import io.github.maershal.spanigation.domain.library.FormFilter
@@ -20,8 +26,15 @@ import io.github.maershal.spanigation.domain.library.Page
 import io.github.maershal.spanigation.domain.library.RecordCounts
 import io.github.maershal.spanigation.domain.library.RecordStatus
 import io.github.maershal.spanigation.domain.library.RecordType
+import io.github.maershal.spanigation.domain.library.VerbSearchPage
+import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -34,20 +47,138 @@ class LibraryRepositoryTest {
     @get:Rule
     val db = TestDatabase()
 
+    private suspend fun search(query: String = "", page: Page = Page()): VerbSearchPage =
+        db.repository.search(query, page).first()
+
+    private suspend fun found(query: String = "", page: Page = Page()): List<String> =
+        search(query, page).matches.map { it.verb.id }
+
+    /** Matching answers as `form ID: answers`. */
+    private suspend fun foundForms(query: String): List<String> = search(query).matches.flatMap { it.forms }
+        .map { "${it.slot.formId}: ${it.answers.joinToString()}" }
+
     @Test
-    fun verbsAreFoundWithoutAccentsAndLoadedInPages() = runBlocking {
-        db.import(MIXED_PACK)
-        assertEquals(listOf("ir", "levantarse", "oir", "ser"), db.repository.verbs().map { it.id })
-        assertEquals(listOf("oír"), db.repository.verbs("OI").map { it.lemma })
-        assertEquals(listOf("levantarse", "oir"), db.repository.verbs(page = Page(limit = 2, offset = 1)).map { it.id })
-        assertEquals(emptyList<Any>(), db.repository.verbs("%"))
+    fun infinitiveFormAndMeaningLeadToTheSameVerb() = runBlocking {
+        db.loadStarterDeck()
+        for (query in listOf("salir", "salió", "salio", "SALIÓ", "wychodzić", "wychodzic")) {
+            assertEquals(query, listOf("salir"), found(query))
+        }
+        assertEquals(listOf("salir.pret.3sg: salió"), foundForms("salio"))
+        assertEquals("A meaning matches no form", emptyList<String>(), foundForms("wychodzić"))
+        assertEquals("The second meaning", listOf("vivir"), found("żyć"))
+        assertEquals(listOf("vivir"), found("zyc"))
     }
 
     @Test
-    fun oneAnswerFindsFormsOfEveryVerb() = runBlocking {
+    fun oneAnswerFindsEveryVerbAndShowsMatchingFormsOnly() = runBlocking {
         db.import(MIXED_PACK)
-        assertEquals(listOf("ir" to "fui", "ser" to "fui"), db.repository.formsByAnswer("fui").map { it.lemma to it.answer })
-        assertEquals(listOf("os levantáis"), db.repository.formsByAnswer("os levantais").map { it.answer })
+        assertEquals(listOf("ir", "ser"), found("fui"))
+        assertEquals(listOf("ir.pret.1sg: fui", "ser.pret.1sg: fui"), foundForms("fui"))
+        assertEquals(listOf("ir.pret.1sg: fui", "ser.pret.1sg: fui", "ser.subj.impf.1sg: fuera, fuese"), foundForms("fu"))
+        assertEquals(listOf("ser.subj.impf.1sg: fuese"), foundForms("fues"))
+        assertEquals(listOf("levantarse.pres.2pl: os levantáis"), foundForms("os levantais"))
+        assertEquals("Polish ł", listOf("oir"), found("slysz"))
+    }
+
+    @Test
+    fun blankQueryListsEveryVerbWithoutForms() = runBlocking {
+        db.import(MIXED_PACK)
+        for (query in listOf("", "  ")) {
+            val all = search(query)
+            assertEquals(listOf("ir", "levantarse", "oir", "ser"), all.matches.map { it.verb.id })
+            assertEquals(4, all.total)
+            assertTrue(all.matches.all { it.forms.isEmpty() })
+        }
+    }
+
+    @Test
+    fun nothingFoundIsAnEmptyPage() = runBlocking {
+        assertEquals("Empty library", VerbSearchPage(0, emptyList()), search())
+        db.import(MIXED_PACK)
+        for (query in listOf("xyz", "%", "_", "'")) {
+            assertEquals(query, VerbSearchPage(0, emptyList()), search(query))
+        }
+    }
+
+    /** *sal* finds *salir* by its infinitive, by two forms and by its meaning, which must not use up the page. */
+    @Test
+    fun verbsAreMergedBeforeThePageIsCut() = runBlocking {
+        db.import(
+            pack(
+                verbs = """{"id": "salir", "lemma": "salir", "pl": "salutować, salwować"},
+                    {"id": "saltar", "lemma": "saltar", "pl": "skakać"}, {"id": "zz", "lemma": "zz", "pl": "salto"}""",
+                forms = """
+                    {"id": "salir.pret.1sg", "verbId": "salir", "category": "ind.pret", "person": "1sg", "answers": ["salí"]},
+                    {"id": "salir.pret.3sg", "verbId": "salir", "category": "ind.pret", "person": "3sg", "answers": ["salió"]}""",
+            ),
+        )
+        val pages = (0..3).map { search("sal", Page(limit = 1, offset = it)) }
+        assertEquals(listOf("salir", "saltar", "zz", null), pages.map { it.matches.singleOrNull()?.verb?.id })
+        assertTrue("The same total on every page", pages.all { it.total == 3 })
+        assertEquals(listOf("salí", "salió"), pages.first().matches.single().forms.flatMap { it.answers })
+        assertEquals(listOf("saltar", "zz"), found("sal", Page(limit = 2, offset = 1)))
+    }
+
+    /** The same open search all the time, the way a screen would keep it. */
+    @Test
+    fun openSearchFollowsImportUndoAndWithdrawal() = runBlocking {
+        db.loadStarterDeck()
+        val pages = Channel<List<String>>(Channel.UNLIMITED)
+        val open = launch(Dispatchers.Default) {
+            db.repository.search("wracać").collect { page -> pages.send(page.matches.map { it.verb.id }) }
+        }
+        suspend fun next() = withTimeout(10_000) { pages.receive() }
+        assertEquals(emptyList<String>(), next())
+
+        val imports = RoomPackImport(db.database, db.repository, JsonContentPackReader(), TestDatabase.clock)
+        val checked = TestDatabase.accepted(imports.check(TestDatabase.sample("madryt-demo.json")))
+        assertEquals(ApprovalResult.Approved(20, 0), imports.approve(imports.save(checked).id, checked, emptyMap()))
+        assertEquals(listOf("volver"), next())
+
+        val history = RoomChangeHistory(db.database, TestDatabase.clock)
+        history.undo(checkNotNull(history.preview(history.undoable.first().first().batchId)))
+        assertEquals(emptyList<String>(), next())
+
+        db.execute("UPDATE verbs SET active = 1 WHERE id = 'volver'")
+        db.database.invalidationTracker.refreshAsync()
+        assertEquals(listOf("volver"), next())
+        open.cancelAndJoin()
+    }
+
+    /** Synthetic data: it checks how much is read, not how fast. */
+    @Test
+    fun numberOfReadsDoesNotGrowWithTheLibrary() = runBlocking {
+        db.import(MIXED_PACK)
+        val small = readsOf("fu") to readsOf("")
+        val ids = (1..2000).map { "v${it.toString().padStart(4, '0')}" }
+        db.import(
+            pack(
+                verbs = ids.joinToString { """{"id": "$it", "lemma": "$it", "pl": "test, próba $it"}""" },
+                forms = ids.joinToString { """{"id": "$it.pret.1sg", "verbId": "$it", "category": "ind.pret", "person": "1sg", "answers": ["fu$it"]}""" },
+            ),
+        )
+        assertEquals(2004, search().total)
+        assertEquals(ids.subList(1000, 1050), found("proba", Page(limit = 50, offset = 1000)))
+        assertEquals("ir, ser and 2000 synthetic verbs", 2002, search("fu").total)
+        assertEquals("One query for keys, one for verbs, one for forms", 3 to 2, small)
+        assertEquals(small, readsOf("fu") to readsOf(""))
+    }
+
+    /** Number of queries that read the content during one search. */
+    private suspend fun readsOf(query: String): Int {
+        val reads = AtomicInteger()
+        val watched = Room.databaseBuilder(db.context, SpanigationDatabase::class.java, TestDatabase.FILE_NAME)
+            .setQueryCallback(
+                { sql, _ -> if (Regex("""\b(FROM|JOIN) (verbs|forms|answers)\b""").containsMatchIn(sql)) reads.incrementAndGet() },
+                { it.run() },
+            )
+            .build()
+        try {
+            RoomLibraryRepository(watched).search(query).first()
+        } finally {
+            watched.close()
+        }
+        return reads.get()
     }
 
     @Test
@@ -129,19 +260,25 @@ class LibraryRepositoryTest {
         db.execute("UPDATE forms SET active = 0 WHERE id = 'ser.pret.1sg'")
 
         assertNull(db.repository.verbEntry("ir"))
-        assertEquals(emptyList<Any>(), db.repository.formsByAnswer("fui"))
+        assertEquals("Neither the infinitive nor the meaning", emptyList<String>(), found("ir") + found("iść"))
+        assertEquals("Only the form is withdrawn", listOf("ser"), found("być"))
+        assertEquals(emptyList<String>(), found("fui"))
         assertEquals(
             listOf("levantarse.pres.2pl", "oir.nf.ger.none", "ser.subj.impf.1sg"),
             db.repository.formCandidates().map { it.formId },
         )
         assertEquals(6, db.long("SELECT COUNT(*) FROM forms"))
+
+        db.execute("UPDATE verbs SET active = 1 WHERE id = 'ir'")
+        db.execute("UPDATE forms SET active = 1 WHERE id = 'ser.pret.1sg'")
+        assertEquals(listOf("ir", "ser"), found("fui"))
     }
 
     @Test
     fun bookPagesComeFromStoredContent() = runBlocking {
         db.loadStarterDeck()
         db.reopen()
-        val pages = db.repository.verbs().map { db.repository.bookPage(it.id, VerbCategory.PRETERITE) }
+        val pages = found().map { db.repository.bookPage(it, VerbCategory.PRETERITE) }
         val builds = pages.flatMap { page ->
             page.rows.flatMap { (it as BookRow.Form).answers }.map { answer ->
                 val build = checkNotNull(answer.build)

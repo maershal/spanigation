@@ -109,7 +109,10 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Przed Biblioteką (etapy 10–11)
 - [ ] W5: tabela wszystkich czasów, sprawdzana na jawnych danych testowych.
-- [ ] W6: lista z wyszukiwaniem; szukania po polskim znaczeniu nie ma jeszcze w `LibraryRepository`.
+- [ ] W6: ekran listy z wyszukiwaniem. Odczyt jest gotowy (`LibraryRepository.search`, 09a).
+- [ ] 09a: za zgodą właściciela uruchomić na jednorazowym emulatorze wszystkie testy, w tym nowe w `LibraryRepositoryTest`.
+- [ ] 09a: zmierzyć na telefonie p95 wyszukiwania przy 2000 haseł (G02, cel 300 ms). Każde zapytanie czyta klucze wszystkich aktywnych haseł; gdyby było za wolno, zaproponować kolumnę ze znormalizowanym znaczeniem i migrację.
+- [ ] Sortowanie według rangi: decyzja właściciela, gdy pojawią się dane. Hasła bez rangi jako osobna grupa „brak danych”.
 - [ ] W2: dolny pasek razem z drugą działającą sekcją.
 - [ ] W6: tabela wyłączeń z ćwiczeń i kolejna migracja bazy (decyzje 41, 56 i 60). Wcześniej nie pokazywać przełącznika ani filtrów włączenia.
 

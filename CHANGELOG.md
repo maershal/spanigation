@@ -43,6 +43,7 @@
 - Zatwierdzanie szkicu: osobna decyzja przy każdym konflikcie, ponowna kontrola całego wyniku i potwierdzenie. Zapis jest w całości albo wcale, a oceny i terminy powtórek zostają. Jeśli biblioteka zmieniła się od podglądu, aplikacja niczego nie zapisuje i pokazuje nowe różnice.
 - „Cofnij zmianę treści”: podgląd skutków i cofnięcie najnowszej zmiany po potwierdzeniu. Oceny, terminy i historia zmian zostają, a talii startowej cofnąć się nie da. Przy starszej zmianie aplikacja wymienia wpisy, które ją blokują, i kolejność cofania.
 - Zgoda językowa dotyczy konkretnego wydania talii startowej, więc zmieniony plik jej nie dziedziczy. Nowszą zatwierdzoną talię aplikacja proponuje w „Importuj paczkę”: z podglądem różnic, osobną zgodą i możliwością cofnięcia. Bez zgody uczysz się z dotychczasowej.
+- Wyszukiwanie haseł po bezokoliczniku, formie i każdym polskim znaczeniu, także bez akcentów i polskich znaków (jeszcze bez ekranu).
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

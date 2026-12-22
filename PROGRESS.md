@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c).
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Dla listy czasowników (W6) gotowy jest sam odczyt wyszukiwarki (09a), bez ekranu; jego testy na emulatorze czekają na zgodę.
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -28,7 +28,7 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani ręcznego po
 | W3 · Kilka osób w książce | Uzgodnione, zgoda na migrację 2026-12-21 | Gotowe, baza w wersji 2 | Przyjęte z M1; ocena układu książki na telefonie czeka |
 | W4 · O czasie | Uzgodnione | Gotowe | Przyjęte z M1 |
 | W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
-| W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; są zapytania po bezokoliczniku i formie | Nie |
+| W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; jest odczyt wyszukiwarki (09a) | Nie |
 
 ## Odbiór M1
 
@@ -46,6 +46,18 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy wyszukiwarce (09a)
+
+Sam odczyt, bez ekranu: `LibraryRepository.search`, 2026-12-22. Baza zostaje w wersji 2, pliki schematów i `docs/` bez zmian. Emulatora nie uruchamiano.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne | 171 z 171, w tym 6 nowych: bezokolicznik, znaczenia po przecinku, ł, puste zapytanie, porządek z ñ, jedno hasło mimo kilku trafień |
+| Oba nowe zapytania SQL na SQLite na komputerze: schemat 2, talia startowa, *ir*, *ser* i 2000 sztucznych haseł | *salió* i *salio* → *salir*; *fui* → *ir* i *ser*; wycofana forma lub hasło znika. Odpowiedzi szukane po istniejącym indeksie |
+| Kompilacja, lint, `INTERNET` | Powodzenie; 0 błędów, 5 ostrzeżeń o nowszych wersjach; brak |
+
+**Niewykonane:** `LibraryRepositoryTest` tylko się kompiluje. Sprawdza całą drogę przez Room: strony, wycofanie i przywrócenie, odświeżanie po imporcie i cofnięciu oraz liczbę zapytań przy 2000 sztucznych haseł. Szybkości (p95 z G02) nie mierzono.
 
 ## Sprawdzone przy zgodzie na wydanie talii (08c)
 
@@ -296,6 +308,7 @@ Stan „przed” w czterech pierwszych wierszach pochodzi z poleceń SQL starego
 
 ## Kontrakt dla cofania i quizów
 
+- `LibraryRepository.search` to jedyna wyszukiwarka i lista haseł. Oddaje strumień jednej strony z łączną liczbą haseł; filtry wyłączeń z W6 mają dojść obok `active`, nie zamiast niego.
 - `PackImport.approve` to jedyna droga ze szkicu do biblioteki. W jednej transakcji rozpoznaje ponowienie, liczy porównanie od nowa, sprawdza cały wynik (`PackResolver`) i zapisuje go (`PlanWriter`).
 - `ChangeHistory` to jedyna droga cofania. `undo` przyjmuje obejrzany podgląd, w transakcji liczy go od nowa i przy każdej różnicy niczego nie zapisuje. Ręczna korekta (etapy 10–11) ma zapisywać partię z wpisami `changes`, inaczej nie da się jej cofnąć i zablokuje cofnięcie wcześniejszej zmiany.
 - `changes`: `recordType` to nazwa `RecordType`, a `before` i `after` mają format z `recordSnapshot`, z numerem wersji, aktywnością i partią. Wiersze `DECISION` to wybory użytkownika, nie zmiany.
