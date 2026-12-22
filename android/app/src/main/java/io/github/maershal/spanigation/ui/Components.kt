@@ -7,13 +7,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -58,21 +61,30 @@ fun spanish(text: String) = AnnotatedString(text, SpanStyle(localeList = Spanish
 /**
  * One scrolling column, centred on wide screens and kept clear of system bars and the keyboard.
  * [spacing] separates the elements and the content from the top and bottom edges.
+ * With [fillsHeight] an element with a weight takes the height left on the screen, but never less than it needs.
  */
 @Composable
-fun ScreenColumn(modifier: Modifier = Modifier, spacing: Dp = 16.dp, content: @Composable ColumnScope.() -> Unit) {
+fun ScreenColumn(
+    modifier: Modifier = Modifier,
+    spacing: Dp = 16.dp,
+    fillsHeight: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .safeDrawingPadding()
                 .verticalScroll(rememberScrollState()),
-            contentAlignment = Alignment.TopCenter,
+            // Passes on the height of the screen as the least height of the column.
+            propagateMinConstraints = true,
         ) {
             Column(
                 modifier = Modifier
+                    .wrapContentWidth()
                     .widthIn(max = 560.dp)
                     .fillMaxWidth()
+                    .then(if (fillsHeight) Modifier.height(IntrinsicSize.Min) else Modifier)
                     .padding(horizontal = 16.dp, vertical = spacing),
                 verticalArrangement = Arrangement.spacedBy(spacing),
                 content = content,
@@ -192,6 +204,10 @@ fun categoryLabel(category: VerbCategory): String = when (category.group) {
     CategoryGroup.INDICATIVO_START, CategoryGroup.INDICATIVO_FURTHER -> "Indicativo · ${category.nameEs}"
     else -> category.nameEs
 }
+
+/** As [categoryLabel], but the badge of a card uses the shorter of the two names of the preterite. */
+fun badgeLabel(category: VerbCategory): String =
+    if (category == VerbCategory.PRETERITE) "Indicativo · Pretérito indefinido" else categoryLabel(category)
 
 /** E.g. *tú · Presente*. A [pronoun] narrows the person down to the cue that was really shown. */
 fun slotLabel(slot: FormSlot, pronoun: String? = null): String {

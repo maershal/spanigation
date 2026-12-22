@@ -71,6 +71,9 @@
 | 67 | 2026-12-22 | „Różne czasowniki i osoby” widać tylko, gdy następna runda ma co najmniej dwa czasowniki i dwie osoby; inaczej sama liczba kart | Obietnica przy jednym czasowniku lub jednej osobie była nieprawdziwa. Sprawdza to ten sam planer, bez zapisu |
 | 68 | 2026-12-22 | Przy ponad 10 zaległych przycisk brzmi „Powtórz błędy · 10 z 12 form”, a podsumowanie osobno nazywa wyniki rundy i wszystkie zaległe błędy w zestawie | Runda ma najwyżej 10 pytań; lista w podsumowaniu dotyczy tylko jednej rundy |
 | 69 | 2026-12-22 | Nieudany zapis motywu zostawia poprzedni, pokazuje komunikat także przy zwiniętej karcie i przycisk ponowienia | `IOException` z DataStore zamykał dotąd aplikację |
+| 70 | 2026-12-22 | Plakietka karty pokazuje „Indicativo · Pretérito indefinido” tylko dla `ind.pret`; książka, „Dzisiaj”, podsumowanie, informacja zwrotna i rejestr zachowują pełną nazwę | Decyzja właściciela; długa nazwa zajmowała dwa wiersze i dominowała nad osobą. Zastępuje w tym zakresie 53. `spanish-checker` bez uwag |
+| 71 | 2026-12-22 | Karta w myślach zajmuje całą wolną wysokość, a miejsce na pytanie o ocenę i oba przyciski jest zarezerwowane przed odkryciem. „Wpisuję” i wynik wpisu pozostają zwarte | Z01 i W1; po odkryciu nic się nie przesuwa, a przyciski leżą poza miejscem poprzedniego stuknięcia |
+| 72 | 2026-12-22 | Ochrona 300 ms z decyzji 42 zostaje bez zmian, także dla książki i powrotu z niej | Test z ręcznie przesuwanym zegarem: po 299 ms przycisk jest widoczny, ale pomijany, po 300 ms działa. Wpisywanie nie jest wstrzymywane; kolizji z zamierzonym użyciem nie znaleziono |
 
 ## Biblioteki dodane w etapie 03
 

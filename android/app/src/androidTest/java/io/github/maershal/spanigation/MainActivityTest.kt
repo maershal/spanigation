@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation
 
+import android.database.Cursor
 import android.database.DatabaseUtils
 import android.database.sqlite.SQLiteDatabase
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -91,6 +92,88 @@ class MainActivityTest {
         waitFor("Powtórz błędy · 1 forma")
         // The theme card has stayed unfolded since card 4.
         choose("Jak w systemie")
+    }
+
+    /** The acceptance path of stages 05 and 06: one mistake comes back alone and is then put right. */
+    @Test
+    fun onlyTheMistakeComesBackAndIsPutRight() {
+        startRound()
+        val before = storedAttempts()
+        repeat(2) { knowIt(it + 1) }
+
+        waitFor("Karta 3 z 10")
+        tap("Wpisuję")
+        val missed = currentQuestion()
+        typeInto("zzzz")
+        tap("Sprawdź")
+        waitFor("Do powtórki")
+        waitFor(missed.answer)
+        assertEquals(before + 3, storedAttempts())
+        tap("Dalej")
+
+        waitFor("Karta 4 z 10")
+        typeInto("ab")
+        composeRule.onNode(hasSetTextAction()).performTextInputSelection(TextRange(1))
+        composeRule.waitForIdle()
+        composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        waitFor("Wznów · karta 4/10")
+        tap("Motyw")
+        choose("Ciemny")
+        tap("Wznów · karta 4/10")
+        composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("ab"), TIMEOUT)
+        tap("ñ")
+        composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("añb"), TIMEOUT)
+        tap("W myślach")
+        for (number in 4..10) knowIt(number)
+        waitFor("Samodzielnie poprawne: 9 z 10")
+
+        composeRule.onNode(hasText("Powtórz błędy", substring = true)).performScrollTo()
+        Thread.sleep(350)
+        composeRule.onNode(hasText("Powtórz błędy", substring = true)).performClick()
+        waitFor("Karta 1 z 1")
+        assertEquals(missed, currentQuestion())
+        tap("Wpisuję")
+        typeInto(missed.answer)
+        tap("Sprawdź")
+        waitFor("Dobrze!")
+        tap("Podsumowanie")
+        waitFor("Samodzielnie poprawne: 1 z 1")
+        assertEquals(before + 11, storedAttempts())
+        assertEquals(10L, read("SELECT COUNT(DISTINCT itemId) FROM attempts WHERE seq > (SELECT MAX(seq) - 11 FROM attempts)") {
+            it.getLong(0)
+        })
+        tap("Zakończ")
+        // The section is still unfolded since the theme was changed at card 4.
+        choose("Jak w systemie")
+    }
+
+    private fun knowIt(number: Int) {
+        waitFor("Karta $number z 10")
+        tap("Stuknij, aby pokazać odpowiedź")
+        tap("Umiem")
+    }
+
+    private fun typeInto(text: String) {
+        composeRule.waitUntilExactlyOneExists(hasSetTextAction(), TIMEOUT)
+        composeRule.onNode(hasSetTextAction()).performTextInput(text)
+        composeRule.waitForIdle()
+    }
+
+    private data class Asked(val item: String, val pronoun: String?, val answer: String)
+
+    private fun currentQuestion() = read(
+        "SELECT o.itemId, o.pronoun, o.answerSnapshot FROM session_occurrences o JOIN sessions s ON s.id = o.sessionId " +
+            "WHERE s.openKind IS NOT NULL AND o.position = s.currentPosition",
+    ) { Asked(it.getString(0), it.getString(1), it.getString(2).substringAfter('"').substringBefore('"')) }
+
+    private fun <T> read(sql: String, row: (Cursor) -> T): T {
+        val file = composeRule.activity.getDatabasePath(SpanigationDatabase.FILE_NAME).path
+        return SQLiteDatabase.openDatabase(file, null, SQLiteDatabase.OPEN_READWRITE).use { database ->
+            database.rawQuery(sql, null).use {
+                it.moveToFirst()
+                row(it)
+            }
+        }
     }
 
     /** Leaving the round, changing the theme and coming back keeps the card, the text and the cursor. */
