@@ -109,7 +109,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Przed Biblioteką (etapy 10–11)
 - [x] W5: tabela wszystkich czasów, sprawdzona na jawnych danych testowych (10).
-- [ ] 10: właściciel ocenia układ tabel czasów, w tym krótki napis „? O czasie” bez nazwy czasu (decyzja 111).
+- [x] 10: właściciel przyjął układ tabel czasów z krótkim napisem „? O czasie” (2026-12-22, decyzja 111).
 - [ ] 10, na telefonie z TalkBackiem: posłuchać, czy słychać „rozwinięte” i „zwinięte” oraz czy nazwy czasów i formy czyta głos hiszpański.
 - [x] W6: ekran listy z wyszukiwaniem (09b).
 - [x] 09b: wszystkie testy na jednorazowym emulatorze (2026-12-22).

@@ -112,7 +112,7 @@
 | 108 | 2026-12-22 | Wiersz listy otwiera hasło i ma „›”. Tabele z Biblioteki zachowują dolny pasek, otwarte z książki go nie mają | Zastępuje część decyzji 107: pełne hasło już jest. W trakcie rundy paska nie ma (decyzja 104) |
 | 109 | 2026-12-22 | „Zobacz wszystkie czasy” widać w książce od dwóch czasów z formami; same braki się nie liczą. Tabele tylko czytają bibliotekę i nie znają rundy | Do książki wchodzi się dopiero po zapisaniu pomocy, więc tabele nie omijają tego zapisu ani nie zmieniają pytania |
 | 110 | 2026-12-22 | Czasy bez danych są wymienione z nazwy pod tabelami, bez rozwijania. Pełna treść jest czytana tylko dla otwartych czasów | 20 pustych tabel udawałoby pełną bibliotekę |
-| 111 | 2026-12-22 | Przycisk notki pokazuje „? O czasie”, a czytnik ekranu słyszy „O czasie: [nazwa]”. Notka zajmuje osobny widok | Nazwa stoi obok w nagłówku; powtórzona zabrałaby drugi wiersz. Do oceny właściciela |
+| 111 | 2026-12-22 | Przycisk notki pokazuje „? O czasie”, a czytnik ekranu słyszy „O czasie: [nazwa]”. Notka zajmuje osobny widok | Nazwa stoi obok w nagłówku; powtórzona zabrałaby drugi wiersz. Przyjęte przez właściciela 2026-12-22 |
 | 112 | 2026-12-22 | Hasło i zakładki stoją nad listą, a przy powiększonym tekście lub niskim ekranie przewijają się razem z nią. Zakładki są wtedy jedna pod drugą | Przyklejony nagłówek zasłaniałby wiersze, a na 320 dp z tekstem 200% zajął ponad pół ekranu |
 
 ## Biblioteki dodane w etapie 03
