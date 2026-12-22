@@ -39,6 +39,7 @@ class BookPageTest {
         val pages = starter.verbs.map { starter.page(it.id, VerbCategory.PRETERITE) }
         assertEquals(72, pages.sumOf { page -> page.answers().count { it.build?.output == it.answer } })
         assertTrue(pages.all { it.rows.size == 6 && it.note?.examples?.size == 4 })
+        assertEquals("One note for the tense, whatever the verb", starter.notes, pages.map { it.note }.distinct())
     }
 
     @Test

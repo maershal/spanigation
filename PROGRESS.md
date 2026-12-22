@@ -27,6 +27,25 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 | W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
 | W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; są zapytania po bezokoliczniku i formie | Nie |
 
+## Sprawdzone przy notce „O czasie” (05a)
+
+Treść, kolejność W4 i odsłuch były już gotowe. Zmienił się tylko odstęp nad nagłówkami sekcji, doszły testy. Emulator API 37, profil `Spanigation_Odbior` uruchomiony tylko do odczytu, wersja próbna, 2026-12-22.
+
+| Próba | Wynik |
+|---|---|
+| Odstęp nad nagłówkiem sekcji i pod nim | Przed: 8 i 8 dp, sekcje się zlewały. Po: 16 i 8 dp |
+| Test: cała notka z bazy, w kolejności danych | Sens, wskazówki, kontrast, pułapka, 4 przykłady; w każdym ES, PL, „Dlaczego?”, „Posłuchaj” |
+| Test: język i nagłówki | Całe zdanie hiszpańskie oznaczone es-ES; 6 nagłówków dla czytnika ekranu |
+| Test: ta sama notka przy 12 hasłach; brak notki i brak objaśnienia formy | Jedna wspólna; dwa różne komunikaty |
+| Test: akapit ok. 800 znaków, 320 dp z tekstem 200%, oba motywy | Nic nie wychodzi poza ekran, ostatni przykład i dolny powrót osiągalne |
+| Test i ręcznie: przewinięcie do końca i powrót | Ta sama karta, „Z pomocą książki”, 0 prób |
+| Ręcznie: 320 dp z tekstem 200%, oba motywy | Obejrzane na zrzutach |
+| Ręcznie: TalkBack, od „O czasie” do dolnego powrotu | Kolejność jak na ekranie; przykład to jeden przystanek, „Posłuchaj” osobny |
+| Wszystkie testy razem | 108 lokalnych, 115 na emulatorze |
+| Lint | 0 błędów |
+
+Skoku TalkBacka po samych nagłówkach nie wykonano gestem, mowy nie odsłuchano. Kompilacji release nie powtarzano.
+
 ## Sprawdzone przy porównaniu osób (04)
 
 Kilka osób naraz i migracja 1 → 2 były już gotowe (W3). Doszła kontrola poleceń książki i testy; baza zostaje w wersji 2. Emulator API 37, profil `Spanigation_Odbior`, wersja próbna, 2026-12-22.
@@ -264,8 +283,8 @@ Emulator API 37, tryb samolotowy, wersja próbna.
 - Szybkość planowania na telefonie. Sam algorytm dla 216 000 kart (2000 pełnych haseł) zajął na komputerze 0,5 s, a przy obciążeniu 1,5 s; odczytu z bazy nie mierzono. Budżet to 1 s.
 - Szybkość bazy przy 2000 haseł oraz czas i pamięć przy paczce bliskiej 5 MiB.
 - Android 8.0 (API 26) i prywatny telefon.
-- TalkBack w książce, przez całą rundę i na telefonie; mowa nieodsłuchana.
-- Prawdziwy dźwięk „Posłuchaj”: emulator nie ma głosu es-ES.
+- TalkBack w tabeli książki, przez całą rundę i na telefonie; skok po nagłówkach notki; mowa nieodsłuchana.
+- Prawdziwy dźwięk „Posłuchaj”. Profil `Spanigation_Odbior` pokazuje przycisk, więc ma głos es-ES, ale emulator działał bez dźwięku.
 - Znak spacji ␣ w blokach na starszych Androidach (na API 37 jest w czcionce).
 - Podpis wersji release stałym kluczem.
 

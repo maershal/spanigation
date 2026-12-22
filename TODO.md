@@ -28,6 +28,10 @@
 - [ ] Właściciel ocenia na telefonie, czy porównywanie osób sprawdza się na jednym ekranie (decyzje 39 i 55).
 - [ ] Zrzut `docs/Screenshots/04-book.png` pokazuje jedną rozwiniętą osobę. Nowy wymaga zgody.
 
+## Po notce „O czasie” (05a)
+- [ ] Na telefonie z TalkBackiem: w książce wybrać czytanie po nagłówkach i przejść O czasie → Sens → Wskazówki → Kontrast → Pułapka → Przykłady; posłuchać, czy zdania hiszpańskie czyta głos hiszpański.
+- [ ] Hiszpańskie słowa wewnątrz polskich akapitów notki (*ayer*, *imperfecto*) czyta polski głos, bo format v1 ich nie oznacza. Ewentualnie razem z zakresem wyróżnianej formy.
+
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.

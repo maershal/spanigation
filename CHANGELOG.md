@@ -35,6 +35,7 @@
 - Poprawna odpowiedź zapisana inaczej niż wzorzec, np. wielkimi literami, jest pokazana jako „Twój wpis”.
 - Karta w myślach wypełnia wolną część ekranu, ma krótszą nazwę czasu na plakietce, a po odkryciu nic się na ekranie nie przesuwa.
 - Książka odrzuca spóźnione polecenia do poprzedniej karty lub zakończonej rundy oraz formy spoza pokazanego hasła i czasu.
+- Sekcje notki „O czasie” są wyraźniej oddzielone.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 
