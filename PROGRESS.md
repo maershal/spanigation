@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest w kodzie i czeka na ocenę właściciela.
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela.
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -30,7 +30,7 @@ Nie ma jeszcze ekranu jednego hasła, wyboru zestawu, quizów ani ręcznego popr
 | W3 · Kilka osób w książce | Uzgodnione, zgoda na migrację 2026-12-21 | Gotowe, baza w wersji 2 | Przyjęte z M1; ocena układu książki na telefonie czeka |
 | W4 · O czasie | Uzgodnione | Gotowe | Przyjęte z M1 |
 | W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
-| W6 · Lista i wyłączenia | Uzgodnione | Lista i wyszukiwanie (09b), bez wyłączeń i filtrów | Czeka na ocenę |
+| W6 · Lista i wyłączenia | Uzgodnione | Lista i wyszukiwanie (09b), bez wyłączeń i filtrów | Lista przyjęta 2026-12-22 |
 
 ## Odbiór M1
 
