@@ -62,7 +62,7 @@
 - [ ] Na telefonie z TalkBackiem: wybór decyzji, przejście do zatwierdzenia i komunikat o zmienionej bibliotece.
 
 ## Po cofaniu (08b)
-- [ ] Za zgodą właściciela: `:app:connectedDebugAndroidTest` na jednorazowym emulatorze. Nowe testy cofania są tylko skompilowane.
+- [x] Testy cofania na jednorazowym emulatorze (2026-12-22).
 - [ ] Obejrzeć ekran cofania w obu motywach i na 320 dp z tekstem 200%.
 - [ ] Na telefonie z TalkBackiem: lista zmian, podgląd skutków, powód blokady i komunikat „Zmiana cofnięta”.
 - [ ] Ręczna korekta (etapy 10–11) ma zapisywać partię z wpisami `changes`. Cofanie już ją obsługuje, ale dziś takie wpisy tworzą tylko testy.

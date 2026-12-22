@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a) oraz cofanie ostatniej zmiany (08b). Cofanie czeka na przebieg testów na emulatorze.
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a) oraz cofanie ostatniej zmiany (08b).
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -49,23 +49,23 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 
 ## Sprawdzone przy cofaniu (08b)
 
-2026-12-22, bez urządzenia. Baza zostaje w wersji 2, pliki schematów bez zmian.
+Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu, 2026-12-22. Baza zostaje w wersji 2, pliki schematów bez zmian. Wszystkie próby to testy automatyczne.
 
 | Próba | Wynik |
 |---|---|
-| Testy lokalne | 164 z 164, w tym 11 nowych: reguły cofania i odczyt dziennika |
-| `assembleDebug`, kompilacja testów urządzeniowych | Udane |
+| Talia → Madryt → Walencja → ocena luki Walencji → cofnięcie i ponowne otwarcie bazy | 15/79/18 → 15/79/10; te same ID zdań, próby, terminy i dziennik |
+| Ponowne dodanie tych samych ID i drugie cofnięcie | Historia nauki wraca do tych samych wpisów, numery wersji tylko rosną |
+| Madryt przed Walencją | Zablokowany, z listą 6 zdań i kolejnością |
+| Późniejsza ręczna korekta (wpisana przez test), z dziennikiem i bez | Blokuje starszą zmianę; bez dziennika zostaje nietknięta |
+| Wielokrotne stuknięcie i ponowienie po restarcie | Cofnięta jedna partia |
+| Awaria w połowie i zmiana biblioteki pod podglądem | Baza jak przed próbą |
+| Powrót dawnego klucza, poprawka tłumaczenia | Pytanie pominięte bez oceny, zgoda na ukrywanie wskazówek znika; samo tłumaczenie nie rusza planu |
+| Oceniona i nieoceniona karta z otwartą książką, po cofnięciu i restarcie | „Brak danych” i zachowana ocena; nieoceniona pominięta bez kary |
+| 320 dp z tekstem 200%, ciemny motyw | Podgląd i potwierdzenie osiągalne |
+| Wszystkie testy razem | 164 lokalne. Pełny przebieg na emulatorze: 176 z 178, 1 pominięty (prawdziwy głos), 1 nieudany: `UndoFlowTest` na końcu zamykał przyciskiem „Wstecz” własną aktywność. Test poprawiony, cała klasa przechodzi, 6 z 6; pełnego przebiegu nie powtarzano |
 | Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak |
 
-Napisane i skompilowane, ale **nieuruchomione**, bo wymagają zgody właściciela na emulator:
-
-| Test | Co ma potwierdzić |
-|---|---|
-| `ChangeHistoryTest` | Talia → Madryt → Walencja → ocena luki → cofnięcie: 15/79/18 → 15/79/10, te same ID, próby i terminy. Ponowne dodanie tych samych ID, zależność Walencji od Madrytu, późniejsza ręczna korekta, ponowienie po restarcie, awaria w połowie, zgoda na ukrywanie wskazówek, trwająca runda |
-| `UndoFlowTest` | Podgląd, potwierdzenie, wielokrotne stuknięcie, restart, zablokowana starsza zmiana, zmiana biblioteki pod podglądem, nieudany zapis, 320 dp z tekstem 200% |
-| Trzy nowe testy w `PracticeFlowTest` | Oceniona karta z otwartą książką po restarcie, nieoceniona karta z otwartą książką, widoczność przycisku na Dzisiaj |
-
-Nie sprawdzano też telefonu, TalkBacka, wyglądu ekranu ani kompilacji release.
+Nie sprawdzano telefonu, TalkBacka, wyglądu ekranu okiem ani kompilacji release.
 
 ## Sprawdzone przy zatwierdzaniu (08a)
 

@@ -166,7 +166,6 @@ class UndoFlowTest {
         tap("Gotowe")
         waitFor("Nie ma zmian do cofnięcia.")
         assertEquals(12L, db.long("SELECT COUNT(*) FROM verbs WHERE active"))
-        Espresso.pressBack()
         assertEquals("The base deck stays", 72L, db.long("SELECT COUNT(*) FROM forms WHERE active"))
     }
 
