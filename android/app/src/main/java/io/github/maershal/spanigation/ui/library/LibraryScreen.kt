@@ -1,10 +1,12 @@
 package io.github.maershal.spanigation.ui.library
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -42,10 +44,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -77,12 +83,18 @@ private const val MAX_QUERY_LENGTH = 120
 /** The next page is asked for this many rows before the end of the loaded ones. */
 private const val ROWS_AHEAD = 15
 
-/** The place of the search field in the list, below the title. */
-private const val FIELD_INDEX = 1
+/** The place of the search field or the tabs in a list, below the title. */
+private const val CONTROLS_INDEX = 1
 
-/** "Biblioteka": all verbs from A to Z. Rows do not open anything until there is a screen of one verb. */
+/** "Biblioteka": all verbs from A to Z. After a return from a verb the focus is on its row again. */
 @Composable
-fun LibraryScreen(state: LibraryState, actions: LibraryActions, onImport: () -> Unit, modifier: Modifier = Modifier) {
+fun LibraryScreen(
+    state: LibraryState,
+    actions: LibraryActions,
+    onImport: () -> Unit,
+    onOpenVerb: (verbId: String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val results = state.results
     val field = rememberTextFieldState(state.query)
     LaunchedEffect(field, actions) { snapshotFlow { field.text.toString() }.collect(actions::search) }
@@ -90,13 +102,17 @@ fun LibraryScreen(state: LibraryState, actions: LibraryActions, onImport: () -> 
     // A restored position would be lost in a list that has no rows yet, so it is taken up only with the results.
     val listState = if (results == VerbResults.Loading) remember { LazyListState() } else rememberLazyListState()
     if (results is VerbResults.Ready) {
-        ReturnToTopForNewQuery(results.query, listState)
+        ReturnToTopOnChange(results.query, listState)
         LaunchedEffect(listState, results.query, results.matches.size, results.total) {
             snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0 }
                 .first { it >= results.matches.size - ROWS_AHEAD }
             actions.loadMore()
         }
     }
+
+    var openedVerb by rememberSaveable { mutableStateOf<String?>(null) }
+    // Taken from the saved state only when the screen appears, so a tap does not move the focus before leaving.
+    var returningFrom by remember { mutableStateOf(openedVerb) }
 
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
@@ -113,7 +129,21 @@ fun LibraryScreen(state: LibraryState, actions: LibraryActions, onImport: () -> 
                     is VerbResults.Ready -> {
                         item { CountRow(results.total, state.isSearching) }
                         if (results.total == 0) item { EmptyRow(results.query, state.deck) }
-                        items(results.matches, key = { it.verb.id }) { VerbRow(it, results.query) }
+                        items(results.matches, key = { it.verb.id }) { match ->
+                            VerbRow(
+                                match = match,
+                                query = results.query,
+                                takesFocus = match.verb.id == returningFrom,
+                                onFocused = {
+                                    returningFrom = null
+                                    openedVerb = null
+                                },
+                                onOpen = {
+                                    openedVerb = match.verb.id
+                                    onOpenVerb(match.verb.id)
+                                },
+                            )
+                        }
                         if (results.matches.size < results.total) {
                             item { Message(stringResource(R.string.verbs_loading_more)) }
                         }
@@ -124,15 +154,15 @@ fun LibraryScreen(state: LibraryState, actions: LibraryActions, onImport: () -> 
     }
 }
 
-/** Only results of another query move the list. Returning to the screen or a change of the content does not. */
+/** Only another [choice], e.g. a query or a tab, moves the list. Returning to the screen or new content does not. */
 @Composable
-private fun ReturnToTopForNewQuery(query: String, listState: LazyListState) {
-    var shownQuery by rememberSaveable { mutableStateOf(query) }
-    LaunchedEffect(query) {
-        if (query != shownQuery) {
-            shownQuery = query
-            // The field stays where it is, also when the title has been scrolled away.
-            if (listState.firstVisibleItemIndex >= FIELD_INDEX) listState.scrollToItem(FIELD_INDEX)
+internal fun ReturnToTopOnChange(choice: String, listState: LazyListState) {
+    var shownChoice by rememberSaveable { mutableStateOf(choice) }
+    LaunchedEffect(choice) {
+        if (choice != shownChoice) {
+            shownChoice = choice
+            // The controls stay where they are, also when the title has been scrolled away.
+            if (listState.firstVisibleItemIndex >= CONTROLS_INDEX) listState.scrollToItem(CONTROLS_INDEX)
         }
     }
 }
@@ -216,17 +246,34 @@ private fun CountRow(total: Int, isSearching: Boolean) {
 
 /** One stop for a screen reader. The meaning stands on the right, or below the verb when both do not fit in a line. */
 @Composable
-private fun VerbRow(match: VerbMatch, query: String) {
-    Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
-        Column(
+private fun VerbRow(match: VerbMatch, query: String, takesFocus: Boolean, onFocused: () -> Unit, onOpen: () -> Unit) {
+    val focus = remember { FocusRequester() }
+    if (takesFocus) {
+        LaunchedEffect(Unit) {
+            focus.requestFocus()
+            onFocused()
+        }
+    }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .focusRequester(focus)
+            // Rows normally take no focus on a touch screen.
+            .focusProperties { canFocus = true }
+            .clickable(onClickLabel = stringResource(R.string.verbs_open), role = Role.Button, onClick = onOpen),
+    ) {
+        Row(
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(spanish(match.verb.lemma), Modifier.padding(end = 16.dp), fontWeight = FontWeight.Bold)
-                Text(match.verb.pl, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(Modifier.weight(1f)) {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(spanish(match.verb.lemma), Modifier.padding(end = 16.dp), fontWeight = FontWeight.Bold)
+                    Text(match.verb.pl, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (match.forms.isNotEmpty()) FoundFormLines(foundForms(match, query))
             }
-            if (match.forms.isNotEmpty()) FoundFormLines(foundForms(match, query))
+            Text("›", Modifier.padding(start = 12.dp).clearAndSetSemantics {}, fontWeight = FontWeight.Bold)
         }
         HorizontalDivider(
             modifier = Modifier.padding(horizontal = 16.dp),
@@ -320,11 +367,11 @@ private val PreviewState = LibraryState(
 @Preview(locale = "pl")
 @Composable
 private fun LibraryScreenPreview() {
-    SpanigationTheme(darkTheme = false) { LibraryScreen(PreviewState, NoActions, onImport = {}) }
+    SpanigationTheme(darkTheme = false) { LibraryScreen(PreviewState, NoActions, onImport = {}, onOpenVerb = {}) }
 }
 
 @Preview(locale = "pl", widthDp = 320, fontScale = 2f)
 @Composable
 private fun LibraryScreenDarkLargeTextPreview() {
-    SpanigationTheme(darkTheme = true) { LibraryScreen(PreviewState, NoActions, onImport = {}) }
+    SpanigationTheme(darkTheme = true) { LibraryScreen(PreviewState, NoActions, onImport = {}, onOpenVerb = {}) }
 }

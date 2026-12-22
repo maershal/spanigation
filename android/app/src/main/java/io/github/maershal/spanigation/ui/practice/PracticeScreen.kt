@@ -107,12 +107,19 @@ private const val NO_SUGGESTIONS = InputType.TYPE_CLASS_TEXT or
     InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
 
 /** Above this text scale, pairs of buttons are stacked instead of squeezed. */
-private const val STACKING_SCALE = 1.3f
+internal const val STACKING_SCALE = 1.3f
 
 private val KEYBOARD_SETTLED = 100.milliseconds
 
+/** [onAllTenses] opens the table of all tenses of a verb at the given one. The book stays open below it. */
 @Composable
-fun PracticeScreen(state: PracticeState, actions: PracticeActions, onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun PracticeScreen(
+    state: PracticeState,
+    actions: PracticeActions,
+    onBack: () -> Unit,
+    onAllTenses: (verbId: String, tense: VerbCategory) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val step = state.step
     // Consumed by the card that appears once the book is closed.
     val returning = remember { mutableStateOf(false) }
@@ -128,7 +135,7 @@ fun PracticeScreen(state: PracticeState, actions: PracticeActions, onBack: () ->
             when (step) {
                 PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
                 is PracticeStep.Card -> Question(step, state, actions, returning)
-                is PracticeStep.Book -> BookContent(step, state, actions)
+                is PracticeStep.Book -> BookContent(step, state, actions, onAllTenses)
                 is PracticeStep.Finished -> {
                     SummaryCard(step, actions)
                     if (state.failed) FailureNotice(actions::retry)

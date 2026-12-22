@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
@@ -13,11 +14,14 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import io.github.maershal.spanigation.AppContainer
+import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.ui.home.HomeActions
 import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
@@ -25,6 +29,8 @@ import io.github.maershal.spanigation.ui.importing.ImportScreen
 import io.github.maershal.spanigation.ui.importing.ImportViewModel
 import io.github.maershal.spanigation.ui.library.LibraryScreen
 import io.github.maershal.spanigation.ui.library.LibraryViewModel
+import io.github.maershal.spanigation.ui.library.VerbScreen
+import io.github.maershal.spanigation.ui.library.VerbViewModel
 import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
 import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeStep
@@ -34,6 +40,12 @@ import io.github.maershal.spanigation.ui.undo.UndoViewModel
 
 private val HOME_ROUTE = Section.TODAY.route
 private const val PRACTICE_ROUTE = "practice"
+private const val VERB_ID = "verbId"
+private const val TENSE = "tense"
+
+/** One verb opened from the list, within the section, and from the book, within the round. */
+private val LIBRARY_VERB_ROUTE = "${Section.LIBRARY.route}/{$VERB_ID}"
+private const val PRACTICE_VERB_ROUTE = "$PRACTICE_ROUTE/{$VERB_ID}/{$TENSE}"
 private const val IMPORT_ROUTE = "import"
 private const val UNDO_ROUTE = "undo"
 
@@ -42,11 +54,14 @@ private const val UNDO_ROUTE = "undo"
 fun SpanigationApp(container: AppContainer) {
     val navigation = rememberNavController()
     val route = navigation.currentBackStackEntryAsState().value?.destination?.route
-    val section = Section.entries.find { it.route == route }
+    val section = if (route == LIBRARY_VERB_ROUTE) Section.LIBRARY else Section.entries.find { it.route == route }
     // The pattern of the navigation library for sections: each one keeps its state while another is open.
-    val openSection = { target: Section ->
+    val openSection: (Section) -> Unit = { target ->
         // Asked for only now: captured, it would make NavHost build its graph again after every navigation.
-        if (target.route != navigation.currentDestination?.route) {
+        val current = navigation.currentDestination?.route
+        if (target == Section.LIBRARY && current == LIBRARY_VERB_ROUTE) {
+            navigation.popBackStack(target.route, inclusive = false)
+        } else if (target.route != current) {
             navigation.navigate(target.route) {
                 popUpTo(HOME_ROUTE) { saveState = true }
                 launchSingleTop = true
@@ -98,7 +113,17 @@ fun SpanigationApp(container: AppContainer) {
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 // Plain "back" would forget the query and the place in the list.
                 BackHandler { openSection(Section.TODAY) }
-                LibraryScreen(state, viewModel, onImport = openImport)
+                LibraryScreen(
+                    state = state,
+                    actions = viewModel,
+                    onImport = openImport,
+                    onOpenVerb = { navigation.navigate("${Section.LIBRARY.route}/$it") { launchSingleTop = true } },
+                )
+            }
+            composable(LIBRARY_VERB_ROUTE) { entry ->
+                VerbDestination(container, entry, R.string.tenses_back_to_list) {
+                    navigation.popBackStack(LIBRARY_VERB_ROUTE, inclusive = true)
+                }
             }
             composable(PRACTICE_ROUTE) {
                 val viewModel = viewModel {
@@ -114,7 +139,19 @@ fun SpanigationApp(container: AppContainer) {
                 LaunchedEffect(state.step == PracticeStep.Closed) {
                     if (state.step == PracticeStep.Closed) goHome()
                 }
-                PracticeScreen(state, viewModel, onBack = goHome)
+                PracticeScreen(
+                    state = state,
+                    actions = viewModel,
+                    onBack = goHome,
+                    onAllTenses = { verbId, tense ->
+                        navigation.navigate("$PRACTICE_ROUTE/$verbId/${tense.code}") { launchSingleTop = true }
+                    },
+                )
+            }
+            composable(PRACTICE_VERB_ROUTE) { entry ->
+                VerbDestination(container, entry, R.string.tenses_back_to_book) {
+                    navigation.popBackStack(PRACTICE_VERB_ROUTE, inclusive = true)
+                }
             }
             composable(IMPORT_ROUTE) {
                 val viewModel = viewModel { ImportViewModel(container.packFiles, container.packImport, container.starterDeckUpdate) }
@@ -129,4 +166,15 @@ fun SpanigationApp(container: AppContainer) {
             }
         }
     }
+}
+
+/** It never touches a round, so nothing done here counts as help. */
+@Composable
+private fun VerbDestination(container: AppContainer, entry: NavBackStackEntry, @StringRes backLabel: Int, onBack: () -> Unit) {
+    val verbId = checkNotNull(entry.arguments?.getString(VERB_ID))
+    val tense = entry.arguments?.getString(TENSE)?.let(VerbCategory::fromCode)
+    val viewModel = viewModel { VerbViewModel(verbId, tense, container.library, container.speaker, createSavedStateHandle()) }
+    ListeningWhileResumed(container.speaker)
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    VerbScreen(state, viewModel, backLabel, onBack)
 }

@@ -23,11 +23,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -49,10 +51,13 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.BuildBlock
 import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.ExplainedAnswer
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
+import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.categoryLabel
 import io.github.maershal.spanigation.ui.spanish
@@ -60,9 +65,16 @@ import io.github.maershal.spanigation.ui.theme.LocalPalette
 
 /** The whole tense of one verb with any number of persons unfolded, and below it the note about the tense. */
 @Composable
-internal fun BookContent(book: PracticeStep.Book, state: PracticeState, actions: PracticeActions) {
+internal fun BookContent(
+    book: PracticeStep.Book,
+    state: PracticeState,
+    actions: PracticeActions,
+    onAllTenses: (verbId: String, tense: VerbCategory) -> Unit,
+) {
     val close = { actions.closeBook(book.key) }
     val focus = remember { FocusRequester() }
+    val tensesFocus = remember { FocusRequester() }
+    var isLeftForTenses by rememberSaveable { mutableStateOf(false) }
     val listen: ((String) -> Unit)? = if (state.canListen) actions::listen else null
 
     FlowRow(
@@ -75,24 +87,27 @@ internal fun BookContent(book: PracticeStep.Book, state: PracticeState, actions:
     }
     VerbHeading(book.page.verb, Modifier.focusRequester(focus).focusable())
     if (state.failed) FailureNotice(actions::retry)
+    if (book.hasOtherTenses) {
+        SideButton(
+            text = stringResource(R.string.book_all_tenses),
+            onClick = {
+                isLeftForTenses = true
+                onAllTenses(book.page.verb.id, book.page.category)
+            },
+            // Buttons normally take no focus on a touch screen.
+            modifier = Modifier.focusRequester(tensesFocus).focusProperties { canFocus = true },
+        )
+    }
 
     InfoCard(stringResource(R.string.book_build_title)) {
         Text(spanish(categoryLabel(book.page.category)), fontWeight = FontWeight.Bold)
-        for (row in book.page.rows) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-            val isAsked = row.slot.formId == book.questionForm
-            when (row) {
-                is BookRow.Form -> FormRow(
-                    row = row,
-                    isAsked = isAsked,
-                    isOpen = row.slot.formId in book.openForms,
-                    onToggle = { isOpen -> actions.setUnfolded(book.key, row.slot.formId, isOpen) },
-                    listen = listen,
-                )
-                is BookRow.DoesNotExist -> EmptyRow(row.slot, isAsked, stringResource(R.string.book_not_applicable, row.reasonPl))
-                is BookRow.NoData -> EmptyRow(row.slot, isAsked, stringResource(R.string.book_no_data))
-            }
-        }
+        BookRows(
+            page = book.page,
+            openForms = book.openForms,
+            onToggle = { formId, isOpen -> actions.setUnfolded(book.key, formId, isOpen) },
+            listen = listen,
+            askedForm = book.questionForm,
+        )
     }
     InfoCard(stringResource(R.string.book_note_title)) {
         val note = book.page.note
@@ -100,7 +115,42 @@ internal fun BookContent(book: PracticeStep.Book, state: PracticeState, actions:
     }
     MainButton(stringResource(R.string.book_back), onClick = close)
 
-    LaunchedEffect(Unit) { focus.requestFocus() }
+    LaunchedEffect(Unit) {
+        if (isLeftForTenses && book.hasOtherTenses) tensesFocus.requestFocus() else focus.requestFocus()
+        isLeftForTenses = false
+    }
+}
+
+/**
+ * A row for every person of one tense, separated by lines. [askedForm] is marked as the one from the card.
+ * With [namesTense] the listening buttons name the tense too, because the same form may serve two of them.
+ */
+@Composable
+internal fun BookRows(
+    page: BookPage,
+    openForms: Set<String>,
+    onToggle: (formId: String, isOpen: Boolean) -> Unit,
+    listen: ((String) -> Unit)?,
+    askedForm: String? = null,
+    namesTense: Boolean = false,
+) {
+    for (row in page.rows) {
+        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+        val formId = row.slot.formId
+        val isAsked = formId == askedForm
+        when (row) {
+            is BookRow.Form -> FormRow(
+                row = row,
+                isAsked = isAsked,
+                isOpen = formId in openForms,
+                onToggle = { isOpen -> onToggle(formId, isOpen) },
+                listen = listen,
+                namesTense = namesTense,
+            )
+            is BookRow.DoesNotExist -> EmptyRow(row.slot, isAsked, stringResource(R.string.book_not_applicable, row.reasonPl))
+            is BookRow.NoData -> EmptyRow(row.slot, isAsked, stringResource(R.string.book_no_data))
+        }
+    }
 }
 
 @Composable
@@ -110,6 +160,7 @@ private fun FormRow(
     isOpen: Boolean,
     onToggle: (Boolean) -> Unit,
     listen: ((String) -> Unit)?,
+    namesTense: Boolean,
 ) {
     val openState = stringResource(if (isOpen) R.string.unfolded else R.string.folded)
     val view = remember { BringIntoViewRequester() }
@@ -141,7 +192,7 @@ private fun FormRow(
             )
         }
         if (isOpen) for (answer in row.answers) {
-            Explanation(answer, row.slot, showAnswer = row.answers.size > 1, listen)
+            Explanation(answer, row.slot, showAnswer = row.answers.size > 1, listen, namesTense)
         }
     }
     // A book opened again with several persons unfolded starts at the person of the question.
@@ -207,7 +258,13 @@ private fun withChangesMarked(answer: ExplainedAnswer, color: Color): AnnotatedS
 }
 
 @Composable
-private fun Explanation(answer: ExplainedAnswer, slot: FormSlot, showAnswer: Boolean, listen: ((String) -> Unit)?) {
+private fun Explanation(
+    answer: ExplainedAnswer,
+    slot: FormSlot,
+    showAnswer: Boolean,
+    listen: ((String) -> Unit)?,
+    namesTense: Boolean,
+) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (showAnswer) Text(spanish(answer.answer), fontWeight = FontWeight.Bold)
         val build = answer.build
@@ -225,7 +282,8 @@ private fun Explanation(answer: ExplainedAnswer, slot: FormSlot, showAnswer: Boo
             Text(build.rulePl)
         }
         // The form alone would not do: one form often serves several persons.
-        ListenButton(answer.answer, listOfNotNull(answer.answer, personName(slot)).joinToString(), listen)
+        val tense = slot.category.nameEs.takeIf { namesTense }
+        ListenButton(answer.answer, listOfNotNull(answer.answer, personName(slot), tense).joinToString(), listen)
     }
 }
 
@@ -273,7 +331,7 @@ private fun BlockChip(
 private fun String.spacesShown() = replace(' ', '␣')
 
 @Composable
-private fun Note(note: CategoryNote, listen: ((String) -> Unit)?) {
+internal fun Note(note: CategoryNote, listen: ((String) -> Unit)?) {
     val sections = listOf(
         R.string.note_meaning to note.meaningPl,
         R.string.note_cues to note.cuesPl,
@@ -315,7 +373,7 @@ private fun NoteHeading(title: Int) {
  * A screen reader hears [name] as well, because the book has many of these buttons.
  */
 @Composable
-private fun ListenButton(text: String, name: String, listen: ((String) -> Unit)?) {
+internal fun ListenButton(text: String, name: String, listen: ((String) -> Unit)?) {
     if (listen == null) return
     val label = spanishInPolish(R.string.listen_to, name)
     TextButton(onClick = { listen(text) }, modifier = Modifier.heightIn(min = 48.dp)) {

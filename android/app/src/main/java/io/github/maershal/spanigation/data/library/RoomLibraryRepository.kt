@@ -38,6 +38,10 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
         LibrarySummary(it.verbs, it.forms, it.builds, it.notes, it.exercises, it.hasExamples, it.canUndo)
     }
 
+    override val changes: Flow<Unit> = database.invalidationTracker.createFlow(
+        "verbs", "forms", "answers", "not_applicable", "builds", "build_blocks", "notes", "note_examples",
+    ).map { }
+
     override fun search(query: String, page: Page): Flow<VerbSearchPage> =
         database.invalidationTracker.createFlow("verbs", "forms", "answers")
             .map { searchNow(query, page) }

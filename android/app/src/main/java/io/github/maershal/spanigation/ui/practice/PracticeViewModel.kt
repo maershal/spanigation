@@ -260,7 +260,8 @@ class PracticeViewModel(
         val title = titles.getValue(question.item.id)
         if (question.openBookForms != null) {
             val page = library.bookPage(title.verb.id, title.slot.category)
-            return PracticeStep.Book(question.key, page, question.item.id, question.openBookForms)
+            val tenses = library.verbEntry(title.verb.id)?.tensesWithForms.orEmpty()
+            return PracticeStep.Book(question.key, page, question.item.id, question.openBookForms, tenses.size > 1)
         }
         return PracticeStep.Card(
             key = question.key,

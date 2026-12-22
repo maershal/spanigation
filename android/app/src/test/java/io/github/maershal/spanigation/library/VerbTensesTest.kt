@@ -1,0 +1,100 @@
+package io.github.maershal.spanigation.library
+
+import io.github.maershal.spanigation.domain.content.CategoryGroup
+import io.github.maershal.spanigation.domain.content.CategoryNote
+import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.content.NotApplicable
+import io.github.maershal.spanigation.domain.content.NoteExample
+import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.content.VerbForm
+import io.github.maershal.spanigation.domain.library.BookPage
+import io.github.maershal.spanigation.domain.library.VerbEntry
+import io.github.maershal.spanigation.ui.library.TenseCoverage
+import io.github.maershal.spanigation.ui.library.TenseTab
+import io.github.maershal.spanigation.ui.library.VerbContent
+import io.github.maershal.spanigation.ui.library.VerbPlace
+import io.github.maershal.spanigation.ui.library.VerbState
+import io.github.maershal.spanigation.ui.library.coverage
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Rules of the table of all tenses without a database or a screen. */
+class VerbTensesTest {
+    private val verb = Verb("salir", "salir", "wychodzić")
+
+    private fun form(tense: VerbCategory, person: Person, vararg answers: String) =
+        FormSlot("salir", tense, person).let { VerbForm(it.formId, it, answers.toList()) }
+
+    private val entry = VerbEntry(
+        verb = verb,
+        forms = listOf(
+            form(VerbCategory.GERUND, Person.NONE, "saliendo"),
+            form(VerbCategory.PRETERITE, Person.FIRST_SINGULAR, "salí"),
+            form(VerbCategory.PRETERITE, Person.FIRST_PLURAL, "salimos"),
+            form(VerbCategory.PRESENT, Person.FIRST_PLURAL, "salimos"),
+            form(VerbCategory.COMMAND, Person.SECOND_SINGULAR, "sal"),
+        ),
+        notApplicable = listOf(
+            NotApplicable(FormSlot("salir", VerbCategory.COMMAND, Person.FIRST_PLURAL), "Przykład"),
+            NotApplicable(FormSlot("salir", VerbCategory.PROHIBITION, Person.FIRST_PLURAL), "Przykład"),
+        ),
+    )
+
+    @Test
+    fun tabsHoldEveryTenseOnceInTheOrderOfTheRegistry() {
+        assertEquals(VerbCategory.entries, TenseTab.entries.flatMap { it.tenses })
+        assertEquals(listOf(9, 4, 7), TenseTab.entries.map { it.tenses.size })
+        assertTrue(TenseTab.SUBJUNCTIVE.tenses.all { it.group == CategoryGroup.SUBJUNTIVO })
+        for (tab in TenseTab.entries) assertTrue(tab.tenses.all { TenseTab.of(it) == tab })
+    }
+
+    @Test
+    fun onlyKnownTensesAreListedAndGapsAreNotMissingForms() {
+        assertEquals(
+            listOf(TenseCoverage(VerbCategory.PRESENT, 1, 6), TenseCoverage(VerbCategory.PRETERITE, 2, 6)),
+            entry.coverage(TenseTab.INDICATIVE),
+        )
+        assertEquals(emptyList<TenseCoverage>(), entry.coverage(TenseTab.SUBJUNCTIVE))
+        // A command has five persons, one of them confirmed not to exist. A gap alone is worth showing with its reason.
+        assertEquals(
+            listOf(
+                TenseCoverage(VerbCategory.COMMAND, 1, 4),
+                TenseCoverage(VerbCategory.PROHIBITION, 0, 4),
+                TenseCoverage(VerbCategory.GERUND, 1, 1),
+            ),
+            entry.coverage(TenseTab.OTHER),
+        )
+    }
+
+    @Test
+    fun gapsAloneDoNotMakeAnotherTense() {
+        assertEquals(
+            listOf(VerbCategory.PRESENT, VerbCategory.PRETERITE, VerbCategory.COMMAND, VerbCategory.GERUND),
+            entry.tensesWithForms,
+        )
+        val one = entry.copy(forms = entry.forms.filter { it.slot.category == VerbCategory.PRETERITE })
+        assertEquals(listOf(VerbCategory.PRETERITE), one.tensesWithForms)
+    }
+
+    @Test
+    fun onlyVisibleTextsMayBeReadAloud() {
+        fun page(tense: VerbCategory) =
+            tense to BookPage.of(verb, tense, entry.forms, entry.notApplicable, builds = emptyList(), note = null)
+        val examples = listOf(NoteExample("Ayer salí.", "Wczoraj wyszedłem.", "Test"))
+        val note = CategoryNote(VerbCategory.PRETERITE, "Sens", "Wskazówki", "Pułapka", "Kontrast", examples)
+        val tenses = setOf(VerbCategory.PRETERITE, VerbCategory.GERUND)
+        val state = VerbState(
+            place = VerbPlace(TenseTab.INDICATIVE, tenses, setOf("salir.pret.1sg", "salir.nf.ger.none", "salir.pres.1pl")),
+            content = VerbContent.Ready(entry, tenses.associate(::page), mapOf(VerbCategory.PRETERITE to note)),
+        )
+        assertEquals(setOf("salir", "salí"), state.audible)
+        assertEquals(setOf("salir", "saliendo"), state.copy(place = state.place.copy(tab = TenseTab.OTHER)).audible)
+        assertEquals(setOf("Ayer salí."), state.copy(place = state.place.copy(note = VerbCategory.PRETERITE)).audible)
+        assertNull("No note, so the table stays", state.copy(place = state.place.copy(note = VerbCategory.GERUND)).openNote)
+        assertEquals(emptySet<String>(), state.copy(content = VerbContent.Loading).audible)
+    }
+}

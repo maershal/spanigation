@@ -8,7 +8,6 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsAtLeast
@@ -61,6 +60,7 @@ class LibraryFlowTest {
     private val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = true))
     private lateinit var viewModel: LibraryViewModel
     private var imports = 0
+    private val opened = mutableListOf<String>()
 
     private fun open(width: Int? = null, fontScale: Float = 1f, darkTheme: Boolean = false) {
         viewModel = LibraryViewModel(db.repository, deck, saved)
@@ -68,7 +68,7 @@ class LibraryFlowTest {
             val content = @Composable {
                 SpanigationTheme(darkTheme) {
                     val state by viewModel.state.collectAsStateWithLifecycle()
-                    LibraryScreen(state, viewModel, onImport = { imports++ })
+                    LibraryScreen(state, viewModel, onImport = { imports++ }, onOpenVerb = { opened += it })
                 }
             }
             if (width == null) {
@@ -119,8 +119,9 @@ class LibraryFlowTest {
         assertEquals(deck, (viewModel.state.value.results as VerbResults.Ready).matches.map { it.verb.lemma })
         for (lemma in deck) {
             scrollTo(hasText(lemma))
-            compose.onNodeWithText(lemma).assertIsDisplayed().assertHasNoClickAction()
+            compose.onNodeWithText(lemma).assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
         }
+        assertEquals(deck, opened)
         compose.onNodeWithText("Wczytuję kolejne…").assertDoesNotExist()
         scrollTo(hasText("Importuj paczkę"))
         compose.onNodeWithText("Importuj paczkę").performClick()
