@@ -29,12 +29,13 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 
 ## Przygotowanie treści
 
-Osobny tor, niezależny od ekranów. Zasady: [decyzje](DECISIONS.md) 116–120 i rozdział F [specyfikacji](docs/01-Wymagania.md).
+Osobny tor, niezależny od ekranów. Zasady: [decyzje](DECISIONS.md) 116–125 i rozdział F [specyfikacji](docs/01-Wymagania.md).
 
 | Krok | Zakres | Status |
 |---|---|---|
 | CF-0 | Zapis decyzji | Ukończony |
-| CF-1 | Silnik odmiany i zestaw 25 czasowników | Gotowy, czeka na przyjęcie |
+| CF-1 | Silnik odmiany i zestaw 25 czasowników | Ukończony |
+| Partia 1 | 25 czasowników w czterech czasach, paczka na czas | Gotowa, czeka na zatwierdzenie właściciela |
 | CF-2 | Porównanie z Wikisłownikiem, Wikidata i Verbecc | Następny |
 | CF-3 | Ranking 100 czasowników | Po CF-2, wymaga zgody na instalacje i pobrania |
 | CF-4 | Znaczenia, zdania i notki dla 100 czasowników | Po CF-3 |

@@ -88,13 +88,17 @@ val copyStarterDeck = tasks.register<CopyPacksTask>("copyStarterDeck") {
     packs.from(repositoryDir.resolve("content/talia-startowa-01.json"))
 }
 val copySamplePacks = tasks.register<CopyPacksTask>("copySamplePacks") {
-    packs.from(repositoryDir.resolve("docs/madryt-demo.json"), repositoryDir.resolve("content/walencja-01.json"))
+    packs.from(
+        repositoryDir.resolve("docs/madryt-demo.json"),
+        repositoryDir.resolve("content/walencja-01.json"),
+        fileTree(repositoryDir.resolve("content")) { include("czasowniki-25-*.json") },
+    )
 }
 
 androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(copyStarterDeck, CopyPacksTask::outputDir)
-        // Madrid and Valencia are for tests only and must not reach the app.
+        // Madrid, Valencia and the verb packs are for tests only and must not reach the app.
         variant.androidTest?.sources?.assets?.addGeneratedSourceDirectory(copySamplePacks, CopyPacksTask::outputDir)
     }
 }

@@ -1,6 +1,6 @@
 # Narzędzie do treści
 
-Działa na komputerze, bez sieci i poza projektem Androida. Tworzy formy czasowników razem z blokami budowy i zapisuje je jako paczkę v1. Zasady: rozdział F [specyfikacji](../../docs/01-Wymagania.md) i [decyzje](../../DECISIONS.md) 116–123.
+Działa na komputerze, bez sieci i poza projektem Androida. Tworzy formy czasowników razem z blokami budowy i zapisuje je jako paczkę v1. Zasady: rozdział F [specyfikacji](../../docs/01-Wymagania.md) i [decyzje](../../DECISIONS.md) 116–125.
 
 ## Przygotowanie (raz)
 
@@ -16,7 +16,8 @@ Uruchamiaj je w katalogu `tools/content-factory`.
 | Cel | Polecenie |
 |---|---|
 | Wszystkie formy czasownika | `.venv\Scripts\python -X utf8 -m factory show levantarse` |
-| Paczka 25 czasowników w `out/` | `.venv\Scripts\python -X utf8 -m factory export` |
+| Jeden czas 25 czasowników w `content/` | `.venv\Scripts\python -X utf8 -m factory export czasowniki-25-presente` (albo `-indefinido`, `-imperfecto`, `-perfecto`) |
+| Pełny zestaw testowy w `out/` (20 kategorii) | `.venv\Scripts\python -X utf8 -m factory export zestaw-wzorcowy-25` |
 | Testy | `.venv\Scripts\python -m pytest -q` |
 
 Samo narzędzie potrzebuje tylko biblioteki standardowej Pythona. `pytest` i `jsonschema` służą testom.
@@ -36,4 +37,4 @@ Hasło jest regularne, gdy zmienia się najwyżej pisownia (*busqué*). Zmiana i
 2. Dopisz do testów formy wpisane ręcznie, nie skopiowane z silnika.
 3. Porównaj całą tabelę z niezależnym źródłem.
 
-Paczka z `out/` jest szkicem. Do nauki trafia dopiero po porównaniu ze źródłami, raporcie `spanish-checker` i zgodzie właściciela.
+Zawartość paczek opisuje `RELEASES` w `export.py`. Pliku w `content/` nie poprawiaj ręcznie: zmień dane i wyeksportuj go ponownie. Paczka z `out/` jest szkicem. Do nauki trafia dopiero po porównaniu ze źródłami, raporcie `spanish-checker` i zgodzie właściciela.

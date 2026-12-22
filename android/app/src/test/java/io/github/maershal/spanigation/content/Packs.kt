@@ -22,6 +22,8 @@ object Packs {
     val starter = text("content/talia-startowa-01.json")
     val madrid = text("docs/madryt-demo.json")
     val valencia = text("content/walencja-01.json")
+    /** The same 25 verbs, one pack for each tense. */
+    val verbTenses = listOf("presente", "indefinido", "imperfecto", "perfecto").map { text("content/czasowniki-25-$it.json") }
     val valenciaSource = text("docs/walencja-01.md")
     val schema = text("docs/paczka-v1.schema.json")
 

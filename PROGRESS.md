@@ -32,10 +32,19 @@ Wykonane testy:
 - Paczka jest zgodna ze schematem v1 i powtarzalna co do bajtu. Bloki odtwarzają bezokolicznik i odpowiedź.
 - Porównanie z angielskim Wikisłownikiem dla 25 czasowników i 21 próbnych: 2395 z 2398 pozycji jednakowych. Różnice to warianty Wikisłownika: *escripto*, *hay*, *pago*.
 - Porównanie ze SpanishDict dla 25 czasowników: 2416 z 2442. Różnice to dodatkowe przyjęte warianty (*voy a levantarme*, *vayamos*) i *hay*.
-
 - `spanish-checker`: wszystkie formy z przeglądu poprawne. Cztery fałszywe lub nieprecyzyjne reguły w objaśnieniach poprawiono i sprawdzono ponownie.
 
-Niewykonane: import paczki w aplikacji, *acabar de* i rozkazy zaimkowe w Wikisłowniku (nie ma ich w tym źródle), ocena osoby biegłej w hiszpańskim z Hiszpanii.
+Niewykonane: *acabar de* i rozkazy zaimkowe w Wikisłowniku (nie ma ich w tym źródle), ocena osoby biegłej w hiszpańskim z Hiszpanii.
+
+Partia 1, 2026-12-22: 25 czasowników w czterech czasach, w osobnych paczkach `content/czasowniki-25-*.json` ([decyzja](DECISIONS.md) 124). Razem 594 formy, 546 objaśnień budowy i 6 wyłączeń *haber* w perfecto. 72 formy powtarzają talię startową słowo w słowo. Paczki czekają na zatwierdzenie właściciela i nie są wbudowane w aplikację.
+
+Wykonane testy:
+- 133 testy narzędzia, 187 lokalnych testów aplikacji i lint, bez błędów.
+- 223 testy na emulatorze (API 37) bez błędów, 1 pominięty: odsłuch wymagający głosu es-ES. Nowy test importuje cztery paczki po kolei: 289, 144, 288 i 294 nowe wpisy, bez zmian i konfliktów, a wcześniejsza ocena zostaje. Ponowny import niczego nie dodaje, a późniejszy Madryt nie zmienia haseł.
+- Ręcznie na emulatorze: wybór pliku, podgląd, szkic i zatwierdzenie presente oraz perfecto, lista 25 haseł, tabela *levantarse*, wyłączenia *haber* i karta w rundzie.
+- `spanish-checker` przeczytał wszystkie 522 nowe formy: bez błędów w formach i znaczeniach. Błędne zdanie w 23 objaśnieniach poprawiono i sprawdzono ponownie.
+
+Niewykonane: import na telefonie właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## Zmiany W1–W6
 
