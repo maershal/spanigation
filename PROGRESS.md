@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Dla listy czasowników (W6) gotowy jest sam odczyt wyszukiwarki (09a), bez ekranu.
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest w kodzie i czeka na testy na emulatorze oraz ocenę właściciela.
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -15,7 +15,9 @@ Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Szkic można zatwierdzić na końcu podglądu, po decyzji przy każdym konflikcie i potwierdzeniu. Nowe karty odmiany wchodzą wtedy do nauki; zdania poczekają na quizy.
 - „Cofnij zmianę treści” na karcie Biblioteka pojawia się, gdy jest co cofnąć. Pokazuje skutki i po potwierdzeniu cofa tylko najnowszą zmianę. Przy starszej podaje, co ją blokuje i w jakiej kolejności cofać. Oceny, terminy i dziennik zmian zostają.
 
-Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani ręcznego poprawiania wpisów.
+- „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, a przy trafieniu przez odmianę podaje znalezioną formę. Stąd też otwiera się import.
+
+Nie ma jeszcze ekranu jednego hasła, wyboru zestawu, quizów ani ręcznego poprawiania wpisów.
 
 ## Zmiany W1–W6
 
@@ -24,11 +26,11 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani ręcznego po
 | Zmiana | Wymagania | Kod | Odbiór właściciela |
 |---|---|---|---|
 | W1 · Karta | Uzgodnione | Gotowe | Przyjęte z M1 |
-| W2 · Nawigacja | Uzgodnione | Zwijane sekcje gotowe; pasek i Ustawienia później | Przyjęte z M1, bez paska i Ustawień |
+| W2 · Nawigacja | Uzgodnione | Zwijane sekcje i pasek z dwiema sekcjami gotowe; Ustawienia później | Przyjęte z M1, bez paska i Ustawień |
 | W3 · Kilka osób w książce | Uzgodnione, zgoda na migrację 2026-12-21 | Gotowe, baza w wersji 2 | Przyjęte z M1; ocena układu książki na telefonie czeka |
 | W4 · O czasie | Uzgodnione | Gotowe | Przyjęte z M1 |
 | W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
-| W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; jest odczyt wyszukiwarki (09a) | Nie |
+| W6 · Lista i wyłączenia | Uzgodnione | Lista i wyszukiwanie (09b), bez wyłączeń i filtrów | Czeka na ocenę |
 
 ## Odbiór M1
 
@@ -46,6 +48,19 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy liście czasowników (09b)
+
+Ekran „Biblioteka” i dolny pasek, 2026-12-22. Baza zostaje w wersji 2, `docs/`, `content/` i biblioteki bez zmian. **Na emulatorze niczego jeszcze nie uruchomiono**, bo próby urządzeniowe wymagają zgody właściciela.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne | 179 z 179, w tym 8 nowych: spóźniona odpowiedź, błąd i ponowienie, strony 50/100/120, jedno doczytanie naraz, wybór pokazywanych form |
+| Kompilacja aplikacji i testów na emulator | Powodzenie |
+| Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach; brak |
+| 10 nowych testów Compose: 12 haseł, polskie znaczenie i forma, 0 wyników, szybkie pisanie, 230 haseł i odtworzenie stanu, import przy otwartym wyszukiwaniu, pusta biblioteka, błąd odczytu, 320 dp z tekstem 200% w obu motywach, przełączanie sekcji w trakcie rundy | Napisane, **nieuruchomione** |
+| Istniejące testy na emulatorze | **Niepowtórzone**, choć zmieniła się nawigacja |
+| Wygląd na zrzutach, klawiatura ekranowa, TalkBack, szybkość (G02) | **Niesprawdzone** |
 
 ## Sprawdzone przy wyszukiwarce (09a)
 

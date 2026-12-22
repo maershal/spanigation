@@ -3,14 +3,18 @@ package io.github.maershal.spanigation
 import android.database.Cursor
 import android.database.DatabaseUtils
 import android.database.sqlite.SQLiteDatabase
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -19,6 +23,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import org.junit.Assert.assertEquals
@@ -88,7 +93,7 @@ class MainActivityTest {
         waitFor("Samodzielnie poprawne: 9 z 10")
         assertEquals(before + 10, storedAttempts())
         tap("Zakończ")
-        waitFor("Dzisiaj")
+        waitForTitle("Dzisiaj")
         waitFor("Powtórz błędy · 1 forma")
         // The theme card has stayed unfolded since card 4.
         choose("Jak w systemie")
@@ -156,6 +161,66 @@ class MainActivityTest {
         composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         waitFor("Zestaw")
     }
+
+    /** The bar leads between working sections only, keeps their state, and gives way to a round. */
+    @Test
+    fun sectionsKeepTheirStateAndTheRoundIsNotTouched() {
+        startRound()
+        val before = storedAttempts()
+        knowIt(1)
+        waitFor("Karta 2 z 10")
+        composeRule.onNode(section("Biblioteka")).assertDoesNotExist()
+        val asked = currentQuestion()
+        back()
+        waitFor("Wznów · karta 2/10")
+
+        openSection("Biblioteka")
+        waitForTitle("Biblioteka")
+        waitFor("12 haseł")
+        composeRule.onNode(hasSetTextAction()).performTextInput("salio")
+        waitFor("1 hasło")
+        openSection("Dzisiaj")
+        waitFor("Wznów · karta 2/10")
+        openSection("Biblioteka")
+        composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("salio"), TIMEOUT)
+        waitFor("1 hasło")
+
+        // "Back" keeps the query as well, and so does the import opened from here.
+        back()
+        waitFor("Wznów · karta 2/10")
+        openSection("Biblioteka")
+        waitFor("Importuj paczkę")
+        composeRule.onNodeWithText("Importuj paczkę").performClick()
+        waitFor("Nowa paczka")
+        composeRule.onNode(section("Dzisiaj")).assertDoesNotExist()
+        back()
+        waitForTitle("Biblioteka")
+        composeRule.activityRule.scenario.recreate()
+        composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("salio"), TIMEOUT)
+
+        openSection("Dzisiaj")
+        tap("Wznów · karta 2/10")
+        waitFor("Karta 2 z 10")
+        assertEquals(asked, currentQuestion())
+        assertEquals(before + 1, storedAttempts())
+        back()
+        tap("Zakończ rundę")
+        waitFor("Zestaw")
+    }
+
+    private fun section(name: String) =
+        hasText(name) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
+
+    private fun openSection(name: String) {
+        composeRule.waitUntilExactlyOneExists(section(name), TIMEOUT)
+        composeRule.onNode(section(name)).assertHeightIsAtLeast(48.dp).performClick()
+        composeRule.waitUntilExactlyOneExists(section(name) and isSelected(), TIMEOUT)
+    }
+
+    private fun back() = composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+
+    /** The bar at the bottom repeats the name of the section. */
+    private fun waitForTitle(text: String) = composeRule.waitUntilExactlyOneExists(hasText(text) and isHeading(), TIMEOUT)
 
     private fun knowIt(number: Int) {
         waitFor("Karta $number z 10")
@@ -246,7 +311,8 @@ class MainActivityTest {
 
     private fun assertStartScreen() {
         val versionText = composeRule.activity.getString(R.string.home_version, BuildConfig.VERSION_NAME)
-        for (text in listOf("Dzisiaj", "Zestaw", "Wersja próbna")) {
+        waitForTitle("Dzisiaj")
+        for (text in listOf("Zestaw", "Wersja próbna")) {
             waitFor(text)
             composeRule.onNodeWithText(text).performScrollTo().assertIsDisplayed()
         }
