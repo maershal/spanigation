@@ -1,0 +1,376 @@
+package io.github.maershal.spanigation.library
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.FontScale
+import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasStateDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.junit4.StateRestorationTester
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.then
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.test.espresso.Espresso
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.db.TestDatabase
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.ui.library.VerbContent
+import io.github.maershal.spanigation.ui.library.VerbScreen
+import io.github.maershal.spanigation.ui.library.VerbViewModel
+import io.github.maershal.spanigation.ui.library.verbContent
+import io.github.maershal.spanigation.ui.theme.SpanigationTheme
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** The real table of tenses, view model and database. [TENSES_PACK] is test data and never reaches the app. */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(AndroidJUnit4::class)
+class VerbFlowTest {
+    @get:Rule(order = 0)
+    val db = TestDatabase()
+
+    @get:Rule(order = 1)
+    val compose = createComposeRule()
+
+    private class FakeSpeaker : Speaker {
+        override val isAvailable = MutableStateFlow(true)
+        val heard = mutableListOf<String>()
+        override fun prepare() = Unit
+        override fun toggle(text: String) { heard += text }
+        override fun stop() = Unit
+    }
+
+    private val restoration by lazy { StateRestorationTester(compose) }
+    private val speaker = FakeSpeaker()
+    private val saved = SavedStateHandle()
+    private lateinit var viewModel: VerbViewModel
+    private var backs = 0
+
+    private fun open(
+        withManyTenses: Boolean = true,
+        start: VerbCategory? = null,
+        width: Int? = null,
+        darkTheme: Boolean = false,
+    ) {
+        runBlocking {
+            db.loadStarterDeck()
+            if (withManyTenses) db.import(TENSES_PACK)
+        }
+        viewModel = VerbViewModel("salir", start, db.repository, speaker, saved)
+        restoration.setContent {
+            val content = @Composable {
+                SpanigationTheme(darkTheme) {
+                    val state by viewModel.state.collectAsStateWithLifecycle()
+                    VerbScreen(state, viewModel, R.string.tenses_back_to_list, onBack = { backs++ })
+                }
+            }
+            if (width == null) {
+                content()
+            } else {
+                DeviceConfigurationOverride(
+                    DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, 640.dp)) then
+                        DeviceConfigurationOverride.FontScale(2f),
+                ) { content() }
+            }
+        }
+        waitFor(hasText("salir"))
+    }
+
+    /** The process ends and the app starts again: only the saved state and the database are left. */
+    private fun restart() {
+        val left = SavedStateHandle(saved.keys().associateWith { saved.get<Any>(it) })
+        viewModel = VerbViewModel("salir", null, db.repository, speaker, left)
+        restoration.emulateSavedInstanceStateRestore()
+    }
+
+    private fun waitFor(matcher: SemanticsMatcher) = compose.waitUntilExactlyOneExists(matcher, TIMEOUT)
+
+    private fun scrollTo(matcher: SemanticsMatcher) {
+        compose.waitUntil(TIMEOUT) {
+            runCatching { compose.onNode(hasScrollToNodeAction()).performScrollToNode(matcher) }.isSuccess ||
+                runCatching { compose.onNode(matcher).assertIsDisplayed() }.isSuccess
+        }
+    }
+
+    private fun header(tense: String) = hasText(tense) and isHeading() and hasClickAction()
+
+    private fun tap(matcher: SemanticsMatcher) {
+        scrollTo(matcher)
+        compose.onNode(matcher).performClick()
+        compose.waitForIdle()
+    }
+
+    private fun assertHeader(tense: String, isOpen: Boolean) {
+        scrollTo(header(tense))
+        compose.onNode(header(tense)).assert(hasStateDescription(if (isOpen) "rozwinięta" else "zwinięta"))
+    }
+
+    private fun top(matcher: SemanticsMatcher) = compose.onNode(matcher).fetchSemanticsNode().positionInRoot.y
+
+    @Test
+    fun starterVerbHasOneRealTenseAndSaysWhatIsMissing() {
+        open(withManyTenses = false)
+        compose.onNodeWithText("Oznajmujący").assertIsSelected()
+        assertHeader(PRETERITE, isOpen = false)
+        compose.onNode(header("Presente")).assertDoesNotExist()
+        scrollTo(hasText("Brak danych"))
+        compose.onNode(hasText("Brak danych") and hasText("Presente · Pretérito imperfecto", substring = true)).assertIsDisplayed()
+
+        tap(header(PRETERITE))
+        waitFor(hasText("salió"))
+        for (tab in listOf("Łączący", "Inne")) {
+            tap(hasText(tab))
+            waitFor(hasText(NOTHING))
+            compose.onNode(isHeading() and hasClickAction()).assertDoesNotExist()
+        }
+        tap(hasText("Oznajmujący"))
+        assertHeader(PRETERITE, isOpen = true)
+    }
+
+    @Test
+    fun severalTensesAndPersonsStayUnfoldedTogether() {
+        open()
+        tap(header("Presente"))
+        tap(header(PRETERITE))
+        assertHeader("Presente", isOpen = true)
+        assertHeader(PRETERITE, isOpen = true)
+        // The same form of the same person in two tenses still gives two different buttons.
+        for (tense in listOf(0, 1)) {
+            scrollTo(hasText(listOf("salgo", "salí")[tense]))
+            val rows = hasText("salimos") and hasClickAction()
+            if (tense == 0) {
+                scrollTo(rows)
+                compose.onAllNodes(rows)[0].performClick()
+            } else {
+                scrollTo(hasText("salisteis"))
+                val all = compose.onAllNodes(rows)
+                all[all.fetchSemanticsNodes().lastIndex].performClick()
+            }
+            compose.waitForIdle()
+        }
+        assertEquals(setOf("salir.pres.1pl", "salir.pret.1pl"), viewModel.state.value.place.openForms)
+        tap(hasText("Posłuchaj: salimos, nosotros/as, $PRETERITE"))
+        tap(hasText("Posłuchaj: salimos, nosotros/as, Presente"))
+        assertEquals(listOf("salimos", "salimos"), speaker.heard)
+
+        tap(header("Presente"))
+        assertHeader("Presente", isOpen = false)
+        assertHeader(PRETERITE, isOpen = true)
+        restart()
+        assertHeader("Presente", isOpen = false)
+        assertHeader(PRETERITE, isOpen = true)
+        assertEquals(setOf("salir.pres.1pl", "salir.pret.1pl"), viewModel.state.value.place.openForms)
+    }
+
+    @Test
+    fun otherGroupsAreHonestAboutPersonsVariantsAndGaps() {
+        open()
+        tap(hasText("Łączący"))
+        tap(header("Imperfecto de subjuntivo"))
+        compose.onNode(header("Imperfecto de subjuntivo") and hasText("Formy: 1 z 6")).assertExists()
+        tap(hasText("saliera / saliese"))
+        scrollTo(hasText("Odrzuć -ir, dodaj -iera."))
+        waitFor(hasText("Brak objaśnienia budowy"))
+        waitFor(hasText("Posłuchaj: saliese, yo, Imperfecto de subjuntivo"))
+
+        tap(hasText("Inne"))
+        tap(header("Imperativo afirmativo"))
+        waitFor(hasText("Nie dotyczy: Przykład testowy"))
+        waitFor(hasText("usted") and hasText("Brak danych"))
+        compose.onNodeWithText("yo").assertDoesNotExist()
+        tap(header("Gerundio"))
+        scrollTo(hasText("Forma nieosobowa"))
+        tap(hasText("saliendo"))
+        waitFor(hasText("Posłuchaj: saliendo, Gerundio"))
+        assertHeader("Imperativo afirmativo", isOpen = true)
+    }
+
+    @Test
+    fun noteOpensOnlyWhereItExistsAndReturnsToTheSamePlace() {
+        open()
+        val before = db.dump()
+        tap(header("Presente"))
+        tap(header(PRETERITE))
+        compose.onNodeWithText("O czasie: Presente").assertDoesNotExist()
+        // The forms are read after the tap, and until then there is nothing to scroll.
+        waitFor(hasText("salgo"))
+        waitFor(hasText("salieron"))
+        scrollTo(NOTE)
+        val unscrolled = top(NOTE)
+        compose.onNode(hasScrollToNodeAction()).performTouchInput { swipeUp(startY = centerY, endY = centerY - 400f) }
+        compose.waitForIdle()
+        val place = viewModel.state.value.place
+        val position = top(NOTE)
+        assertTrue("$unscrolled → $position", position < unscrolled - 100)
+
+        compose.onNode(NOTE).assertHeightIsAtLeast(48.dp).performClick()
+        waitFor(hasText("Wskazówki"))
+        // Rotation and the end of the process.
+        restart()
+        waitFor(hasText("Wskazówki"))
+        compose.onNodeWithText("Posłuchaj: Ayer comí pizza.").performScrollTo().performClick()
+        assertEquals("Ayer comí pizza.", speaker.heard.last())
+        Espresso.pressBack()
+        waitFor(NOTE)
+        assertEquals(place, viewModel.state.value.place)
+        assertEquals(position, top(NOTE), 1f)
+        compose.onNode(NOTE).assertIsFocused()
+
+        compose.onNode(NOTE).performClick()
+        waitFor(hasText("Wróć do czasów"))
+        compose.onNodeWithText("Wróć do czasów").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        waitFor(NOTE)
+        compose.onNode(NOTE).assertIsFocused()
+        assertEquals(position, top(NOTE), 1f)
+        assertEquals(0, backs)
+        assertEquals("Looking around writes nothing", before, db.dump())
+    }
+
+    @Test
+    fun withoutAVoiceNothingOffersToListen() {
+        speaker.isAvailable.value = false
+        open(start = VerbCategory.PRETERITE)
+        waitFor(hasText("salió"))
+        tap(hasText("salió"))
+        waitFor(hasText("-ió", substring = true))
+        compose.onNode(hasText("Posłuchaj", substring = true)).assertDoesNotExist()
+    }
+
+    @Test
+    fun startsAtTheTenseOfTheBook() {
+        open(start = VerbCategory.GERUND)
+        waitFor(hasText("saliendo"))
+        compose.onNodeWithText("Inne").assertIsSelected()
+        assertHeader("Imperativo afirmativo", isOpen = false)
+    }
+
+    @Test
+    fun onlyUnfoldedTensesAreReadAndContentStaysCurrent() {
+        open(start = VerbCategory.PRETERITE)
+        val content = runBlocking { db.repository.verbContent("salir", setOf(VerbCategory.PRESENT)) } as VerbContent.Ready
+        assertEquals(setOf(VerbCategory.PRESENT), content.pages.keys)
+        assertEquals(setOf(VerbCategory.PRETERITE), content.notes.keys)
+        assertFalse(content.entry.forms.isEmpty())
+
+        waitFor(hasText("salió"))
+        runBlocking { db.import(LATER_PACK) }
+        waitFor(header("Futuro simple"))
+        assertHeader(PRETERITE, isOpen = true)
+    }
+
+    @Test
+    fun failedReadCanBeRepeated() {
+        runBlocking { db.loadStarterDeck() }
+        db.execute("ALTER TABLE not_applicable RENAME TO hidden")
+        viewModel = VerbViewModel("salir", null, db.repository, speaker, saved)
+        restoration.setContent {
+            SpanigationTheme {
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                VerbScreen(state, viewModel, R.string.tenses_back_to_list, onBack = { backs++ })
+            }
+        }
+        waitFor(hasText("Nie udało się wczytać odmiany."))
+        db.execute("ALTER TABLE hidden RENAME TO not_applicable")
+        compose.onNodeWithText("Spróbuj ponownie").performClick()
+        waitFor(header(PRETERITE))
+        compose.onNodeWithText("← Wróć do listy").performClick()
+        assertEquals(1, backs)
+    }
+
+    @Test
+    fun narrowDarkScreenWithLargeTextReachesEverything() = narrowScreen(darkTheme = true)
+
+    @Test
+    fun narrowLightScreenWithLargeTextReachesEverything() = narrowScreen(darkTheme = false)
+
+    /** 320 dp with text at 200%. */
+    private fun narrowScreen(darkTheme: Boolean) {
+        open(width = 320, darkTheme = darkTheme)
+        for (tab in listOf("Oznajmujący", "Łączący", "Inne")) {
+            scrollTo(hasText(tab))
+            val node = compose.onNodeWithText(tab).assertIsDisplayed().assertHeightIsAtLeast(48.dp).fetchSemanticsNode()
+            assertTrue("$tab fits in one line", node.size.height / compose.density.density < 90)
+        }
+        tap(header("Presente"))
+        tap(header(PRETERITE))
+        tap(hasText("salieron"))
+        for (text in listOf("Posłuchaj: salieron, ellos / ellas / ustedes, $PRETERITE", "O czasie: $PRETERITE", "← Wróć do listy")) {
+            scrollTo(hasText(text))
+            compose.onNodeWithText(text).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
+        tap(NOTE)
+        for (text in listOf("← Wróć do czasów", "Wróć do czasów")) {
+            waitFor(hasText(text))
+            compose.onNodeWithText(text).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
+    }
+
+    private companion object {
+        const val TIMEOUT = 15_000L
+        const val PRETERITE = "Pretérito perfecto simple (indefinido)"
+        const val NOTHING = "Brak danych. Biblioteka nie ma jeszcze w tej grupie żadnej odmiany tego czasownika."
+        val NOTE = hasText("O czasie: $PRETERITE")
+    }
+}
+
+/** More tenses of a verb of the starter deck: complete, partial, with two variants, a gap and no person. */
+val TENSES_PACK = """
+    {
+      "schemaVersion": 1, "packId": "tenses-01", "titlePl": "Czasy", "locale": "es-ES", "source": "test",
+      "verbs": [],
+      "forms": [
+        {"id": "salir.pres.1sg", "verbId": "salir", "category": "ind.pres", "person": "1sg", "answers": ["salgo"]},
+        {"id": "salir.pres.2sg", "verbId": "salir", "category": "ind.pres", "person": "2sg", "answers": ["sales"]},
+        {"id": "salir.pres.3sg", "verbId": "salir", "category": "ind.pres", "person": "3sg", "answers": ["sale"]},
+        {"id": "salir.pres.1pl", "verbId": "salir", "category": "ind.pres", "person": "1pl", "answers": ["salimos"]},
+        {"id": "salir.pres.2pl", "verbId": "salir", "category": "ind.pres", "person": "2pl", "answers": ["salís"]},
+        {"id": "salir.pres.3pl", "verbId": "salir", "category": "ind.pres", "person": "3pl", "answers": ["salen"]},
+        {"id": "salir.subj.impf.1sg", "verbId": "salir", "category": "subj.impf", "person": "1sg", "answers": ["saliera", "saliese"]},
+        {"id": "salir.imp.aff.2sg", "verbId": "salir", "category": "imp.aff", "person": "2sg", "answers": ["sal"]},
+        {"id": "salir.nf.ger.none", "verbId": "salir", "category": "nf.ger", "person": "none", "answers": ["saliendo"]}
+      ],
+      "exercises": [],
+      "builds": [
+        {"formId": "salir.subj.impf.1sg", "answer": "saliera", "rulePl": "Odrzuć -ir, dodaj -iera.",
+         "blocks": [{"op": "keep", "text": "sal"}, {"op": "remove", "text": "ir"}, {"op": "add", "text": "iera"}]}
+      ],
+      "notApplicable": [{"verbId": "salir", "category": "imp.aff", "person": "1pl", "reasonPl": "Przykład testowy"}]
+    }
+""".trimIndent()
+
+private val LATER_PACK = """
+    {
+      "schemaVersion": 1, "packId": "later-01", "titlePl": "Później", "locale": "es-ES", "source": "test",
+      "verbs": [],
+      "forms": [{"id": "salir.fut.1sg", "verbId": "salir", "category": "ind.fut", "person": "1sg", "answers": ["saldré"]}],
+      "exercises": []
+    }
+""".trimIndent()

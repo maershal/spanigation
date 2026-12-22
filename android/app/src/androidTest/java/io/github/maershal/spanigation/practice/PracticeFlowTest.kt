@@ -11,6 +11,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.InterceptPlatformTextInput
@@ -58,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -66,6 +68,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
@@ -97,6 +100,8 @@ import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.home.HomeActions
 import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
+import io.github.maershal.spanigation.ui.library.VerbScreen
+import io.github.maershal.spanigation.ui.library.VerbViewModel
 import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
 import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
@@ -1224,6 +1229,55 @@ class PracticeFlowTest {
         assertEquals(4, seen.size)
     }
 
+    /** The table is offered only in a book, so whoever sees it has already been noted as helped. */
+    @Test
+    fun allTensesOpenFromTheBookAndReturnToIt() {
+        runBlocking { db.import(CONSEGUIR_PACK) }
+        show(AnswerMethod.TYPED)
+        waitFor("Sprawdź")
+        type("cons")
+        compose.onNodeWithText(ALL_TENSES).assertDoesNotExist()
+        tap("Książka")
+        waitFor("Budowa formy")
+        settle()
+        compose.onNodeWithText(ALL_TENSES).assertDoesNotExist()
+        tap("Wróć do karty")
+
+        runBlocking { db.import(SECOND_TENSE_PACK) }
+        val asked = question()
+        tap("Książka")
+        waitFor(ALL_TENSES)
+        val other = if (asked.item.id == "conseguir.pret.3pl") "conseguiste" else "consiguieron"
+        tapRow(other)
+        assertRows(other to true)
+        settle()
+        val before = question()
+        val stored = db.dump()
+        compose.onNodeWithText(ALL_TENSES).performScrollTo()
+        val place = top(ALL_TENSES)
+        tap(ALL_TENSES)
+        waitFor("← Wróć do książki")
+        waitFor("consiguió")
+        // The other tense is unfolded here only and never becomes a part of the open book.
+        compose.onNode(hasText("Presente") and hasClickAction()).performScrollTo().performClick()
+        tapRow("consigo")
+        settle()
+        assertEquals(stored, db.dump())
+        // Stays above the list, so there is nothing to scroll.
+        compose.onNodeWithText("← Wróć do książki").performClick()
+
+        waitFor("Budowa formy")
+        settle()
+        compose.onNodeWithText(ALL_TENSES).assertIsFocused()
+        assertRows(other to true)
+        assertEquals(before, question())
+        assertEquals("The book has not moved", place, top(ALL_TENSES), 1f)
+        tap("Wróć do karty")
+        waitForField("cons")
+        waitFor(HELPED)
+        assertEquals(0, attempts())
+    }
+
     /** Approved in the app, so unlike [TestDatabase.import] it can be undone. */
     private fun approveGaps() = runBlocking {
         val imports = RoomPackImport(db.database, db.repository, JsonContentPackReader(), time)
@@ -1534,6 +1588,7 @@ class PracticeFlowTest {
 
     private var keyboardRequest: PlatformTextInputMethodRequest? = null
     private var isHome by mutableStateOf(false)
+    private var shownTense by mutableStateOf<Pair<String, VerbCategory>?>(null)
     private var forcedSize: DpSize? = null
     private var fontScale = 2f
     private var darkTheme by mutableStateOf(false)
@@ -1602,9 +1657,22 @@ class PracticeFlowTest {
         } else {
             val model = viewModel { PracticeViewModel(sessions, reviews, db.repository, settings, drafts, speaker, clock) }
             this.model = model
-            val state by model.state.collectAsStateWithLifecycle()
-            ListeningWhileResumed(speaker)
-            PracticeScreen(state, model, onBack = {})
+            // Keeps the state of a covered screen, as the navigation of the app does.
+            val screens = rememberSaveableStateHolder()
+            val tense = shownTense
+            if (tense != null) {
+                val verbModel = viewModel(key = "verb $tense") {
+                    VerbViewModel(tense.first, tense.second, db.repository, speaker, SavedStateHandle())
+                }
+                val state by verbModel.state.collectAsStateWithLifecycle()
+                VerbScreen(state, verbModel, R.string.tenses_back_to_book, onBack = { shownTense = null })
+            } else {
+                screens.SaveableStateProvider("practice") {
+                    val state by model.state.collectAsStateWithLifecycle()
+                    ListeningWhileResumed(speaker)
+                    PracticeScreen(state, model, onBack = {}, onAllTenses = { verb, tense -> shownTense = verb to tense })
+                }
+            }
         }
     }
 
@@ -1765,6 +1833,7 @@ class PracticeFlowTest {
         const val BLANK = "Wpisz formę albo wybierz „Nie wiem”."
         const val TOO_LONG = "Tekst bez zmian. Limit: 120 znaków."
         const val HELPED = "Z pomocą książki · wróci do powtórki"
+        const val ALL_TENSES = "Zobacz wszystkie czasy"
         const val RETRY = "Spróbuj ponownie"
         const val DRAFT_FAILED = "Nie udało się zapisać wpisanego tekstu. Nadal jest w polu, a ponowienie niczego nie ocenia."
     }
@@ -1808,6 +1877,17 @@ private val CONSEGUIR_PACK = """
         {"id": "conseguir.pret.1pl", "verbId": "conseguir", "category": "ind.pret", "person": "1pl", "answers": ["conseguimos"]},
         {"id": "conseguir.pret.2pl", "verbId": "conseguir", "category": "ind.pret", "person": "2pl", "answers": ["conseguisteis"]},
         {"id": "conseguir.pret.3pl", "verbId": "conseguir", "category": "ind.pret", "person": "3pl", "answers": ["consiguieron"]}
+      ],
+      "exercises": []
+    }
+""".trimIndent()
+
+private val SECOND_TENSE_PACK = """
+    {
+      "schemaVersion": 1, "packId": "conseguir-02", "titlePl": "Conseguir 2", "locale": "es-ES", "source": "test",
+      "verbs": [],
+      "forms": [
+        {"id": "conseguir.pres.1sg", "verbId": "conseguir", "category": "ind.pres", "person": "1sg", "answers": ["consigo"]}
       ],
       "exercises": []
     }

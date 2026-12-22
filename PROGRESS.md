@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela.
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela.
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -16,8 +16,10 @@ Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Cofnij zmianę treści” na karcie Biblioteka pojawia się, gdy jest co cofnąć. Pokazuje skutki i po potwierdzeniu cofa tylko najnowszą zmianę. Przy starszej podaje, co ją blokuje i w jakiej kolejności cofać. Oceny, terminy i dziennik zmian zostają.
 
 - „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, a przy trafieniu przez odmianę podaje znalezioną formę. Stąd też otwiera się import.
+- Stuknięcie hasła otwiera jego tabele czasów w zakładkach „Oznajmujący”, „Łączący” i „Inne”. Można rozwinąć kilka czasów i osób naraz. Czasy bez danych są wymienione z nazwy, a „? O czasie” jest tylko przy czasie z notką. Powrót z notki, obrót i ponowne uruchomienie wracają w to samo miejsce.
+- „Zobacz wszystkie czasy” w książce otwiera te same tabele, gdy hasło ma formy w co najmniej dwóch czasach. Talia startowa ma jeden czas, więc przycisku na razie nie widać.
 
-Nie ma jeszcze ekranu jednego hasła, wyboru zestawu, quizów ani ręcznego poprawiania wpisów.
+Nie ma jeszcze wyboru zestawu, quizów ani ręcznego poprawiania wpisów.
 
 ## Zmiany W1–W6
 
@@ -29,7 +31,7 @@ Nie ma jeszcze ekranu jednego hasła, wyboru zestawu, quizów ani ręcznego popr
 | W2 · Nawigacja | Uzgodnione | Zwijane sekcje i pasek z dwiema sekcjami gotowe; Ustawienia później | Przyjęte z M1, bez paska i Ustawień |
 | W3 · Kilka osób w książce | Uzgodnione, zgoda na migrację 2026-12-21 | Gotowe, baza w wersji 2 | Przyjęte z M1; ocena układu książki na telefonie czeka |
 | W4 · O czasie | Uzgodnione | Gotowe | Przyjęte z M1 |
-| W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
+| W5 · Wszystkie czasy | Uzgodnione | Gotowe (10) | Układ przyjęty 2026-12-22 |
 | W6 · Lista i wyłączenia | Uzgodnione | Lista i wyszukiwanie (09b), bez wyłączeń i filtrów | Lista przyjęta 2026-12-22 |
 
 ## Odbiór M1
@@ -48,6 +50,24 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy tabelach czasów (10)
+
+Ekran hasła i przejście z książki, 2026-12-22. Baza zostaje w wersji 2, `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu, za zgodą właściciela. Talia startowa ma tylko *pretérito perfecto simple*, więc pozostałe czasy pochodziły z paczek testowych, których nie ma w APK.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne | 183 z 183, w tym 4 nowe: podział 20 kategorii na zakładki, osoby możliwe w danym czasie, próg dwóch czasów |
+| Wszystkie testy na emulatorze | 212 z 213, 1 pominięty: prawdziwy głos, bo świeży profil nie miał głosu es-ES; w dwóch wcześniejszych przebiegach ten test przeszedł. 12 nowych: kilka czasów i osób naraz, inne grupy, notka i powrót po obrocie i odtworzeniu, brak głosu, treść zmieniona pod ekranem, błąd odczytu, 320 dp z tekstem 200% w obu motywach, przejście z książki bez zmian w bazie |
+| Lint, paczki w APK | 0 błędów, 5 ostrzeżeń o nowszych wersjach; tylko talia startowa |
+| Ręcznie: dwa rozwinięte czasy → „?” → powrót | To samo przewinięcie, fokus na przycisku notki |
+| Ręcznie: rozkaz, gerundio, dwa warianty, forma bez objaśnienia | Bez *yo*; „Forma nieosobowa”; oba warianty; „Brak objaśnienia budowy” |
+| Ręcznie: karta → książka → wszystkie czasy → powrót | Ta sama karta, ten sam licznik i zapisana pomoc |
+| Ręcznie: zakończenie procesu przy otwartej tabeli | Tabela wraca z rozwiniętym czasem |
+| Ręcznie: oba motywy, 320 dp z tekstem 200% | Wszystko osiągalne; obejrzane na zrzutach |
+| Ręcznie: TalkBack, od powrotu do paska | Kolejność jak na ekranie, osoba z formą to jeden przystanek; mowy nie słuchano |
+
+Próba na małym ekranie wykryła, że „Oznajmujący” łamał się w środku wyrazu. Przy powiększonym tekście zakładki stoją teraz jedna pod drugą. Czysty był trzeci pełny przebieg. W pierwszym zawiodły 2 testy: jeden przez paczkę zostawioną po próbie ręcznej, drugi przewijał do stałego przycisku i jest poprawiony. W drugim zawiodły 2 inne, z importu i cofania, na przeciążonym emulatorze; po jego ponownym uruchomieniu przeszły bez zmian w kodzie. Nie sprawdzano telefonu, brzmienia wymowy ani kompilacji release.
 
 ## Sprawdzone przy liście czasowników (09b)
 

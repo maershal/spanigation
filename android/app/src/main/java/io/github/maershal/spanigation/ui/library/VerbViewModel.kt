@@ -1,0 +1,180 @@
+package io.github.maershal.spanigation.ui.library
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import io.github.maershal.spanigation.domain.content.CategoryNote
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.BookPage
+import io.github.maershal.spanigation.domain.library.BookRow
+import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.library.VerbEntry
+import io.github.maershal.spanigation.domain.speech.Speaker
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+
+/** What the user has chosen in the table. Any number of tenses and forms may be unfolded, in every tab. */
+data class VerbPlace(
+    val tab: TenseTab = TenseTab.INDICATIVE,
+    val openTenses: Set<VerbCategory> = emptySet(),
+    val openForms: Set<String> = emptySet(),
+    /** The tense whose note covers the table. */
+    val note: VerbCategory? = null,
+)
+
+data class VerbState(
+    val place: VerbPlace = VerbPlace(),
+    val content: VerbContent = VerbContent.Loading,
+    /** The phone has a suitable voice. */
+    val canListen: Boolean = false,
+) {
+    /** Null also when the note has left the library since. */
+    val openNote: CategoryNote? get() = (content as? VerbContent.Ready)?.notes?.get(place.note)
+
+    /** The only texts that may be read aloud now. All of them are on the screen. */
+    val audible: Set<String>
+        get() {
+            if (content !is VerbContent.Ready) return emptySet()
+            openNote?.let { note -> return note.examples.map { it.es }.toSet() }
+            return buildSet {
+                add(content.entry.verb.lemma)
+                for (tense in place.openTenses.filter { TenseTab.of(it) == place.tab }) {
+                    for (row in content.pages[tense]?.rows.orEmpty()) {
+                        if (row is BookRow.Form && row.slot.formId in place.openForms) addAll(row.answers.map { it.answer })
+                    }
+                }
+            }
+        }
+}
+
+sealed interface VerbContent {
+    data object Loading : VerbContent
+
+    data object Failed : VerbContent
+
+    /** The verb has been withdrawn. */
+    data object Gone : VerbContent
+
+    /** [pages] holds only unfolded tenses, [notes] every tense of the verb that has one. */
+    data class Ready(
+        val entry: VerbEntry,
+        val pages: Map<VerbCategory, BookPage>,
+        val notes: Map<VerbCategory, CategoryNote>,
+    ) : VerbContent
+}
+
+/** Reads the availability of all tenses, but the forms and explanations only of [openTenses]. */
+suspend fun LibraryRepository.verbContent(verbId: String, openTenses: Set<VerbCategory>): VerbContent {
+    val entry = verbEntry(verbId) ?: return VerbContent.Gone
+    val known = TenseTab.entries.flatMap { entry.coverage(it) }.map { it.tense }
+    return VerbContent.Ready(
+        entry = entry,
+        pages = known.filter { it in openTenses }.associateWith { bookPage(verbId, it) },
+        notes = known.mapNotNull { note(it) }.associateBy { it.category },
+    )
+}
+
+interface VerbActions {
+    fun select(tab: TenseTab)
+
+    fun setUnfolded(tense: VerbCategory, isUnfolded: Boolean)
+
+    fun setUnfolded(formId: String, isUnfolded: Boolean)
+
+    fun openNote(tense: VerbCategory)
+
+    fun closeNote()
+
+    fun listen(text: String)
+
+    fun retry()
+}
+
+/**
+ * All tenses of one verb. Starts at [startTense] when it was opened from the book. The place outlives the process.
+ * Knows nothing about rounds and grades, so looking around here cannot change them.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+class VerbViewModel(
+    verbId: String,
+    startTense: VerbCategory?,
+    library: LibraryRepository,
+    private val speaker: Speaker,
+    private val saved: SavedStateHandle,
+) : ViewModel(), VerbActions {
+    private val place = MutableStateFlow(
+        restoredPlace() ?: startTense?.let { VerbPlace(TenseTab.of(it), setOf(it)) } ?: VerbPlace(),
+    )
+    private val attempt = MutableStateFlow(0)
+
+    private val content: Flow<VerbContent> =
+        combine(place.map { it.openTenses }.distinctUntilChanged(), attempt) { openTenses, _ -> openTenses }
+            .flatMapLatest { openTenses ->
+                library.changes.map { library.verbContent(verbId, openTenses) }.catch { emit(VerbContent.Failed) }
+            }
+
+    val state: StateFlow<VerbState> = combine(place, content, speaker.isAvailable, ::VerbState)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), VerbState(place.value))
+
+    override fun select(tab: TenseTab) = move { it.copy(tab = tab) }
+
+    override fun setUnfolded(tense: VerbCategory, isUnfolded: Boolean) =
+        move { it.copy(openTenses = it.openTenses.with(tense, isUnfolded)) }
+
+    override fun setUnfolded(formId: String, isUnfolded: Boolean) =
+        move { it.copy(openForms = it.openForms.with(formId, isUnfolded)) }
+
+    override fun openNote(tense: VerbCategory) = move { it.copy(note = tense) }
+
+    override fun closeNote() = move { it.copy(note = null) }
+
+    /** A late tap may still carry a text that is not shown any more. */
+    override fun listen(text: String) {
+        if (text in state.value.audible) speaker.toggle(text)
+    }
+
+    override fun retry() {
+        attempt.value++
+    }
+
+    override fun onCleared() = speaker.stop()
+
+    private fun <T> Set<T>.with(element: T, isIncluded: Boolean) = if (isIncluded) this + element else this - element
+
+    private fun move(change: (VerbPlace) -> VerbPlace) {
+        val next = change(place.value)
+        if (next == place.value) return
+        speaker.stop()
+        saved[TAB] = next.tab.name
+        saved[TENSES] = ArrayList(next.openTenses.map { it.code })
+        saved[FORMS] = ArrayList(next.openForms)
+        saved[NOTE] = next.note?.code
+        place.value = next
+    }
+
+    private fun restoredPlace(): VerbPlace? {
+        val tab = saved.get<String>(TAB) ?: return null
+        return VerbPlace(
+            tab = TenseTab.valueOf(tab),
+            openTenses = saved.get<List<String>>(TENSES).orEmpty().mapNotNull(VerbCategory::fromCode).toSet(),
+            openForms = saved.get<List<String>>(FORMS).orEmpty().toSet(),
+            note = saved.get<String>(NOTE)?.let(VerbCategory::fromCode),
+        )
+    }
+
+    private companion object {
+        const val TAB = "tab"
+        const val TENSES = "openTenses"
+        const val FORMS = "openForms"
+        const val NOTE = "note"
+    }
+}

@@ -109,6 +109,11 @@
 | 105 | 2026-12-22 | Lista doczytuje po 50 haseł, zawsze od początku jednym zapytaniem z rosnącym limitem. Nowe zapytanie anuluje poprzednie razem z jego odpowiedzią | Import w trakcie przewijania nie powtórzy ani nie zgubi hasła na granicy stron. Zapytanie i limit przetrwają zakończenie procesu, więc przewinięcie ma dokąd wrócić |
 | 106 | 2026-12-22 | Przy haśle widać formy równe zapytaniu, a gdy ich nie ma, pierwszą pasującą i liczbę pozostałych. Gdy zapytanie jest początkiem bezokolicznika, form niepełnych nie widać | *fui* ma pokazać *fui*, a nie także *fuiste* i *fuimos*. Przy „sal” hasło *salir* tłumaczy się samo |
 | 107 | 2026-12-22 | Wiersz hasła nie jest przyciskiem i nie ma strzałki. „Kolejność: A–Z” to napis, a filtrów włączenia i zakresów nie ma | Pełnego hasła i wyłączeń jeszcze nie ma (decyzja 60), jest jedno sortowanie, a zakresy wymagają zgody właściciela |
+| 108 | 2026-12-22 | Wiersz listy otwiera hasło i ma „›”. Tabele z Biblioteki zachowują dolny pasek, otwarte z książki go nie mają | Zastępuje część decyzji 107: pełne hasło już jest. W trakcie rundy paska nie ma (decyzja 104) |
+| 109 | 2026-12-22 | „Zobacz wszystkie czasy” widać w książce od dwóch czasów z formami; same braki się nie liczą. Tabele tylko czytają bibliotekę i nie znają rundy | Do książki wchodzi się dopiero po zapisaniu pomocy, więc tabele nie omijają tego zapisu ani nie zmieniają pytania |
+| 110 | 2026-12-22 | Czasy bez danych są wymienione z nazwy pod tabelami, bez rozwijania. Pełna treść jest czytana tylko dla otwartych czasów | 20 pustych tabel udawałoby pełną bibliotekę |
+| 111 | 2026-12-22 | Przycisk notki pokazuje „? O czasie”, a czytnik ekranu słyszy „O czasie: [nazwa]”. Notka zajmuje osobny widok | Nazwa stoi obok w nagłówku; powtórzona zabrałaby drugi wiersz. Przyjęte przez właściciela 2026-12-22 |
+| 112 | 2026-12-22 | Hasło i zakładki stoją nad listą, a przy powiększonym tekście lub niskim ekranie przewijają się razem z nią. Zakładki są wtedy jedna pod drugą | Przyklejony nagłówek zasłaniałby wiersze, a na 320 dp z tekstem 200% zajął ponad pół ekranu |
 
 ## Biblioteki dodane w etapie 03
 

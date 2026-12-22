@@ -72,6 +72,8 @@ sealed interface PracticeStep {
         val page: BookPage,
         val questionForm: String,
         val openForms: Set<String>,
+        /** The verb has forms in at least two tenses, so the table of all of them has something to add. */
+        val hasOtherTenses: Boolean,
     ) : PracticeStep {
         override val audible: Set<String>
             get() = buildSet {

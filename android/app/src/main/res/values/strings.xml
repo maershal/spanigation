@@ -16,6 +16,7 @@
 
     <string name="verbs_search">Szukaj czasowników</string>
     <string name="verbs_clear">Wyczyść wyszukiwanie</string>
+    <string name="verbs_open">Otwórz hasło</string>
     <string name="verbs_order">Kolejność: A–Z</string>
     <string name="verbs_count_one">%1$d hasło</string>
     <string name="verbs_count_few">%1$d hasła</string>
@@ -96,6 +97,7 @@
 
     <string name="book_back_top">← Wróć do karty</string>
     <string name="book_back">Wróć do karty</string>
+    <string name="book_all_tenses">Zobacz wszystkie czasy</string>
     <string name="book_build_title">Budowa formy</string>
     <string name="book_note_title">O czasie</string>
     <string name="book_asked">Osoba z karty</string>
@@ -114,6 +116,22 @@
     <string name="note_contrast">Kontrast</string>
     <string name="note_examples">Przykłady</string>
     <string name="note_why">Dlaczego? %1$s</string>
+
+    <string name="tenses_back_to_list">← Wróć do listy</string>
+    <string name="tenses_back_to_book">← Wróć do książki</string>
+    <string name="tenses_indicative">Oznajmujący</string>
+    <string name="tenses_subjunctive">Łączący</string>
+    <string name="tenses_other">Inne</string>
+    <string name="tenses_coverage">Formy: %1$d z %2$d</string>
+    <string name="tenses_loading">Wczytuję odmianę…</string>
+    <string name="tenses_missing">Brak danych</string>
+    <string name="tenses_none">Brak danych. Biblioteka nie ma jeszcze w tej grupie żadnej odmiany tego czasownika.</string>
+    <string name="tenses_failed">Nie udało się wczytać odmiany.</string>
+    <string name="tenses_gone">Tego hasła nie ma już w bibliotece.</string>
+    <string name="tenses_note">\? O czasie</string>
+    <string name="tenses_note_named">O czasie: %1$s</string>
+    <string name="tenses_note_back_top">← Wróć do czasów</string>
+    <string name="tenses_note_back">Wróć do czasów</string>
 
     <string name="result_right">Dobrze!</string>
     <string name="result_helped">Poprawnie z pomocą. Wróci do powtórki.</string>

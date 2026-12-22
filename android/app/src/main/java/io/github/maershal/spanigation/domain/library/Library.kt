@@ -22,6 +22,9 @@ import kotlinx.coroutines.flow.Flow
 interface LibraryRepository {
     val summary: Flow<LibrarySummary>
 
+    /** Emits at once and then after every change of verbs, forms or explanations. */
+    val changes: Flow<Unit>
+
     /**
      * Verbs whose infinitive, any answer or any Polish meaning starts with [query], e.g. both *ir* and *ser* for *fui*.
      * Case and marks do not matter. A blank query gives the whole list. The order is the Spanish alphabet, then the ID.
@@ -79,7 +82,10 @@ data class LibrarySummary(
 
 data class Page(val limit: Int = 50, val offset: Int = 0)
 
-data class VerbEntry(val verb: Verb, val forms: List<VerbForm>, val notApplicable: List<NotApplicable>)
+data class VerbEntry(val verb: Verb, val forms: List<VerbForm>, val notApplicable: List<NotApplicable>) {
+    /** In display order. A tense known only from its confirmed gaps does not count. */
+    val tensesWithForms: List<VerbCategory> get() = forms.map { it.slot.category }.distinct().sorted()
+}
 
 /** What a question may show before it is answered. */
 data class FormTitle(val slot: FormSlot, val verb: Verb)

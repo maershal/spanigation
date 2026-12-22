@@ -10,9 +10,12 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -208,6 +211,44 @@ class MainActivityTest {
         waitFor("Zestaw")
     }
 
+    /** List → verb → note and back, in the installed app with its real deck, and a detour to the other section. */
+    @Test
+    fun verbOpensFromTheListAndEveryReturnKeepsItsPlace() {
+        waitFor("Zestaw")
+        val before = storedAttempts()
+        openSection("Biblioteka")
+        waitFor("12 haseł")
+        composeRule.onNode(hasSetTextAction()).performTextInput("salio")
+        waitFor("1 hasło")
+        val row = hasText("salir") and hasClickAction()
+        composeRule.onNode(row).performClick()
+        waitFor("← Wróć do listy")
+        waitFor(PRETERITE)
+        composeRule.onNodeWithText(PRETERITE).performClick()
+        waitFor("salieron")
+        composeRule.onNodeWithText("O czasie: $PRETERITE").performClick()
+        waitFor("Wskazówki")
+        composeRule.activityRule.scenario.recreate()
+        waitFor("Wskazówki")
+        back()
+        waitFor("salieron")
+        composeRule.onNodeWithText("O czasie: $PRETERITE").assertIsFocused()
+
+        // The section remembers the verb; its own tab leads back to the list.
+        openSection("Dzisiaj")
+        waitFor("Zestaw")
+        openSection("Biblioteka")
+        waitFor("salieron")
+        back()
+        composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("salio"), TIMEOUT)
+        composeRule.waitUntilExactlyOneExists(row and isFocused(), TIMEOUT)
+        composeRule.onNode(row).performClick()
+        waitFor("← Wróć do listy")
+        composeRule.onNode(section("Biblioteka")).performClick()
+        waitFor("1 hasło")
+        assertEquals(before, storedAttempts())
+    }
+
     private fun section(name: String) =
         hasText(name) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
 
@@ -327,5 +368,6 @@ class MainActivityTest {
 
     private companion object {
         const val TIMEOUT = 30_000L
+        const val PRETERITE = "Pretérito perfecto simple (indefinido)"
     }
 }

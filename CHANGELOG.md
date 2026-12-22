@@ -45,8 +45,10 @@
 - Zgoda językowa dotyczy konkretnego wydania talii startowej, więc zmieniony plik jej nie dziedziczy. Nowszą zatwierdzoną talię aplikacja proponuje w „Importuj paczkę”: z podglądem różnic, osobną zgodą i możliwością cofnięcia. Bez zgody uczysz się z dotychczasowej.
 - Wyszukiwanie haseł po bezokoliczniku, formie i każdym polskim znaczeniu, także bez akcentów i polskich znaków (jeszcze bez ekranu).
 - Nowa sekcja „Biblioteka”: lista wszystkich czasowników A–Z z wyszukiwaniem po hiszpańsku i po polsku, także po odmienionej formie. Przełącza ją dolny pasek, który znika na czas rundy.
+- Tabele czasów hasła, otwierane z listy: trzy zakładki, kilka rozwiniętych czasów i osób naraz, „? O czasie” przy czasach z notką i lista czasów bez danych.
+- „Zobacz wszystkie czasy” w książce, gdy hasło ma formy w co najmniej dwóch czasach. Powrót prowadzi do tej samej karty.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 
 - Pozostałe sekcje dolnego paska: Quizy i Postępy.
-- Tabela wszystkich czasów i wyłączanie z ćwiczeń.
+- Wyłączanie z ćwiczeń.
