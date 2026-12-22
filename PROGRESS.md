@@ -25,6 +25,18 @@ Nie ma jeszcze przełączników „W ćwiczeniach”, wyboru zestawu, quizów an
 
 Krok CF-0, 2026-12-22: przyjęte decyzje po raporcie o źródłach danych są w rozdziale F specyfikacji i w [DECISIONS](DECISIONS.md) 116–120. Zmieniły się tylko dokumenty, instrukcja `spanish-checker` i `.gitignore`; kod, schemat paczki i `content/` są bez zmian. Testów aplikacji nie uruchamiano, narzędzia do treści jeszcze nie ma. Kolejność kroków: [ROADMAP](ROADMAP.md).
 
+Krok CF-1, 2026-12-22: [narzędzie](tools/content-factory/README.md) odmienia 25 czasowników we wszystkich 20 kategoriach: 2635 form, 65 uzasadnionych wyłączeń i 2834 objaśnienia budowy. Paczka jest szkicem w `out/`, poza Git i poza aplikacją.
+
+Wykonane testy:
+- 123 testy narzędzia, z formami wpisanymi ręcznie. 72 formy i bloki talii startowej wychodzą identycznie, tak samo 8 form paczki Madryt.
+- Paczka jest zgodna ze schematem v1 i powtarzalna co do bajtu. Bloki odtwarzają bezokolicznik i odpowiedź.
+- Porównanie z angielskim Wikisłownikiem dla 25 czasowników i 21 próbnych: 2395 z 2398 pozycji jednakowych. Różnice to warianty Wikisłownika: *escripto*, *hay*, *pago*.
+- Porównanie ze SpanishDict dla 25 czasowników: 2416 z 2442. Różnice to dodatkowe przyjęte warianty (*voy a levantarme*, *vayamos*) i *hay*.
+
+- `spanish-checker`: wszystkie formy z przeglądu poprawne. Cztery fałszywe lub nieprecyzyjne reguły w objaśnieniach poprawiono i sprawdzono ponownie.
+
+Niewykonane: import paczki w aplikacji, *acabar de* i rozkazy zaimkowe w Wikisłowniku (nie ma ich w tym źródle), ocena osoby biegłej w hiszpańskim z Hiszpanii.
+
 ## Zmiany W1–W6
 
 2026-12-21 właściciel zatwierdził zmiany wymagań W1–W6 po porównaniu wzorców Z01–Z05 ze zrzutami i nagraniem ([mapa](docs/04-Inspiracja-wyglad.md), [decyzje](DECISIONS.md) 52–60). W1, W3, W4 i zwijane sekcje z W2 są już w kodzie.

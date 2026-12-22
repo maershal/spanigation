@@ -122,6 +122,9 @@
 | 118 | 2026-12-22 | Próg 25 czasowników: talia startowa i 13 haseł właściciela, wszystkie 20 kategorii, najpierw jako zestaw testowy | Obejmuje najważniejsze rodzaje nieregularności, zanim ten sam silnik obsłuży setki haseł |
 | 119 | 2026-12-22 | SpanishDict tylko za zgodą wydawcy i tylko prywatnie: skrypt i pobrane dane zostają w `private-data/`, poza repozytorium i udostępnianą aplikacją. `spanish-checker` nadal nie otwiera serwisu | Regulamin zakazuje automatów, ale właściciel przekazał, że wydawca zgodził się na skrypt pod warunkiem prywatności i braku zarobku. Wszystkie 72 formy talii potwierdzono osobno w angielskim Wikisłowniku i Wikidata |
 | 120 | 2026-12-22 | Na początek narzędzie używa tylko biblioteki standardowej Pythona, pytest i jsonschema. Stanza i duże pliki korpusów wymagają osobnej zgody przy progu 100 | Decyzja właściciela; silnik i kontrola formatu niczego więcej nie potrzebują |
+| 121 | 2026-12-22 | Forma powstaje w silniku razem z blokami. Całe nieregularne tabele (*soy, voy, he*) nie mają bloków, a czasownik spoza listy kończy się błędem | Bloki nie mogą się rozjechać z odpowiedzią, a nieznany czasownik nieregularny nie przejdzie jako regularny |
+| 122 | 2026-12-22 | Propozycja do potwierdzenia: *haber* jest w zestawie tylko czasownikiem posiłkowym. Bez rozkaźnika, czasów złożonych, imiesłowu, *estar* + gerundio i *acabar de* (65 pozycji razem z *estar estando*) | Specyfikacja każe nie mieszać znaczeń i uczyć *ha*, a nie *hay*. Karty typu *he habido* nie pomagają w nauce |
+| 123 | 2026-12-22 | Rozkaz *ir* dla *nosotros* przyjmuje *vamos* i *vayamos*, a gerundio czasowników zaimkowych ma zaimek (*levantándose*) | Rozstrzyga dwa przypadki z próby w CF-0. Wikisłownik podaje obie formy *ir* |
 
 ## Biblioteki dodane w etapie 03
 

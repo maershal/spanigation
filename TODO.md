@@ -143,10 +143,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Runda zamraża tylko odpowiedzi formy docelowej, czyli zakłada pytanie z podanym czasem. Przy ukrywaniu czasu dodać pozostałe dopuszczone formy.
 
 ## Przygotowanie treści (po R01)
-- [ ] CF-1: silnik odmiany i zestaw 25 czasowników w `tools/content-factory/`.
+- [x] CF-1: silnik odmiany i zestaw 25 czasowników w `tools/content-factory/`.
+- [ ] Właściciel: potwierdzić zakres *haber* (decyzja 122).
+- [ ] CF-2: polecenie `compare` z zapisem pochodzenia źródeł. W CF-1 porównanie zrobił skrypt lokalny w `private-data/`.
 - [ ] Decyzja właściciela: repozytorium na GitHubie jest publiczne, a rozdział A specyfikacji zakłada prywatne.
 - [x] Próba SpanishDict na 25 czasownikach (decyzja 119): z 2400 porównanych pozycji 2353 jednakowe z Wikisłownikiem lub regułą. 43 z 47 różnic to rzadkie *escripto* w Wikisłowniku.
-- [ ] CF-1: rozstrzygnąć *vamos* / *vayamos* w rozkazie *ir*, tryb rozkazujący *haber* i zapis gerundio z zaimkiem (*levantándose*).
+- [x] CF-1: rozstrzygnąć *vamos* / *vayamos* w rozkazie *ir* i zapis gerundio z zaimkiem (*levantándose*), decyzja 123.
 - [ ] Właściciel: kopia zapasowa `private-data/`, gdy coś w nim będzie. Git jej nie robi.
 - [ ] Przy następnym wydaniu talii startowej poprawić w `source` wzmiankę o SpanishDict. Sama zmiana pliku unieważnia zgodę na wydanie.
 - [ ] Znaleźć osobę biegłą w hiszpańskim z Hiszpanii do oceny próbki zdań, najpóźniej przy progu 100.

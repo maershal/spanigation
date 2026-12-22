@@ -52,6 +52,7 @@
 ### Dokumentacja i treść
 
 - Zasady przygotowania słownika: silnik reguł, porównanie z otwartymi źródłami i próg 25 czasowników. `spanish-checker` nie otwiera już SpanishDict ani stron RAE.
+- Narzędzie na komputer, które tworzy formy czasowników z objaśnieniem budowy. Nie zmienia aplikacji ani jej treści.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 
