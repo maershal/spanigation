@@ -52,6 +52,8 @@
 - [ ] Zmierzyć na telefonie kontrolę paczki bliskiej 5 MiB; na emulatorze trwa ok. 2 s.
 - [ ] Kopia prywatna (etap 12) musi czytać szkice porcjami, jak `DraftDao`.
 
+- [ ] Książka: „Wstecz” wciśnięte w chwili zapisywania rozwiniętej osoby jest pomijane i trzeba je powtórzyć. Stan sprzed importu, wykryty przez niestabilny test.
+
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.

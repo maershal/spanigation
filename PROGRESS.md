@@ -64,7 +64,7 @@ Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu, 2026-12-22. Baz
 | Ręcznie: 320 dp z tekstem 200%, ciemny motyw | Wszystko osiągalne |
 | Ręcznie: TalkBack, lista szkiców i podgląd | Kolejność jak na ekranie, szkic otwiera podwójne stuknięcie; mowy nie słuchano |
 
-Próba ręczna wykryła błąd, którego nie łapały testy: plik wybrany po tym, jak system zakończył aplikację przy otwartym selektorze, przepadał. Jest poprawiony i sprawdzony ręcznie, bez testu automatycznego. Nie sprawdzano telefonu, plików z chmury ani kompilacji release.
+Próba ręczna wykryła błąd, którego nie łapały testy: plik wybrany po tym, jak system zakończył aplikację przy otwartym selektorze, przepadał. Jest poprawiony i sprawdzony ręcznie, bez testu automatycznego. Dwa wcześniejsze pełne przebiegi na emulatorze miały po jednym niepowodzeniu poza importem: test książki wciskał „Wstecz” w trakcie zapisu (poprawiony, 10 z 10 powtórek), a raz Android nie zamknął na czas aktywności testowej (nie powtórzyło się po czystym starcie emulatora). Nie sprawdzano telefonu, plików z chmury ani kompilacji release.
 
 ## Sprawdzone przy porównaniu paczki (07a)
 
