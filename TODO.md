@@ -146,7 +146,6 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] CF-1: silnik odmiany i zestaw 25 czasowników w `tools/content-factory/`.
 - [ ] Decyzja właściciela: repozytorium na GitHubie jest publiczne, a rozdział A specyfikacji zakłada prywatne.
 - [ ] Próba SpanishDict na 25 czasownikach, zapis w `private-data/` (decyzja 119).
-- [ ] Właściciel: zapisać w `private-data/spanishdict/` pełną odpowiedź wydawcy jako dowód zgody.
 - [ ] Właściciel: kopia zapasowa `private-data/`, gdy coś w nim będzie. Git jej nie robi.
 - [ ] Przy następnym wydaniu talii startowej poprawić w `source` wzmiankę o SpanishDict. Sama zmiana pliku unieważnia zgodę na wydanie.
 - [ ] Znaleźć osobę biegłą w hiszpańskim z Hiszpanii do oceny próbki zdań, najpóźniej przy progu 100.
