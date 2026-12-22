@@ -89,6 +89,12 @@
 | 85 | 2026-12-22 | Otwarty szkic jest zawsze sprawdzany i porównywany od nowa. Otwarcie niczego nie zapisuje, także nowej podstawy porównania | Biblioteka mogła się zmienić. Szkic, który przestał pasować, zostaje na liście z raportem |
 | 86 | 2026-12-22 | Ten sam tekst czeka na liście tylko raz. Odrzucony szkic znika z listy, ale zostaje w bazie z datą odrzucenia | Podwójne stuknięcie nie powiela paczki, a aplikacja nie usuwa danych sama |
 | 87 | 2026-12-22 | Wklejanie to przycisk, który raz czyta tekst ze schowka, bez pola do edycji. Niezapisany podgląd żyje tylko w pamięci | Pole z 5 MiB zawiesiłoby ekran i nie zmieściłoby się w stanie zapisywanym przez system. Trwały jest dopiero szkic |
+| 88 | 2026-12-22 | Zatwierdzenie bez nowej wersji bazy. Szkic jest zatwierdzony, gdy istnieje partia z jego `draftId`; decyzje przy konfliktach to wiersze `DECISION` w tabeli `changes` | Unikatowy `draftId` pilnuje jednego zapisu, a osobna kolumna wymagałaby migracji i zgody |
+| 89 | 2026-12-22 | Stan biblioteki z podglądu to najnowsza partia, liczba cofniętych partii i całe wyliczone porównanie. Transakcja liczy je od nowa i przy każdej różnicy przerywa zapis, a poprzednie decyzje przepadają | Cofnięcie nie tworzy nowej partii, więc sam jej numer nie wystarcza. Decyzje dotyczyły innych różnic |
+| 90 | 2026-12-22 | Wpis poprawiony ręcznie albo zmieniony po zapisaniu szkicu jest osobnym konfliktem, także przy samej zmianie tłumaczenia | Rozdział E: starsza paczka nie zastępuje późniejszej korekty bez wyraźnej zgody. Wieku paczki nie da się poznać, więc ręczna poprawka pyta zawsze |
+| 91 | 2026-12-22 | Zastąpienie odpowiedzi lub bezokolicznika wycofuje objaśnienia, które przestają pasować; są wymienione przy konflikcie. Zdanie bez formy blokuje zatwierdzenie | Objaśnienie dotyczy konkretnej odpowiedzi, a paczka v1 nie umie go usunąć, więc blokada uniemożliwiłaby każdą poprawkę formy z talii. Zdań nie wycofujemy po cichu (H) |
+| 92 | 2026-12-22 | Zatwierdzenie bez zmian zapisuje partię bez zmian treści. Nie jest krokiem do cofnięcia | Ponowne „Zatwierdź” musi oddać ten sam wynik także po restarcie, a decyzje o pozostawieniu wpisów mają zostać w dzienniku |
+| 93 | 2026-12-22 | Zmiana odpowiedzi lub wycofanie formy usuwa zgody na ukrywanie wskazówek we wszystkich zdaniach z tą formą; zmiana zdania unieważnia zgodę nowym numerem wersji | Samo zdanie nie dostaje wtedy nowej wersji, bo paczka go nie wymienia. Cofnięcie nie przywraca zgody |
 
 ## Biblioteki dodane w etapie 03
 

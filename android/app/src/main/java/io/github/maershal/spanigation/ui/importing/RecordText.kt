@@ -14,6 +14,7 @@ import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.library.Conflict
+import io.github.maershal.spanigation.domain.library.Decision
 import io.github.maershal.spanigation.domain.library.FilledExercise
 import io.github.maershal.spanigation.domain.library.RecordStatus
 import io.github.maershal.spanigation.domain.library.RecordType
@@ -128,9 +129,24 @@ fun conflictText(conflict: Conflict): String = when (conflict) {
     is Conflict.TargetChanged -> stringResource(R.string.conflict_target, conflict.before, conflict.after)
     is Conflict.AcceptedFormsChanged -> stringResource(R.string.conflict_accepted_forms)
     is Conflict.PossibleCopy -> stringResource(R.string.conflict_copy, conflict.exerciseIds.joinToString(", "))
+    is Conflict.LaterCorrection ->
+        if (conflict.source.isManual) {
+            stringResource(R.string.conflict_manual_correction)
+        } else {
+            stringResource(R.string.conflict_later_correction, conflict.source.titlePl)
+        }
     is Conflict.FormMeetsException -> stringResource(R.string.conflict_form_exception, conflict.exception.reasonPl)
     is Conflict.ExceptionMeetsForm ->
         stringResource(R.string.conflict_exception_form, conflict.form.answers.joinToString(", "))
+}
+
+/** What choosing [decision] does. [isNew] means that the library has no such record yet. */
+@StringRes
+fun decisionLabel(conflict: Conflict, decision: Decision, isNew: Boolean): Int = when (decision) {
+    Decision.KEEP -> if (isNew) R.string.decision_skip else R.string.decision_keep
+    Decision.REPLACE ->
+        if (conflict is Conflict.InfinitiveChanged) R.string.decision_replace_spelling else R.string.decision_replace
+    Decision.ADD -> R.string.decision_add
 }
 
 @get:StringRes

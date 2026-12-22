@@ -39,7 +39,8 @@
 - „Posłuchaj” działa znowu po awarii silnika mowy, a po powrocie do aplikacji pojawia się dopiero po potwierdzeniu głosu es-ES. Na karcie czytnik ekranu mówi, co zostanie przeczytane.
 - Wpisywana odpowiedź może mieć do 120 znaków, tyle samo co w paczce. Dłuższy tekst nie jest ucinany: pole zostaje bez zmian, a aplikacja podaje limit.
 - Porównanie paczki z biblioteką: nowe, zmienione, identyczne i konfliktowe wpisy, wartości przed i po oraz zależne zdania i objaśnienia. Niczego nie zapisuje.
-- „Importuj paczkę” na karcie Biblioteka: wklejenie lub wybór pliku JSON, podgląd różnic, raport usterek do skopiowania oraz szkic, który przetrwa zamknięcie aplikacji. Zatwierdzania jeszcze nie ma.
+- „Importuj paczkę” na karcie Biblioteka: wklejenie lub wybór pliku JSON, podgląd różnic, raport usterek do skopiowania oraz szkic, który przetrwa zamknięcie aplikacji.
+- Zatwierdzanie szkicu: osobna decyzja przy każdym konflikcie, ponowna kontrola całego wyniku i potwierdzenie. Zapis jest w całości albo wcale, a oceny i terminy powtórek zostają. Jeśli biblioteka zmieniła się od podglądu, aplikacja niczego nie zapisuje i pokazuje nowe różnice. Cofania jeszcze nie ma.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

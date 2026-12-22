@@ -42,7 +42,7 @@
 
 ## Po porównaniu paczki (07a)
 - [x] Właściciel potwierdził reguły z decyzji 81–83 (2026-12-22).
-- [ ] Zatwierdzanie i cofanie: `baseBatchId` to najnowsza partia. Cofnięcie partii nie nadaje nowego numeru, więc przy cofaniu trzeba inaczej wykryć nieaktualne porównanie.
+- [x] Nieaktualne porównanie po cofnięciu partii wykrywa liczba cofniętych partii (decyzja 89).
 - [x] Odczyt 5 MiB z jednego pola `drafts.content`: działa porcjami, bez migracji (decyzja 84).
 
 ## Po szkicu importu (07c)
@@ -54,13 +54,20 @@
 
 - [ ] Książka: „Wstecz” wciśnięte w chwili zapisywania rozwiniętej osoby jest pomijane i trzeba je powtórzyć. Stan sprzed importu, wykryty przez niestabilny test.
 
+## Po zatwierdzaniu (08a)
+- [ ] Cofanie: pomija wiersze `DECISION` i partie bez zmian treści, ustawia `revertedAt`, nadaje kolejny numer wersji i nie przywraca zgód na ukrywanie wskazówek. Talia startowa nie ma wpisów w `changes`, więc nie da się jej cofnąć.
+- [ ] Decyzje przy konfliktach żyją w pamięci do zatwierdzenia; po zamknięciu aplikacji trzeba je wybrać ponownie. Zapis w szkicu wymaga migracji.
+- [ ] Poprawiania szkicu w aplikacji nie ma: niepasującą paczkę trzeba odrzucić, poprawić poza telefonem i zaimportować ponownie.
+- [ ] Zmierzyć na telefonie zatwierdzenie paczki bliskiej 5 MiB; na emulatorze też go nie mierzono.
+- [ ] Na telefonie z TalkBackiem: wybór decyzji, przejście do zatwierdzenia i komunikat o zmienionej bibliotece.
+
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.
 - [ ] Nakładanie nowszej wersji talii wbudowanej; skrót treści jest już zapisywany w `import_batches`.
-- [ ] Format wartości „przed” i „po” w tabeli `changes`. Wczytanie talii startowej nie tworzy tych wpisów.
-- [x] Wykrywanie kolizji formy z wyłączeniem `notApplicable`, w obie strony (07a). Zapis decyzji należy do zatwierdzania.
-- [x] Wskazanie objaśnień i zdań, których dotyka zmiana hasła lub formy (07a). Blokada niespójnego zestawu należy do zatwierdzania.
+- [x] Format wartości „przed” i „po” w tabeli `changes`: `recordSnapshot` (08a). Wczytanie talii startowej nie tworzy tych wpisów.
+- [x] Wykrywanie kolizji formy z wyłączeniem `notApplicable`, w obie strony (07a). Decyzję zapisuje zatwierdzenie (08a).
+- [x] Wskazanie objaśnień i zdań, których dotyka zmiana hasła lub formy (07a). Niespójny zestaw blokuje zatwierdzenie (08a).
 - [ ] Zmierzyć odczyt paczki bliskiej 5 MiB na telefonie.
 
 ## Po etapie 06

@@ -22,7 +22,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 
 1. **Zrobione przed odbiorem M1:** poprawki W1, W3, W4 i zwinięte sekcje z W2 są w kodzie. Ochrona szkicu (02a), aktualne terminy i bezpieczna zmiana motywu (02b), karta wypełniająca ekran (03), kontrola poleceń książki (04), odstępy i testy notki (05a) oraz odsłuch odporny na awarie silnika mowy (05b) też.
 2. **Odbiór M1:** przyjęty 2026-12-22 ([decyzja](DECISIONS.md) 78). Próba na telefonie i ocena układu książki zostały do zrobienia, patrz [TODO](TODO.md).
-3. **Import** (etap 08). Gotowe są: limit odpowiedzi zgodny z paczką (07b, [decyzja](DECISIONS.md) 79), porównanie paczki z biblioteką bez zapisu (07a, decyzje 80–83) oraz ekran importu z trwałym szkicem (07c, decyzje 84–87). Następny krok to zatwierdzanie i cofanie paczek.
+3. **Import** (etap 08). Gotowe są: limit odpowiedzi zgodny z paczką (07b, [decyzja](DECISIONS.md) 79), porównanie paczki z biblioteką bez zapisu (07a, decyzje 80–83) ekran importu z trwałym szkicem (07c, decyzje 84–87) oraz zatwierdzanie szkicu (08a, decyzje 88–93). Następny krok to cofanie paczek.
 4. **Lista czasowników i tabele czasów** (W6 bez wyłączeń, W5). Z drugą działającą sekcją pojawia się dolny pasek (W2).
 5. **Wyłączenia z ćwiczeń** (reszta W6), po kolejnej migracji.
 6. **Quizy** (etap 09).

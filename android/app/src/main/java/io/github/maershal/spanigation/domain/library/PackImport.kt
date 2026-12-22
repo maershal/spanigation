@@ -13,8 +13,14 @@ interface PackFiles {
     suspend fun read(address: String): PackResult<String>
 }
 
-/** A pack that passed every automatic check. [text] is exactly what was read. Nothing is stored yet. */
-class CheckedPack(val text: String, val comparison: PackComparison)
+/**
+ * A pack that passed every automatic check. [text] is exactly what was read, [library] is what it was compared with.
+ * Nothing is stored yet. Compared by identity, because the text can take up to 5 MiB.
+ */
+class CheckedPack(val text: String, val comparison: PackComparison, private val library: LibraryExcerpt) {
+    /** What the library would become. For a large pack call it off the main thread. */
+    fun resolve(decisions: Map<ConflictId, Decision>): Resolution = PackResolver.resolve(comparison, library, decisions)
+}
 
 /** A stored pack that waits for a decision. It does not affect the library or learning. */
 data class ImportDraft(val id: String, val titlePl: String, val savedAt: Instant)
@@ -25,7 +31,21 @@ data class ImportDraft(val id: String, val titlePl: String, val savedAt: Instant
  */
 class OpenedDraft(val draft: ImportDraft, val pack: PackResult<CheckedPack>, val isLibraryChanged: Boolean)
 
-/** Checks packs and keeps drafts. Nothing here changes the library: approving is a separate step. */
+sealed interface ApprovalResult {
+    /** Stored, now or by an earlier call for the same draft. Both numbers are zero when nothing had to change. */
+    data class Approved(val added: Int, val changed: Int) : ApprovalResult
+
+    /** Nothing was stored: the library is not the one the user has seen. [draft] holds the differences of now. */
+    class LibraryChanged(val draft: OpenedDraft) : ApprovalResult
+
+    /** Nothing was stored: a conflict has no decision, or the decisions do not fit together. */
+    class NotReady(val resolution: Resolution) : ApprovalResult
+
+    /** The draft was rejected or never existed. */
+    data object Gone : ApprovalResult
+}
+
+/** Checks packs and keeps drafts. Only [approve] changes the library. */
 interface PackImport {
     /** Drafts that wait for a decision, the newest first. */
     val drafts: Flow<List<ImportDraft>>
@@ -39,6 +59,12 @@ interface PackImport {
     /** Only reads. Null when the draft no longer waits for a decision. */
     suspend fun open(draftId: String): OpenedDraft?
 
-    /** The draft is no longer offered. Rejecting it again changes nothing. */
+    /**
+     * The one way from a draft to the library, all or nothing. Call it only when the user has asked for it after
+     * seeing [seen], which must come from this draft. Learning history is never touched.
+     */
+    suspend fun approve(draftId: String, seen: CheckedPack, decisions: Map<ConflictId, Decision>): ApprovalResult
+
+    /** The draft is no longer offered. Rejecting it again, or after it was approved, changes nothing. */
     suspend fun reject(draftId: String)
 }

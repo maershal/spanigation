@@ -3,11 +3,17 @@ package io.github.maershal.spanigation.ui.importing
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.content.PackResult
+import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.CheckedPack
+import io.github.maershal.spanigation.domain.library.ConflictId
+import io.github.maershal.spanigation.domain.library.Decision
 import io.github.maershal.spanigation.domain.library.ImportDraft
+import io.github.maershal.spanigation.domain.library.OpenedDraft
 import io.github.maershal.spanigation.domain.library.PackFiles
 import io.github.maershal.spanigation.domain.library.PackImport
+import io.github.maershal.spanigation.domain.library.Resolution
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,7 +29,6 @@ import kotlinx.coroutines.withContext
 /** [drafts] is null when they cannot be read. */
 data class ImportState(val step: ImportStep = ImportStep.Start(), val drafts: List<ImportDraft>? = emptyList())
 
-// Steps with a pack are compared by identity: it can take up to 5 MiB.
 sealed interface ImportStep {
     data class Start(val notice: StartNotice? = null) : ImportStep
 
@@ -36,13 +41,23 @@ sealed interface ImportStep {
         val failed: Boolean = false,
     ) : ImportStep
 
-    /** [draft] is null until the pack is saved. [failed] means that the last command stored nothing. */
-    class Preview(
+    /**
+     * [draft] is null until the pack is saved; only a saved one can be decided about and approved.
+     * [isInterrupted] means that an approval stored nothing, because the library had changed under the preview.
+     * [failed] means that the last command stored nothing for another reason.
+     */
+    data class Preview(
         val pack: CheckedPack,
         val draft: ImportDraft? = null,
         val isLibraryChanged: Boolean = false,
+        val isInterrupted: Boolean = false,
+        val decisions: Map<ConflictId, Decision> = emptyMap(),
+        /** What the [decisions] lead to, or null while it is being checked. */
+        val resolution: Resolution? = null,
         val failed: Boolean = false,
     ) : ImportStep
+
+    data class Approved(val titlePl: String, val result: ApprovalResult.Approved) : ImportStep
 }
 
 enum class StartNotice { NO_TEXT, NO_PICKER, FAILED, DRAFT_GONE, DRAFT_REJECTED }
@@ -54,6 +69,10 @@ interface ImportActions {
     fun pickerMissing()
     fun openDraft(draftId: String)
     fun save()
+    fun decide(conflict: ConflictId, decision: Decision)
+
+    /** Only for a tap that follows the preview and a confirmation. */
+    fun approve()
     fun reject()
 
     /** Returns to the start; stops a check on its way and forgets a pack that was not saved. */
@@ -64,6 +83,7 @@ interface ImportActions {
 class ImportViewModel(private val files: PackFiles, private val packs: PackImport) : ViewModel(), ImportActions {
     private val step = MutableStateFlow<ImportStep>(ImportStep.Start())
     private var checking: Job? = null
+    private var resolving: Job? = null
     private var storing = false
 
     val state: StateFlow<ImportState> = combine(
@@ -87,27 +107,44 @@ class ImportViewModel(private val files: PackFiles, private val packs: PackImpor
     override fun pickerMissing() = showStart(StartNotice.NO_PICKER)
 
     override fun openDraft(draftId: String) = check {
-        val opened = packs.open(draftId)
-        when (val pack = opened?.pack) {
-            null -> ImportStep.Start(StartNotice.DRAFT_GONE)
-            is PackResult.Accepted -> ImportStep.Preview(pack.value, opened.draft, opened.isLibraryChanged)
-            is PackResult.Rejected -> ImportStep.Refused(pack, opened.draft)
-        }
+        packs.open(draftId)?.let { show(it) } ?: ImportStep.Start(StartNotice.DRAFT_GONE)
     }
 
     override fun save() {
         val shown = step.value as? ImportStep.Preview ?: return
-        store(
-            from = shown,
-            onFailure = ImportStep.Preview(shown.pack, shown.draft, shown.isLibraryChanged, failed = true),
-        ) { ImportStep.Preview(shown.pack, packs.save(shown.pack)) }
+        store(shown, onFailure = shown.copy(failed = true)) {
+            resolved(ImportStep.Preview(shown.pack, packs.save(shown.pack)))
+        }
+    }
+
+    override fun decide(conflict: ConflictId, decision: Decision) {
+        val shown = step.value as? ImportStep.Preview ?: return
+        if (storing || shown.draft == null || decision !in conflict.conflict.decisions) return
+        val next = shown.copy(decisions = shown.decisions + (conflict to decision), resolution = null, failed = false)
+        step.value = next
+        resolving?.cancel()
+        resolving = viewModelScope.launch { step.compareAndSet(next, resolved(next)) }
+    }
+
+    override fun approve() {
+        val shown = step.value as? ImportStep.Preview ?: return
+        val draft = shown.draft ?: return
+        if (shown.resolution !is Resolution.Ready) return
+        store(shown, onFailure = shown.copy(failed = true)) {
+            when (val result = packs.approve(draft.id, shown.pack, shown.decisions)) {
+                is ApprovalResult.Approved -> ImportStep.Approved(draft.titlePl, result)
+                // Old decisions were about other differences, so none is carried over.
+                is ApprovalResult.LibraryChanged -> show(result.draft, isInterrupted = true)
+                is ApprovalResult.NotReady -> shown.copy(resolution = result.resolution)
+                ApprovalResult.Gone -> ImportStep.Start(StartNotice.DRAFT_GONE)
+            }
+        }
     }
 
     override fun reject() {
         val shown = step.value
         val (draft, onFailure) = when (shown) {
-            is ImportStep.Preview ->
-                shown.draft to ImportStep.Preview(shown.pack, shown.draft, shown.isLibraryChanged, failed = true)
+            is ImportStep.Preview -> shown.draft to shown.copy(failed = true)
             is ImportStep.Refused -> shown.draft to ImportStep.Refused(shown.reason, shown.draft, failed = true)
             else -> return
         }
@@ -127,6 +164,16 @@ class ImportViewModel(private val files: PackFiles, private val packs: PackImpor
         is PackResult.Accepted -> ImportStep.Preview(pack.value)
         is PackResult.Rejected -> ImportStep.Refused(pack)
     }
+
+    private suspend fun show(opened: OpenedDraft, isInterrupted: Boolean = false): ImportStep =
+        when (val pack = opened.pack) {
+            is PackResult.Accepted ->
+                resolved(ImportStep.Preview(pack.value, opened.draft, opened.isLibraryChanged, isInterrupted))
+            is PackResult.Rejected -> ImportStep.Refused(pack, opened.draft)
+        }
+
+    private suspend fun resolved(preview: ImportStep.Preview): ImportStep.Preview =
+        preview.copy(resolution = withContext(Dispatchers.Default) { preview.pack.resolve(preview.decisions) })
 
     /** A second tap finds the first check already on its way. */
     private fun check(next: suspend () -> ImportStep) {

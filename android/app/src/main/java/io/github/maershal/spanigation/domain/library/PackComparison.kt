@@ -10,9 +10,24 @@ import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.VerbForm
 
 /** A withdrawn record is hidden from learning, but its ID and history are still taken. */
-data class StoredRecord<out T>(val value: T, val isActive: Boolean = true)
+data class StoredRecord<out T>(
+    val value: T,
+    val isActive: Boolean = true,
+    val revision: Int = 1,
+    val source: RecordSource? = null,
+    /** Last changed by hand, or after the compared draft was saved. A pack may replace it only with a clear consent. */
+    val isCorrection: Boolean = false,
+)
 
-data class BuildKey(val formId: String, val answer: String)
+/** The batch that last changed a record. [source] is what its sender declared. */
+data class RecordSource(val batchId: Long, val titlePl: String, val source: String, val isManual: Boolean)
+
+/** Whether accepting [proposed] would change nothing. */
+fun <T> StoredRecord<T>.holds(proposed: T): Boolean = isActive && value == proposed
+
+data class BuildKey(val formId: String, val answer: String) {
+    val text get() = "$formId · $answer"
+}
 
 /**
  * The part of the library that one pack touches, read at one moment. It may hold more than needed, never less:
@@ -21,6 +36,8 @@ data class BuildKey(val formId: String, val answer: String)
 data class LibraryExcerpt(
     /** The newest batch at that moment, or null in a library without any. */
     val baseBatchId: Long? = null,
+    /** Undoing a batch adds no new one, so both numbers together tell one state of the library from another. */
+    val revertedBatches: Int = 0,
     /** Active content that the pack refers to without defining it. */
     val known: KnownContent = KnownContent.Empty,
     val verbs: Map<String, StoredRecord<Verb>> = emptyMap(),
@@ -43,6 +60,8 @@ data class PackComparison(
     val source: String,
     /** See [LibraryExcerpt.baseBatchId]. A newer batch makes this comparison out of date. */
     val baseBatchId: Long?,
+    /** See [LibraryExcerpt.revertedBatches]. */
+    val revertedBatches: Int,
     val verbs: List<ComparedRecord<Verb>>,
     val forms: List<ComparedRecord<VerbForm>>,
     val exercises: List<ComparedRecord<FilledExercise>>,
@@ -50,6 +69,12 @@ data class PackComparison(
     val builds: List<ComparedRecord<FormBuild>>,
     val notApplicable: List<ComparedRecord<NotApplicable>>,
 ) {
+    /** Everything that needs a decision of its own. */
+    val conflicts: List<ConflictId>
+        get() = RecordType.entries.flatMap { type ->
+            records(type).flatMap { record -> record.conflicts.map { ConflictId(type, record.key, it) } }
+        }
+
     fun records(type: RecordType): List<ComparedRecord<*>> = when (type) {
         RecordType.VERB -> verbs
         RecordType.FORM -> forms
@@ -72,6 +97,7 @@ data class PackComparison(
     }
 }
 
+/** The change log stores these names, so never rename one without a migration. */
 enum class RecordType { VERB, FORM, EXERCISE, NOTE, BUILD, NOT_APPLICABLE }
 
 /** A record with any conflict is a [CONFLICT], even if it is new. */
@@ -83,6 +109,8 @@ data class ComparedRecord<out T>(
     val key: String,
     val status: RecordStatus,
     val before: T?,
+    /** Where [before] comes from. */
+    val beforeSource: RecordSource? = null,
     /** What the pack proposes. Optional fields that it leaves out keep their local values. */
     val after: T,
     /** [before] is withdrawn, so accepting the record also brings it back. */
@@ -104,6 +132,9 @@ data class Affected(
 
 /** [before] is empty for a sentence that is not in the library; [after] is empty when no answer would be left. */
 data class AffectedExercise(val id: String, val before: List<String>, val after: List<String>)
+
+/** Holds the whole conflict, so a decision about a conflict that has changed since applies to nothing. */
+data class ConflictId(val type: RecordType, val recordKey: String, val conflict: Conflict)
 
 enum class Decision {
     /** Leave the library as it is and drop the proposal. */
@@ -142,6 +173,11 @@ sealed interface Conflict {
     /** The same sentence with the same target already exists under [exerciseIds], in the library or in the pack. */
     data class PossibleCopy(val exerciseIds: List<String>) : Conflict {
         override val decisions get() = setOf(Decision.KEEP, Decision.ADD)
+    }
+
+    /** The pack is older than what it would replace, or may be. */
+    data class LaterCorrection(val source: RecordSource) : Conflict {
+        override val decisions get() = setOf(Decision.KEEP, Decision.REPLACE)
     }
 
     /** The pack has a form where the library says there is none. */

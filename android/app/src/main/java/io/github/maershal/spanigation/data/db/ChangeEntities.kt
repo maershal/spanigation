@@ -11,7 +11,10 @@ import io.github.maershal.spanigation.domain.library.ContentTrust
 
 enum class BatchOrigin { BUNDLED, IMPORT, MANUAL }
 
-/** One approved change of the library. Ascending [id] gives the order in which batches can be undone. */
+/**
+ * One approved change of the library. Ascending [id] gives the order in which batches can be undone. A batch may
+ * have changed nothing: it then only remembers that its draft was approved, and there is nothing to undo.
+ */
 @Entity(
     tableName = "import_batches",
     foreignKeys = [ForeignKey(DraftEntity::class, ["id"], ["draftId"])],
@@ -51,7 +54,11 @@ data class DraftEntity(
     val rejectedAt: Long? = null,
 )
 
-/** One record changed by a batch. A null [before] means the record was new. */
+/**
+ * One record changed by a batch. A null [before] means the record was new. [recordType] is the name of a
+ * [io.github.maershal.spanigation.domain.library.RecordType], and both versions are written by `recordSnapshot`.
+ * Rows of type [DECISION] change nothing: they tell what the user chose for one record in conflict.
+ */
 @Entity(
     tableName = "changes",
     primaryKeys = ["batchId", "recordType", "recordKey"],
@@ -64,4 +71,8 @@ data class ChangeEntity(
     val recordKey: String,
     val before: String?,
     val after: String?,
-)
+) {
+    companion object {
+        const val DECISION = "DECISION"
+    }
+}
