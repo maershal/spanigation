@@ -15,18 +15,19 @@
 - [ ] Zgoda na doprecyzowanie `docs/01-Wymagania.md`, B03: zdanie „Gdy po normalizacji różni się…” pomija wielkość liter, a decyzja 63 każe pokazać *APRENDISTE* obok *aprendiste*. Propozycja: „Gdy różni się od pokazanego wzorca czymś więcej niż odstępami…”.
 
 ## Po aktualnych terminach (02b)
-- [ ] Zrzut `docs/Screenshots/01-home.png` pokazuje rozwinięty motyw i szczegóły wersji; od W2 są zwinięte. Nowy zrzut wymaga zgody na zmianę w `docs/`.
+- [x] Nowy zrzut `docs/Screenshots/01-home.png` ze zwiniętym motywem i szczegółami wersji (2026-12-22).
 - [ ] Napis „Mieszane czasowniki i osoby” pod kartą pojawia się także przy jednym czasowniku. Użyć tego samego warunku co na Dzisiaj (decyzja 67).
 
 ## Po karcie jak w Z01 (03)
 - [ ] Zgoda na zmianę `docs/01-Wymagania.md`, B01 i C „Ćwicz”: plakietka karty używa krótkiej nazwy dla `ind.pret` (decyzja 70), a tekst i makieta nadal podają pełną.
-- [ ] Zrzuty 02, 03, 05 i 06 w `docs/Screenshots/` pokazują stary układ. Nowe wymagają zgody.
+- [x] Nowe zrzuty 02, 03, 05 i 06 w `docs/Screenshots/` (2026-12-22).
+- [ ] Nagranie `demo.mp4` i `demo.gif` pokazuje układ z 2026-12-21. Nowe wymaga też nowej tabeli „Przebieg nagrania” w `docs/04-Inspiracja-wyglad.md`.
 - [ ] Profil emulatora `Spanigation_Odbior` powstał do odbioru ręcznego. Usunąć, gdy przestanie być potrzebny.
 - [ ] Bardzo wysoki ekran, np. tablet: karta w myślach nie ma górnej granicy wysokości.
 
 ## Po porównaniu osób (04)
 - [ ] Właściciel ocenia na telefonie, czy porównywanie osób sprawdza się na jednym ekranie (decyzje 39 i 55).
-- [ ] Zrzut `docs/Screenshots/04-book.png` pokazuje jedną rozwiniętą osobę. Nowy wymaga zgody.
+- [x] Nowy zrzut `docs/Screenshots/04-book.png` z dwiema rozwiniętymi osobami (2026-12-22).
 
 ## Po notce „O czasie” (05a)
 - [ ] Na telefonie z TalkBackiem: w książce wybrać czytanie po nagłówkach i przejść O czasie → Sens → Wskazówki → Kontrast → Pułapka → Przykłady; posłuchać, czy zdania hiszpańskie czyta głos hiszpański.
