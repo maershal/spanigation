@@ -45,6 +45,7 @@ class HomeActions(
     val onResume: () -> Unit = {},
     val onEndRound: (sessionId: String) -> Unit = {},
     val onThemeChange: (ThemeChoice) -> Unit = {},
+    val onImport: () -> Unit = {},
 )
 
 /** "Dzisiaj". Links to other sections are added together with those sections. */
@@ -67,7 +68,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
                 PracticeCard(practice.overview, state.command.failed, actions)
             }
         }
-        LibraryCard(state.deck, state.summary)
+        LibraryCard(state.deck, state.summary, actions.onImport)
         ThemeCard(state.theme, state.unsavedTheme, actions.onThemeChange)
         BuildStatusCard(state.appInfo)
     }
@@ -154,7 +155,7 @@ private fun BuildStatusCard(appInfo: AppInfo) {
 }
 
 @Composable
-private fun LibraryCard(deck: StarterDeckState, summary: LibrarySummary?) {
+private fun LibraryCard(deck: StarterDeckState, summary: LibrarySummary?, onImport: () -> Unit) {
     InfoCard(title = stringResource(R.string.library_title)) {
         when (deck) {
             StarterDeckState.Preparing -> Text(stringResource(R.string.library_preparing))
@@ -178,6 +179,7 @@ private fun LibraryCard(deck: StarterDeckState, summary: LibrarySummary?) {
                 ),
             )
         }
+        SideButton(stringResource(R.string.library_import), onImport)
     }
 }
 

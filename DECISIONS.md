@@ -85,6 +85,10 @@
 | 81 | 2026-12-22 | Konfliktem jest każda zmiana listy `answers`, także samej kolejności i dodanie wariantu, oraz zmiana dopuszczonych form w zdaniu. Zmiana formy docelowej zdania pozwala tylko zostawić stan obecny: potrzebne jest nowe ID | Rozdział E: zmieniona odpowiedź to osobna decyzja, a pierwsza odpowiedź jest pokazywana. Zmieniony cel to nowe pytanie |
 | 82 | 2026-12-22 | Zmiana bezokolicznika przy tym samym ID to konflikt, który wolno zastąpić tylko jako poprawkę pisowni | Program nie odróżni literówki od innego czasownika, a inny czasownik wymaga nowego ID |
 | 83 | 2026-12-22 | Możliwa kopia to zdanie o tym samym celu i treści pod innym ID, bez względu na wielkość liter i odstępy. Wycofane zdania się nie liczą, a wycofany wpis o tym samym ID jest zmianą, która go przywraca | Druga kolejka powtórek powstaje tylko przy aktywnym zdaniu |
+| 84 | 2026-12-22 | Szkic trzyma dokładny tekst paczki w jednym polu `drafts.content`, a odczyt idzie porcjami po 256 tys. znaków. Baza zostaje w wersji 2 | Android nie czyta naraz wiersza większego niż ok. 2 MB. Próba na emulatorze: pełne 5 MiB zapisuje się i wraca bez migracji |
+| 85 | 2026-12-22 | Otwarty szkic jest zawsze sprawdzany i porównywany od nowa. Otwarcie niczego nie zapisuje, także nowej podstawy porównania | Biblioteka mogła się zmienić. Szkic, który przestał pasować, zostaje na liście z raportem |
+| 86 | 2026-12-22 | Ten sam tekst czeka na liście tylko raz. Odrzucony szkic znika z listy, ale zostaje w bazie z datą odrzucenia | Podwójne stuknięcie nie powiela paczki, a aplikacja nie usuwa danych sama |
+| 87 | 2026-12-22 | Wklejanie to przycisk, który raz czyta tekst ze schowka, bez pola do edycji. Niezapisany podgląd żyje tylko w pamięci | Pole z 5 MiB zawiesiłoby ekran i nie zmieściłoby się w stanie zapisywanym przez system. Trwały jest dopiero szkic |
 
 ## Biblioteki dodane w etapie 03
 

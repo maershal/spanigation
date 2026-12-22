@@ -1,0 +1,343 @@
+package io.github.maershal.spanigation.importing
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.net.Uri
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.FontScale
+import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.then
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.test.espresso.Espresso
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import io.github.maershal.spanigation.data.content.AndroidPackFiles
+import io.github.maershal.spanigation.data.content.JsonContentPackReader
+import io.github.maershal.spanigation.data.library.RoomPackImport
+import io.github.maershal.spanigation.db.MIXED_PACK
+import io.github.maershal.spanigation.db.TestDatabase
+import io.github.maershal.spanigation.domain.content.PackResult
+import io.github.maershal.spanigation.domain.library.PackFiles
+import io.github.maershal.spanigation.ui.SpanishLocale
+import io.github.maershal.spanigation.ui.importing.ImportScreen
+import io.github.maershal.spanigation.ui.importing.ImportViewModel
+import io.github.maershal.spanigation.ui.theme.SpanigationTheme
+import java.io.File
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** The real screen, view model, clipboard and database. Only the system file picker is left out. */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(AndroidJUnit4::class)
+class ImportFlowTest {
+    @get:Rule(order = 0)
+    val db = TestDatabase()
+
+    @get:Rule(order = 1)
+    val compose = createComposeRule()
+
+    private class Owner : ViewModelStoreOwner {
+        override val viewModelStore = ViewModelStore()
+    }
+
+    private val madrid = TestDatabase.sample("madryt-demo.json")
+    private val reader = JsonContentPackReader()
+    private var files: PackFiles = AndroidPackFiles(db.context.contentResolver, reader)
+    private var owner by mutableStateOf(Owner())
+    private lateinit var viewModel: ImportViewModel
+    private var left = 0
+
+    @Before
+    fun prepare(): Unit = runBlocking { db.loadStarterDeck() }
+
+    private fun open(width: Int? = null, fontScale: Float = 1f, darkTheme: Boolean = false) {
+        compose.setContent {
+            val content = @Composable {
+                SpanigationTheme(darkTheme) {
+                    key(owner) {
+                        CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
+                            viewModel = viewModel {
+                                ImportViewModel(files, RoomPackImport(db.database, db.repository, reader, TestDatabase.clock))
+                            }
+                            val state by viewModel.state.collectAsStateWithLifecycle()
+                            ImportScreen(state, viewModel, onBack = { left++ })
+                        }
+                    }
+                }
+            }
+            if (width == null) {
+                content()
+            } else {
+                DeviceConfigurationOverride(
+                    DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, 640.dp)) then
+                        DeviceConfigurationOverride.FontScale(fontScale),
+                ) { content() }
+            }
+        }
+    }
+
+    /** The process ends and the app starts again: only the database file is left. */
+    private fun restart() {
+        val old = owner
+        db.reopen()
+        compose.runOnUiThread {
+            old.viewModelStore.clear()
+            owner = Owner()
+        }
+        waitFor("Nowa paczka")
+    }
+
+    private val clipboard = db.context.getSystemService(ClipboardManager::class.java)
+
+    private fun copy(clip: ClipData) = InstrumentationRegistry.getInstrumentation().runOnMainSync { clipboard.setPrimaryClip(clip) }
+
+    private fun paste(text: String) {
+        copy(ClipData.newPlainText("test", text))
+        tap("Wklej ze schowka")
+    }
+
+    private fun waitFor(text: String) = compose.waitUntilAtLeastOneExists(hasText(text, substring = true), TIMEOUT)
+
+    /** Items below the edge of a lazy list do not exist until it is scrolled. */
+    private fun scrollTo(matcher: SemanticsMatcher) {
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(matcher)
+    }
+
+    private fun tap(text: String) {
+        compose.waitUntilAtLeastOneExists(hasScrollToNodeAction(), TIMEOUT)
+        scrollTo(hasText(text) and hasClickAction())
+        compose.onNode(hasText(text) and hasClickAction()).assertIsDisplayed().performClick()
+    }
+
+    private fun drafts(where: String = "rejectedAt IS NULL") = db.long("SELECT COUNT(*) FROM drafts WHERE $where")
+
+    @Test
+    fun pastedPackIsPreviewedSavedResumedAndRejected() {
+        open()
+        val library = db.dump() - "drafts"
+        paste(madrid)
+        waitFor("Podgląd paczki")
+        compose.onNodeWithText("Hasła\nnowe:\u00A03, zmienione:\u00A00, identyczne:\u00A03, konflikty:\u00A00").assertIsDisplayed()
+        compose.onNodeWithText("Źródło podane w paczce: AI: przykład do sprawdzenia").assertIsDisplayed()
+        assertEquals("A preview stores nothing", 0L, drafts())
+        val sentence = "¿Vosotros ya habéis vuelto de la excursión a Toledo?"
+        scrollTo(hasText(sentence, substring = true))
+        val text = compose.onNode(hasText(sentence, substring = true)).fetchSemanticsNode()
+            .config.getOrNull(SemanticsProperties.Text)!!.single()
+        val spoken = text.spanStyles.single { it.item.localeList == SpanishLocale }
+        assertEquals("Read by a Spanish voice", sentence, text.substring(spoken.start, spoken.end))
+
+        tap("Zapisz szkic")
+        waitFor("Szkic zapisany")
+        compose.onNodeWithText("Zapisz szkic").assertDoesNotExist()
+        assertEquals(1L, drafts())
+
+        restart()
+        waitFor("Zapisany")
+        scrollTo(hasText("Otwórz szkic: Weekend w Madrycie – 10 luk"))
+        compose.onNode(hasText("Otwórz szkic: Weekend w Madrycie – 10 luk")).performClick()
+        waitFor("Szkic zapisany")
+        compose.onNodeWithText("Od zapisania szkicu", substring = true).assertDoesNotExist()
+
+        tap("Odrzuć szkic")
+        compose.onNode(hasText("Zostaw") and hasAnyAncestor(isDialog())).performClick()
+        assertEquals(1L, drafts())
+        tap("Odrzuć szkic")
+        compose.onNode(hasText("Odrzuć") and hasAnyAncestor(isDialog())).performClick()
+        waitFor("Szkic odrzucony. Biblioteka bez zmian.")
+        compose.waitUntilDoesNotExist(hasText("Zapisany", substring = true), TIMEOUT)
+        assertEquals(0L, drafts())
+        assertEquals(library, db.dump() - "drafts")
+    }
+
+    @Test
+    fun wrongPackNamesRecordPathAndReasonAndCopiesTheReport() {
+        open()
+        val before = db.dump()
+        paste(madrid.replaceFirst("[\"ir.impf.2sg\"]", "[\"ir.impf.3sg\"]"))
+        waitFor("Nic nie zapisano")
+        compose.onNode(hasText("Nic nie zapisano") and isHeading()).assertIsDisplayed()
+        scrollTo(hasText("Ścieżka: exercises[5].formIds[0]"))
+        compose.onNodeWithText("Rekord: madryt-demo-01.06").assertExists()
+        compose.onNode(hasText("ir.impf.3sg", substring = true)).assertExists()
+        tap("Kopiuj raport")
+        waitFor("Raport skopiowany")
+        var copied = ""
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            copied = clipboard.primaryClip!!.getItemAt(0).text.toString()
+        }
+        assertTrue(copied, copied.startsWith("Paczka odrzucona. Etap: spójność. Usterki: 1.\nexercises[5].formIds[0] · madryt-demo-01.06"))
+        Espresso.pressBack()
+        waitFor("Nowa paczka")
+        assertEquals("Back leaves the report, not the screen", 0, left)
+        assertEquals(before, db.dump())
+    }
+
+    @Test
+    fun fileIsReadThroughItsAddress() {
+        open()
+        val file = File(db.context.cacheDir, "import-test.json")
+        try {
+            file.writeText(madrid)
+            compose.runOnUiThread { viewModel.openFile(Uri.fromFile(file).toString()) }
+            waitFor("Podgląd paczki")
+            tap("Zapisz szkic")
+            waitFor("Szkic zapisany")
+            compose.onNode(hasContentDescription("Wróć")).performClick()
+            waitFor("Nowa paczka")
+
+            file.writeBytes(madrid.toByteArray(Charsets.ISO_8859_1))
+            compose.runOnUiThread { viewModel.openFile(Uri.fromFile(file).toString()) }
+            waitFor("Tekst nie jest poprawnie zapisany w UTF-8.")
+        } finally {
+            file.delete()
+        }
+        compose.runOnUiThread { viewModel.back() }
+        waitFor("Nowa paczka")
+        for (address in listOf(Uri.fromFile(file).toString(), "content://nobody.example/1", "https://example.com/a.json")) {
+            compose.runOnUiThread { viewModel.openFile(address) }
+            waitFor("Nie udało się odczytać pliku.")
+            compose.runOnUiThread { viewModel.back() }
+            waitFor("Nowa paczka")
+        }
+    }
+
+    @Test
+    fun cancelledFileNeverComesBack() {
+        val content = CompletableDeferred<String>()
+        var cancelled = false
+        files = object : PackFiles {
+            override suspend fun read(address: String): PackResult<String> = try {
+                PackResult.Accepted(content.await())
+            } catch (e: CancellationException) {
+                cancelled = true
+                throw e
+            }
+        }
+        open()
+        waitFor("Nowa paczka")
+        compose.runOnUiThread { viewModel.openFile("slow") }
+        waitFor("Sprawdzam paczkę…")
+        tap("Anuluj")
+        waitFor("Nowa paczka")
+        content.complete(madrid)
+        compose.waitForIdle()
+        assertTrue(cancelled)
+        compose.onNodeWithText("Podgląd paczki").assertDoesNotExist()
+        assertEquals(0L, drafts("1"))
+    }
+
+    @Test
+    fun emptyClipboardAndLinksOpenNothing() {
+        open()
+        waitFor("Nowa paczka")
+        copy(ClipData.newRawUri("test", Uri.parse("content://nobody.example/1")))
+        tap("Wklej ze schowka")
+        waitFor("W schowku nie ma tekstu.")
+        paste("  ")
+        waitFor("W schowku nie ma tekstu.")
+        paste("https://example.com/paczka.json")
+        waitFor("Nic nie zapisano")
+    }
+
+    @Test
+    fun fullDiskKeepsThePreviewForAnotherTry() {
+        open()
+        paste(madrid)
+        waitFor("Podgląd paczki")
+        db.limitSize(extraPages = 0)
+        tap("Zapisz szkic")
+        waitFor("Nie udało się zapisać zmiany.")
+        assertEquals(0L, drafts())
+        db.limitSize(extraPages = 1_000)
+        tap("Zapisz szkic")
+        waitFor("Szkic zapisany")
+        compose.onNodeWithText("Nie udało się zapisać zmiany.", substring = true).assertDoesNotExist()
+        assertEquals(1L, drafts())
+    }
+
+    @Test
+    fun conflictsComeFirstWithBothVersionsAndDependentSentences() {
+        runBlocking { db.import(MIXED_PACK) }
+        open()
+        paste(
+            """
+            {"schemaVersion": 1, "packId": "fix-01", "titlePl": "Poprawka", "locale": "es-ES", "source": "https://example.com",
+             "verbs": [{"id": "ser", "lemma": "ser", "pl": "być (cecha)"}],
+             "forms": [{"id": "ir.impf.1sg", "verbId": "ir", "category": "ind.impf", "person": "1sg", "answers": ["iba yo"]}],
+             "exercises": []}
+            """.trimIndent(),
+        )
+        waitFor("Podgląd paczki")
+        scrollTo(hasText("Konflikty · 1"))
+        scrollTo(hasText("Inne odpowiedzi niż w bibliotece. Wymaga osobnej decyzji."))
+        for (text in listOf(
+            "Odpowiedzi, było: iba", "Odpowiedzi, będzie: iba yo",
+            "mixed-01.01, było: \nAyer fui a Toledo.\nAyer iba a Toledo.",
+            "mixed-01.01, będzie: \nAyer fui a Toledo.\nAyer iba yo a Toledo.",
+            "Zmienione · 1", "Znaczenie, było: być", "Znaczenie, będzie: być (cecha)", "Pozycja w rankingu: 1",
+        )) {
+            scrollTo(hasText(text))
+            compose.onNodeWithText(text).assertExists()
+        }
+    }
+
+    /** 320 dp with text at 200%: everything can be reached and tapped. */
+    @Test
+    fun narrowScreenWithLargeTextReachesEverything() {
+        open(width = 320, fontScale = 2f, darkTheme = true)
+        waitFor("Nowa paczka")
+        for (button in listOf("Wklej ze schowka", "Wybierz plik")) {
+            scrollTo(hasText(button))
+            compose.onNodeWithText(button).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
+        paste(madrid)
+        waitFor("Podgląd paczki")
+        tap("Zapisz szkic")
+        waitFor("Szkic zapisany")
+        scrollTo(hasText("Odrzuć szkic"))
+        compose.onNodeWithText("Odrzuć szkic").assertIsDisplayed()
+        scrollTo(hasText("madryt-demo-01.10"))
+        compose.onNodeWithText("madryt-demo-01.10").assertIsDisplayed()
+    }
+
+    private companion object {
+        const val TIMEOUT = 15_000L
+    }
+}

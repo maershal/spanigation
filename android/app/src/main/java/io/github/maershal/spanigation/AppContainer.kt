@@ -2,11 +2,13 @@ package io.github.maershal.spanigation
 
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStoreFile
+import io.github.maershal.spanigation.data.content.AndroidPackFiles
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.data.library.RoomLibraryRepository
+import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.data.library.StarterDeckLoader
 import io.github.maershal.spanigation.data.readBuildAppInfo
 import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
@@ -19,6 +21,8 @@ import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.library.PackFiles
+import io.github.maershal.spanigation.domain.library.PackImport
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.starterDeckTrust
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
@@ -49,6 +53,8 @@ class AppContainer(context: Context) {
 
     val appInfo: AppInfo = readBuildAppInfo()
     val library: LibraryRepository = RoomLibraryRepository(database)
+    val packFiles: PackFiles = AndroidPackFiles(appContext.contentResolver, packReader)
+    val packImport: PackImport = RoomPackImport(database, library, packReader, Clock.systemUTC())
     val reviews: ReviewRepository = RoomReviewRepository(database, Clock.systemUTC(), ZoneId::systemDefault)
     val sessions: SessionRepository = RoomSessionRepository(
         database, library, Clock.systemUTC(), ZoneId::systemDefault,
