@@ -22,11 +22,14 @@ import kotlinx.coroutines.flow.Flow
 interface LibraryRepository {
     val summary: Flow<LibrarySummary>
 
-    /** Verbs in alphabetical order whose infinitive starts with [prefix]. Accents do not matter. */
-    suspend fun verbs(prefix: String = "", page: Page = Page()): List<Verb>
-
-    /** Every form with an answer starting with [prefix], e.g. *fui* of both *ir* and *ser*. Accents do not matter. */
-    suspend fun formsByAnswer(prefix: String, page: Page = Page()): List<FormMatch>
+    /**
+     * Verbs whose infinitive, any answer or any Polish meaning starts with [query], e.g. both *ir* and *ser* for *fui*.
+     * Case and marks do not matter. A blank query gives the whole list. The order is the Spanish alphabet, then the ID.
+     * Every change of the content gives a new page, also after an import or undoing it.
+     *
+     * Only withdrawn content is left out. Content switched off in practice has to stay here.
+     */
+    fun search(query: String = "", page: Page = Page()): Flow<VerbSearchPage>
 
     suspend fun verbEntry(verbId: String): VerbEntry?
 
@@ -80,8 +83,6 @@ data class VerbEntry(val verb: Verb, val forms: List<VerbForm>, val notApplicabl
 
 /** What a question may show before it is answered. */
 data class FormTitle(val slot: FormSlot, val verb: Verb)
-
-data class FormMatch(val slot: FormSlot, val lemma: String, val pl: String, val answer: String)
 
 data class FormCandidate(val formId: String, val slot: FormSlot, val revision: Int)
 

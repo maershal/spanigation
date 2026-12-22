@@ -42,3 +42,9 @@ fun Char.isPatternSpace(): Boolean =
 fun searchKey(text: String): String =
     Normalizer.normalize(answerKey(text), Normalizer.Form.NFD)
         .filterNot { Character.getType(it) == Character.NON_SPACING_MARK.toInt() }
+
+/**
+ * [searchKey] for Polish text. Unicode does not decompose *ł* into *l* and a mark, so it needs its own rule.
+ * It is not part of [searchKey], because that key is stored in the database.
+ */
+fun meaningKey(text: String): String = searchKey(text).replace('ł', 'l')

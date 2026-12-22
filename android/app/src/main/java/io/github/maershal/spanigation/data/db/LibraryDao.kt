@@ -5,6 +5,7 @@ import androidx.room.Embedded
 import androidx.room.Query
 import androidx.room.Relation
 import androidx.room.Transaction
+import io.github.maershal.spanigation.domain.library.VerbSearchEntry
 import kotlinx.coroutines.flow.Flow
 
 /** Read-only queries over active content. */
@@ -36,23 +37,27 @@ interface LibraryDao {
     fun summary(): Flow<SummaryRow>
 
     // The range works like a prefix match, but unlike LIKE it uses the index and needs no escaping.
+    /** Every active verb. An empty [from] matches no form, so that the whole list does not read all answers. */
     @Query(
         """
-        SELECT * FROM verbs WHERE active AND searchKey BETWEEN :from AND :to
-        ORDER BY searchKey, id LIMIT :limit OFFSET :offset
+        SELECT v.id, v.lemma, v.searchKey, v.pl, (:from <> '' AND v.id IN (
+            SELECT f.verbId FROM answers a JOIN forms f ON f.id = a.formId
+            WHERE f.active AND a.searchKey BETWEEN :from AND :to
+        )) AS hasMatchingForm
+        FROM verbs v WHERE v.active
         """,
     )
-    suspend fun verbs(from: String, to: String, limit: Int, offset: Int): List<VerbEntity>
+    suspend fun searchEntries(from: String, to: String): List<VerbSearchEntry>
 
     @Query(
         """
-        SELECT f.verbId, f.category, f.person, v.lemma, v.pl, a.text AS answer
-        FROM answers a JOIN forms f ON f.id = a.formId JOIN verbs v ON v.id = f.verbId
-        WHERE f.active AND v.active AND a.searchKey BETWEEN :from AND :to
-        ORDER BY a.searchKey, f.id, a.position LIMIT :limit OFFSET :offset
+        SELECT f.verbId, f.category, f.person, a.text AS answer
+        FROM answers a JOIN forms f ON f.id = a.formId
+        WHERE f.active AND f.verbId IN (:verbIds) AND a.searchKey BETWEEN :from AND :to
+        ORDER BY f.id, a.position
         """,
     )
-    suspend fun formsByAnswer(from: String, to: String, limit: Int, offset: Int): List<FormMatchRow>
+    suspend fun matchingAnswers(verbIds: Collection<String>, from: String, to: String): List<AnswerMatchRow>
 
     @Query("SELECT * FROM verbs WHERE active AND id IN (:ids)")
     suspend fun verbsById(ids: Collection<String>): List<VerbEntity>
@@ -155,12 +160,10 @@ data class SummaryRow(
     val canUndo: Boolean,
 )
 
-data class FormMatchRow(
+data class AnswerMatchRow(
     val verbId: String,
     val category: String,
     val person: String,
-    val lemma: String,
-    val pl: String,
     val answer: String,
 )
 

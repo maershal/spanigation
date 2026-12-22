@@ -11,21 +11,24 @@ import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.PackReferences
 import io.github.maershal.spanigation.domain.content.PackValidator
 import io.github.maershal.spanigation.domain.content.ParsedPack
-import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.searchKey
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.ExerciseCandidate
 import io.github.maershal.spanigation.domain.library.FormCandidate
 import io.github.maershal.spanigation.domain.library.FormFilter
-import io.github.maershal.spanigation.domain.library.FormMatch
 import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.library.LibraryExcerpt
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.LibrarySummary
+import io.github.maershal.spanigation.domain.library.MatchedForm
 import io.github.maershal.spanigation.domain.library.Page
 import io.github.maershal.spanigation.domain.library.VerbEntry
+import io.github.maershal.spanigation.domain.library.VerbMatch
+import io.github.maershal.spanigation.domain.library.VerbSearch
+import io.github.maershal.spanigation.domain.library.VerbSearchPage
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
 class RoomLibraryRepository(private val database: SpanigationDatabase) : LibraryRepository {
@@ -35,17 +38,27 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
         LibrarySummary(it.verbs, it.forms, it.builds, it.notes, it.exercises, it.hasExamples, it.canUndo)
     }
 
-    override suspend fun verbs(prefix: String, page: Page): List<Verb> {
-        val key = searchKey(prefix)
-        return dao.verbs(key, key + RANGE_END, page.limit, page.offset).map { it.toDomain() }
+    override fun search(query: String, page: Page): Flow<VerbSearchPage> =
+        database.invalidationTracker.createFlow("verbs", "forms", "answers")
+            .map { searchNow(query, page) }
+            .distinctUntilChanged()
+
+    /** Verbs are merged before the page is cut, so a verb found in several ways is on one page only. */
+    private suspend fun searchNow(query: String, page: Page): VerbSearchPage = database.withTransaction {
+        val key = searchKey(query)
+        val found = VerbSearch.find(dao.searchEntries(key, key + RANGE_END), query)
+        val ids = found.drop(page.offset).take(page.limit)
+        val verbs = ids.chunked(MAX_VARIABLES).flatMap { dao.verbsById(it) }.associateBy { it.id }
+        val forms = if (key.isEmpty()) emptyMap() else matchingForms(ids, key)
+        VerbSearchPage(found.size, ids.map { VerbMatch(verbs.getValue(it).toDomain(), forms[it].orEmpty()) })
     }
 
-    override suspend fun formsByAnswer(prefix: String, page: Page): List<FormMatch> {
-        val key = searchKey(prefix)
-        return dao.formsByAnswer(key, key + RANGE_END, page.limit, page.offset).map {
-            FormMatch(slotOf(it.verbId, it.category, it.person), it.lemma, it.pl, it.answer)
-        }
-    }
+    private suspend fun matchingForms(verbIds: List<String>, key: String): Map<String, List<MatchedForm>> =
+        verbIds.chunked(MAX_VARIABLES).flatMap { dao.matchingAnswers(it, key, key + RANGE_END) }
+            .groupBy({ slotOf(it.verbId, it.category, it.person) }, { it.answer })
+            .map { (slot, answers) -> MatchedForm(slot, answers) }
+            .sortedWith(compareBy({ it.slot.category }, { it.slot.person }))
+            .groupBy { it.slot.verbId }
 
     override suspend fun verbEntry(verbId: String): VerbEntry? = database.withTransaction {
         dao.verbsById(listOf(verbId)).singleOrNull()?.let { verb ->
