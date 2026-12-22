@@ -3,6 +3,7 @@
 ## Przed codziennym użyciem
 - [x] Decyzja: hiszpański sprawdza subagent `spanish-checker` (reguła w CLAUDE.md).
 - [ ] Porównać formy z dle.rae.es w przeglądarce; strona blokuje automatyczny odczyt.
+- [x] Porównać formy talii z otwartymi źródłami: 72 z 72 zgodne z angielskim Wikisłownikiem i Wikidata (R01).
 - [ ] Zgoda na poprawki polskich tekstów pochodzących z `docs/`: Madryt 01.09 (przekład *salir por*), Madryt 01.01 i Walencja 01.01 („akcent nad e”).
 
 - [x] Talia startowa zatwierdzona i włączona. Wersja próbna, która wczytała ją wcześniej jako przykład, zachowa stare oznaczenie do wyczyszczenia danych.
@@ -140,6 +141,15 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Pole luki ma użyć `fitsAnswer` i `keepWithinLimit` (decyzja 79), bez własnego limitu.
 - [ ] Zdanie nie mówi, którego zaimka dotyczy, np. *ellos* czy *ustedes*. Filtr samego *ustedes* pomija więc zdania w 3. osobie. Ustalić, jak to oznaczać.
 - [ ] Runda zamraża tylko odpowiedzi formy docelowej, czyli zakłada pytanie z podanym czasem. Przy ukrywaniu czasu dodać pozostałe dopuszczone formy.
+
+## Przygotowanie treści (po R01)
+- [ ] CF-1: silnik odmiany i zestaw 25 czasowników w `tools/content-factory/`.
+- [ ] Decyzja właściciela: repozytorium na GitHubie jest publiczne, a rozdział A specyfikacji zakłada prywatne.
+- [ ] Właściciel: potwierdzić, czy zgoda SpanishDict obejmuje automatyczne pobieranie i przeróbki. Do tego czasu nic nie pobieramy (decyzja 119).
+- [ ] Właściciel: kopia zapasowa `private-data/`, gdy coś w nim będzie. Git jej nie robi.
+- [ ] Przy następnym wydaniu talii startowej poprawić w `source` wzmiankę o SpanishDict. Sama zmiana pliku unieważnia zgodę na wydanie.
+- [ ] Znaleźć osobę biegłą w hiszpańskim z Hiszpanii do oceny próbki zdań, najpóźniej przy progu 100.
+- [ ] Przed progiem 500: gdzie trzymać objaśnienia form. Przy 2000 czasowników wszystkie zajęłyby ok. 70 MiB (szacunek ze średniej z talii).
 
 ## Przed etapem 14
 - [ ] Zmierzyć planowanie na telefonie przy 2000 haseł; w razie potrzeby grupować kandydatów już w zapytaniu.
