@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -32,7 +33,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
@@ -64,12 +64,13 @@ fun SectionBar(selected: Section, onSelect: (Section) -> Unit) {
                         .background(
                             if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
                         )
-                        .selectable(isSelected, role = Role.Tab, onClick = { onSelect(section) }),
+                        .selectable(isSelected, role = Role.Tab, onClick = { onSelect(section) })
+                        .padding(vertical = 4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (isSelected) Text("✓ ", Modifier.clearAndSetSemantics {})
+                        if (isSelected) Icon(painterResource(R.drawable.ic_check), null, Modifier.padding(end = 4.dp).size(16.dp))
                         Icon(painterResource(section.icon), contentDescription = null)
                     }
                     Text(

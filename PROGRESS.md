@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest w kodzie i czeka na testy na emulatorze oraz ocenę właściciela.
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest w kodzie i czeka na ocenę właściciela.
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -51,16 +51,18 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 
 ## Sprawdzone przy liście czasowników (09b)
 
-Ekran „Biblioteka” i dolny pasek, 2026-12-22. Baza zostaje w wersji 2, `docs/`, `content/` i biblioteki bez zmian. **Na emulatorze niczego jeszcze nie uruchomiono**, bo próby urządzeniowe wymagają zgody właściciela.
+Ekran „Biblioteka” i dolny pasek, 2026-12-22. Baza zostaje w wersji 2, `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu, za zgodą właściciela.
 
 | Próba | Wynik |
 |---|---|
 | Testy lokalne | 179 z 179, w tym 8 nowych: spóźniona odpowiedź, błąd i ponowienie, strony 50/100/120, jedno doczytanie naraz, wybór pokazywanych form |
-| Kompilacja aplikacji i testów na emulator | Powodzenie |
+| Wszystkie testy na emulatorze | 201 z 201, w tym 10 nowych: 12 haseł, polskie znaczenie i forma, 0 wyników, szybkie pisanie, 230 haseł i odtworzenie stanu, import przy otwartym wyszukiwaniu, pusta biblioteka, błąd odczytu, 320 dp z tekstem 200% w obu motywach, przełączanie sekcji w trakcie rundy |
 | Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach; brak |
-| 10 nowych testów Compose: 12 haseł, polskie znaczenie i forma, 0 wyników, szybkie pisanie, 230 haseł i odtworzenie stanu, import przy otwartym wyszukiwaniu, pusta biblioteka, błąd odczytu, 320 dp z tekstem 200% w obu motywach, przełączanie sekcji w trakcie rundy | Napisane, **nieuruchomione** |
-| Istniejące testy na emulatorze | **Niepowtórzone**, choć zmieniła się nawigacja |
-| Wygląd na zrzutach, klawiatura ekranowa, TalkBack, szybkość (G02) | **Niesprawdzone** |
+| Ręcznie: oba motywy, zwykły ekran i 320 dp z tekstem 200%, klawiatura Gboard | Wszystko osiągalne; obejrzane na zrzutach |
+| Ręcznie: „co” → obrót i przewinięcie → zakończenie procesu | To samo zapytanie, wyniki i miejsce na liście |
+| Ręcznie: TalkBack, od tytułu do paska | Kolejność jak na ekranie, hasło to jeden przystanek; mowy nie słuchano |
+
+Próba na emulatorze wykryła dwa błędy, już poprawione: przycisk czyszczenia miał 40 dp zamiast 48, a przy tekście 200% podpisy na pasku stały na różnej wysokości. Nie sprawdzano telefonu, szybkości (p95 z G02) ani kompilacji release.
 
 ## Sprawdzone przy wyszukiwarce (09a)
 

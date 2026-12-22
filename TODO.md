@@ -110,8 +110,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Przed Biblioteką (etapy 10–11)
 - [ ] W5: tabela wszystkich czasów, sprawdzana na jawnych danych testowych.
 - [x] W6: ekran listy z wyszukiwaniem (09b).
-- [ ] 09b: wszystkie testy na jednorazowym emulatorze, w tym nowe `LibraryFlowTest` i `MainActivityTest`. Wymaga zgody właściciela.
-- [ ] 09b: obejrzeć listę i pasek w obu motywach, na 320 dp z tekstem 200%, z klawiaturą i z TalkBackiem.
+- [x] 09b: wszystkie testy na jednorazowym emulatorze (2026-12-22).
+- [x] 09b: lista i pasek w obu motywach, na 320 dp z tekstem 200%, z klawiaturą i z TalkBackiem.
+- [ ] 09b, na telefonie z TalkBackiem: posłuchać, czy hasła czyta głos hiszpański, a znaczenia polski, i czy słychać liczbę wyników.
 - [ ] 09b: właściciel ocenia listę.
 - [ ] 09b, decyzja właściciela: zakresy wyników przy długiej liście. Propozycja: od 200 wyników przycisk „Przejdź do…” z listą istniejących liter, np. „A (143)”, zamiast setek i bocznego paska.
 - [ ] Ekran hasła: dopiero z nim wiersz listy staje się przyciskiem.

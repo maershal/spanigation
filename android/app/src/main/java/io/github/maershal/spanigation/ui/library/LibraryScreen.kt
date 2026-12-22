@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -167,7 +168,7 @@ private fun SearchField(field: TextFieldState) {
                 null
             } else {
                 {
-                    IconButton(onClick = { field.clearText() }) {
+                    IconButton(onClick = { field.clearText() }, modifier = Modifier.size(48.dp)) {
                         Icon(painterResource(R.drawable.ic_clear), stringResource(R.string.verbs_clear))
                     }
                 }
