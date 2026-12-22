@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a) oraz cofanie ostatniej zmiany (08b).
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c).
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -9,7 +9,7 @@ Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Książka” na karcie pokazuje odmianę czasownika w danym czasie, budowę formy i notkę „O czasie”. Otwarta przed odpowiedzią liczy się jako pomoc, po odkryciu niczego nie zmienia.
 - „Posłuchaj” czyta głosem es-ES działającym offline. Bez takiego głosu przycisku nie ma.
 - Każda odpowiedź i wpisywany tekst są na bieżąco zapisywane w bazie, więc przerwana runda wraca w to samo miejsce. Tekst znika z bazy, gdy przestaje być potrzebny; nieudany zapis widać na karcie i można go ponowić.
-- Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Walencja i Madryt nie są wczytywane.
+- Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Zgoda dotyczy tylko tego wydania; nowsze zatwierdzone aplikacja proponuje w imporcie, a sama niczego nie podmienia. Walencja i Madryt nie są wczytywane.
 - Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 10 pytań, zapisać ją i wznowić.
 - „Importuj paczkę” na karcie Biblioteka przyjmuje JSON ze schowka lub z pliku i pokazuje różnice albo usterki. Poprawną paczkę można zapisać jako szkic, wznowić po restarcie i odrzucić. Szkic nie zmienia biblioteki ani nauki.
 - Szkic można zatwierdzić na końcu podglądu, po decyzji przy każdym konflikcie i potwierdzeniu. Nowe karty odmiany wchodzą wtedy do nauki; zdania poczekają na quizy.
@@ -46,6 +46,24 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy zgodzie na wydanie talii (08c)
+
+Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu, 2026-12-22. Baza zostaje w wersji 2, pliki w `content/` i schematy bez zmian. Zmienione talie to kopie w testach. Wszystkie próby to testy automatyczne.
+
+| Próba | Wynik |
+|---|---|
+| Obecny plik a dowód zgody | Skrót `53594783…cecc3703`. Pełny raport `spanish-checker` z 2026-12-20 dotyczył wcześniejszego wydania; różnice to opis `source` i jedno zdanie notki, sprawdzone osobno i zatwierdzone (decyzja 37). Subagenta nie uruchamiano ponownie |
+| Ten sam plik z LF i CRLF | To samo wydanie, zatwierdzone |
+| Zmieniona talia pod tym samym ID albo brak dowodu, czysta baza | Release: nic nie zapisano; debug: jawny przykład |
+| Niezatwierdzona, uszkodzona lub nieczytelna talia przy istniejącej | Bez propozycji, nauka działa, baza bez zmian |
+| Nowsza zatwierdzona talia, dwa starty, wcześniejszy przykład | Tylko propozycja; baza i oznaczenie przykładu bez zmian |
+| Lokalna poprawka i odrzucenie | Osobny konflikt; poprawka zostaje, propozycja nie wraca po restarcie |
+| Zgoda → restart → cofnięcie | Zmieniony jeden wpis, potem powrót; próba i termin identyczne. Po cofnięciu propozycja wraca |
+| Wszystkie testy razem | 165 lokalnych; na emulatorze 185 z 186, 1 pominięty: prawdziwy głos, bo profil nie ma głosu es-ES |
+| Lint, `INTERNET`, paczki w APK debug | 0 błędów, 5 ostrzeżeń o nowszych wersjach; brak; tylko talia startowa |
+
+Nie sprawdzano telefonu, TalkBacka, wyglądu propozycji okiem ani kompilacji release; regułę release sprawdzają testy.
 
 ## Sprawdzone przy cofaniu (08b)
 

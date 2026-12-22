@@ -67,6 +67,7 @@ fun ImportScreen(state: ImportState, actions: ImportActions, onBack: () -> Unit,
     // No key() by class: its hash differs in every process, and a file picked after a restart would be lost.
     when (step) {
         is ImportStep.Start -> StepList(R.string.import_title, goBack, modifier) {
+            if (state.isDeckUpdateOffered) item(key = "deck update") { DeckUpdateCard(actions) }
             item { StartCard(step.notice, actions) }
             drafts(state.drafts, actions)
         }
@@ -86,6 +87,14 @@ fun ImportScreen(state: ImportState, actions: ImportActions, onBack: () -> Unit,
         is ImportStep.Approved -> StepList(R.string.import_approved_title, goBack, modifier) {
             item { ApprovedCard(step, actions) }
         }
+    }
+}
+
+@Composable
+private fun DeckUpdateCard(actions: ImportActions) {
+    InfoCard(stringResource(R.string.import_deck_update_title)) {
+        Text(stringResource(R.string.import_deck_update_body))
+        SideButton(stringResource(R.string.import_deck_update_open), actions::openDeckUpdate)
     }
 }
 

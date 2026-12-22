@@ -2,19 +2,38 @@ package io.github.maershal.spanigation.db
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
+import io.github.maershal.spanigation.data.learning.RoomReviewRepository
+import io.github.maershal.spanigation.data.learning.RoomSessionRepository
+import io.github.maershal.spanigation.data.library.RoomChangeHistory
+import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.data.library.StarterDeckLoader
+import io.github.maershal.spanigation.data.library.contentHash
 import io.github.maershal.spanigation.domain.content.PackValidator
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.Answer
+import io.github.maershal.spanigation.domain.learning.GradingResult
+import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.SessionRequest
+import io.github.maershal.spanigation.domain.learning.StartResult
+import io.github.maershal.spanigation.domain.library.ApprovalResult
+import io.github.maershal.spanigation.domain.library.Conflict
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.library.UndoResult
+import io.github.maershal.spanigation.domain.library.starterDeckTrust
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.io.IOException
+import java.time.ZoneOffset
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -109,22 +128,152 @@ class StarterDeckTest {
         val text = db.appAsset(StarterDeckLoader.ASSET_PATH).use { it.readBytes().decodeToString() }
         val wrongForm = text.replaceFirst("\"conseguiste\"]", "\"conseguisteX\"]")
 
-        val rejected = db.loader { wrongForm.byteInputStream() }.load(ContentTrust.EXAMPLE)
+        val rejected = db.loader { wrongForm.byteInputStream() }.load()
         assertTrue((rejected as StarterDeckState.Failed).issues.isNotEmpty())
-        assertEquals(StarterDeckState.Failed(), db.loader { throw IOException("test") }.load(ContentTrust.EXAMPLE))
+        assertEquals(StarterDeckState.Failed(), db.loader { throw IOException("test") }.load())
         assertEquals(before, db.dump())
     }
 
     @Test
     fun unapprovedDeckIsNotStored() = runBlocking {
         val before = db.dump()
-        assertEquals(StarterDeckState.AwaitingApproval, db.loader().load(null))
+        assertEquals(StarterDeckState.AwaitingApproval, db.loader(trustOf = { null }).load())
         assertEquals(before, db.dump())
     }
 
     @Test
     fun approvedDeckIsNotMarkedAsExample() = runBlocking {
-        db.loader().load(ContentTrust.APPROVED)
+        everyday(bundled).load()
         assertEquals(deckCounts.copy(hasExamples = false), db.repository.summary.first())
+    }
+
+    // What the app would bundle after an edit. These are copies: the file in content/ stays as it is.
+    private val bundled by lazy {
+        db.appAsset(StarterDeckLoader.ASSET_PATH).use { it.readBytes().decodeToString() }.replace("\r\n", "\n")
+    }
+    private val newer by lazy {
+        bundled.replaceFirst("\"pl\":\"mieć\"", "\"pl\":\"mieć, posiadać\"").also { assertNotEquals(bundled, it) }
+    }
+
+    /** The real rule of the everyday build and of the trial one. */
+    private fun everyday(text: String) = db.loader({ starterDeckTrust(it, isTrialBuild = false) }) { text.byteInputStream() }
+    private fun trial(text: String) = db.loader({ starterDeckTrust(it, isTrialBuild = true) }) { text.byteInputStream() }
+
+    /** An app whose approved release is [text]. */
+    private fun approving(text: String) = db.loader(
+        trustOf = { if (it.contentHash == contentHash(text)) ContentTrust.APPROVED else null },
+    ) { text.byteInputStream() }
+
+    /** One start of the app over a library that already has the deck. Returns what it offers. */
+    private suspend fun start(loader: StarterDeckLoader): String? {
+        assertEquals(StarterDeckState.Ready(loadedNow = false), loader.load())
+        loader.lookForUpdate()
+        return loader.update.first()
+    }
+
+    private val imports get() = RoomPackImport(db.database, db.repository, JsonContentPackReader(), TestDatabase.clock)
+
+    private suspend fun meaningOfTener() = checkNotNull(db.repository.verbEntry("tener")).verb.pl
+
+    @Test
+    fun lineEndingsDoNotMakeAnotherRelease() = runBlocking {
+        assertEquals(StarterDeckState.Ready(loadedNow = true), everyday(bundled.replace("\n", "\r\n")).load())
+        assertEquals(deckCounts.copy(hasExamples = false), db.repository.summary.first())
+        assertNull(start(everyday(bundled)))
+        assertNull(start(everyday(bundled.replace("\n", "\r\n"))))
+    }
+
+    @Test
+    fun changedDeckUnderTheSameIdDoesNotInheritTheApproval() = runBlocking {
+        val before = db.dump()
+        assertEquals(StarterDeckState.AwaitingApproval, everyday(newer).load())
+        assertEquals(before, db.dump())
+
+        assertEquals(StarterDeckState.Ready(loadedNow = true), trial(newer).load())
+        assertEquals(deckCounts, db.repository.summary.first())
+    }
+
+    @Test
+    fun unapprovedOrBrokenNewerDeckIsNotOfferedAndDoesNotStopLearning() = runBlocking {
+        everyday(bundled).load()
+        val before = db.dump()
+
+        assertNull(start(everyday(newer)))
+        assertNull(start(trial(newer)))
+        assertNull(start(approving("{")))
+        assertNull(start(db.loader { throw IOException("test") }))
+        assertEquals(before, db.dump())
+    }
+
+    @Test
+    fun approvedNewerDeckIsOnlyOfferedAndTheExampleStaysAnExample() = runBlocking {
+        db.loadStarterDeck()
+        val before = db.dump()
+
+        repeat(2) {
+            assertEquals(newer, start(approving(newer)))
+            db.reopen()
+        }
+        assertEquals(before, db.dump())
+        assertEquals(deckCounts, db.repository.summary.first())
+        // The very release that was stored as an example, approved since then.
+        assertNull(start(everyday(bundled)))
+        assertEquals(before, db.dump())
+    }
+
+    @Test
+    fun localCorrectionIsAConflictAndARejectedUpdateDoesNotComeBack() = runBlocking {
+        everyday(bundled).load()
+        db.execute(
+            "INSERT INTO import_batches (titlePl, source, origin, trust, createdAt) VALUES ('Ręcznie', '', 'MANUAL', 'APPROVED', 1)",
+        )
+        db.execute("UPDATE verbs SET pl = 'mieć (coś)', revision = 2, batchId = (SELECT MAX(id) FROM import_batches) WHERE id = 'tener'")
+        val library = db.dump() - "drafts"
+
+        val offered = checkNotNull(start(approving(newer)))
+        val checked = TestDatabase.accepted(imports.check(offered))
+        val conflict = checked.comparison.conflicts.single()
+        assertEquals("tener", conflict.recordKey)
+        assertTrue(conflict.conflict is Conflict.LaterCorrection)
+        val draft = imports.save(checked)
+        assertNull("The draft is on the list instead", start(approving(newer)))
+
+        imports.reject(draft.id)
+        db.reopen()
+        assertNull(start(approving(newer.replace("\n", "\r\n"))))
+        assertEquals(library, db.dump() - "drafts")
+        assertEquals("mieć (coś)", meaningOfTener())
+
+        val evenNewer = newer.replaceFirst("mieć, posiadać", "mieć coś")
+        assertEquals("Another release is another decision", evenNewer, start(approving(evenNewer)))
+    }
+
+    @Test
+    fun approvedUpdateCanBeUndoneAndNeverTouchesLearning() = runBlocking {
+        everyday(bundled).load()
+        val sessions = RoomSessionRepository(db.database, db.repository, TestDatabase.clock, { ZoneOffset.UTC }, emptyFlow()) { 1 }
+        val reviews = RoomReviewRepository(db.database, TestDatabase.clock) { ZoneOffset.UTC }
+        val request = SessionRequest(ItemKind.FORM, answerMethod = AnswerMethod.TYPED)
+        val round = (sessions.start(request) as StartResult.Started).session
+        assertTrue(reviews.grade(round.questions.first().key, Answer.DontKnow) is GradingResult.Recorded)
+        fun learning() = db.dump().filterKeys { it in listOf("review_states", "attempts") }
+        val learnt = learning()
+        assertEquals(1, learnt.getValue("review_states").size)
+        assertEquals(1, learnt.getValue("attempts").size)
+
+        val checked = TestDatabase.accepted(imports.check(checkNotNull(start(approving(newer)))))
+        assertEquals(ApprovalResult.Approved(added = 0, changed = 1), imports.approve(imports.save(checked).id, checked, emptyMap()))
+        assertEquals("mieć, posiadać", meaningOfTener())
+        assertEquals(learnt, learning())
+        db.reopen()
+        assertNull(start(approving(newer)))
+        assertNull("An older app does not offer to go back", start(approving(bundled)))
+
+        val history = RoomChangeHistory(db.database, TestDatabase.clock)
+        val update = history.undoable.first().single()
+        assertTrue(history.undo(checkNotNull(history.preview(update.batchId))) is UndoResult.Undone)
+        assertEquals("mieć", meaningOfTener())
+        assertEquals(learnt, learning())
+        assertEquals(newer, start(approving(newer)))
     }
 }

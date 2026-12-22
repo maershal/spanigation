@@ -35,7 +35,8 @@ fun SpanigationApp(container: AppContainer) {
         composable(HOME_ROUTE) {
             val viewModel = viewModel {
                 HomeViewModel(
-                    container.appInfo, container.library, container.starterDeck, container.sessions, container.settings,
+                    container.appInfo, container.library, container.starterDeck, container.starterDeckUpdate,
+                    container.sessions, container.settings,
                 )
             }
             val state by viewModel.state.collectAsStateWithLifecycle()
@@ -74,7 +75,7 @@ fun SpanigationApp(container: AppContainer) {
             PracticeScreen(state, viewModel, onBack = goHome)
         }
         composable(IMPORT_ROUTE) {
-            val viewModel = viewModel { ImportViewModel(container.packFiles, container.packImport) }
+            val viewModel = viewModel { ImportViewModel(container.packFiles, container.packImport, container.starterDeckUpdate) }
             val state by viewModel.state.collectAsStateWithLifecycle()
             ImportScreen(state, viewModel, onBack = { navigation.popBackStack(HOME_ROUTE, inclusive = false) })
         }

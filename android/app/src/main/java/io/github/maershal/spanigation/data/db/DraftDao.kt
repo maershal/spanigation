@@ -50,6 +50,25 @@ interface DraftDao {
     )
     suspend fun changeCounts(batchId: Long): ChangeCountsRow
 
+    /**
+     * Whether a newer release of the bundled pack is still to be decided about: the library has another one, this
+     * one is not in force, and its text is neither waiting among the drafts nor rejected.
+     */
+    @Query(
+        """
+        SELECT EXISTS(SELECT 1 FROM import_batches WHERE packId = :packId AND origin = 'BUNDLED')
+            AND NOT EXISTS(
+                SELECT 1 FROM import_batches
+                WHERE packId = :packId AND contentHash = :contentHash AND revertedAt IS NULL
+            )
+            AND NOT EXISTS(
+                SELECT 1 FROM drafts WHERE packId = :packId AND content = :content
+                AND NOT EXISTS (SELECT 1 FROM import_batches WHERE draftId = drafts.id)
+            )
+        """,
+    )
+    fun canBeOffered(packId: String, contentHash: String, content: String): Flow<Boolean>
+
     @Query("SELECT EXISTS(SELECT 1 FROM import_batches WHERE revertedAt >= :time)")
     suspend fun wasAnythingRevertedSince(time: Long): Boolean
 }

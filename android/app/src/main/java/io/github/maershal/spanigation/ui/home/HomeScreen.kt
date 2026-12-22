@@ -69,7 +69,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
                 PracticeCard(practice.overview, state.command.failed, actions)
             }
         }
-        LibraryCard(state.deck, state.summary, actions)
+        LibraryCard(state.deck, state.isDeckUpdateOffered, state.summary, actions)
         ThemeCard(state.theme, state.unsavedTheme, actions.onThemeChange)
         BuildStatusCard(state.appInfo)
     }
@@ -156,7 +156,12 @@ private fun BuildStatusCard(appInfo: AppInfo) {
 }
 
 @Composable
-private fun LibraryCard(deck: StarterDeckState, summary: LibrarySummary?, actions: HomeActions) {
+private fun LibraryCard(
+    deck: StarterDeckState,
+    isUpdateOffered: Boolean,
+    summary: LibrarySummary?,
+    actions: HomeActions,
+) {
     InfoCard(title = stringResource(R.string.library_title)) {
         when (deck) {
             StarterDeckState.Preparing -> Text(stringResource(R.string.library_preparing))
@@ -180,6 +185,7 @@ private fun LibraryCard(deck: StarterDeckState, summary: LibrarySummary?, action
                 ),
             )
         }
+        if (isUpdateOffered) Text(stringResource(R.string.library_update_offered))
         SideButton(stringResource(R.string.library_import), actions.onImport)
         if (summary?.canUndo == true) SideButton(stringResource(R.string.library_undo), actions.onUndo)
     }

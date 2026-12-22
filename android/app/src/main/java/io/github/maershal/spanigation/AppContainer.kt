@@ -35,6 +35,7 @@ import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -74,7 +75,15 @@ class AppContainer(context: Context) {
         background = Dispatchers.IO.limitedParallelism(1),
         connect = { events -> AndroidSpeechEngine(appContext, events) },
     )
+    private val starterDeckLoader = StarterDeckLoader(
+        database, packReader, Clock.systemUTC(),
+        trustOf = { starterDeckTrust(it, appInfo.isTrialBuild) },
+        openDeck = { appContext.assets.open(StarterDeckLoader.ASSET_PATH) },
+    )
     val starterDeck: StateFlow<StarterDeckState> = starterDeckState
+
+    /** The text of a newer approved deck, or null. Only the importer may store it, after a preview. */
+    val starterDeckUpdate: Flow<String?> = starterDeckLoader.update
 
     /** Call it whenever the app returns to the front. */
     fun onResume() {
@@ -82,13 +91,9 @@ class AppContainer(context: Context) {
     }
 
     init {
-        val loader = StarterDeckLoader(database, packReader, Clock.systemUTC()) {
-            appContext.assets.open(StarterDeckLoader.ASSET_PATH)
-        }
         storageScope.launch {
-            starterDeckState.value = loader.load(
-                starterDeckTrust(StarterDeckLoader.LANGUAGE_APPROVED, appInfo.isTrialBuild),
-            )
+            starterDeckState.value = starterDeckLoader.load()
+            starterDeckLoader.lookForUpdate()
         }
     }
 }

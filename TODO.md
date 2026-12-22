@@ -67,10 +67,16 @@
 - [ ] Na telefonie z TalkBackiem: lista zmian, podgląd skutków, powód blokady i komunikat „Zmiana cofnięta”.
 - [ ] Ręczna korekta (etapy 10–11) ma zapisywać partię z wpisami `changes`. Cofanie już ją obsługuje, ale dziś takie wpisy tworzą tylko testy.
 
+## Po zgodzie na wydanie talii (08c)
+- [ ] Przy każdej zmianie `content/talia-startowa-01.json`: pełny raport `spanish-checker`, zgoda właściciela na to wydanie, dopiero potem nowy skrót w `APPROVED_STARTER_DECK`.
+- [ ] Odrzuconej propozycji talii nie da się przywrócić w aplikacji; wraca dopiero z następnym wydaniem albo po ręcznym imporcie pliku.
+- [ ] Wpis usunięty z nowszej talii zostaje w bibliotece, bo paczka v1 nie umie wycofywać.
+- [ ] Obejrzeć propozycję nowszej talii w obu motywach, na 320 dp z tekstem 200% i z TalkBackiem.
+
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.
-- [ ] Nakładanie nowszej wersji talii wbudowanej; skrót treści jest już zapisywany w `import_batches`.
+- [x] Nakładanie nowszej wersji talii wbudowanej: propozycja w imporcie, z podglądem i cofaniem (08c, decyzja 100).
 - [x] Format wartości „przed” i „po” w tabeli `changes`: `recordSnapshot` (08a). Wczytanie talii startowej nie tworzy tych wpisów.
 - [x] Wykrywanie kolizji formy z wyłączeniem `notApplicable`, w obie strony (07a). Decyzję zapisuje zatwierdzenie (08a).
 - [x] Wskazanie objaśnień i zdań, których dotyka zmiana hasła lub formy (07a). Niespójny zestaw blokuje zatwierdzenie (08a).
