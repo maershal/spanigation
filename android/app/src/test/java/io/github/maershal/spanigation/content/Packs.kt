@@ -24,6 +24,12 @@ object Packs {
     val valencia = text("content/walencja-01.json")
     /** The same 25 verbs, one pack for each tense. */
     val verbTenses = listOf("presente", "indefinido", "imperfecto", "perfecto").map { text("content/czasowniki-25-$it.json") }
+
+    /** Ten more verbs in the same four tenses. */
+    val moreVerbTenses = listOf("presente", "indefinido", "imperfecto", "perfecto").map { text("content/czasowniki-26-35-$it.json") }
+
+    /** Eight sentences that need all of [verbTenses]. */
+    val granada = text("content/granada-01.json")
     val valenciaSource = text("docs/walencja-01.md")
     val schema = text("docs/paczka-v1.schema.json")
 

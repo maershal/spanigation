@@ -5,10 +5,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .engine import CATEGORIES, conjugate, is_regular
-from .lexicon import CORE, Verb
+from .lexicon import CORE, SECOND, Verb
+from .notes import NOTES
 
 TOOL = Path(__file__).resolve().parents[1]
 LIMIT = 5 * 1024 * 1024
+START = (("presente", "ind.pres"), ("indefinido", "ind.pret"), ("imperfecto", "ind.impf"), ("perfecto", "ind.perf"))
 
 
 @dataclass(frozen=True)
@@ -19,6 +21,7 @@ class Release:
     folder: Path
     categories: tuple[str, ...] = CATEGORIES
     verbs: tuple[Verb, ...] = CORE
+    notes: bool = False
 
 
 RELEASES = {release.id: release for release in (
@@ -27,10 +30,15 @@ RELEASES = {release.id: release for release in (
     # One tense each: the app cannot limit a round to one tense yet, so the owner adds them one by one.
     *(Release(f"czasowniki-25-{name}", f"25 czasowników – {name}",
               "Formy i objaśnienia z własnego silnika odmiany, porównane z angielskim Wikisłownikiem. "
-              "Znaczenia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-22.",
-              TOOL.parents[1] / "content", (category,))
-      for name, category in (("presente", "ind.pres"), ("indefinido", "ind.pret"),
-                             ("imperfecto", "ind.impf"), ("perfecto", "ind.perf"))),
+              f"{'Znaczenia i notka' if category in NOTES else 'Znaczenia'} napisane przez AI. "
+              "Sprawdzone przez AI (spanish-checker) 2026-12-22.",
+              TOOL.parents[1] / "content", (category,), notes=True)
+      for name, category in START),
+    *(Release(f"czasowniki-26-35-{name}", f"Czasowniki 26–35 – {name}",
+              "Formy i objaśnienia z własnego silnika odmiany. Znaczenia napisane przez AI. "
+              "Sprawdzone przez AI (spanish-checker) 2026-12-22.",
+              TOOL.parents[1] / "content", (category,), SECOND)
+      for name, category in START),
 )}
 
 
@@ -45,6 +53,8 @@ def build_pack(release: Release) -> dict:
         "schemaVersion": 1, "packId": release.id, "titlePl": release.title, "locale": "es-ES", "source": release.source,
         "verbs": [], "forms": [], "exercises": [], "builds": [], "notApplicable": [],
     }
+    if release.notes and (notes := [NOTES[c] for c in release.categories if c in NOTES]):
+        pack["notes"] = notes
     for verb in release.verbs:
         if not verb.pl:
             raise ValueError(f"{verb.lemma} has no Polish meaning")
@@ -66,10 +76,14 @@ def build_pack(release: Release) -> dict:
     return pack
 
 
+def pack_bytes(release: Release) -> bytes:
+    return (json.dumps(build_pack(release), ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+
+
 def write_pack(release: Release, folder: Path | None = None) -> tuple[Path, dict[str, int]]:
     folder = folder or release.folder
-    pack = build_pack(release)
-    data = (json.dumps(pack, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+    data = pack_bytes(release)
+    pack = json.loads(data)
     if len(data) > LIMIT:
         raise ValueError(f"{release.id} is over 5 MiB")
     folder.mkdir(parents=True, exist_ok=True)

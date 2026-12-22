@@ -1,0 +1,1779 @@
+{
+ "schemaVersion": 1,
+ "packId": "czasowniki-26-35-imperfecto",
+ "titlePl": "Czasowniki 26–35 – imperfecto",
+ "locale": "es-ES",
+ "source": "Formy i objaśnienia z własnego silnika odmiany. Znaczenia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-22.",
+ "verbs": [
+  {
+   "id": "poder",
+   "lemma": "poder",
+   "pl": "móc",
+   "regularity": "irregular"
+  },
+  {
+   "id": "querer",
+   "lemma": "querer",
+   "pl": "chcieć, kochać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "saber",
+   "lemma": "saber",
+   "pl": "wiedzieć, umieć",
+   "regularity": "irregular"
+  },
+  {
+   "id": "venir",
+   "lemma": "venir",
+   "pl": "przychodzić, przyjeżdżać (do mówiącego)",
+   "regularity": "irregular"
+  },
+  {
+   "id": "dar",
+   "lemma": "dar",
+   "pl": "dawać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "ver",
+   "lemma": "ver",
+   "pl": "widzieć, oglądać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "conocer",
+   "lemma": "conocer",
+   "pl": "znać, poznawać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "empezar",
+   "lemma": "empezar",
+   "pl": "zaczynać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "llegar",
+   "lemma": "llegar",
+   "pl": "docierać, przyjeżdżać",
+   "regularity": "regular"
+  },
+  {
+   "id": "buscar",
+   "lemma": "buscar",
+   "pl": "szukać",
+   "regularity": "regular"
+  }
+ ],
+ "forms": [
+  {
+   "id": "poder.impf.1sg",
+   "verbId": "poder",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "podía"
+   ]
+  },
+  {
+   "id": "poder.impf.2sg",
+   "verbId": "poder",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "podías"
+   ]
+  },
+  {
+   "id": "poder.impf.3sg",
+   "verbId": "poder",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "podía"
+   ]
+  },
+  {
+   "id": "poder.impf.1pl",
+   "verbId": "poder",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "podíamos"
+   ]
+  },
+  {
+   "id": "poder.impf.2pl",
+   "verbId": "poder",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "podíais"
+   ]
+  },
+  {
+   "id": "poder.impf.3pl",
+   "verbId": "poder",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "podían"
+   ]
+  },
+  {
+   "id": "querer.impf.1sg",
+   "verbId": "querer",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "quería"
+   ]
+  },
+  {
+   "id": "querer.impf.2sg",
+   "verbId": "querer",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "querías"
+   ]
+  },
+  {
+   "id": "querer.impf.3sg",
+   "verbId": "querer",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "quería"
+   ]
+  },
+  {
+   "id": "querer.impf.1pl",
+   "verbId": "querer",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "queríamos"
+   ]
+  },
+  {
+   "id": "querer.impf.2pl",
+   "verbId": "querer",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "queríais"
+   ]
+  },
+  {
+   "id": "querer.impf.3pl",
+   "verbId": "querer",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "querían"
+   ]
+  },
+  {
+   "id": "saber.impf.1sg",
+   "verbId": "saber",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "sabía"
+   ]
+  },
+  {
+   "id": "saber.impf.2sg",
+   "verbId": "saber",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "sabías"
+   ]
+  },
+  {
+   "id": "saber.impf.3sg",
+   "verbId": "saber",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "sabía"
+   ]
+  },
+  {
+   "id": "saber.impf.1pl",
+   "verbId": "saber",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "sabíamos"
+   ]
+  },
+  {
+   "id": "saber.impf.2pl",
+   "verbId": "saber",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "sabíais"
+   ]
+  },
+  {
+   "id": "saber.impf.3pl",
+   "verbId": "saber",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "sabían"
+   ]
+  },
+  {
+   "id": "venir.impf.1sg",
+   "verbId": "venir",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "venía"
+   ]
+  },
+  {
+   "id": "venir.impf.2sg",
+   "verbId": "venir",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "venías"
+   ]
+  },
+  {
+   "id": "venir.impf.3sg",
+   "verbId": "venir",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "venía"
+   ]
+  },
+  {
+   "id": "venir.impf.1pl",
+   "verbId": "venir",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "veníamos"
+   ]
+  },
+  {
+   "id": "venir.impf.2pl",
+   "verbId": "venir",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "veníais"
+   ]
+  },
+  {
+   "id": "venir.impf.3pl",
+   "verbId": "venir",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "venían"
+   ]
+  },
+  {
+   "id": "dar.impf.1sg",
+   "verbId": "dar",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "daba"
+   ]
+  },
+  {
+   "id": "dar.impf.2sg",
+   "verbId": "dar",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "dabas"
+   ]
+  },
+  {
+   "id": "dar.impf.3sg",
+   "verbId": "dar",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "daba"
+   ]
+  },
+  {
+   "id": "dar.impf.1pl",
+   "verbId": "dar",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "dábamos"
+   ]
+  },
+  {
+   "id": "dar.impf.2pl",
+   "verbId": "dar",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "dabais"
+   ]
+  },
+  {
+   "id": "dar.impf.3pl",
+   "verbId": "dar",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "daban"
+   ]
+  },
+  {
+   "id": "ver.impf.1sg",
+   "verbId": "ver",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "veía"
+   ]
+  },
+  {
+   "id": "ver.impf.2sg",
+   "verbId": "ver",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "veías"
+   ]
+  },
+  {
+   "id": "ver.impf.3sg",
+   "verbId": "ver",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "veía"
+   ]
+  },
+  {
+   "id": "ver.impf.1pl",
+   "verbId": "ver",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "veíamos"
+   ]
+  },
+  {
+   "id": "ver.impf.2pl",
+   "verbId": "ver",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "veíais"
+   ]
+  },
+  {
+   "id": "ver.impf.3pl",
+   "verbId": "ver",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "veían"
+   ]
+  },
+  {
+   "id": "conocer.impf.1sg",
+   "verbId": "conocer",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "conocía"
+   ]
+  },
+  {
+   "id": "conocer.impf.2sg",
+   "verbId": "conocer",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "conocías"
+   ]
+  },
+  {
+   "id": "conocer.impf.3sg",
+   "verbId": "conocer",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "conocía"
+   ]
+  },
+  {
+   "id": "conocer.impf.1pl",
+   "verbId": "conocer",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "conocíamos"
+   ]
+  },
+  {
+   "id": "conocer.impf.2pl",
+   "verbId": "conocer",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "conocíais"
+   ]
+  },
+  {
+   "id": "conocer.impf.3pl",
+   "verbId": "conocer",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "conocían"
+   ]
+  },
+  {
+   "id": "empezar.impf.1sg",
+   "verbId": "empezar",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "empezaba"
+   ]
+  },
+  {
+   "id": "empezar.impf.2sg",
+   "verbId": "empezar",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "empezabas"
+   ]
+  },
+  {
+   "id": "empezar.impf.3sg",
+   "verbId": "empezar",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "empezaba"
+   ]
+  },
+  {
+   "id": "empezar.impf.1pl",
+   "verbId": "empezar",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "empezábamos"
+   ]
+  },
+  {
+   "id": "empezar.impf.2pl",
+   "verbId": "empezar",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "empezabais"
+   ]
+  },
+  {
+   "id": "empezar.impf.3pl",
+   "verbId": "empezar",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "empezaban"
+   ]
+  },
+  {
+   "id": "llegar.impf.1sg",
+   "verbId": "llegar",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "llegaba"
+   ]
+  },
+  {
+   "id": "llegar.impf.2sg",
+   "verbId": "llegar",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "llegabas"
+   ]
+  },
+  {
+   "id": "llegar.impf.3sg",
+   "verbId": "llegar",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "llegaba"
+   ]
+  },
+  {
+   "id": "llegar.impf.1pl",
+   "verbId": "llegar",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "llegábamos"
+   ]
+  },
+  {
+   "id": "llegar.impf.2pl",
+   "verbId": "llegar",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "llegabais"
+   ]
+  },
+  {
+   "id": "llegar.impf.3pl",
+   "verbId": "llegar",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "llegaban"
+   ]
+  },
+  {
+   "id": "buscar.impf.1sg",
+   "verbId": "buscar",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "buscaba"
+   ]
+  },
+  {
+   "id": "buscar.impf.2sg",
+   "verbId": "buscar",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "buscabas"
+   ]
+  },
+  {
+   "id": "buscar.impf.3sg",
+   "verbId": "buscar",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "buscaba"
+   ]
+  },
+  {
+   "id": "buscar.impf.1pl",
+   "verbId": "buscar",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "buscábamos"
+   ]
+  },
+  {
+   "id": "buscar.impf.2pl",
+   "verbId": "buscar",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "buscabais"
+   ]
+  },
+  {
+   "id": "buscar.impf.3pl",
+   "verbId": "buscar",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "buscaban"
+   ]
+  }
+ ],
+ "exercises": [],
+ "builds": [
+  {
+   "formId": "poder.impf.1sg",
+   "answer": "podía",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do pod- dodaj -ía.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "pod"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ía"
+    }
+   ]
+  },
+  {
+   "formId": "poder.impf.2sg",
+   "answer": "podías",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do pod- dodaj -ías.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "pod"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ías"
+    }
+   ]
+  },
+  {
+   "formId": "poder.impf.3sg",
+   "answer": "podía",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do pod- dodaj -ía.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "pod"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ía"
+    }
+   ]
+  },
+  {
+   "formId": "poder.impf.1pl",
+   "answer": "podíamos",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do pod- dodaj -íamos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "pod"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "íamos"
+    }
+   ]
+  },
+  {
+   "formId": "poder.impf.2pl",
+   "answer": "podíais",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do pod- dodaj -íais.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "pod"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "íais"
+    }
+   ]
+  },
+  {
+   "formId": "poder.impf.3pl",
+   "answer": "podían",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do pod- dodaj -ían.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "pod"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ían"
+    }
+   ]
+  },
+  {
+   "formId": "querer.impf.1sg",
+   "answer": "quería",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do quer- dodaj -ía.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "quer"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ía"
+    }
+   ]
+  },
+  {
+   "formId": "querer.impf.2sg",
+   "answer": "querías",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do quer- dodaj -ías.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "quer"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ías"
+    }
+   ]
+  },
+  {
+   "formId": "querer.impf.3sg",
+   "answer": "quería",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do quer- dodaj -ía.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "quer"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ía"
+    }
+   ]
+  },
+  {
+   "formId": "querer.impf.1pl",
+   "answer": "queríamos",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do quer- dodaj -íamos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "quer"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "íamos"
+    }
+   ]
+  },
+  {
+   "formId": "querer.impf.2pl",
+   "answer": "queríais",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do quer- dodaj -íais.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "quer"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "íais"
+    }
+   ]
+  },
+  {
+   "formId": "querer.impf.3pl",
+   "answer": "querían",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do quer- dodaj -ían.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "quer"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ían"
+    }
+   ]
+  },
+  {
+   "formId": "saber.impf.1sg",
+   "answer": "sabía",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do sab- dodaj -ía.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ía"
+    }
+   ]
+  },
+  {
+   "formId": "saber.impf.2sg",
+   "answer": "sabías",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do sab- dodaj -ías.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ías"
+    }
+   ]
+  },
+  {
+   "formId": "saber.impf.3sg",
+   "answer": "sabía",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do sab- dodaj -ía.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ía"
+    }
+   ]
+  },
+  {
+   "formId": "saber.impf.1pl",
+   "answer": "sabíamos",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do sab- dodaj -íamos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "íamos"
+    }
+   ]
+  },
+  {
+   "formId": "saber.impf.2pl",
+   "answer": "sabíais",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do sab- dodaj -íais.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "íais"
+    }
+   ]
+  },
+  {
+   "formId": "saber.impf.3pl",
+   "answer": "sabían",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do sab- dodaj -ían.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ían"
+    }
+   ]
+  },
+  {
+   "formId": "venir.impf.1sg",
+   "answer": "venía",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir, do ven- dodaj -ía.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "ía"
+    }
+   ]
+  },
+  {
+   "formId": "venir.impf.2sg",
+   "answer": "venías",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir, do ven- dodaj -ías.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "ías"
+    }
+   ]
+  },
+  {
+   "formId": "venir.impf.3sg",
+   "answer": "venía",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir, do ven- dodaj -ía.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "ía"
+    }
+   ]
+  },
+  {
+   "formId": "venir.impf.1pl",
+   "answer": "veníamos",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir, do ven- dodaj -íamos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "íamos"
+    }
+   ]
+  },
+  {
+   "formId": "venir.impf.2pl",
+   "answer": "veníais",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir, do ven- dodaj -íais.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "íais"
+    }
+   ]
+  },
+  {
+   "formId": "venir.impf.3pl",
+   "answer": "venían",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ir, do ven- dodaj -ían.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "ían"
+    }
+   ]
+  },
+  {
+   "formId": "dar.impf.1sg",
+   "answer": "daba",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do d- dodaj -aba.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "aba"
+    }
+   ]
+  },
+  {
+   "formId": "dar.impf.2sg",
+   "answer": "dabas",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do d- dodaj -abas.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "abas"
+    }
+   ]
+  },
+  {
+   "formId": "dar.impf.3sg",
+   "answer": "daba",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do d- dodaj -aba.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "aba"
+    }
+   ]
+  },
+  {
+   "formId": "dar.impf.1pl",
+   "answer": "dábamos",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do d- dodaj -ábamos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ábamos"
+    }
+   ]
+  },
+  {
+   "formId": "dar.impf.2pl",
+   "answer": "dabais",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do d- dodaj -abais.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "abais"
+    }
+   ]
+  },
+  {
+   "formId": "dar.impf.3pl",
+   "answer": "daban",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do d- dodaj -aban.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "aban"
+    }
+   ]
+  },
+  {
+   "formId": "ver.impf.1sg",
+   "answer": "veía",
+   "rulePl": "W tym czasie ver ma nieregularny temat ve-. Odrzuć -er, do ve- dodaj -ía.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ía"
+    }
+   ]
+  },
+  {
+   "formId": "ver.impf.2sg",
+   "answer": "veías",
+   "rulePl": "W tym czasie ver ma nieregularny temat ve-. Odrzuć -er, do ve- dodaj -ías.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ías"
+    }
+   ]
+  },
+  {
+   "formId": "ver.impf.3sg",
+   "answer": "veía",
+   "rulePl": "W tym czasie ver ma nieregularny temat ve-. Odrzuć -er, do ve- dodaj -ía.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ía"
+    }
+   ]
+  },
+  {
+   "formId": "ver.impf.1pl",
+   "answer": "veíamos",
+   "rulePl": "W tym czasie ver ma nieregularny temat ve-. Odrzuć -er, do ve- dodaj -íamos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "íamos"
+    }
+   ]
+  },
+  {
+   "formId": "ver.impf.2pl",
+   "answer": "veíais",
+   "rulePl": "W tym czasie ver ma nieregularny temat ve-. Odrzuć -er, do ve- dodaj -íais.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "íais"
+    }
+   ]
+  },
+  {
+   "formId": "ver.impf.3pl",
+   "answer": "veían",
+   "rulePl": "W tym czasie ver ma nieregularny temat ve-. Odrzuć -er, do ve- dodaj -ían.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ían"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.impf.1sg",
+   "answer": "conocía",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do conoc- dodaj -ía.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ía"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.impf.2sg",
+   "answer": "conocías",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do conoc- dodaj -ías.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ías"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.impf.3sg",
+   "answer": "conocía",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do conoc- dodaj -ía.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ía"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.impf.1pl",
+   "answer": "conocíamos",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do conoc- dodaj -íamos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "íamos"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.impf.2pl",
+   "answer": "conocíais",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do conoc- dodaj -íais.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "íais"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.impf.3pl",
+   "answer": "conocían",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do conoc- dodaj -ían.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ían"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.impf.1sg",
+   "answer": "empezaba",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do empez- dodaj -aba.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "empez"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "aba"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.impf.2sg",
+   "answer": "empezabas",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do empez- dodaj -abas.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "empez"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "abas"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.impf.3sg",
+   "answer": "empezaba",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do empez- dodaj -aba.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "empez"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "aba"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.impf.1pl",
+   "answer": "empezábamos",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do empez- dodaj -ábamos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "empez"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ábamos"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.impf.2pl",
+   "answer": "empezabais",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do empez- dodaj -abais.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "empez"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "abais"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.impf.3pl",
+   "answer": "empezaban",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do empez- dodaj -aban.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "empez"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "aban"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.impf.1sg",
+   "answer": "llegaba",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do lleg- dodaj -aba.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "aba"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.impf.2sg",
+   "answer": "llegabas",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do lleg- dodaj -abas.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "abas"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.impf.3sg",
+   "answer": "llegaba",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do lleg- dodaj -aba.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "aba"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.impf.1pl",
+   "answer": "llegábamos",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do lleg- dodaj -ábamos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ábamos"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.impf.2pl",
+   "answer": "llegabais",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do lleg- dodaj -abais.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "abais"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.impf.3pl",
+   "answer": "llegaban",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do lleg- dodaj -aban.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "aban"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.impf.1sg",
+   "answer": "buscaba",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do busc- dodaj -aba.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "aba"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.impf.2sg",
+   "answer": "buscabas",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do busc- dodaj -abas.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "abas"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.impf.3sg",
+   "answer": "buscaba",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do busc- dodaj -aba.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "aba"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.impf.1pl",
+   "answer": "buscábamos",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do busc- dodaj -ábamos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ábamos"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.impf.2pl",
+   "answer": "buscabais",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do busc- dodaj -abais.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "abais"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.impf.3pl",
+   "answer": "buscaban",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do busc- dodaj -aban.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "aban"
+    }
+   ]
+  }
+ ],
+ "notApplicable": []
+}

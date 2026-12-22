@@ -39,6 +39,7 @@ WEAK = {("e", "ie"): "i", ("o", "ue"): "u", ("e", "i"): "i"}
 REGULAR = "Odmiana regularna w tym czasie."
 REGULAR_FORM = "Ta forma jest regularna."
 NO_REASON = (REGULAR, REGULAR_FORM)
+ONE_SYLLABLE = "Forma jednosylabowa nie ma znaku akcentu."
 HIATUS = "Akcent nad í pokazuje, że to osobna sylaba."
 SUBJ = "presente de subjuntivo"
 STRESS = " Znak akcentu pokazuje, że nacisk zostaje na tej samej sylabie."
@@ -162,7 +163,7 @@ def _spelled(verb: Verb, stem: Stem, ending: str) -> Stem:
         if last.endswith(a):
             head = last[: -len(a)]
             pieces = (*stem.pieces[:-1], (head, head), (a, b))
-            why = f"{stem.why} Przed {first} piszemy {b} zamiast {a}.".strip()
+            why = f"{stem.why} Przed {first} piszemy tu {b} zamiast {a}. Wymowa się nie zmienia.".strip()
             return Stem(pieces, why, stem.kinds | {"spelling"})
     return stem
 
@@ -185,8 +186,10 @@ def _join(verb: Verb, stem: Stem, ending: str, regular: str = REGULAR) -> Answer
     elif text and text[-1] in "ií" and verb.group == "ir" and ending[0] == "i":
         ending = ending[1:]
     whole = text + ending
-    if len(nuclei(whole)) == 1 and ending.translate(PLAIN) != ending and verb.root.endswith("e"):
-        ending = ending.translate(PLAIN)  # rio, riais: one syllable, no accent mark
+    if len(nuclei(whole)) == 1 and ending.translate(PLAIN) != ending:
+        ending = ending.translate(PLAIN)  # rio, riais, vi, veis
+        why = f"{why} {ONE_SYLLABLE}".strip()
+        kinds.add("one syllable")
     inf = verb.base[-2:]
     blocks = _tidy([*(("replace", a, b) for a, b in stem.pieces),
                     ("remove", inf), *_drop_se(verb), ("add", ending)])
@@ -221,6 +224,9 @@ def _present(verb: Verb) -> dict[str, tuple[Answer, ...]]:
         return dict(zip(SIX, full))
     out = {}
     for person, ending in zip(SIX, PRESENT[verb.group].split()):
+        if cell := _full(verb, f"ind.pres.{person}"):
+            out[person] = cell[0]
+            continue
         stem = _plain_stem(verb)
         if person == "1sg" and verb.yo:
             stem = _special_stem(verb, verb.yo, f"Dla yo {verb.lemma} ma nieregularny temat {verb.yo}-.", "yo")
@@ -244,7 +250,9 @@ def _subjunctive(verb: Verb) -> dict[str, tuple[Answer, ...]]:
     out = {}
     for person, ending in zip(SIX, SUBJUNCTIVE[verb.group].split()):
         stem = _plain_stem(verb)
-        if verb.yo:
+        if verb.subj:
+            stem = _special_stem(verb, verb.subj, f"W tym czasie {verb.lemma} ma nieregularny temat {verb.subj}-.", "subj")
+        elif verb.yo:
             stem = _special_stem(verb, verb.yo, f"Temat {verb.yo}- pochodzi z formy yo w presente: {verb.yo}o.", "yo")
         elif verb.change:
             a, b = verb.change
@@ -272,7 +280,7 @@ def _preterite(verb: Verb) -> dict[str, tuple[Answer, ...]]:
         return dict(zip(SIX, full))
     out = {}
     weak = WEAK.get(verb.change) if verb.group == "ir" else None
-    endings = (STRONG_PRETERITE if verb.pret else PRETERITE[verb.group]).split()
+    endings = (STRONG_PRETERITE if verb.pret else PRETERITE["er" if verb.er_pret else verb.group]).split()
     for person, ending in zip(SIX, endings):
         stem = _plain_stem(verb)
         if verb.pret:
@@ -284,6 +292,9 @@ def _preterite(verb: Verb) -> dict[str, tuple[Answer, ...]]:
                 ending = "eron"
                 why += " Taki temat zakończony na j łączy się z -eron, a nie z -ieron."
             stem = Stem(((verb.root, strong),), why, frozenset({"strong"}))
+        elif verb.er_pret:
+            stem = replace(stem, why=f"W tym czasie {verb.lemma} przyjmuje końcówki czasowników na -er i -ir.",
+                           kinds=frozenset({"other endings"}))
         elif weak:
             a = verb.change[0]
             if person in ("3sg", "3pl"):
@@ -299,7 +310,10 @@ def _preterite(verb: Verb) -> dict[str, tuple[Answer, ...]]:
 def _imperfect(verb: Verb) -> dict[str, tuple[Answer, ...]]:
     if full := _full(verb, "ind.impf"):
         return dict(zip(SIX, full))
-    return {p: (_join(verb, Stem(((verb.root, verb.root),)), e),) for p, e in zip(SIX, IMPERFECT[verb.group].split())}
+    stem = Stem(((verb.root, verb.root),))
+    if verb.impf:
+        stem = _special_stem(verb, verb.impf, f"W tym czasie {verb.lemma} ma nieregularny temat {verb.impf}-.", "impf")
+    return {p: (_join(verb, stem, e),) for p, e in zip(SIX, IMPERFECT[verb.group].split())}
 
 
 def _on_infinitive(verb: Verb, endings: str) -> dict[str, tuple[Answer, ...]]:

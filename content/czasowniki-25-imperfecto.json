@@ -3,7 +3,7 @@
  "packId": "czasowniki-25-imperfecto",
  "titlePl": "25 czasowników – imperfecto",
  "locale": "es-ES",
- "source": "Formy i objaśnienia z własnego silnika odmiany, porównane z angielskim Wikisłownikiem. Znaczenia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-22.",
+ "source": "Formy i objaśnienia z własnego silnika odmiany, porównane z angielskim Wikisłownikiem. Znaczenia i notka napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-22.",
  "verbs": [
   {
    "id": "conseguir",
@@ -4231,5 +4231,36 @@
    ]
   }
  ],
- "notApplicable": []
+ "notApplicable": [],
+ "notes": [
+  {
+   "category": "ind.impf",
+   "meaningPl": "Pretérito imperfecto pokazuje przeszłość od środka: tło, stan, zwyczaj albo czynność w toku, bez wskazywania jej końca.",
+   "cuesPl": "Określenia antes, de pequeño, todos los veranos, mientras często towarzyszą imperfecto, ale same nie wybierają czasu.",
+   "pitfallPl": "Samo długie trwanie nie wystarcza. Gdy podajesz zamknięty okres, np. tres años, zwykle potrzebujesz indefinido: viví tres años en Madrid.",
+   "contrastPl": "Reguła filmu: imperfecto buduje tło (co trwało lub zwykle się działo?), indefinido przesuwa akcję (co się wydarzyło?).",
+   "examples": [
+    {
+     "es": "De pequeño vivía cerca del mar.",
+     "pl": "W dzieciństwie mieszkałem blisko morza.",
+     "whyPl": "Dawny stan bez wskazania końca."
+    },
+    {
+     "es": "Todos los veranos íbamos a la playa.",
+     "pl": "Każdego lata jeździliśmy na plażę.",
+     "whyPl": "Powtarzający się dawny zwyczaj."
+    },
+    {
+     "es": "Leía en el sofá cuando sonó el teléfono.",
+     "pl": "Czytałem na kanapie, kiedy zadzwonił telefon.",
+     "whyPl": "Czytanie to tło, telefon to wydarzenie."
+    },
+    {
+     "es": "Eran las diez y llovía.",
+     "pl": "Była dziesiąta i padało.",
+     "whyPl": "Godzina i pogoda opisują tło."
+    }
+   ]
+  }
+ ]
 }

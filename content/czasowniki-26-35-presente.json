@@ -1,0 +1,1929 @@
+{
+ "schemaVersion": 1,
+ "packId": "czasowniki-26-35-presente",
+ "titlePl": "Czasowniki 26–35 – presente",
+ "locale": "es-ES",
+ "source": "Formy i objaśnienia z własnego silnika odmiany. Znaczenia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-22.",
+ "verbs": [
+  {
+   "id": "poder",
+   "lemma": "poder",
+   "pl": "móc",
+   "regularity": "irregular"
+  },
+  {
+   "id": "querer",
+   "lemma": "querer",
+   "pl": "chcieć, kochać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "saber",
+   "lemma": "saber",
+   "pl": "wiedzieć, umieć",
+   "regularity": "irregular"
+  },
+  {
+   "id": "venir",
+   "lemma": "venir",
+   "pl": "przychodzić, przyjeżdżać (do mówiącego)",
+   "regularity": "irregular"
+  },
+  {
+   "id": "dar",
+   "lemma": "dar",
+   "pl": "dawać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "ver",
+   "lemma": "ver",
+   "pl": "widzieć, oglądać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "conocer",
+   "lemma": "conocer",
+   "pl": "znać, poznawać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "empezar",
+   "lemma": "empezar",
+   "pl": "zaczynać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "llegar",
+   "lemma": "llegar",
+   "pl": "docierać, przyjeżdżać",
+   "regularity": "regular"
+  },
+  {
+   "id": "buscar",
+   "lemma": "buscar",
+   "pl": "szukać",
+   "regularity": "regular"
+  }
+ ],
+ "forms": [
+  {
+   "id": "poder.pres.1sg",
+   "verbId": "poder",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "puedo"
+   ]
+  },
+  {
+   "id": "poder.pres.2sg",
+   "verbId": "poder",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "puedes"
+   ]
+  },
+  {
+   "id": "poder.pres.3sg",
+   "verbId": "poder",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "puede"
+   ]
+  },
+  {
+   "id": "poder.pres.1pl",
+   "verbId": "poder",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "podemos"
+   ]
+  },
+  {
+   "id": "poder.pres.2pl",
+   "verbId": "poder",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "podéis"
+   ]
+  },
+  {
+   "id": "poder.pres.3pl",
+   "verbId": "poder",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "pueden"
+   ]
+  },
+  {
+   "id": "querer.pres.1sg",
+   "verbId": "querer",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "quiero"
+   ]
+  },
+  {
+   "id": "querer.pres.2sg",
+   "verbId": "querer",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "quieres"
+   ]
+  },
+  {
+   "id": "querer.pres.3sg",
+   "verbId": "querer",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "quiere"
+   ]
+  },
+  {
+   "id": "querer.pres.1pl",
+   "verbId": "querer",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "queremos"
+   ]
+  },
+  {
+   "id": "querer.pres.2pl",
+   "verbId": "querer",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "queréis"
+   ]
+  },
+  {
+   "id": "querer.pres.3pl",
+   "verbId": "querer",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "quieren"
+   ]
+  },
+  {
+   "id": "saber.pres.1sg",
+   "verbId": "saber",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "sé"
+   ]
+  },
+  {
+   "id": "saber.pres.2sg",
+   "verbId": "saber",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "sabes"
+   ]
+  },
+  {
+   "id": "saber.pres.3sg",
+   "verbId": "saber",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "sabe"
+   ]
+  },
+  {
+   "id": "saber.pres.1pl",
+   "verbId": "saber",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "sabemos"
+   ]
+  },
+  {
+   "id": "saber.pres.2pl",
+   "verbId": "saber",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "sabéis"
+   ]
+  },
+  {
+   "id": "saber.pres.3pl",
+   "verbId": "saber",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "saben"
+   ]
+  },
+  {
+   "id": "venir.pres.1sg",
+   "verbId": "venir",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "vengo"
+   ]
+  },
+  {
+   "id": "venir.pres.2sg",
+   "verbId": "venir",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "vienes"
+   ]
+  },
+  {
+   "id": "venir.pres.3sg",
+   "verbId": "venir",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "viene"
+   ]
+  },
+  {
+   "id": "venir.pres.1pl",
+   "verbId": "venir",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "venimos"
+   ]
+  },
+  {
+   "id": "venir.pres.2pl",
+   "verbId": "venir",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "venís"
+   ]
+  },
+  {
+   "id": "venir.pres.3pl",
+   "verbId": "venir",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "vienen"
+   ]
+  },
+  {
+   "id": "dar.pres.1sg",
+   "verbId": "dar",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "doy"
+   ]
+  },
+  {
+   "id": "dar.pres.2sg",
+   "verbId": "dar",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "das"
+   ]
+  },
+  {
+   "id": "dar.pres.3sg",
+   "verbId": "dar",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "da"
+   ]
+  },
+  {
+   "id": "dar.pres.1pl",
+   "verbId": "dar",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "damos"
+   ]
+  },
+  {
+   "id": "dar.pres.2pl",
+   "verbId": "dar",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "dais"
+   ]
+  },
+  {
+   "id": "dar.pres.3pl",
+   "verbId": "dar",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "dan"
+   ]
+  },
+  {
+   "id": "ver.pres.1sg",
+   "verbId": "ver",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "veo"
+   ]
+  },
+  {
+   "id": "ver.pres.2sg",
+   "verbId": "ver",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "ves"
+   ]
+  },
+  {
+   "id": "ver.pres.3sg",
+   "verbId": "ver",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "ve"
+   ]
+  },
+  {
+   "id": "ver.pres.1pl",
+   "verbId": "ver",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "vemos"
+   ]
+  },
+  {
+   "id": "ver.pres.2pl",
+   "verbId": "ver",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "veis"
+   ]
+  },
+  {
+   "id": "ver.pres.3pl",
+   "verbId": "ver",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "ven"
+   ]
+  },
+  {
+   "id": "conocer.pres.1sg",
+   "verbId": "conocer",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "conozco"
+   ]
+  },
+  {
+   "id": "conocer.pres.2sg",
+   "verbId": "conocer",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "conoces"
+   ]
+  },
+  {
+   "id": "conocer.pres.3sg",
+   "verbId": "conocer",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "conoce"
+   ]
+  },
+  {
+   "id": "conocer.pres.1pl",
+   "verbId": "conocer",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "conocemos"
+   ]
+  },
+  {
+   "id": "conocer.pres.2pl",
+   "verbId": "conocer",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "conocéis"
+   ]
+  },
+  {
+   "id": "conocer.pres.3pl",
+   "verbId": "conocer",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "conocen"
+   ]
+  },
+  {
+   "id": "empezar.pres.1sg",
+   "verbId": "empezar",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "empiezo"
+   ]
+  },
+  {
+   "id": "empezar.pres.2sg",
+   "verbId": "empezar",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "empiezas"
+   ]
+  },
+  {
+   "id": "empezar.pres.3sg",
+   "verbId": "empezar",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "empieza"
+   ]
+  },
+  {
+   "id": "empezar.pres.1pl",
+   "verbId": "empezar",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "empezamos"
+   ]
+  },
+  {
+   "id": "empezar.pres.2pl",
+   "verbId": "empezar",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "empezáis"
+   ]
+  },
+  {
+   "id": "empezar.pres.3pl",
+   "verbId": "empezar",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "empiezan"
+   ]
+  },
+  {
+   "id": "llegar.pres.1sg",
+   "verbId": "llegar",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "llego"
+   ]
+  },
+  {
+   "id": "llegar.pres.2sg",
+   "verbId": "llegar",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "llegas"
+   ]
+  },
+  {
+   "id": "llegar.pres.3sg",
+   "verbId": "llegar",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "llega"
+   ]
+  },
+  {
+   "id": "llegar.pres.1pl",
+   "verbId": "llegar",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "llegamos"
+   ]
+  },
+  {
+   "id": "llegar.pres.2pl",
+   "verbId": "llegar",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "llegáis"
+   ]
+  },
+  {
+   "id": "llegar.pres.3pl",
+   "verbId": "llegar",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "llegan"
+   ]
+  },
+  {
+   "id": "buscar.pres.1sg",
+   "verbId": "buscar",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "busco"
+   ]
+  },
+  {
+   "id": "buscar.pres.2sg",
+   "verbId": "buscar",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "buscas"
+   ]
+  },
+  {
+   "id": "buscar.pres.3sg",
+   "verbId": "buscar",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "busca"
+   ]
+  },
+  {
+   "id": "buscar.pres.1pl",
+   "verbId": "buscar",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "buscamos"
+   ]
+  },
+  {
+   "id": "buscar.pres.2pl",
+   "verbId": "buscar",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "buscáis"
+   ]
+  },
+  {
+   "id": "buscar.pres.3pl",
+   "verbId": "buscar",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "buscan"
+   ]
+  }
+ ],
+ "exercises": [],
+ "builds": [
+  {
+   "formId": "poder.pres.1sg",
+   "answer": "puedo",
+   "rulePl": "W tym czasie poder zmienia o na ue w formach yo, tú, él i ellos. Odrzuć -er, do pued- dodaj -o.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "p"
+    },
+    {
+     "op": "replace",
+     "from": "o",
+     "to": "ue"
+    },
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "o"
+    }
+   ]
+  },
+  {
+   "formId": "poder.pres.2sg",
+   "answer": "puedes",
+   "rulePl": "W tym czasie poder zmienia o na ue w formach yo, tú, él i ellos. Odrzuć -er, do pued- dodaj -es.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "p"
+    },
+    {
+     "op": "replace",
+     "from": "o",
+     "to": "ue"
+    },
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "es"
+    }
+   ]
+  },
+  {
+   "formId": "poder.pres.3sg",
+   "answer": "puede",
+   "rulePl": "W tym czasie poder zmienia o na ue w formach yo, tú, él i ellos. Odrzuć -er, do pued- dodaj -e.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "p"
+    },
+    {
+     "op": "replace",
+     "from": "o",
+     "to": "ue"
+    },
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "formId": "poder.pres.1pl",
+   "answer": "podemos",
+   "rulePl": "Tutaj o zostaje. W tym czasie poder zmienia o na ue tylko w formach yo, tú, él i ellos. Odrzuć -er, do pod- dodaj -emos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "p"
+    },
+    {
+     "op": "keep",
+     "text": "o"
+    },
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "emos"
+    }
+   ]
+  },
+  {
+   "formId": "poder.pres.2pl",
+   "answer": "podéis",
+   "rulePl": "Tutaj o zostaje. W tym czasie poder zmienia o na ue tylko w formach yo, tú, él i ellos. Odrzuć -er, do pod- dodaj -éis.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "p"
+    },
+    {
+     "op": "keep",
+     "text": "o"
+    },
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "éis"
+    }
+   ]
+  },
+  {
+   "formId": "poder.pres.3pl",
+   "answer": "pueden",
+   "rulePl": "W tym czasie poder zmienia o na ue w formach yo, tú, él i ellos. Odrzuć -er, do pued- dodaj -en.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "p"
+    },
+    {
+     "op": "replace",
+     "from": "o",
+     "to": "ue"
+    },
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "en"
+    }
+   ]
+  },
+  {
+   "formId": "querer.pres.1sg",
+   "answer": "quiero",
+   "rulePl": "W tym czasie querer zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -er, do quier- dodaj -o.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "qu"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "r"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "o"
+    }
+   ]
+  },
+  {
+   "formId": "querer.pres.2sg",
+   "answer": "quieres",
+   "rulePl": "W tym czasie querer zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -er, do quier- dodaj -es.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "qu"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "r"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "es"
+    }
+   ]
+  },
+  {
+   "formId": "querer.pres.3sg",
+   "answer": "quiere",
+   "rulePl": "W tym czasie querer zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -er, do quier- dodaj -e.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "qu"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "r"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "formId": "querer.pres.1pl",
+   "answer": "queremos",
+   "rulePl": "Tutaj e zostaje. W tym czasie querer zmienia e na ie tylko w formach yo, tú, él i ellos. Odrzuć -er, do quer- dodaj -emos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "qu"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "r"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "emos"
+    }
+   ]
+  },
+  {
+   "formId": "querer.pres.2pl",
+   "answer": "queréis",
+   "rulePl": "Tutaj e zostaje. W tym czasie querer zmienia e na ie tylko w formach yo, tú, él i ellos. Odrzuć -er, do quer- dodaj -éis.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "qu"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "r"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "éis"
+    }
+   ]
+  },
+  {
+   "formId": "querer.pres.3pl",
+   "answer": "quieren",
+   "rulePl": "W tym czasie querer zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -er, do quier- dodaj -en.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "qu"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "r"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "en"
+    }
+   ]
+  },
+  {
+   "formId": "saber.pres.2sg",
+   "answer": "sabes",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do sab- dodaj -es.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "es"
+    }
+   ]
+  },
+  {
+   "formId": "saber.pres.3sg",
+   "answer": "sabe",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do sab- dodaj -e.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "formId": "saber.pres.1pl",
+   "answer": "sabemos",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do sab- dodaj -emos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "emos"
+    }
+   ]
+  },
+  {
+   "formId": "saber.pres.2pl",
+   "answer": "sabéis",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do sab- dodaj -éis.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "éis"
+    }
+   ]
+  },
+  {
+   "formId": "saber.pres.3pl",
+   "answer": "saben",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do sab- dodaj -en.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "en"
+    }
+   ]
+  },
+  {
+   "formId": "venir.pres.1sg",
+   "answer": "vengo",
+   "rulePl": "Dla yo venir ma nieregularny temat veng-. Odrzuć -ir, do veng- dodaj -o.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "add",
+     "text": "g"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "o"
+    }
+   ]
+  },
+  {
+   "formId": "venir.pres.2sg",
+   "answer": "vienes",
+   "rulePl": "W tym czasie venir zmienia e na ie w formach tú, él i ellos. Odrzuć -ir, do vien- dodaj -es.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "n"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "es"
+    }
+   ]
+  },
+  {
+   "formId": "venir.pres.3sg",
+   "answer": "viene",
+   "rulePl": "W tym czasie venir zmienia e na ie w formach tú, él i ellos. Odrzuć -ir, do vien- dodaj -e.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "n"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "formId": "venir.pres.1pl",
+   "answer": "venimos",
+   "rulePl": "Tutaj e zostaje. W tym czasie venir zmienia e na ie tylko w formach tú, él i ellos. Odrzuć -ir, do ven- dodaj -imos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "n"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "imos"
+    }
+   ]
+  },
+  {
+   "formId": "venir.pres.2pl",
+   "answer": "venís",
+   "rulePl": "Tutaj e zostaje. W tym czasie venir zmienia e na ie tylko w formach tú, él i ellos. Odrzuć -ir, do ven- dodaj -ís.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "n"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "ís"
+    }
+   ]
+  },
+  {
+   "formId": "venir.pres.3pl",
+   "answer": "vienen",
+   "rulePl": "W tym czasie venir zmienia e na ie w formach tú, él i ellos. Odrzuć -ir, do vien- dodaj -en.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "n"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "en"
+    }
+   ]
+  },
+  {
+   "formId": "dar.pres.2sg",
+   "answer": "das",
+   "rulePl": "Ta forma jest regularna. Odrzuć -ar, do d- dodaj -as.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "as"
+    }
+   ]
+  },
+  {
+   "formId": "dar.pres.3sg",
+   "answer": "da",
+   "rulePl": "Ta forma jest regularna. Odrzuć -ar, do d- dodaj -a.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "a"
+    }
+   ]
+  },
+  {
+   "formId": "dar.pres.1pl",
+   "answer": "damos",
+   "rulePl": "Ta forma jest regularna. Odrzuć -ar, do d- dodaj -amos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "amos"
+    }
+   ]
+  },
+  {
+   "formId": "dar.pres.2pl",
+   "answer": "dais",
+   "rulePl": "Forma jednosylabowa nie ma znaku akcentu. Odrzuć -ar, do d- dodaj -ais.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ais"
+    }
+   ]
+  },
+  {
+   "formId": "dar.pres.3pl",
+   "answer": "dan",
+   "rulePl": "Ta forma jest regularna. Odrzuć -ar, do d- dodaj -an.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "an"
+    }
+   ]
+  },
+  {
+   "formId": "ver.pres.1sg",
+   "answer": "veo",
+   "rulePl": "Dla yo ver ma nieregularny temat ve-. Odrzuć -er, do ve- dodaj -o.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "o"
+    }
+   ]
+  },
+  {
+   "formId": "ver.pres.2sg",
+   "answer": "ves",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do v- dodaj -es.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "es"
+    }
+   ]
+  },
+  {
+   "formId": "ver.pres.3sg",
+   "answer": "ve",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do v- dodaj -e.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "formId": "ver.pres.1pl",
+   "answer": "vemos",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do v- dodaj -emos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "emos"
+    }
+   ]
+  },
+  {
+   "formId": "ver.pres.2pl",
+   "answer": "veis",
+   "rulePl": "Forma jednosylabowa nie ma znaku akcentu. Odrzuć -er, do v- dodaj -eis.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "eis"
+    }
+   ]
+  },
+  {
+   "formId": "ver.pres.3pl",
+   "answer": "ven",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do v- dodaj -en.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "v"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "en"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.pres.1sg",
+   "answer": "conozco",
+   "rulePl": "Dla yo conocer ma nieregularny temat conozc-. Odrzuć -er, do conozc- dodaj -o.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "cono"
+    },
+    {
+     "op": "replace",
+     "from": "c",
+     "to": "zc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "o"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.pres.2sg",
+   "answer": "conoces",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do conoc- dodaj -es.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "es"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.pres.3sg",
+   "answer": "conoce",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do conoc- dodaj -e.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.pres.1pl",
+   "answer": "conocemos",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do conoc- dodaj -emos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "emos"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.pres.2pl",
+   "answer": "conocéis",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do conoc- dodaj -éis.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "éis"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.pres.3pl",
+   "answer": "conocen",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do conoc- dodaj -en.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "en"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.pres.1sg",
+   "answer": "empiezo",
+   "rulePl": "W tym czasie empezar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do empiez- dodaj -o.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "emp"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "z"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "o"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.pres.2sg",
+   "answer": "empiezas",
+   "rulePl": "W tym czasie empezar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do empiez- dodaj -as.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "emp"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "z"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "as"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.pres.3sg",
+   "answer": "empieza",
+   "rulePl": "W tym czasie empezar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do empiez- dodaj -a.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "emp"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "z"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "a"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.pres.1pl",
+   "answer": "empezamos",
+   "rulePl": "Tutaj e zostaje. W tym czasie empezar zmienia e na ie tylko w formach yo, tú, él i ellos. Odrzuć -ar, do empez- dodaj -amos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "emp"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "z"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "amos"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.pres.2pl",
+   "answer": "empezáis",
+   "rulePl": "Tutaj e zostaje. W tym czasie empezar zmienia e na ie tylko w formach yo, tú, él i ellos. Odrzuć -ar, do empez- dodaj -áis.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "emp"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "z"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "áis"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.pres.3pl",
+   "answer": "empiezan",
+   "rulePl": "W tym czasie empezar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do empiez- dodaj -an.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "emp"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "z"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "an"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.pres.1sg",
+   "answer": "llego",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do lleg- dodaj -o.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "o"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.pres.2sg",
+   "answer": "llegas",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do lleg- dodaj -as.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "as"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.pres.3sg",
+   "answer": "llega",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do lleg- dodaj -a.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "a"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.pres.1pl",
+   "answer": "llegamos",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do lleg- dodaj -amos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "amos"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.pres.2pl",
+   "answer": "llegáis",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do lleg- dodaj -áis.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "áis"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.pres.3pl",
+   "answer": "llegan",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do lleg- dodaj -an.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "an"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.pres.1sg",
+   "answer": "busco",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do busc- dodaj -o.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "o"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.pres.2sg",
+   "answer": "buscas",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do busc- dodaj -as.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "as"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.pres.3sg",
+   "answer": "busca",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do busc- dodaj -a.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "a"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.pres.1pl",
+   "answer": "buscamos",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do busc- dodaj -amos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "amos"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.pres.2pl",
+   "answer": "buscáis",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do busc- dodaj -áis.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "áis"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.pres.3pl",
+   "answer": "buscan",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do busc- dodaj -an.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "an"
+    }
+   ]
+  }
+ ],
+ "notApplicable": []
+}

@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.content
 
 import io.github.maershal.spanigation.domain.content.IssueCode
+import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.PackReferences
 import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.content.PackStage
@@ -57,7 +58,12 @@ class SamplePacksTest {
         assertEquals(listOf(0, 0, 0, 6), packs.map { it.notApplicable.size })
         assertEquals(546, packs.sumOf { it.builds.size })
         assertEquals("The same verbs in every pack", 25, packs.map { it.verbs }.distinct().single().size)
-        for (pack in packs) {
+        assertEquals(listOf(1, 0, 1, 1), packs.map { it.notes.size })
+        val more = Packs.moreVerbTenses.map { valid(it) }
+        assertEquals(listOf(60, 60, 60, 60), more.map { it.forms.size })
+        assertEquals(listOf(58, 60, 60, 60), more.map { it.builds.size })
+        assertEquals("Ten new verbs", 35, (packs + more).flatMap { it.verbs }.distinct().size)
+        for (pack in packs + more) {
             val lemmas = pack.verbs.associate { it.id to it.lemma }
             val forms = pack.forms.associateBy { it.id }
             for (build in pack.builds) {
@@ -72,6 +78,8 @@ class SamplePacksTest {
         assertTrue(indefinido.forms.containsAll(starter.forms))
         assertTrue(indefinido.builds.containsAll(starter.builds))
         assertTrue(indefinido.verbs.containsAll(starter.verbs))
+        val known = packs.fold(KnownContent.Empty) { all, pack -> all + pack.asKnown() }
+        assertEquals(8, valid(Packs.granada, known).exercises.size)
     }
 
     @Test
