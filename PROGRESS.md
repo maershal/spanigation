@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Dla listy czasowników (W6) gotowy jest sam odczyt wyszukiwarki (09a), bez ekranu; jego testy na emulatorze czekają na zgodę.
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Dla listy czasowników (W6) gotowy jest sam odczyt wyszukiwarki (09a), bez ekranu.
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -49,15 +49,20 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 
 ## Sprawdzone przy wyszukiwarce (09a)
 
-Sam odczyt, bez ekranu: `LibraryRepository.search`, 2026-12-22. Baza zostaje w wersji 2, pliki schematów i `docs/` bez zmian. Emulatora nie uruchamiano.
+Sam odczyt, bez ekranu: `LibraryRepository.search`, 2026-12-22. Baza zostaje w wersji 2, pliki schematów i `docs/` bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu.
 
 | Próba | Wynik |
 |---|---|
 | Testy lokalne | 171 z 171, w tym 6 nowych: bezokolicznik, znaczenia po przecinku, ł, puste zapytanie, porządek z ñ, jedno hasło mimo kilku trafień |
 | Oba nowe zapytania SQL na SQLite na komputerze: schemat 2, talia startowa, *ir*, *ser* i 2000 sztucznych haseł | *salió* i *salio* → *salir*; *fui* → *ir* i *ser*; wycofana forma lub hasło znika. Odpowiedzi szukane po istniejącym indeksie |
+| Drugi wynik na granicy strony, hasło trafione na kilka sposobów, pusty wynik | Każde hasło raz, ta sama łączna liczba na każdej stronie |
+| Wycofanie i przywrócenie hasła oraz formy | Znikają z wyników i wracają |
+| Otwarte wyszukiwanie „wracać” → zatwierdzenie Madrytu → cofnięcie | Brak wyniku → *volver* → brak wyniku, bez ponownego pytania |
+| Liczba zapytań przy 4 i przy 2004 hasłach | Taka sama: 3 z tekstem, 2 bez |
+| Wszystkie testy na emulatorze | 190 z 191, 1 pominięty: prawdziwy głos, bo profil nie ma głosu es-ES |
 | Kompilacja, lint, `INTERNET` | Powodzenie; 0 błędów, 5 ostrzeżeń o nowszych wersjach; brak |
 
-**Niewykonane:** `LibraryRepositoryTest` tylko się kompiluje. Sprawdza całą drogę przez Room: strony, wycofanie i przywrócenie, odświeżanie po imporcie i cofnięciu oraz liczbę zapytań przy 2000 sztucznych haseł. Szybkości (p95 z G02) nie mierzono.
+Szybkości (p95 z G02) nie mierzono, telefonu nie używano.
 
 ## Sprawdzone przy zgodzie na wydanie talii (08c)
 
