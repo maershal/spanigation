@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–04 ukończone, etapy 05–07 gotowe do odbioru, etap 08 nierozpoczęty.**
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 nierozpoczęty.**
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -20,12 +20,29 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 
 | Zmiana | Wymagania | Kod | Odbiór właściciela |
 |---|---|---|---|
-| W1 · Karta | Uzgodnione | Gotowe | Czeka |
-| W2 · Nawigacja | Uzgodnione | Zwijane sekcje gotowe; pasek i Ustawienia później | Czeka |
-| W3 · Kilka osób w książce | Uzgodnione, zgoda na migrację 2026-12-21 | Gotowe, baza w wersji 2 | Czeka |
-| W4 · O czasie | Uzgodnione | Gotowe | Czeka |
+| W1 · Karta | Uzgodnione | Gotowe | Przyjęte z M1 |
+| W2 · Nawigacja | Uzgodnione | Zwijane sekcje gotowe; pasek i Ustawienia później | Przyjęte z M1, bez paska i Ustawień |
+| W3 · Kilka osób w książce | Uzgodnione, zgoda na migrację 2026-12-21 | Gotowe, baza w wersji 2 | Przyjęte z M1; ocena układu książki na telefonie czeka |
+| W4 · O czasie | Uzgodnione | Gotowe | Przyjęte z M1 |
 | W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
 | W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; są zapytania po bezokoliczniku i formie | Nie |
+
+## Odbiór M1
+
+Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed próbą na telefonie ([decyzja](DECISIONS.md) 78). Wersja `e8583c3`, wariant próbny, API 37, dwa nowe profile emulatora. Próby ręczne w trybie samolotowym.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne | 118 z 118 |
+| Testy na emulatorze | 117 przeszło, 1 pominięty: test prawdziwego głosu, bo profil nie miał głosu es-ES |
+| Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak |
+| Ręcznie: pierwsza runda i poprawka | 10 czasowników, osoby 2/2/2/2/1/1, 9 z 10; wróciła tylko pomylona forma. 11 prób, 10 kluczy, jeden termin |
+| Ręcznie: książka w trakcie wpisu, obrót, tło, zakończenie procesu | Te same wiersze, wpis, kursor i pomoc; fokus na „Książka” |
+| Ręcznie: jedna odpowiedź z pomocą i 9 samodzielnych | 9 z 10, jedna pomoc, jedna poprawka |
+| Ręcznie: 320 dp z tekstem 200%, oba motywy | Wszystko osiągalne; z otwartą klawiaturą obejrzany tylko ciemny |
+| Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
+
+Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
 
 ## Sprawdzone przy odsłuchu (05b)
 
@@ -309,7 +326,7 @@ Emulator API 37, tryb samolotowy, wersja próbna.
 - Szybkość planowania na telefonie. Sam algorytm dla 216 000 kart (2000 pełnych haseł) zajął na komputerze 0,5 s, a przy obciążeniu 1,5 s; odczytu z bazy nie mierzono. Budżet to 1 s.
 - Szybkość bazy przy 2000 haseł oraz czas i pamięć przy paczce bliskiej 5 MiB.
 - Android 8.0 (API 26) i prywatny telefon.
-- TalkBack w tabeli książki, przez całą rundę i na telefonie; skok po nagłówkach notki; mowa nieodsłuchana.
+- TalkBack przez całą rundę i na telefonie; skok po nagłówkach notki; mowa nieodsłuchana.
 - Brzmienie „Posłuchaj” dla ucha. Na emulatorze głos es-ES czyta bez sieci, ale działał on bez dźwięku.
 - Znak spacji ␣ w blokach na starszych Androidach (na API 37 jest w czcionce).
 - Podpis wersji release stałym kluczem.

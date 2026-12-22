@@ -9,9 +9,9 @@ Zakres i warunki odbioru: [specyfikacja, rozdziały A i H](docs/01-Wymagania.md)
 | M1 | 02 · Kontrakt treści | Ukończony |
 | M1 | 03 · Baza Room | Ukończony |
 | M1 | 04 · Ocena i terminy | Ukończony |
-| M1 | 05 · Plan rundy | Czeka na odbiór właściciela |
-| M1 | 06 · Ćwicz | Czeka na odbiór właściciela |
-| M1 | 07 · Książka i wymowa | Czeka na odbiór właściciela |
+| M1 | 05 · Plan rundy | Ukończony |
+| M1 | 06 · Ćwicz | Ukończony |
+| M1 | 07 · Książka i wymowa | Ukończony |
 | M2 | 08–13 · Import, quizy, biblioteka, postępy, kopie, wydanie | Brak promptów |
 | M3 | 14 · Rozbudowa słownika | Brak promptu |
 | M4 | 15 · Opcjonalny agent | Brak promptu |
@@ -20,8 +20,8 @@ Zakres i warunki odbioru: [specyfikacja, rozdziały A i H](docs/01-Wymagania.md)
 
 Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](DECISIONS.md) 52–60). Stan kodu: [PROGRESS](PROGRESS.md).
 
-1. **Przed odbiorem M1:** poprawki W1, W3, W4 i zwinięte sekcje z W2 są w kodzie. Ochrona szkicu (02a), aktualne terminy i bezpieczna zmiana motywu (02b), karta wypełniająca ekran (03), kontrola poleceń książki (04), odstępy i testy notki (05a) oraz odsłuch odporny na awarie silnika mowy (05b) też.
-2. **Odbiór etapów 05–07** przez właściciela na telefonie.
+1. **Zrobione przed odbiorem M1:** poprawki W1, W3, W4 i zwinięte sekcje z W2 są w kodzie. Ochrona szkicu (02a), aktualne terminy i bezpieczna zmiana motywu (02b), karta wypełniająca ekran (03), kontrola poleceń książki (04), odstępy i testy notki (05a) oraz odsłuch odporny na awarie silnika mowy (05b) też.
+2. **Odbiór M1:** przyjęty 2026-12-22 ([decyzja](DECISIONS.md) 78). Próba na telefonie i ocena układu książki zostały do zrobienia, patrz [TODO](TODO.md).
 3. **Import** (etap 08).
 4. **Lista czasowników i tabele czasów** (W6 bez wyłączeń, W5). Z drugą działającą sekcją pojawia się dolny pasek (W2).
 5. **Wyłączenia z ćwiczeń** (reszta W6), po kolejnej migracji.
