@@ -47,8 +47,9 @@
 - Nowa sekcja „Biblioteka”: lista wszystkich czasowników A–Z z wyszukiwaniem po hiszpańsku i po polsku, także po odmienionej formie. Przełącza ją dolny pasek, który znika na czas rundy.
 - Tabele czasów hasła, otwierane z listy: trzy zakładki, kilka rozwiniętych czasów i osób naraz, „? O czasie” przy czasach z notką i lista czasów bez danych.
 - „Zobacz wszystkie czasy” w książce, gdy hasło ma formy w co najmniej dwóch czasach. Powrót prowadzi do tej samej karty.
+- Baza przechodzi do wersji 3 i pamięta czasowniki oraz formy wyłączone z ćwiczeń. Nowe rundy je pomijają, a trwająca runda, oceny i terminy zostają bez zmian (jeszcze bez przełączników na ekranie). Starsza wersja aplikacji nie otworzy już takiej bazy.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 
 - Pozostałe sekcje dolnego paska: Quizy i Postępy.
-- Wyłączanie z ćwiczeń.
+- Przełączniki „W ćwiczeniach” i filtry włączenia na liście.

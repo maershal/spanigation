@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.data.library
 
 import androidx.room.withTransaction
+import io.github.maershal.spanigation.data.db.PracticeExclusionEntity
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.db.slotOf
 import io.github.maershal.spanigation.data.db.toDomain
@@ -23,6 +24,8 @@ import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.MatchedForm
 import io.github.maershal.spanigation.domain.library.Page
+import io.github.maershal.spanigation.domain.library.PracticeExclusions
+import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.VerbEntry
 import io.github.maershal.spanigation.domain.library.VerbMatch
 import io.github.maershal.spanigation.domain.library.VerbSearch
@@ -105,41 +108,58 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
         }
     }
 
-    override suspend fun formCandidates(filter: FormFilter): List<FormCandidate> = dao.formCandidates(
-        anyCategory = filter.categories.isEmpty(),
-        categories = filter.categories.map { it.code },
-        anyPerson = filter.persons.isEmpty(),
-        persons = filter.persons.map { it.code },
-        anyRegularity = filter.regularities.isEmpty(),
-        regularities = filter.regularities.map { it?.code.orEmpty() },
-        anyPronominal = filter.pronominal.isEmpty(),
-        pronominal = filter.pronominal.map { if (it == null) -1 else if (it) 1 else 0 },
-        maxRank = filter.maxRank,
-        includeUnranked = filter.includeUnranked,
-    ).map { FormCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
-        .filter { filter.allowedPronouns(it.slot) != null }
+    override suspend fun formCandidates(filter: FormFilter): List<FormCandidate> = database.withTransaction {
+        val exclusions = practiceExclusions()
+        dao.formCandidates(
+            anyCategory = filter.categories.isEmpty(),
+            categories = filter.categories.map { it.code },
+            anyPerson = filter.persons.isEmpty(),
+            persons = filter.persons.map { it.code },
+            anyRegularity = filter.regularities.isEmpty(),
+            regularities = filter.regularities.map { it?.code.orEmpty() },
+            anyPronominal = filter.pronominal.isEmpty(),
+            pronominal = filter.pronominal.map { if (it == null) -1 else if (it) 1 else 0 },
+            maxRank = filter.maxRank,
+            includeUnranked = filter.includeUnranked,
+        ).map { FormCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
+            .filter { filter.allowedPronouns(it.slot) != null && exclusions.allows(it.slot) }
+    }
 
     override suspend fun exerciseCandidates(
         filter: FormFilter,
         levels: Set<Level>,
         topics: Set<String>,
-    ): List<ExerciseCandidate> = dao.exerciseCandidates(
-        anyCategory = filter.categories.isEmpty(),
-        categories = filter.categories.map { it.code },
-        anyPerson = filter.persons.isEmpty(),
-        persons = filter.persons.map { it.code },
-        anyRegularity = filter.regularities.isEmpty(),
-        regularities = filter.regularities.map { it?.code.orEmpty() },
-        anyPronominal = filter.pronominal.isEmpty(),
-        pronominal = filter.pronominal.map { if (it == null) -1 else if (it) 1 else 0 },
-        maxRank = filter.maxRank,
-        includeUnranked = filter.includeUnranked,
-        anyLevel = levels.isEmpty(),
-        levels = levels.map { it.name },
-        anyTopic = topics.isEmpty(),
-        topics = topics.toList(),
-    ).map { ExerciseCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
-        .filter { filter.allowsSentence(it.target) }
+    ): List<ExerciseCandidate> = database.withTransaction {
+        val exclusions = practiceExclusions()
+        dao.exerciseCandidates(
+            anyCategory = filter.categories.isEmpty(),
+            categories = filter.categories.map { it.code },
+            anyPerson = filter.persons.isEmpty(),
+            persons = filter.persons.map { it.code },
+            anyRegularity = filter.regularities.isEmpty(),
+            regularities = filter.regularities.map { it?.code.orEmpty() },
+            anyPronominal = filter.pronominal.isEmpty(),
+            pronominal = filter.pronominal.map { if (it == null) -1 else if (it) 1 else 0 },
+            maxRank = filter.maxRank,
+            includeUnranked = filter.includeUnranked,
+            anyLevel = levels.isEmpty(),
+            levels = levels.map { it.name },
+            anyTopic = topics.isEmpty(),
+            topics = topics.toList(),
+        ).map { ExerciseCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
+            .filter { filter.allowsSentence(it.target) && exclusions.allows(it.target) }
+    }
+
+    override suspend fun practiceExclusions(): PracticeExclusions {
+        val ids = dao.practiceExclusions().groupBy({ it.kind }, { it.itemId })
+        return PracticeExclusions(
+            verbIds = ids[PracticeTarget.VERB].orEmpty().toSet(),
+            formIds = ids[PracticeTarget.FORM].orEmpty().toSet(),
+        )
+    }
+
+    override suspend fun setInPractice(target: PracticeTarget, id: String, isIn: Boolean) =
+        if (isIn) dao.includeInPractice(target, id) else dao.excludeFromPractice(PracticeExclusionEntity(target, id))
 
     override suspend fun knownContent(references: PackReferences): KnownContent = database.withTransaction {
         KnownContent(

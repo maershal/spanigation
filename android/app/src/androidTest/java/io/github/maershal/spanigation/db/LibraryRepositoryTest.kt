@@ -23,6 +23,8 @@ import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.PackComparer
 import io.github.maershal.spanigation.domain.library.PackComparison
 import io.github.maershal.spanigation.domain.library.Page
+import io.github.maershal.spanigation.domain.library.PracticeExclusions
+import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.RecordCounts
 import io.github.maershal.spanigation.domain.library.RecordStatus
 import io.github.maershal.spanigation.domain.library.RecordType
@@ -254,6 +256,92 @@ class LibraryRepositoryTest {
     }
 
     @Test
+    fun verbAndFormsAreSwitchedOffInPracticeIndependently() = runBlocking {
+        db.loadStarterDeck()
+        val repository = db.repository
+        suspend fun hacer() = repository.formCandidates().map { it.formId }.filter { it.startsWith("hacer.") }
+        val content = db.dump() - EXCLUSIONS
+        val entry = repository.verbEntry("hacer")
+        val all = hacer()
+        assertEquals(6, all.size)
+
+        // Every command may be repeated without changing the result.
+        repeat(2) { repository.setInPractice(PracticeTarget.FORM, "hacer.pret.2sg", false) }
+        assertEquals(all - "hacer.pret.2sg", hacer())
+        repeat(2) { repository.setInPractice(PracticeTarget.VERB, "hacer", false) }
+        assertEquals(2, db.long("SELECT COUNT(*) FROM practice_exclusions"))
+        db.reopen()
+        assertEquals(PracticeExclusions(setOf("hacer"), setOf("hacer.pret.2sg")), db.repository.practiceExclusions())
+        assertEquals(66, db.repository.formCandidates().size)
+        assertEquals("Still in the dictionary", listOf("hacer"), found("hiciste"))
+        assertEquals(entry, db.repository.verbEntry("hacer"))
+
+        repeat(2) { db.repository.setInPractice(PracticeTarget.VERB, "hacer", true) }
+        assertEquals("Its own switch still holds", 5, db.repository.formCandidates().count { it.slot.verbId == "hacer" })
+        repeat(2) { db.repository.setInPractice(PracticeTarget.FORM, "hacer.pret.2sg", true) }
+        assertEquals(72, db.repository.formCandidates().size)
+        assertEquals("Only the switches were written", content, db.dump() - EXCLUSIONS)
+        assertEquals(0, db.long("SELECT COUNT(*) FROM practice_exclusions"))
+    }
+
+    @Test
+    fun onlyTheTargetFormDecidesAboutASentence() = runBlocking {
+        db.import(MIXED_PACK)
+        val repository = db.repository
+        suspend fun sentences() = repository.exerciseCandidates().map { it.exerciseId }
+
+        repository.setInPractice(PracticeTarget.FORM, "ir.impf.1sg", false)
+        assertEquals("Only another accepted form", listOf("mixed-01.01"), sentences())
+        repository.setInPractice(PracticeTarget.FORM, "ir.pret.1sg", false)
+        assertEquals(emptyList<String>(), sentences())
+        repository.setInPractice(PracticeTarget.FORM, "ir.pret.1sg", true)
+        repository.setInPractice(PracticeTarget.VERB, "ir", false)
+        assertEquals(emptyList<String>(), sentences())
+        repository.setInPractice(PracticeTarget.VERB, "ir", true)
+        assertEquals(listOf("mixed-01.01"), sentences())
+    }
+
+    @Test
+    fun importCorrectionAndUndoKeepTheSwitches() = runBlocking {
+        db.loadStarterDeck()
+        val repository = db.repository
+        val imports = RoomPackImport(db.database, repository, JsonContentPackReader(), TestDatabase.clock)
+        val history = RoomChangeHistory(db.database, TestDatabase.clock)
+        suspend fun approve(text: String) {
+            val checked = TestDatabase.accepted(imports.check(text))
+            assertTrue(imports.approve(imports.save(checked).id, checked, emptyMap()) is ApprovalResult.Approved)
+        }
+        suspend fun undoLatest() = history.undo(checkNotNull(history.preview(history.undoable.first().first().batchId)))
+        val off = PracticeExclusions(setOf("hacer", "volver"), setOf("tener.pres.2pl"))
+        repository.setInPractice(PracticeTarget.VERB, "hacer", false)
+        approve(TestDatabase.sample("madryt-demo.json"))
+        repository.setInPractice(PracticeTarget.VERB, "volver", false)
+        repository.setInPractice(PracticeTarget.FORM, "tener.pres.2pl", false)
+        suspend fun assertStillOff() {
+            assertEquals(off, repository.practiceExclusions())
+            val candidates = repository.formCandidates().map { it.slot } + repository.exerciseCandidates().map { it.target }
+            assertTrue(candidates.isNotEmpty() && candidates.all(off::allows))
+        }
+        assertStillOff()
+
+        approve(
+            pack(
+                verbs = """{"id": "volver", "lemma": "volver", "pl": "wracać, powracać"}""",
+                forms = """{"id": "hacer.pres.1sg", "verbId": "hacer", "category": "ind.pres", "person": "1sg", "answers": ["hago"]}""",
+            ),
+        )
+        assertEquals("A new form of a verb that is off", listOf("hacer"), found("hago"))
+        assertStillOff()
+        undoLatest()
+        assertStillOff()
+        undoLatest()
+        assertNull("Withdrawn", repository.verbEntry("volver"))
+        assertStillOff()
+        approve(TestDatabase.sample("madryt-demo.json"))
+        assertStillOff()
+    }
+
+    @Test
     fun withdrawnContentIsHiddenButKept() = runBlocking {
         db.import(MIXED_PACK)
         db.execute("UPDATE verbs SET active = 0 WHERE id = 'ir'")
@@ -421,6 +509,10 @@ class LibraryRepositoryTest {
         assertEquals(RecordCounts(identical = 1000), result.counts(RecordType.FORM))
         val changed = compared(large.replace("\"]}", " x\"]}"))
         assertEquals(RecordCounts(conflicting = 1000), changed.counts(RecordType.FORM))
+    }
+
+    private companion object {
+        const val EXCLUSIONS = "practice_exclusions"
     }
 
     private fun pack(forms: String = "", verbs: String = "", exercises: String = "", notApplicable: String = "") = """

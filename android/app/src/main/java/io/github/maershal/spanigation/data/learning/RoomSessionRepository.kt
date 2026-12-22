@@ -279,7 +279,7 @@ class RoomSessionRepository(
     private companion object {
         val OVERVIEW_TABLES = arrayOf(
             "verbs", "forms", "answers", "exercises", "exercise_forms",
-            "sessions", "session_occurrences", "attempts", "review_states",
+            "sessions", "session_occurrences", "attempts", "review_states", "practice_exclusions",
         )
     }
 }

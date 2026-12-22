@@ -2,13 +2,16 @@ package io.github.maershal.spanigation.data.db
 
 import androidx.room.Dao
 import androidx.room.Embedded
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Relation
 import androidx.room.Transaction
+import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.VerbSearchEntry
 import kotlinx.coroutines.flow.Flow
 
-/** Read-only queries over active content. */
+/** Read-only queries over active content, and the owner's exclusions from practice. */
 @Dao
 interface LibraryDao {
     @Query(
@@ -139,6 +142,15 @@ interface LibraryDao {
         anyTopic: Boolean,
         topics: List<String>,
     ): List<CandidateRow>
+
+    @Query("SELECT * FROM practice_exclusions")
+    suspend fun practiceExclusions(): List<PracticeExclusionEntity>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun excludeFromPractice(row: PracticeExclusionEntity)
+
+    @Query("DELETE FROM practice_exclusions WHERE kind = :kind AND itemId = :itemId")
+    suspend fun includeInPractice(kind: PracticeTarget, itemId: String)
 }
 
 /** Shared by candidates of both kinds, so that the same filter always means the same. */
