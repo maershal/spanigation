@@ -27,6 +27,28 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 | W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
 | W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; są zapytania po bezokoliczniku i formie | Nie |
 
+## Sprawdzone przy porównaniu osób (04)
+
+Kilka osób naraz i migracja 1 → 2 były już gotowe (W3). Doszła kontrola poleceń książki i testy; baza zostaje w wersji 2. Emulator API 37, profil `Spanigation_Odbior`, wersja próbna, 2026-12-22.
+
+| Próba | Przed | Po |
+|---|---|---|
+| Spóźnione rozwinięcie, zwinięcie lub zamknięcie książki po przejściu dalej albo zakończeniu rundy | Zmieniało zapis | Odrzucone, baza bez zmian |
+| Rozwinięcie formy innego hasła, innego czasu lub nieistniejącej | Zapisywane | Odrzucone, baza bez zmian |
+
+| Próba na nowym kodzie | Wynik |
+|---|---|
+| Dwa wiersze, zwinięcie osoby z karty, odtworzenie z pliku bazy, zwinięcie ostatniego | Wraca ten sam zbiór, ✓ stale przy osobie z karty, książka sama się nie zamyka |
+| Reguła ostatnio rozwiniętej osoby | Widoczna bez przewijania, w drzewie dostępności raz |
+| Wstecz tuż po rozwinięciu wiersza; rozwinięcie po zamknięciu | Ten sam wpis i kursor, fokus na „Książka”, książka się nie otwiera |
+| Poprawny wpis z pomocą | Jedna próba, `step` = 0, jedna poprawka |
+| Forma nieosobowa w książce na ekranie | „Forma nieosobowa”, bez zaimka |
+| Ręcznie: wpis „abcd” z kursorem po 2. znaku, zwinięte *yo*, rozwinięte *él*, zabicie procesu | Nowy proces, ta sama książka; po powrocie wpis, kursor i fokus bez zmian, 0 prób |
+| Wszystkie testy razem | 108 lokalnych, 114 na emulatorze |
+| Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak |
+
+Książki z TalkBackiem i na telefonie nie sprawdzano, dźwięku nie słuchano. Kompilacji release nie powtarzano.
+
 ## Sprawdzone przy karcie jak w Z01 (03)
 
 Emulator API 37, wersja próbna, 2026-12-22. Próby ręczne na osobnym, czystym profilu.
@@ -88,7 +110,7 @@ Stan „przed” w czterech pierwszych wierszach pochodzi z poleceń SQL starego
 - `LearningDao.setPhase` zmienia fazę i czyści tekst. Wyjątkiem jest `setChecked`, który zachowuje oceniony wpis.
 - `BookPage.of` (`domain/library`) składa stronę książki z danych. Rozkład, który nie odtwarza bezokolicznika i odpowiedzi, jest pomijany, a ekran pisze „Brak objaśnienia budowy”.
 - `LibraryRepository.bookPage` czyta wszystko w jednej transakcji. Po wycofaniu czasownika strona zostaje, ale bez form.
-- `SessionRepository`: `openBook` zapisuje pomoc i otwarcie jednym poleceniem SQL, dalej `setUnfolded` i `closeBook`. Zbiór rozwiniętych form jest w `session_occurrences.openBookForms` jako lista JSON: brak wartości to zamknięta książka, pusta lista to otwarta ze zwiniętymi wierszami.
+- `SessionRepository`: `openBook` zapisuje pomoc i otwarcie jednym poleceniem SQL, dalej `setUnfolded` i `closeBook`. Wszystkie trzy działają tylko dla bieżącego pytania otwartej rundy, a `setUnfolded` tylko dla form z tej samej strony. Zbiór rozwiniętych form jest w `session_occurrences.openBookForms` jako lista JSON: brak wartości to zamknięta książka, pusta lista to otwarta ze zwiniętymi wierszami.
 - Książka to krok ekranu ćwiczeń (`PracticeStep.Book`), a nie osobny adres nawigacji.
 - `Speaker` (`domain/speech`) czyta tekst. `PracticeStep.Card.spoken` pilnuje, żeby przed odkryciem był to tylko bezokolicznik.
 

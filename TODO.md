@@ -24,6 +24,10 @@
 - [ ] Profil emulatora `Spanigation_Odbior` powstał do odbioru ręcznego. Usunąć, gdy przestanie być potrzebny.
 - [ ] Bardzo wysoki ekran, np. tablet: karta w myślach nie ma górnej granicy wysokości.
 
+## Po porównaniu osób (04)
+- [ ] Właściciel ocenia na telefonie, czy porównywanie osób sprawdza się na jednym ekranie (decyzje 39 i 55).
+- [ ] Zrzut `docs/Screenshots/04-book.png` pokazuje jedną rozwiniętą osobę. Nowy wymaga zgody.
+
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.

@@ -74,6 +74,8 @@
 | 70 | 2026-12-22 | Plakietka karty pokazuje „Indicativo · Pretérito indefinido” tylko dla `ind.pret`; książka, „Dzisiaj”, podsumowanie, informacja zwrotna i rejestr zachowują pełną nazwę | Decyzja właściciela; długa nazwa zajmowała dwa wiersze i dominowała nad osobą. Zastępuje w tym zakresie 53. `spanish-checker` bez uwag |
 | 71 | 2026-12-22 | Karta w myślach zajmuje całą wolną wysokość, a miejsce na pytanie o ocenę i oba przyciski jest zarezerwowane przed odkryciem. „Wpisuję” i wynik wpisu pozostają zwarte | Z01 i W1; po odkryciu nic się nie przesuwa, a przyciski leżą poza miejscem poprzedniego stuknięcia |
 | 72 | 2026-12-22 | Ochrona 300 ms z decyzji 42 zostaje bez zmian, także dla książki i powrotu z niej | Test z ręcznie przesuwanym zegarem: po 299 ms przycisk jest widoczny, ale pomijany, po 300 ms działa. Wpisywanie nie jest wstrzymywane; kolizji z zamierzonym użyciem nie znaleziono |
+| 73 | 2026-12-22 | Rozwijanie, zwijanie i zamykanie książki działa tylko dla bieżącego pytania otwartej rundy, a rozwinąć można tylko formę tego samego hasła i czasu | Otwarcie sprawdzało to już wcześniej, reszta poleceń nie: spóźnione polecenie zmieniało zapis poprzedniej karty lub zamkniętej rundy, a obce ID trafiało do bazy |
+| 74 | 2026-12-22 | Ostatnio oglądany wiersz nie jest zapisywany. Po wznowieniu wraca cały zbiór, a widok ustawia się na osobie z karty, jeśli jest rozwinięta | Rozdział D wymaga tylko otwarcia i zbioru, a osobna kolumna to kolejna migracja, która wymaga zgody właściciela |
 
 ## Biblioteki dodane w etapie 03
 

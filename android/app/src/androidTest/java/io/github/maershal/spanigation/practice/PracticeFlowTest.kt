@@ -278,7 +278,8 @@ class PracticeFlowTest {
         tap("Umiem")
         waitFor("Karta 2 z 10")
         val second = question()
-        for (late in listOf<PracticeViewModel.() -> Unit>({ rate(first, false) }, { reveal(first) }, { next(first) }, { dontKnow(first) })) {
+        for (late in listOf<PracticeViewModel.() -> Unit>({ rate(first, false) }, { reveal(first) }, { next(first) }, { dontKnow(first) },
+            { openBook(first) }, { setUnfolded(first, "conseguir.pret.3pl", true) }, { closeBook(first) })) {
             pause()
             compose.runOnUiThread { model.late() }
             settle()
@@ -683,6 +684,83 @@ class PracticeFlowTest {
         tap("Sprawdź")
         waitFor("Poprawnie z pomocą. Wróci do powtórki.")
         assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE helped"))
+        assertEquals(1, attempts())
+        assertEquals("One correction", 1, db.long("SELECT COUNT(*) FROM review_states"))
+        assertEquals(0, db.long("SELECT step FROM review_states"))
+    }
+
+    /** The mark belongs to the person of the card, not to the one looked at last. */
+    @Test
+    fun twoPersonsAreComparedAndTheMarkStaysWithTheCard() {
+        openRound()
+        val rule = "W tym czasie conseguir zmienia e na i tylko w trzeciej osobie obu liczb. Odrzuć -ir, do consigu- dodaj -ieron."
+        fun assertOnlyTargetIsMarked() {
+            compose.onNode(hasContentDescription("Osoba z karty")).assert(hasText("conseguí"))
+        }
+        tap("Książka")
+        waitFor("Budowa formy")
+        assertRows(
+            "conseguí" to true, "conseguiste" to false, "consiguió" to false,
+            "conseguimos" to false, "conseguisteis" to false, "consiguieron" to false,
+        )
+        tapRow("consiguieron")
+        waitFor(rule)
+        compose.waitForIdle()
+        compose.onNodeWithText(rule).assertIsDisplayed()
+        assertEquals("The rule is read out once", 1, allTexts().count { it == rule })
+        assertOnlyTargetIsMarked()
+
+        tapRow("conseguí")
+        waitUntilGone("Posłuchaj: conseguí, yo")
+        assertRows("conseguí" to false, "consiguieron" to true)
+        assertOnlyTargetIsMarked()
+        restart()
+        waitFor(rule)
+        assertRows("conseguí" to false, "consiguieron" to true)
+        assertOnlyTargetIsMarked()
+
+        tapRow("consiguieron")
+        waitUntilGone(rule)
+        compose.onNodeWithText("Budowa formy").assertExists()
+        tap("← Wróć do karty")
+        waitFor(HELPED)
+        waitFor(REVEAL)
+        compose.onNodeWithText("Książka").assertIsFocused()
+
+        tap("Książka")
+        waitFor("Posłuchaj: conseguí, yo")
+        assertRows("conseguí" to true, "consiguieron" to false)
+    }
+
+    /** Back right after a tap on a row may win or lose the race, but it must leave a consistent screen. */
+    @Test
+    fun quickBackAfterUnfoldingLosesNothing() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        type("cosegu")
+        field().performTextInputSelection(TextRange(2))
+        tap("Książka")
+        waitFor("Budowa formy")
+        val key = question().key
+        pause()
+        compose.runOnUiThread {
+            model.setUnfolded(key, "conseguir.pret.3pl", true)
+            model.closeBook(key)
+        }
+        settle()
+        if (question().openBookForms != null) Espresso.pressBack()
+        waitForField("cosegu")
+        compose.onNodeWithText("Książka").assertIsFocused()
+        assertEquals(key to null, question().let { it.key to it.openBookForms })
+        assertEquals("cosegu" to 2, question().draft.let { it.text to it.cursor })
+
+        // Too late: the book is closed and must not open again.
+        pause()
+        compose.runOnUiThread { model.setUnfolded(key, "conseguir.pret.3pl", true) }
+        settle()
+        waitForField("cosegu")
+        assertEquals(null, question().openBookForms)
+        assertEquals(0, attempts())
     }
 
     @Test
@@ -1014,6 +1092,11 @@ class PracticeFlowTest {
                 "oir.nf.ger.none" -> {
                     waitFor("Wpisz formę")
                     waitFor("Gerundio")
+                    tap("Książka")
+                    waitFor("Forma nieosobowa")
+                    waitFor("Brak objaśnienia budowy")
+                    waitFor("Posłuchaj: oyendo")
+                    tap("Wróć do karty")
                     seen++
                 }
                 "levantarse.pres.2pl" -> {
