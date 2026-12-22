@@ -80,6 +80,7 @@
 | 76 | 2026-12-22 | Nazwy przycisków dla czytnika ekranu zostają w postaci „Posłuchaj: *salió*, él / ella / usted”, na karcie „Posłuchaj: *conseguir*” | Rozdział C „Wymowa” wymaga nazwy z czytanym tekstem. „Posłuchaj formy dla tú” i „Posłuchaj przykładu 2” z polecenia 05b były tylko przykładami |
 | 77 | 2026-12-22 | Budżet 200 ms z G02 liczy się od oceny do narysowania kolejnej karty. Ochrona 300 ms z decyzji 42 i 72 zostaje i nie wlicza się do budżetu | Właściciel przyjął rekomendację z odbioru M1; karta gotowa na stuknięcie w 200 ms wykluczałaby się z tą ochroną. Szybkości jeszcze nie zmierzono |
 | 78 | 2026-12-22 | M1 (etapy 02–07) przyjęte. Książka zostaje na razie na jednym ekranie | Decyzja właściciela po próbach na emulatorze, przed próbą na telefonie. Ocena układu książki na telefonie z decyzji 39 nadal czeka. M1 nie obejmuje importu, biblioteki ani kopii |
+| 79 | 2026-12-22 | Wpisywana odpowiedź może mieć tyle, ile odpowiedź w paczce v1: 120 punktów kodowych, liczonych po złożeniu do NFC. Jedna reguła `fitsAnswer` w `domain` obejmuje klawiaturę, wklejanie i pasek znaków, a luka w quizie ma użyć tej samej. Zmiana ponad limit jest odrzucana w całości, z komunikatem | Pole miało osobną granicę 60 jednostek UTF-16, więc dłuższej odpowiedzi z importu nie dałoby się wpisać. *é* wysłane jako litera i osobny akcent nie może zajmować dwóch miejsc |
 
 ## Biblioteki dodane w etapie 03
 

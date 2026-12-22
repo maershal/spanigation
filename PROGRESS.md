@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 nierozpoczęty.**
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 nierozpoczęty.** Przed importem gotowy jest limit wpisywanej odpowiedzi (07b).
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -43,6 +43,30 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy limicie odpowiedzi (07b)
+
+Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu, wersja próbna, 2026-12-22.
+
+| | Przed | Po |
+|---|---|---|
+| Limit odpowiedzi w paczce v1 | 120 punktów kodowych | Bez zmian |
+| Limit pola i paska znaków | 60 jednostek UTF-16, osobno w dwóch miejscach | 120 punktów kodowych po złożeniu do NFC, jedna reguła `fitsAnswer` |
+| Nadmiar | Odrzucany po cichu | Odrzucany w całości: „Tekst bez zmian. Limit: 120 znaków.” |
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne: 60, 61, 120 i 121 znaków (*a*, *ñ*, emoji) w paczce i w polu | Obie strony zgodne |
+| Testy: litera z osobnym akcentem, znak spoza BMP | Liczone jako jeden znak; kursor nadal w jednostkach UTF-16 |
+| Testy: klawiatura, wklejenie, á…ñ i zaznaczenie przy limicie | Nadmiar odrzucony, tekst, kursor i zaznaczenie bez zmian; zaznaczenie zwalnia swoje miejsce |
+| Testy: 120 znaków przez Enter i podwójne stuknięcie „Sprawdź” | Jedna próba; po „Dalej” w bazie nie zostaje żaden tekst |
+| Test: 120 znaków z kursorem w środku → odtworzenie z pliku bazy → książka → powrót | Ten sam tekst i kursor |
+| Ręcznie: zwykły ekran, jasny motyw, klawiatura | Komunikat i całe „Sprawdź” widoczne razem |
+| Ręcznie: 320 dp z tekstem 200%, ciemny motyw, klawiatura | Komunikat widoczny, także gdy wcześniej był przewinięty; „Sprawdź” po przewinięciu |
+| Wszystkie testy razem | 123 lokalne; na emulatorze 123 z 124, 1 pominięty: prawdziwy głos, bo profil nie ma głosu es-ES |
+| Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak |
+
+Próba ręczna wykryła błąd, którego nie łapały testy: kolejne odrzucenie nie przywracało komunikatu przewiniętego poza ekran. Jest poprawiony i ma test. Nie sprawdzano telefonu ani TalkBacka, a wklejanie sprawdza tylko test. Kompilacji release nie powtarzano.
 
 ## Sprawdzone przy odsłuchu (05b)
 

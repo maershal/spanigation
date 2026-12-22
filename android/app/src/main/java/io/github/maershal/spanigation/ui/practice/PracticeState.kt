@@ -18,11 +18,21 @@ data class PracticeState(
     val failed: Boolean = false,
     /** The question whose typed text could not be stored. The text is still in the field. */
     val unsavedDraft: OccurrenceKey? = null,
-    /** "Sprawdź" was used with nothing typed. Cleared by typing. */
-    val blankAnswer: Boolean = false,
+    /** Why the last thing done with the field had no effect. Cleared by the next change of the text. */
+    val problem: TypingProblem? = null,
+    /** Grows with every problem, so that the same one, met again, is scrolled back into view. */
+    val problemCount: Int = 0,
     /** The phone has a suitable voice. */
     val canListen: Boolean = false,
 )
+
+enum class TypingProblem {
+    /** "Sprawdź" was used with nothing typed. */
+    BLANK,
+
+    /** The text would have become too long, so it was left as it was. */
+    TOO_LONG,
+}
 
 sealed interface PracticeStep {
     /** The only texts that may be read aloud now. All of them are on the screen. */
@@ -131,6 +141,9 @@ interface PracticeActions {
     fun reveal(question: OccurrenceKey)
     fun rate(question: OccurrenceKey, knewIt: Boolean)
     fun insert(char: Char)
+
+    /** The field has just refused a text over the limit. */
+    fun refuseTooLong()
     fun check(question: OccurrenceKey)
     fun dontKnow(question: OccurrenceKey)
     fun openBook(question: OccurrenceKey)

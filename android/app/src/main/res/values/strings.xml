@@ -60,6 +60,7 @@
     <string name="practice_field_without">Wpisz formę bez %1$s</string>
     <string name="practice_keep_reflexive">Zachowaj %1$s, jeśli należą do odpowiedzi.</string>
     <string name="practice_blank">Wpisz formę albo wybierz „Nie wiem”.</string>
+    <string name="practice_too_long">Tekst bez zmian. Limit: %1$d znaków.</string>
     <string name="practice_check">Sprawdź</string>
     <string name="practice_dont_know">Nie wiem</string>
     <string name="practice_next">Dalej</string>
