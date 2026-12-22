@@ -40,13 +40,18 @@
 - [ ] Na telefonie: wkleić do pola za długi tekst i sprawdzić, czy komunikat widać nad klawiaturą, a TalkBack go czyta.
 - [ ] Gdy komunikat o limicie już widać, TalkBack nie powtarza go przy kolejnym odrzuconym znaku.
 
+## Po porównaniu paczki (07a)
+- [ ] Właściciel potwierdza reguły z decyzji 81–83, zanim powstanie zatwierdzanie paczek.
+- [ ] Szkic importu (07c): `baseBatchId` to najnowsza partia. Cofnięcie partii nie nadaje nowego numeru, więc przy cofaniu trzeba inaczej wykryć nieaktualne porównanie.
+- [ ] Szkic importu (07c): sprawdzić na urządzeniu odczyt prawie 5 MiB z jednego pola `drafts.content`; okno odczytu Androida ma zwykle ok. 2 MB.
+
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.
 - [ ] Nakładanie nowszej wersji talii wbudowanej; skrót treści jest już zapisywany w `import_batches`.
 - [ ] Format wartości „przed” i „po” w tabeli `changes`. Wczytanie talii startowej nie tworzy tych wpisów.
-- [ ] Kolizja nowej formy z wyłączeniem `notApplicable` już zapisanym w bibliotece (i odwrotnie).
-- [ ] Ponowna kontrola objaśnień i zdań już będących w bibliotece, gdy paczka zmienia ich hasło lub formę.
+- [x] Wykrywanie kolizji formy z wyłączeniem `notApplicable`, w obie strony (07a). Zapis decyzji należy do zatwierdzania.
+- [x] Wskazanie objaśnień i zdań, których dotyka zmiana hasła lub formy (07a). Blokada niespójnego zestawu należy do zatwierdzania.
 - [ ] Zmierzyć odczyt paczki bliskiej 5 MiB na telefonie.
 
 ## Po etapie 06

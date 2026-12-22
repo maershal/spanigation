@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 nierozpoczęty.** Przed importem gotowy jest limit wpisywanej odpowiedzi (07b).
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 nierozpoczęty.** Przed importem gotowe są limit wpisywanej odpowiedzi (07b) i porównanie paczki z biblioteką (07a).
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -43,6 +43,25 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy porównaniu paczki (07a)
+
+Samo porównanie, bez ekranu i zapisu. `LibraryRepository.excerptFor` czyta w jednej transakcji tylko to, czego dotyka paczka, po 900 kluczy, a `PackComparer.compare` sprawdza paczkę i liczy różnice. Baza zostaje w wersji 2. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu, 2026-12-22.
+
+| Próba | Wynik |
+|---|---|
+| Madryt na talii startowej | Hasła +3, 3 identyczne; formy +7, identyczna *hacer.pret.2pl*; zdania +10; regularność haseł zachowana |
+| Walencja w pustej bibliotece i po Madrycie | Odrzucona w całości za brak odwołań; +8 zdań |
+| Zmieniona odpowiedź, bezokolicznik, cel zdania, możliwa kopia | Osobne konflikty z dozwolonymi decyzjami; zależne zdania w całości, ze wszystkimi wariantami |
+| Forma i wyłączenie, w obie strony | Osobne konflikty; wycofane wpisy nie kolidują |
+| Kolejność | Wpisów: bez znaczenia. Odpowiedzi, form w zdaniu i przykładów: różnica |
+| Błędny wpis | Cała paczka odrzucona, ze ścieżką i identyfikatorem |
+| Cała baza przed porównaniem, po nim i po ponownym otwarciu pliku | Identyczna |
+| 1000 haseł i 1000 form | Policzone, także gdy wszystkie formy są zmienione |
+| Wszystkie testy razem | 134 lokalne; na emulatorze 128 z 129, 1 pominięty: prawdziwy głos, bo profil nie ma głosu es-ES |
+| Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak |
+
+Nie mierzono czasu ani pamięci przy paczce bliskiej 5 MiB. Kompilacji release nie powtarzano.
 
 ## Sprawdzone przy limicie odpowiedzi (07b)
 

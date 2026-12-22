@@ -5,6 +5,7 @@ import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.Exercise
 import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.NoteExample
 import io.github.maershal.spanigation.domain.content.Person
@@ -45,6 +46,16 @@ fun NotApplicableEntity.toDomain() = NotApplicable(slotOf(verbId, category, pers
 fun Exercise.toEntity(meta: ContentMeta) = ExerciseEntity(id, level.name, topic, sentenceEs, pl, whyPl, meta)
 
 fun Exercise.toFormEntities() = formIds.mapIndexed { position, formId -> ExerciseFormEntity(id, position, formId) }
+
+fun ExerciseWithForms.toDomain() = Exercise(
+    id = exercise.id,
+    level = Level.valueOf(exercise.level),
+    topic = exercise.topic,
+    formIds = forms.sortedBy { it.position }.map { it.formId },
+    sentenceEs = exercise.sentenceEs,
+    pl = exercise.pl,
+    whyPl = exercise.whyPl,
+)
 
 fun CategoryNote.toEntity(meta: ContentMeta) =
     NoteEntity(category.code, meaningPl, cuesPl, pitfallPl, contrastPl, meta)
