@@ -8,11 +8,20 @@ import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbForm
+import io.github.maershal.spanigation.domain.library.RecordSource
+import io.github.maershal.spanigation.domain.library.RecordType
+import io.github.maershal.spanigation.domain.library.StoredRecord
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonObjectBuilder
 import kotlinx.serialization.json.addJsonObject
 import kotlinx.serialization.json.add
+import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.long
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
 
@@ -28,6 +37,27 @@ internal fun recordSnapshot(record: Any, revision: Int, isActive: Boolean, batch
     put("batchId", batchId)
     put("record", recordJson(record))
 }.toString()
+
+/** The other direction of [recordSnapshot]. [sourceOf] describes a batch by its ID. */
+internal fun readSnapshot(type: RecordType, text: String, sourceOf: (Long) -> RecordSource): StoredRecord<Any> {
+    val snapshot = Json.parseToJsonElement(text).jsonObject
+    fun number(name: String) = snapshot.getValue(name).jsonPrimitive.long
+    check(number("version") == 1L) { "Unknown version of a snapshot" }
+    val record = snapshot.getValue("record")
+    return StoredRecord(
+        value = when (type) {
+            RecordType.VERB -> Json.decodeFromJsonElement<VerbDto>(record).toDomain()
+            RecordType.FORM -> Json.decodeFromJsonElement<FormDto>(record).toDomain()
+            RecordType.EXERCISE -> Json.decodeFromJsonElement<ExerciseDto>(record).toDomain()
+            RecordType.NOTE -> Json.decodeFromJsonElement<NoteDto>(record).toDomain()
+            RecordType.BUILD -> Json.decodeFromJsonElement<BuildDto>(record).toDomain()
+            RecordType.NOT_APPLICABLE -> Json.decodeFromJsonElement<ExceptionDto>(record).toDomain()
+        },
+        isActive = snapshot.getValue("active").jsonPrimitive.boolean,
+        revision = number("revision").toInt(),
+        source = sourceOf(number("batchId")),
+    )
+}
 
 private fun recordJson(record: Any): JsonObject = buildJsonObject {
     when (record) {

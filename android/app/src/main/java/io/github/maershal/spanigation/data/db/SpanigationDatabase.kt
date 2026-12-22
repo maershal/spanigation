@@ -49,6 +49,8 @@ abstract class SpanigationDatabase : RoomDatabase() {
 
     abstract fun draftDao(): DraftDao
 
+    abstract fun changeLogDao(): ChangeLogDao
+
     abstract fun contentInsertDao(): ContentInsertDao
 
     abstract fun contentUpdateDao(): ContentUpdateDao

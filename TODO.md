@@ -55,11 +55,17 @@
 - [ ] Książka: „Wstecz” wciśnięte w chwili zapisywania rozwiniętej osoby jest pomijane i trzeba je powtórzyć. Stan sprzed importu, wykryty przez niestabilny test.
 
 ## Po zatwierdzaniu (08a)
-- [ ] Cofanie: pomija wiersze `DECISION` i partie bez zmian treści, ustawia `revertedAt`, nadaje kolejny numer wersji i nie przywraca zgód na ukrywanie wskazówek. Talia startowa nie ma wpisów w `changes`, więc nie da się jej cofnąć.
+- [x] Cofanie ostatniej zmiany (08b, decyzje 94–98).
 - [ ] Decyzje przy konfliktach żyją w pamięci do zatwierdzenia; po zamknięciu aplikacji trzeba je wybrać ponownie. Zapis w szkicu wymaga migracji.
 - [ ] Poprawiania szkicu w aplikacji nie ma: niepasującą paczkę trzeba odrzucić, poprawić poza telefonem i zaimportować ponownie.
 - [ ] Zmierzyć na telefonie zatwierdzenie paczki bliskiej 5 MiB; na emulatorze też go nie mierzono.
 - [ ] Na telefonie z TalkBackiem: wybór decyzji, przejście do zatwierdzenia i komunikat o zmienionej bibliotece.
+
+## Po cofaniu (08b)
+- [ ] Za zgodą właściciela: `:app:connectedDebugAndroidTest` na jednorazowym emulatorze. Nowe testy cofania są tylko skompilowane.
+- [ ] Obejrzeć ekran cofania w obu motywach i na 320 dp z tekstem 200%.
+- [ ] Na telefonie z TalkBackiem: lista zmian, podgląd skutków, powód blokady i komunikat „Zmiana cofnięta”.
+- [ ] Ręczna korekta (etapy 10–11) ma zapisywać partię z wpisami `changes`. Cofanie już ją obsługuje, ale dziś takie wpisy tworzą tylko testy.
 
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).

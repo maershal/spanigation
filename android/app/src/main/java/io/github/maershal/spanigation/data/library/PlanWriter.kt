@@ -20,15 +20,28 @@ import io.github.maershal.spanigation.domain.library.RecordType
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
-/** Writes a checked plan with its log. Call it inside a transaction in which the plan was made. */
-internal class ApprovedImportWriter(database: SpanigationDatabase) {
+/** Writes a checked plan. Call it inside a transaction in which the plan was made. */
+internal class PlanWriter(database: SpanigationDatabase) {
     private val inserts = database.contentInsertDao()
     private val updates = database.contentUpdateDao()
 
-    suspend fun write(batch: ImportBatchEntity, plan: ImportPlan, decisions: Map<ConflictId, Decision>) {
+    /** Stores the approved [plan] as a new batch with its log. */
+    suspend fun approve(batch: ImportBatchEntity, plan: ImportPlan, decisions: Map<ConflictId, Decision>) {
         val batchId = inserts.insertBatch(batch)
         inserts.upsertCategories(VerbCategory.entries.map { it.toEntity() })
+        store(plan, batchId)
+        updates.insertChanges(
+            log(batchId, RecordType.VERB, plan.verbs) + log(batchId, RecordType.FORM, plan.forms) +
+                log(batchId, RecordType.EXERCISE, plan.exercises) + log(batchId, RecordType.NOTE, plan.notes) +
+                log(batchId, RecordType.BUILD, plan.builds) +
+                log(batchId, RecordType.NOT_APPLICABLE, plan.notApplicable) + log(batchId, decisions),
+        )
+    }
 
+    /** [batchId] is the batch being undone. Every record gets a new revision, even when an old version returns. */
+    suspend fun undo(batchId: Long, plan: ImportPlan) = store(plan, batchId)
+
+    private suspend fun store(plan: ImportPlan, batchId: Long) {
         // Parents first: a new form may belong to a new verb, and a new sentence may ask for a new form.
         plan.verbs.store(inserts::insertVerbs, updates::updateVerbs) { it.value.toEntity(it.meta(batchId)) }
         plan.forms.store(inserts::insertForms, updates::updateForms) { it.value.toEntity(it.meta(batchId)) }
@@ -50,16 +63,10 @@ internal class ApprovedImportWriter(database: SpanigationDatabase) {
         plan.builds.store(inserts::insertBuilds, updates::updateBuilds) { it.value.toEntity(it.meta(batchId)) }
         for (build in plan.builds.stored()) updates.deleteBuildBlocks(build.formId, build.answer)
         inserts.insertBuildBlocks(plan.builds.flatMap { it.value.toBlockEntities() })
-
-        updates.insertChanges(
-            log(batchId, RecordType.VERB, plan.verbs) + log(batchId, RecordType.FORM, plan.forms) +
-                log(batchId, RecordType.EXERCISE, plan.exercises) + log(batchId, RecordType.NOTE, plan.notes) +
-                log(batchId, RecordType.BUILD, plan.builds) +
-                log(batchId, RecordType.NOT_APPLICABLE, plan.notApplicable) + log(batchId, decisions),
-        )
     }
 
-    private fun RecordChange<*>.meta(batchId: Long) = ContentMeta((stored?.revision ?: 0) + 1, isActive, batchId)
+    private fun RecordChange<*>.meta(batchId: Long) =
+        ContentMeta((stored?.revision ?: 0) + 1, isActive, this.batchId ?: batchId)
 
     private fun <T> List<RecordChange<T>>.stored(): List<T> = filter { it.stored != null }.map { it.value }
 

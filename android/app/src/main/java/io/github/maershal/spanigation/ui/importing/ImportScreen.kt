@@ -5,34 +5,20 @@ import android.content.ClipData
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -47,26 +33,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.paneTitle
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.PackIssue
-import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.content.namePl
 import io.github.maershal.spanigation.domain.content.reportPl
 import io.github.maershal.spanigation.domain.content.shortened
-import io.github.maershal.spanigation.domain.library.Affected
 import io.github.maershal.spanigation.domain.library.ComparedRecord
 import io.github.maershal.spanigation.domain.library.ConflictId
 import io.github.maershal.spanigation.domain.library.Decision
@@ -108,42 +85,6 @@ fun ImportScreen(state: ImportState, actions: ImportActions, onBack: () -> Unit,
         is ImportStep.Preview -> Preview(step, actions, goBack, modifier)
         is ImportStep.Approved -> StepList(R.string.import_approved_title, goBack, modifier) {
             item { ApprovedCard(step, actions) }
-        }
-    }
-}
-
-/** Like ScreenColumn, but lazy: a large pack has thousands of records. */
-@Composable
-private fun StepList(
-    @StringRes title: Int,
-    onBack: () -> Unit,
-    modifier: Modifier = Modifier,
-    listState: LazyListState = rememberLazyListState(),
-    content: LazyListScope.() -> Unit,
-) {
-    val name = stringResource(title)
-    Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-            LazyColumn(
-                modifier = Modifier.widthIn(max = 560.dp).fillMaxSize().semantics { paneTitle = name },
-                state = listState,
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                item {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = onBack) {
-                            Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.import_back))
-                        }
-                        Text(
-                            text = name,
-                            style = MaterialTheme.typography.headlineSmall,
-                            modifier = Modifier.semantics { heading() },
-                        )
-                    }
-                }
-                content()
-            }
         }
     }
 }
@@ -424,7 +365,7 @@ private fun DifferenceCard(difference: Difference, step: ImportStep.Preview, act
                 },
             )
         }
-        Fields(record)
+        Fields(record.before, checkNotNull(record.after))
         AffectedRecords(record.affected)
     }
 }
@@ -447,81 +388,4 @@ private fun Decisions(id: ConflictId, isNew: Boolean, chosen: Decision?, onChoos
             }
         }
     }
-}
-
-@Composable
-private fun Fields(record: ComparedRecord<*>) {
-    val after = fieldsOf(checkNotNull(record.after))
-    val before = record.before?.let { fieldsOf(it) }
-    after.forEachIndexed { index, field ->
-        val old = before?.get(index)?.value
-        if (old == null || old == field.value) {
-            Labelled(stringResource(field.label), field.value)
-        } else {
-            BeforeAndAfter(stringResource(field.label), old, field.value)
-        }
-    }
-}
-
-@Composable
-private fun AffectedRecords(affected: Affected) {
-    if (affected.exercises.isNotEmpty()) {
-        Text(stringResource(R.string.import_affected_exercises), fontWeight = FontWeight.Bold)
-    }
-    for (exercise in affected.exercises) {
-        val none = AnnotatedString(stringResource(R.string.import_no_sentence))
-        BeforeAndAfter(
-            label = exercise.id,
-            before = if (exercise.before.isEmpty()) none else spanishLines(exercise.before),
-            after = if (exercise.after.isEmpty()) none else spanishLines(exercise.after),
-        )
-    }
-    if (affected.builds.isNotEmpty()) {
-        Text(stringResource(R.string.import_affected_builds), fontWeight = FontWeight.Bold)
-        for (build in affected.builds) Labelled(build.formId, spanishLines(listOf(build.answer)))
-    }
-}
-
-@Composable
-private fun BeforeAndAfter(label: String, before: AnnotatedString, after: AnnotatedString) {
-    Labelled(stringResource(R.string.import_before, label), before)
-    Labelled(stringResource(R.string.import_after, label), after)
-}
-
-/** The label and the value are one stop for a screen reader. */
-@Composable
-private fun Labelled(label: String, value: AnnotatedString) {
-    Text(
-        buildAnnotatedString {
-            append("$label: ")
-            if ('\n' in value.text) append("\n")
-            append(value)
-        },
-    )
-}
-
-@Composable
-private fun RecordCard(content: @Composable ColumnScope.() -> Unit) {
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
-    }
-}
-
-@Composable
-private fun SectionTitle(text: String) {
-    Text(text, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-}
-
-@Composable
-private fun Secondary(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-}
-
-@Composable
-private fun Notice(text: String, isError: Boolean = false) {
-    Text(
-        text = text,
-        color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
-        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-    )
 }

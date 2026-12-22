@@ -60,7 +60,10 @@ interface LibraryRepository {
     suspend fun excerptFor(parsed: ParsedPack, draftBase: Long = Long.MAX_VALUE): LibraryExcerpt
 }
 
-/** [hasExamples] means that some content is a trial sample whose language nobody has approved. */
+/**
+ * [hasExamples] means that some content is a trial sample whose language nobody has approved.
+ * [canUndo] means that [ChangeHistory] has a change to undo.
+ */
 data class LibrarySummary(
     val verbs: Int,
     val forms: Int,
@@ -68,6 +71,7 @@ data class LibrarySummary(
     val notes: Int,
     val exercises: Int,
     val hasExamples: Boolean,
+    val canUndo: Boolean = false,
 )
 
 data class Page(val limit: Int = 50, val offset: Int = 0)

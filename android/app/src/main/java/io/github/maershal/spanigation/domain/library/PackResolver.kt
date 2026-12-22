@@ -19,9 +19,11 @@ data class RecordChange<out T>(
     val stored: StoredRecord<T>?,
     val value: T,
     val isActive: Boolean = true,
+    /** The batch that [value] comes from when an earlier version returns; null when the change being made brings it. */
+    val batchId: Long? = null,
 )
 
-/** Exactly what an approval writes. Records that stay as they are, by themselves or by a decision, are left out. */
+/** Exactly what an approval, or undoing one, writes. Records that stay as they are, by themselves or by a decision, are left out. */
 data class ImportPlan(
     val verbs: List<RecordChange<Verb>>,
     val forms: List<RecordChange<VerbForm>>,
@@ -134,7 +136,4 @@ object PackResolver {
         stored?.takeIf { it.isActive }?.let { RecordChange(key, it, it.value, isActive = false) }
 
     private val FormBuild.key get() = BuildKey(formId, answer)
-
-    private fun <K, T> Map<K, StoredRecord<T>>.active(): Map<K, T> =
-        filterValues { it.isActive }.mapValues { it.value.value }
 }

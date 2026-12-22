@@ -95,6 +95,11 @@
 | 91 | 2026-12-22 | Zastąpienie odpowiedzi lub bezokolicznika wycofuje objaśnienia, które przestają pasować; są wymienione przy konflikcie. Zdanie bez formy blokuje zatwierdzenie | Objaśnienie dotyczy konkretnej odpowiedzi, a paczka v1 nie umie go usunąć, więc blokada uniemożliwiłaby każdą poprawkę formy z talii. Zdań nie wycofujemy po cichu (H) |
 | 92 | 2026-12-22 | Zatwierdzenie bez zmian zapisuje partię bez zmian treści. Nie jest krokiem do cofnięcia | Ponowne „Zatwierdź” musi oddać ten sam wynik także po restarcie, a decyzje o pozostawieniu wpisów mają zostać w dzienniku |
 | 93 | 2026-12-22 | Zmiana odpowiedzi lub wycofanie formy usuwa zgody na ukrywanie wskazówek we wszystkich zdaniach z tą formą; zmiana zdania unieważnia zgodę nowym numerem wersji | Samo zdanie nie dostaje wtedy nowej wersji, bo paczka go nie wymienia. Cofnięcie nie przywraca zgody |
+| 94 | 2026-12-22 | Cofnąć można tylko najnowszą niecofniętą partię, która ma wpisy zmian treści, bez względu na to, czy to import, czy ręczna korekta. Talia bazowa i zatwierdzenie bez zmian takich wpisów nie mają | Dziennik sam odróżnia podstawę od aktualizacji, bez osobnego oznaczenia i migracji |
+| 95 | 2026-12-22 | Cofnięcie nie tworzy partii: ustawia `revertedAt`, co zmienia wersję biblioteki (decyzja 89). Wpisy dostają wyższy numer wersji, a przywrócone także numer partii sprzed zmiany; dodane zostają w bazie jako nieaktywne | Dziennik i historia nauki zostają całe, a po cofnięciu nowszej zmiany wcześniejszą też da się cofnąć |
+| 96 | 2026-12-22 | Blokadą jest wpis zmieniony później albo aktywny wpis, który po cofnięciu przestałby pasować. Podgląd wymienia je i podaje kolejność. Późniejszej zmiany bez wpisu w dzienniku aplikacja nie cofnie wcale | Bez kaskady: niczego poza wskazaną zmianą nie wycofujemy po cichu |
+| 97 | 2026-12-22 | Zgoda dotyczy obejrzanego podglądu z numerem partii. Transakcja liczy go od nowa, a ponowienie dla cofniętej już partii oddaje ten sam wynik | Podwójne stuknięcie ani ponowienie po restarcie nie sięgną poprzedniej partii |
+| 98 | 2026-12-22 | Cofnięcie, które zmienia odpowiedź lub aktywność formy, usuwa zgody na ukrywanie wskazówek we wszystkich zdaniach z tą formą, także gdy wraca dawny klucz | Zgoda była wydana dla innego klucza; przywracanie jej wymagałoby zgadywania (decyzja 93) |
 
 ## Biblioteki dodane w etapie 03
 

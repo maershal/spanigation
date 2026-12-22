@@ -7,6 +7,7 @@ import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
+import io.github.maershal.spanigation.data.library.RoomChangeHistory
 import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.data.library.StarterDeckLoader
@@ -20,6 +21,7 @@ import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
 import io.github.maershal.spanigation.domain.learning.SessionRepository
+import io.github.maershal.spanigation.domain.library.ChangeHistory
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.PackFiles
 import io.github.maershal.spanigation.domain.library.PackImport
@@ -55,6 +57,7 @@ class AppContainer(context: Context) {
     val library: LibraryRepository = RoomLibraryRepository(database)
     val packFiles: PackFiles = AndroidPackFiles(appContext.contentResolver, packReader)
     val packImport: PackImport = RoomPackImport(database, library, packReader, Clock.systemUTC())
+    val changeHistory: ChangeHistory = RoomChangeHistory(database, Clock.systemUTC())
     val reviews: ReviewRepository = RoomReviewRepository(database, Clock.systemUTC(), ZoneId::systemDefault)
     val sessions: SessionRepository = RoomSessionRepository(
         database, library, Clock.systemUTC(), ZoneId::systemDefault,

@@ -18,10 +18,13 @@ import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
 import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeStep
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
+import io.github.maershal.spanigation.ui.undo.UndoScreen
+import io.github.maershal.spanigation.ui.undo.UndoViewModel
 
 private const val HOME_ROUTE = "home"
 private const val PRACTICE_ROUTE = "practice"
 private const val IMPORT_ROUTE = "import"
+private const val UNDO_ROUTE = "undo"
 
 /** Navigation root. Add destinations only once their screens really work. */
 @Composable
@@ -50,6 +53,7 @@ fun SpanigationApp(container: AppContainer) {
                     onEndRound = viewModel::endRound,
                     onThemeChange = viewModel::setTheme,
                     onImport = { navigation.navigate(IMPORT_ROUTE) { launchSingleTop = true } },
+                    onUndo = { navigation.navigate(UNDO_ROUTE) { launchSingleTop = true } },
                 ),
             )
         }
@@ -73,6 +77,11 @@ fun SpanigationApp(container: AppContainer) {
             val viewModel = viewModel { ImportViewModel(container.packFiles, container.packImport) }
             val state by viewModel.state.collectAsStateWithLifecycle()
             ImportScreen(state, viewModel, onBack = { navigation.popBackStack(HOME_ROUTE, inclusive = false) })
+        }
+        composable(UNDO_ROUTE) {
+            val viewModel = viewModel { UndoViewModel(container.changeHistory) }
+            val state by viewModel.state.collectAsStateWithLifecycle()
+            UndoScreen(state, viewModel, onBack = { navigation.popBackStack(HOME_ROUTE, inclusive = false) })
         }
     }
 }

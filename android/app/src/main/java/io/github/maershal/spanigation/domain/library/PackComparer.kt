@@ -114,9 +114,9 @@ object PackComparer {
             return ComparedRecord(
                 key = after.id,
                 status = status(stored, after, conflicts),
-                before = before?.let { FilledExercise(it, sentences(it, ::storedForm)) },
+                before = before?.let { FilledExercise(it, it.sentences(::storedForm)) },
                 beforeSource = stored?.source,
-                after = FilledExercise(after, sentences(after, ::proposedForm)),
+                after = FilledExercise(after, after.sentences(::proposedForm)),
                 restores = stored?.isActive == false,
                 conflicts = conflicts,
             )
@@ -128,8 +128,8 @@ object PackComparer {
                 exercises = exercisesByForm[formId].orEmpty().sortedBy { it.id }.map { exercise ->
                     AffectedExercise(
                         id = exercise.id,
-                        before = library.exercises[exercise.id]?.let { sentences(it.value, ::storedForm) }.orEmpty(),
-                        after = sentences(exercise, ::remainingForm),
+                        before = library.exercises[exercise.id]?.let { it.value.sentences(::storedForm) }.orEmpty(),
+                        after = exercise.sentences(::remainingForm),
                     )
                 },
                 builds = buildsByForm[formId].orEmpty().filter { it.answer !in answers }.sortedBy { it.answer },
@@ -146,13 +146,6 @@ object PackComparer {
 
     /** What makes two exercises the same question. */
     private fun question(exercise: Exercise) = exercise.formIds.first() to answerKey(exercise.sentenceEs)
-
-    private fun sentences(exercise: Exercise, formOf: (String) -> VerbForm?): List<String> =
-        exercise.formIds.mapNotNull(formOf).flatMap { it.answers }.distinct()
-            .map { exercise.sentenceEs.replace(Exercise.GAP, it) }
-
-    private fun <K, T> Map<K, StoredRecord<T>>.active(): Map<K, T> =
-        filterValues { it.isActive }.mapValues { it.value.value }
 
     private fun <T> record(
         key: String,
