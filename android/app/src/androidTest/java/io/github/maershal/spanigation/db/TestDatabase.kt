@@ -68,6 +68,20 @@ class TestDatabase : ExternalResource() {
         it.getLong(0)
     }
 
+    /** Acts like a full disk: the file may grow only by [extraPages] pages until it is opened again. */
+    fun limitSize(extraPages: Int) {
+        val limit = long("PRAGMA page_count") + extraPages
+        // The limit belongs to one connection. Only inside a transaction does a query use the one that writes.
+        val db = database.openHelper.writableDatabase
+        db.beginTransaction()
+        try {
+            db.query("PRAGMA max_page_count = $limit").use { it.moveToFirst() }
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+
     /** Every row of every table, for checking that nothing at all has changed. */
     fun dump(): Map<String, List<String>> {
         val db = database.openHelper.readableDatabase

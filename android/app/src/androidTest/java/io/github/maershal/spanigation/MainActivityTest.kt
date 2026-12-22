@@ -147,6 +147,16 @@ class MainActivityTest {
         choose("Jak w systemie")
     }
 
+    @Test
+    fun importOpensFromTheLibraryCardAndReturns() {
+        tap("Importuj paczkę")
+        waitFor("Nowa paczka")
+        composeRule.activityRule.scenario.recreate()
+        waitFor("Nowa paczka")
+        composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        waitFor("Zestaw")
+    }
+
     private fun knowIt(number: Int) {
         waitFor("Karta $number z 10")
         tap("Stuknij, aby pokazać odpowiedź")

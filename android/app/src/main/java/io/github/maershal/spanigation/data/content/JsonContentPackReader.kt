@@ -20,20 +20,24 @@ import kotlinx.serialization.json.decodeFromJsonElement
 /** Reads exchange format v1 without a network or a schema engine. */
 class JsonContentPackReader : ContentPackReader {
 
-    override fun read(input: InputStream): PackResult<ParsedPack> {
+    override fun read(input: InputStream): PackResult<ParsedPack> = when (val text = decode(input)) {
+        is PackResult.Accepted -> parse(text.value)
+        is PackResult.Rejected -> text
+    }
+
+    override fun decode(input: InputStream): PackResult<String> {
         val bytes = try {
             readLimited(input)
         } catch (_: IOException) {
             return refuse(IssueCode.READ_FAILED, "Nie udało się odczytać pliku.")
         }
         if (bytes == null) return tooLarge()
-        val text = try {
+        return try {
             // Unlike String(bytes), a decoder reports malformed input instead of replacing it.
-            Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString()
+            PackResult.Accepted(Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString())
         } catch (_: CharacterCodingException) {
-            return invalidEncoding()
+            invalidEncoding()
         }
-        return parse(text)
     }
 
     override fun read(text: String): PackResult<ParsedPack> = when {

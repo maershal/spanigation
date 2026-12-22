@@ -50,7 +50,9 @@ import io.github.maershal.spanigation.domain.content.CategoryGroup
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.SessionPlanner
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -203,6 +205,11 @@ private val dayAndMonth = DateTimeFormatter.ofPattern("d MMMM", Locale.forLangua
 
 /** E.g. *21 grudnia*. */
 fun polishDay(day: LocalDate): String = dayAndMonth.format(day)
+
+private val dayAndTime = DateTimeFormatter.ofPattern("d MMMM, HH:mm", Locale.forLanguageTag("pl-PL"))
+
+/** E.g. *21 grudnia, 18:05*, in the time zone of the phone. */
+fun polishTime(time: Instant): String = dayAndTime.format(time.atZone(ZoneId.systemDefault()))
 
 /** E.g. *Indicativo · Presente*. Other groups name the mood in the category itself, or have none. */
 fun categoryLabel(category: VerbCategory): String = when (category.group) {

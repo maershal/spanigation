@@ -41,9 +41,18 @@
 - [ ] Gdy komunikat o limicie już widać, TalkBack nie powtarza go przy kolejnym odrzuconym znaku.
 
 ## Po porównaniu paczki (07a)
-- [ ] Właściciel potwierdza reguły z decyzji 81–83, zanim powstanie zatwierdzanie paczek.
-- [ ] Szkic importu (07c): `baseBatchId` to najnowsza partia. Cofnięcie partii nie nadaje nowego numeru, więc przy cofaniu trzeba inaczej wykryć nieaktualne porównanie.
-- [ ] Szkic importu (07c): sprawdzić na urządzeniu odczyt prawie 5 MiB z jednego pola `drafts.content`; okno odczytu Androida ma zwykle ok. 2 MB.
+- [x] Właściciel potwierdził reguły z decyzji 81–83 (2026-12-22).
+- [ ] Zatwierdzanie i cofanie: `baseBatchId` to najnowsza partia. Cofnięcie partii nie nadaje nowego numeru, więc przy cofaniu trzeba inaczej wykryć nieaktualne porównanie.
+- [x] Odczyt 5 MiB z jednego pola `drafts.content`: działa porcjami, bez migracji (decyzja 84).
+
+## Po szkicu importu (07c)
+- [ ] Na telefonie: wkleić paczkę skopiowaną z innej aplikacji, wybrać plik z dysku w chmurze i anulować wolny odczyt.
+- [ ] Na telefonie z TalkBackiem: posłuchać, czy słychać zmianę ekranu na „Podgląd paczki” i „Nic nie zapisano” oraz czy zdania czyta głos hiszpański.
+- [ ] Decyzja właściciela: czy i kiedy usuwać z bazy odrzucone szkice. Dziś zostają, każdy do 5 MiB.
+- [ ] Zmierzyć na telefonie kontrolę paczki bliskiej 5 MiB; na emulatorze trwa ok. 2 s.
+- [ ] Kopia prywatna (etap 12) musi czytać szkice porcjami, jak `DraftDao`.
+
+- [ ] Książka: „Wstecz” wciśnięte w chwili zapisywania rozwiniętej osoby jest pomijane i trzeba je powtórzyć. Stan sprzed importu, wykryty przez niestabilny test.
 
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).

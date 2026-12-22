@@ -945,6 +945,8 @@ class PracticeFlowTest {
         waitFor("Umiem")
         tap("Książka")
         tapRow("consiguieron")
+        // Until this is stored, the screen takes no other command.
+        waitFor("Posłuchaj: consiguieron, ellos / ellas / ustedes")
         Espresso.pressBack()
         waitFor("Umiem")
         compose.onNodeWithText(HELPED).assertDoesNotExist()

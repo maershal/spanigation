@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 nierozpoczęty.** Przed importem gotowe są limit wpisywanej odpowiedzi (07b) i porównanie paczki z biblioteką (07a).
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a) oraz ekran ze szkicem (07c). Zatwierdzania paczek nie ma.
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -11,8 +11,9 @@ Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Każda odpowiedź i wpisywany tekst są na bieżąco zapisywane w bazie, więc przerwana runda wraca w to samo miejsce. Tekst znika z bazy, gdy przestaje być potrzebny; nieudany zapis widać na karcie i można go ponowić.
 - Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Walencja i Madryt nie są wczytywane.
 - Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 10 pytań, zapisać ją i wznowić.
+- „Importuj paczkę” na karcie Biblioteka przyjmuje JSON ze schowka lub z pliku i pokazuje różnice albo usterki. Poprawną paczkę można zapisać jako szkic, wznowić po restarcie i odrzucić. Szkic nie zmienia biblioteki ani nauki.
 
-Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
+Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani zatwierdzania paczek.
 
 ## Zmiany W1–W6
 
@@ -43,6 +44,27 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy szkicu importu (07c)
+
+Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu, 2026-12-22. Baza zostaje w wersji 2.
+
+| Próba | Wynik |
+|---|---|
+| Paczka 5 MiB: kontrola, zapis, ponowne otwarcie bazy, wznowienie | Ten sam tekst i różnice; ok. 2,2 s, 0,1 s i 2 s. Odczyt całego pola naraz kończy się błędem Androida, stąd porcje |
+| 5 MiB i 1 bajt, także z pliku o nieznanym rozmiarze lub bez końca | Odmowa, reszta pliku nieczytana |
+| Błędne UTF-8, powtórzone pole, nieznana forma, sam adres URL, brak pliku | Odmowa z przyczyną, baza bez zmian |
+| Anulowanie zablokowanego i nieskończonego odczytu | Plik zamknięty, wynik nie wraca |
+| Brak miejsca | Podgląd zostaje, ponowienie zapisuje szkic |
+| Szkic po zmianie biblioteki | Różnice policzone na nowo; gdy zniknęła forma, raport, a szkic zostaje |
+| Zapis i odrzucenie w trakcie rundy z oceną | Wszystkie tabele poza `drafts` bez zmian |
+| Wszystkie testy razem | 143 lokalne; na emulatorze 143 z 144, 1 pominięty: prawdziwy głos, bo profil nie ma głosu es-ES |
+| Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak |
+| Ręcznie: systemowy wybór pliku, zapis, zakończenie procesu, wznowienie | Szkic na liście i otwiera się |
+| Ręcznie: 320 dp z tekstem 200%, ciemny motyw | Wszystko osiągalne |
+| Ręcznie: TalkBack, lista szkiców i podgląd | Kolejność jak na ekranie, szkic otwiera podwójne stuknięcie; mowy nie słuchano |
+
+Próba ręczna wykryła błąd, którego nie łapały testy: plik wybrany po tym, jak system zakończył aplikację przy otwartym selektorze, przepadał. Jest poprawiony i sprawdzony ręcznie, bez testu automatycznego. Dwa wcześniejsze pełne przebiegi na emulatorze miały po jednym niepowodzeniu poza importem: test książki wciskał „Wstecz” w trakcie zapisu (poprawiony, 10 z 10 powtórek), a raz Android nie zamknął na czas aktywności testowej (nie powtórzyło się po czystym starcie emulatora). Nie sprawdzano telefonu, plików z chmury ani kompilacji release.
 
 ## Sprawdzone przy porównaniu paczki (07a)
 

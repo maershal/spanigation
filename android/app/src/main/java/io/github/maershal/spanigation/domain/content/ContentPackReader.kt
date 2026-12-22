@@ -4,10 +4,13 @@ import java.io.InputStream
 
 /** Turns an exchange file into a [ParsedPack]. Blocking, so call it off the main thread. */
 interface ContentPackReader {
-    /** Reads at most [MAX_BYTES] and does not close [input]. */
+    /** Reads at most [MAX_BYTES] of UTF-8 text and does not close [input]. The text may be anything. */
+    fun decode(input: InputStream): PackResult<String>
+
+    /** [decode] and [read] in one step. */
     fun read(input: InputStream): PackResult<ParsedPack>
 
-    /** For pasted text. The same limit applies, counted in UTF-8 bytes. */
+    /** For text that is already in memory. The same limit applies, counted in UTF-8 bytes. */
     fun read(text: String): PackResult<ParsedPack>
 
     companion object {

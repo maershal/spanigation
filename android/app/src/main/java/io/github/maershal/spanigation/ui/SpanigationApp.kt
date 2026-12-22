@@ -12,6 +12,8 @@ import io.github.maershal.spanigation.AppContainer
 import io.github.maershal.spanigation.ui.home.HomeActions
 import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
+import io.github.maershal.spanigation.ui.importing.ImportScreen
+import io.github.maershal.spanigation.ui.importing.ImportViewModel
 import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
 import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeStep
@@ -19,6 +21,7 @@ import io.github.maershal.spanigation.ui.practice.PracticeViewModel
 
 private const val HOME_ROUTE = "home"
 private const val PRACTICE_ROUTE = "practice"
+private const val IMPORT_ROUTE = "import"
 
 /** Navigation root. Add destinations only once their screens really work. */
 @Composable
@@ -46,6 +49,7 @@ fun SpanigationApp(container: AppContainer) {
                     onResume = openPractice,
                     onEndRound = viewModel::endRound,
                     onThemeChange = viewModel::setTheme,
+                    onImport = { navigation.navigate(IMPORT_ROUTE) { launchSingleTop = true } },
                 ),
             )
         }
@@ -64,6 +68,11 @@ fun SpanigationApp(container: AppContainer) {
                 if (state.step == PracticeStep.Closed) goHome()
             }
             PracticeScreen(state, viewModel, onBack = goHome)
+        }
+        composable(IMPORT_ROUTE) {
+            val viewModel = viewModel { ImportViewModel(container.packFiles, container.packImport) }
+            val state by viewModel.state.collectAsStateWithLifecycle()
+            ImportScreen(state, viewModel, onBack = { navigation.popBackStack(HOME_ROUTE, inclusive = false) })
         }
     }
 }

@@ -47,6 +47,8 @@ abstract class SpanigationDatabase : RoomDatabase() {
 
     abstract fun excerptDao(): ExcerptDao
 
+    abstract fun draftDao(): DraftDao
+
     abstract fun contentInsertDao(): ContentInsertDao
 
     abstract fun learningDao(): LearningDao
