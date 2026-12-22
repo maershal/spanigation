@@ -13,7 +13,7 @@ Zakres i warunki odbioru: [specyfikacja, rozdziały A i H](docs/01-Wymagania.md)
 | M1 | 06 · Ćwicz | Ukończony |
 | M1 | 07 · Książka i wymowa | Ukończony |
 | M2 | 08–13 · Import, quizy, biblioteka, postępy, kopie, wydanie | Brak promptów |
-| M3 | 14 · Rozbudowa słownika | Brak promptu |
+| M3 | 14 · Rozbudowa słownika | Przygotowanie w toku, patrz „Przygotowanie treści” |
 | M4 | 15 · Opcjonalny agent | Brak promptu |
 
 ## Kolejność najbliższych zadań
@@ -26,3 +26,16 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 4. **Lista czasowników i tabele czasów** (W6 bez wyłączeń, W5). Gotowy jest odczyt wyszukiwarki (09a, [decyzje](DECISIONS.md) 101–103). Ekran listy i dolny pasek (09b, decyzje 104–107) są gotowe i przyjęte przez właściciela 2026-12-22. Ekran hasła z tabelami czasów (W5, etap 10, decyzje 108–112) jest gotowy, układ przyjęty przez właściciela 2026-12-22.
 5. **Wyłączenia z ćwiczeń** (reszta W6). Gotowe są zapis w bazie, migracja 2 → 3 i dobór nowych rund (11a, [decyzje](DECISIONS.md) 113–115). Zostają przełączniki, liczniki x/y i filtry listy (11b).
 6. **Quizy** (etap 09).
+
+## Przygotowanie treści
+
+Osobny tor, niezależny od ekranów. Zasady: [decyzje](DECISIONS.md) 116–120 i rozdział F [specyfikacji](docs/01-Wymagania.md).
+
+| Krok | Zakres | Status |
+|---|---|---|
+| CF-0 | Zapis decyzji | Ukończony |
+| CF-1 | Silnik odmiany i zestaw 25 czasowników | Następny |
+| CF-2 | Porównanie z Wikisłownikiem, Wikidata i Verbecc | Po CF-1 |
+| CF-3 | Ranking 100 czasowników | Po CF-2, wymaga zgody na instalacje i pobrania |
+| CF-4 | Znaczenia, zdania i notki dla 100 czasowników | Po CF-3 |
+| CF-5 | Pomiary i projekt formatu v2 przed progiem 500 | Po CF-4 |

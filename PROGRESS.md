@@ -21,6 +21,10 @@ Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 Nie ma jeszcze przełączników „W ćwiczeniach”, wyboru zestawu, quizów ani ręcznego poprawiania wpisów.
 
+## Przygotowanie treści
+
+Krok CF-0, 2026-12-22: przyjęte decyzje po raporcie o źródłach danych są w rozdziale F specyfikacji i w [DECISIONS](DECISIONS.md) 116–120. Zmieniły się tylko dokumenty, instrukcja `spanish-checker` i `.gitignore`; kod, schemat paczki i `content/` są bez zmian. Testów aplikacji nie uruchamiano, narzędzia do treści jeszcze nie ma. Kolejność kroków: [ROADMAP](ROADMAP.md).
+
 ## Zmiany W1–W6
 
 2026-12-21 właściciel zatwierdził zmiany wymagań W1–W6 po porównaniu wzorców Z01–Z05 ze zrzutami i nagraniem ([mapa](docs/04-Inspiracja-wyglad.md), [decyzje](DECISIONS.md) 52–60). W1, W3, W4 i zwijane sekcje z W2 są już w kodzie.

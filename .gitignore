@@ -36,3 +36,6 @@ google-services.json
 
 # Private stage prompts (kept locally only)
 /docs/prompty/
+
+# Private learning data (never publish)
+/private-data/
