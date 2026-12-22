@@ -58,8 +58,8 @@
 - [ ] Ustawienia mają wyjaśniać, jak doinstalować głos es-ES (rozdział C „Wymowa”). Zrobić razem z ekranem Ustawień.
 - [ ] Właściciel ocenia na telefonie książkę na jednym ekranie (decyzja 39).
 
-## Poprawki po porównaniu z wzorcami (przed odbiorem M1)
-W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i czekają na odbiór właściciela. Warunki odbioru: rozdział H, H04 i H05.
+## Poprawki po porównaniu z wzorcami
+W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (decyzja 78). Warunki odbioru: rozdział H, H04 i H05.
 - [x] W1: cała karta jako przycisk odkrycia, stała wysokość karty.
 - [x] W1: pokazać wpis, gdy jest innym poprawnym wariantem niż wzorzec.
 - [x] W1: podpowiedzi klawiatury wyłączone w Gboard na emulatorze (decyzja 61).
@@ -90,11 +90,13 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i czekają na odbiór właściciel
 ## Przed etapem 14
 - [ ] Zmierzyć planowanie na telefonie przy 2000 haseł; w razie potrzeby grupować kandydatów już w zapytaniu.
 
-## Przed odbiorem M1
+## Pozostało po odbiorze M1
 - [x] Telefon właściciela: Pixel 8 Pro.
 - [ ] Wersja Androida na tym telefonie. Decyzja właściciela: czy podnieść `minSdk` i zrezygnować z próby na Androidzie 8.0.
 - [ ] Próba na Androidzie 8.0 (API 26); brak obrazu emulatora.
-- [ ] TalkBack: karta sprawdzona na emulatorze po fokusie, bez słuchania mowy. Zostają książka, cała runda i telefon.
+- [ ] TalkBack: karta i książka sprawdzone na emulatorze po fokusie, bez słuchania mowy. Zostają cała runda i telefon.
+- [ ] Zmierzyć na telefonie czas od oceny do narysowania kolejnej karty (G02, decyzja 77).
+- [ ] Profile emulatora `Spanigation_M1_Testy` i `Spanigation_M1_Reczny` powstały do odbioru M1. Usunąć, gdy przestaną być potrzebne.
 - [ ] Próba na telefonie: pomyłka → książka → powrót → powtórka.
 
 ## Dokumentacja źródłowa
