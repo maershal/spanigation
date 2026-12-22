@@ -36,6 +36,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -76,6 +77,7 @@ import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.home.HomeActions
 import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
@@ -880,18 +882,68 @@ class PracticeFlowTest {
         assertEquals(listOf("consiguió", "Ayer comí pizza."), speaker.heard)
     }
 
+    /** The note belongs to the tense. Its order is the order of the data and carries the meaning without colours. */
     @Test
     fun noteShowsEverySectionAndExample() {
         openRound()
+        val asked = question()
         tap("Książka")
-        val sections = listOf("Sens", "Wskazówki", "Kontrast", "Pułapka", "Przykłady")
-        for (text in sections) waitFor(text)
+        waitFor("Przykłady")
         val note = checkNotNull(runBlocking { db.repository.note(VerbCategory.PRETERITE) })
-        val texts = allTexts()
-        assertEquals(sections, texts.filter { it in sections })
-        for (example in note.examples) {
-            assertTrue(texts.containsAll(listOf(example.es, example.pl, "Dlaczego? ${example.whyPl}")))
+        assertEquals(4, note.examples.size)
+        val expected = listOf(
+            "O czasie",
+            "Sens", note.meaningPl,
+            "Wskazówki", note.cuesPl,
+            "Kontrast", note.contrastPl,
+            "Pułapka", note.pitfallPl,
+            "Przykłady",
+        ) + note.examples.flatMap { listOf(it.es, it.pl, "Dlaczego? ${it.whyPl}", "Posłuchaj: ${it.es}") } + "Wróć do karty"
+        assertEquals(expected, allTexts().dropWhile { it != "O czasie" })
+        for (title in listOf("O czasie", "Sens", "Wskazówki", "Kontrast", "Pułapka", "Przykłady")) {
+            compose.onNodeWithText(title).assert(isHeading())
         }
+        for (example in note.examples) {
+            val sentence = compose.onNodeWithText(example.es, useUnmergedTree = true).fetchSemanticsNode()
+            val span = sentence.config[SemanticsProperties.Text].single().spanStyles.single()
+            assertEquals(SpanishLocale, span.item.localeList)
+            assertEquals("The whole sentence", 0 to example.es.length, span.start to span.end)
+        }
+
+        speaker.isAvailable.value = false
+        waitUntilGone("Posłuchaj: ${note.examples.last().es}")
+        compose.onNode(hasText(note.examples.last().es)).performScrollTo().assertIsDisplayed()
+        tap("Wróć do karty")
+        waitFor(HELPED)
+        assertEquals(asked.key to true, question().let { it.key to it.helped })
+        assertEquals(0, attempts())
+    }
+
+    @Test
+    fun longNoteIsReadableToTheEndOnSmallScreenInBothThemes() {
+        forcedSize = DpSize(320.dp, 560.dp)
+        val paragraph = "Bardzo długi akapit o sensie tego czasu. ".repeat(20).trim()
+        runBlocking { db.loadStarterDeck() }
+        db.execute("UPDATE notes SET meaningPl = '$paragraph'")
+        show(AnswerMethod.IN_MIND)
+        val note = checkNotNull(runBlocking { db.repository.note(VerbCategory.PRETERITE) })
+        tap("Książka")
+        waitFor(paragraph)
+        for (isDark in listOf(false, true)) {
+            darkTheme = isDark
+            compose.waitForIdle()
+            val width = compose.onNode(isRoot()).fetchSemanticsNode().size.width
+            for (text in listOf(paragraph, note.contrastPl) + note.examples.flatMap { listOf(it.es, it.pl, "Dlaczego? ${it.whyPl}") }) {
+                val node = compose.onNodeWithText(text, useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+                assertTrue(text, node.fetchSemanticsNode().run { positionInRoot.x >= 0 && positionInRoot.x + size.width <= width })
+            }
+            compose.onNodeWithText("Posłuchaj: ${note.examples.last().es}").performScrollTo().assertIsDisplayed()
+                .assertHeightIsAtLeast(48.dp)
+            compose.onNodeWithText("Wróć do karty").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
+        tap("Wróć do karty")
+        waitFor(HELPED)
+        assertEquals(0, attempts())
     }
 
     @Test
@@ -1121,6 +1173,7 @@ class PracticeFlowTest {
     private var isHome by mutableStateOf(false)
     private var forcedSize: DpSize? = null
     private var fontScale = 2f
+    private var darkTheme by mutableStateOf(false)
     private var clock: TimeSource = TimeSource.Monotonic
     private lateinit var model: PracticeViewModel
     private var keyboardHeight = 0
@@ -1170,7 +1223,7 @@ class PracticeFlowTest {
     }
 
     @Composable
-    private fun Screen() = SpanigationTheme(darkTheme = false) {
+    private fun Screen() = SpanigationTheme(darkTheme = darkTheme) {
         val keyboard = WindowInsets.ime.getBottom(LocalDensity.current)
         SideEffect { keyboardHeight = keyboard }
         if (isHome) {

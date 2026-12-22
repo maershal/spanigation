@@ -299,13 +299,14 @@ private fun Note(note: CategoryNote, listen: ((String) -> Unit)?) {
     }
 }
 
+/** Stands closer to its own text than to the section above, so that the sections do not run together. */
 @Composable
 private fun NoteHeading(title: Int) {
     Text(
         text = stringResource(title),
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.semantics { heading() },
+        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
     )
 }
 
