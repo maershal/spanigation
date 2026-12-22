@@ -13,6 +13,24 @@
     <string name="library_failed">Nie udało się wczytać talii startowej. Wcześniejsze dane pozostały bez zmian.</string>
     <string name="library_example_notice">Przykład do prób. Treść czeka na sprawdzenie językowe.</string>
     <string name="library_counts">Hasła: %1$d\nFormy: %2$d\nObjaśnienia form: %3$d\nNotki: %4$d\nZdania z luką: %5$d</string>
+
+    <string name="verbs_search">Szukaj czasowników</string>
+    <string name="verbs_clear">Wyczyść wyszukiwanie</string>
+    <string name="verbs_order">Kolejność: A–Z</string>
+    <string name="verbs_count_one">%1$d hasło</string>
+    <string name="verbs_count_few">%1$d hasła</string>
+    <string name="verbs_count_many">%1$d haseł</string>
+    <string name="verbs_searching">Szukam…</string>
+    <string name="verbs_found_form">Forma:</string>
+    <string name="verbs_other_forms_one">i jeszcze %1$d pasująca forma</string>
+    <string name="verbs_other_forms_few">i jeszcze %1$d pasujące formy</string>
+    <string name="verbs_other_forms_many">i jeszcze %1$d pasujących form</string>
+    <string name="verbs_none_found">Nic nie pasuje do „%1$s”. Wpisz początek bezokolicznika, formy lub polskiego znaczenia.</string>
+    <string name="verbs_empty">Biblioteka jest pusta.</string>
+    <string name="verbs_loading">Wczytuję czasowniki…</string>
+    <string name="verbs_loading_more">Wczytuję kolejne…</string>
+    <string name="verbs_failed">Nie udało się wczytać listy.</string>
+
     <string name="theme_title">Motyw</string>
     <string name="theme_system">Jak w systemie</string>
     <string name="theme_light">Jasny</string>

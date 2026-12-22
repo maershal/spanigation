@@ -109,11 +109,17 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Przed Biblioteką (etapy 10–11)
 - [ ] W5: tabela wszystkich czasów, sprawdzana na jawnych danych testowych.
-- [ ] W6: ekran listy z wyszukiwaniem. Odczyt jest gotowy (`LibraryRepository.search`, 09a).
+- [x] W6: ekran listy z wyszukiwaniem (09b).
+- [x] 09b: wszystkie testy na jednorazowym emulatorze (2026-12-22).
+- [x] 09b: lista i pasek w obu motywach, na 320 dp z tekstem 200%, z klawiaturą i z TalkBackiem.
+- [ ] 09b, na telefonie z TalkBackiem: posłuchać, czy hasła czyta głos hiszpański, a znaczenia polski, i czy słychać liczbę wyników.
+- [x] 09b: właściciel przyjął listę (2026-12-22).
+- [ ] 09b, decyzja właściciela: zakresy wyników przy długiej liście. Propozycja: od 200 wyników przycisk „Przejdź do…” z listą istniejących liter, np. „A (143)”, zamiast setek i bocznego paska.
+- [ ] Ekran hasła: dopiero z nim wiersz listy staje się przyciskiem.
 - [x] 09a: wszystkie testy na jednorazowym emulatorze, w tym nowe w `LibraryRepositoryTest` (2026-12-22).
 - [ ] 09a: zmierzyć na telefonie p95 wyszukiwania przy 2000 haseł (G02, cel 300 ms). Każde zapytanie czyta klucze wszystkich aktywnych haseł; gdyby było za wolno, zaproponować kolumnę ze znormalizowanym znaczeniem i migrację.
 - [ ] Sortowanie według rangi: decyzja właściciela, gdy pojawią się dane. Hasła bez rangi jako osobna grupa „brak danych”.
-- [ ] W2: dolny pasek razem z drugą działającą sekcją.
+- [x] W2: dolny pasek razem z drugą działającą sekcją (09b, „Dzisiaj” i „Biblioteka”).
 - [ ] W6: tabela wyłączeń z ćwiczeń i kolejna migracja bazy (decyzje 41, 56 i 60). Wcześniej nie pokazywać przełącznika ani filtrów włączenia.
 
 ## Odłożone do osobnej decyzji

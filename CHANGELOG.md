@@ -44,8 +44,9 @@
 - „Cofnij zmianę treści”: podgląd skutków i cofnięcie najnowszej zmiany po potwierdzeniu. Oceny, terminy i historia zmian zostają, a talii startowej cofnąć się nie da. Przy starszej zmianie aplikacja wymienia wpisy, które ją blokują, i kolejność cofania.
 - Zgoda językowa dotyczy konkretnego wydania talii startowej, więc zmieniony plik jej nie dziedziczy. Nowszą zatwierdzoną talię aplikacja proponuje w „Importuj paczkę”: z podglądem różnic, osobną zgodą i możliwością cofnięcia. Bez zgody uczysz się z dotychczasowej.
 - Wyszukiwanie haseł po bezokoliczniku, formie i każdym polskim znaczeniu, także bez akcentów i polskich znaków (jeszcze bez ekranu).
+- Nowa sekcja „Biblioteka”: lista wszystkich czasowników A–Z z wyszukiwaniem po hiszpańsku i po polsku, także po odmienionej formie. Przełącza ją dolny pasek, który znika na czas rundy.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 
-- Docelowo cztery sekcje z dolnym paskiem.
-- Tabela wszystkich czasów, lista czasowników i wyłączanie z ćwiczeń.
+- Pozostałe sekcje dolnego paska: Quizy i Postępy.
+- Tabela wszystkich czasów i wyłączanie z ćwiczeń.
