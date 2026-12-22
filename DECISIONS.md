@@ -78,6 +78,7 @@
 | 74 | 2026-12-22 | Ostatnio oglądany wiersz nie jest zapisywany. Po wznowieniu wraca cały zbiór, a widok ustawia się na osobie z karty, jeśli jest rozwinięta | Rozdział D wymaga tylko otwarcia i zbioru, a osobna kolumna to kolejna migracja, która wymaga zgody właściciela |
 | 75 | 2026-12-22 | Reguły odsłuchu są w `OfflineSpeaker`, a wywołania Androida w `AndroidSpeechEngine`. Połączenie bez odpowiedniego głosu jest zamykane, a następne powstaje przy powrocie do aplikacji | Reguły da się sprawdzić bez urządzenia. Martwy silnik nie odpowiada już nigdy, a użytkownik może w tym czasie zainstalować głos lub wybrać inny silnik |
 | 76 | 2026-12-22 | Nazwy przycisków dla czytnika ekranu zostają w postaci „Posłuchaj: *salió*, él / ella / usted”, na karcie „Posłuchaj: *conseguir*” | Rozdział C „Wymowa” wymaga nazwy z czytanym tekstem. „Posłuchaj formy dla tú” i „Posłuchaj przykładu 2” z polecenia 05b były tylko przykładami |
+| 77 | 2026-12-22 | Budżet 200 ms z G02 liczy się od oceny do narysowania kolejnej karty. Ochrona 300 ms z decyzji 42 i 72 zostaje i nie wlicza się do budżetu | Właściciel przyjął rekomendację z odbioru M1; karta gotowa na stuknięcie w 200 ms wykluczałaby się z tą ochroną. Szybkości jeszcze nie zmierzono |
 
 ## Biblioteki dodane w etapie 03
 
