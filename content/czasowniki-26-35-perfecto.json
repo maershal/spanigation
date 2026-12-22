@@ -1,0 +1,1953 @@
+{
+ "schemaVersion": 1,
+ "packId": "czasowniki-26-35-perfecto",
+ "titlePl": "Czasowniki 26–35 – perfecto",
+ "locale": "es-ES",
+ "source": "Formy i objaśnienia z własnego silnika odmiany. Znaczenia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-22.",
+ "verbs": [
+  {
+   "id": "poder",
+   "lemma": "poder",
+   "pl": "móc",
+   "regularity": "irregular"
+  },
+  {
+   "id": "querer",
+   "lemma": "querer",
+   "pl": "chcieć, kochać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "saber",
+   "lemma": "saber",
+   "pl": "wiedzieć, umieć",
+   "regularity": "irregular"
+  },
+  {
+   "id": "venir",
+   "lemma": "venir",
+   "pl": "przychodzić, przyjeżdżać (do mówiącego)",
+   "regularity": "irregular"
+  },
+  {
+   "id": "dar",
+   "lemma": "dar",
+   "pl": "dawać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "ver",
+   "lemma": "ver",
+   "pl": "widzieć, oglądać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "conocer",
+   "lemma": "conocer",
+   "pl": "znać, poznawać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "empezar",
+   "lemma": "empezar",
+   "pl": "zaczynać",
+   "regularity": "irregular"
+  },
+  {
+   "id": "llegar",
+   "lemma": "llegar",
+   "pl": "docierać, przyjeżdżać",
+   "regularity": "regular"
+  },
+  {
+   "id": "buscar",
+   "lemma": "buscar",
+   "pl": "szukać",
+   "regularity": "regular"
+  }
+ ],
+ "forms": [
+  {
+   "id": "poder.perf.1sg",
+   "verbId": "poder",
+   "category": "ind.perf",
+   "person": "1sg",
+   "answers": [
+    "he podido"
+   ]
+  },
+  {
+   "id": "poder.perf.2sg",
+   "verbId": "poder",
+   "category": "ind.perf",
+   "person": "2sg",
+   "answers": [
+    "has podido"
+   ]
+  },
+  {
+   "id": "poder.perf.3sg",
+   "verbId": "poder",
+   "category": "ind.perf",
+   "person": "3sg",
+   "answers": [
+    "ha podido"
+   ]
+  },
+  {
+   "id": "poder.perf.1pl",
+   "verbId": "poder",
+   "category": "ind.perf",
+   "person": "1pl",
+   "answers": [
+    "hemos podido"
+   ]
+  },
+  {
+   "id": "poder.perf.2pl",
+   "verbId": "poder",
+   "category": "ind.perf",
+   "person": "2pl",
+   "answers": [
+    "habéis podido"
+   ]
+  },
+  {
+   "id": "poder.perf.3pl",
+   "verbId": "poder",
+   "category": "ind.perf",
+   "person": "3pl",
+   "answers": [
+    "han podido"
+   ]
+  },
+  {
+   "id": "querer.perf.1sg",
+   "verbId": "querer",
+   "category": "ind.perf",
+   "person": "1sg",
+   "answers": [
+    "he querido"
+   ]
+  },
+  {
+   "id": "querer.perf.2sg",
+   "verbId": "querer",
+   "category": "ind.perf",
+   "person": "2sg",
+   "answers": [
+    "has querido"
+   ]
+  },
+  {
+   "id": "querer.perf.3sg",
+   "verbId": "querer",
+   "category": "ind.perf",
+   "person": "3sg",
+   "answers": [
+    "ha querido"
+   ]
+  },
+  {
+   "id": "querer.perf.1pl",
+   "verbId": "querer",
+   "category": "ind.perf",
+   "person": "1pl",
+   "answers": [
+    "hemos querido"
+   ]
+  },
+  {
+   "id": "querer.perf.2pl",
+   "verbId": "querer",
+   "category": "ind.perf",
+   "person": "2pl",
+   "answers": [
+    "habéis querido"
+   ]
+  },
+  {
+   "id": "querer.perf.3pl",
+   "verbId": "querer",
+   "category": "ind.perf",
+   "person": "3pl",
+   "answers": [
+    "han querido"
+   ]
+  },
+  {
+   "id": "saber.perf.1sg",
+   "verbId": "saber",
+   "category": "ind.perf",
+   "person": "1sg",
+   "answers": [
+    "he sabido"
+   ]
+  },
+  {
+   "id": "saber.perf.2sg",
+   "verbId": "saber",
+   "category": "ind.perf",
+   "person": "2sg",
+   "answers": [
+    "has sabido"
+   ]
+  },
+  {
+   "id": "saber.perf.3sg",
+   "verbId": "saber",
+   "category": "ind.perf",
+   "person": "3sg",
+   "answers": [
+    "ha sabido"
+   ]
+  },
+  {
+   "id": "saber.perf.1pl",
+   "verbId": "saber",
+   "category": "ind.perf",
+   "person": "1pl",
+   "answers": [
+    "hemos sabido"
+   ]
+  },
+  {
+   "id": "saber.perf.2pl",
+   "verbId": "saber",
+   "category": "ind.perf",
+   "person": "2pl",
+   "answers": [
+    "habéis sabido"
+   ]
+  },
+  {
+   "id": "saber.perf.3pl",
+   "verbId": "saber",
+   "category": "ind.perf",
+   "person": "3pl",
+   "answers": [
+    "han sabido"
+   ]
+  },
+  {
+   "id": "venir.perf.1sg",
+   "verbId": "venir",
+   "category": "ind.perf",
+   "person": "1sg",
+   "answers": [
+    "he venido"
+   ]
+  },
+  {
+   "id": "venir.perf.2sg",
+   "verbId": "venir",
+   "category": "ind.perf",
+   "person": "2sg",
+   "answers": [
+    "has venido"
+   ]
+  },
+  {
+   "id": "venir.perf.3sg",
+   "verbId": "venir",
+   "category": "ind.perf",
+   "person": "3sg",
+   "answers": [
+    "ha venido"
+   ]
+  },
+  {
+   "id": "venir.perf.1pl",
+   "verbId": "venir",
+   "category": "ind.perf",
+   "person": "1pl",
+   "answers": [
+    "hemos venido"
+   ]
+  },
+  {
+   "id": "venir.perf.2pl",
+   "verbId": "venir",
+   "category": "ind.perf",
+   "person": "2pl",
+   "answers": [
+    "habéis venido"
+   ]
+  },
+  {
+   "id": "venir.perf.3pl",
+   "verbId": "venir",
+   "category": "ind.perf",
+   "person": "3pl",
+   "answers": [
+    "han venido"
+   ]
+  },
+  {
+   "id": "dar.perf.1sg",
+   "verbId": "dar",
+   "category": "ind.perf",
+   "person": "1sg",
+   "answers": [
+    "he dado"
+   ]
+  },
+  {
+   "id": "dar.perf.2sg",
+   "verbId": "dar",
+   "category": "ind.perf",
+   "person": "2sg",
+   "answers": [
+    "has dado"
+   ]
+  },
+  {
+   "id": "dar.perf.3sg",
+   "verbId": "dar",
+   "category": "ind.perf",
+   "person": "3sg",
+   "answers": [
+    "ha dado"
+   ]
+  },
+  {
+   "id": "dar.perf.1pl",
+   "verbId": "dar",
+   "category": "ind.perf",
+   "person": "1pl",
+   "answers": [
+    "hemos dado"
+   ]
+  },
+  {
+   "id": "dar.perf.2pl",
+   "verbId": "dar",
+   "category": "ind.perf",
+   "person": "2pl",
+   "answers": [
+    "habéis dado"
+   ]
+  },
+  {
+   "id": "dar.perf.3pl",
+   "verbId": "dar",
+   "category": "ind.perf",
+   "person": "3pl",
+   "answers": [
+    "han dado"
+   ]
+  },
+  {
+   "id": "ver.perf.1sg",
+   "verbId": "ver",
+   "category": "ind.perf",
+   "person": "1sg",
+   "answers": [
+    "he visto"
+   ]
+  },
+  {
+   "id": "ver.perf.2sg",
+   "verbId": "ver",
+   "category": "ind.perf",
+   "person": "2sg",
+   "answers": [
+    "has visto"
+   ]
+  },
+  {
+   "id": "ver.perf.3sg",
+   "verbId": "ver",
+   "category": "ind.perf",
+   "person": "3sg",
+   "answers": [
+    "ha visto"
+   ]
+  },
+  {
+   "id": "ver.perf.1pl",
+   "verbId": "ver",
+   "category": "ind.perf",
+   "person": "1pl",
+   "answers": [
+    "hemos visto"
+   ]
+  },
+  {
+   "id": "ver.perf.2pl",
+   "verbId": "ver",
+   "category": "ind.perf",
+   "person": "2pl",
+   "answers": [
+    "habéis visto"
+   ]
+  },
+  {
+   "id": "ver.perf.3pl",
+   "verbId": "ver",
+   "category": "ind.perf",
+   "person": "3pl",
+   "answers": [
+    "han visto"
+   ]
+  },
+  {
+   "id": "conocer.perf.1sg",
+   "verbId": "conocer",
+   "category": "ind.perf",
+   "person": "1sg",
+   "answers": [
+    "he conocido"
+   ]
+  },
+  {
+   "id": "conocer.perf.2sg",
+   "verbId": "conocer",
+   "category": "ind.perf",
+   "person": "2sg",
+   "answers": [
+    "has conocido"
+   ]
+  },
+  {
+   "id": "conocer.perf.3sg",
+   "verbId": "conocer",
+   "category": "ind.perf",
+   "person": "3sg",
+   "answers": [
+    "ha conocido"
+   ]
+  },
+  {
+   "id": "conocer.perf.1pl",
+   "verbId": "conocer",
+   "category": "ind.perf",
+   "person": "1pl",
+   "answers": [
+    "hemos conocido"
+   ]
+  },
+  {
+   "id": "conocer.perf.2pl",
+   "verbId": "conocer",
+   "category": "ind.perf",
+   "person": "2pl",
+   "answers": [
+    "habéis conocido"
+   ]
+  },
+  {
+   "id": "conocer.perf.3pl",
+   "verbId": "conocer",
+   "category": "ind.perf",
+   "person": "3pl",
+   "answers": [
+    "han conocido"
+   ]
+  },
+  {
+   "id": "empezar.perf.1sg",
+   "verbId": "empezar",
+   "category": "ind.perf",
+   "person": "1sg",
+   "answers": [
+    "he empezado"
+   ]
+  },
+  {
+   "id": "empezar.perf.2sg",
+   "verbId": "empezar",
+   "category": "ind.perf",
+   "person": "2sg",
+   "answers": [
+    "has empezado"
+   ]
+  },
+  {
+   "id": "empezar.perf.3sg",
+   "verbId": "empezar",
+   "category": "ind.perf",
+   "person": "3sg",
+   "answers": [
+    "ha empezado"
+   ]
+  },
+  {
+   "id": "empezar.perf.1pl",
+   "verbId": "empezar",
+   "category": "ind.perf",
+   "person": "1pl",
+   "answers": [
+    "hemos empezado"
+   ]
+  },
+  {
+   "id": "empezar.perf.2pl",
+   "verbId": "empezar",
+   "category": "ind.perf",
+   "person": "2pl",
+   "answers": [
+    "habéis empezado"
+   ]
+  },
+  {
+   "id": "empezar.perf.3pl",
+   "verbId": "empezar",
+   "category": "ind.perf",
+   "person": "3pl",
+   "answers": [
+    "han empezado"
+   ]
+  },
+  {
+   "id": "llegar.perf.1sg",
+   "verbId": "llegar",
+   "category": "ind.perf",
+   "person": "1sg",
+   "answers": [
+    "he llegado"
+   ]
+  },
+  {
+   "id": "llegar.perf.2sg",
+   "verbId": "llegar",
+   "category": "ind.perf",
+   "person": "2sg",
+   "answers": [
+    "has llegado"
+   ]
+  },
+  {
+   "id": "llegar.perf.3sg",
+   "verbId": "llegar",
+   "category": "ind.perf",
+   "person": "3sg",
+   "answers": [
+    "ha llegado"
+   ]
+  },
+  {
+   "id": "llegar.perf.1pl",
+   "verbId": "llegar",
+   "category": "ind.perf",
+   "person": "1pl",
+   "answers": [
+    "hemos llegado"
+   ]
+  },
+  {
+   "id": "llegar.perf.2pl",
+   "verbId": "llegar",
+   "category": "ind.perf",
+   "person": "2pl",
+   "answers": [
+    "habéis llegado"
+   ]
+  },
+  {
+   "id": "llegar.perf.3pl",
+   "verbId": "llegar",
+   "category": "ind.perf",
+   "person": "3pl",
+   "answers": [
+    "han llegado"
+   ]
+  },
+  {
+   "id": "buscar.perf.1sg",
+   "verbId": "buscar",
+   "category": "ind.perf",
+   "person": "1sg",
+   "answers": [
+    "he buscado"
+   ]
+  },
+  {
+   "id": "buscar.perf.2sg",
+   "verbId": "buscar",
+   "category": "ind.perf",
+   "person": "2sg",
+   "answers": [
+    "has buscado"
+   ]
+  },
+  {
+   "id": "buscar.perf.3sg",
+   "verbId": "buscar",
+   "category": "ind.perf",
+   "person": "3sg",
+   "answers": [
+    "ha buscado"
+   ]
+  },
+  {
+   "id": "buscar.perf.1pl",
+   "verbId": "buscar",
+   "category": "ind.perf",
+   "person": "1pl",
+   "answers": [
+    "hemos buscado"
+   ]
+  },
+  {
+   "id": "buscar.perf.2pl",
+   "verbId": "buscar",
+   "category": "ind.perf",
+   "person": "2pl",
+   "answers": [
+    "habéis buscado"
+   ]
+  },
+  {
+   "id": "buscar.perf.3pl",
+   "verbId": "buscar",
+   "category": "ind.perf",
+   "person": "3pl",
+   "answers": [
+    "han buscado"
+   ]
+  }
+ ],
+ "exercises": [],
+ "builds": [
+  {
+   "formId": "poder.perf.1sg",
+   "answer": "he podido",
+   "rulePl": "Połącz he (forma haber) z nieodmiennym imiesłowem podido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "he "
+    },
+    {
+     "op": "keep",
+     "text": "pod"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "poder.perf.2sg",
+   "answer": "has podido",
+   "rulePl": "Połącz has (forma haber) z nieodmiennym imiesłowem podido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "has "
+    },
+    {
+     "op": "keep",
+     "text": "pod"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "poder.perf.3sg",
+   "answer": "ha podido",
+   "rulePl": "Połącz ha (forma haber) z nieodmiennym imiesłowem podido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "ha "
+    },
+    {
+     "op": "keep",
+     "text": "pod"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "poder.perf.1pl",
+   "answer": "hemos podido",
+   "rulePl": "Połącz hemos (forma haber) z nieodmiennym imiesłowem podido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "hemos "
+    },
+    {
+     "op": "keep",
+     "text": "pod"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "poder.perf.2pl",
+   "answer": "habéis podido",
+   "rulePl": "Połącz habéis (forma haber) z nieodmiennym imiesłowem podido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "habéis "
+    },
+    {
+     "op": "keep",
+     "text": "pod"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "poder.perf.3pl",
+   "answer": "han podido",
+   "rulePl": "Połącz han (forma haber) z nieodmiennym imiesłowem podido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "han "
+    },
+    {
+     "op": "keep",
+     "text": "pod"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "querer.perf.1sg",
+   "answer": "he querido",
+   "rulePl": "Połącz he (forma haber) z nieodmiennym imiesłowem querido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "he "
+    },
+    {
+     "op": "keep",
+     "text": "quer"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "querer.perf.2sg",
+   "answer": "has querido",
+   "rulePl": "Połącz has (forma haber) z nieodmiennym imiesłowem querido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "has "
+    },
+    {
+     "op": "keep",
+     "text": "quer"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "querer.perf.3sg",
+   "answer": "ha querido",
+   "rulePl": "Połącz ha (forma haber) z nieodmiennym imiesłowem querido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "ha "
+    },
+    {
+     "op": "keep",
+     "text": "quer"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "querer.perf.1pl",
+   "answer": "hemos querido",
+   "rulePl": "Połącz hemos (forma haber) z nieodmiennym imiesłowem querido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "hemos "
+    },
+    {
+     "op": "keep",
+     "text": "quer"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "querer.perf.2pl",
+   "answer": "habéis querido",
+   "rulePl": "Połącz habéis (forma haber) z nieodmiennym imiesłowem querido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "habéis "
+    },
+    {
+     "op": "keep",
+     "text": "quer"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "querer.perf.3pl",
+   "answer": "han querido",
+   "rulePl": "Połącz han (forma haber) z nieodmiennym imiesłowem querido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "han "
+    },
+    {
+     "op": "keep",
+     "text": "quer"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "saber.perf.1sg",
+   "answer": "he sabido",
+   "rulePl": "Połącz he (forma haber) z nieodmiennym imiesłowem sabido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "he "
+    },
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "saber.perf.2sg",
+   "answer": "has sabido",
+   "rulePl": "Połącz has (forma haber) z nieodmiennym imiesłowem sabido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "has "
+    },
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "saber.perf.3sg",
+   "answer": "ha sabido",
+   "rulePl": "Połącz ha (forma haber) z nieodmiennym imiesłowem sabido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "ha "
+    },
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "saber.perf.1pl",
+   "answer": "hemos sabido",
+   "rulePl": "Połącz hemos (forma haber) z nieodmiennym imiesłowem sabido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "hemos "
+    },
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "saber.perf.2pl",
+   "answer": "habéis sabido",
+   "rulePl": "Połącz habéis (forma haber) z nieodmiennym imiesłowem sabido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "habéis "
+    },
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "saber.perf.3pl",
+   "answer": "han sabido",
+   "rulePl": "Połącz han (forma haber) z nieodmiennym imiesłowem sabido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "han "
+    },
+    {
+     "op": "keep",
+     "text": "sab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "venir.perf.1sg",
+   "answer": "he venido",
+   "rulePl": "Połącz he (forma haber) z nieodmiennym imiesłowem venido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "he "
+    },
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "venir.perf.2sg",
+   "answer": "has venido",
+   "rulePl": "Połącz has (forma haber) z nieodmiennym imiesłowem venido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "has "
+    },
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "venir.perf.3sg",
+   "answer": "ha venido",
+   "rulePl": "Połącz ha (forma haber) z nieodmiennym imiesłowem venido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "ha "
+    },
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "venir.perf.1pl",
+   "answer": "hemos venido",
+   "rulePl": "Połącz hemos (forma haber) z nieodmiennym imiesłowem venido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "hemos "
+    },
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "venir.perf.2pl",
+   "answer": "habéis venido",
+   "rulePl": "Połącz habéis (forma haber) z nieodmiennym imiesłowem venido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "habéis "
+    },
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "venir.perf.3pl",
+   "answer": "han venido",
+   "rulePl": "Połącz han (forma haber) z nieodmiennym imiesłowem venido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "han "
+    },
+    {
+     "op": "keep",
+     "text": "ven"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "dar.perf.1sg",
+   "answer": "he dado",
+   "rulePl": "Połącz he (forma haber) z nieodmiennym imiesłowem dado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "he "
+    },
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "dar.perf.2sg",
+   "answer": "has dado",
+   "rulePl": "Połącz has (forma haber) z nieodmiennym imiesłowem dado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "has "
+    },
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "dar.perf.3sg",
+   "answer": "ha dado",
+   "rulePl": "Połącz ha (forma haber) z nieodmiennym imiesłowem dado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "ha "
+    },
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "dar.perf.1pl",
+   "answer": "hemos dado",
+   "rulePl": "Połącz hemos (forma haber) z nieodmiennym imiesłowem dado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "hemos "
+    },
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "dar.perf.2pl",
+   "answer": "habéis dado",
+   "rulePl": "Połącz habéis (forma haber) z nieodmiennym imiesłowem dado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "habéis "
+    },
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "dar.perf.3pl",
+   "answer": "han dado",
+   "rulePl": "Połącz han (forma haber) z nieodmiennym imiesłowem dado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "han "
+    },
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "ver.perf.1sg",
+   "answer": "he visto",
+   "rulePl": "Połącz he (forma haber) z nieodmiennym imiesłowem visto. Ten imiesłów jest nieregularny.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "he "
+    },
+    {
+     "op": "replace",
+     "from": "ver",
+     "to": "visto"
+    }
+   ]
+  },
+  {
+   "formId": "ver.perf.2sg",
+   "answer": "has visto",
+   "rulePl": "Połącz has (forma haber) z nieodmiennym imiesłowem visto. Ten imiesłów jest nieregularny.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "has "
+    },
+    {
+     "op": "replace",
+     "from": "ver",
+     "to": "visto"
+    }
+   ]
+  },
+  {
+   "formId": "ver.perf.3sg",
+   "answer": "ha visto",
+   "rulePl": "Połącz ha (forma haber) z nieodmiennym imiesłowem visto. Ten imiesłów jest nieregularny.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "ha "
+    },
+    {
+     "op": "replace",
+     "from": "ver",
+     "to": "visto"
+    }
+   ]
+  },
+  {
+   "formId": "ver.perf.1pl",
+   "answer": "hemos visto",
+   "rulePl": "Połącz hemos (forma haber) z nieodmiennym imiesłowem visto. Ten imiesłów jest nieregularny.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "hemos "
+    },
+    {
+     "op": "replace",
+     "from": "ver",
+     "to": "visto"
+    }
+   ]
+  },
+  {
+   "formId": "ver.perf.2pl",
+   "answer": "habéis visto",
+   "rulePl": "Połącz habéis (forma haber) z nieodmiennym imiesłowem visto. Ten imiesłów jest nieregularny.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "habéis "
+    },
+    {
+     "op": "replace",
+     "from": "ver",
+     "to": "visto"
+    }
+   ]
+  },
+  {
+   "formId": "ver.perf.3pl",
+   "answer": "han visto",
+   "rulePl": "Połącz han (forma haber) z nieodmiennym imiesłowem visto. Ten imiesłów jest nieregularny.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "han "
+    },
+    {
+     "op": "replace",
+     "from": "ver",
+     "to": "visto"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.perf.1sg",
+   "answer": "he conocido",
+   "rulePl": "Połącz he (forma haber) z nieodmiennym imiesłowem conocido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "he "
+    },
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.perf.2sg",
+   "answer": "has conocido",
+   "rulePl": "Połącz has (forma haber) z nieodmiennym imiesłowem conocido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "has "
+    },
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.perf.3sg",
+   "answer": "ha conocido",
+   "rulePl": "Połącz ha (forma haber) z nieodmiennym imiesłowem conocido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "ha "
+    },
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.perf.1pl",
+   "answer": "hemos conocido",
+   "rulePl": "Połącz hemos (forma haber) z nieodmiennym imiesłowem conocido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "hemos "
+    },
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.perf.2pl",
+   "answer": "habéis conocido",
+   "rulePl": "Połącz habéis (forma haber) z nieodmiennym imiesłowem conocido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "habéis "
+    },
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "conocer.perf.3pl",
+   "answer": "han conocido",
+   "rulePl": "Połącz han (forma haber) z nieodmiennym imiesłowem conocido.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "han "
+    },
+    {
+     "op": "keep",
+     "text": "conoc"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "ido"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.perf.1sg",
+   "answer": "he empezado",
+   "rulePl": "Połącz he (forma haber) z nieodmiennym imiesłowem empezado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "he "
+    },
+    {
+     "op": "keep",
+     "text": "empez"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.perf.2sg",
+   "answer": "has empezado",
+   "rulePl": "Połącz has (forma haber) z nieodmiennym imiesłowem empezado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "has "
+    },
+    {
+     "op": "keep",
+     "text": "empez"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.perf.3sg",
+   "answer": "ha empezado",
+   "rulePl": "Połącz ha (forma haber) z nieodmiennym imiesłowem empezado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "ha "
+    },
+    {
+     "op": "keep",
+     "text": "empez"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.perf.1pl",
+   "answer": "hemos empezado",
+   "rulePl": "Połącz hemos (forma haber) z nieodmiennym imiesłowem empezado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "hemos "
+    },
+    {
+     "op": "keep",
+     "text": "empez"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.perf.2pl",
+   "answer": "habéis empezado",
+   "rulePl": "Połącz habéis (forma haber) z nieodmiennym imiesłowem empezado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "habéis "
+    },
+    {
+     "op": "keep",
+     "text": "empez"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "empezar.perf.3pl",
+   "answer": "han empezado",
+   "rulePl": "Połącz han (forma haber) z nieodmiennym imiesłowem empezado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "han "
+    },
+    {
+     "op": "keep",
+     "text": "empez"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.perf.1sg",
+   "answer": "he llegado",
+   "rulePl": "Połącz he (forma haber) z nieodmiennym imiesłowem llegado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "he "
+    },
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.perf.2sg",
+   "answer": "has llegado",
+   "rulePl": "Połącz has (forma haber) z nieodmiennym imiesłowem llegado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "has "
+    },
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.perf.3sg",
+   "answer": "ha llegado",
+   "rulePl": "Połącz ha (forma haber) z nieodmiennym imiesłowem llegado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "ha "
+    },
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.perf.1pl",
+   "answer": "hemos llegado",
+   "rulePl": "Połącz hemos (forma haber) z nieodmiennym imiesłowem llegado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "hemos "
+    },
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.perf.2pl",
+   "answer": "habéis llegado",
+   "rulePl": "Połącz habéis (forma haber) z nieodmiennym imiesłowem llegado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "habéis "
+    },
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.perf.3pl",
+   "answer": "han llegado",
+   "rulePl": "Połącz han (forma haber) z nieodmiennym imiesłowem llegado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "han "
+    },
+    {
+     "op": "keep",
+     "text": "lleg"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.perf.1sg",
+   "answer": "he buscado",
+   "rulePl": "Połącz he (forma haber) z nieodmiennym imiesłowem buscado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "he "
+    },
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.perf.2sg",
+   "answer": "has buscado",
+   "rulePl": "Połącz has (forma haber) z nieodmiennym imiesłowem buscado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "has "
+    },
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.perf.3sg",
+   "answer": "ha buscado",
+   "rulePl": "Połącz ha (forma haber) z nieodmiennym imiesłowem buscado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "ha "
+    },
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.perf.1pl",
+   "answer": "hemos buscado",
+   "rulePl": "Połącz hemos (forma haber) z nieodmiennym imiesłowem buscado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "hemos "
+    },
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.perf.2pl",
+   "answer": "habéis buscado",
+   "rulePl": "Połącz habéis (forma haber) z nieodmiennym imiesłowem buscado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "habéis "
+    },
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  },
+  {
+   "formId": "buscar.perf.3pl",
+   "answer": "han buscado",
+   "rulePl": "Połącz han (forma haber) z nieodmiennym imiesłowem buscado.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "han "
+    },
+    {
+     "op": "keep",
+     "text": "busc"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ado"
+    }
+   ]
+  }
+ ],
+ "notApplicable": []
+}

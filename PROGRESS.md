@@ -46,6 +46,28 @@ Wykonane testy:
 
 Niewykonane: import na telefonie właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
+Prompty R02–R10, 2026-12-22 ([decyzje](DECISIONS.md) 126–128):
+
+| Prompt | Wynik |
+|---|---|
+| R02 | Zasady źródeł były w rozdziale F. Doszedł rejestr z licencją, wersją i dozwolonymi operacjami oraz przypadki w H |
+| R03 | Kontrola plików, manifest szkicu, zliczanie i ranking na danych próbnych. Prawdziwych korpusów nie pobrano |
+| R04 | Silnik był gotowy. Doszło 10 czasowników i polecenie `compare` |
+| R05 | Notki „O czasie” dla presente, imperfecto i perfecto w paczkach `czasowniki-25-*` |
+| R06 | `content/granada-01.json`: 8 zdań dla 4 form. Zależą od czterech paczek `czasowniki-25-*` |
+| R07 | Audyt `spanish-checker`: 240 form, notki i zdania bez błędów. Dwie reguły pisowni (*busqué*, *llegué*) były zbyt ogólne; po poprawce druga kontrola bez błędów |
+| R08 | 35 ze 100 rodzin. Partia 2 w `content/czasowniki-26-35-*.json`: 240 form, 238 objaśnień, bez rang |
+| R09 | Niewykonane: brak przyjętego progu 100, rankingu i kopii prywatnej (etap 12) |
+| R10 | Polecenia `plan`, `draft` i `status`. Żadne nie zatwierdza ani nie publikuje |
+
+Wykonane testy:
+- 198 testów narzędzia, 187 lokalnych testów aplikacji i lint, bez błędów.
+- Porównanie 46 czasowników z zapisanym Wikisłownikiem: 2395 z 2398 pozycji jednakowych, trzy różnice przyjęte wcześniej. Siedem nowych czasowników (*poder, querer, saber, venir, dar, ver, llegar*) nie ma zapisanych plików; ich presente, imperfecto, indefinido i imiesłów sprawdził na stronach Wikisłownika `spanish-checker`.
+- Emulator (API 37), 223 testy w trzech przebiegach, bo pierwszy nie był czysty: 218 przeszło, 1 pominięty (głos es-ES), 4 z błędem. Trzy błędy dała aplikacja pozostawiona po ręcznym imporcie, czwarty to przekroczony czas zamykania ekranu. Po usunięciu aplikacji powtórzono obie klasy z błędami: 60 z 61 testów przeszło. Ostatni, `allTensesOpenFromTheBookAndReturnToIt`, był znany jako niestabilny; po poprawce czekania przeszedł trzy razy z rzędu. Jednego czystego przebiegu całości po poprawce nie było.
+- Test importu wczytuje po kolei osiem paczek czasowników i zdania: 35 haseł, 834 formy, 784 objaśnienia, 4 notki i 8 zdań, bez konfliktów, a wcześniejsza ocena zostaje.
+
+Niewykonane: ręczny import partii 2 na ekranie, import na telefonie właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
+
 ## Zmiany W1–W6
 
 2026-12-21 właściciel zatwierdził zmiany wymagań W1–W6 po porównaniu wzorców Z01–Z05 ze zrzutami i nagraniem ([mapa](docs/04-Inspiracja-wyglad.md), [decyzje](DECISIONS.md) 52–60). W1, W3, W4 i zwijane sekcje z W2 są już w kodzie.

@@ -3,7 +3,7 @@
  "packId": "czasowniki-25-presente",
  "titlePl": "25 czasowników – presente",
  "locale": "es-ES",
- "source": "Formy i objaśnienia z własnego silnika odmiany, porównane z angielskim Wikisłownikiem. Znaczenia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-22.",
+ "source": "Formy i objaśnienia z własnego silnika odmiany, porównane z angielskim Wikisłownikiem. Znaczenia i notka napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-22.",
  "verbs": [
   {
    "id": "conseguir",
@@ -1515,7 +1515,7 @@
   {
    "formId": "conseguir.pres.1sg",
    "answer": "consigo",
-   "rulePl": "W tym czasie conseguir zmienia e na i w formach yo, tú, él i ellos. Przed o piszemy g zamiast gu. Odrzuć -ir, do consig- dodaj -o.",
+   "rulePl": "W tym czasie conseguir zmienia e na i w formach yo, tú, él i ellos. Przed o piszemy tu g zamiast gu. Wymowa się nie zmienia. Odrzuć -ir, do consig- dodaj -o.",
    "blocks": [
     {
      "op": "keep",
@@ -4333,5 +4333,36 @@
    ]
   }
  ],
- "notApplicable": []
+ "notApplicable": [],
+ "notes": [
+  {
+   "category": "ind.pres",
+   "meaningPl": "Presente opisuje to, co dzieje się teraz, co regularnie się powtarza albo jest stale prawdziwe. Może też mówić o zaplanowanej, bliskiej przyszłości.",
+   "cuesPl": "Określenia ahora, todos los días, normalmente, los lunes często towarzyszą presente, ale same nie wybierają czasu.",
+   "pitfallPl": "Polskie „zrobię” wygląda jak czas teraźniejszy, ale mówi o przyszłości. Po hiszpańsku hago to „robię”, a „zrobię” to zwykle voy a hacer albo haré.",
+   "contrastPl": "Trabajo en casa to zwyczaj albo stan. Estoy trabajando podkreśla czynność, która właśnie trwa.",
+   "examples": [
+    {
+     "es": "Trabajo en casa los viernes.",
+     "pl": "W piątki pracuję w domu.",
+     "whyPl": "Stały zwyczaj, powtarzany co tydzień."
+    },
+    {
+     "es": "Vivimos en Sevilla desde hace dos años.",
+     "pl": "Mieszkamy w Sewilli od dwóch lat.",
+     "whyPl": "Sytuacja zaczęła się wcześniej i trwa do dziś."
+    },
+    {
+     "es": "¿Qué haces? Leo el periódico.",
+     "pl": "Co robisz? Czytam gazetę.",
+     "whyPl": "Czynność w chwili rozmowy."
+    },
+    {
+     "es": "Mañana salimos a las ocho.",
+     "pl": "Jutro wychodzimy o ósmej.",
+     "whyPl": "Zaplanowana, bliska przyszłość."
+    }
+   ]
+  }
+ ]
 }

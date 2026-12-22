@@ -3,7 +3,7 @@
  "packId": "czasowniki-25-perfecto",
  "titlePl": "25 czasowników – perfecto",
  "locale": "es-ES",
- "source": "Formy i objaśnienia z własnego silnika odmiany, porównane z angielskim Wikisłownikiem. Znaczenia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-22.",
+ "source": "Formy i objaśnienia z własnego silnika odmiany, porównane z angielskim Wikisłownikiem. Znaczenia i notka napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-22.",
  "verbs": [
   {
    "id": "conseguir",
@@ -4621,6 +4621,37 @@
    "category": "ind.perf",
    "person": "3pl",
    "reasonPl": "Haber jako czasownik posiłkowy nie tworzy tej formy."
+  }
+ ],
+ "notes": [
+  {
+   "category": "ind.perf",
+   "meaningPl": "Pretérito perfecto compuesto łączy przeszłość z teraźniejszością: zdarzenie należy do okresu, który jeszcze trwa, albo jego skutek jest ważny teraz.",
+   "cuesPl": "Określenia hoy, esta semana, todavía no, alguna vez często towarzyszą perfecto, ale same nie wybierają czasu.",
+   "pitfallPl": "Nie rozdzielaj haber i imiesłowu: ya lo he visto, nie he ya visto. Imiesłów po haber się nie odmienia: ella ha vuelto.",
+   "contrastPl": "W większości Hiszpanii powiesz hoy he comido pronto, ale ayer comí pronto. Dzisiejszy dzień jeszcze trwa, wczorajszy jest zamknięty.",
+   "examples": [
+    {
+     "es": "Hoy he desayunado en casa.",
+     "pl": "Dziś jadłem śniadanie w domu.",
+     "whyPl": "Dzisiejszy dzień jeszcze trwa."
+    },
+    {
+     "es": "¿Has estado alguna vez en Granada?",
+     "pl": "Byłeś kiedyś w Granadzie?",
+     "whyPl": "Pytanie o doświadczenie z całego życia do teraz."
+    },
+    {
+     "es": "Todavía no hemos comprado las entradas.",
+     "pl": "Jeszcze nie kupiliśmy biletów.",
+     "whyPl": "Brak biletów jest ważny teraz."
+    },
+    {
+     "es": "He perdido las llaves y no puedo entrar.",
+     "pl": "Zgubiłem klucze i nie mogę wejść.",
+     "whyPl": "Skutek trwa: nadal stoję przed drzwiami."
+    }
+   ]
   }
  ]
 }

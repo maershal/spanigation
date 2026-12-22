@@ -127,7 +127,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] W6: tabela wyłączeń z ćwiczeń, migracja 2 → 3 i dobór nowych rund (11a, decyzje 113–115).
 - [ ] W6: przełączniki „W ćwiczeniach”, liczba x/y, „Włącz wszystkie formy” i filtry listy (11b).
 - [ ] 11b: gdy pula jest pusta przez wyłączenia, „Dzisiaj” ma wskazać je jako powód i prowadzić do ich listy (C „Wyłączenie z ćwiczeń”).
-- [ ] 11a: test `allTensesOpenFromTheBookAndReturnToIt` ma czekać na rozwinięcie wiersza, zamiast sprawdzać je od razu po stuknięciu.
+- [x] 11a: test `allTensesOpenFromTheBookAndReturnToIt` ma czekać na rozwinięcie wiersza, zamiast sprawdzać je od razu po stuknięciu.
 - [ ] Kopia prywatna (etap 12) musi obejmować tabelę `practice_exclusions` (G03). Bez niej przywrócenie włączyłoby z powrotem wszystkie formy.
 
 ## Odłożone do osobnej decyzji
@@ -145,9 +145,13 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Przygotowanie treści (po R01)
 - [x] CF-1: silnik odmiany i zestaw 25 czasowników w `tools/content-factory/`.
 - [ ] Właściciel: przejrzeć i zatwierdzić paczki `content/czasowniki-25-*.json`, najlepiej po jednym czasie (decyzja 124).
-- [ ] Notki „O czasie” dla presente, imperfecto i perfecto. Teraz ma ją tylko indefinido.
+- [x] Notki „O czasie” dla presente, imperfecto i perfecto: są w paczkach `czasowniki-25-*` (2026-12-22).
+- [ ] Właściciel: przejrzeć i zatwierdzić `content/czasowniki-26-35-*.json`, a po czterech paczkach `czasowniki-25-*` także `content/granada-01.json`. Zdania poczekają w bibliotece na quizy.
+- [ ] Decyzja właściciela: pobranie korpusów COR92 i ParlaMint-ES oraz instalacja Stanza. Bez tego nie ma rankingu, a więc i progu 100.
+- [ ] Do progu 100 brakuje 65 rodzin czasowników.
 - [ ] Wybór czasów do rundy (zestawy). Bez niego nowe karty mieszają wszystkie zatwierdzone czasy.
-- [ ] CF-2: polecenie `compare` z zapisem pochodzenia źródeł. W CF-1 porównanie zrobił skrypt lokalny w `private-data/`.
+- [x] CF-2: polecenie `compare` i rejestr źródeł (2026-12-22).
+- [ ] CF-2: zapisać wersje Wikidata i Verbecc, jeśli mają wejść do porównania.
 - [ ] Decyzja właściciela: repozytorium na GitHubie jest publiczne, a rozdział A specyfikacji zakłada prywatne.
 - [x] Próba SpanishDict na 25 czasownikach (decyzja 119): z 2400 porównanych pozycji 2353 jednakowe z Wikisłownikiem lub regułą. 43 z 47 różnic to rzadkie *escripto* w Wikisłowniku.
 - [x] CF-1: rozstrzygnąć *vamos* / *vayamos* w rozkazie *ir* i zapis gerundio z zaimkiem (*levantándose*), decyzja 123.

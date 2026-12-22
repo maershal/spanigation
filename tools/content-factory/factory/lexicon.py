@@ -16,8 +16,11 @@ class Verb:
     pl: str = ""
     change: tuple[str, str] | None = None  # stem vowel, e.g. ("e", "ie")
     yo: str | None = None  # stem of yo in presente; also used in presente de subjuntivo
+    subj: str | None = None  # stem of presente de subjuntivo when yo does not give it: sep-
+    impf: str | None = None  # stem of imperfecto: ve-
     glide: bool = False  # y before the ending: oye, construye
     pret: str | None = None  # strong stem: tuv-, dij-
+    er_pret: bool = False  # an -ar verb with the endings of -er: di, diste
     fut: str | None = None  # tendr-, har-
     part: tuple[str, ...] = ()
     imp_tu: str | None = None  # short command: ten, haz, di
@@ -96,20 +99,36 @@ CORE = (
     Verb("volver", "wracać", change=("o", "ue"), part=("vuelto",)),
 )
 
+# Common verbs added after the reference set. They have no rank: no corpus has been counted yet.
+SECOND = (
+    Verb("poder", "móc", change=("o", "ue"), pret="pud", fut="podr", full={"nf.ger": "pudiendo"}),
+    Verb("querer", "chcieć, kochać", change=("e", "ie"), pret="quis", fut="querr"),
+    Verb("saber", "wiedzieć, umieć", pret="sup", fut="sabr", subj="sep", full={"ind.pres.1sg": "sé"}),
+    Verb("venir", "przychodzić, przyjeżdżać (do mówiącego)", change=("e", "ie"), yo="veng", pret="vin",
+         fut="vendr", imp_tu="ven"),
+    Verb("dar", "dawać", er_pret=True, full={
+        "ind.pres.1sg": "doy",
+        "subj.pres": "dé des dé demos deis den",
+    }),
+    Verb("ver", "widzieć, oglądać", yo="ve", impf="ve", part=("visto",)),
+    Verb("conocer", "znać, poznawać", yo="conozc"),
+    Verb("empezar", "zaczynać", change=("e", "ie")),
+    Verb("llegar", "docierać, przyjeżdżać"),
+    Verb("buscar", "szukać"),
+)
+
 _ONLY_THIRD = "Czasownik zjawiska pogody: używa się go w trzeciej osobie."
 _SOLER = "Soler nie ma tej formy w normalnym użyciu."
 
 # Verbs that only test the rules. They have no meanings and are never exported.
 PROBES = (
-    Verb("buscar"), Verb("pagar"), Verb("averiguar"),
-    Verb("empezar", change=("e", "ie")),
+    Verb("pagar"), Verb("averiguar"),
     Verb("jugar", change=("u", "ue")),
     Verb("enviar", change=("i", "í")),
     Verb("continuar", change=("u", "ú")),
     Verb("reunir", change=("u", "ú")),
     Verb("prohibir", change=("i", "í")),
     Verb("construir", glide=True),
-    Verb("conocer", yo="conozc"),
     Verb("caber", yo="quep", pret="cup", fut="cabr"),
     Verb("agredir"), Verb("abolir"),
     Verb("sentir", change=("e", "ie")),
@@ -124,4 +143,4 @@ PROBES = (
     Verb("freír", change=("e", "i"), part=("frito", "freído")),
 )
 
-VERBS = {verb.lemma: verb for verb in CORE + PROBES}
+VERBS = {verb.lemma: verb for verb in CORE + SECOND + PROBES}

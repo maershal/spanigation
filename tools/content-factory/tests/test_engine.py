@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from factory.engine import CATEGORIES, FIVE, SIX, conjugate, is_regular, result_of, source_of
-from factory.lexicon import CORE, PROBES, VERBS
+from factory.lexicon import CORE, PROBES, SECOND, VERBS
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -75,6 +75,26 @@ caber ind.pres: quepo cabes cabe cabemos cabéis caben
 agredir ind.pret: agredí agrediste agredió agredimos agredisteis agredieron
 abolir ind.pres: abolo aboles abole abolimos abolís abolen
 sentir subj.pres: sienta sientas sienta sintamos sintáis sientan
+poder ind.pres: puedo puedes puede podemos podéis pueden
+poder ind.pret: pude pudiste pudo pudimos pudisteis pudieron
+querer ind.pres: quiero quieres quiere queremos queréis quieren
+querer ind.pret: quise quisiste quiso quisimos quisisteis quisieron
+querer ind.fut: querré querrás querrá querremos querréis querrán
+saber ind.pres: sé sabes sabe sabemos sabéis saben
+saber ind.pret: supe supiste supo supimos supisteis supieron
+saber subj.pres: sepa sepas sepa sepamos sepáis sepan
+venir ind.pres: vengo vienes viene venimos venís vienen
+venir ind.pret: vine viniste vino vinimos vinisteis vinieron
+dar ind.pres: doy das da damos dais dan
+dar ind.pret: di diste dio dimos disteis dieron
+dar ind.impf: daba dabas daba dábamos dabais daban
+ver ind.pres: veo ves ve vemos veis ven
+ver ind.pret: vi viste vio vimos visteis vieron
+ver ind.impf: veía veías veía veíamos veíais veían
+ver subj.pres: vea veas vea veamos veáis vean
+conocer ind.pres: conozco conoces conoce conocemos conocéis conocen
+empezar ind.pret: empecé empezaste empezó empezamos empezasteis empezaron
+llegar ind.pret: llegué llegaste llegó llegamos llegasteis llegaron
 conseguir subj.pres: consiga consigas consiga consigamos consigáis consigan
 """.strip().splitlines()
 
@@ -112,6 +132,8 @@ def test_commands(row):
     ("decir", "subj.impf", "3pl", ["dijeran", "dijesen"]),
     ("hablar", "subj.plup", "1sg", ["hubiera hablado", "hubiese hablado"]),
     ("volver", "ind.perf", "2pl", ["habéis vuelto"]),
+    ("ver", "ind.perf", "3sg", ["ha visto"]),
+    ("dar", "subj.impf", "1pl", ["diéramos", "diésemos"]),
     ("levantarse", "ind.pres", "2pl", ["os levantáis"]),
     ("levantarse", "imp.neg", "2pl", ["no os levantéis"]),
     ("levantarse", "subj.perf", "1pl", ["nos hayamos levantado"]),
@@ -130,7 +152,7 @@ def test_known_cells(lemma, category, person, answers):
 
 @pytest.mark.parametrize("lemma, gerund, participles", [
     ("levantarse", "levantándose", ["levantado"]), ("ponerse", "poniéndose", ["puesto"]),
-    ("dormir", "durmiendo", ["dormido"]), ("decir", "diciendo", ["dicho"]), ("ir", "yendo", ["ido"]),
+    ("dormir", "durmiendo", ["dormido"]), ("decir", "diciendo", ["dicho"]), ("ir", "yendo", ["ido"]), ("poder", "pudiendo", ["podido"]), ("venir", "viniendo", ["venido"]),
     ("oír", "oyendo", ["oído"]), ("leer", "leyendo", ["leído"]), ("construir", "construyendo", ["construido"]),
     ("conseguir", "consiguiendo", ["conseguido"]), ("freír", "friendo", ["frito", "freído"]),
 ])
@@ -140,7 +162,7 @@ def test_non_finite(lemma, gerund, participles):
     assert forms["nf.part", "none"] == participles
 
 
-@pytest.mark.parametrize("verb", CORE + PROBES, ids=lambda v: v.lemma)
+@pytest.mark.parametrize("verb", CORE + SECOND + PROBES, ids=lambda v: v.lemma)
 def test_every_verb_is_complete_and_rebuildable(verb):
     forms, gaps = conjugate(verb.lemma)
     cells = [(f.category, f.person) for f in forms] + list(gaps)
@@ -172,7 +194,7 @@ def test_rules_state_where_the_change_applies():
 
 
 def test_a_tense_is_called_regular_only_as_a_whole():
-    for verb in CORE + PROBES:
+    for verb in CORE + SECOND + PROBES:
         for category in ("ind.pres", "ind.pret", "ind.impf", "subj.pres"):
             answers = [a for f in conjugate(verb.lemma)[0] if f.category == category for a in f.answers]
             claims = ["Odmiana regularna w tym czasie." in a.rule for a in answers]
@@ -186,4 +208,4 @@ def test_unknown_verb_is_refused():
 
 
 def test_reference_set_has_the_agreed_verbs():
-    assert len(CORE) == 25 and len(VERBS) == len(CORE) + len(PROBES)
+    assert len(CORE) == 25 and len(VERBS) == len(CORE) + len(SECOND) + len(PROBES)

@@ -1249,7 +1249,7 @@ class PracticeFlowTest {
         waitFor(ALL_TENSES)
         val other = if (asked.item.id == "conseguir.pret.3pl") "conseguiste" else "consiguieron"
         tapRow(other)
-        assertRows(other to true)
+        compose.waitUntilExactlyOneExists(hasText(other) and hasStateDescription("rozwinięta"), TIMEOUT)
         settle()
         val before = question()
         val stored = db.dump()

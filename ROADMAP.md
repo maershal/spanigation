@@ -29,14 +29,17 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 
 ## Przygotowanie treści
 
-Osobny tor, niezależny od ekranów. Zasady: [decyzje](DECISIONS.md) 116–125 i rozdział F [specyfikacji](docs/01-Wymagania.md).
+Osobny tor, niezależny od ekranów. Zasady: [decyzje](DECISIONS.md) 116–128 i rozdział F [specyfikacji](docs/01-Wymagania.md).
 
 | Krok | Zakres | Status |
 |---|---|---|
 | CF-0 | Zapis decyzji | Ukończony |
 | CF-1 | Silnik odmiany i zestaw 25 czasowników | Ukończony |
 | Partia 1 | 25 czasowników w czterech czasach, paczka na czas | Gotowa, czeka na zatwierdzenie właściciela |
-| CF-2 | Porównanie z Wikisłownikiem, Wikidata i Verbecc | Następny |
-| CF-3 | Ranking 100 czasowników | Po CF-2, wymaga zgody na instalacje i pobrania |
+| CF-2 | Polecenie `compare`, rejestr źródeł, kontrola plików (R02–R04) | Ukończony dla Wikisłownika; Wikidata i Verbecc czekają na zapis wersji |
+| Partia 2 | 10 kolejnych czasowników, trzy notki „O czasie” i 8 zdań (R05–R08) | Gotowa, czeka na zatwierdzenie właściciela |
+| R10 | Plan bez zapisu i wersjonowane szkice | Ukończony |
+| CF-3 | Ranking 100 czasowników | Liczenie gotowe na danych próbnych; korpusy i Stanza wymagają zgody |
 | CF-4 | Znaczenia, zdania i notki dla 100 czasowników | Po CF-3 |
 | CF-5 | Pomiary i projekt formatu v2 przed progiem 500 | Po CF-4 |
+| R09 | Skalowanie do 500, 1000 i 2000 | Wstrzymane: brak przyjętego progu 100, rankingu i kopii prywatnej (etap 12) |

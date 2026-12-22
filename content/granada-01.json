@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "packId": "granada-01",
+  "titlePl": "Codzienność w Granadzie",
+  "locale": "es-ES",
+  "source": "Zdania napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-22.",
+  "verbs": [],
+  "forms": [],
+  "exercises": [
+    {
+      "id": "granada-01.01", "level": "A2", "topic": "Codzienność w Granadzie", "formIds": ["dormir.pres.2sg"],
+      "es": "¿Cuántas horas ___ normalmente entre semana?",
+      "pl": "Ile godzin zwykle śpisz w dni robocze?",
+      "whyPl": "Pytasz jedną osobę o zwyczaj. W presente dormir zmienia dla tú o na ue: duermes."
+    },
+    {
+      "id": "granada-01.02", "level": "A2", "topic": "Codzienność w Granadzie", "formIds": ["dormir.pres.2sg"],
+      "es": "Tienes mala cara. ¿No ___ bien con tanto ruido en la calle?",
+      "pl": "Kiepsko wyglądasz. Nie śpisz dobrze przy takim hałasie na ulicy?",
+      "whyPl": "Tienes pokazuje, że mówisz do jednej osoby na ty. Sytuacja trwa teraz, więc duermes."
+    },
+    {
+      "id": "granada-01.03", "level": "A2", "topic": "Codzienność w Granadzie", "formIds": ["pedir.pret.3sg"],
+      "es": "Anoche, en el bar, Lucía ___ una ración de croquetas para todos.",
+      "pl": "Wczoraj wieczorem w barze Lucía zamówiła porcję krokietów dla wszystkich.",
+      "whyPl": "Jedno zakończone zdarzenie z wczoraj. W trzeciej osobie indefinido pedir zmienia e na i: pidió."
+    },
+    {
+      "id": "granada-01.04", "level": "A2", "topic": "Codzienność w Granadzie", "formIds": ["pedir.pret.3sg"],
+      "es": "Mi hermano ___ agua con gas, pero el camarero le trajo un café.",
+      "pl": "Mój brat zamówił wodę gazowaną, ale kelner przyniósł mu kawę.",
+      "whyPl": "Zamówienie i podanie kawy to kolejne wydarzenia, dlatego oba czasowniki są w indefinido: pidió, trajo."
+    },
+    {
+      "id": "granada-01.05", "level": "A2", "topic": "Codzienność w Granadzie", "formIds": ["vivir.impf.1pl"],
+      "es": "Cuando ___ en Granada, íbamos andando a todas partes.",
+      "pl": "Kiedy mieszkaliśmy w Granadzie, wszędzie chodziliśmy pieszo.",
+      "whyPl": "To tło dawnego zwyczaju, bez wskazania końca. Íbamos podpowiada osobę: nosotros, więc vivíamos."
+    },
+    {
+      "id": "granada-01.06", "level": "A2", "topic": "Codzienność w Granadzie", "formIds": ["vivir.impf.1pl"],
+      "es": "De niños, mi hermana y yo ___ con nuestros abuelos cerca de la Alhambra.",
+      "pl": "W dzieciństwie mieszkaliśmy z siostrą u dziadków niedaleko Alhambry.",
+      "whyPl": "Mi hermana y yo to nosotros. Dawny stan opisuje imperfecto: vivíamos, ze znakiem akcentu nad i."
+    },
+    {
+      "id": "granada-01.07", "level": "A2", "topic": "Codzienność w Granadzie", "formIds": ["hacer.perf.2pl"],
+      "es": "¿Vosotros ya ___ la compra esta semana?",
+      "pl": "Zrobiliście już w tym tygodniu zakupy?",
+      "whyPl": "Ten tydzień jeszcze trwa. Połącz habéis dla vosotros z nieregularnym imiesłowem hecho."
+    },
+    {
+      "id": "granada-01.08", "level": "A2", "topic": "Codzienność w Granadzie", "formIds": ["hacer.perf.2pl"],
+      "es": "¡Qué bien huele! ¿Qué ___ vosotros hoy para comer?",
+      "pl": "Ale ładnie pachnie! Co zrobiliście dziś na obiad?",
+      "whyPl": "Skutek czuć teraz, a dzień jeszcze trwa. Dla vosotros użyj habéis hecho."
+    }
+  ]
+}

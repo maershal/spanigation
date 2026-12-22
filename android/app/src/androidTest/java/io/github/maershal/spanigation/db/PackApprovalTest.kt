@@ -137,7 +137,9 @@ class PackApprovalTest {
 
     @Test
     fun verbPacksJoinTheStarterDeckOneByOne() = runBlocking {
-        val packs = listOf("presente", "indefinido", "imperfecto", "perfecto").map { TestDatabase.sample("czasowniki-25-$it.json") }
+        val tenses = listOf("presente", "indefinido", "imperfecto", "perfecto")
+        val packs = listOf("25", "26-35").flatMap { verbs -> tenses.map { TestDatabase.sample("czasowniki-$verbs-$it.json") } } +
+            TestDatabase.sample("granada-01.json")
         db.loadStarterDeck()
         gradeHacer()
         val before = learning()
@@ -147,11 +149,14 @@ class PackApprovalTest {
             assertEquals(emptyList<Conflict>(), draft.second.comparison.conflicts)
             approve(draft)
         }
-        // 13 verbs are new only once and the starter deck already has 72 forms with builds in indefinido.
+        // Verbs are new only once and the starter deck already has 72 forms with builds in indefinido.
         assertEquals(ADDED.map { ApprovalResult.Approved(added = it, changed = 0) }, results)
         db.reopen()
         val summary = db.repository.summary.first()
-        assertEquals(listOf(25, 594, 546), listOf(summary.verbs, summary.forms, summary.builds))
+        assertEquals(
+            listOf(35, 834, 784, 4, 8),
+            summary.run { listOf(verbs, forms, builds, notes, exercises) },
+        )
         assertEquals(before, learning())
 
         for (pack in packs) assertEquals(ApprovalResult.Approved(0, 0), approve(save(pack)))
@@ -355,7 +360,7 @@ class PackApprovalTest {
     private companion object {
         const val HACER = "hacer.pret.2pl"
 
-        /** New records in presente, indefinido, imperfecto and perfecto. */
-        val ADDED = listOf(289, 144, 288, 294)
+        /** New records in four tenses of 25 verbs, four tenses of 10 more, and the sentences. */
+        val ADDED = listOf(290, 144, 289, 295, 128, 120, 120, 120, 8)
     }
 }

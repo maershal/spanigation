@@ -593,6 +593,8 @@ Obejrzyj ręcznie kandydatów poświadczonych tylko w jednym dokumencie, występ
 
 Przygotuj własne wzorce `-ar`, `-er`, `-ir`, reguły zmian tematu i pisowni oraz tabelę wyjątków powiązanych z osobą i kategorią. Sprawdź reguły w planie Instituto Cervantes, dział 9: [A1-A2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm) i [B1-B2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_b1-b2.htm). Wyniki porównaj na komputerze z trzema zbiorami: angielskim Wikisłownikiem w postaci danych [Kaikki](https://kaikki.org/dictionary/Spanish/index.html) (CC BY-SA i GFDL), leksemami [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) (CC0) i [Verbecc](https://github.com/bretttolbert/verbecc). Verbecc deklaruje LGPL-3.0, ale nagłówki jego plików z odmianami podają GPL 2 lub nowszą, więc służy wyłącznie do porównania. Potrafi też przewidywać wzorzec nieznanego czasownika; taka prognoza nie potwierdza poprawności. Zgodność zbiorów nie jest dowodem, bo mogą mieć wspólne pochodzenie, a każdy zawiera błędy. Nie kopiuj tabel do aplikacji. Słownik RAE odrzuca automatyczny odczyt i służy do ręcznego rozstrzygania. Rozbieżności rozstrzygaj ręcznie z osobą znającą hiszpański z Hiszpanii.
 
+**Zasady użycia źródeł.** Rejestr w narzędziu zapisuje dla każdego źródła pochodzenie, adres, licencję, wersję i dozwolone operacje. Bez zapisanej zgody na daną operację albo bez znanej wersji narzędzie odmawia użycia. Dwa zbiory z tego samego pochodzenia, np. Wikisłownik i jego kopia w Kaikki, liczą się jako jedno źródło.
+
 | Zakres | Przypadki kontrolne |
 |---|---|
 | 9 kategorii *indicativo* | *conseguí / consiguió / conseguisteis / consiguieron*; *vosotros habéis vuelto* wobec *ustedes han vuelto*. Sprawdzaj osobno *haber* i nieodmienny imiesłów. |
@@ -732,6 +734,7 @@ Trzy hasła i jedna forma Madrytu są już w talii. Walencja samodzielnie w pust
 | H08 · 12 | Odtworzenie na drugiej instalacji i po przerwanym zapisie, migracja z poprzedniej bazy, obcięty plik i nowsza wersja. Dowód: porównanie identyfikatorów, liczników i terminów, nie samo „plik zapisano". |
 | H09 · 13 | Czysty start oraz aktualizacja podpisanym APK na urządzeniu testowym. Tryb samolotowy od pierwszego startu. Mały ekran, duże litery, ciemny motyw, TalkBack, klawiatura i brak miejsca. Sprawdź budżety G02. |
 | H10 · 14-15 | Dla każdej większej partii: źródła i uprawnienia, próbka językowa, wydajność i cofnięcie. Dla adaptera: odmowa zgody, odłączenie, duplikat i brak automatycznej publikacji. |
+| H10 · źródła treści | Narzędzie odmawia przy braku zgody na operację i przy nieznanej wersji. Ten sam zbiór pod inną nazwą nie jest drugim potwierdzeniem. Bez zliczonych korpusów nie ma rang ani nazwy „top 100”. Nieprzyjęta różnica formy kończy porównanie błędem. |
 
 #### Warunki odbioru W1–W6
 

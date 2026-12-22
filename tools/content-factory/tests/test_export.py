@@ -13,7 +13,7 @@ BATCH = [r for r in RELEASES.values() if r.folder.name == "content"]
 
 @pytest.mark.parametrize("release", RELEASES.values(), ids=lambda r: r.id)
 def test_pack_matches_schema_v1_and_covers_every_cell(release):
-    cells = 25 * (108 if len(release.categories) == 20 else 6 * len(release.categories))
+    cells = len(release.verbs) * (108 if len(release.categories) == 20 else 6 * len(release.categories))
     pack = build_pack(release)
     errors = list(Draft202012Validator(json.loads(SCHEMA.read_text("utf-8"))).iter_errors(pack))
     assert not errors, errors[:3]

@@ -127,6 +127,9 @@
 | 123 | 2026-12-22 | Rozkaz *ir* dla *nosotros* przyjmuje *vamos* i *vayamos*, a gerundio czasowników zaimkowych ma zaimek (*levantándose*) | Rozstrzyga dwa przypadki z próby w CF-0. Wikisłownik podaje obie formy *ir* |
 | 124 | 2026-12-22 | Pierwsza partia to 25 czasowników w czterech czasach, w osobnej paczce na każdy czas: presente, indefinido, imperfecto, perfecto. Paczki leżą w `content/`, ale nie są wbudowane w aplikację | Zlecenie właściciela. Runda losuje nowe karty ze wszystkich zatwierdzonych form, a wyboru czasu jeszcze nie ma. Osobne paczki pozwalają dodawać czasy po kolei i cofać je osobno |
 | 125 | 2026-12-22 | Objaśnienie mówi „odmiana regularna w tym czasie” tylko wtedy, gdy regularnych jest wszystkie sześć osób. W innym wypadku regularna jest sama forma | Przy *haces* obok *hago* poprzednie zdanie było nieprawdą |
+| 126 | 2026-12-22 | Prompty R02–R10 wykonuje istniejące narzędzie z decyzji 117, a nie nowy warsztat poza repozytorium. Zakres R02–R04 był już w dużej części gotowy | Nowsza decyzja właściciela ma pierwszeństwo przed promptem; właściciel zlecił całość bez zatrzymywania się po etapach |
+| 127 | 2026-12-22 | Partia 2 to 10 częstych czasowników bez rang: *poder, querer, saber, venir, dar, ver, conocer, empezar, llegar, buscar*. Wybór jest redakcyjny i nie nazywa się „top” | Ranking wymaga pobrania korpusów i instalacji Stanza, a na to potrzebna jest osobna zgoda (decyzja 120) |
+| 128 | 2026-12-22 | Szkic paczki trafia do folderu nazwanego skrótem treści, z manifestem. Ocenę zapisuje człowiek; narzędzie nie ma polecenia zatwierdzania | Powtórka niczego nie nadpisuje, a zmiana treści unieważnia wcześniejszą kontrolę |
 
 ## Biblioteki dodane w etapie 03
 
