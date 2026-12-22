@@ -18,7 +18,7 @@ Przeczytaj wskazane paczki JSON w całości. Format opisuje `docs/paczka-v1.sche
 ## Zasady
 - Nie zgłaszaj gustu jako błędu i nie wymyślaj uwag, żeby raport był dłuższy. Brak błędów to poprawny wynik.
 - Jawne vosotros lub ustedes w zdaniu bywa celową wskazówką osoby.
-- Nie otwieraj SpanishDict (spanishdict.com, spanishdictionary.com): regulamin zakazuje automatycznego odczytu. Nie korzystaj też z kopii jego danych, np. `esp_verbos`.
+- Nie otwieraj SpanishDict (spanishdict.com, spanishdictionary.com): zgoda wydawcy dotyczy tylko osobnego prywatnego skryptu, nie Ciebie. Nie korzystaj też z kopii jego danych, np. `esp_verbos`.
 - Nie otwieraj stron RAE: odrzucają automatyczny odczyt. Formy, których nie potwierdza otwarte źródło, wypisz w „Niepewne” do ręcznego sprawdzenia przez właściciela na dle.rae.es.
 - Nie twierdź, że sprawdziłeś w źródle coś, czego nie otworzyłeś. Gdy strona nie odpowiada, napisz to i użyj innej.
 
