@@ -2,13 +2,17 @@ package io.github.maershal.spanigation.practice
 
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.InterceptPlatformTextInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.PlatformTextInputMethodRequest
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -80,6 +84,10 @@ import io.github.maershal.spanigation.ui.practice.PracticeViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import java.io.IOException
 import java.time.ZoneId
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TestTimeSource
+import kotlin.time.TimeSource
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -216,11 +224,14 @@ class PracticeFlowTest {
         waitFor(REVEAL)
         // One button with everything a screen reader needs, and no solution.
         val card = compose.onNode(hasText(REVEAL) and hasClickAction())
-        card.assert(hasText("yo")).assert(hasText("Indicativo · Pretérito perfecto simple (indefinido)"))
+        card.assert(hasText("yo")).assert(hasText("Indicativo · Pretérito indefinido"))
         assertFalse(allTexts().any { "conseguí" in it })
         val bottom = card.fetchSemanticsNode().boundsInRoot.bottom
         val hintGap = top("Najpierw odpowiedz w myślach lub na głos.") - bottom
         val person = top("yo", unmerged = true)
+        val book = top("Książka")
+        // The place of the rating buttons is kept, but a screen reader does not find them yet.
+        for (button in listOf("Powtórz", "Umiem")) compose.onNodeWithText(button).assertDoesNotExist()
 
         pause()
         card.performTouchInput { click(Offset(width - 8f, height / 2f)) }
@@ -228,7 +239,114 @@ class PracticeFlowTest {
         waitUntilGone(REVEAL)
         assertEquals(person, top("yo", unmerged = true), 0.5f)
         assertEquals("The card has kept its height", bottom + hintGap, top("Czy Twoja odpowiedź była poprawna?"), 0.5f)
+        assertEquals("Nothing below the card has moved", book, top("Książka"), 0.5f)
+        for (button in listOf("Powtórz", "Umiem")) assertTrue("$button lies outside the card", top(button) > bottom)
         assertEquals(0, attempts())
+    }
+
+    /** Taps repeated in one place, slowly enough to be accepted, reach nothing that has come there since. */
+    @Test
+    fun tapsInTheOldPlaceDoNothing() {
+        openRound()
+        waitFor(REVEAL)
+        val prompt = centre(REVEAL)
+        pause()
+        tapAt(prompt)
+        waitFor("Umiem")
+        pause()
+        tapAt(prompt)
+        settle()
+        assertEquals("REVEALED", question().phase.name)
+        assertEquals(0, attempts())
+
+        val rating = centre("Umiem")
+        tapAt(rating)
+        waitFor("Karta 2 z 10")
+        pause()
+        tapAt(rating)
+        settle()
+        assertEquals("QUESTION", question().phase.name)
+        assertEquals(1, attempts())
+    }
+
+    @Test
+    fun lateCommandsForAnEarlierCardAreIgnored() {
+        openRound()
+        waitFor(REVEAL)
+        val first = question().key
+        tap(REVEAL)
+        tap("Umiem")
+        waitFor("Karta 2 z 10")
+        val second = question()
+        for (late in listOf<PracticeViewModel.() -> Unit>({ rate(first, false) }, { reveal(first) }, { next(first) }, { dontKnow(first) })) {
+            pause()
+            compose.runOnUiThread { model.late() }
+            settle()
+        }
+        assertEquals(second, question())
+        assertEquals(1, attempts())
+        assertEquals(0, db.long("SELECT COUNT(*) FROM attempts WHERE result <> (SELECT result FROM attempts LIMIT 1)"))
+    }
+
+    /** New buttons are visible at once, but accept a tap only after 300 ms. The same goes for leaving the book. */
+    @Test
+    fun visibleActionsAreAcceptedAfterTheTimeOfADoubleTap() {
+        val clock = TestTimeSource()
+        this.clock = clock
+        openRound()
+        waitFor(REVEAL)
+        clock += 1.seconds
+        tap(REVEAL)
+        waitFor("Umiem")
+        clock += 299.milliseconds
+        tap("Umiem")
+        settle()
+        assertEquals(0, attempts())
+        clock += 1.milliseconds
+        tap("Umiem")
+        waitFor("Karta 2 z 10")
+        assertEquals(1, attempts())
+
+        clock += 1.seconds
+        tap("Książka")
+        waitFor("Budowa formy")
+        clock += 299.milliseconds
+        Espresso.pressBack()
+        settle()
+        compose.onNodeWithText("Budowa formy").assertExists()
+        clock += 1.milliseconds
+        Espresso.pressBack()
+        waitFor(REVEAL)
+
+        // Typing is never held back.
+        clock += 1.seconds
+        tap("Wpisuję")
+        waitFor("Sprawdź")
+        field().performTextInput("ab")
+        waitForField("ab")
+        tapKey("ñ")
+        waitForField("abñ")
+    }
+
+    @Test
+    fun cardFillsTheFreeHeightAndStaysCompactForTyping() {
+        fontScale = 1f
+        forcedSize = DpSize(411.dp, 800.dp)
+        openRound()
+        waitFor(REVEAL)
+        val density = compose.density.density
+        fun cardHeight() = compose.onNode(hasText(REVEAL) and hasClickAction()).fetchSemanticsNode().size.height / density
+        assertTrue("Card of ${cardHeight()} dp", cardHeight() >= 240)
+        val last = compose.onNodeWithText("Mieszane czasowniki i osoby").assertIsDisplayed()
+        val root = compose.onNode(isRoot()).fetchSemanticsNode().size.height / density
+        val end = last.fetchSemanticsNode().boundsInRoot.bottom / density
+        assertTrue("Everything fits and little is left: $end of $root", end <= 800 && end >= 700)
+
+        val person = top("yo", unmerged = true)
+        tap(REVEAL)
+        waitFor("Umiem")
+        assertEquals(person, top("yo", unmerged = true), 0.5f)
+        compose.onNodeWithText("Umiem").assertIsDisplayed()
     }
 
     @Test
@@ -344,6 +462,37 @@ class PracticeFlowTest {
         waitFor("Twój wpis: comi")
         waitFor("conseguí")
         compose.onNodeWithText("Sprawdź akcent").assertDoesNotExist()
+    }
+
+    /** The same card twice: a missing accent is named as such, another word is not. Neither asks for a self-assessment. */
+    @Test
+    fun missingAccentAndAnotherWordAreToldApart() {
+        runBlocking { db.loadStarterDeck() }
+        db.execute("UPDATE forms SET active = 0 WHERE id <> 'trabajar.pret.1sg'")
+        show(AnswerMethod.TYPED)
+        waitFor("Karta 1 z 1")
+        type("trabaje")
+        tap("Sprawdź")
+        waitFor("Sprawdź akcent")
+        waitFor("trabaje → trabajé")
+        compose.onNodeWithText("Umiem").assertDoesNotExist()
+        restart()
+        waitFor("trabaje → trabajé")
+        assertEquals(1, attempts())
+        tap("Podsumowanie")
+
+        tap("Powtórz błędy · 1 forma")
+        waitFor("Karta 1 z 1")
+        type("comi")
+        tap("Sprawdź")
+        waitFor("Do powtórki")
+        waitFor("Twój wpis: comi")
+        waitFor("trabajé")
+        compose.onNodeWithText("Sprawdź akcent").assertDoesNotExist()
+        compose.onNodeWithText("Umiem").assertDoesNotExist()
+        restart()
+        waitFor("Twój wpis: comi")
+        assertEquals(2, attempts())
     }
 
     @Test
@@ -506,6 +655,7 @@ class PracticeFlowTest {
         tap("Książka")
         waitFor("Budowa formy")
         waitFor("O czasie")
+        waitFor("Indicativo · Pretérito perfecto simple (indefinido)")
         assertTrue("Help is stored before the solution is shown", question().helped)
         waitFor("Tutaj e zostaje. W tym czasie conseguir zmienia e na i tylko w trzeciej osobie. Odrzuć -ir, do consegu- dodaj -í.")
 
@@ -836,6 +986,7 @@ class PracticeFlowTest {
         forcedSize = DpSize(320.dp, 560.dp)
         openRound(AnswerMethod.TYPED)
         waitFor("Wpisz formę bez yo")
+        waitForKeyboard()
         field().performScrollTo().assertIsDisplayed()
         for (key in "áéíóúüñ") {
             compose.onNodeWithText("$key").performScrollTo().assertIsDisplayed()
@@ -886,6 +1037,10 @@ class PracticeFlowTest {
     private var keyboardRequest: PlatformTextInputMethodRequest? = null
     private var isHome by mutableStateOf(false)
     private var forcedSize: DpSize? = null
+    private var fontScale = 2f
+    private var clock: TimeSource = TimeSource.Monotonic
+    private lateinit var model: PracticeViewModel
+    private var keyboardHeight = 0
     private var hasContent = false
 
     private fun openRound(method: AnswerMethod = AnswerMethod.IN_MIND) {
@@ -924,7 +1079,7 @@ class PracticeFlowTest {
                     ) { Screen() }
                 } else {
                     DeviceConfigurationOverride(
-                        DeviceConfigurationOverride.ForcedSize(size) then DeviceConfigurationOverride.FontScale(2f),
+                        DeviceConfigurationOverride.ForcedSize(size) then DeviceConfigurationOverride.FontScale(fontScale),
                     ) { Screen() }
                 }
             }
@@ -933,6 +1088,8 @@ class PracticeFlowTest {
 
     @Composable
     private fun Screen() = SpanigationTheme(darkTheme = false) {
+        val keyboard = WindowInsets.ime.getBottom(LocalDensity.current)
+        SideEffect { keyboardHeight = keyboard }
         if (isHome) {
             val model = viewModel {
                 val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = false))
@@ -944,7 +1101,8 @@ class PracticeFlowTest {
                 HomeActions(onStart = model::start, onEndRound = model::endRound, onThemeChange = model::setTheme),
             )
         } else {
-            val model = viewModel { PracticeViewModel(sessions, reviews, db.repository, settings, drafts, speaker) }
+            val model = viewModel { PracticeViewModel(sessions, reviews, db.repository, settings, drafts, speaker, clock) }
+            this.model = model
             val state by model.state.collectAsStateWithLifecycle()
             PracticeScreen(state, model, onBack = {})
         }
@@ -1034,6 +1192,26 @@ class PracticeFlowTest {
 
     private fun top(text: String, unmerged: Boolean = false) =
         compose.onNodeWithText(text, useUnmergedTree = unmerged).fetchSemanticsNode().positionInRoot.y
+
+    /** It opens after a random delay and then takes a part of the screen, so nothing can be measured before. */
+    private fun waitForKeyboard() {
+        compose.waitUntil(TIMEOUT) { keyboardHeight > 0 }
+        do {
+            val before = keyboardHeight
+            pause()
+            compose.waitForIdle()
+        } while (keyboardHeight != before)
+    }
+
+    private fun centre(text: String) = compose.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.center
+
+    private fun tapAt(place: Offset) = compose.onNode(isRoot()).performTouchInput { click(place) }
+
+    /** Gives a command that should be ignored the time to do harm. */
+    private fun settle() {
+        pause()
+        compose.waitForIdle()
+    }
 
     private fun tapKey(key: String) {
         compose.onNodeWithText(key).performScrollTo().performClick()

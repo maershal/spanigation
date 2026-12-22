@@ -58,6 +58,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -90,7 +91,7 @@ import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
-import io.github.maershal.spanigation.ui.categoryLabel
+import io.github.maershal.spanigation.ui.badgeLabel
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.LocalPalette
@@ -120,7 +121,7 @@ fun PracticeScreen(state: PracticeState, actions: PracticeActions, onBack: () ->
     // A new question and the book start at the top of the page.
     key((step as? PracticeStep.Card)?.key, (step as? PracticeStep.Book)?.key) {
         // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
-        ScreenColumn(modifier, spacing = 8.dp) {
+        ScreenColumn(modifier, spacing = 8.dp, fillsHeight = (step as? PracticeStep.Card)?.stage?.isRoomy == true) {
             if (step !is PracticeStep.Book) Header(onBack)
             when (step) {
                 PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
@@ -149,9 +150,12 @@ private fun Header(onBack: () -> Unit) {
     }
 }
 
+/** The keyboard is closed, so the card may take all the height left. Typing needs a compact one. */
+private val CardStage.isRoomy get() = this == CardStage.InMind || this is CardStage.Revealed
+
 /** [returning] says that the book has just been closed; the focus then goes back to its button. */
 @Composable
-private fun Question(
+private fun ColumnScope.Question(
     card: PracticeStep.Card,
     state: PracticeState,
     actions: PracticeActions,
@@ -178,9 +182,20 @@ private fun Question(
     val questionFocus = remember { FocusRequester() }
     val answerFocus = remember { FocusRequester() }
     val bookFocus = remember { FocusRequester() }
-    VerbHeading(card.title.verb, Modifier.focusRequester(questionFocus).focusable())
+    VerbHeading(
+        verb = card.title.verb,
+        modifier = Modifier
+            .focusRequester(questionFocus)
+            .focusable()
+            .padding(vertical = if (stage.isRoomy) 16.dp else 0.dp),
+    )
     val reveal = { actions.reveal(card.key) }
-    CardWithBadge(card.title.slot.category, onClick = reveal.takeIf { stage == CardStage.InMind }) {
+    CardWithBadge(
+        category = card.title.slot.category,
+        onClick = reveal.takeIf { stage == CardStage.InMind },
+        modifier = if (stage.isRoomy) Modifier.weight(1f) else Modifier,
+        arrangement = if (stage.isRoomy) Arrangement.SpaceEvenly else Arrangement.spacedBy(8.dp),
+    ) {
         if (card.pronoun != null) {
             Text(spanish(card.pronoun), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         }
@@ -206,7 +221,11 @@ private fun Question(
         }
     }
     when (stage) {
-        CardStage.InMind -> Hint(stringResource(R.string.practice_reveal_hint), Modifier.fillMaxWidth())
+        // The rating buttons will need this place, so nothing moves when they appear.
+        CardStage.InMind -> Box {
+            SelfAssessment(Modifier.reserved(), enabled = false, onRate = {})
+            Hint(stringResource(R.string.practice_reveal_hint), Modifier.fillMaxWidth())
+        }
         is CardStage.Typing -> {
             SpanishKeys(actions::insert)
             AboveKeyboard {
@@ -356,18 +375,24 @@ internal fun VerbHeading(verb: Verb, modifier: Modifier = Modifier) {
 
 /**
  * A card with the name of [category] as a badge lying across its top edge, however many lines the name takes.
- * With [onClick] the whole card, badge included, is one button.
+ * With [onClick] the whole card, badge included, is one button. [arrangement] shares out the height it is given.
  */
 @Composable
-private fun CardWithBadge(category: VerbCategory, onClick: (() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
+private fun CardWithBadge(
+    category: VerbCategory,
+    onClick: (() -> Unit)?,
+    modifier: Modifier,
+    arrangement: Arrangement.Vertical,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
     val touches = remember { MutableInteractionSource() }
     Layout(
         // The reaction to a touch is drawn by the background, which has the shape of the card.
         modifier = if (onClick == null) {
-            Modifier
+            modifier
         } else {
-            Modifier.clickable(touches, indication = null, role = Role.Button, onClick = onClick)
+            modifier.clickable(touches, indication = null, role = Role.Button, onClick = onClick)
         },
         content = {
             Box(
@@ -377,7 +402,7 @@ private fun CardWithBadge(category: VerbCategory, onClick: (() -> Unit)?, conten
                     .indication(touches, LocalIndication.current),
             )
             Text(
-                text = spanish(categoryLabel(category)),
+                text = spanish(badgeLabel(category)),
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.onPrimaryContainer,
                 textAlign = TextAlign.Center,
@@ -389,14 +414,15 @@ private fun CardWithBadge(category: VerbCategory, onClick: (() -> Unit)?, conten
             Column(
                 modifier = Modifier.padding(start = 20.dp, top = 8.dp, end = 20.dp, bottom = 16.dp).fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = arrangement,
                 content = content,
             )
         },
     ) { (background, badge, body), constraints ->
         val width = constraints.maxWidth
         val badgePart = badge.measure(Constraints(maxWidth = width))
-        val bodyPart = body.measure(Constraints.fixedWidth(width))
+        val bodyHeight = (constraints.minHeight - badgePart.height).coerceAtLeast(0)
+        val bodyPart = body.measure(Constraints(minWidth = width, maxWidth = width, minHeight = bodyHeight))
         val top = badgePart.height / 2
         val height = badgePart.height + bodyPart.height
         val backgroundPart = background.measure(Constraints.fixed(width, height - top))
@@ -412,7 +438,7 @@ private fun CardWithBadge(category: VerbCategory, onClick: (() -> Unit)?, conten
 @Composable
 private fun AnswerLine(content: @Composable () -> Unit) {
     val line = with(LocalDensity.current) { MaterialTheme.typography.headlineMedium.lineHeight.toDp() }
-    Box(Modifier.heightIn(min = maxOf(48.dp, line)), contentAlignment = Alignment.Center) { content() }
+    Box(Modifier.padding(vertical = 8.dp).heightIn(min = maxOf(48.dp, line)), contentAlignment = Alignment.Center) { content() }
 }
 
 @Composable
@@ -454,18 +480,35 @@ private fun OtherVariants(answers: List<String>) {
 }
 
 @Composable
-private fun SelfAssessment(onRate: (knewIt: Boolean) -> Unit) {
-    Text(stringResource(R.string.practice_judge), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
-    SideBySide { itemModifier ->
-        RateButton("👎", stringResource(R.string.practice_again), LocalPalette.current.error, itemModifier) { onRate(false) }
-        RateButton("👍", stringResource(R.string.practice_knew), LocalPalette.current.success, itemModifier) { onRate(true) }
+private fun SelfAssessment(modifier: Modifier = Modifier, enabled: Boolean = true, onRate: (knewIt: Boolean) -> Unit) {
+    val palette = LocalPalette.current
+    Column(modifier, Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.practice_judge), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        SideBySide { itemModifier ->
+            RateButton("👎", stringResource(R.string.practice_again), palette.error, enabled, itemModifier) { onRate(false) }
+            RateButton("👍", stringResource(R.string.practice_knew), palette.success, enabled, itemModifier) { onRate(true) }
+        }
     }
 }
 
+/** Takes the place of the element without drawing it, reacting to touch or telling a screen reader about it. */
+private fun Modifier.reserved() = clearAndSetSemantics {}.layout { measurable, constraints ->
+    val size = measurable.measure(constraints)
+    layout(size.width, size.height) {}
+}
+
 @Composable
-private fun RateButton(icon: String, label: String, color: Color, modifier: Modifier, onClick: () -> Unit) {
+private fun RateButton(
+    icon: String,
+    label: String,
+    color: Color,
+    enabled: Boolean,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
     OutlinedButton(
         onClick = onClick,
+        enabled = enabled,
         modifier = modifier.heightIn(min = 56.dp),
         shape = MaterialTheme.shapes.small,
         border = BorderStroke(2.dp, color),

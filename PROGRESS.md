@@ -5,7 +5,7 @@ Ostatnia aktualizacja: 2026-12-22. **Etapy 01–04 ukończone, etapy 05–07 got
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
-- Ekran „Ćwicz” prowadzi rundę do 10 kart: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Kończy ją podsumowanie.
+- Ekran „Ćwicz” prowadzi rundę do 10 kart: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
 - „Książka” na karcie pokazuje odmianę czasownika w danym czasie, budowę formy i notkę „O czasie”. Otwarta przed odpowiedzią liczy się jako pomoc, po odkryciu niczego nie zmienia.
 - „Posłuchaj” czyta głosem es-ES działającym offline. Bez takiego głosu przycisku nie ma.
 - Każda odpowiedź i wpisywany tekst są na bieżąco zapisywane w bazie, więc przerwana runda wraca w to samo miejsce. Tekst znika z bazy, gdy przestaje być potrzebny; nieudany zapis widać na karcie i można go ponowić.
@@ -26,6 +26,26 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 | W4 · O czasie | Uzgodnione | Gotowe | Czeka |
 | W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
 | W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; są zapytania po bezokoliczniku i formie | Nie |
+
+## Sprawdzone przy karcie jak w Z01 (03)
+
+Emulator API 37, wersja próbna, 2026-12-22. Próby ręczne na osobnym, czystym profilu.
+
+| Próba | Wynik |
+|---|---|
+| Odkrycie karty, przed zmianą i po niej | Przed: „Książka” zjeżdżała o 188 px. Po: osoba, „Książka” i podpis w tym samym miejscu |
+| Ręcznie: 2 × „Umiem”, „zzzz”, wpis „ab” → Dzisiaj → motyw → „Wznów” → ñ, reszta „Umiem” | „añb”, 9 z 10, wraca tylko 3. karta, potem 1 z 1; w bazie 11 prób, 10 kluczy, żadnego pozostawionego tekstu |
+| Ta sama ścieżka jako test w zainstalowanej aplikacji | Przechodzi |
+| Stuknięcia w stare miejsce, podwójne stuknięcia, spóźnione polecenia do poprzedniej karty | Bez oceny i bez odkrycia następnej karty |
+| Szybka akcja z ręcznie przesuwanym zegarem | Po 299 ms przycisk jest widoczny, ale pomijany; po 300 ms działa. Tak samo Wstecz z książki |
+| „trabaje” i „comi” zamiast *trabajé*, ponowne otwarcie | „Sprawdź akcent” oraz „Do powtórki”; za każdym razem jedna próba, bez samooceny |
+| Ręcznie: „comi” klawiszami Gboard | Brak podpowiedzi „comí” |
+| Ręcznie: 320 dp z tekstem 200%, oba motywy, otwarta klawiatura, obrót odkrytej karty | Wszystko osiągalne, karta wraca odkryta i nieoceniona |
+| Ręcznie: TalkBack, karta w myślach | Jeden przystanek i jedno odkrycie, fokus na odpowiedzi, przyciski oceny dopiero po odkryciu |
+| Wszystkie testy razem | 108 lokalnych, 110 na emulatorze |
+| Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak |
+
+Pierwszy przebieg na emulatorze miał 3 błędy w testach. Jeden z nich to wyścig z otwieraniem klawiatury w starszym teście małego ekranu; test czeka teraz na otwartą klawiaturę. Mowy TalkBacka nie odsłuchano, a książki z TalkBackiem nie sprawdzano. Kompilacji release nie powtarzano.
 
 ## Sprawdzone przy aktualnych terminach (02b)
 
@@ -222,7 +242,7 @@ Emulator API 37, tryb samolotowy, wersja próbna.
 - Szybkość planowania na telefonie. Sam algorytm dla 216 000 kart (2000 pełnych haseł) zajął na komputerze 0,5 s, a przy obciążeniu 1,5 s; odczytu z bazy nie mierzono. Budżet to 1 s.
 - Szybkość bazy przy 2000 haseł oraz czas i pamięć przy paczce bliskiej 5 MiB.
 - Android 8.0 (API 26) i prywatny telefon.
-- TalkBack.
+- TalkBack w książce, przez całą rundę i na telefonie; mowa nieodsłuchana.
 - Prawdziwy dźwięk „Posłuchaj”: emulator nie ma głosu es-ES.
 - Znak spacji ␣ w blokach na starszych Androidach (na API 37 jest w czcionce).
 - Podpis wersji release stałym kluczem.

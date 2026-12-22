@@ -32,6 +32,7 @@ import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.speech.Speaker
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -66,6 +67,7 @@ class PracticeViewModel(
     private val settings: SettingsRepository,
     private val drafts: DraftKeeper,
     private val speaker: Speaker,
+    private val time: TimeSource = TimeSource.Monotonic,
 ) : ViewModel(), PracticeActions {
     private val mutableState = MutableStateFlow(PracticeState())
     val state: StateFlow<PracticeState> = mutableState.flatMapLatest(::withCurrentOverview)
@@ -76,7 +78,7 @@ class PracticeViewModel(
 
     private var busy = false
     private var failedCommand: suspend () -> Unit = {}
-    private var shownAt = TimeSource.Monotonic.markNow()
+    private var shownAt: TimeMark = time.markNow()
 
     /** Kept while the same question is open, so switching to self-assessment and back loses nothing. */
     private class Editor(val question: OccurrenceKey, draft: Draft) {
@@ -212,7 +214,7 @@ class PracticeViewModel(
             speaker.stop()
             // Persons in the book may be compared as fast as the user likes.
             val isSameBook = step is PracticeStep.Book && previous is PracticeStep.Book && step.key == previous.key
-            if (!isSameBook) shownAt = TimeSource.Monotonic.markNow()
+            if (!isSameBook) shownAt = time.markNow()
         }
         mutableState.update { it.copy(step = step, failed = false) }
     }

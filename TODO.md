@@ -18,6 +18,12 @@
 - [ ] Zrzut `docs/Screenshots/01-home.png` pokazuje rozwinięty motyw i szczegóły wersji; od W2 są zwinięte. Nowy zrzut wymaga zgody na zmianę w `docs/`.
 - [ ] Napis „Mieszane czasowniki i osoby” pod kartą pojawia się także przy jednym czasowniku. Użyć tego samego warunku co na Dzisiaj (decyzja 67).
 
+## Po karcie jak w Z01 (03)
+- [ ] Zgoda na zmianę `docs/01-Wymagania.md`, B01 i C „Ćwicz”: plakietka karty używa krótkiej nazwy dla `ind.pret` (decyzja 70), a tekst i makieta nadal podają pełną.
+- [ ] Zrzuty 02, 03, 05 i 06 w `docs/Screenshots/` pokazują stary układ. Nowe wymagają zgody.
+- [ ] Profil emulatora `Spanigation_Odbior` powstał do odbioru ręcznego. Usunąć, gdy przestanie być potrzebny.
+- [ ] Bardzo wysoki ekran, np. tablet: karta w myślach nie ma górnej granicy wysokości.
+
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.
@@ -76,7 +82,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i czekają na odbiór właściciel
 - [x] Telefon właściciela: Pixel 8 Pro.
 - [ ] Wersja Androida na tym telefonie. Decyzja właściciela: czy podnieść `minSdk` i zrezygnować z próby na Androidzie 8.0.
 - [ ] Próba na Androidzie 8.0 (API 26); brak obrazu emulatora.
-- [ ] TalkBack na ekranie ćwiczeń i w książce.
+- [ ] TalkBack: karta sprawdzona na emulatorze po fokusie, bez słuchania mowy. Zostają książka, cała runda i telefon.
 - [ ] Próba na telefonie: pomyłka → książka → powrót → powtórka.
 
 ## Dokumentacja źródłowa

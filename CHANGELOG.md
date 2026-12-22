@@ -33,6 +33,7 @@
 - Przy ponad 10 zaległych błędach przycisk mówi, ile z nich weźmie runda, a podsumowanie oddziela wyniki rundy od wszystkich zaległych.
 - Nieudany zapis motywu nie zamyka aplikacji: zostaje poprzedni motyw i można ponowić zapis.
 - Poprawna odpowiedź zapisana inaczej niż wzorzec, np. wielkimi literami, jest pokazana jako „Twój wpis”.
+- Karta w myślach wypełnia wolną część ekranu, ma krótszą nazwę czasu na plakietce, a po odkryciu nic się na ekranie nie przesuwa.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 
