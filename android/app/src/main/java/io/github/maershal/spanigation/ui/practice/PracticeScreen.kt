@@ -82,11 +82,13 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
+import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.SideButton
@@ -133,6 +135,15 @@ fun PracticeScreen(state: PracticeState, actions: PracticeActions, onBack: () ->
                 }
             }
         }
+    }
+}
+
+/** Looks for the voice on every return, because it can be installed or removed at any time. Silent in the background. */
+@Composable
+fun ListeningWhileResumed(speaker: Speaker) {
+    LifecycleResumeEffect(speaker) {
+        speaker.prepare()
+        onPauseOrDispose { speaker.stop() }
     }
 }
 
@@ -268,7 +279,14 @@ private fun ColumnScope.Question(
             // Buttons normally take no focus on a touch screen.
             modifier = itemModifier.focusRequester(bookFocus).focusProperties { canFocus = true },
         )
-        if (state.canListen) SideButton(stringResource(R.string.listen), { actions.listen(card.spoken) }, itemModifier)
+        if (state.canListen) {
+            SideButton(
+                text = stringResource(R.string.listen),
+                onClick = { actions.listen(card.spoken) },
+                modifier = itemModifier,
+                name = spanishInPolish(R.string.listen_to, card.spoken),
+            )
+        }
     }
     Hint(
         text = stringResource(if (card.correctionsOnly) R.string.practice_corrections else R.string.practice_mixed),

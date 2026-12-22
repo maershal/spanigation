@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.intl.LocaleList
@@ -161,14 +162,18 @@ fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier)
     ) { Text(text, textAlign = TextAlign.Center) }
 }
 
+/** A screen reader hears [name] instead of [text] if there is one. */
 @Composable
-fun SideButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun SideButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, name: AnnotatedString? = null) {
     OutlinedButton(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
         shape = MaterialTheme.shapes.small,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-    ) { Text(text, textAlign = TextAlign.Center) }
+    ) {
+        val semantics = if (name == null) Modifier else Modifier.clearAndSetSemantics { this.text = name }
+        Text(text, semantics, textAlign = TextAlign.Center)
+    }
 }
 
 /**

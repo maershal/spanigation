@@ -8,6 +8,7 @@ import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.RoundSummary
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.library.BookPage
+import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 
@@ -24,6 +25,9 @@ data class PracticeState(
 )
 
 sealed interface PracticeStep {
+    /** The only texts that may be read aloud now. All of them are on the screen. */
+    val audible: Set<String> get() = emptySet()
+
     data object Loading : PracticeStep
 
     /** No round is open any more. */
@@ -48,6 +52,8 @@ sealed interface PracticeStep {
                 is CardStage.Revealed -> stage.answers.first()
                 is CardStage.Checked -> stage.answers.first()
             }
+
+        override val audible get() = setOf(spoken)
     }
 
     /** The book opened from the question [key]. [openForms] are unfolded, [questionForm] is what it asks for. */
@@ -56,7 +62,16 @@ sealed interface PracticeStep {
         val page: BookPage,
         val questionForm: String,
         val openForms: Set<String>,
-    ) : PracticeStep
+    ) : PracticeStep {
+        override val audible: Set<String>
+            get() = buildSet {
+                add(page.verb.lemma)
+                for (row in page.rows) {
+                    if (row is BookRow.Form && row.slot.formId in openForms) addAll(row.answers.map { it.answer })
+                }
+                addAll(page.note?.examples.orEmpty().map { it.es })
+            }
+    }
 
     data class Finished(
         val summary: RoundSummary,

@@ -10,7 +10,8 @@ import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.StarterDeckLoader
 import io.github.maershal.spanigation.data.readBuildAppInfo
 import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
-import io.github.maershal.spanigation.data.speech.AndroidSpeaker
+import io.github.maershal.spanigation.data.speech.AndroidSpeechEngine
+import io.github.maershal.spanigation.data.speech.OfflineSpeaker
 import io.github.maershal.spanigation.data.timeChanges
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.ContentPackReader
@@ -59,7 +60,11 @@ class AppContainer(context: Context) {
     val settings: SettingsRepository = DataStoreSettingsRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("settings") },
     )
-    val speaker: Speaker = AndroidSpeaker(appContext, storageScope)
+    val speaker: Speaker = OfflineSpeaker(
+        main = CoroutineScope(SupervisorJob() + Dispatchers.Main),
+        background = Dispatchers.IO.limitedParallelism(1),
+        connect = { events -> AndroidSpeechEngine(appContext, events) },
+    )
     val starterDeck: StateFlow<StarterDeckState> = starterDeckState
 
     /** Call it whenever the app returns to the front. */
