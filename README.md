@@ -27,6 +27,8 @@ APK: `android/app/build/outputs/apk/debug/app-debug.apk`. Raport lint: `android/
 
 Talię startową kopiuje do APK zadanie Gradle, więc poprawiaj tylko plik w `content/`.
 
+Nowe czasowniki przygotowuje osobne [narzędzie do treści](tools/content-factory/README.md) w Pythonie.
+
 ## Baza danych
 
 Schematy Room leżą w [android/app/schemas](android/app/schemas) i są częścią repozytorium. Przy zmianie encji podnieś `VERSION`, dodaj migrację i test; zasady są w [SpanigationDatabase.kt](android/app/src/main/java/io/github/maershal/spanigation/data/db/SpanigationDatabase.kt). Nie edytuj zapisanych schematów.

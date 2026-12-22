@@ -34,8 +34,8 @@ Osobny tor, niezależny od ekranów. Zasady: [decyzje](DECISIONS.md) 116–120 i
 | Krok | Zakres | Status |
 |---|---|---|
 | CF-0 | Zapis decyzji | Ukończony |
-| CF-1 | Silnik odmiany i zestaw 25 czasowników | Następny |
-| CF-2 | Porównanie z Wikisłownikiem, Wikidata i Verbecc | Po CF-1 |
+| CF-1 | Silnik odmiany i zestaw 25 czasowników | Gotowy, czeka na przyjęcie |
+| CF-2 | Porównanie z Wikisłownikiem, Wikidata i Verbecc | Następny |
 | CF-3 | Ranking 100 czasowników | Po CF-2, wymaga zgody na instalacje i pobrania |
 | CF-4 | Znaczenia, zdania i notki dla 100 czasowników | Po CF-3 |
 | CF-5 | Pomiary i projekt formatu v2 przed progiem 500 | Po CF-4 |
