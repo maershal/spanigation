@@ -129,9 +129,13 @@ interface SessionRepository {
      */
     suspend fun openBook(question: OccurrenceKey): Boolean
 
-    /** Folds or unfolds one form in the open book. The question and the other forms stay the same. */
+    /**
+     * Folds or unfolds one form in the open book. The question and the other forms stay the same. Returns false and
+     * changes nothing when the question is not the current one, its book is closed or the form is not on its page.
+     */
     suspend fun setUnfolded(question: OccurrenceKey, formId: String, isUnfolded: Boolean): Boolean
 
+    /** Returns false and changes nothing when the question is not the current one or its book is closed already. */
     suspend fun closeBook(question: OccurrenceKey): Boolean
 
     /** Leaves a checked question for the next one. Repeating it does not skip another question. */

@@ -12,6 +12,7 @@ import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.GradingResult
 import io.github.maershal.spanigation.domain.learning.ItemKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.OccurrencePhase
 import io.github.maershal.spanigation.domain.learning.ReviewState
 import io.github.maershal.spanigation.domain.learning.Session
@@ -215,6 +216,47 @@ class SessionRepositoryTest {
         assertEquals(listOf(true, false, false), db.database.openHelper.readableDatabase
             .query("SELECT helped FROM session_occurrences WHERE position < 3 ORDER BY position")
             .use { rows -> buildList { while (rows.moveToNext()) add(rows.getInt(0) == 1) } })
+    }
+
+    @Test
+    fun bookTakesOnlyFormsOfItsOwnPage() = runBlocking {
+        db.loadStarterDeck()
+        val first = checkNotNull(started(practice).current)
+        db.execute("UPDATE forms SET category = 'ind.impf' WHERE id = 'conseguir.pret.2sg'")
+        assertTrue(sessions.openBook(first.key))
+        val before = db.dump()
+        for (foreign in listOf("hacer.pret.1sg", "conseguir.pret.2sg", "nobody.pret.1sg", "")) {
+            for (isUnfolded in listOf(true, false)) {
+                assertFalse(foreign, sessions.setUnfolded(first.key, foreign, isUnfolded))
+            }
+        }
+        assertEquals(before, db.dump())
+        assertTrue(sessions.setUnfolded(first.key, "conseguir.pret.3pl", true))
+    }
+
+    /** The book is left open on purpose, as if the round had moved on or ended before a late command arrived. */
+    @Test
+    fun lateBookCommandsChangeNothing() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(practice.copy(answerMethod = AnswerMethod.TYPED))
+        val (first, second) = session.questions
+        suspend fun assertIgnored(key: OccurrenceKey, formId: String) {
+            val before = db.dump()
+            assertFalse(sessions.setUnfolded(key, formId, true))
+            assertFalse(sessions.setUnfolded(key, formId, false))
+            assertFalse(sessions.closeBook(key))
+            assertFalse(sessions.openBook(key))
+            assertEquals(before, db.dump())
+        }
+
+        reviews.grade(first.key, Answer.DontKnow)
+        assertTrue(sessions.openBook(first.key))
+        assertTrue(sessions.advance(first.key))
+        assertIgnored(first.key, first.item.id)
+
+        assertTrue(sessions.openBook(second.key))
+        assertTrue(sessions.close(session.id))
+        assertIgnored(second.key, second.item.id)
     }
 
     @Test

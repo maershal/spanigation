@@ -139,6 +139,17 @@ interface LearningDao {
     )
     suspend fun openBook(sessionId: String, position: Int, forms: String)
 
+    /** Whether both forms belong to the same verb and tense, which is what one page of the book shows. */
+    @Query(
+        """
+        SELECT EXISTS(
+            SELECT 1 FROM forms a JOIN forms b ON b.verbId = a.verbId AND b.category = a.category
+            WHERE a.id = :formId AND b.id = :otherId
+        )
+        """,
+    )
+    suspend fun areOnOnePage(formId: String, otherId: String): Boolean
+
     /** Changes nothing when the book is closed. A null [forms] closes it. */
     @Query(
         """

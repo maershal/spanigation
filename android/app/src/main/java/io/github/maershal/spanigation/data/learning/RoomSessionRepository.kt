@@ -142,8 +142,7 @@ class RoomSessionRepository(
 
     override suspend fun openBook(question: OccurrenceKey): Boolean = database.withTransaction {
         val row = currentOf(question) ?: return@withTransaction false
-        val formId = if (row.kind == ItemKind.FORM) row.itemId else dao.targetForm(row.itemId)
-        if (formId == null) return@withTransaction false
+        val formId = askedForm(row) ?: return@withTransaction false
         if (row.openBookForms == null) {
             dao.openBook(question.sessionId, question.position, Json.encodeToString(setOf(formId)))
         }
@@ -152,14 +151,17 @@ class RoomSessionRepository(
 
     override suspend fun setUnfolded(question: OccurrenceKey, formId: String, isUnfolded: Boolean): Boolean =
         database.withTransaction {
-            val forms = dao.occurrence(question.sessionId, question.position)?.unfoldedForms()
-                ?: return@withTransaction false
+            val row = currentOf(question) ?: return@withTransaction false
+            val forms = row.unfoldedForms() ?: return@withTransaction false
+            val asked = askedForm(row) ?: return@withTransaction false
+            if (!dao.areOnOnePage(asked, formId)) return@withTransaction false
             val changed = if (isUnfolded) forms + formId else forms - formId
             dao.setBookForms(question.sessionId, question.position, Json.encodeToString(changed)) == 1
         }
 
-    override suspend fun closeBook(question: OccurrenceKey): Boolean =
-        dao.setBookForms(question.sessionId, question.position, null) == 1
+    override suspend fun closeBook(question: OccurrenceKey): Boolean = database.withTransaction {
+        currentOf(question) != null && dao.setBookForms(question.sessionId, question.position, null) == 1
+    }
 
     override suspend fun advance(question: OccurrenceKey): Boolean = database.withTransaction {
         if (currentOf(question)?.phase != OccurrencePhase.CHECKED) return@withTransaction false
@@ -185,6 +187,10 @@ class RoomSessionRepository(
         if (session?.openKind == null || session.currentPosition != question.position) return null
         return dao.occurrence(question.sessionId, question.position)
     }
+
+    /** The form at which the book of this question opens. */
+    private suspend fun askedForm(row: OccurrenceEntity): String? =
+        if (row.kind == ItemKind.FORM) row.itemId else dao.targetForm(row.itemId)
 
     /** Reads the open round after skipping every current question that can no longer be asked as planned. */
     private suspend fun openSession(kind: ItemKind): Session? {

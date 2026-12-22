@@ -34,6 +34,7 @@
 - Nieudany zapis motywu nie zamyka aplikacji: zostaje poprzedni motyw i można ponowić zapis.
 - Poprawna odpowiedź zapisana inaczej niż wzorzec, np. wielkimi literami, jest pokazana jako „Twój wpis”.
 - Karta w myślach wypełnia wolną część ekranu, ma krótszą nazwę czasu na plakietce, a po odkryciu nic się na ekranie nie przesuwa.
+- Książka odrzuca spóźnione polecenia do poprzedniej karty lub zakończonej rundy oraz formy spoza pokazanego hasła i czasu.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 
