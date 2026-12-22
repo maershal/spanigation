@@ -53,6 +53,7 @@
 
 - Zasady przygotowania słownika: silnik reguł, porównanie z otwartymi źródłami i próg 25 czasowników. `spanish-checker` nie otwiera już SpanishDict ani stron RAE.
 - Narzędzie na komputer, które tworzy formy czasowników z objaśnieniem budowy. Nie zmienia aplikacji ani jej treści.
+- Cztery paczki do importu: 25 czasowników w presente, indefinido, imperfecto i perfecto, z objaśnieniem budowy. Czekają na zatwierdzenie.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

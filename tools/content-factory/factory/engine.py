@@ -37,6 +37,9 @@ IMPERFECT = {
 FUTURE = "é ás á emos éis án"
 WEAK = {("e", "ie"): "i", ("o", "ue"): "u", ("e", "i"): "i"}
 REGULAR = "Odmiana regularna w tym czasie."
+REGULAR_FORM = "Ta forma jest regularna."
+NO_REASON = (REGULAR, REGULAR_FORM)
+HIATUS = "Akcent nad í pokazuje, że to osobna sylaba."
 SUBJ = "presente de subjuntivo"
 STRESS = " Znak akcentu pokazuje, że nacisk zostaje na tej samej sylabie."
 AUXILIARIES = {"acabar": Verb("acabar")}
@@ -177,7 +180,7 @@ def _join(verb: Verb, stem: Stem, ending: str, regular: str = REGULAR) -> Answer
         kinds.add("y")
     elif text and text[-1] in "aeo" and ending[0] == "i" and ending[1:2] not in tuple("aeoó"):
         ending = "í" + ending[1:]
-        why = f"{why} Akcent nad í pokazuje, że to osobna sylaba.".strip()
+        why = f"{why} {HIATUS}".strip()
         kinds.add("hiatus")
     elif text and text[-1] in "ií" and verb.group == "ir" and ending[0] == "i":
         ending = ending[1:]
@@ -205,6 +208,14 @@ def _changed(verb: Verb, new: str, why: str, kind: str = "vowel") -> Stem:
     return Stem(_split_at_vowel(verb, new), why, frozenset({"vowel"}))
 
 
+def _honest(cells: dict[str, tuple[Answer, ...]]) -> dict[str, tuple[Answer, ...]]:
+    """A tense is called regular only when all six persons are; otherwise only the form is."""
+    if all(a.why == REGULAR for answers in cells.values() for a in answers):
+        return cells
+    return {p: tuple(replace(a, why=REGULAR_FORM) if a.why == REGULAR else a for a in answers)
+            for p, answers in cells.items()}
+
+
 def _present(verb: Verb) -> dict[str, tuple[Answer, ...]]:
     if full := _full(verb, "ind.pres"):
         return dict(zip(SIX, full))
@@ -222,10 +233,9 @@ def _present(verb: Verb) -> dict[str, tuple[Answer, ...]]:
             else:
                 stem = _changed(verb, b, f"W tym czasie {verb.lemma} zmienia {a} na {b} w formach {persons}.", "stressed")
         if verb.glide and person in BOOT and not (person == "1sg" and verb.yo):
-            stem = Stem(stem.pieces, "W tej formie przed końcówką pojawia się y.", frozenset({"y"}))
-            ending = "y" + ending
+            stem = Stem((*stem.pieces, ("", "y")), "W tej formie przed końcówką pojawia się y.", frozenset({"y"}))
         out[person] = (_join(verb, _spelled(verb, stem, ending), ending),)
-    return out
+    return _honest(out)
 
 
 def _subjunctive(verb: Verb) -> dict[str, tuple[Answer, ...]]:
@@ -252,10 +262,9 @@ def _subjunctive(verb: Verb) -> dict[str, tuple[Answer, ...]]:
                 stem = replace(stem, why=f"Tutaj {a} zostaje. W tym czasie {verb.lemma} zmienia {a} na {b}, "
                                          "ale nie dla nosotros i vosotros.")
         elif verb.glide:
-            stem = replace(stem, why="W tym czasie przed końcówką pojawia się y.", kinds=frozenset({"y"}))
-            ending = "y" + ending
+            stem = Stem((*stem.pieces, ("", "y")), "W tym czasie przed końcówką pojawia się y.", frozenset({"y"}))
         out[person] = (_join(verb, _spelled(verb, stem, ending), ending),)
-    return out
+    return _honest(out)
 
 
 def _preterite(verb: Verb) -> dict[str, tuple[Answer, ...]]:
@@ -284,7 +293,7 @@ def _preterite(verb: Verb) -> dict[str, tuple[Answer, ...]]:
                 stem = replace(stem, why=f"Tutaj {a} zostaje. W tym czasie {verb.lemma} zmienia {a} na {weak} "
                                          "tylko w trzeciej osobie.")
         out[person] = (_join(verb, _spelled(verb, stem, ending), ending),)
-    return out
+    return _honest(out)
 
 
 def _imperfect(verb: Verb) -> dict[str, tuple[Answer, ...]]:
@@ -414,7 +423,7 @@ def _imperative(verb: Verb, present, subjunctive) -> dict[str, tuple[Answer, ...
     else:
         el = present["3sg"][0]
         why = "Rozkaz dla tú wygląda jak forma él w presente."
-        tu = replace(el, why=why if el.why == REGULAR else f"{why} {_from_tense(el.why, 'presente')}")
+        tu = replace(el, why=why if el.why in NO_REASON else f"{why} {_from_tense(el.why, 'presente')}")
     out["2sg"] = (tu,)
     for person, who in (("3sg", "usted"), ("1pl", "nosotros"), ("3pl", "ustedes")):
         if full := _full(verb, f"imp.aff.{person}"):
@@ -422,7 +431,7 @@ def _imperative(verb: Verb, present, subjunctive) -> dict[str, tuple[Answer, ...
             continue
         form = subjunctive[person][0]
         why = f"Rozkaz dla {who} to forma z presente de subjuntivo."
-        out[person] = (replace(form, why=why if form.why == REGULAR else f"{why} {_from_tense(form.why, SUBJ)}"),)
+        out[person] = (replace(form, why=why if form.why in NO_REASON else f"{why} {_from_tense(form.why, SUBJ)}"),)
     base = verb.base
     how = f"Odrzuć -se, a w {base} zamień końcowe -r na -d." if verb.pronominal else "W bezokoliczniku zamień końcowe -r na -d."
     out["2pl"] = (Answer(base[:-1] + "d", _tidy([("keep", base[:-1]), ("remove", "r"), *_drop_se(verb), ("add", "d")]),
@@ -496,7 +505,7 @@ def conjugate(lemma: str) -> tuple[list[Form], dict[tuple[str, str], str]]:
         pronoun = f"{PRONOUN[person]} " if verb.pronominal else ""
         why = "Zakaz to no i forma z presente de subjuntivo."
         table["imp.neg"][person] = tuple(
-            _prefixed(a, f"no {pronoun}", (why if a.why == REGULAR else f"{why} {_from_tense(a.why, SUBJ)}")
+            _prefixed(a, f"no {pronoun}", (why if a.why in NO_REASON else f"{why} {_from_tense(a.why, SUBJ)}")
                       + (f" Zaimek {pronoun.strip()} stoi przed czasownikiem." if pronoun else ""))
             for a in simple["subj.pres"][person])
     if verb.pronominal:
@@ -514,6 +523,8 @@ def conjugate(lemma: str) -> tuple[list[Form], dict[tuple[str, str], str]]:
                 for aux in haber[tense][person]:
                     why = f"Połącz {aux.text} (forma haber) z nieodmiennym imiesłowem {part.text}."
                     how = "Ten imiesłów jest nieregularny." if "participle" in part.kinds else ""
+                    if "hiatus" in part.kinds:
+                        how = HIATUS
                     if pronoun:
                         how = f"{how} Zaimek {pronoun} stoi przed formą haber.".strip()
                     answers.append(_prefixed(part, f"{pronoun} {aux.text} ".lstrip(), why, how))

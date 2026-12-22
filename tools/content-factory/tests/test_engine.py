@@ -171,6 +171,15 @@ def test_rules_state_where_the_change_applies():
                 assert all("W tym czasie" not in a.rule for a in form.answers), form.id
 
 
+def test_a_tense_is_called_regular_only_as_a_whole():
+    for verb in CORE + PROBES:
+        for category in ("ind.pres", "ind.pret", "ind.impf", "subj.pres"):
+            answers = [a for f in conjugate(verb.lemma)[0] if f.category == category for a in f.answers]
+            claims = ["Odmiana regularna w tym czasie." in a.rule for a in answers]
+            assert all(claims) or not any(claims), (verb.lemma, category)
+    assert rule("hacer.pres.2sg").startswith("Ta forma jest regularna.")
+
+
 def test_unknown_verb_is_refused():
     with pytest.raises(KeyError):
         conjugate("andar")

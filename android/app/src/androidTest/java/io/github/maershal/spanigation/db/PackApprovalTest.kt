@@ -136,6 +136,32 @@ class PackApprovalTest {
     }
 
     @Test
+    fun verbPacksJoinTheStarterDeckOneByOne() = runBlocking {
+        val packs = listOf("presente", "indefinido", "imperfecto", "perfecto").map { TestDatabase.sample("czasowniki-25-$it.json") }
+        db.loadStarterDeck()
+        gradeHacer()
+        val before = learning()
+
+        val results = packs.map { pack ->
+            val draft = save(pack)
+            assertEquals(emptyList<Conflict>(), draft.second.comparison.conflicts)
+            approve(draft)
+        }
+        // 13 verbs are new only once and the starter deck already has 72 forms with builds in indefinido.
+        assertEquals(ADDED.map { ApprovalResult.Approved(added = it, changed = 0) }, results)
+        db.reopen()
+        val summary = db.repository.summary.first()
+        assertEquals(listOf(25, 594, 546), listOf(summary.verbs, summary.forms, summary.builds))
+        assertEquals(before, learning())
+
+        for (pack in packs) assertEquals(ApprovalResult.Approved(0, 0), approve(save(pack)))
+        // Madrid gives no regularity, which must not count as a change.
+        val madridAfter = save(madrid)
+        assertEquals(emptyList<Conflict>(), madridAfter.second.comparison.conflicts)
+        assertEquals(ApprovalResult.Approved(added = 10, changed = 0), approve(madridAfter))
+    }
+
+    @Test
     fun oneDraftApprovedTwiceAtOnceIsStoredOnce() = runBlocking {
         db.loadStarterDeck()
         val draft = save(madrid)
@@ -328,5 +354,8 @@ class PackApprovalTest {
 
     private companion object {
         const val HACER = "hacer.pret.2pl"
+
+        /** New records in presente, indefinido, imperfecto and perfecto. */
+        val ADDED = listOf(289, 144, 288, 294)
     }
 }

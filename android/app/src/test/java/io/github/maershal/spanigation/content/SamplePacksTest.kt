@@ -47,6 +47,34 @@ class SamplePacksTest {
     }
 
     @Test
+    fun verbPacksFillFourTenses() {
+        val packs = Packs.verbTenses.map { valid(it) }
+        assertEquals(
+            listOf(VerbCategory.PRESENT, VerbCategory.PRETERITE, VerbCategory.IMPERFECT, VerbCategory.PERFECT),
+            packs.map { pack -> pack.forms.map { it.slot.category }.distinct().single() },
+        )
+        assertEquals(listOf(150, 150, 150, 144), packs.map { it.forms.size })
+        assertEquals(listOf(0, 0, 0, 6), packs.map { it.notApplicable.size })
+        assertEquals(546, packs.sumOf { it.builds.size })
+        assertEquals("The same verbs in every pack", 25, packs.map { it.verbs }.distinct().single().size)
+        for (pack in packs) {
+            val lemmas = pack.verbs.associate { it.id to it.lemma }
+            val forms = pack.forms.associateBy { it.id }
+            for (build in pack.builds) {
+                val form = forms.getValue(build.formId)
+                assertEquals(lemmas[form.slot.verbId], build.input)
+                assertTrue(build.output in form.answers)
+            }
+        }
+        // What the starter deck already teaches must stay the same.
+        val starter = valid(Packs.starter)
+        val indefinido = packs[1]
+        assertTrue(indefinido.forms.containsAll(starter.forms))
+        assertTrue(indefinido.builds.containsAll(starter.builds))
+        assertTrue(indefinido.verbs.containsAll(starter.verbs))
+    }
+
+    @Test
     fun madridIsValidOnItsOwn() {
         val pack = valid(Packs.madrid)
         assertEquals(listOf(6, 8, 10), pack.run { listOf(verbs, forms, exercises).map { it.size } })

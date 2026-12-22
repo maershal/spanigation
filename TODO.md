@@ -144,7 +144,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Przygotowanie treści (po R01)
 - [x] CF-1: silnik odmiany i zestaw 25 czasowników w `tools/content-factory/`.
-- [ ] Właściciel: potwierdzić zakres *haber* (decyzja 122).
+- [ ] Właściciel: przejrzeć i zatwierdzić paczki `content/czasowniki-25-*.json`, najlepiej po jednym czasie (decyzja 124).
+- [ ] Notki „O czasie” dla presente, imperfecto i perfecto. Teraz ma ją tylko indefinido.
+- [ ] Wybór czasów do rundy (zestawy). Bez niego nowe karty mieszają wszystkie zatwierdzone czasy.
 - [ ] CF-2: polecenie `compare` z zapisem pochodzenia źródeł. W CF-1 porównanie zrobił skrypt lokalny w `private-data/`.
 - [ ] Decyzja właściciela: repozytorium na GitHubie jest publiczne, a rozdział A specyfikacji zakłada prywatne.
 - [x] Próba SpanishDict na 25 czasownikach (decyzja 119): z 2400 porównanych pozycji 2353 jednakowe z Wikisłownikiem lub regułą. 43 z 47 różnic to rzadkie *escripto* w Wikisłowniku.

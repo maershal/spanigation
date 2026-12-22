@@ -1,12 +1,37 @@
 """Writes pack format v1. The same input always gives the same bytes."""
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
-from .engine import conjugate, is_regular
+from .engine import CATEGORIES, conjugate, is_regular
+from .lexicon import CORE, Verb
 
-PACK_ID = "zestaw-wzorcowy-25"
+TOOL = Path(__file__).resolve().parents[1]
 LIMIT = 5 * 1024 * 1024
+
+
+@dataclass(frozen=True)
+class Release:
+    id: str
+    title: str
+    source: str
+    folder: Path
+    categories: tuple[str, ...] = CATEGORIES
+    verbs: tuple[Verb, ...] = CORE
+
+
+RELEASES = {release.id: release for release in (
+    Release("zestaw-wzorcowy-25", "Zestaw wzorcowy – 25 czasowników",
+            "Własny silnik odmiany, tools/content-factory. Szkic do testów, niezatwierdzony do nauki.", TOOL / "out"),
+    # One tense each: the app cannot limit a round to one tense yet, so the owner adds them one by one.
+    *(Release(f"czasowniki-25-{name}", f"25 czasowników – {name}",
+              "Formy i objaśnienia z własnego silnika odmiany, porównane z angielskim Wikisłownikiem. "
+              "Znaczenia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-22.",
+              TOOL.parents[1] / "content", (category,))
+      for name, category in (("presente", "ind.pres"), ("indefinido", "ind.pret"),
+                             ("imperfecto", "ind.impf"), ("perfecto", "ind.perf"))),
+)}
 
 
 def _block(block) -> dict[str, str]:
@@ -15,13 +40,12 @@ def _block(block) -> dict[str, str]:
     return {"op": block[0], "text": block[1]}
 
 
-def build_pack(verbs) -> dict:
+def build_pack(release: Release) -> dict:
     pack = {
-        "schemaVersion": 1, "packId": PACK_ID, "titlePl": "Zestaw wzorcowy – 25 czasowników", "locale": "es-ES",
-        "source": "Własny silnik odmiany, tools/content-factory. Szkic do testów, niezatwierdzony do nauki.",
+        "schemaVersion": 1, "packId": release.id, "titlePl": release.title, "locale": "es-ES", "source": release.source,
         "verbs": [], "forms": [], "exercises": [], "builds": [], "notApplicable": [],
     }
-    for verb in verbs:
+    for verb in release.verbs:
         if not verb.pl:
             raise ValueError(f"{verb.lemma} has no Polish meaning")
         entry = {"id": verb.id, "lemma": verb.lemma, "pl": verb.pl,
@@ -29,22 +53,26 @@ def build_pack(verbs) -> dict:
         pack["verbs"].append(entry | ({"pronominal": True} if verb.pronominal else {}))
         forms, gaps = conjugate(verb.lemma)
         for form in forms:
+            if form.category not in release.categories:
+                continue
             pack["forms"].append({"id": form.id, "verbId": verb.id, "category": form.category,
                                   "person": form.person, "answers": [a.text for a in form.answers]})
             pack["builds"] += [
                 {"formId": form.id, "answer": a.text, "rulePl": a.rule, "blocks": [_block(b) for b in a.blocks]}
                 for a in form.answers if a.blocks]
         pack["notApplicable"] += [
-            {"verbId": verb.id, "category": c, "person": p, "reasonPl": reason} for (c, p), reason in gaps.items()]
+            {"verbId": verb.id, "category": c, "person": p, "reasonPl": reason} for (c, p), reason in gaps.items()
+            if c in release.categories]
     return pack
 
 
-def write_pack(verbs, folder: Path) -> tuple[Path, dict[str, int]]:
-    pack = build_pack(verbs)
+def write_pack(release: Release, folder: Path | None = None) -> tuple[Path, dict[str, int]]:
+    folder = folder or release.folder
+    pack = build_pack(release)
     data = (json.dumps(pack, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
     if len(data) > LIMIT:
-        raise ValueError(f"{PACK_ID} is over 5 MiB")
+        raise ValueError(f"{release.id} is over 5 MiB")
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{PACK_ID}.json"
+    path = folder / f"{release.id}.json"
     path.write_bytes(data)
     return path, {k: len(v) for k, v in pack.items() if isinstance(v, list)} | {"bytes": len(data)}
