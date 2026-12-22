@@ -114,6 +114,9 @@
 | 110 | 2026-12-22 | Czasy bez danych są wymienione z nazwy pod tabelami, bez rozwijania. Pełna treść jest czytana tylko dla otwartych czasów | 20 pustych tabel udawałoby pełną bibliotekę |
 | 111 | 2026-12-22 | Przycisk notki pokazuje „? O czasie”, a czytnik ekranu słyszy „O czasie: [nazwa]”. Notka zajmuje osobny widok | Nazwa stoi obok w nagłówku; powtórzona zabrałaby drugi wiersz. Przyjęte przez właściciela 2026-12-22 |
 | 112 | 2026-12-22 | Hasło i zakładki stoją nad listą, a przy powiększonym tekście lub niskim ekranie przewijają się razem z nią. Zakładki są wtedy jedna pod drugą | Przyklejony nagłówek zasłaniałby wiersze, a na 320 dp z tekstem 200% zajął ponad pół ekranu |
+| 113 | 2026-12-22 | Migrację 2 → 3 zlecił właściciel w poleceniu 11a. Room sam dodaje pustą tabelę `practice_exclusions` z kluczem `(kind, itemId)`; pozostałych tabel nie zmienia | Zgoda, o której mówi decyzja 56. Brak wiersza to brak wyłączenia, więc stare dane nie wymagają przeliczenia |
+| 114 | 2026-12-22 | Wyłączenia odejmuje czysta reguła `PracticeExclusions.allows` od kandydatów do rundy. Zdanie sprawdza się tylko po formie docelowej. Planer i wznawianie rundy ich nie znają | Jedno miejsce obejmuje karty, zdania zastępcze, zaległości, liczniki i najbliższy termin, a otwarta runda nie traci pytania. Plany dla tych samych kandydatów są bez zmian, więc wersja planera też |
+| 115 | 2026-12-22 | Tabela wyłączeń nie ma klucza obcego, a import, korekta i cofnięcie jej nie dotykają. Wpis zostaje także przy wycofanej treści | Rodzaj decyduje, której tabeli dotyczy ID. Przywrócone hasło ma wrócić z tym samym ustawieniem (E) |
 
 ## Biblioteki dodane w etapie 03
 

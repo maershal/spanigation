@@ -20,6 +20,7 @@ import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.Clock
 import java.time.Instant
@@ -29,7 +30,12 @@ import java.time.ZoneOffset
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -339,7 +345,125 @@ class SessionRepositoryTest {
         assertEquals(filter, sessions.resume(ItemKind.EXERCISE)?.filter)
     }
 
+    // Switched off in practice
+
+    @Test
+    fun formSwitchedOffStaysInTheOpenRoundAndLeavesTheNext() = runBlocking {
+        db.loadStarterDeck()
+        val hacer = "hacer.pret.2sg"
+        startedWith(practice, hacer)
+        gradeAll { it != hacer }
+        val open = started(practice)
+        assertTrue("A correction always gets in", open.questions.any { it.item.id == hacer })
+
+        db.repository.setInPractice(PracticeTarget.FORM, hacer, false)
+        db.reopen()
+        assertEquals("The open round is as it was", open, sessions.resume(ItemKind.FORM))
+        assertTrue("It is still asked and graded", hacer in gradeAll { it != hacer })
+        val waiting = checkNotNull(reviews.state(form(hacer)))
+        assertEquals(0, waiting.step)
+
+        val overview = sessions.overview(ItemKind.FORM).first()
+        assertEquals("Not counted as a mistake to repeat", 0, overview.toFix)
+        assertTrue(sessions.start(practice.copy(correctionsOnly = true)) is StartResult.NothingToAsk)
+        val next = started(practice)
+        assertTrue(next.questions.none { it.item.id == hacer })
+        sessions.close(next.id)
+        assertEquals(waiting, reviews.state(form(hacer)))
+
+        db.repository.setInPractice(PracticeTarget.FORM, hacer, true)
+        assertEquals(waiting, reviews.state(form(hacer)))
+        val back = started(practice.copy(correctionsOnly = true))
+        assertEquals(listOf(hacer), back.questions.map { it.item.id })
+    }
+
+    @Test
+    fun verbSwitchedOffKeepsItsOpenQuestion() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(practice)
+        val current = checkNotNull(session.current)
+        assertTrue(sessions.openBook(current.key))
+        val before = sessions.resume(ItemKind.FORM)
+        db.repository.setInPractice(PracticeTarget.VERB, current.item.id.substringBefore('.'), false)
+        assertEquals(before, sessions.resume(ItemKind.FORM))
+        gradeCurrent(session, knewIt = true)
+        assertEquals(1, sessions.resume(ItemKind.FORM)?.position)
+    }
+
+    @Test
+    fun everythingSwitchedOffLeavesAnEmptyPoolAndAWholeDictionary() = runBlocking {
+        db.loadStarterDeck()
+        startedWith(practice, "hacer.pret.2sg")
+        gradeAll { it != "hacer.pret.2sg" }
+        sessions.close(checkNotNull(sessions.resume(ItemKind.FORM)).id)
+        val states = db.dump().getValue("review_states")
+        val verbs = db.repository.search().first()
+        val ids = verbs.matches.map { it.verb.id }
+        val full = sessions.overview(ItemKind.FORM).first()
+
+        for (id in ids) db.repository.setInPractice(PracticeTarget.VERB, id, false)
+        val empty = sessions.overview(ItemKind.FORM).first()
+        assertEquals(listOf(0, 0, 0), listOf(empty.toFix, empty.available, empty.nextRoundSize))
+        assertNull("The due days of hidden cards are not announced", empty.nextDueDay)
+        assertEquals(StartResult.NothingToAsk(null), sessions.start(practice))
+        assertEquals(verbs, db.repository.search().first())
+
+        for (id in ids) db.repository.setInPractice(PracticeTarget.VERB, id, true)
+        assertEquals(full, sessions.overview(ItemKind.FORM).first())
+        assertEquals(states, db.dump().getValue("review_states"))
+    }
+
+    /** The same open overview all the time, the way the screen keeps it. */
+    @Test
+    fun openOverviewFollowsTheSwitches() = runBlocking {
+        db.loadStarterDeck()
+        val available = Channel<Int>(Channel.UNLIMITED)
+        val open = launch(Dispatchers.Default) {
+            sessions.overview(ItemKind.FORM).collect { available.send(it.available) }
+        }
+        suspend fun next() = withTimeout(10_000) { available.receive() }
+        assertEquals(72, next())
+        db.repository.setInPractice(PracticeTarget.FORM, "hacer.pret.2sg", false)
+        assertEquals(71, next())
+        db.repository.setInPractice(PracticeTarget.VERB, "hacer", false)
+        assertEquals(66, next())
+        db.repository.setInPractice(PracticeTarget.VERB, "hacer", true)
+        assertEquals(71, next())
+        open.cancelAndJoin()
+    }
+
     // Quiz
+
+    @Test
+    fun sentencesOfAFormSwitchedOffLeaveTheNextQuiz() = runBlocking {
+        val hotel = "madryt-demo-01.01"
+        val museum = "madryt-demo-01.04"
+        db.import(TestDatabase.sample("madryt-demo.json"))
+        val target = "tener.pres.2pl"
+        val quizAboutIt = quiz.copy(
+            filter = SessionFilter(FormFilter(categories = setOf(VerbCategory.PRESENT), persons = setOf(Person.SECOND_PLURAL))),
+        )
+        val open = started(quizAboutIt.copy(filter = quizAboutIt.filter.copy(topics = setOf("hotel"))))
+        db.repository.setInPractice(PracticeTarget.FORM, target, false)
+        assertEquals("The open quiz is as it was", open, sessions.resume(ItemKind.EXERCISE))
+        reviews.grade(checkNotNull(open.current).key, Answer.Typed("teneis"))
+        sessions.close(open.id)
+        val waiting = reviews.state(exercise(hotel))
+
+        val corrections = quizAboutIt.copy(correctionsOnly = true)
+        assertEquals("Neither the sentence nor a substitute", StartResult.NothingToAsk(null), sessions.start(corrections))
+        val whole = started(quiz)
+        assertEquals("The rest of the ten", 0, whole.questions.count { it.item.id == hotel || it.item.id == museum })
+        sessions.close(whole.id)
+
+        db.repository.setInPractice(PracticeTarget.VERB, "tener", false)
+        db.repository.setInPractice(PracticeTarget.FORM, target, true)
+        assertEquals("The verb is off", StartResult.NothingToAsk(null), sessions.start(corrections))
+        db.repository.setInPractice(PracticeTarget.VERB, "tener", true)
+        assertEquals(waiting, reviews.state(exercise(hotel)))
+        val back = started(corrections).questions.single()
+        assertEquals(museum to hotel, back.item.id to back.substituteFor)
+    }
 
     /** The example from chapter D: after a mistake in the hotel sentence, the museum one is asked. */
     @Test

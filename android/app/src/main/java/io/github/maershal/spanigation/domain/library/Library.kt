@@ -46,7 +46,10 @@ interface LibraryRepository {
     /** Names of forms by form ID, without their answers. Withdrawn ones too, because past grades refer to them. */
     suspend fun formTitles(formIds: Collection<String>): Map<String, FormTitle>
 
-    /** Light keys for planning a round, ordered by form ID. Answers and explanations are not loaded. */
+    /**
+     * Light keys for planning a round, ordered by form ID. Answers and explanations are not loaded.
+     * Leaves out what is switched off in practice.
+     */
     suspend fun formCandidates(filter: FormFilter = FormFilter()): List<FormCandidate>
 
     /** The same for exercises. [filter] applies to the target form; empty [levels] or [topics] mean any. */
@@ -55,6 +58,14 @@ interface LibraryRepository {
         levels: Set<Level> = emptySet(),
         topics: Set<String> = emptySet(),
     ): List<ExerciseCandidate>
+
+    suspend fun practiceExclusions(): PracticeExclusions
+
+    /**
+     * Switches one verb or one form on or off for rounds planned from now on. Repeating it changes nothing. The open
+     * round, grades, due days and the content stay as they are, and so do the separate switches of a verb's forms.
+     */
+    suspend fun setInPractice(target: PracticeTarget, id: String, isIn: Boolean)
 
     /** What the validator needs in order to check a pack that refers to existing content. */
     suspend fun knownContent(references: PackReferences): KnownContent

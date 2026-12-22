@@ -122,7 +122,11 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] 09a: zmierzyć na telefonie p95 wyszukiwania przy 2000 haseł (G02, cel 300 ms). Każde zapytanie czyta klucze wszystkich aktywnych haseł; gdyby było za wolno, zaproponować kolumnę ze znormalizowanym znaczeniem i migrację.
 - [ ] Sortowanie według rangi: decyzja właściciela, gdy pojawią się dane. Hasła bez rangi jako osobna grupa „brak danych”.
 - [x] W2: dolny pasek razem z drugą działającą sekcją (09b, „Dzisiaj” i „Biblioteka”).
-- [ ] W6: tabela wyłączeń z ćwiczeń i kolejna migracja bazy (decyzje 41, 56 i 60). Wcześniej nie pokazywać przełącznika ani filtrów włączenia.
+- [x] W6: tabela wyłączeń z ćwiczeń, migracja 2 → 3 i dobór nowych rund (11a, decyzje 113–115).
+- [ ] W6: przełączniki „W ćwiczeniach”, liczba x/y, „Włącz wszystkie formy” i filtry listy (11b).
+- [ ] 11b: gdy pula jest pusta przez wyłączenia, „Dzisiaj” ma wskazać je jako powód i prowadzić do ich listy (C „Wyłączenie z ćwiczeń”).
+- [ ] 11a: test `allTensesOpenFromTheBookAndReturnToIt` ma czekać na rozwinięcie wiersza, zamiast sprawdzać je od razu po stuknięciu.
+- [ ] Kopia prywatna (etap 12) musi obejmować tabelę `practice_exclusions` (G03). Bez niej przywrócenie włączyłoby z powrotem wszystkie formy.
 
 ## Odłożone do osobnej decyzji
 - [ ] Cel dzienny i historia kart (W2).

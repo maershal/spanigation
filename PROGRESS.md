@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela.
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Baza w wersji 3 pamięta wyłączenia z ćwiczeń, a nowe rundy je pomijają (11a); przełączników na ekranie jeszcze nie ma.
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -19,7 +19,7 @@ Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Stuknięcie hasła otwiera jego tabele czasów w zakładkach „Oznajmujący”, „Łączący” i „Inne”. Można rozwinąć kilka czasów i osób naraz. Czasy bez danych są wymienione z nazwy, a „? O czasie” jest tylko przy czasie z notką. Powrót z notki, obrót i ponowne uruchomienie wracają w to samo miejsce.
 - „Zobacz wszystkie czasy” w książce otwiera te same tabele, gdy hasło ma formy w co najmniej dwóch czasach. Talia startowa ma jeden czas, więc przycisku na razie nie widać.
 
-Nie ma jeszcze wyboru zestawu, quizów ani ręcznego poprawiania wpisów.
+Nie ma jeszcze przełączników „W ćwiczeniach”, wyboru zestawu, quizów ani ręcznego poprawiania wpisów.
 
 ## Zmiany W1–W6
 
@@ -32,7 +32,7 @@ Nie ma jeszcze wyboru zestawu, quizów ani ręcznego poprawiania wpisów.
 | W3 · Kilka osób w książce | Uzgodnione, zgoda na migrację 2026-12-21 | Gotowe, baza w wersji 2 | Przyjęte z M1; ocena układu książki na telefonie czeka |
 | W4 · O czasie | Uzgodnione | Gotowe | Przyjęte z M1 |
 | W5 · Wszystkie czasy | Uzgodnione | Gotowe (10) | Układ przyjęty 2026-12-22 |
-| W6 · Lista i wyłączenia | Uzgodnione | Lista i wyszukiwanie (09b), bez wyłączeń i filtrów | Lista przyjęta 2026-12-22 |
+| W6 · Lista i wyłączenia | Uzgodnione | Lista i wyszukiwanie (09b); wyłączenia w bazie i w doborze rund (11a), bez przełączników i filtrów | Lista przyjęta 2026-12-22 |
 
 ## Odbiór M1
 
@@ -50,6 +50,24 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy wyłączeniach z ćwiczeń (11a)
+
+Dane i domena, bez zmian ekranów, 2026-12-22. Baza przechodzi z wersji 2 do 3; schematy 1 i 2, `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu, za zgodą właściciela.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne | 186 z 186, w tym 3 nowe: niezależność hasła i formy, formy dodane później, brak zdania zastępczego dla wyłączonego celu |
+| Wszystkie testy na emulatorze, jeden przebieg | 219 z 222, 2 nieudane, 1 pominięty (brak głosu es-ES). 9 nowych testów przeszło |
+| Powtórka całej klasy `PracticeFlowTest`, bez zmian w kodzie | Przeszła, razem z oboma wcześniej nieudanymi testami |
+| Baza w wersji 1 i 2 z oceną, terminem, szkicem i otwartą książką | Po migracji wszystko na miejscu; 6 form → 5 → 0 → 5 → 6, termin ten sam, otwarta runda bez zmian |
+| Forma wyłączona w trakcie rundy | Nadal pytana i oceniana; w następnej rundzie i w „Powtórz błędy” jej nie ma, po włączeniu wraca z tym samym stanem |
+| Wszystkie hasła wyłączone | Pusta pula, brak terminu, pełna lista w wyszukiwarce |
+| Zdania z paczki testowej Madryt | Wyłączony cel usuwa zdanie i jego zastępstwo; po włączeniu podmiana działa jak wcześniej |
+| Import, korekta i cofnięcie | Wyłączenia bez zmian |
+| Lint | 0 błędów, 5 ostrzeżeń o nowszych wersjach |
+
+Nie przeszły `allTensesOpenFromTheBookAndReturnToIt` (wiersz sprawdzony od razu po stuknięciu, przed zapisem) i `quickReturnWaitsForTheTextOnItsWay` (aktywność nie zamknęła się na czas). Prawdopodobna przyczyna to przeciążony emulator, ale nie jest dowiedziona, a w pełni czystego przebiegu całości nie było. Nie sprawdzano telefonu, kompilacji release ani szybkości przy dużej liczbie wyłączeń.
 
 ## Sprawdzone przy tabelach czasów (10)
 
@@ -351,6 +369,7 @@ Stan „przed” w czterech pierwszych wierszach pochodzi z poleceń SQL starego
 ## Kontrakt dla cofania i quizów
 
 - `LibraryRepository.search` to jedyna wyszukiwarka i lista haseł. Oddaje strumień jednej strony z łączną liczbą haseł; filtry wyłączeń z W6 mają dojść obok `active`, nie zamiast niego.
+- Wyłączenia z ćwiczeń: `LibraryRepository.setInPractice` ustawia jawny stan hasła lub formy, a `practiceExclusions` go oddaje. Pomijają je `formCandidates` i `exerciseCandidates`, więc każdy nowy sposób układania rundy ma brać kandydatów stamtąd. Zdanie liczy się według formy docelowej.
 - `PackImport.approve` to jedyna droga ze szkicu do biblioteki. W jednej transakcji rozpoznaje ponowienie, liczy porównanie od nowa, sprawdza cały wynik (`PackResolver`) i zapisuje go (`PlanWriter`).
 - `ChangeHistory` to jedyna droga cofania. `undo` przyjmuje obejrzany podgląd, w transakcji liczy go od nowa i przy każdej różnicy niczego nie zapisuje. Ręczna korekta (etapy 10–11) ma zapisywać partię z wpisami `changes`, inaczej nie da się jej cofnąć i zablokuje cofnięcie wcześniejszej zmiany.
 - `changes`: `recordType` to nazwa `RecordType`, a `before` i `after` mają format z `recordSnapshot`, z numerem wersji, aktywnością i partią. Wiersze `DECISION` to wybory użytkownika, nie zmiany.

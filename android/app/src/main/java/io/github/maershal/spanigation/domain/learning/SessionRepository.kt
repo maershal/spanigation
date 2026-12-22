@@ -93,7 +93,7 @@ data class PracticeOverview(
 }
 
 interface SessionRepository {
-    /** Emits again after every change of content, rounds, grades or the local date. */
+    /** Emits again after every change of content, exclusions from practice, rounds, grades or the local date. */
     fun overview(kind: ItemKind, filter: SessionFilter = SessionFilter()): Flow<PracticeOverview>
 
     /** Plans a round and stores it completely before returning it. */

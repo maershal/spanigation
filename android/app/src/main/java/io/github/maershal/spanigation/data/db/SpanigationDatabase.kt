@@ -39,8 +39,13 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         SessionEntity::class,
         OccurrenceEntity::class,
         AttemptEntity::class,
+        PracticeExclusionEntity::class,
     ],
-    autoMigrations = [AutoMigration(from = 1, to = 2, spec = SeveralFormsInBook::class)],
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2, spec = SeveralFormsInBook::class),
+        // Only adds the empty table of practice exclusions.
+        AutoMigration(from = 2, to = 3),
+    ],
 )
 abstract class SpanigationDatabase : RoomDatabase() {
     abstract fun libraryDao(): LibraryDao
@@ -58,7 +63,7 @@ abstract class SpanigationDatabase : RoomDatabase() {
     abstract fun learningDao(): LearningDao
 
     companion object {
-        const val VERSION = 2
+        const val VERSION = 3
         const val FILE_NAME = "spanigation.db"
 
         val MIGRATIONS: Array<Migration> = emptyArray()

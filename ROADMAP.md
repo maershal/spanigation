@@ -24,5 +24,5 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 2. **Odbiór M1:** przyjęty 2026-12-22 ([decyzja](DECISIONS.md) 78). Próba na telefonie i ocena układu książki zostały do zrobienia, patrz [TODO](TODO.md).
 3. **Import** (etap 08). Gotowe są: limit odpowiedzi zgodny z paczką (07b, [decyzja](DECISIONS.md) 79), porównanie paczki z biblioteką bez zapisu (07a, decyzje 80–83) ekran importu z trwałym szkicem (07c, decyzje 84–87), zatwierdzanie szkicu (08a, decyzje 88–93), cofanie ostatniej zmiany (08b, decyzje 94–98) oraz zgoda językowa związana z wydaniem talii i propozycja nowszej talii (08c, decyzje 99–100). Następny krok wybiera właściciel.
 4. **Lista czasowników i tabele czasów** (W6 bez wyłączeń, W5). Gotowy jest odczyt wyszukiwarki (09a, [decyzje](DECISIONS.md) 101–103). Ekran listy i dolny pasek (09b, decyzje 104–107) są gotowe i przyjęte przez właściciela 2026-12-22. Ekran hasła z tabelami czasów (W5, etap 10, decyzje 108–112) jest gotowy, układ przyjęty przez właściciela 2026-12-22.
-5. **Wyłączenia z ćwiczeń** (reszta W6), po kolejnej migracji.
+5. **Wyłączenia z ćwiczeń** (reszta W6). Gotowe są zapis w bazie, migracja 2 → 3 i dobór nowych rund (11a, [decyzje](DECISIONS.md) 113–115). Zostają przełączniki, liczniki x/y i filtry listy (11b).
 6. **Quizy** (etap 09).

@@ -2,14 +2,27 @@ package io.github.maershal.spanigation.db
 
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.testing.MigrationTestHelper
+import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.maershal.spanigation.data.db.AttemptResult
 import io.github.maershal.spanigation.data.db.ReviewStateEntity
 import io.github.maershal.spanigation.data.db.SessionKind
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.data.learning.FilterSnapshot
+import io.github.maershal.spanigation.data.learning.RoomReviewRepository
+import io.github.maershal.spanigation.data.learning.RoomSessionRepository
+import io.github.maershal.spanigation.data.library.RoomLibraryRepository
+import io.github.maershal.spanigation.domain.learning.Draft
+import io.github.maershal.spanigation.domain.learning.ItemKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.ReviewState
+import io.github.maershal.spanigation.domain.learning.SessionFilter
+import io.github.maershal.spanigation.domain.library.PracticeExclusions
+import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import java.time.LocalDate
+import java.time.ZoneOffset
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -118,6 +131,132 @@ class MigrationTest {
             opened.close()
             db.context.deleteDatabase(name)
         }
+    }
+
+    /** An old file with a grade, a due day and an open round, whose question has a typed text and an open book. */
+    @Test
+    fun exclusionsStartEmptyAndDoNotTouchOldLearning() {
+        for (version in 1..2) {
+            val name = "migration-exclusions-$version.db"
+            db.context.deleteDatabase(name)
+            helper.createDatabase(name, version).use { fillWithRounds(it, version) }
+            val opened = SpanigationDatabase.open(db.context, name)
+            try {
+                runBlocking { checkExclusions(opened) }
+            } finally {
+                opened.close()
+                db.context.deleteDatabase(name)
+            }
+        }
+    }
+
+    private suspend fun checkExclusions(opened: SpanigationDatabase) {
+        val library = RoomLibraryRepository(opened)
+        val sessions = RoomSessionRepository(opened, library, TestDatabase.clock, { ZoneOffset.UTC }) { 1 }
+        val reviews = RoomReviewRepository(opened, TestDatabase.clock) { ZoneOffset.UTC }
+        val due = LocalDate.parse("2026-12-23")
+        suspend fun forms() = library.formCandidates().map { it.formId }
+        suspend fun nextDueDay() = sessions.overview(ItemKind.FORM).first().nextDueDay
+
+        assertEquals(PracticeExclusions(), library.practiceExclusions())
+        val round = checkNotNull(sessions.resume(ItemKind.FORM))
+        val question = checkNotNull(round.current)
+        assertEquals(Draft("hic", 2, 5), question.draft)
+        assertEquals(setOf("hacer.pret.1sg"), question.openBookForms)
+        assertEquals(true, question.helped)
+        val all = forms()
+        assertEquals(6, all.size)
+        assertEquals(due, nextDueDay())
+
+        library.setInPractice(PracticeTarget.FORM, "hacer.pret.2sg", false)
+        assertEquals(all - "hacer.pret.2sg", forms())
+        assertEquals(null, nextDueDay())
+        library.setInPractice(PracticeTarget.VERB, "hacer", false)
+        assertEquals(emptyList<String>(), forms())
+        assertEquals("The open round is as it was", round, sessions.resume(ItemKind.FORM))
+        library.setInPractice(PracticeTarget.VERB, "hacer", true)
+        assertEquals("5 of 6", all - "hacer.pret.2sg", forms())
+        library.setInPractice(PracticeTarget.FORM, "hacer.pret.2sg", true)
+
+        assertEquals(all, forms())
+        assertEquals(due, nextDueDay())
+        assertEquals(ReviewState(2, due, 4), reviews.state(ItemKey(ItemKind.FORM, "hacer.pret.2sg")))
+        assertEquals(AttemptResult.CORRECT, opened.learningDao().attempt("old", 0)?.result)
+        assertEquals(round, sessions.resume(ItemKind.FORM))
+    }
+
+    private fun fillWithRounds(old: SupportSQLiteDatabase, version: Int) {
+        old.execSQL(
+            """
+            INSERT INTO import_batches(id, packId, titlePl, source, origin, trust, createdAt)
+            VALUES (1, 'old', 'Stara', 'test', 'IMPORT', 'APPROVED', 0)
+            """,
+        )
+        old.execSQL(
+            """
+            INSERT INTO categories(code, nameEs, groupName, position, usesHaber)
+            VALUES ('ind.pret', 'Pretérito indefinido', 'INDICATIVE', 0, 0)
+            """,
+        )
+        old.execSQL(
+            """
+            INSERT INTO verbs(id, lemma, searchKey, pl, revision, active, batchId)
+            VALUES ('hacer', 'hacer', 'hacer', 'robić', 1, 1, 1)
+            """,
+        )
+        val answers = mapOf(
+            "1sg" to "hice", "2sg" to "hiciste", "3sg" to "hizo",
+            "1pl" to "hicimos", "2pl" to "hicisteis", "3pl" to "hicieron",
+        )
+        for ((person, answer) in answers) {
+            val id = "hacer.pret.$person"
+            old.execSQL(
+                """
+                INSERT INTO forms(id, verbId, category, person, revision, active, batchId)
+                VALUES ('$id', 'hacer', 'ind.pret', '$person', 1, 1, 1)
+                """,
+            )
+            old.execSQL(
+                "INSERT INTO answers(formId, position, text, answerKey, searchKey) VALUES ('$id', 0, '$answer', '$answer', '$answer')",
+            )
+        }
+        val (bookColumn, book) =
+            if (version == 1) "bookFormId" to "hacer.pret.1sg" else "openBookForms" to """["hacer.pret.1sg"]"""
+        val filters = FilterSnapshot.encode(SessionFilter())
+        for ((session, openKind, endedAt) in listOf(Triple("old", "NULL", "9"), Triple("open", "'PRACTICE'", "NULL"))) {
+            old.execSQL(
+                """
+                INSERT INTO sessions(id, kind, openKind, correctionsOnly, filters, seed, plannerVersion, answerMethod,
+                    currentPosition, startedAt, endedAt)
+                VALUES ('$session', 'PRACTICE', $openKind, 0, '$filters', 7, 1, 'TYPED', 0, 5, $endedAt)
+                """,
+            )
+        }
+        for (values in listOf(
+            "'old', 'hacer.pret.2sg', '[\"hiciste\"]', 'tú', 'DONE', 0, '', 0, 3, NULL",
+            "'open', 'hacer.pret.1sg', '[\"hice\"]', 'yo', 'QUESTION', 1, 'hic', 2, 5, '$book'",
+        )) {
+            old.execSQL(
+                """
+                INSERT INTO session_occurrences(position, kind, contentRevision, answerMethod, sessionId, itemId,
+                    answerSnapshot, pronoun, phase, helped, draftText, draftCursor, draftVersion, $bookColumn)
+                VALUES (0, 'FORM', 1, 'TYPED', $values)
+                """,
+            )
+        }
+        old.execSQL(
+            """
+            INSERT INTO attempts(seq, sessionId, position, kind, itemId, result, helped, answerMethod, gradedAt,
+                zoneId, localDay, gradingVersion, scheduleVersion)
+            VALUES (4, 'old', 0, 'FORM', 'hacer.pret.2sg', 'CORRECT', 0, 'TYPED', 6, 'UTC', 20000, 1, 1)
+            """,
+        )
+        old.execSQL(
+            """
+            INSERT INTO review_states(kind, itemId, step, dueDay, lastSeq)
+            VALUES ('FORM', 'hacer.pret.2sg', 2, ${LocalDate.parse("2026-12-23").toEpochDay()}, 4)
+            """,
+        )
     }
 
     @Test
