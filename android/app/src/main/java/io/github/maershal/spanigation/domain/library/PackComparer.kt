@@ -37,12 +37,13 @@ object PackComparer {
             titlePl = pack.titlePl,
             source = pack.source,
             baseBatchId = library.baseBatchId,
+            revertedBatches = library.revertedBatches,
             verbs = pack.verbs.map(::verb).sortedBy { it.key },
             forms = pack.forms.map(::form).sortedBy { it.key },
             exercises = pack.exercises.map(::exercise).sortedBy { it.key },
             notes = pack.notes.map { record(it.category.code, library.notes[it.category], it) }.sortedBy { it.key },
             builds = pack.builds
-                .map { record("${it.formId} · ${it.answer}", library.builds[BuildKey(it.formId, it.answer)], it) }
+                .map { BuildKey(it.formId, it.answer).let { key -> record(key.text, library.builds[key], it) } }
                 .sortedBy { it.key },
             notApplicable = pack.notApplicable.map { exception ->
                 val formId = exception.slot.formId
@@ -101,7 +102,7 @@ object PackComparer {
             } else {
                 sameQuestions.getValue(question(after)).map { it.id }.filter { it != after.id }.sorted()
             }
-            val conflicts = listOfNotNull(
+            val conflicts = withCorrection(stored, after, listOfNotNull(
                 when {
                     before == null || before.formIds == after.formIds -> null
                     before.formIds.first() != after.formIds.first() ->
@@ -109,11 +110,12 @@ object PackComparer {
                     else -> Conflict.AcceptedFormsChanged(before.formIds, after.formIds)
                 },
                 if (copies.isEmpty()) null else Conflict.PossibleCopy(copies),
-            )
+            ))
             return ComparedRecord(
                 key = after.id,
                 status = status(stored, after, conflicts),
                 before = before?.let { FilledExercise(it, sentences(it, ::storedForm)) },
+                beforeSource = stored?.source,
                 after = FilledExercise(after, sentences(after, ::proposedForm)),
                 restores = stored?.isActive == false,
                 conflicts = conflicts,
@@ -158,20 +160,31 @@ object PackComparer {
         after: T,
         conflicts: List<Conflict> = emptyList(),
         affected: Affected = Affected(),
-    ) = ComparedRecord(
-        key = key,
-        status = status(stored, after, conflicts),
-        before = stored?.value,
-        after = after,
-        restores = stored?.isActive == false,
-        conflicts = conflicts,
-        affected = affected,
-    )
+    ): ComparedRecord<T> {
+        val all = withCorrection(stored, after, conflicts)
+        return ComparedRecord(
+            key = key,
+            status = status(stored, after, all),
+            before = stored?.value,
+            beforeSource = stored?.source,
+            after = after,
+            restores = stored?.isActive == false,
+            conflicts = all,
+            affected = affected,
+        )
+    }
+
+    /** Any other conflict that lets the user replace the record already asks about the same thing. */
+    private fun <T> withCorrection(stored: StoredRecord<T>?, after: T, conflicts: List<Conflict>): List<Conflict> {
+        val source = stored?.takeIf { it.isCorrection && !it.holds(after) }?.source ?: return conflicts
+        if (conflicts.any { it !is Conflict.PossibleCopy }) return conflicts
+        return listOf(Conflict.LaterCorrection(source)) + conflicts
+    }
 
     private fun <T> status(stored: StoredRecord<T>?, after: T, conflicts: List<Conflict>) = when {
         conflicts.isNotEmpty() -> RecordStatus.CONFLICT
         stored == null -> RecordStatus.NEW
-        stored.isActive && stored.value == after -> RecordStatus.IDENTICAL
+        stored.holds(after) -> RecordStatus.IDENTICAL
         else -> RecordStatus.CHANGED
     }
 }

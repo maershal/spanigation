@@ -133,8 +133,8 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
         )
     }
 
-    override suspend fun excerptFor(parsed: ParsedPack): LibraryExcerpt = database.withTransaction {
-        ExcerptReader(database.excerptDao(), MAX_VARIABLES)
+    override suspend fun excerptFor(parsed: ParsedPack, draftBase: Long): LibraryExcerpt = database.withTransaction {
+        ExcerptReader(database.excerptDao(), MAX_VARIABLES, draftBase)
             .read(parsed.content, knownContent(PackValidator.missingFrom(parsed)))
     }
 

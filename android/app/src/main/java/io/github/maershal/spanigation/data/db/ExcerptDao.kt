@@ -15,6 +15,12 @@ interface ExcerptDao {
     @Query("SELECT MAX(id) FROM import_batches")
     suspend fun newestBatch(): Long?
 
+    @Query("SELECT COUNT(*) FROM import_batches WHERE revertedAt IS NOT NULL")
+    suspend fun revertedBatches(): Int
+
+    @Query("SELECT id, titlePl, source, origin FROM import_batches")
+    suspend fun batchSources(): List<BatchSourceRow>
+
     @Query("SELECT * FROM verbs WHERE id IN (:ids)")
     suspend fun verbs(ids: List<String>): List<VerbEntity>
 
@@ -51,6 +57,8 @@ interface ExcerptDao {
     @Query("SELECT * FROM build_blocks WHERE formId IN (:formIds) ORDER BY position")
     suspend fun buildBlocks(formIds: List<String>): List<BuildBlockEntity>
 }
+
+data class BatchSourceRow(val id: Long, val titlePl: String, val source: String, val origin: BatchOrigin)
 
 /** Room does not promise any order of related rows; sort them by position. */
 data class ExerciseWithForms(

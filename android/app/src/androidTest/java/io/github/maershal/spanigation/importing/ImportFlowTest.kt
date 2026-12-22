@@ -318,6 +318,95 @@ class ImportFlowTest {
         }
     }
 
+    private fun tapInDialog(text: String) = compose.onNode(hasText(text) and hasAnyAncestor(isDialog())).performClick()
+
+    private fun saveDraft(text: String) {
+        paste(text)
+        waitFor("Podgląd paczki")
+        tap("Zapisz szkic")
+        waitFor("Szkic zapisany")
+    }
+
+    @Test
+    fun approvalNeedsAConfirmationAndEndsTheDraft() {
+        open()
+        paste(madrid)
+        waitFor("Podgląd paczki")
+        compose.onNodeWithText("Przejdź do zatwierdzenia").assertDoesNotExist()
+        tap("Zapisz szkic")
+        waitFor("Szkic zapisany")
+        val library = db.dump()
+        tap("Przejdź do zatwierdzenia")
+        waitFor("Nowe wpisy: 20, zmienione: 0.")
+        tap("Zatwierdź paczkę")
+        tapInDialog("Wróć do podglądu")
+        assertEquals(library, db.dump())
+        tap("Zatwierdź paczkę")
+        tapInDialog("Zatwierdź")
+        waitFor("Szkic zatwierdzony")
+        compose.onNodeWithText("Nowe wpisy: 20, zmienione: 0.").assertIsDisplayed()
+        assertEquals(10L, db.long("SELECT COUNT(*) FROM exercises"))
+        tap("Gotowe")
+        waitFor("Nowa paczka")
+        compose.waitUntilDoesNotExist(hasText("Zapisany", substring = true), TIMEOUT)
+
+        saveDraft(madrid)
+        tap("Przejdź do zatwierdzenia")
+        tap("Zatwierdź paczkę")
+        tapInDialog("Zatwierdź")
+        waitFor("Szkic zatwierdzony")
+        compose.onNodeWithText("Bez zmian. Biblioteka zostaje taka, jaka jest.").assertIsDisplayed()
+    }
+
+    @Test
+    fun everyConflictIsDecidedAndTheWholeResultIsCheckedAgain() {
+        runBlocking { db.import(MIXED_PACK) }
+        open()
+        // The pack explains its own new answer, so it cannot be taken without that answer.
+        saveDraft(
+            """
+            {"schemaVersion": 1, "packId": "fix-01", "titlePl": "Poprawka", "locale": "es-ES", "source": "test",
+             "verbs": [], "exercises": [],
+             "forms": [{"id": "ir.impf.1sg", "verbId": "ir", "category": "ind.impf", "person": "1sg", "answers": ["iba yo"]}],
+             "builds": [{"formId": "ir.impf.1sg", "answer": "iba yo", "rulePl": "Próba",
+                         "blocks": [{"op": "replace", "from": "ir", "to": "iba yo"}]}]}
+            """.trimIndent(),
+        )
+        scrollTo(hasText("W bibliotece z: Mieszana\nPodane źródło: test"))
+        tap("Przejdź do zatwierdzenia")
+        waitFor("Konflikty bez decyzji: 1.")
+        compose.onNodeWithText("Zatwierdź paczkę").assertDoesNotExist()
+        tap("Zostaw wpis z biblioteki")
+        tap("Przejdź do zatwierdzenia")
+        waitFor("Przy tych decyzjach wpisy do siebie nie pasują.")
+        compose.onNodeWithText("Zatwierdź paczkę").assertDoesNotExist()
+        tap("Zastąp wersją z paczki")
+        tap("Przejdź do zatwierdzenia")
+        waitFor("Nowe wpisy: 1, zmienione: 1.")
+        assertEquals(1L, db.long("SELECT COUNT(*) FROM answers WHERE text = 'iba'"))
+        tap("Zatwierdź paczkę")
+        tapInDialog("Zatwierdź")
+        waitFor("Szkic zatwierdzony")
+        assertEquals(1L, db.long("SELECT COUNT(*) FROM answers WHERE text = 'iba yo'"))
+    }
+
+    @Test
+    fun changeUnderThePreviewShowsNewDifferencesFromTheTop() {
+        open()
+        saveDraft(madrid)
+        tap("Przejdź do zatwierdzenia")
+        waitFor("Nowe wpisy: 20, zmienione: 0.")
+        runBlocking { db.import(MIXED_PACK) }
+        val library = db.dump()
+        tap("Zatwierdź paczkę")
+        tapInDialog("Zatwierdź")
+        waitFor("Nic nie zapisano, bo biblioteka zmieniła się od podglądu.")
+        compose.onNodeWithText("Nic nie zapisano, bo", substring = true).assertIsDisplayed()
+        assertEquals(library, db.dump())
+        tap("Przejdź do zatwierdzenia")
+        compose.onNodeWithText("Nowe wpisy: 20, zmienione: 0.").assertDoesNotExist()
+    }
+
     /** 320 dp with text at 200%: everything can be reached and tapped. */
     @Test
     fun narrowScreenWithLargeTextReachesEverything() {
@@ -335,6 +424,8 @@ class ImportFlowTest {
         compose.onNodeWithText("Odrzuć szkic").assertIsDisplayed()
         scrollTo(hasText("madryt-demo-01.10"))
         compose.onNodeWithText("madryt-demo-01.10").assertIsDisplayed()
+        tap("Zatwierdź paczkę")
+        compose.onNode(hasText("Zatwierdź") and hasAnyAncestor(isDialog())).assertIsDisplayed()
     }
 
     private companion object {

@@ -14,22 +14,29 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,6 +50,7 @@ import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -60,10 +68,13 @@ import io.github.maershal.spanigation.domain.content.reportPl
 import io.github.maershal.spanigation.domain.content.shortened
 import io.github.maershal.spanigation.domain.library.Affected
 import io.github.maershal.spanigation.domain.library.ComparedRecord
+import io.github.maershal.spanigation.domain.library.ConflictId
+import io.github.maershal.spanigation.domain.library.Decision
 import io.github.maershal.spanigation.domain.library.ImportDraft
 import io.github.maershal.spanigation.domain.library.PackComparison
 import io.github.maershal.spanigation.domain.library.RecordStatus
 import io.github.maershal.spanigation.domain.library.RecordType
+import io.github.maershal.spanigation.domain.library.Resolution
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.SideButton
@@ -95,6 +106,9 @@ fun ImportScreen(state: ImportState, actions: ImportActions, onBack: () -> Unit,
             items(step.reason.issues) { IssueCard(it.shortened()) }
         }
         is ImportStep.Preview -> Preview(step, actions, goBack, modifier)
+        is ImportStep.Approved -> StepList(R.string.import_approved_title, goBack, modifier) {
+            item { ApprovedCard(step, actions) }
+        }
     }
 }
 
@@ -104,6 +118,7 @@ private fun StepList(
     @StringRes title: Int,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    listState: LazyListState = rememberLazyListState(),
     content: LazyListScope.() -> Unit,
 ) {
     val name = stringResource(title)
@@ -111,6 +126,7 @@ private fun StepList(
         Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
             LazyColumn(
                 modifier = Modifier.widthIn(max = 560.dp).fillMaxSize().semantics { paneTitle = name },
+                state = listState,
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -235,12 +251,23 @@ private fun IssueCard(issue: PackIssue) {
 private fun Preview(step: ImportStep.Preview, actions: ImportActions, onBack: () -> Unit, modifier: Modifier) {
     val comparison = step.pack.comparison
     val sections = remember(comparison) { differences(comparison) }
-    StepList(R.string.import_preview, onBack, modifier) {
-        item { PackCard(step, actions) }
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    // The user has just tapped at the very end, while the reason and the new differences are at the start.
+    LaunchedEffect(step.pack) { if (step.isInterrupted) listState.scrollToItem(0) }
+    StepList(R.string.import_preview, onBack, modifier, listState) {
+        item {
+            PackCard(step, actions) {
+                scope.launch { listState.scrollToItem(listState.layoutInfo.totalItemsCount - 1) }
+            }
+        }
         for ((status, records) in sections) {
             item(key = status) { SectionTitle("${stringResource(status.section)} · ${records.size}") }
-            items(records, key = { "${it.type} ${it.record.key}" }, contentType = { it.type }) { DifferenceCard(it) }
+            items(records, key = { "${it.type} ${it.record.key}" }, contentType = { it.type }) {
+                DifferenceCard(it, step, actions)
+            }
         }
+        if (step.draft != null) item(key = "approval") { ApprovalCard(step, step.draft, actions) }
     }
 }
 
@@ -255,12 +282,16 @@ private fun differences(comparison: PackComparison): List<Pair<RecordStatus, Lis
 }
 
 @Composable
-private fun PackCard(step: ImportStep.Preview, actions: ImportActions) {
+private fun PackCard(step: ImportStep.Preview, actions: ImportActions, onGoToApproval: () -> Unit) {
     val comparison = step.pack.comparison
     InfoCard(comparison.titlePl) {
         Text(stringResource(R.string.import_source, comparison.source))
         Secondary(comparison.packId)
-        if (step.isLibraryChanged) Notice(stringResource(R.string.import_library_changed))
+        if (step.isInterrupted) {
+            Notice(stringResource(R.string.import_interrupted), isError = true)
+        } else if (step.isLibraryChanged) {
+            Notice(stringResource(R.string.import_library_changed))
+        }
         for (type in RecordType.entries) {
             if (comparison.records(type).isEmpty()) continue
             val counts = comparison.counts(type)
@@ -276,9 +307,75 @@ private fun PackCard(step: ImportStep.Preview, actions: ImportActions) {
             MainButton(stringResource(R.string.import_save), actions::save)
         } else {
             Notice(stringResource(R.string.import_saved, polishTime(step.draft.savedAt)))
+            SideButton(stringResource(R.string.import_go_to_approval), onGoToApproval)
             RejectButton(step.draft, actions)
         }
         if (step.failed) Notice(stringResource(R.string.import_store_failed), isError = true)
+    }
+}
+
+/** The last thing in the preview: the button that changes the library exists only when everything is settled. */
+@Composable
+private fun ApprovalCard(step: ImportStep.Preview, draft: ImportDraft, actions: ImportActions) {
+    var isAsking by rememberSaveable { mutableStateOf(false) }
+    InfoCard(stringResource(R.string.approval_title)) {
+        when (val resolution = step.resolution) {
+            null -> Text(stringResource(R.string.approval_checking))
+            is Resolution.Undecided -> Notice(stringResource(R.string.approval_undecided, resolution.conflicts))
+            is Resolution.Inconsistent -> {
+                Notice(stringResource(R.string.approval_inconsistent, resolution.totalIssues), isError = true)
+                for (issue in resolution.issues.take(SHOWN_ISSUES)) {
+                    val short = issue.shortened()
+                    Text(listOfNotNull(short.recordId, short.messagePl).joinToString(": "))
+                }
+            }
+            is Resolution.Ready -> {
+                val plan = resolution.plan
+                val changes = changesText(plan.added, plan.changed)
+                Text(changes)
+                if (plan.withdrawn > 0) Text(stringResource(R.string.approval_withdrawn, plan.withdrawn))
+                Text(stringResource(R.string.approval_responsibility))
+                MainButton(stringResource(R.string.approval_approve), onClick = { isAsking = true })
+                if (isAsking) {
+                    AlertDialog(
+                        onDismissRequest = { isAsking = false },
+                        title = { Text(stringResource(R.string.approval_question)) },
+                        text = { Text("${draft.titlePl}\n$changes\n${stringResource(R.string.approval_history)}") },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    isAsking = false
+                                    actions.approve()
+                                },
+                            ) { Text(stringResource(R.string.approval_confirm)) }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { isAsking = false }) { Text(stringResource(R.string.approval_dismiss)) }
+                        },
+                    )
+                }
+            }
+        }
+        if (step.failed) Notice(stringResource(R.string.import_store_failed), isError = true)
+    }
+}
+
+private const val SHOWN_ISSUES = 20
+
+@Composable
+private fun changesText(added: Int, changed: Int): String =
+    if (added + changed == 0) {
+        stringResource(R.string.approval_no_changes)
+    } else {
+        stringResource(R.string.approval_changes, added, changed)
+    }
+
+@Composable
+private fun ApprovedCard(step: ImportStep.Approved, actions: ImportActions) {
+    InfoCard(step.titlePl) {
+        Notice(changesText(step.result.added, step.result.changed))
+        Text(stringResource(R.string.approval_history))
+        MainButton(stringResource(R.string.import_approved_done), actions::back)
     }
 }
 
@@ -306,15 +403,49 @@ private fun RejectButton(draft: ImportDraft, actions: ImportActions) {
 }
 
 @Composable
-private fun DifferenceCard(difference: Difference) {
+private fun DifferenceCard(difference: Difference, step: ImportStep.Preview, actions: ImportActions) {
     val record = difference.record
     RecordCard {
         Secondary(stringResource(difference.type.singular))
         Text(record.key, fontWeight = FontWeight.Bold)
-        for (conflict in record.conflicts) Text(conflictText(conflict), color = MaterialTheme.colorScheme.error)
+        for (conflict in record.conflicts) {
+            Text(conflictText(conflict), color = MaterialTheme.colorScheme.error)
+            if (step.draft == null) continue
+            val id = ConflictId(difference.type, record.key, conflict)
+            Decisions(id, isNew = record.before == null, step.decisions[id]) { actions.decide(id, it) }
+        }
         if (record.restores) Text(stringResource(R.string.import_restores))
+        record.beforeSource?.let { source ->
+            Secondary(
+                if (source.isManual) {
+                    stringResource(R.string.import_before_manual)
+                } else {
+                    stringResource(R.string.import_before_source, source.titlePl, source.source)
+                },
+            )
+        }
         Fields(record)
         AffectedRecords(record.affected)
+    }
+}
+
+/** None is chosen at first, so that every conflict gets a decision and not a default. */
+@Composable
+private fun Decisions(id: ConflictId, isNew: Boolean, chosen: Decision?, onChoose: (Decision) -> Unit) {
+    Column(Modifier.selectableGroup()) {
+        for (decision in Decision.entries.filter { it in id.conflict.decisions }) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .selectable(decision == chosen, role = Role.RadioButton) { onChoose(decision) },
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = decision == chosen, onClick = null)
+                Text(stringResource(decisionLabel(id.conflict, decision, isNew)))
+            }
+        }
     }
 }
 

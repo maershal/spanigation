@@ -53,8 +53,11 @@ interface LibraryRepository {
     /** What the validator needs in order to check a pack that refers to existing content. */
     suspend fun knownContent(references: PackReferences): KnownContent
 
-    /** Everything needed to compare [parsed] with the library, withdrawn records included, read in one go. */
-    suspend fun excerptFor(parsed: ParsedPack): LibraryExcerpt
+    /**
+     * Everything needed to compare [parsed] with the library, withdrawn records included, read in one go.
+     * Records changed by batches newer than [draftBase] count as corrections of the pack; so do manual edits, always.
+     */
+    suspend fun excerptFor(parsed: ParsedPack, draftBase: Long = Long.MAX_VALUE): LibraryExcerpt
 }
 
 /** [hasExamples] means that some content is a trial sample whose language nobody has approved. */

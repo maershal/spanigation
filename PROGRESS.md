@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a) oraz ekran ze szkicem (07c). Zatwierdzania paczek nie ma.
+Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c) oraz zatwierdzanie (08a). Cofania paczek nie ma.
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -12,8 +12,9 @@ Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Walencja i Madryt nie są wczytywane.
 - Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 10 pytań, zapisać ją i wznowić.
 - „Importuj paczkę” na karcie Biblioteka przyjmuje JSON ze schowka lub z pliku i pokazuje różnice albo usterki. Poprawną paczkę można zapisać jako szkic, wznowić po restarcie i odrzucić. Szkic nie zmienia biblioteki ani nauki.
+- Szkic można zatwierdzić na końcu podglądu, po decyzji przy każdym konflikcie i potwierdzeniu. Nowe karty odmiany wchodzą wtedy do nauki; zdania poczekają na quizy.
 
-Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani zatwierdzania paczek.
+Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani cofania paczek.
 
 ## Zmiany W1–W6
 
@@ -44,6 +45,29 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy zatwierdzaniu (08a)
+
+Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu, 2026-12-22. Baza zostaje w wersji 2.
+
+| Próba | Wynik |
+|---|---|
+| Talia → Madryt → ten sam Madryt → Walencja, z ponownym otwarciem bazy po każdym kroku | 12/72/0 → 15/79/10 → 15/79/10 → 15/79/18; 72 objaśnienia, 1 notka; dwa kroki do cofnięcia, nie trzy |
+| Postęp *hacer.pret.2pl* i wszystkie tabele nauki | Bez zmian; formy talii bez nowej wersji |
+| Ten sam szkic zatwierdzony dwa razy równolegle i ponownie po Walencji | Jedna partia, za każdym razem ten sam wynik |
+| Dwa szkice z jednego podglądu, równolegle | Jeden zapisany, drugi dostaje nowe różnice |
+| Forma przeciw wyłączeniu | Bez decyzji nic; „pomiń” zapisuje tylko decyzję; „zastąp” wycofuje wyłączenie, z pełnym stanem przed i po |
+| Starszy szkic po ręcznej poprawce, po nowszym imporcie i po cofnięciu partii (poprawka i cofnięcie wpisane przez test) | Zapis przerwany; poprawka wymaga osobnej decyzji i zostaje |
+| Awaria w połowie zdań i na wpisie dziennika, potem ponowne otwarcie bazy | Wszystkie tabele jak przed próbą, ponowienie działa |
+| Zmieniona odpowiedź i wycofana forma w trakcie rundy i quizu | 3 pytania pominięte bez oceny, zgoda na ukrywanie wskazówek znika; zmiana tłumaczenia nie rusza planu |
+| Zostawiona lokalna odpowiedź przy objaśnieniu nowej | Zatwierdzenie zablokowane z podaniem wpisu |
+| Każdy rodzaj wpisu z dziennika odczytany ponownie jako paczka | Identyczny z oryginałem |
+| Wszystkie testy razem | 153 lokalne. Pełny przebieg na emulatorze: 155 z 157, 1 pominięty (prawdziwy głos), 1 nieudany: `MainActivityTest` zastał w aplikacji paczkę zatwierdzoną wcześniej ręcznie. Na czystej instalacji cała ta klasa przechodzi, 8 z 8; pełnego przebiegu nie powtarzano |
+| Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach, brak |
+| Ręcznie: wybór pliku z konfliktem → szkic → „Zastąp” → potwierdzenie | „Nowe wpisy: 20, zmienione: 1” |
+| Ręcznie: 320 dp z tekstem 200%, ciemny motyw | Zatwierdzenie i potwierdzenie osiągalne |
+
+Nie sprawdzano telefonu, TalkBacka, czasu zatwierdzania dużej paczki ani kompilacji release.
 
 ## Sprawdzone przy szkicu importu (07c)
 
@@ -231,7 +255,11 @@ Emulator API 37, wersja próbna, 2026-12-22.
 
 Stan „przed” w czterech pierwszych wierszach pochodzi z poleceń SQL starego kodu na oddzielnej bazie SQLite na komputerze. Błąd zapisu, książkę i szybki powrót sprawdzają testy na emulatorze, tylko na nowym kodzie. Wyglądu nowego komunikatu nie obejrzano na zrzutach.
 
-## Kontrakt dla etapu 08
+## Kontrakt dla cofania i quizów
+
+- `PackImport.approve` to jedyna droga ze szkicu do biblioteki. W jednej transakcji rozpoznaje ponowienie, liczy porównanie od nowa, sprawdza cały wynik (`PackResolver`) i zapisuje go (`ApprovedImportWriter`).
+- `changes`: `recordType` to nazwa `RecordType`, a `before` i `after` mają format z `recordSnapshot`, z numerem wersji, aktywnością i partią. Wiersze `DECISION` to wybory użytkownika, nie zmiany.
+- Edycja ręczna ma tworzyć partię `MANUAL`; po niej import pyta o zgodę na zastąpienie wpisu.
 
 - `DraftKeeper` (`domain/learning`) jest jeden na aplikację i zapisuje wpisywany tekst po kolei. `unsaved` to tekst jeszcze niepotwierdzony przez bazę. Ma jedno miejsce, bo tekst przyjmuje tylko pytanie na ekranie; quizy mają to uwzględnić.
 - `LearningDao.setPhase` zmienia fazę i czyści tekst. Wyjątkiem jest `setChecked`, który zachowuje oceniony wpis.

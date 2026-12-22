@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.data.library
 
+import io.github.maershal.spanigation.data.db.BatchOrigin
 import io.github.maershal.spanigation.data.db.ContentMeta
 import io.github.maershal.spanigation.data.db.ExcerptDao
 import io.github.maershal.spanigation.data.db.toDomain
@@ -7,11 +8,17 @@ import io.github.maershal.spanigation.domain.content.ContentPack
 import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.library.BuildKey
 import io.github.maershal.spanigation.domain.library.LibraryExcerpt
+import io.github.maershal.spanigation.domain.library.RecordSource
 import io.github.maershal.spanigation.domain.library.StoredRecord
 
 /** Finds what a pack touches. Call it inside one transaction, so that all the parts belong together. */
-internal class ExcerptReader(private val dao: ExcerptDao, private val chunkSize: Int) {
+internal class ExcerptReader(private val dao: ExcerptDao, private val chunkSize: Int, private val draftBase: Long) {
+    private var sources = emptyMap<Long, RecordSource>()
+
     suspend fun read(pack: ContentPack, known: KnownContent): LibraryExcerpt {
+        sources = dao.batchSources().associate {
+            it.id to RecordSource(it.id, it.titlePl, it.source, isManual = it.origin == BatchOrigin.MANUAL)
+        }
         val verbs = inChunks(pack.verbs.map { it.id }, dao::verbs).associate { it.id to stored(it.toDomain(), it.meta) }
 
         val excludedIds = pack.notApplicable.map { it.slot.formId }
@@ -41,9 +48,10 @@ internal class ExcerptReader(private val dao: ExcerptDao, private val chunkSize:
         val sentenceForms = (pack.exercises + exercisesById.values.map { it.value }).flatMap { it.formIds }
         return LibraryExcerpt(
             baseBatchId = dao.newestBatch(),
+            revertedBatches = dao.revertedBatches(),
             known = known,
             verbs = verbs,
-            forms = slotForms + forms(sentenceForms.toSet() - slotForms.keys),
+            forms = slotForms + forms((sentenceForms + buildForms).toSet() - slotForms.keys),
             exercises = exercisesById,
             notes = inChunks(pack.notes.map { it.category.code }, dao::notes)
                 .associate { row -> row.toDomain().let { it.category to stored(it, row.note.meta) } },
@@ -55,7 +63,13 @@ internal class ExcerptReader(private val dao: ExcerptDao, private val chunkSize:
     private suspend fun forms(ids: Collection<String>) =
         inChunks(ids, dao::forms).associate { it.form.id to stored(it.toDomain(), it.form.meta) }
 
-    private fun <T> stored(value: T, meta: ContentMeta) = StoredRecord(value, meta.active)
+    private fun <T> stored(value: T, meta: ContentMeta): StoredRecord<T> {
+        val source = sources.getValue(meta.batchId)
+        return StoredRecord(
+            value, meta.active, meta.revision, source,
+            isCorrection = source.isManual || source.batchId > draftBase,
+        )
+    }
 
     private suspend fun <T> inChunks(ids: Collection<String>, read: suspend (List<String>) -> List<T>): List<T> =
         ids.distinct().chunked(chunkSize).flatMap { read(it) }
