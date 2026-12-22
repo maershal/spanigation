@@ -9,7 +9,6 @@ import io.github.maershal.spanigation.data.db.ReviewStateEntity
 import io.github.maershal.spanigation.data.db.SessionKind
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.domain.learning.ItemKind
-import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -129,7 +128,7 @@ class MigrationTest {
         assertThrows(IllegalStateException::class.java) {
             runBlocking { db.repository.summary.first() }
         }
-        assertEquals(StarterDeckState.Failed(), runBlocking { db.loader().load(ContentTrust.EXAMPLE) })
+        assertEquals(StarterDeckState.Failed(), runBlocking { db.loader().load() })
 
         setFileVersion(SpanigationDatabase.VERSION)
         assertEquals(12, runBlocking { db.repository.summary.first() }.verbs)

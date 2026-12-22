@@ -16,18 +16,24 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** [drafts] is null when they cannot be read. */
-data class ImportState(val step: ImportStep = ImportStep.Start(), val drafts: List<ImportDraft>? = emptyList())
+data class ImportState(
+    val step: ImportStep = ImportStep.Start(),
+    val drafts: List<ImportDraft>? = emptyList(),
+    val isDeckUpdateOffered: Boolean = false,
+)
 
 sealed interface ImportStep {
     data class Start(val notice: StartNotice? = null) : ImportStep
@@ -68,6 +74,9 @@ interface ImportActions {
     fun openFile(address: String)
     fun pickerMissing()
     fun openDraft(draftId: String)
+
+    /** Shows what the newer bundled deck would change. It goes the same way as any other pack. */
+    fun openDeckUpdate()
     fun save()
     fun decide(conflict: ConflictId, decision: Decision)
 
@@ -80,17 +89,23 @@ interface ImportActions {
 }
 
 /** The pack lives only here until it is saved, never in navigation arguments or in the saved state of the screen. */
-class ImportViewModel(private val files: PackFiles, private val packs: PackImport) : ViewModel(), ImportActions {
+class ImportViewModel(
+    private val files: PackFiles,
+    private val packs: PackImport,
+    starterDeckUpdate: Flow<String?>,
+) : ViewModel(), ImportActions {
     private val step = MutableStateFlow<ImportStep>(ImportStep.Start())
     private var checking: Job? = null
     private var resolving: Job? = null
     private var storing = false
+    private val deckUpdate = starterDeckUpdate.onStart { emit(null) }.catch { emit(null) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val state: StateFlow<ImportState> = combine(
         step,
         packs.drafts.map<List<ImportDraft>, List<ImportDraft>?> { it }.catch { emit(null) },
-        ::ImportState,
-    ).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ImportState())
+        deckUpdate,
+    ) { step, drafts, update -> ImportState(step, drafts, isDeckUpdateOffered = update != null) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ImportState())
 
     override fun paste(text: String?) {
         if (text.isNullOrBlank()) return showStart(StartNotice.NO_TEXT)
@@ -108,6 +123,11 @@ class ImportViewModel(private val files: PackFiles, private val packs: PackImpor
 
     override fun openDraft(draftId: String) = check {
         packs.open(draftId)?.let { show(it) } ?: ImportStep.Start(StartNotice.DRAFT_GONE)
+    }
+
+    override fun openDeckUpdate() {
+        val text = deckUpdate.value ?: return
+        check { check(text) }
     }
 
     override fun save() {

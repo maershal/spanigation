@@ -115,6 +115,7 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
@@ -1591,7 +1592,7 @@ class PracticeFlowTest {
         if (isHome) {
             val model = viewModel {
                 val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = false))
-                HomeViewModel(AppInfo("test", isTrialBuild = true), db.repository, deck, sessions, settings)
+                HomeViewModel(AppInfo("test", isTrialBuild = true), db.repository, deck, flowOf(null), sessions, settings)
             }
             val state by model.state.collectAsStateWithLifecycle()
             HomeScreen(

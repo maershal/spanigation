@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -31,6 +32,8 @@ import kotlinx.coroutines.launch
 data class HomeState(
     val appInfo: AppInfo,
     val deck: StarterDeckState = StarterDeckState.Preparing,
+    /** A newer approved deck waits in the importer. */
+    val isDeckUpdateOffered: Boolean = false,
     val summary: LibrarySummary? = null,
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
     /** The last chosen theme that could not be stored; [theme] is still the stored one. */
@@ -54,12 +57,18 @@ class HomeViewModel(
     appInfo: AppInfo,
     library: LibraryRepository,
     starterDeck: StateFlow<StarterDeckState>,
+    starterDeckUpdate: Flow<String?>,
     private val sessions: SessionRepository,
     private val settings: SettingsRepository,
 ) : ViewModel() {
     // A database that cannot be opened is reported through starterDeck and must not crash the screen.
     private val summary: Flow<LibrarySummary?> =
         library.summary.map<LibrarySummary, LibrarySummary?> { it }.catch { emit(null) }
+
+    private val deck: Flow<Pair<StarterDeckState, Boolean>> =
+        combine(starterDeck, starterDeckUpdate.onStart { emit(null) }.catch { emit(null) }) { state, update ->
+            state to (update != null)
+        }
 
     private val practice: Flow<PracticeInfo> =
         sessions.overview(ItemKind.FORM).map<PracticeOverview, PracticeInfo> { PracticeInfo.Ready(it) }
@@ -72,8 +81,8 @@ class HomeViewModel(
     private val theme = combine(settings.settings, unsavedTheme) { stored, unsaved -> stored.theme to unsaved }
 
     val state: StateFlow<HomeState> =
-        combine(starterDeck, summary, theme, practice, command) { deck, summary, theme, practice, command ->
-            HomeState(appInfo, deck, summary, theme.first, theme.second, practice, command)
+        combine(deck, summary, theme, practice, command) { deck, summary, theme, practice, command ->
+            HomeState(appInfo, deck.first, deck.second, summary, theme.first, theme.second, practice, command)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState(appInfo))
 
     /** Also retries a failed choice: storing the same theme again changes nothing. */

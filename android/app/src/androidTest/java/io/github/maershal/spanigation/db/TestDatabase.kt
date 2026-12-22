@@ -13,6 +13,7 @@ import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.content.PackValidator
 import io.github.maershal.spanigation.domain.content.ValidPack
 import io.github.maershal.spanigation.domain.library.ContentTrust
+import io.github.maershal.spanigation.domain.library.PackRelease
 import java.io.InputStream
 import java.time.Clock
 import java.time.Instant
@@ -43,10 +44,12 @@ class TestDatabase : ExternalResource() {
         open()
     }
 
-    fun loader(openDeck: () -> InputStream = { appAsset(StarterDeckLoader.ASSET_PATH) }) =
-        StarterDeckLoader(database, JsonContentPackReader(), clock, openDeck)
+    fun loader(
+        trustOf: (PackRelease) -> ContentTrust? = { ContentTrust.EXAMPLE },
+        openDeck: () -> InputStream = { appAsset(StarterDeckLoader.ASSET_PATH) },
+    ) = StarterDeckLoader(database, JsonContentPackReader(), clock, trustOf, openDeck)
 
-    suspend fun loadStarterDeck() = loader().load(ContentTrust.EXAMPLE)
+    suspend fun loadStarterDeck() = loader().load()
 
     /** Checks the pack against the current library, then stores it. */
     suspend fun import(text: String): Long {
