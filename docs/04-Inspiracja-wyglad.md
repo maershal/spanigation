@@ -13,13 +13,15 @@ Bierzemy układ i pomysły. Teksty, ikony i grafiki tworzymy własne.
    - Z03 [o czasie](Inspiration/03-about-tense.png)
    - Z04 [tabele odmiany](Inspiration/04-conjugation-tables.png)
    - Z05 [lista czasowników](Inspiration/05-verb-list.png)
-3. **Spanigation, stan na 2026-12-21:**
+3. **Spanigation:** zrzuty ze stanu na 2026-12-22, nagranie z 2026-12-21, sprzed zmian układu:
    - S01 [Dzisiaj](Screenshots/01-home.png)
    - S02 [pytanie](Screenshots/02-card.png)
    - S03 [odsłonięcie](Screenshots/03-answer.png)
    - S04 [książka](Screenshots/04-book.png)
    - S05 [wpisywanie](Screenshots/05-typing.png)
    - S06 [wynik wpisu](Screenshots/06-typed-result.png)
+   - S07 [Biblioteka](Screenshots/07-library.png)
+   - S08 [tabele czasów](Screenshots/08-verb-tenses.png)
    - nagranie V01–V12: [MP4](Screenshots/demo.mp4) i [GIF](Screenshots/demo.gif), ten sam przebieg w dwóch formatach
 
 ## Mapa Z → S i V → W → test
