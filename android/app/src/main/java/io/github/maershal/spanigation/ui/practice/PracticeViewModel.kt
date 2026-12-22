@@ -157,7 +157,10 @@ class PracticeViewModel(
 
     override fun closeBook(question: OccurrenceKey) = command { sessions.closeBook(question) }
 
-    override fun listen(text: String) = speaker.toggle(text)
+    /** A late tap may still carry a text of the screen before. */
+    override fun listen(text: String) {
+        if (text in mutableState.value.step.audible) speaker.toggle(text)
+    }
 
     override fun onCleared() {
         keepTyped()

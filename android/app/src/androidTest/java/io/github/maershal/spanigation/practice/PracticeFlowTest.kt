@@ -51,8 +51,12 @@ import androidx.compose.ui.test.then
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -64,13 +68,16 @@ import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.AppInfo
+import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionQuestion
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
+import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
@@ -81,6 +88,7 @@ import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.home.HomeActions
 import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
+import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
 import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
@@ -102,6 +110,7 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -134,15 +143,27 @@ class PracticeFlowTest {
         override suspend fun setAnswerMethod(method: AnswerMethod) = settings.update { it.copy(answerMethod = method) }
     }
 
+    /** Follows the contract of [Speaker] without any sound. Nothing it reads ever ends by itself. */
     private class FakeSpeaker : Speaker {
         override val isAvailable = MutableStateFlow(true)
         val heard = mutableListOf<String>()
-        override fun prepare() = Unit
-        override fun toggle(text: String) = heard.plusAssign(text)
-        override fun stop() = Unit
+        var reading: String? = null
+        var searches = 0
+        override fun prepare() { searches++ }
+        override fun toggle(text: String) {
+            if (text == reading) return stop()
+            heard += text
+            reading = text
+        }
+        override fun stop() { reading = null }
+    }
+
+    private class ScreenLifecycle : LifecycleOwner {
+        override val lifecycle = LifecycleRegistry.createUnsafe(this).apply { currentState = Lifecycle.State.RESUMED }
     }
 
     private val speaker = FakeSpeaker()
+    private val lifecycle = ScreenLifecycle()
     private val settings = MemorySettings()
     private val storage = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var beforeDraftWrite: suspend () -> Unit = {}
@@ -852,19 +873,102 @@ class PracticeFlowTest {
     @Test
     fun listeningNeverGivesTheAnswerAway() {
         openRound()
-        tap("Posłuchaj")
+        waitFor("Posłuchaj: conseguir")
+        assertFalse("Not even in the name of the button", allTexts().any { "conseguí" in it })
+        tap("Posłuchaj: conseguir")
+        compose.runOnUiThread { model.listen("conseguí") }
         assertEquals(listOf("conseguir"), speaker.heard)
+        assertEquals("conseguir", speaker.reading)
         tap(REVEAL)
         waitFor("Umiem")
-        tap("Posłuchaj")
+        assertNull("A new stage is silent", speaker.reading)
+        tap("Posłuchaj: conseguí")
         assertEquals(listOf("conseguir", "conseguí"), speaker.heard)
-        assertEquals(0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE helped"))
+        assertListeningChangedNothing()
+
+        tap("Umiem")
+        waitFor("Karta 2 z 10")
+        assertNull("The next card is silent", speaker.reading)
+        compose.runOnUiThread { model.listen("conseguí") }
+        assertNull("A late tap must not read the card before", speaker.reading)
+        assertEquals(1, attempts())
 
         speaker.isAvailable.value = false
-        waitUntilGone("Posłuchaj")
+        compose.waitUntilDoesNotExist(hasText("Posłuchaj", substring = true), TIMEOUT)
         tap("Książka")
         waitFor("Budowa formy")
         compose.onNodeWithText("Posłuchaj", substring = true).assertDoesNotExist()
+        tap("Wróć do karty")
+        tap(REVEAL)
+        tap("Umiem")
+        waitFor("Karta 3 z 10")
+    }
+
+    @Test
+    fun typedCardReadsTheInfinitiveAndThenTheModelAnswer() {
+        val filter = SessionFilter(FormFilter(persons = setOf(Person.THIRD_SINGULAR)))
+        runBlocking {
+            db.import(CONSEGUIR_PACK)
+            sessions.start(SessionRequest(ItemKind.FORM, filter, answerMethod = AnswerMethod.TYPED))
+        }
+        show(AnswerMethod.TYPED)
+        waitFor("Karta 1 z 1")
+        assertEquals("conseguir.pret.3sg", question().item.id)
+        type("conseguio")
+        assertFalse(allTexts().any { "consiguió" in it })
+        tap("Posłuchaj: conseguir")
+        assertEquals(listOf("conseguir"), speaker.heard)
+        assertListeningChangedNothing()
+
+        tap("Sprawdź")
+        waitFor("Posłuchaj: consiguió")
+        assertNull(speaker.reading)
+        tap("Posłuchaj: consiguió")
+        assertEquals("Never what was typed", listOf("conseguir", "consiguió"), speaker.heard)
+        assertEquals(1, attempts())
+        val stored = db.long("SELECT dueDay FROM review_states")
+
+        tap("Książka")
+        waitFor("Budowa formy")
+        assertNull("The book is silent", speaker.reading)
+        compose.runOnUiThread { model.listen("conseguisteis") }
+        assertNull("That row is still folded", speaker.reading)
+        tapRow("conseguisteis")
+        tap("Posłuchaj: conseguisteis, vosotros/as")
+        assertEquals(listOf("conseguir", "consiguió", "conseguisteis"), speaker.heard)
+        tapRow("conseguimos")
+        waitFor("Posłuchaj: conseguimos, nosotros/as")
+        assertNull("Another person is silent", speaker.reading)
+        assertEquals(1, attempts())
+        assertEquals(stored, db.long("SELECT dueDay FROM review_states"))
+        assertEquals(0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE helped"))
+    }
+
+    @Test
+    fun readingStopsOnRepeatedTapInTheBackgroundAndOnLeaving() {
+        openRound()
+        tap("Książka")
+        val sentence = "Javier llegó a las ocho."
+        tap("Posłuchaj: $sentence")
+        assertEquals("The exact Spanish sentence", sentence, speaker.reading)
+        tap("Posłuchaj: $sentence")
+        assertNull(speaker.reading)
+        tap("Posłuchaj: $sentence")
+        assertEquals(sentence, speaker.reading)
+        tap("Posłuchaj: conseguir")
+        assertEquals("conseguir", speaker.reading)
+
+        val searches = speaker.searches
+        compose.runOnUiThread { lifecycle.lifecycle.currentState = Lifecycle.State.STARTED }
+        assertNull("Silent in the background", speaker.reading)
+        compose.runOnUiThread { lifecycle.lifecycle.currentState = Lifecycle.State.RESUMED }
+        assertNull("Nothing starts by itself", speaker.reading)
+        assertEquals("The voice is looked for again", searches + 1, speaker.searches)
+
+        tap("Posłuchaj: conseguir")
+        assertEquals("conseguir", speaker.reading)
+        leaveScreen()
+        assertNull(speaker.reading)
     }
 
     @Test
@@ -982,11 +1086,17 @@ class PracticeFlowTest {
     fun bookIsReachableOnSmallScreenWithLargeText() {
         forcedSize = DpSize(320.dp, 560.dp)
         openRound()
-        compose.onNodeWithText("Książka").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        for (text in listOf("Książka", "Posłuchaj: conseguir")) {
+            compose.onNodeWithText(text).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
         tap("Książka")
         tapRow("consiguieron")
         waitFor("Posłuchaj: consiguieron, ellos / ellas / ustedes")
         assertRows("conseguí" to true, "consiguieron" to true)
+        for (text in listOf("conseguir", "conseguí, yo", "consiguieron, ellos / ellas / ustedes", "Viví tres años en Madrid.")) {
+            compose.onNodeWithText("Posłuchaj: $text").performScrollTo().assertIsDisplayed()
+                .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
+        }
         for (text in listOf("← Wróć do karty", "Wróć do karty")) {
             compose.onNodeWithText(text).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         }
@@ -1204,7 +1314,7 @@ class PracticeFlowTest {
         compose.setContent {
             val current = owner ?: return@setContent
             val size = forcedSize
-            CompositionLocalProvider(LocalViewModelStoreOwner provides current) {
+            CompositionLocalProvider(LocalViewModelStoreOwner provides current, LocalLifecycleOwner provides lifecycle) {
                 if (size == null) {
                     // The keyboard of the device opens after a random delay and moves buttons away from taps.
                     InterceptPlatformTextInput(
@@ -1240,6 +1350,7 @@ class PracticeFlowTest {
             val model = viewModel { PracticeViewModel(sessions, reviews, db.repository, settings, drafts, speaker, clock) }
             this.model = model
             val state by model.state.collectAsStateWithLifecycle()
+            ListeningWhileResumed(speaker)
             PracticeScreen(state, model, onBack = {})
         }
     }
@@ -1288,6 +1399,13 @@ class PracticeFlowTest {
         checkNotNull(runBlocking { sessions.resume(ItemKind.FORM) }?.current)
 
     private fun attempts(): Long = db.long("SELECT COUNT(*) FROM attempts")
+
+    private fun assertListeningChangedNothing() {
+        assertEquals(0, attempts())
+        assertEquals(0, db.long("SELECT COUNT(*) FROM review_states"))
+        assertEquals(0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE helped"))
+        assertEquals(0, question().key.position)
+    }
 
     private fun field() = compose.onNode(hasSetTextAction())
 
@@ -1406,5 +1524,22 @@ private val GAPS_PACK = """
          "blocks": [{"op": "replace", "from": "ser", "to": "fuera"}]}
       ],
       "notApplicable": [{"verbId": "volver", "category": "imp.aff", "person": "1pl", "reasonPl": "Przykład"}]
+    }
+""".trimIndent()
+
+/** One verb in every person, so that a round may ask for one of them and the book still has the others. */
+private val CONSEGUIR_PACK = """
+    {
+      "schemaVersion": 1, "packId": "conseguir-01", "titlePl": "Conseguir", "locale": "es-ES", "source": "test",
+      "verbs": [{"id": "conseguir", "lemma": "conseguir", "pl": "zdobyć, uzyskać"}],
+      "forms": [
+        {"id": "conseguir.pret.1sg", "verbId": "conseguir", "category": "ind.pret", "person": "1sg", "answers": ["conseguí"]},
+        {"id": "conseguir.pret.2sg", "verbId": "conseguir", "category": "ind.pret", "person": "2sg", "answers": ["conseguiste"]},
+        {"id": "conseguir.pret.3sg", "verbId": "conseguir", "category": "ind.pret", "person": "3sg", "answers": ["consiguió"]},
+        {"id": "conseguir.pret.1pl", "verbId": "conseguir", "category": "ind.pret", "person": "1pl", "answers": ["conseguimos"]},
+        {"id": "conseguir.pret.2pl", "verbId": "conseguir", "category": "ind.pret", "person": "2pl", "answers": ["conseguisteis"]},
+        {"id": "conseguir.pret.3pl", "verbId": "conseguir", "category": "ind.pret", "person": "3pl", "answers": ["consiguieron"]}
+      ],
+      "exercises": []
     }
 """.trimIndent()

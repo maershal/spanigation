@@ -32,6 +32,10 @@
 - [ ] Na telefonie z TalkBackiem: w książce wybrać czytanie po nagłówkach i przejść O czasie → Sens → Wskazówki → Kontrast → Pułapka → Przykłady; posłuchać, czy zdania hiszpańskie czyta głos hiszpański.
 - [ ] Hiszpańskie słowa wewnątrz polskich akapitów notki (*ayer*, *imperfecto*) czyta polski głos, bo format v1 ich nie oznacza. Ewentualnie razem z zakresem wyróżnianej formy.
 
+## Po odsłuchu (05b)
+- [ ] Właściciel, na telefonie w trybie samolotowym: czy na karcie widać „Posłuchaj”; przed odkryciem słychać bezokolicznik, po odkryciu formę; w książce formę i zdanie z przykładu. Czy wymowa jest z Hiszpanii (*c* w *hiciste* jak angielskie *th* w *think*). Drugie stuknięcie i wyjście z aplikacji mają uciszać.
+- [ ] Gdy przycisku nie ma: telefon nie ma głosu es-ES bez sieci. Jego instalacja w ustawieniach systemu należy do właściciela.
+
 ## Przed etapem 08
 - [ ] Zgłoszenie niejasnego zdania ma w jednej transakcji wyłączyć treść i wywołać `voidAttempt` (etap 09).
 - [ ] Talia wbudowana: wczytanie do biblioteki, która ma już takie same hasła (np. z Madrytu), jest dziś odrzucane w całości. Użyć reguł różnic z importu.

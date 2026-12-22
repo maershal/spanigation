@@ -36,6 +36,7 @@
 - Karta w myślach wypełnia wolną część ekranu, ma krótszą nazwę czasu na plakietce, a po odkryciu nic się na ekranie nie przesuwa.
 - Książka odrzuca spóźnione polecenia do poprzedniej karty lub zakończonej rundy oraz formy spoza pokazanego hasła i czasu.
 - Sekcje notki „O czasie” są wyraźniej oddzielone.
+- „Posłuchaj” działa znowu po awarii silnika mowy, a po powrocie do aplikacji pojawia się dopiero po potwierdzeniu głosu es-ES. Na karcie czytnik ekranu mówi, co zostanie przeczytane.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

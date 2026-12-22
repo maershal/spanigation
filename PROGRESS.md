@@ -27,6 +27,32 @@ Nie ma jeszcze przeglądania słownika, wyboru zestawu, quizów ani importu.
 | W5 · Wszystkie czasy | Uzgodnione | Brak | Nie |
 | W6 · Lista i wyłączenia | Uzgodnione | Brak ekranu; są zapytania po bezokoliczniku i formie | Nie |
 
+## Sprawdzone przy odsłuchu (05b)
+
+Przyciski i źródła tekstu były gotowe od etapu 07. Zmieniła się obsługa silnika mowy i doszły testy. Emulator API 37, profil `Spanigation_Odbior` tylko do odczytu, wersja próbna, 2026-12-22.
+
+| Problem znaleziony w kodzie | Teraz |
+|---|---|
+| Spóźniona odpowiedź poprzedniego połączenia lub szukania głosu mogła przywrócić przycisk | Pomijana |
+| Silnik, który padł w tle, nie wracał do końca życia procesu | Nowe połączenie przy powrocie |
+| Spóźniony koniec pierwszego czytania kończył drugie czytanie tego samego tekstu | Każde czytanie ma własny numer |
+| Po powrocie przycisk był widoczny przed ponownym potwierdzeniem głosu | Wraca dopiero po potwierdzeniu |
+| Spóźnione stuknięcie mogło przeczytać tekst poprzedniego ekranu | Czytany jest tylko tekst widoczny na bieżącym ekranie |
+
+| Próba | Wynik |
+|---|---|
+| Reguły, atrapa silnika (10 testów lokalnych) | es-MX, es-US, sieciowy i niezainstalowany es-ES, błąd wyboru, wyjątki silnika: brak przycisku, nauka działa |
+| *conseguir · yo* w myślach (atrapa głosu) | Przed odkryciem tylko *conseguir*, także w nazwie przycisku; po odkryciu *conseguí* |
+| *conseguir · 3sg*, wpis „conseguio” (atrapa głosu) | Przed „Sprawdź” *conseguir*, potem *consiguió*, w książce *conseguisteis* |
+| Zmiana osoby, karty, tło, wyjście, ponowne stuknięcie (atrapa głosu) | Cisza; nic nie rusza samo. Pomoc, pozycja, próby i terminy bez zmian |
+| 320 dp z tekstem 200%, dwie osoby rozwinięte | Sprawdzone przyciski odsłuchu osiągalne, co najmniej 48 dp |
+| Prawdziwy głos emulatora, tryb samolotowy | Test czyta do końca, zatrzymuje i czyta ponownie; system zgłasza odtwarzanie. **Dźwięku nikt nie słyszał** |
+| Ręcznie: silnik mowy ubity w tle, powrót do karty | Przycisk wraca i znowu czyta |
+| Wszystkie testy razem | 118 lokalnych, 118 na emulatorze |
+| Lint, `INTERNET`, mikrofon | 0 błędów, brak, brak |
+
+Poprzedniego kodu nie uruchamiano dla porównania: problemy wynikają z jego analizy. Kompilacji release nie powtarzano.
+
 ## Sprawdzone przy notce „O czasie” (05a)
 
 Treść, kolejność W4 i odsłuch były już gotowe. Zmienił się tylko odstęp nad nagłówkami sekcji, doszły testy. Emulator API 37, profil `Spanigation_Odbior` uruchomiony tylko do odczytu, wersja próbna, 2026-12-22.
@@ -284,7 +310,7 @@ Emulator API 37, tryb samolotowy, wersja próbna.
 - Szybkość bazy przy 2000 haseł oraz czas i pamięć przy paczce bliskiej 5 MiB.
 - Android 8.0 (API 26) i prywatny telefon.
 - TalkBack w tabeli książki, przez całą rundę i na telefonie; skok po nagłówkach notki; mowa nieodsłuchana.
-- Prawdziwy dźwięk „Posłuchaj”. Profil `Spanigation_Odbior` pokazuje przycisk, więc ma głos es-ES, ale emulator działał bez dźwięku.
+- Brzmienie „Posłuchaj” dla ucha. Na emulatorze głos es-ES czyta bez sieci, ale działał on bez dźwięku.
 - Znak spacji ␣ w blokach na starszych Androidach (na API 37 jest w czcionce).
 - Podpis wersji release stałym kluczem.
 

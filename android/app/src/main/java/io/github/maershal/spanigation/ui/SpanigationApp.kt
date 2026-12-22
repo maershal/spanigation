@@ -3,7 +3,6 @@ package io.github.maershal.spanigation.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -13,6 +12,7 @@ import io.github.maershal.spanigation.AppContainer
 import io.github.maershal.spanigation.ui.home.HomeActions
 import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
+import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
 import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeStep
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
@@ -56,10 +56,7 @@ fun SpanigationApp(container: AppContainer) {
                     container.speaker,
                 )
             }
-            LifecycleResumeEffect(container.speaker) {
-                container.speaker.prepare()
-                onPauseOrDispose { container.speaker.stop() }
-            }
+            ListeningWhileResumed(container.speaker)
             val state by viewModel.state.collectAsStateWithLifecycle()
             // Names the target, so a double tap cannot leave the app without any screen.
             val goHome: () -> Unit = { navigation.popBackStack(HOME_ROUTE, inclusive = false) }
