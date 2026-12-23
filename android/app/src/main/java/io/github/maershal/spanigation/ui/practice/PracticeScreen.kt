@@ -227,7 +227,7 @@ private fun ColumnScope.Question(
     val hidesMeaning = state.options.hideTranslation
     val showMeaning = { actions.showMeaning(card.key) }
     if (stage == CardStage.AudioOnly) {
-        AudioHeading(card, state, actions, Modifier.focusRequester(questionFocus))
+        AudioHeading(card, state, actions, promptModifier = Modifier.focusRequester(questionFocus))
     } else {
         VerbHeading(
             verb = card.title.verb,
@@ -561,16 +561,22 @@ internal fun VerbHeading(
 
 /** The question of an audio card. Neither the infinitive nor its meaning is on the screen until asked for. */
 @Composable
-private fun AudioHeading(card: PracticeStep.Card, state: PracticeState, actions: PracticeActions, focus: Modifier) {
+private fun AudioHeading(
+    card: PracticeStep.Card,
+    state: PracticeState,
+    actions: PracticeActions,
+    promptModifier: Modifier,
+    modifier: Modifier = Modifier,
+) {
     val verb = card.title.verb
     val showsInfinitive = state.infinitiveShown == card.key
     val showsMeaning = state.meaningShown == card.key
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = stringResource(if (state.canListen) R.string.practice_audio_prompt else R.string.practice_audio_searching),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = focus.focusable(),
+            modifier = promptModifier.focusable(),
         )
         if (state.canListen) {
             SideButton(
