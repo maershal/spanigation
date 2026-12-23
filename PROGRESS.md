@@ -82,9 +82,9 @@ Ranking i pierwsza setka (CF-3), 2026-12-23 ([decyzje](DECISIONS.md) 129–132):
 - `spanish-checker` w trzech częściach znalazł dwa błędy: znaczenie *aprobar* i liczbę mnogą *nevar*. Po poprawkach dwie kolejne kontrole zmienionych wpisów bez błędów.
 - Testy: 663 narzędzia, 187 lokalnych aplikacji i lint bez błędów. Na emulatorze 11 testów importu: wszystkie 20 paczek po kolei dają 400 haseł, 13 576 form, 13 503 objaśnienia, 6 notek i 8 zdań, bez konfliktów. Pełnego zestawu testów na emulatorze nie powtarzano, bo kod aplikacji się nie zmienił.
 - Ułożenie rundy z 400 haseł w sześciu kategoriach trwało na emulatorze 0,4–1,2 s (pięć prób).
-- Telefon właściciela: aplikacja zaktualizowana bez utraty danych, zatwierdzone `czasowniki-25-presente` i `czasowniki-25-indefinido`. Pozostałe paczki czekają.
+- Telefon właściciela: aplikacja zaktualizowana bez utraty danych, potem na jego polecenie zaimportowane i zatwierdzone wszystkie 20 paczek z `content/` (bez Walencji). Baza po imporcie: 400 haseł, 13 576 form, 13 503 objaśnienia, 6 notek, 8 zdań, `integrity_check` bez błędów. Odpowiedzi, terminy powtórek i przerwana runda bez zmian.
 
-Niewykonane: import pozostałych paczek na telefonie, ocena osoby biegłej w hiszpańskim z Hiszpanii.
+Niewykonane: runda z 400 czasownikami na telefonie, ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## Zmiany W1–W6
 
