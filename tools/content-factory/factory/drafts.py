@@ -10,7 +10,8 @@ from pathlib import Path
 from .check import problems
 from .export import RELEASES, TOOL, Release, pack_bytes
 from .lexicon import VERBS
-from .sources import SOURCES, SourceError, use
+from .ranking import ranks
+from .sources import SOURCES
 
 DRAFTS = TOOL / "out" / "drafts"
 BATCH = 10  # verb families in one batch
@@ -40,11 +41,9 @@ def plan(verbs: int, sentences: int = 0) -> list[str]:
     ]
     if len(ready) < verbs:
         lines.append(f"BRAK: {verbs - len(ready)} rodzin trzeba najpierw opisać w lexicon.py i sprawdzić.")
-    for source in ("cor92", "parlamint-es"):
-        try:
-            use(source, "rank")
-        except SourceError as error:
-            lines.append(f"BRAK rankingu: {error}.")
+    bases = {VERBS[lemma].base for lemma in done}
+    following = [f"{family} ({place})" for family, place in ranks().items() if family not in bases][:verbs]
+    lines.append("Następne w rankingu: " + ", ".join(following) + "." if following else "BRAK rankingu: uruchom corpus/rank.py.")
     return lines + ["Niczego nie zapisano."]
 
 

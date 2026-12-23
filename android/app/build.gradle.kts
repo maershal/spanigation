@@ -91,7 +91,7 @@ val copySamplePacks = tasks.register<CopyPacksTask>("copySamplePacks") {
     packs.from(
         repositoryDir.resolve("docs/madryt-demo.json"),
         repositoryDir.resolve("content/walencja-01.json"),
-        fileTree(repositoryDir.resolve("content")) { include("czasowniki-*.json", "granada-01.json") },
+        fileTree(repositoryDir.resolve("content")) { include("czasowniki-*.json", "miejsca-w-rankingu-1-35.json", "granada-01.json") },
     )
 }
 

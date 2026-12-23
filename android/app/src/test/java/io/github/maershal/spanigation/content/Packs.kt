@@ -28,6 +28,12 @@ object Packs {
     /** Ten more verbs in the same four tenses. */
     val moreVerbTenses = listOf("presente", "indefinido", "imperfecto", "perfecto").map { text("content/czasowniki-26-35-$it.json") }
 
+    /** Seventy more verbs with their places in the ranking. */
+    val rankedVerbTenses = listOf("presente", "indefinido", "imperfecto", "perfecto").map { text("content/czasowniki-36-105-$it.json") }
+
+    /** Only places for the verbs of [verbTenses] and [moreVerbTenses]. */
+    val places = text("content/miejsca-w-rankingu-1-35.json")
+
     /** Eight sentences that need all of [verbTenses]. */
     val granada = text("content/granada-01.json")
     val valenciaSource = text("docs/walencja-01.md")

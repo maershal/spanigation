@@ -4,9 +4,11 @@ import csv
 import io
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from .spelling import nfc
 
+TABLE = Path(__file__).resolve().parents[1] / "ranking" / "ranking.tsv"  # written by corpus/rank.py
 COLUMNS = ("sourceId", "documentId", "sentenceId", "wordId", "surface", "lemma", "upos", "features")
 
 
@@ -43,10 +45,10 @@ def _key(row) -> tuple[str, ...]:
 def count(rows, families: dict[str, str], corrections: dict[tuple[str, ...], str | None] | None = None) -> Counts:
     """corrections: word key -> right lemma, or None when the context does not settle it."""
     corrections = corrections or {}
-    if unknown := set(corrections) - {_key(row) for row in rows}:
-        raise ValueError(f"Corrections for missing words: {sorted(unknown)}")
+    unknown = set(corrections)
     counts = Counts()
-    for row in rows:
+    for row in rows:  # read once, so a stream of millions of words works too
+        unknown.discard(_key(row))
         if row["upos"] not in ("VERB", "AUX"):
             continue
         lemma = corrections.get(_key(row), row["lemma"].lower())
@@ -56,6 +58,8 @@ def count(rows, families: dict[str, str], corrections: dict[tuple[str, ...], str
         family = families.get(lemma, lemma)
         (counts.verb if row["upos"] == "VERB" else counts.aux)[family] += 1
         counts.documents[family].add(row["documentId"])
+    if unknown:
+        raise ValueError(f"Corrections for missing words: {sorted(unknown)}")
     return counts
 
 
@@ -72,3 +76,11 @@ def rank(spoken: Counts, parliament: Counts, weights: tuple[int, int] = (7, 3)) 
     order = sorted(c.keys() | p.keys(), key=lambda f: (-exact(f), -len(spoken.documents.get(f, ())), f))
     scale = (a + b) * spoken.total * parliament.total
     return [(f, 10_000 * exact(f) / scale) for f in order]
+
+
+def ranks(path: Path = TABLE) -> dict[str, int]:
+    """Published places: family -> rank. Families outside the table have none."""
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8") as file:
+        return {row["familyId"]: int(row["rank"]) for row in csv.DictReader(file, delimiter="\t")}

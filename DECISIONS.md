@@ -130,6 +130,10 @@
 | 126 | 2026-12-22 | Prompty R02–R10 wykonuje istniejące narzędzie z decyzji 117, a nie nowy warsztat poza repozytorium. Zakres R02–R04 był już w dużej części gotowy | Nowsza decyzja właściciela ma pierwszeństwo przed promptem; właściciel zlecił całość bez zatrzymywania się po etapach |
 | 127 | 2026-12-22 | Partia 2 to 10 częstych czasowników bez rang: *poder, querer, saber, venir, dar, ver, conocer, empezar, llegar, buscar*. Wybór jest redakcyjny i nie nazywa się „top” | Ranking wymaga pobrania korpusów i instalacji Stanza, a na to potrzebna jest osobna zgoda (decyzja 120) |
 | 128 | 2026-12-22 | Szkic paczki trafia do folderu nazwanego skrótem treści, z manifestem. Ocenę zapisuje człowiek; narzędzie nie ma polecenia zatwierdzania | Powtórka niczego nie nadpisuje, a zmiana treści unieważnia wcześniejszą kontrolę |
+| 129 | 2026-12-23 | Właściciel zgodził się na pobranie COR92, ParlaMint-ES i instalację Stanza oraz na przygotowanie i scalanie kolejnych paczek bez pytania. Treść nadal zatwierdza sam na telefonie. Dane i programy leżą w `private-data/`; w repozytorium są skrypty, tabela liczników, decyzje i cytowania | Decyzja właściciela; uzupełnia 120. Liczniki z korpusów CC BY 4.0 wolno publikować z podaniem źródła |
+| 130 | 2026-12-23 | Pierwsza setka to pierwsze 100 rodzin rankingu bez słów, które w samych rozmowach są poza pierwszymi 200. Pominięto tylko *aprobar*; pozycje zostają oryginalne, z luką | Rozdział F pozwala, by termin specjalistyczny ustąpił codziennemu. Jawny próg zastępuje wybór „na oko” |
+| 131 | 2026-12-23 | Bezokoliczniki wymyślone przez tager (*permítar*) naprawia odmiana z własnego silnika; gdy pasuje więcej niż jeden czasownik i nic nie rozstrzyga, słowo nie jest liczone. Wyjątki są w `ranking/decisions.tsv` | Błąd był systematyczny i zaniżał m.in. *permitir* i *seguir* |
+| 132 | 2026-12-23 | Partia 3 to cztery paczki po 70 czasowników, po jednej na czas. Rangi 35 starszych czasowników są w osobnej małej paczce | Mniej importów na telefonie niż przy siedmiu partiach po 10. Starsze paczki pozostają bez zmian poza jednym zdaniem przy *oír* i *leer* |
 
 ## Biblioteki dodane w etapie 03
 

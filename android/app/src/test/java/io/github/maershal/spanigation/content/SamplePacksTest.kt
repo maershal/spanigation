@@ -63,7 +63,16 @@ class SamplePacksTest {
         assertEquals(listOf(60, 60, 60, 60), more.map { it.forms.size })
         assertEquals(listOf(58, 60, 60, 60), more.map { it.builds.size })
         assertEquals("Ten new verbs", 35, (packs + more).flatMap { it.verbs }.distinct().size)
-        for (pack in packs + more) {
+        val ranked = Packs.rankedVerbTenses.map { valid(it) }
+        assertEquals(listOf(416, 416, 416, 416), ranked.map { it.forms.size })
+        assertEquals(listOf(416, 416, 416, 416), ranked.map { it.builds.size })
+        assertEquals(listOf(4, 4, 4, 4), ranked.map { it.notApplicable.size })
+        val places = valid(Packs.places)
+        assertEquals("Places change nothing else", (packs + more).flatMap { it.verbs }.toSet(), places.verbs.map { it.copy(rank = null) }.toSet())
+        val ranks = (places.verbs + ranked.flatMap { it.verbs }.distinct()).map { checkNotNull(it.rank) }
+        assertEquals("Every verb has its own place", 105, ranks.distinct().size)
+        assertEquals(105, ranks.size)
+        for (pack in packs + more + ranked) {
             val lemmas = pack.verbs.associate { it.id to it.lemma }
             val forms = pack.forms.associateBy { it.id }
             for (build in pack.builds) {

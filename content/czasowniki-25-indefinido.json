@@ -4121,7 +4121,7 @@
   {
    "formId": "oir.pret.3sg",
    "answer": "oyó",
-   "rulePl": "Nieakcentowane i między samogłoskami zapisujemy jako y. Odrzuć -ír, do o- dodaj -yó.",
+   "rulePl": "Litera i bez akcentu między samogłoskami zmienia się tu w y. Odrzuć -ír, do o- dodaj -yó.",
    "blocks": [
     {
      "op": "keep",
@@ -4178,7 +4178,7 @@
   {
    "formId": "oir.pret.3pl",
    "answer": "oyeron",
-   "rulePl": "Nieakcentowane i między samogłoskami zapisujemy jako y. Odrzuć -ír, do o- dodaj -yeron.",
+   "rulePl": "Litera i bez akcentu między samogłoskami zmienia się tu w y. Odrzuć -ír, do o- dodaj -yeron.",
    "blocks": [
     {
      "op": "keep",
@@ -4235,7 +4235,7 @@
   {
    "formId": "leer.pret.3sg",
    "answer": "leyó",
-   "rulePl": "Nieakcentowane i między samogłoskami zapisujemy jako y. Odrzuć -er, do le- dodaj -yó.",
+   "rulePl": "Litera i bez akcentu między samogłoskami zmienia się tu w y. Odrzuć -er, do le- dodaj -yó.",
    "blocks": [
     {
      "op": "keep",
@@ -4292,7 +4292,7 @@
   {
    "formId": "leer.pret.3pl",
    "answer": "leyeron",
-   "rulePl": "Nieakcentowane i między samogłoskami zapisujemy jako y. Odrzuć -er, do le- dodaj -yeron.",
+   "rulePl": "Litera i bez akcentu między samogłoskami zmienia się tu w y. Odrzuć -er, do le- dodaj -yeron.",
    "blocks": [
     {
      "op": "keep",

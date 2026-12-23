@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from factory.engine import CATEGORIES, FIVE, SIX, conjugate, is_regular, result_of, source_of
-from factory.lexicon import CORE, PROBES, SECOND, VERBS
+from factory.lexicon import CORE, NEXT, PROBES, SECOND, THIRD, VERBS
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -96,6 +96,45 @@ conocer ind.pres: conozco conoces conoce conocemos conocéis conocen
 empezar ind.pret: empecé empezaste empezó empezamos empezasteis empezaron
 llegar ind.pret: llegué llegaste llegó llegamos llegasteis llegaron
 conseguir subj.pres: consiga consigas consiga consigamos consigáis consigan
+andar ind.pret: anduve anduviste anduvo anduvimos anduvisteis anduvieron
+aparecer ind.pres: aparezco apareces aparece aparecemos aparecéis aparecen
+caer ind.pres: caigo caes cae caemos caéis caen
+caer ind.pret: caí caíste cayó caímos caísteis cayeron
+coger ind.pres: cojo coges coge cogemos cogéis cogen
+contar ind.pres: cuento cuentas cuenta contamos contáis cuentan
+comenzar ind.pret: comencé comenzaste comenzó comenzamos comenzasteis comenzaron
+creer ind.pret: creí creíste creyó creímos creísteis creyeron
+defender ind.pres: defiendo defiendes defiende defendemos defendéis defienden
+encontrar ind.pres: encuentro encuentras encuentra encontramos encontráis encuentran
+entender ind.pres: entiendo entiendes entiende entendemos entendéis entienden
+establecer ind.pres: establezco estableces establece establecemos establecéis establecen
+explicar ind.pret: expliqué explicaste explicó explicamos explicasteis explicaron
+jugar ind.pret: jugué jugaste jugó jugamos jugasteis jugaron
+mantener ind.pres: mantengo mantienes mantiene mantenemos mantenéis mantienen
+mantener ind.pret: mantuve mantuviste mantuvo mantuvimos mantuvisteis mantuvieron
+morir ind.pres: muero mueres muere morimos morís mueren
+morir ind.pret: morí moriste murió morimos moristeis murieron
+pagar ind.pret: pagué pagaste pagó pagamos pagasteis pagaron
+parecer ind.pres: parezco pareces parece parecemos parecéis parecen
+pensar ind.pres: pienso piensas piensa pensamos pensáis piensan
+perder ind.pres: pierdo pierdes pierde perdemos perdéis pierden
+realizar ind.pret: realicé realizaste realizó realizamos realizasteis realizaron
+reconocer ind.pres: reconozco reconoces reconoce reconocemos reconocéis reconocen
+recordar ind.pres: recuerdo recuerdas recuerda recordamos recordáis recuerdan
+repetir ind.pres: repito repites repite repetimos repetís repiten
+repetir ind.pret: repetí repetiste repitió repetimos repetisteis repitieron
+sacar ind.pret: saqué sacaste sacó sacamos sacasteis sacaron
+seguir ind.pres: sigo sigues sigue seguimos seguís siguen
+seguir ind.pret: seguí seguiste siguió seguimos seguisteis siguieron
+servir ind.pres: sirvo sirves sirve servimos servís sirven
+servir ind.pret: serví serviste sirvió servimos servisteis sirvieron
+suponer ind.pres: supongo supones supone suponemos suponéis suponen
+suponer ind.pret: supuse supusiste supuso supusimos supusisteis supusieron
+tocar ind.pret: toqué tocaste tocó tocamos tocasteis tocaron
+traer ind.pres: traigo traes trae traemos traéis traen
+traer ind.pret: traje trajiste trajo trajimos trajisteis trajeron
+utilizar ind.pret: utilicé utilizaste utilizó utilizamos utilizasteis utilizaron
+valer ind.pres: valgo vales vale valemos valéis valen
 """.strip().splitlines()
 
 
@@ -134,6 +173,14 @@ def test_commands(row):
     ("volver", "ind.perf", "2pl", ["habéis vuelto"]),
     ("ver", "ind.perf", "3sg", ["ha visto"]),
     ("dar", "subj.impf", "1pl", ["diéramos", "diésemos"]),
+    ("abrir", "ind.perf", "1sg", ["he abierto"]),
+    ("morir", "ind.perf", "3sg", ["ha muerto"]),
+    ("suponer", "ind.perf", "3pl", ["han supuesto"]),
+    ("caer", "ind.perf", "2sg", ["has caído"]),
+    ("traer", "ind.perf", "1pl", ["hemos traído"]),
+    ("acordarse", "ind.pres", "1sg", ["me acuerdo"]),
+    ("referirse", "ind.pret", "3pl", ["se refirieron"]),
+    ("fijarse", "ind.perf", "2pl", ["os habéis fijado"]),
     ("levantarse", "ind.pres", "2pl", ["os levantáis"]),
     ("levantarse", "imp.neg", "2pl", ["no os levantéis"]),
     ("levantarse", "subj.perf", "1pl", ["nos hayamos levantado"]),
@@ -162,7 +209,7 @@ def test_non_finite(lemma, gerund, participles):
     assert forms["nf.part", "none"] == participles
 
 
-@pytest.mark.parametrize("verb", CORE + SECOND + PROBES, ids=lambda v: v.lemma)
+@pytest.mark.parametrize("verb", CORE + SECOND + THIRD + NEXT + PROBES, ids=lambda v: v.lemma)
 def test_every_verb_is_complete_and_rebuildable(verb):
     forms, gaps = conjugate(verb.lemma)
     cells = [(f.category, f.person) for f in forms] + list(gaps)
@@ -204,8 +251,8 @@ def test_a_tense_is_called_regular_only_as_a_whole():
 
 def test_unknown_verb_is_refused():
     with pytest.raises(KeyError):
-        conjugate("andar")
+        conjugate("bailar")
 
 
 def test_reference_set_has_the_agreed_verbs():
-    assert len(CORE) == 25 and len(VERBS) == len(CORE) + len(SECOND) + len(PROBES)
+    assert len(CORE) == 25 and len(VERBS) == sum(map(len, (CORE, SECOND, THIRD, NEXT, PROBES)))

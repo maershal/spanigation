@@ -57,6 +57,8 @@
 - Notki „O czasie” dla presente, imperfecto i perfecto w paczkach do importu.
 - Kolejne 10 czasowników w czterech czasach i 8 zdań z luką, również do zatwierdzenia.
 - Narzędzie do treści porównuje formy z zapisanym Wikisłownikiem, sprawdza pliki paczek, planuje kolejną partię i zapisuje wersjonowane szkice.
+- Kolejne 70 czasowników w czterech czasach, do zatwierdzenia. Razem jest ich 105, w tym pierwsza setka według częstości w dwóch zbiorach tekstów.
+- Mała paczka z miejscami w rankingu dla 35 wcześniejszych czasowników. Jaśniejsze objaśnienie zmiany i na y (*leyó*, *oyó*).
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

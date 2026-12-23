@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-22. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Baza w wersji 3 pamięta wyłączenia z ćwiczeń, a nowe rundy je pomijają (11a); przełączników na ekranie jeszcze nie ma.
+Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Baza w wersji 3 pamięta wyłączenia z ćwiczeń, a nowe rundy je pomijają (11a); przełączników na ekranie jeszcze nie ma.
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -66,7 +66,16 @@ Wykonane testy:
 - Emulator (API 37), 223 testy w trzech przebiegach, bo pierwszy nie był czysty: 218 przeszło, 1 pominięty (głos es-ES), 4 z błędem. Trzy błędy dała aplikacja pozostawiona po ręcznym imporcie, czwarty to przekroczony czas zamykania ekranu. Po usunięciu aplikacji powtórzono obie klasy z błędami: 60 z 61 testów przeszło. Ostatni, `allTensesOpenFromTheBookAndReturnToIt`, był znany jako niestabilny; po poprawce czekania przeszedł trzy razy z rzędu. Jednego czystego przebiegu całości po poprawce nie było.
 - Test importu wczytuje po kolei osiem paczek czasowników i zdania: 35 haseł, 834 formy, 784 objaśnienia, 4 notki i 8 zdań, bez konfliktów, a wcześniejsza ocena zostaje.
 
-Niewykonane: ręczny import partii 2 na ekranie, import na telefonie właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
+Ranking i pierwsza setka (CF-3), 2026-12-23 ([decyzje](DECISIONS.md) 129–132):
+- Policzone źródła: COR92 (443 nagrania, 1,04 mln słów po oczyszczeniu, 153 034 czasowniki) i ParlaMint-ES 5.0 (450 posiedzeń, 22,5 mln słów, 2 989 074 czasowniki). Wynik, decyzje i cytowania: [tools/content-factory/ranking/](tools/content-factory/ranking/). Korpusy, model i Stanza są tylko w `private-data/`.
+- Paczki `content/czasowniki-36-105-*.json`: 70 czasowników, 1664 formy, 1664 objaśnienia i 16 wyłączeń (*ocurrir*). Razem 105 czasowników, w tym cała pierwsza setka rankingu z jednym jawnym pominięciem (*aprobar*).
+- `content/miejsca-w-rankingu-1-35.json` dopisuje pozycje 35 wcześniejszym czasownikom i niczego więcej nie zmienia.
+- Kontrola próbek z korpusów, wykonana przez AI: właściwy bezokolicznik miało 98 ze 100 czasowników w każdym źródle, a wśród 100 słów odrzuconych z każdego źródła nie było pominiętego czasownika. Poza liczeniem zostało 1,7% słów COR92 oznaczonych jako czasownik (głównie *eh*) i 0,6% z ParlaMint.
+- Porównanie z zapisanym Wikisłownikiem: 154 czasowniki, 8142 pozycje, bez niewyjaśnionych różnic. Wcześniejsze siedem bez plików też jest już porównane.
+- `spanish-checker` w dwóch częściach przeczytał wszystkie 1664 formy i objaśnienia: bez błędów. Przyjęto dziewięć sugestii (osiem znaczeń i zdanie o zmianie i na y); druga kontrola zmienionych wpisów też bez błędów.
+- Testy: 377 narzędzia, 187 lokalnych aplikacji i lint bez błędów. Emulator (API 37), jeden pełny przebieg na czystym urządzeniu: 223 testy, 222 przeszły, 1 pominięty (głos es-ES). Potem zmieniły się tylko opisy w paczkach, więc na ostatecznych plikach powtórzono testy lokalne i 11 testów importu, bez błędów. Test importu wczytuje wszystkie 14 plików: 105 haseł, 2498 form, 2448 objaśnień, 4 notki i 8 zdań.
+
+Niewykonane: ręczny import partii 2 i 3 na ekranie, import na telefonie właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## Zmiany W1–W6
 
