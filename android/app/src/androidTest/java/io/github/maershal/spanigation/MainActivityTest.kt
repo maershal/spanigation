@@ -57,7 +57,7 @@ class MainActivityTest {
 
     @Test
     fun newInstallationHasTheWholeApprovedLibrary() {
-        val counts = composeRule.activity.getString(R.string.library_counts, 400, 13576, 13503, 6, 8)
+        val counts = composeRule.activity.getString(R.string.library_counts, 430, 14606, 14533, 6, 8)
         waitFor(counts)
         composeRule.onNodeWithText(counts).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText(composeRule.activity.getString(R.string.library_example_notice)).assertDoesNotExist()
@@ -163,12 +163,12 @@ class MainActivityTest {
     @Test
     fun setChosenOnItsScreenIsUsedAndSurvivesRecreation() {
         tap("Zmień zestaw")
-        waitFor("W zestawie: 13576 kart · 400 czasowników")
+        waitFor("W zestawie: 14606 kart · 430 czasowników")
         tap("Wszystkie osoby")
         tap("tú")
-        waitFor("W zestawie: 2313 kart · 395 czasowników")
+        waitFor("W zestawie: 2489 kart · 425 czasowników")
         composeRule.activityRule.scenario.recreate()
-        waitFor("W zestawie: 2313 kart · 395 czasowników")
+        waitFor("W zestawie: 2489 kart · 425 czasowników")
         composeRule.onNodeWithText("Zastosuj").performClick()
         waitForTitle("Dzisiaj")
         // Earlier tests may have graded some of these cards, and a button for fewer than ten says how many.
@@ -185,7 +185,7 @@ class MainActivityTest {
         tap("Zakończ rundę")
         tap("Zmień zestaw")
         tap("Wyczyść ograniczenia")
-        waitFor("W zestawie: 13576 kart · 400 czasowników")
+        waitFor("W zestawie: 14606 kart · 430 czasowników")
         composeRule.onNodeWithText("Zastosuj").performClick()
         waitFor("Wszystkie osoby")
     }
@@ -214,7 +214,7 @@ class MainActivityTest {
 
         openSection("Biblioteka")
         waitForTitle("Biblioteka")
-        waitFor("400 haseł")
+        waitFor("430 haseł")
         composeRule.onNode(hasSetTextAction()).performTextInput("salio")
         waitFor("1 hasło")
         openSection("Dzisiaj")
@@ -252,7 +252,7 @@ class MainActivityTest {
         waitFor("Zestaw")
         val before = storedAttempts()
         openSection("Biblioteka")
-        waitFor("400 haseł")
+        waitFor("430 haseł")
         composeRule.onNode(hasSetTextAction()).performTextInput("salio")
         waitFor("1 hasło")
         val row = hasText("salir") and hasClickAction()
@@ -289,7 +289,7 @@ class MainActivityTest {
     fun turnedPhoneKeepsTheQueryAndTheSections() {
         waitFor("Zestaw")
         openSection("Biblioteka")
-        waitFor("400 haseł")
+        waitFor("430 haseł")
         composeRule.onNode(hasSetTextAction()).performTextInput("salio")
         waitFor("1 hasło")
         try {

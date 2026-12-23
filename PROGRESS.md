@@ -4,7 +4,7 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
-- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 400 haseł, 13 576 form, 13 503 objaśnienia, 6 notek i 8 zdań. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, zostaje bez zmian.
+- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 606 form, 14 533 objaśnienia, 6 notek i 8 zdań. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, zostaje bez zmian.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby i miejsca w rankingu. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę do 10 kart: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
@@ -145,11 +145,26 @@ Niewykonane: „Zmień zestaw” i runda z nowym zestawem na telefonie, ekran po
 |---|---|
 | Testy lokalne i lint | 205 testów i lint bez błędów |
 | Testy na emulatorze, jeden pełny przebieg | 252: 251 przeszło, 1 pominięty (głos es-ES). Pierwsza wersja zawieszała testy ekranów, bo pierwsza klatka czekała na Compose, a Compose na klatkę. Teraz motyw jest odczytany, zanim Compose ruszy |
-| Ekran ładowania, jasny i ciemny motyw systemu | Obejrzany na zrzutach: cały obraz z zaokrąglonymi rogami na tle aplikacji, potem od razu „Dzisiaj”. Zrzuty są sprzed poprawki zawieszania; po niej obraz i motywy są te same, ale zrzuty trafiły już na „Dzisiaj” |
+| Po połączeniu z czasownikami 401–430 | 205 testów lokalnych i lint bez błędów, na emulatorze 36 testów startu, nawigacji i wbudowanej biblioteki bez błędów. Pełnego przebiegu nie powtarzano |
+| Ekran ładowania, jasny i ciemny motyw systemu | Obejrzany na zrzutach: cały obraz z zaokrąglonymi rogami na tle aplikacji, potem od razu „Dzisiaj”. |
 | Ikona w kole, w informacjach o aplikacji | Obejrzana na zrzucie: twarz, pięść i łokieć mieszczą się w kole |
 | Zimny start w wersji próbnej | 1,9–3,0 s w trzech próbach; wcześniej 3–5 s |
 
 Niewykonane: telefon, Android 8–11 (osobny układ ekranu ładowania, brak obrazu emulatora) i jednobarwna ikona w motywie systemowym.
+
+## Sprawdzone przy wbudowaniu czasowników 401–430
+
+2026-12-23. Nowa instalacja dostaje teraz 21 paczek i 430 czasowników. Zmieniły się tylko lista paczek i oczekiwane liczby w testach.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne i lint | 205 testów i lint bez błędów. Skróty 21 paczek zgadzają się z listą |
+| Testy na emulatorze | 40 testów biblioteki, importu i ekranów bez błędów |
+| Pierwsze uruchomienie | Sam zapis 10–11 s w teście, w dwóch próbach. 430 haseł widać po 17–21 s od startu, razem z narzutem odczytu ekranu. Przy przeciążonym komputerze zapis trwał raz 52 s, a system raz zgłosił brak odpowiedzi; na spokojnym komputerze się to nie powtórzyło |
+
+Telefon właściciela, 2026-12-23: na jego polecenie aplikacja zaktualizowana do wersji z PR 43–45. Wszystkie 23 tabele i ustawienia były po aktualizacji identyczne, `integrity_check` bez błędów. Potem właściciel sam zaimportował i zatwierdził czasowniki 401–430.
+
+Niewykonane: pozostałe testy na emulatorze (kod, który sprawdzają, się nie zmienił), odczyt bazy telefonu po tym imporcie (telefon był odłączony) i aktualizacja telefonu do tej wersji. Istniejącej instalacji ta zmiana nie dotyczy.
 
 ## Sprawdzone przy wbudowanej bibliotece
 
@@ -165,7 +180,7 @@ Niewykonane: ponowna instalacja na telefonie. Usunęłaby odpowiedzi i terminy, 
 
 ## Sprawdzone przy czasownikach 401–430
 
-2026-12-23 ([decyzja](DECISIONS.md) 144). Paczka `content/czasowniki-401-430.json` czeka na zatwierdzenie przez właściciela na telefonie.
+2026-12-23 ([decyzja](DECISIONS.md) 144). Paczkę `content/czasowniki-401-430.json` właściciel zatwierdził na telefonie tego samego dnia.
 
 | Próba | Wynik |
 |---|---|
@@ -173,8 +188,6 @@ Niewykonane: ponowna instalacja na telefonie. Usunęłaby odpowiedzi i terminy, 
 | Testy narzędzia | 694 bez błędów |
 | Testy lokalne aplikacji | Paczka przechodzi walidator, a typy zmian zgadzają się z objaśnieniami |
 | `spanish-checker` | 0 błędów. Sześć doprecyzowanych znaczeń i rozkazy *generar* dodane po jego uwagach; druga kontrola zmian bez uwag |
-
-Niewykonane: import tej paczki na telefonie i na emulatorze.
 
 ## Sprawdzone przy rozkładzie form i kolejności listy
 

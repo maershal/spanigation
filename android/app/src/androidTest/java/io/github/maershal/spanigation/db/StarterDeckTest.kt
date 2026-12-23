@@ -157,11 +157,11 @@ class StarterDeckTest {
         }
         Log.i("BundledLibrary", "Stored in $time ms")
         db.reopen()
-        val whole = LibrarySummary(verbs = 400, forms = 13576, builds = 13503, notes = 6, exercises = 8, hasExamples = false)
+        val whole = LibrarySummary(verbs = 430, forms = 14606, builds = 14533, notes = 6, exercises = 8, hasExamples = false)
         assertEquals(whole, db.repository.summary.first())
         assertEquals(0L, db.long("SELECT COUNT(*) FROM verbs WHERE id IN ('ser', 'tener', 'garantizar') AND rank IS NULL"))
         assertEquals(StarterDeckState.Ready(loadedNow = false), db.wholeLibraryLoader().load())
-        for (name in listOf("czasowniki-25-presente", "miejsca-w-rankingu-1-35", "czasowniki-1-400-rozkazy")) {
+        for (name in listOf("czasowniki-25-presente", "miejsca-w-rankingu-1-35", "czasowniki-1-400-rozkazy", "czasowniki-401-430")) {
             val checked = TestDatabase.accepted(imports.check(TestDatabase.sample("$name.json")))
             assertEquals(emptyList<Any>(), checked.comparison.conflicts)
             assertEquals(ApprovalResult.Approved(0, 0), imports.approve(imports.save(checked).id, checked, emptyMap()))
