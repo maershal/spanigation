@@ -1,18 +1,21 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza w wersji 3 pamięta wyłączenia z ćwiczeń, a nowe rundy je pomijają (11a); przełączników na ekranie jeszcze nie ma. „Zmień zestaw” wybiera czasy, osoby i częstość czasowników; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 4) pamięta wyłączenia z ćwiczeń, a nowe rundy je pomijają (11a); przełączników na ekranie jeszcze nie ma. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela. „Zmień zestaw” wybiera czasy, osoby i częstość czasowników; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
 - Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 606 form, 14 533 objaśnienia, 6 notek i 8 zdań. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, zostaje bez zmian.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby i miejsca w rankingu. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
-- Ekran „Ćwicz” prowadzi rundę do 10 kart: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
+- Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
+- „Cofnij ocenę” cofa ostatnią ocenę: samoocenę z następnej karty lub podsumowania, wpisaną odpowiedź przed „Dalej”. Termin wraca do poprzedniego, a cofnięta ocena zostaje w historii.
+- „Podpowiedź” najpierw podaje typ zmiany i grupę czasownika, a za drugim razem początek odpowiedzi. Tylko drugi krok jest pomocą.
+- Ikona nad kartą otwiera opcje: ukryte znaczenie, zasada dla samego akcentu, tempo i samoczynne czytanie odpowiedzi, długość rundy. Bez głosu es-ES jest tam tylko rada, jak go zainstalować.
 - „Książka” na karcie pokazuje odmianę czasownika w danym czasie, budowę formy i notkę „O czasie”. Otwarta przed odpowiedzią liczy się jako pomoc, po odkryciu niczego nie zmienia.
 - „Posłuchaj” czyta głosem es-ES działającym offline. Bez takiego głosu przycisku nie ma.
 - Każda odpowiedź i wpisywany tekst są na bieżąco zapisywane w bazie, więc przerwana runda wraca w to samo miejsce. Tekst znika z bazy, gdy przestaje być potrzebny; nieudany zapis widać na karcie i można go ponowić.
 - Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Zgoda dotyczy tylko tego wydania; nowsze zatwierdzone aplikacja proponuje w imporcie, a sama niczego nie podmienia. Walencja i Madryt nie są wczytywane.
-- Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 10 pytań, zapisać ją i wznowić.
+- Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 30 pytań, zapisać ją i wznowić.
 - „Importuj paczkę” na karcie Biblioteka przyjmuje JSON ze schowka lub z pliku i pokazuje różnice albo usterki. Poprawną paczkę można zapisać jako szkic, wznowić po restarcie i odrzucić. Szkic nie zmienia biblioteki ani nauki.
 - Szkic można zatwierdzić na końcu podglądu, po decyzji przy każdym konflikcie i potwierdzeniu. Nowe karty odmiany wchodzą wtedy do nauki; zdania poczekają na quizy.
 - „Cofnij zmianę treści” na karcie Biblioteka pojawia się, gdy jest co cofnąć. Pokazuje skutki i po potwierdzeniu cofa tylko najnowszą zmianę. Przy starszej podaje, co ją blokuje i w jakiej kolejności cofać. Oceny, terminy i dziennik zmian zostają.
@@ -120,6 +123,22 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy wygodzie rundy (P02)
+
+2026-12-23 ([decyzje](DECISIONS.md) 149–156). Baza przechodzi z wersji 3 do 4. `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne i lint | 224 testy i lint bez błędów. Lint ostrzega tylko o nowszych wersjach bibliotek |
+| Testy na emulatorze | Wszystkie 278 testów w trzech przebiegach: 277 przeszło, 1 pominięty (głos es-ES, którego emulator nie ma). W pierwszym przebiegu dwa nowe testy miały błąd w sobie, nie w aplikacji; po poprawce ich klasy przeszły w całości |
+| Migracja 3 → 4 | Oceny bez zmian. Druga ważna ocena tego samego pytania odrzucona, nowa po cofnięciu przyjęta. Nowa baza ma ten sam indeks co przeniesiona |
+| Cofnięcie oceny | Termin taki sam jak przed oceną, dla samooceny i wpisywania; przelicza się tak samo z całej historii |
+| Rundy 5, 10, 12, 13, 15, 20 i 30 kart | Po 50 ziaren na długość: różne czasowniki, wyrównane osoby, żadnych sąsiadów z tą samą osobą, plan powtarzalny. Plan 10 kart dla ziarna 7 jest taki jak w wersji 1 |
+| Obejrzane ekrany z pełną biblioteką | Oba kroki podpowiedzi, cofanie, arkusz opcji, ukryte znaczenie i komunikat „Prawie!”. Arkusz w obu motywach, podpowiedź i arkusz także na 320 dp z tekstem 200% |
+| `spanish-checker`, nowe teksty | Dziewięć uwag, wszystkie poprawione; druga kontrola bez błędów w aplikacji |
+
+Niewykonane: telefon właściciela, trzy tempa i samoczynne czytanie prawdziwym głosem (sprawdzone na atrapie silnika), TalkBack ze słuchu, ekran poziomo.
 
 ## Sprawdzone przy wyborze zestawu
 
@@ -575,6 +594,9 @@ Stan „przed” w czterech pierwszych wierszach pochodzi z poleceń SQL starego
 - `BookPage.of` (`domain/library`) składa stronę książki z danych. Rozkład, który nie odtwarza bezokolicznika i odpowiedzi, jest pomijany, a ekran pisze „Brak objaśnienia budowy”.
 - `LibraryRepository.bookPage` czyta wszystko w jednej transakcji. Po wycofaniu czasownika strona zostaje, ale bez form.
 - `SessionRepository`: `openBook` zapisuje pomoc i otwarcie jednym poleceniem SQL, dalej `setUnfolded` i `closeBook`. Wszystkie trzy działają tylko dla bieżącego pytania otwartej rundy, a `setUnfolded` tylko dla form z tej samej strony. Zbiór rozwiniętych form jest w `session_occurrences.openBookForms` jako lista JSON: brak wartości to zamknięta książka, pusta lista to otwarta ze zwiniętymi wierszami.
+- `ReviewRepository.undoLast` cofa tylko to, co wskaże `Session.undoable`, i korzysta z `voidAttempt`. Samo `voidAttempt` nie otwiera pytania ponownie. `LearningDao.attempt(sessionId, position)` oddaje tylko ważną ocenę.
+- `ReviewRepository.grade` przyjmuje zasadę akcentu. Wynik `AccentRetry` niczego nie zapisuje; o tym, czy szansa została już użyta, pamięta ekran. Quizy mają podać własną zasadę albo zostać przy ścisłej.
+- `SessionRepository.recordHelp` zapisuje pomoc przed pokazaniem części rozwiązania. `FormHint` nigdy nie zawiera całej odpowiedzi.
 - Książka to krok ekranu ćwiczeń (`PracticeStep.Book`), a nie osobny adres nawigacji.
 - `Speaker` (`domain/speech`) czyta tekst. `PracticeStep.Card.spoken` pilnuje, żeby przed odkryciem był to tylko bezokolicznik.
 

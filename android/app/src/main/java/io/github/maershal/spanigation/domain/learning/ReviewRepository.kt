@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.domain.learning
 
+import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -10,7 +11,7 @@ enum class ItemKind { FORM, EXERCISE }
 /** [id] is a form ID or an exercise ID, depending on [kind]. */
 data class ItemKey(val kind: ItemKind, val id: String)
 
-/** One question of one round. It can be graded only once. */
+/** One question of one round. It has at most one valid grade. */
 data class OccurrenceKey(val sessionId: String, val position: Int)
 
 enum class AnswerSource { SELF_ASSESSED, TYPED, QUIZ }
@@ -45,6 +46,9 @@ sealed interface GradingResult {
     /** The question had been graded before; [attempt] is that first grade and nothing has changed. */
     data class AlreadyRecorded(val attempt: Attempt, val state: ReviewState?) : GradingResult
 
+    /** Only an accent was wrong and [AccentPolicy.RETRY_ONCE] leaves the question open. Nothing was stored. */
+    data object AccentRetry : GradingResult
+
     /** Nothing was stored. */
     data class Refused(val reason: RefusalReason) : GradingResult
 }
@@ -65,11 +69,24 @@ interface ReviewRepository {
     /**
      * Stores the grade, the new schedule and the new phase of the question together or not at all.
      * Whether help was used is taken from the stored question, not from the caller.
+     *
+     * [accents] matters only for typed answers. The caller has to remember an [GradingResult.AccentRetry] and pass
+     * [AccentPolicy.STRICT] with the next answer to the same question.
      */
-    suspend fun grade(occurrence: OccurrenceKey, answer: Answer): GradingResult
+    suspend fun grade(
+        occurrence: OccurrenceKey,
+        answer: Answer,
+        accents: AccentPolicy = AccentPolicy.STRICT,
+    ): GradingResult
 
     /**
-     * Takes an attempt at a faulty question out of the schedule and recomputes the item from what remains.
+     * Takes back the grade of [question] and returns to it: to the revealed solution in self-assessment, to the typed
+     * text otherwise. Help stays recorded. Returns false and changes nothing unless [Session.undoable] names it.
+     */
+    suspend fun undoLast(question: OccurrenceKey): Boolean
+
+    /**
+     * Takes an attempt out of the schedule and recomputes the item from what remains. The question stays as it is.
      * Returns false when there is no such attempt or it has been voided before.
      */
     suspend fun voidAttempt(seq: Long): Boolean

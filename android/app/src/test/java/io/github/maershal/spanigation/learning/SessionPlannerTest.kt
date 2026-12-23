@@ -61,11 +61,69 @@ class SessionPlannerTest {
 
     /** Fixed on purpose: if this fails, the algorithm has changed and needs a new version number. */
     @Test
-    fun versionOneKeepsItsPlans() {
+    fun tenQuestionsArePlannedAsInVersionOne() {
         assertEquals(VERSION_ONE_SEED_7, plan(starter, seed = 7).map { "${it.item.id}/${it.pronoun}" })
         assertThrows(IllegalArgumentException::class.java) {
-            SessionPlanner.plan(PlanRequest(ItemKind.FORM, starter, false, today, 7, version = 2))
+            SessionPlanner.plan(PlanRequest(ItemKind.FORM, starter, false, today, 7, version = 1))
         }
+    }
+
+    // Other lengths
+
+    /** Every length the options offer, and the longest one with an exact order. */
+    @Test
+    fun everyLengthIsPlannedQuicklyAndTheSameEachTime() {
+        val pool = List(60) { "verb$it" }.flatMap { verb -> persons.map { card(verb, it) } }
+        val started = System.nanoTime()
+        for (size in listOf(5, 10, 12, 13, 15, 20, 30)) {
+            for (seed in 0L until 50) {
+                val plan = plan(pool, seed, size = size)
+                assertEquals(size, plan.map { it.slot.verbId }.distinct().size)
+                val counts = persons.map { person -> plan.count { it.slot.person == person } }
+                assertTrue("$size, seed $seed: $counts", counts.max() - counts.min() <= 1)
+                assertEquals("$size, seed $seed", 0, plan.samePersonPairs())
+                assertEquals("$size, seed $seed", plan, plan(pool.shuffled(Random(seed)), seed, size = size))
+            }
+        }
+        val millis = (System.nanoTime() - started) / 1_000_000
+        assertTrue("700 plans took $millis ms", millis < 20_000)
+    }
+
+    @Test
+    fun dueCardsFillALongRoundInTheOrderOfTheQueue() {
+        val due = List(40) { card("due$it", persons[it % 6]).copy(state = state(1, "2026-12-01", it + 1L)) }
+        assertEquals(due.take(30).map { it.item }.toSet(), plan(due.shuffled(Random(1)), seed = 1, size = 30).map { it.item }.toSet())
+        assertEquals(due.take(5).map { it.item }.toSet(), plan(due, seed = 1, size = 5).map { it.item }.toSet())
+    }
+
+    /** Twelve verbs only, so a long round repeats them, but neither a card nor two neighbours. */
+    @Test
+    fun longRoundFromAFewVerbsKeepsThemApart() {
+        for (seed in 0L until 100) {
+            val plan = plan(starter, seed, size = 30)
+            assertEquals(30, plan.map { it.item }.distinct().size)
+            assertEquals(12, plan.map { it.slot.verbId }.distinct().size)
+            assertEquals(listOf(5, 5, 5, 5, 5, 5), plan.personCounts())
+            assertEquals("seed $seed", 0, plan.samePersonPairs())
+        }
+    }
+
+    /** When one person outnumbers the others, some neighbours have to share it. The long order comes close to the best one. */
+    @Test
+    fun longOrderIsGoodEvenWhenOnePersonPrevails() {
+        val pool = List(14) { card("a$it", Person.FIRST_SINGULAR) } + List(6) { card("b$it", Person.SECOND_SINGULAR) }
+        for (seed in 0L until 50) assertEquals("seed $seed", 7, plan(pool, seed, size = 20).samePersonPairs())
+    }
+
+    /**
+     * Eight due cards of one person leave two places. The only new verb has that person as well. It still comes before
+     * another form of a verb that is already in the round, however much that would even out the persons.
+     */
+    @Test
+    fun newVerbComesBeforeTheBalanceOfPersons() {
+        val due = List(8) { card("due$it", Person.THIRD_PLURAL).copy(state = state(1, "2026-12-01", it + 1L)) }
+        val pool = due + card("nuevo", Person.THIRD_PLURAL) + card("due0", Person.FIRST_SINGULAR) + card("due1", Person.SECOND_SINGULAR)
+        for (seed in 0L until 50) assertTrue("seed $seed", plan(pool, seed).any { it.slot.verbId == "nuevo" })
     }
 
     // Priorities
@@ -338,7 +396,8 @@ class SessionPlannerTest {
         seed: Long,
         correctionsOnly: Boolean = false,
         kind: ItemKind = ItemKind.FORM,
-    ) = SessionPlanner.plan(PlanRequest(kind, pool, correctionsOnly, today, seed))
+        size: Int = SessionPlanner.MAX_QUESTIONS,
+    ) = SessionPlanner.plan(PlanRequest(kind, pool, correctionsOnly, today, seed, maxQuestions = size))
 
     private fun state(step: Int, due: String, lastSeq: Long) = ReviewState(step, LocalDate.parse(due), lastSeq)
 

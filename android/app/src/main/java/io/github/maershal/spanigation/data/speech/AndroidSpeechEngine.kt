@@ -21,6 +21,8 @@ class AndroidSpeechEngine(context: Context, private val events: SpeechEvents) : 
         )
     }
 
+    override fun setRate(rate: Float): Boolean = engine.setSpeechRate(rate) == TextToSpeech.SUCCESS
+
     override fun speak(text: String, id: String): Boolean =
         engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) == TextToSpeech.SUCCESS
 
@@ -36,6 +38,10 @@ class AndroidSpeechEngine(context: Context, private val events: SpeechEvents) : 
         override fun onDone(utteranceId: String) = events.finished(utteranceId)
 
         override fun onStop(utteranceId: String, interrupted: Boolean) = events.finished(utteranceId)
+
+        override fun onError(utteranceId: String?, errorCode: Int) {
+            if (utteranceId != null) events.finished(utteranceId)
+        }
 
         @Deprecated("Required by the base class")
         override fun onError(utteranceId: String) = events.finished(utteranceId)

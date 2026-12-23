@@ -3,6 +3,8 @@ package io.github.maershal.spanigation
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -11,6 +13,7 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.VerbOrder
+import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
@@ -67,6 +70,29 @@ class SettingsRepositoryTest {
             withStore { store -> store.edit { it[stringPreferencesKey("practice_set")] = unreadable } }
             withRepository { assertEquals(Settings(theme = ThemeChoice.DARK), it.settings.first()) }
         }
+    }
+
+    @Test
+    fun practiceOptionsSurviveAndUnknownValuesMeanTheUsualOnes() {
+        withRepository {
+            it.setHideTranslation(true)
+            it.setAccentPolicy(AccentPolicy.RETRY_ONCE)
+            it.setSpeechRate(0.75f)
+            it.setAutoPlayTts(true)
+            it.setRoundSize(30)
+        }
+        val stored = Settings(
+            hideTranslation = true, accentPolicy = AccentPolicy.RETRY_ONCE, speechRate = 0.75f, autoPlayTts = true, roundSize = 30,
+        )
+        withRepository { assertEquals(stored, it.settings.first()) }
+        withStore { store ->
+            store.edit {
+                it[stringPreferencesKey("accent_policy")] = "UNKNOWN"
+                it[floatPreferencesKey("speech_rate")] = 9f
+                it[intPreferencesKey("round_size")] = 1000
+            }
+        }
+        withRepository { assertEquals(Settings(hideTranslation = true, autoPlayTts = true), it.settings.first()) }
     }
 
     @Test

@@ -37,7 +37,20 @@ data class FormChange(val kind: ChangeKind, val parts: List<BuildBlock>, val cha
     val pattern: List<BuildBlock>
         get() = parts.filterNot { it is BuildBlock.Keep || it is BuildBlock.Remove || it.isSeparateWord }
 
+    /** The same way with one [HIDDEN] for every part that is not in the infinitive: *cons · e → ? · gu − ir + ?*. */
+    fun withoutResult(): FormChange = copy(
+        parts = parts.map { part ->
+            when (part) {
+                is BuildBlock.Add -> BuildBlock.Add(if (part.isSeparateWord) "$HIDDEN " else HIDDEN)
+                is BuildBlock.Replace -> BuildBlock.Replace(part.from, HIDDEN)
+                is BuildBlock.Keep, is BuildBlock.Remove -> part
+            }
+        },
+    )
+
     companion object {
+        const val HIDDEN = "?"
+
         private val SPELLINGS =
             setOf("c" to "qu", "g" to "gu", "z" to "c", "g" to "j", "gu" to "g", "gu" to "gü", "c" to "z", "qu" to "c")
         private val STEM_CHANGES =

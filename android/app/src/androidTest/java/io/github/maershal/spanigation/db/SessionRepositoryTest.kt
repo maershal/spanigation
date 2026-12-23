@@ -86,6 +86,68 @@ class SessionRepositoryTest {
     }
 
     @Test
+    fun roundHasTheRequestedLength() = runBlocking {
+        db.loadStarterDeck()
+        for (size in listOf(5, 15, 30)) {
+            val session = started(practice.copy(maxQuestions = size))
+            assertEquals(size, session.questions.size)
+            assertEquals(2, session.plannerVersion)
+            assertEquals(size, sessions.overview(ItemKind.FORM, maxQuestions = size).first().nextRoundSize)
+            db.reopen()
+            assertEquals(session, sessions.resume(ItemKind.FORM))
+            sessions.close(session.id)
+        }
+        db.execute("UPDATE verbs SET active = 0 WHERE id <> 'hacer'")
+        assertEquals("No more than there is", 6, started(practice.copy(maxQuestions = 30)).questions.size)
+    }
+
+    /** The plan is stored with the round, so the planner that made it is not needed any more. */
+    @Test
+    fun roundOfTheEarlierPlannerIsResumedAndFinished() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(practice)
+        db.execute("UPDATE sessions SET plannerVersion = 1")
+        db.reopen()
+        assertEquals(session.copy(plannerVersion = 1), sessions.resume(ItemKind.FORM))
+        assertEquals(10, gradeAll { true }.size)
+    }
+
+    @Test
+    fun hintBeforeTheAnswerIsHelpForGood() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(practice)
+        val (first, second) = session.questions
+        assertFalse("Not the current question", sessions.recordHelp(second.key))
+        repeat(2) { assertTrue(sessions.recordHelp(first.key)) }
+        db.reopen()
+        assertEquals(first.copy(helped = true), sessions.resume(ItemKind.FORM)?.current)
+        assertTrue(sessions.reveal(first.key))
+        assertFalse("The solution is visible already", sessions.recordHelp(first.key))
+        reviews.grade(first.key, Answer.SelfAssessed(true))
+        assertEquals(listOf(true), sessions.attempts(session.id).map { it.helped })
+        assertEquals("Help brings the card back", 0, reviews.state(first.item)?.step)
+    }
+
+    /** What was withdrawn between the two cards is passed over both ways. */
+    @Test
+    fun undoneCardIsResumedAcrossAWithdrawnOne() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(practice)
+        val ids = session.questions.map { it.item.id }
+        gradeCurrent(session, knewIt = false)
+        db.execute("UPDATE forms SET active = 0 WHERE id = '${ids[1]}'")
+        val resumed = checkNotNull(sessions.resume(ItemKind.FORM))
+        assertEquals(2, resumed.position)
+        assertTrue(reviews.undoLast(session.questions[0].key))
+
+        val back = checkNotNull(sessions.resume(ItemKind.FORM))
+        assertEquals(ids[0] to OccurrencePhase.REVEALED, back.current?.let { it.item.id to it.phase })
+        assertEquals(emptyList<Any>(), sessions.attempts(session.id).filterNot { it.isVoided })
+        reviews.grade(session.questions[0].key, Answer.SelfAssessed(true))
+        assertEquals(ids[2], sessions.resume(ItemKind.FORM)?.current?.item?.id)
+    }
+
+    @Test
     fun simultaneousStartsOpenOneRound() = runBlocking {
         db.loadStarterDeck()
         val repository = sessions

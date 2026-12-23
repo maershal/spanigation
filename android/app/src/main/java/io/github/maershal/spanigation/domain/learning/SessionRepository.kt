@@ -20,6 +20,7 @@ data class SessionRequest(
     /** "Repeat mistakes": only unresolved corrections, never filled up with other cards. */
     val correctionsOnly: Boolean = false,
     val answerMethod: AnswerMethod = AnswerMethod.IN_MIND,
+    val maxQuestions: Int = SessionPlanner.MAX_QUESTIONS,
 )
 
 /**
@@ -61,10 +62,27 @@ data class Session(
 ) {
     /** Null when every question has been graded or skipped. */
     val current: SessionQuestion? get() = questions.getOrNull(position)
+
+    /**
+     * The question whose grade can still be taken back, given the valid [attempts] of this open round. It is the one
+     * graded last, as long as nothing has been graded or left unread since: a self-assessed one from the next card or
+     * the summary, a typed one only while its result is on the screen, because later its text is gone.
+     */
+    fun undoable(attempts: List<Attempt>): OccurrenceKey? {
+        val last = attempts.filterNot { it.isVoided }.maxByOrNull { it.seq }?.occurrence ?: return null
+        val question = questions.getOrNull(last.position) ?: return null
+        val canReturn = when (question.phase) {
+            OccurrencePhase.CHECKED -> position == last.position
+            OccurrencePhase.DONE -> question.answerMethod == AnswerMethod.IN_MIND && position > last.position &&
+                questions.subList(last.position + 1, position).all { it.phase == OccurrencePhase.SKIPPED }
+            else -> false
+        }
+        return last.takeIf { canReturn }
+    }
 }
 
 sealed interface StartResult {
-    /** The whole plan is already stored. It may have fewer than ten questions. */
+    /** The whole plan is already stored. It may have fewer questions than requested. */
     data class Started(val session: Session) : StartResult
 
     /** An unfinished round of this kind exists and nothing new was drawn. Resume it or close it first. */
@@ -88,13 +106,19 @@ data class PracticeOverview(
     val categories: List<VerbCategory>,
     /** The next round would hold several verbs and several persons. */
     val nextRoundIsMixed: Boolean = false,
+    /** The most questions a new round may have. */
+    val roundSize: Int = SessionPlanner.MAX_QUESTIONS,
 ) {
-    val nextRoundSize: Int get() = minOf(available, SessionPlanner.MAX_QUESTIONS)
+    val nextRoundSize: Int get() = minOf(available, roundSize)
 }
 
 interface SessionRepository {
     /** Emits again after every change of content, exclusions from practice, rounds, grades or the local date. */
-    fun overview(kind: ItemKind, filter: SessionFilter = SessionFilter()): Flow<PracticeOverview>
+    fun overview(
+        kind: ItemKind,
+        filter: SessionFilter = SessionFilter(),
+        maxQuestions: Int = SessionPlanner.MAX_QUESTIONS,
+    ): Flow<PracticeOverview>
 
     /** Plans a round and stores it completely before returning it. */
     suspend fun start(request: SessionRequest): StartResult
@@ -122,6 +146,12 @@ interface SessionRepository {
      * takes any text: it has been answered or skipped, is not the current one or its round is closed.
      */
     suspend fun saveDraft(question: OccurrenceKey, draft: Draft): Boolean
+
+    /**
+     * Marks the current unanswered question as helped for good. Call it before showing any part of the solution.
+     * Returns false when the question is not the current one or its solution is visible already.
+     */
+    suspend fun recordHelp(question: OccurrenceKey): Boolean
 
     /**
      * Opens the book at the form of the current question. Before the solution is visible this marks the question

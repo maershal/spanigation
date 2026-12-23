@@ -84,7 +84,8 @@ enum class AttemptResult { CORRECT, WRONG, ACCENT, OTHER_FORM, DONT_KNOW }
 
 /**
  * A grade. [seq] only grows and is never reused; it decides the order of attempts, not the clock.
- * The unique index makes a second grade for one occurrence impossible.
+ * The unique index makes a second valid grade for one occurrence impossible. It covers only rows that are not voided.
+ * Room cannot say that in an annotation, so [SpanigationDatabase] creates the index itself, under the name Room expects.
  */
 @Entity(
     tableName = "attempts",

@@ -1,0 +1,33 @@
+package io.github.maershal.spanigation
+
+import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.VerbOrder
+import io.github.maershal.spanigation.domain.settings.AccentPolicy
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
+import io.github.maershal.spanigation.domain.settings.Settings
+import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import java.io.IOException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+
+/** Settings without a file. With [failWrites] every change is refused, as on a full disk. */
+class MemorySettings : SettingsRepository {
+    override val settings = MutableStateFlow(Settings())
+    var failWrites = false
+
+    private fun change(new: (Settings) -> Settings) {
+        if (failWrites) throw IOException("test")
+        settings.update(new)
+    }
+
+    override suspend fun setTheme(theme: ThemeChoice) = change { it.copy(theme = theme) }
+    override suspend fun setAnswerMethod(method: AnswerMethod) = change { it.copy(answerMethod = method) }
+    override suspend fun setPracticeSet(set: FormFilter) = change { it.copy(practiceSet = set) }
+    override suspend fun setVerbOrder(order: VerbOrder) = change { it.copy(verbOrder = order) }
+    override suspend fun setHideTranslation(isHidden: Boolean) = change { it.copy(hideTranslation = isHidden) }
+    override suspend fun setAccentPolicy(policy: AccentPolicy) = change { it.copy(accentPolicy = policy) }
+    override suspend fun setSpeechRate(rate: Float) = change { it.copy(speechRate = rate) }
+    override suspend fun setAutoPlayTts(isOn: Boolean) = change { it.copy(autoPlayTts = isOn) }
+    override suspend fun setRoundSize(size: Int) = change { it.copy(roundSize = size) }
+}

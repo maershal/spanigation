@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.domain.learning
 
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.content.answerKey
+import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import java.text.Normalizer
 
 /** Whether the answer was right. Help and the way of answering are separate facts, see [Attempt]. */
@@ -23,17 +24,28 @@ sealed interface AnswerCheck {
     /** Nothing was typed. This is neither a mistake nor "I don't know". */
     data object Blank : AnswerCheck
 
+    /** Only an accent is wrong and it may still be corrected, so there is no grade yet. */
+    data object AccentRetry : AnswerCheck
+
     /** [matchedForms] are forms of the same verb that were typed instead, for showing the contrast. */
     data class Graded(val grade: Grade, val matchedForms: List<VerbForm> = emptyList()) : AnswerCheck
 }
 
 /** Compares whole answers. Pronouns, punctuation and words are never added or dropped. */
 object AnswerGrader {
-    /** Stored with every attempt. Raise it when the same text could get a different grade. */
-    const val VERSION = 1
+    /**
+     * Stored with every attempt. Raise it when the same text could get a different grade.
+     * Since version 2 a hit may lack an accent, if [AccentPolicy.LENIENT] was chosen.
+     */
+    const val VERSION = 2
 
-    /** [otherForms] are the known forms of the same verb except the one asked for. */
-    fun check(typed: String, accepted: List<String>, otherForms: List<VerbForm>): AnswerCheck {
+    /** [otherForms] are the known forms of the same verb except the one asked for. [accents] decides only the last step. */
+    fun check(
+        typed: String,
+        accepted: List<String>,
+        otherForms: List<VerbForm>,
+        accents: AccentPolicy = AccentPolicy.STRICT,
+    ): AnswerCheck {
         val key = answerKey(typed)
         if (key.isEmpty()) return AnswerCheck.Blank
         if (accepted.any { answerKey(it) == key }) return AnswerCheck.Graded(Grade.Hit)
@@ -43,7 +55,12 @@ object AnswerGrader {
 
         val bare = withoutAcute(key)
         val onlyAccentDiffers = accepted.any { withoutAcute(answerKey(it)) == bare }
-        return AnswerCheck.Graded(Grade.Miss(if (onlyAccentDiffers) Mistake.ACCENT else Mistake.OTHER))
+        if (!onlyAccentDiffers) return AnswerCheck.Graded(Grade.Miss(Mistake.OTHER))
+        return when (accents) {
+            AccentPolicy.STRICT -> AnswerCheck.Graded(Grade.Miss(Mistake.ACCENT))
+            AccentPolicy.RETRY_ONCE -> AnswerCheck.AccentRetry
+            AccentPolicy.LENIENT -> AnswerCheck.Graded(Grade.Hit)
+        }
     }
 
     /** Drops the acute accent over vowels only: `ñ` and `ü` are different letters, not accents. */

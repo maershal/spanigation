@@ -74,6 +74,7 @@ class VerbFlowTest {
         override val isAvailable = MutableStateFlow(true)
         val heard = mutableListOf<String>()
         override fun prepare() = Unit
+        override fun setRate(rate: Float) = Unit
         override fun toggle(text: String) { heard += text }
         override fun stop() = Unit
     }

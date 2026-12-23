@@ -73,6 +73,10 @@
 - Razem 400 czasowników do poziomu A2 i wczesnego B1, także w futuro simple i w rozkazach, z notkami o obu. Do zatwierdzenia.
 - Nowa ikona aplikacji i ekran ładowania z tym samym obrazem.
 - 75 zdań z luką dla 25 najczęstszych czasowników, po trzy na czasownik, do zatwierdzenia.
+- „Cofnij ocenę”: ostatnią ocenę w rundzie można cofnąć i dać ponownie, a termin powtórki wraca do poprzedniego.
+- „Podpowiedź” na karcie: najpierw typ zmiany i grupa czasownika, potem początek odpowiedzi. Dopiero drugi krok liczy się jako pomoc.
+- Opcje ćwiczeń pod ikoną nad kartą: ukryte polskie znaczenie, zasada dla samego akcentu, tempo wymowy, czytanie odpowiedzi od razu i długość rundy od 5 do 30 kart.
+- Baza przechodzi z wersji 3 do 4 bez zmiany zapisanych ocen. Starsza wersja aplikacji nie otworzy już takiej bazy.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

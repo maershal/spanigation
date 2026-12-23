@@ -22,10 +22,10 @@ import io.github.maershal.spanigation.domain.learning.ReviewEvent
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
 import io.github.maershal.spanigation.domain.learning.ReviewSchedule
 import io.github.maershal.spanigation.domain.learning.ReviewState
+import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.Clock
 import java.time.ZoneId
-import kotlinx.serialization.json.Json
 
 /** [zone] is asked at every grade, because the phone can change its time zone while the app is running. */
 class RoomReviewRepository(
@@ -35,7 +35,11 @@ class RoomReviewRepository(
 ) : ReviewRepository {
     private val dao = database.learningDao()
 
-    override suspend fun grade(occurrence: OccurrenceKey, answer: Answer): GradingResult = database.withTransaction {
+    override suspend fun grade(
+        occurrence: OccurrenceKey,
+        answer: Answer,
+        accents: AccentPolicy,
+    ): GradingResult = database.withTransaction {
         val (sessionId, position) = occurrence
         val session = dao.session(sessionId)
         val affectsSchedule = session?.kind != SessionKind.PLACEMENT_TEST
@@ -49,7 +53,11 @@ class RoomReviewRepository(
         if (session.openKind == null) return@withTransaction refused(RefusalReason.SESSION_CLOSED)
         if (session.currentPosition != position) return@withTransaction refused(RefusalReason.NOT_CURRENT)
         if (!question.accepts(answer)) return@withTransaction refused(RefusalReason.WRONG_PHASE)
-        val grade = gradeOf(question, answer) ?: return@withTransaction refused(RefusalReason.BLANK_ANSWER)
+        val grade = when (val check = check(question, answer, accents)) {
+            AnswerCheck.Blank -> return@withTransaction refused(RefusalReason.BLANK_ANSWER)
+            AnswerCheck.AccentRetry -> return@withTransaction GradingResult.AccentRetry
+            is AnswerCheck.Graded -> check.grade
+        }
 
         val item = ItemKey(question.kind, question.itemId)
         val previous = dao.state(item.kind, item.id)?.toDomain()
@@ -70,6 +78,22 @@ class RoomReviewRepository(
             Answer.DontKnow -> dao.setPhase(sessionId, position, OccurrencePhase.CHECKED)
         }
         GradingResult.Recorded(attempt, state)
+    }
+
+    override suspend fun undoLast(question: OccurrenceKey): Boolean = database.withTransaction {
+        val (sessionId, position) = question
+        val row = dao.session(sessionId)?.takeIf { it.openKind != null } ?: return@withTransaction false
+        val attempts = dao.validAttempts(sessionId).map { it.toDomain() }
+        val session = row.toDomain(dao.occurrences(sessionId), row.currentPosition)
+        if (session.undoable(attempts) != question) return@withTransaction false
+        voidAttempt(attempts.last().seq)
+        val before = when (session.questions[position].answerMethod) {
+            AnswerMethod.IN_MIND -> OccurrencePhase.REVEALED
+            AnswerMethod.TYPED -> OccurrencePhase.QUESTION
+        }
+        dao.returnToPhase(sessionId, position, before)
+        dao.moveTo(sessionId, position)
+        true
     }
 
     override suspend fun voidAttempt(seq: Long): Boolean = database.withTransaction {
@@ -95,18 +119,18 @@ class RoomReviewRepository(
         is Answer.Typed, Answer.DontKnow -> answerMethod == AnswerMethod.TYPED && phase == OccurrencePhase.QUESTION
     }
 
-    /** Null for a blank text. Grades against the key frozen in the round, which is what the user was asked. */
-    private suspend fun gradeOf(question: OccurrenceEntity, answer: Answer): Grade? = when (answer) {
-        is Answer.SelfAssessed -> if (answer.knewIt) Grade.Hit else Grade.Miss(Mistake.OTHER)
-        Answer.DontKnow -> Grade.Miss(Mistake.DONT_KNOW)
+    /** Compares with the key frozen in the round, which is what the user was asked. */
+    private suspend fun check(question: OccurrenceEntity, answer: Answer, accents: AccentPolicy): AnswerCheck = when (answer) {
+        is Answer.SelfAssessed -> AnswerCheck.Graded(if (answer.knewIt) Grade.Hit else Grade.Miss(Mistake.OTHER))
+        Answer.DontKnow -> AnswerCheck.Graded(Grade.Miss(Mistake.DONT_KNOW))
         is Answer.Typed -> {
             val target = if (question.kind == ItemKind.FORM) question.itemId else dao.targetForm(question.itemId)
-            val check = AnswerGrader.check(
+            AnswerGrader.check(
                 typed = answer.text,
-                accepted = Json.decodeFromString<List<String>>(question.answerSnapshot),
+                accepted = question.frozenAnswers(),
                 otherForms = target?.let { dao.otherFormsOfVerb(it) }.orEmpty().map { it.toDomain() },
+                accents = accents,
             )
-            (check as? AnswerCheck.Graded)?.grade
         }
     }
 

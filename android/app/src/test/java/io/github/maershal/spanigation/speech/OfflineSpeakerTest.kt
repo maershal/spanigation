@@ -29,7 +29,10 @@ class OfflineSpeakerTest {
         var stops = 0
         var isShutDown = false
         var speaks: () -> Boolean = { true }
+        val rates = mutableListOf<Float>()
+        var acceptsRate: () -> Boolean = { true }
         override fun voices() = voices.invoke()
+        override fun setRate(rate: Float): Boolean { rates += rate; return acceptsRate() }
         override fun speak(text: String, id: String) = speaks().also { if (it) spoken += id to text }
         override fun stop() { stops++ }
         override fun shutdown() { isShutDown = true }
@@ -81,6 +84,33 @@ class OfflineSpeakerTest {
         assertTrue(isAvailable)
         assertEquals("The same connection, and nothing is read later", 1, engines.size)
         assertEquals(emptyList<Any>(), engines.single().spoken)
+    }
+
+    @Test
+    fun rateIsGivenToTheEngineAndAgainAfterANewConnection() {
+        speaker.setRate(0.75f)
+        speaker.prepare()
+        settle()
+        assertEquals("Not connected yet", emptyList<Float>(), engines.single().rates)
+        val first = connect()
+        assertEquals(0.75f, first.rates.last())
+        speaker.setRate(1.25f)
+        assertEquals(1.25f, first.rates.last())
+
+        first.events.connected(false)
+        settle()
+        assertFalse(isAvailable)
+        val second = connect()
+        assertEquals(2, engines.size)
+        assertEquals("Nobody has to set it again", 1.25f, second.rates.last())
+
+        for (refusal in listOf({ false }, { error("test") })) {
+            second.acceptsRate = refusal
+            speaker.setRate(1f)
+            assertTrue("Still worth listening to", isAvailable)
+        }
+        speaker.toggle("conseguir")
+        assertEquals("conseguir", second.spoken.single().second)
     }
 
     @Test

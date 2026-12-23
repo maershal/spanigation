@@ -30,24 +30,18 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.MemorySettings
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.library.ApprovalResult
-import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.StarterDeckState
-import io.github.maershal.spanigation.domain.library.VerbOrder
-import io.github.maershal.spanigation.domain.settings.AnswerMethod
-import io.github.maershal.spanigation.domain.settings.Settings
-import io.github.maershal.spanigation.domain.settings.SettingsRepository
-import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.library.LibraryScreen
 import io.github.maershal.spanigation.ui.library.LibraryViewModel
 import io.github.maershal.spanigation.ui.library.VerbResults
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -64,14 +58,6 @@ class LibraryFlowTest {
 
     @get:Rule(order = 1)
     val compose = createComposeRule()
-
-    private class MemorySettings : SettingsRepository {
-        override val settings = MutableStateFlow(Settings())
-        override suspend fun setTheme(theme: ThemeChoice) = Unit
-        override suspend fun setAnswerMethod(method: AnswerMethod) = Unit
-        override suspend fun setPracticeSet(set: FormFilter) = Unit
-        override suspend fun setVerbOrder(order: VerbOrder) = settings.update { it.copy(verbOrder = order) }
-    }
 
     private val settings = MemorySettings()
     private val restoration by lazy { StateRestorationTester(compose) }

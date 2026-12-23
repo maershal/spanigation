@@ -1,20 +1,50 @@
 package io.github.maershal.spanigation.domain.settings
 
+import io.github.maershal.spanigation.domain.learning.SessionPlanner
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.VerbOrder
 import kotlinx.coroutines.flow.Flow
 
-/** [answerMethod] and [practiceSet] are for new rounds; an open round keeps its own. */
+/** [answerMethod], [practiceSet] and [roundSize] are for new rounds; an open round keeps its own. */
 data class Settings(
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
     val answerMethod: AnswerMethod = AnswerMethod.IN_MIND,
     val practiceSet: FormFilter = FormFilter(),
     val verbOrder: VerbOrder = VerbOrder.ALPHABET,
-)
+    /** The Polish meaning stays hidden on a card until it is asked for or the solution is shown. */
+    val hideTranslation: Boolean = false,
+    val accentPolicy: AccentPolicy = AccentPolicy.STRICT,
+    /** One of [SPEECH_RATES]; 1 is the ordinary speed of the voice. */
+    val speechRate: Float = 1f,
+    /** Reads the solution aloud once, as soon as it is shown. */
+    val autoPlayTts: Boolean = false,
+    /** One of [ROUND_SIZES]. */
+    val roundSize: Int = SessionPlanner.MAX_QUESTIONS,
+) {
+    companion object {
+        val SPEECH_RATES = listOf(0.75f, 1f, 1.25f)
+        val ROUND_SIZES = listOf(5, 10, 15, 20, 30)
+    }
+}
 
 enum class ThemeChoice { SYSTEM, LIGHT, DARK }
 
 enum class AnswerMethod { IN_MIND, TYPED }
+
+/**
+ * What happens to a typed answer that lacks nothing but an accent. Another form of the verb, e.g. *hablo* for *habló*,
+ * and *n* for *ñ* are never such answers.
+ */
+enum class AccentPolicy {
+    /** A mistake, as every other one. */
+    STRICT,
+
+    /** The first one at a question is not graded, so that it can be corrected. The second is a mistake. */
+    RETRY_ONCE,
+
+    /** Right, with a reminder of the spelling. */
+    LENIENT,
+}
 
 interface SettingsRepository {
     val settings: Flow<Settings>
@@ -26,4 +56,16 @@ interface SettingsRepository {
     suspend fun setPracticeSet(set: FormFilter)
 
     suspend fun setVerbOrder(order: VerbOrder)
+
+    suspend fun setHideTranslation(isHidden: Boolean)
+
+    suspend fun setAccentPolicy(policy: AccentPolicy)
+
+    /** [rate] is one of [Settings.SPEECH_RATES]. */
+    suspend fun setSpeechRate(rate: Float)
+
+    suspend fun setAutoPlayTts(isOn: Boolean)
+
+    /** [size] is one of [Settings.ROUND_SIZES]. */
+    suspend fun setRoundSize(size: Int)
 }
