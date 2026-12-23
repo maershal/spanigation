@@ -7,6 +7,7 @@ import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.MatchedForm
 import io.github.maershal.spanigation.domain.library.Page
 import io.github.maershal.spanigation.domain.library.VerbMatch
+import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.VerbSearchPage
 import io.github.maershal.spanigation.ui.library.FoundForms
 import io.github.maershal.spanigation.ui.library.VerbRequest
@@ -22,6 +23,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -38,12 +40,14 @@ class VerbListTest {
 
     private fun page(total: Int, page: Page) = VerbSearchPage(total, verbs(total).drop(page.offset).take(page.limit))
 
+    private fun Flow<VerbRequest>.inOrder() = map { it to VerbOrder.ALPHABET }
+
     @Test
     fun lateAnswerNeverReplacesANewerOne() = runBlocking {
         val slowAnswer = CompletableDeferred<Unit>()
         val slowStarted = CompletableDeferred<Unit>()
         // Even a search that ignores being cancelled must not get through.
-        val search = { query: String, page: Page ->
+        val search = { query: String, page: Page, _: VerbOrder ->
             flow {
                 if (query == "s") withContext(NonCancellable) {
                     slowStarted.complete(Unit)
@@ -54,7 +58,7 @@ class VerbListTest {
         }
         val requests = MutableStateFlow(VerbRequest("s"))
         val seen = mutableListOf<VerbResults>()
-        val job = launch(start = CoroutineStart.UNDISPATCHED) { requests.verbResults(search).collect { seen += it } }
+        val job = launch(start = CoroutineStart.UNDISPATCHED) { requests.inOrder().verbResults(search).collect { seen += it } }
         withTimeout(5_000) { slowStarted.await() }
         requests.value = VerbRequest("sa")
         yield()
@@ -72,14 +76,14 @@ class VerbListTest {
     @Test
     fun failureIsShownAndRepeatingTheSameQueryWorks() = runBlocking {
         var isBroken = true
-        val search = { _: String, page: Page ->
+        val search = { _: String, page: Page, _: VerbOrder ->
             flow {
                 if (isBroken) throw IOException("test")
                 emit(page(3, page))
             }
         }
         val requests = MutableStateFlow(VerbRequest("s"))
-        val results = requests.verbResults(search)
+        val results = requests.inOrder().verbResults(search)
         assertEquals(VerbResults.Failed, results.first())
         isBroken = false
         requests.value = requests.value.copy(attempt = 1)
@@ -88,11 +92,11 @@ class VerbListTest {
 
     @Test
     fun pagesGrowUntilEverythingIsLoaded() = runBlocking {
-        val search: (String, Page) -> Flow<VerbSearchPage> = { _, page -> flowOf(page(120, page)) }
+        val search: (String, Page, VerbOrder) -> Flow<VerbSearchPage> = { _, page, _ -> flowOf(page(120, page)) }
         var request = VerbRequest()
         val sizes = mutableListOf<Int>()
         while (true) {
-            val results = MutableStateFlow(request).verbResults(search).first() as VerbResults.Ready
+            val results = MutableStateFlow(request).inOrder().verbResults(search).first() as VerbResults.Ready
             assertEquals(120, results.total)
             assertEquals("Every verb once", results.matches.size, results.matches.distinctBy { it.verb.id }.size)
             sizes += results.matches.size

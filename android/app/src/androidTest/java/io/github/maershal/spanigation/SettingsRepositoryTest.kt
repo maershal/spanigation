@@ -10,6 +10,7 @@ import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
@@ -46,9 +47,11 @@ class SettingsRepositoryTest {
             assertEquals(Settings(ThemeChoice.SYSTEM, AnswerMethod.IN_MIND), it.settings.first())
             it.setTheme(ThemeChoice.DARK)
             it.setAnswerMethod(AnswerMethod.TYPED)
+            it.setVerbOrder(VerbOrder.FREQUENCY)
         }
         withRepository {
-            assertEquals(Settings(ThemeChoice.DARK, AnswerMethod.TYPED), it.settings.first())
+            val stored = Settings(ThemeChoice.DARK, AnswerMethod.TYPED, verbOrder = VerbOrder.FREQUENCY)
+            assertEquals(stored, it.settings.first())
         }
     }
 

@@ -88,7 +88,7 @@ fun FormBuild.toBlockEntities() = blocks.mapIndexed { position, block ->
 fun BuildEntity.toDomain(blocks: List<BuildBlockEntity>) =
     FormBuild(formId, answer, rulePl, blocks.map { it.toDomain() })
 
-private fun BuildBlockEntity.toDomain(): BuildBlock = when (op) {
+fun BuildBlockEntity.toDomain(): BuildBlock = when (op) {
     OP_KEEP -> BuildBlock.Keep(text)
     OP_REMOVE -> BuildBlock.Remove(text)
     OP_ADD -> BuildBlock.Add(text)

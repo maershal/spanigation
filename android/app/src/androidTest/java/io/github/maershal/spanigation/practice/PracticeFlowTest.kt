@@ -93,6 +93,7 @@ import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.UndoResult
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
@@ -162,6 +163,7 @@ class PracticeFlowTest {
         }
         override suspend fun setAnswerMethod(method: AnswerMethod) = settings.update { it.copy(answerMethod = method) }
         override suspend fun setPracticeSet(set: FormFilter) = settings.update { it.copy(practiceSet = set) }
+        override suspend fun setVerbOrder(order: VerbOrder) = Unit
     }
 
     /** Follows the contract of [Speaker] without any sound. Nothing it reads ever ends by itself. */
@@ -835,7 +837,8 @@ class PracticeFlowTest {
 
         tapRow("consiguió")
         waitFor("W tym czasie conseguir zmienia e na i tylko w trzeciej osobie obu liczb. Odrzuć -ir, do consigu- dodaj -ió.")
-        assertOnlyVisible("e → i")
+        assertOnlyVisible("· e → i")
+        waitFor("Zmiana w temacie")
         tapRow("conseguisteis")
         waitFor("Tutaj e zostaje. W tym czasie conseguir zmienia e na i tylko w trzeciej osobie. Odrzuć -ir, do consegu- dodaj -isteis.")
         assertRows("conseguí" to true, "consiguió" to true, "conseguisteis" to true, "conseguiste" to false)
@@ -1216,8 +1219,10 @@ class PracticeFlowTest {
             when (item) {
                 "volver.perf.2pl" -> {
                     waitFor("Pomocnicze haber i nieregularny imiesłów.")
-                    assertOnlyVisible("+ habéis␣")
-                    assertOnlyVisible("volver → vuelto")
+                    assertOnlyVisible("habéis")
+                    waitFor("Silnie nieregularna")
+                    assertOnlyVisible("+ v")
+                    assertOnlyVisible("· olver → uelto")
                     assertEquals(5, allTexts().count { it == "Brak danych" })
                 }
                 "ir.pret.1sg" -> waitFor("Brak objaśnienia budowy")
@@ -1351,9 +1356,9 @@ class PracticeFlowTest {
         waitUntilGone("Cofnij zmianę treści")
     }
 
-    /** Five blocks take the whole width of the card, and still the button stands next to them. */
+    /** The button stands next to the kind of change, and all five parts of the sum are below them. */
     @Test
-    fun blocksLeaveRoomForTheListeningButton() {
+    fun breakdownLeavesRoomForTheListeningButton() {
         forcedSize = DpSize(360.dp, 800.dp)
         fontScale = 1f
         openRound()
@@ -1361,17 +1366,20 @@ class PracticeFlowTest {
         tapRow("consiguió")
         val name = "Posłuchaj: consiguió, él / ella / usted"
         waitFor(name)
+        compose.onNodeWithText("· e → i", useUnmergedTree = true).performScrollTo()
         compose.waitForIdle()
         val button = compose.onNodeWithText(name).assertIsDisplayed()
             .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp).fetchSemanticsNode()
         assertTrue("Whole on the screen", button.boundsInRoot.width >= button.size.width - 1f)
-        // The only blocks of this person that the unfolded first person does not have.
-        for (block in listOf("e → i", "+ ió")) {
-            val bounds = compose.onNodeWithText(block, useUnmergedTree = true).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-            assertTrue("$block ends before the button", bounds.right <= button.boundsInRoot.left)
+        val badge = compose.onNodeWithText("Zmiana w temacie").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        assertTrue("The badge ends before the button", badge.right <= button.boundsInRoot.left)
+        // The only parts of this person that the unfolded first person does not have.
+        for (part in listOf("· e → i", "+ ió")) {
+            val bounds = compose.onNodeWithText(part, useUnmergedTree = true).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+            assertTrue("$part is below the button", bounds.top >= button.boundsInRoot.bottom)
         }
-        for (block in listOf("cons", "gu", "ir")) {
-            val both = compose.onAllNodesWithText(block, useUnmergedTree = true).assertCountEquals(2)
+        for (part in listOf("cons", "· gu", "− ir")) {
+            val both = compose.onAllNodesWithText(part, useUnmergedTree = true).assertCountEquals(2)
             both[1].assertIsDisplayed()
         }
     }

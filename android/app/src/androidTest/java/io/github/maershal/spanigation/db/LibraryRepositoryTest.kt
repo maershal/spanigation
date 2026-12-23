@@ -18,7 +18,9 @@ import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.AffectedExercise
 import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.BookRow
+import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.Conflict
+import io.github.maershal.spanigation.domain.library.ExplainedAnswer
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.PackComparer
 import io.github.maershal.spanigation.domain.library.PackComparison
@@ -98,7 +100,7 @@ class LibraryRepositoryTest {
         assertEquals("Empty library", VerbSearchPage(0, emptyList()), search())
         db.import(MIXED_PACK)
         for (query in listOf("xyz", "%", "_", "'")) {
-            assertEquals(query, VerbSearchPage(0, emptyList()), search(query))
+            assertEquals(query, VerbSearchPage(0, emptyList(), hasRanks = true), search(query))
         }
     }
 
@@ -383,6 +385,23 @@ class LibraryRepositoryTest {
     }
 
     @Test
+    fun similarFormsComeFromTheWholeLibraryByFrequency() = runBlocking {
+        db.import(TestDatabase.sample("czasowniki-25-presente.json"))
+        db.import(TestDatabase.sample("czasowniki-36-105-presente.json"))
+        suspend fun yo(verbId: String): ExplainedAnswer {
+            val page = db.repository.bookPage(verbId, VerbCategory.PRESENT)
+            return (page.rows.first() as BookRow.Form).answers.single()
+        }
+        val tengo = yo("tener")
+        assertEquals(ChangeKind.STEM, tengo.change?.kind)
+        assertEquals("Verbs with a place in the ranking come first", SIMILAR_TO_TENGO, tengo.similar)
+        assertEquals("Regular forms are not compared", emptyList<String>(), yo("hablar").similar)
+
+        db.execute("UPDATE verbs SET active = 0 WHERE id = 'mantener'")
+        assertEquals(SIMILAR_TO_TENGO - "mantengo", yo("tener").similar)
+    }
+
+    @Test
     fun packsMayReferToStoredContent() = runBlocking {
         db.import(TestDatabase.sample("madryt-demo.json"))
         val missing = PackReferences(setOf("tener", "xyz"), setOf("tener.pres.2pl"))
@@ -513,6 +532,7 @@ class LibraryRepositoryTest {
 
     private companion object {
         const val EXCLUSIONS = "practice_exclusions"
+        val SIMILAR_TO_TENGO = listOf("valgo", "supongo", "mantengo", "me pongo", "salgo")
     }
 
     private fun pack(forms: String = "", verbs: String = "", exercises: String = "", notApplicable: String = "") = """

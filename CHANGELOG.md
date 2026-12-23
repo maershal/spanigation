@@ -52,6 +52,8 @@
 - Jednakowe na wszystkich ekranach: strzałki rozwijania i przejścia, „Wróć”, „Posłuchaj” i zaznaczenie wyboru. Znaki tekstowe zastąpiły ikony, których czytnik ekranu nie wymawia.
 - W telefonie trzymanym poziomo „Dzisiaj” i „Biblioteka” stoją w kolumnie z lewej strony. Podpisy sekcji i zakładek nie łamią się w środku słowa przy dużym tekście.
 - „Zmień zestaw”: wybór czasów, osób i częstości czasowników do następnych rund, z liczbą pasujących kart. „Dzisiaj” pokazuje wybrany zestaw, a gdy trwa runda ze starszym, mówi o tym.
+- Rozkład formy wygląda jak działanie, np. *ten + g − er + o*, ze znaczkiem typu zmiany i podobnymi formami innych czasowników. Zmienione litery są wyróżnione w tabeli dokładniej, także dodane (*tengo*).
+- Listę czasowników można ułożyć według częstości użycia, z miejscami i przedziałami po 100. Aplikacja pamięta wybór.
 - Napis pod kartą mówi „Mieszane czasowniki i osoby” tylko wtedy, gdy to prawda. W rundzie z jedną osobą podaje tę osobę.
 
 ### Dokumentacja i treść

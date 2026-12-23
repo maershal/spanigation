@@ -18,6 +18,12 @@
     <string name="verbs_clear">Wyczyść wyszukiwanie</string>
     <string name="verbs_open">Otwórz hasło</string>
     <string name="verbs_order">Kolejność: A–Z</string>
+    <string name="verbs_order_name">Kolejność</string>
+    <string name="verbs_order_alphabet">A–Z</string>
+    <string name="verbs_order_frequency">Częstość użycia</string>
+    <string name="verbs_ranks">Miejsca %1$d–%2$d</string>
+    <string name="verbs_rank">Miejsce %1$d</string>
+    <string name="verbs_without_rank">Bez miejsca w rankingu</string>
     <string name="verbs_count_one">%1$d hasło</string>
     <string name="verbs_count_few">%1$d hasła</string>
     <string name="verbs_count_many">%1$d haseł</string>
@@ -135,6 +141,12 @@
     <string name="book_no_data">Brak danych</string>
     <string name="book_no_build">Brak objaśnienia budowy</string>
     <string name="book_no_note">Brak notki o tym czasie.</string>
+    <string name="book_similar">Podobnie: %1$s</string>
+    <string name="change_regular">Regularna</string>
+    <string name="change_accent">Inny zapis akcentu</string>
+    <string name="change_spelling">Zmiana pisowni</string>
+    <string name="change_stem">Zmiana w temacie</string>
+    <string name="change_irregular">Silnie nieregularna</string>
     <string name="block_keep">stałe</string>
     <string name="block_replace">zamień</string>
     <string name="block_remove">usuń</string>

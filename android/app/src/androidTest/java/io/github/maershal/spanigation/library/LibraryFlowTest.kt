@@ -10,7 +10,10 @@ import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -31,13 +34,20 @@ import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.library.ApprovalResult
+import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.library.VerbOrder
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
+import io.github.maershal.spanigation.domain.settings.Settings
+import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.library.LibraryScreen
 import io.github.maershal.spanigation.ui.library.LibraryViewModel
 import io.github.maershal.spanigation.ui.library.VerbResults
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -55,6 +65,15 @@ class LibraryFlowTest {
     @get:Rule(order = 1)
     val compose = createComposeRule()
 
+    private class MemorySettings : SettingsRepository {
+        override val settings = MutableStateFlow(Settings())
+        override suspend fun setTheme(theme: ThemeChoice) = Unit
+        override suspend fun setAnswerMethod(method: AnswerMethod) = Unit
+        override suspend fun setPracticeSet(set: FormFilter) = Unit
+        override suspend fun setVerbOrder(order: VerbOrder) = settings.update { it.copy(verbOrder = order) }
+    }
+
+    private val settings = MemorySettings()
     private val restoration by lazy { StateRestorationTester(compose) }
     private val saved = SavedStateHandle()
     private val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = true))
@@ -63,7 +82,7 @@ class LibraryFlowTest {
     private val opened = mutableListOf<String>()
 
     private fun open(width: Int? = null, fontScale: Float = 1f, darkTheme: Boolean = false) {
-        viewModel = LibraryViewModel(db.repository, deck, saved)
+        viewModel = LibraryViewModel(db.repository, settings, deck, saved)
         restoration.setContent {
             val content = @Composable {
                 SpanigationTheme(darkTheme) {
@@ -102,7 +121,7 @@ class LibraryFlowTest {
     /** The process ends and the app starts again: only the saved state and the database are left. */
     private fun restart() {
         val left = SavedStateHandle(saved.keys().associateWith { saved.get<Any>(it) })
-        viewModel = LibraryViewModel(db.repository, deck, left)
+        viewModel = LibraryViewModel(db.repository, settings, deck, left)
         restoration.emulateSavedInstanceStateRestore()
     }
 
@@ -126,6 +145,61 @@ class LibraryFlowTest {
         scrollTo(hasText("Importuj paczkę"))
         compose.onNodeWithText("Importuj paczkę").performClick()
         assertEquals(1, imports)
+    }
+
+    private fun importRanked() = runBlocking {
+        val ranks = listOf("ser" to 1, "tener" to 3, "abrir" to 100, "coser" to 101, "zurcir" to null, "asar" to null)
+        val verbs = ranks.joinToString { (lemma, rank) ->
+            """{"id": "$lemma", "lemma": "$lemma", "pl": "próba"${if (rank == null) "" else ", \"rank\": $rank"}}"""
+        }
+        db.import(
+            """{"schemaVersion": 1, "packId": "ranked", "titlePl": "Test", "locale": "es-ES", "source": "test",
+               "verbs": [$verbs], "forms": [], "exercises": [], "notes": [], "builds": [], "notApplicable": []}""",
+        )
+    }
+
+    private fun listed() = (viewModel.state.value.results as VerbResults.Ready).matches.map { it.verb.lemma }
+
+    @Test
+    fun listCanBeSortedByFrequencyAndRemembersIt() {
+        importRanked()
+        open()
+        waitFor("6 haseł")
+        assertEquals(listOf("abrir", "asar", "coser", "ser", "tener", "zurcir"), listed())
+        compose.onNodeWithText("A–Z").assertIsSelected().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithText("Miejsca 1–100").assertDoesNotExist()
+
+        compose.onNodeWithText("Częstość użycia").assertIsNotSelected().assertHeightIsAtLeast(48.dp).performClick()
+        waitFor("Miejsca 1–100")
+        assertEquals(listOf("ser", "tener", "abrir", "coser", "asar", "zurcir"), listed())
+        compose.onNodeWithText("Częstość użycia").assertIsSelected()
+        for (heading in listOf("Miejsca 101–200", "Bez miejsca w rankingu")) {
+            scrollTo(hasText(heading))
+            compose.onNodeWithText(heading).assertIsDisplayed()
+        }
+        compose.onNode(hasText("tener") and hasContentDescription("Miejsce 3")).assertExists()
+
+        restart()
+        waitFor("Miejsca 1–100")
+        type("ser")
+        waitFor("1 hasło")
+        compose.onNodeWithText("Miejsca 1–100").assertDoesNotExist()
+        compose.onNodeWithText("A–Z").performClick()
+        type("")
+        waitFor("6 haseł")
+        assertEquals("abrir", listed().first())
+    }
+
+    @Test
+    fun orderFitsANarrowScreenWithLargeText() {
+        importRanked()
+        open(width = 320, fontScale = 2f)
+        waitFor("6 haseł")
+        scrollTo(hasText("Częstość użycia"))
+        compose.onNodeWithText("Częstość użycia").performClick()
+        waitFor("Miejsca 1–100")
+        scrollTo(hasText("tener"))
+        compose.onNodeWithText("tener").assertIsDisplayed()
     }
 
     @Test

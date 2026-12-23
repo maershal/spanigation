@@ -19,6 +19,8 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, a przy trafieniu przez odmianę podaje znalezioną formę. Stąd też otwiera się import.
 - Stuknięcie hasła otwiera jego tabele czasów w zakładkach „Oznajmujący”, „Łączący” i „Inne”. Można rozwinąć kilka czasów i osób naraz. Czasy bez danych są wymienione z nazwy, a „? O czasie” jest tylko przy czasie z notką. Powrót z notki, obrót i ponowne uruchomienie wracają w to samo miejsce.
 - Strzałki, powrót, „Posłuchaj” i sekcje wyglądają tak samo na wszystkich ekranach. W telefonie trzymanym poziomo sekcje stoją w kolumnie z lewej strony.
+- Rozwinięta forma pokazuje znaczek typu zmiany, działanie od bezokolicznika do formy, regułę i do czterech podobnych form, np. przy *tengo*: *me pongo, vengo, salgo, valgo*. Tak samo w książce i w tabelach czasów.
+- Listę można ułożyć A–Z albo według częstości użycia, z numerem miejsca i nagłówkami co 100.
 - „Zobacz wszystkie czasy” w książce otwiera te same tabele, gdy hasło ma formy w co najmniej dwóch czasach. Talia startowa ma jeden czas, więc przycisku na razie nie widać.
 
 Nie ma jeszcze przełączników „W ćwiczeniach”, zapisywania kilku zestawów pod nazwą, quizów ani ręcznego poprawiania wpisów.
@@ -133,6 +135,20 @@ Pierwsza wersja „Zmień zestaw”, 2026-12-23 ([decyzje](DECISIONS.md) 137–1
 Telefon właściciela, 2026-12-23: na jego polecenie aplikacja zaktualizowana do tej wersji i uruchomiona. Wszystkie tabele bazy i ustawienia są takie same jak przed aktualizacją, `integrity_check` bez błędów.
 
 Niewykonane: „Zmień zestaw” i runda z nowym zestawem na telefonie, ekran poziomo i TalkBack na nowym ekranie.
+
+## Sprawdzone przy rozkładzie form i kolejności listy
+
+2026-12-23 ([decyzje](DECISIONS.md) 140–143). Baza, `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne i lint | 202 testy, w tym 7 nowych, i lint bez błędów. Typ zmiany zgadza się z objaśnieniem wszystkich 13 503 form |
+| Testy na emulatorze | Pełny przebieg, 249 testów: 1 z błędem i 1 pominięty (głos es-ES). Błąd był w teście, który sprawdzał dawny układ z głośnikiem obok kafelków. Po dostosowaniu do nowego układu przeszedł. Poprawka znaczka przy *vestíos* powstała po tym przebiegu; sprawdzają ją testy lokalne |
+| Otwarcie czasu przy 400 hasłach | 5–23 ms bez zmian w temacie, 49–245 ms z szukaniem podobnych form (po dwie próby) |
+| Zrzuty przy 400 hasłach | Lista w obu kolejnościach, *tengo*, *tuve*, *he hecho*; jasny i ciemny motyw oraz 320 dp z tekstem 200%: bez usterek |
+| `spanish-checker`, typy zmian i podobne formy | Znalazł dwa błędy: *reúnete* było „Regularne”, a po pierwszej poprawce *vestíos* miało „Inny zapis akcentu”. Oba poprawione, trzecia kontrola bez uwag |
+
+Niewykonane: telefon właściciela, ekran poziomo i TalkBack.
 
 ## Sprawdzone przy wspólnych elementach interfejsu
 

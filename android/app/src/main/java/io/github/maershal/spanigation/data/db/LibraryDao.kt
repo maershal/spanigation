@@ -43,7 +43,7 @@ interface LibraryDao {
     /** Every active verb. An empty [from] matches no form, so that the whole list does not read all answers. */
     @Query(
         """
-        SELECT v.id, v.lemma, v.searchKey, v.pl, (:from <> '' AND v.id IN (
+        SELECT v.id, v.lemma, v.searchKey, v.pl, v.rank, (:from <> '' AND v.id IN (
             SELECT f.verbId FROM answers a JOIN forms f ON f.id = a.formId
             WHERE f.active AND a.searchKey BETWEEN :from AND :to
         )) AS hasMatchingForm
@@ -91,6 +91,25 @@ interface LibraryDao {
 
     @Query("SELECT * FROM build_blocks WHERE formId = :formId ORDER BY position")
     suspend fun buildBlocks(formId: String): List<BuildBlockEntity>
+
+    /**
+     * Blocks of all forms of one tense, except of [verbId], that change something besides the ending. The most frequent
+     * verbs come first. Words before a form, such as *he* or *me*, end with a space and are no change.
+     */
+    @Query(
+        """
+        SELECT f.verbId, f.person, k.*
+        FROM forms f JOIN verbs v ON v.id = f.verbId
+            JOIN builds b ON b.formId = f.id JOIN build_blocks k ON k.formId = b.formId AND k.answer = b.answer
+        WHERE f.active AND v.active AND b.active AND f.category = :category AND f.verbId <> :verbId
+            AND f.person IN (:persons) AND (
+                SELECT SUM(CASE c.op WHEN 'replace' THEN 2 WHEN 'add' THEN c.text NOT LIKE '% ' ELSE 0 END)
+                FROM build_blocks c WHERE c.formId = b.formId AND c.answer = b.answer
+            ) > 1
+        ORDER BY v.rank IS NULL, v.rank, f.id, k.answer, k.position
+        """,
+    )
+    suspend fun changedForms(category: String, persons: Collection<String>, verbId: String): List<ChangedFormRow>
 
     /** Lists are ignored when their `any` flag is set. Unknown regularity is `''`, unknown pronominal is -1. */
     @Query(
@@ -185,6 +204,8 @@ data class AnswerMatchRow(
     val person: String,
     val answer: String,
 )
+
+data class ChangedFormRow(val verbId: String, val person: String, @Embedded val block: BuildBlockEntity)
 
 data class CandidateRow(
     val id: String,

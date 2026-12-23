@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -60,7 +61,10 @@ import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
+import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.ExplainedAnswer
+import io.github.maershal.spanigation.domain.library.FormChange
+import io.github.maershal.spanigation.domain.library.isSeparateWord
 import io.github.maershal.spanigation.ui.BackButton
 import io.github.maershal.spanigation.ui.FoldArrow
 import io.github.maershal.spanigation.ui.InfoCard
@@ -206,7 +210,7 @@ private fun FormRow(
             )
         }
         if (isOpen) {
-            Column(Modifier.padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (answer in row.answers) {
                     Explanation(answer, row.slot, showAnswer = row.answers.size > 1, listen, namesTense)
                 }
@@ -256,16 +260,16 @@ private fun PersonLabel(slot: FormSlot, isAsked: Boolean) {
 private fun personName(slot: FormSlot): String? =
     slot.category.pronouns(slot.person).takeIf { it.isNotEmpty() }?.let(::pronounsLabel)
 
-/** Letters that replace others are bold as well, because colour alone must not carry information. */
+/** Letters that depart from the pattern are bold as well, because colour alone must not carry information. */
 private fun withChangesMarked(answer: ExplainedAnswer, color: Color): AnnotatedString = buildAnnotatedString {
     withStyle(SpanStyle(localeList = SpanishLocale)) {
-        val blocks = answer.build?.blocks
-        if (blocks == null) append(answer.answer)
-        for (block in blocks.orEmpty()) {
-            if (block is BuildBlock.Replace) {
-                withStyle(SpanStyle(color = color, fontWeight = FontWeight.Bold)) { append(block.output) }
+        val change = answer.change
+        if (change == null) append(answer.answer)
+        change?.parts?.forEachIndexed { index, part ->
+            if (index in change.changed) {
+                withStyle(SpanStyle(color = color, fontWeight = FontWeight.Bold)) { append(part.output) }
             } else {
-                append(block.output)
+                append(part.output)
             }
         }
     }
@@ -279,77 +283,123 @@ private fun Explanation(
     listen: ((String) -> Unit)?,
     namesTense: Boolean,
 ) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val change = answer.change
+    // Tight, so that a whole tense with one person unfolded still fits on the screen.
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         if (showAnswer) Text(spanish(answer.answer), fontWeight = FontWeight.Bold)
-        val build = answer.build
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (build == null) {
-                Text(
-                    text = stringResource(R.string.book_no_build),
-                    modifier = Modifier.weight(1f),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                // A screen reader gets the rule instead: one sentence rather than a list of fragments.
-                FlowRow(
-                    // The weight leaves room for the button, however many blocks there are.
-                    modifier = Modifier.weight(1f).clearAndSetSemantics {},
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    for (block in build.blocks) Block(block)
+            // The weight leaves room for the button, however large the text is.
+            Box(Modifier.weight(1f)) {
+                if (change == null) {
+                    Text(stringResource(R.string.book_no_build), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    ChangeBadge(change.kind)
                 }
             }
             // The form alone would not do: one form often serves several persons.
             val tense = slot.category.nameEs.takeIf { namesTense }
             ListenButton(answer.answer, listOfNotNull(answer.answer, personName(slot), tense).joinToString(), listen)
         }
-        if (build != null) Text(build.rulePl)
+        if (change != null) Equation(change)
+        answer.build?.let { Text(it.rulePl) }
+        if (answer.similar.isNotEmpty()) {
+            Text(
+                text = spanishInPolish(R.string.book_similar, answer.similar.take(MAX_SIMILAR).joinToString()),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
+private const val MAX_SIMILAR = 4
+
 @Composable
-private fun Block(block: BuildBlock) {
+private fun ChangeBadge(kind: ChangeKind) {
+    val palette = LocalPalette.current
+    val (label, icon, color) = when (kind) {
+        ChangeKind.REGULAR -> Triple(R.string.change_regular, R.drawable.ic_check, palette.success)
+        ChangeKind.ACCENT -> Triple(R.string.change_accent, R.drawable.ic_change, palette.help)
+        ChangeKind.SPELLING -> Triple(R.string.change_spelling, R.drawable.ic_change, palette.help)
+        ChangeKind.STEM -> Triple(R.string.change_stem, R.drawable.ic_change, palette.help)
+        ChangeKind.IRREGULAR -> Triple(R.string.change_irregular, R.drawable.ic_irregular, palette.error)
+    }
+    Row(
+        modifier = Modifier
+            .border(1.dp, color, RoundedCornerShape(12.dp))
+            .padding(start = 8.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, Modifier.padding(end = 6.dp).size(18.dp), tint = color)
+        Text(stringResource(label), color = color, style = MaterialTheme.typography.labelLarge)
+    }
+}
+
+/**
+ * The way from the infinitive to the form as a sum: *ten + g − er + o*. A dot joins what was in the infinitive
+ * already, so a plus always means added letters. A screen reader gets the rule instead: one sentence rather than a
+ * list of fragments.
+ */
+@Composable
+private fun Equation(change: FormChange) {
+    FlowRow(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.background, RoundedCornerShape(12.dp))
+            .clearAndSetSemantics {}
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        change.parts.forEachIndexed { index, part ->
+            val previous = change.parts.getOrNull(index - 1)
+            // The arrow may come from a taller font, which would push its part down.
+            Term(part, previous, isChanged = index in change.changed, Modifier.alignByBaseline())
+        }
+    }
+}
+
+/** One part together with the sign before it, so that a line never ends with a sign. */
+@Composable
+private fun Term(part: BuildBlock, previous: BuildBlock?, isChanged: Boolean, modifier: Modifier) {
     val palette = LocalPalette.current
     val neutral = MaterialTheme.colorScheme.onSurface
-    when (block) {
-        is BuildBlock.Keep -> BlockChip(block.text.spacesShown(), R.string.block_keep, neutral, isMarked = false)
-        is BuildBlock.Replace ->
-            BlockChip("${block.from.spacesShown()} → ${block.to.spacesShown()}", R.string.block_replace, palette.help)
-        is BuildBlock.Remove ->
-            BlockChip(block.text.spacesShown(), R.string.block_remove, palette.error, decoration = TextDecoration.LineThrough)
-        is BuildBlock.Add -> BlockChip("+ ${block.text.spacesShown()}", R.string.block_add, palette.success)
+    val color = when {
+        part is BuildBlock.Remove -> palette.error
+        part is BuildBlock.Replace || isChanged -> palette.help
+        part is BuildBlock.Add -> palette.success
+        else -> neutral
     }
-}
-
-@Composable
-private fun BlockChip(
-    text: String,
-    caption: Int,
-    color: Color,
-    isMarked: Boolean = true,
-    decoration: TextDecoration? = null,
-) {
-    val shape = RoundedCornerShape(12.dp)
-    Column(
-        modifier = Modifier
-            .background(MaterialTheme.colorScheme.background, shape)
-            .then(if (isMarked) Modifier.border(1.dp, color, shape) else Modifier)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = text,
-            color = color,
-            fontWeight = if (isMarked) FontWeight.Bold else FontWeight.Normal,
-            textDecoration = decoration,
-        )
-        Text(stringResource(caption), color = color, style = MaterialTheme.typography.bodyMedium)
+    val sign = when {
+        previous == null -> null
+        part is BuildBlock.Remove -> "−"
+        part is BuildBlock.Add || previous.isSeparateWord -> "+"
+        else -> "·"
     }
+    Text(
+        text = buildAnnotatedString {
+            val signColor = if (part is BuildBlock.Keep || part is BuildBlock.Replace) neutral else color
+            if (sign != null) withStyle(SpanStyle(color = signColor)) { append("$sign ") }
+            withStyle(
+                SpanStyle(
+                    color = color,
+                    fontWeight = if (part is BuildBlock.Keep) FontWeight.Normal else FontWeight.Bold,
+                    textDecoration = if (part is BuildBlock.Remove) TextDecoration.LineThrough else null,
+                ),
+            ) {
+                append(
+                    when (part) {
+                        is BuildBlock.Keep -> part.text
+                        is BuildBlock.Remove -> part.text
+                        is BuildBlock.Add -> part.text.trim()
+                        is BuildBlock.Replace -> "${part.from} → ${part.to}"
+                    },
+                )
+            }
+        },
+        modifier = modifier,
+        style = MaterialTheme.typography.titleLarge,
+    )
 }
-
-/** A space at the edge of a block, as in *habéis + vuelto*, would be invisible otherwise. */
-private fun String.spacesShown() = replace(' ', '␣')
 
 @Composable
 internal fun Note(note: CategoryNote, listen: ((String) -> Unit)?) {

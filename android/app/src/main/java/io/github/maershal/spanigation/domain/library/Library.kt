@@ -27,12 +27,17 @@ interface LibraryRepository {
 
     /**
      * Verbs whose infinitive, any answer or any Polish meaning starts with [query], e.g. both *ir* and *ser* for *fui*.
-     * Case and marks do not matter. A blank query gives the whole list. The order is the Spanish alphabet, then the ID.
+     * Case and marks do not matter. A blank query gives the whole list. Equal places in [order] follow the Spanish
+     * alphabet, then the ID.
      * Every change of the content gives a new page, also after an import or undoing it.
      *
      * Only withdrawn content is left out. Content switched off in practice has to stay here.
      */
-    fun search(query: String = "", page: Page = Page()): Flow<VerbSearchPage>
+    fun search(
+        query: String = "",
+        page: Page = Page(),
+        order: VerbOrder = VerbOrder.ALPHABET,
+    ): Flow<VerbSearchPage>
 
     suspend fun verbEntry(verbId: String): VerbEntry?
 

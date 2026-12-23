@@ -1,0 +1,137 @@
+package io.github.maershal.spanigation.library
+
+import io.github.maershal.spanigation.content.Packs
+import io.github.maershal.spanigation.content.parsed
+import io.github.maershal.spanigation.domain.content.BuildBlock
+import io.github.maershal.spanigation.domain.content.BuildBlock.Add
+import io.github.maershal.spanigation.domain.content.BuildBlock.Keep
+import io.github.maershal.spanigation.domain.content.BuildBlock.Remove
+import io.github.maershal.spanigation.domain.content.BuildBlock.Replace
+import io.github.maershal.spanigation.domain.content.FormBuild
+import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.BookPage
+import io.github.maershal.spanigation.domain.library.BookRow
+import io.github.maershal.spanigation.domain.library.ChangeKind
+import io.github.maershal.spanigation.domain.library.FormChange
+import io.github.maershal.spanigation.domain.library.OtherBuild
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class FormChangeTest {
+    private data class Explained(val slot: FormSlot, val build: FormBuild) {
+        val change = FormChange.of(slot, build)
+    }
+
+    /** All explanations of the 400 verbs. */
+    private val library: List<Explained> by lazy {
+        val packs = with(Packs) { verbTenses + moreVerbTenses + rankedVerbTenses + everydayVerbTenses + future + commands }
+        packs.map { parsed(it).content }.flatMap { pack ->
+            val slots = pack.forms.associate { it.id to it.slot }
+            pack.builds.map { Explained(slots.getValue(it.formId), it) }
+        }
+    }
+
+    private fun kinds(vararg answers: String): Map<String, Set<ChangeKind>> =
+        answers.associateWith { answer -> library.filter { it.build.answer == answer }.map { it.change.kind }.toSet() }
+
+    private fun assertKind(kind: ChangeKind, vararg answers: String) =
+        assertEquals(answers.associateWith { setOf(kind) }, kinds(*answers))
+
+    private fun change(category: VerbCategory, person: Person, answer: String, vararg blocks: BuildBlock) =
+        FormChange.of(FormSlot("x", category, person), FormBuild("x", answer, "x", blocks.toList()))
+
+    @Test
+    fun everyKindIsRecognised() {
+        assertKind(
+            ChangeKind.REGULAR,
+            "hablé", "conseguisteis", "he hablado", "me he ido", "hablad", "levantaos", "levántate", "levantémonos",
+            "dúchate", "fíjate", "preocúpate", "vestíos", "dormíos", "reuníos", "comeré", "me levantaré",
+        )
+        assertKind(ChangeKind.ACCENT, "confío", "leíste", "vio", "oiré", "he traído", "reúnete", "reúnanse")
+        assertKind(ChangeKind.SPELLING, "busqué", "cojo", "leyó", "empecé", "acérquese")
+        assertKind(ChangeKind.STEM, "puedo", "tengo", "conozco", "consiguió", "huele", "hago", "caigo", "construyo", "duerme", "empiece")
+        assertKind(ChangeKind.IRREGULAR, "tuve", "haré", "anduve", "traje", "he hecho", "di", "haz", "ten", "quepo")
+    }
+
+    /** The rules were written with the blocks, so both have to say the same. */
+    @Test
+    fun kindAgreesWithTheRuleOfEveryForm() {
+        assertTrue(library.size > 13_000)
+        val saysRegular = Regex("(?<!nie)regularna")
+        val wrong = library.filter { (slot, build) ->
+            val kind = FormChange.of(slot, build).kind
+            (saysRegular in build.rulePl && kind != ChangeKind.REGULAR) ||
+                ("nieregularn" in build.rulePl && kind < ChangeKind.STEM)
+        }
+        assertEquals(emptyList<String>(), wrong.map { "${it.build.answer}: ${it.change.kind}, ${it.build.rulePl}" })
+    }
+
+    @Test
+    fun partsStillLeadFromTheInfinitiveToTheAnswer() {
+        for ((_, build, parts) in library.map { Triple(it.slot, it.build, it.change.parts) }) {
+            assertEquals(build.input, parts.joinToString("") { it.input })
+            assertEquals(build.answer, parts.joinToString("") { it.output })
+        }
+    }
+
+    @Test
+    fun replacementsAreCutDownToTheLettersThatDiffer() {
+        fun parts(answer: String) = library.first { it.build.answer == answer }.change
+        with(parts("tuve")) {
+            assertEquals(listOf(Keep("t"), Replace("en", "uv"), Remove("er"), Add("e")), parts)
+            assertEquals("The ending belongs to the stem", setOf(1), changed)
+        }
+        with(parts("traje")) {
+            assertEquals(listOf(Keep("tra"), Add("j"), Remove("er"), Add("e")), parts)
+            assertEquals(setOf(1), changed)
+        }
+        assertEquals(listOf(Keep("ten"), Replace("er", "dr"), Add("é")), parts("tendré").parts)
+        assertEquals("Not an added i", Replace("e", "ie"), parts("empieza").parts[1])
+        assertEquals("One change of spelling", Replace("g", "gu"), parts("llegué").parts[1])
+        assertEquals("Only the added letter", setOf(1), parts("tengo").changed)
+        assertEquals("An ending of its own", listOf(Add("i")), parts("di").run { changed.map { parts[it] } })
+        assertEquals(emptySet<Int>(), parts("hablé").changed)
+    }
+
+    @Test
+    fun tensesWithoutPacksAreKnownToo() {
+        val past = VerbCategory.SUBJUNCTIVE_IMPERFECT
+        val pudiese = change(past, Person.FIRST_SINGULAR, "pudiese", Replace("pod", "pud"), Remove("er"), Add("iese"))
+        assertEquals(ChangeKind.IRREGULAR, pudiese.kind)
+        assertEquals(listOf(Keep("p"), Replace("od", "ud"), Remove("er"), Add("iese")), pudiese.parts)
+        for (ending in listOf("ara", "ase")) {
+            assertEquals(ChangeKind.REGULAR, change(past, Person.FIRST_SINGULAR, "habl$ending", Keep("habl"), Remove("ar"), Add(ending)).kind)
+        }
+        val regular = listOf(
+            change(VerbCategory.PROHIBITION, Person.SECOND_SINGULAR, "no hables", Add("no "), Keep("habl"), Remove("ar"), Add("es")),
+            change(VerbCategory.CONDITIONAL, Person.FIRST_SINGULAR, "hablaría", Keep("hablar"), Add("ía")),
+            change(VerbCategory.GERUND, Person.NONE, "hablando", Keep("habl"), Remove("ar"), Add("ando")),
+            change(VerbCategory.GOING_TO, Person.FIRST_SINGULAR, "voy a hablar", Add("voy a "), Keep("hablar")),
+            change(VerbCategory.PLUPERFECT, Person.FIRST_SINGULAR, "había hablado", Add("había "), Keep("habl"), Remove("ar"), Add("ado")),
+        )
+        assertEquals(List(regular.size) { ChangeKind.REGULAR }, regular.map { it.kind })
+    }
+
+    @Test
+    fun similarFormsAreBuiltInTheSameWay() {
+        val others = library.map { OtherBuild(it.slot, it.build) }
+        fun similar(verbId: String, category: VerbCategory, answer: String): List<String> {
+            val pack = (Packs.verbTenses + Packs.moreVerbTenses + Packs.rankedVerbTenses).map { parsed(it).content }
+            val verb = pack.flatMap { it.verbs }.first { it.id == verbId }
+            val page = BookPage.of(
+                verb, category, pack.flatMap { it.forms }.filter { it.slot.verbId == verbId && it.slot.category == category },
+                emptyList(), pack.flatMap { it.builds }.filter { it.formId.startsWith("$verbId.") }, null, others,
+            )
+            return page.rows.filterIsInstance<BookRow.Form>().flatMap { it.answers }.single { it.answer == answer }.similar
+        }
+        assertEquals(
+            setOf("mantengo", "obtengo", "propongo", "supongo", "me pongo", "valgo", "salgo", "vengo"),
+            similar("tener", VerbCategory.PRESENT, "tengo").toSet(),
+        )
+        assertEquals(setOf("mantuve", "obtuve"), similar("tener", VerbCategory.PRETERITE, "tuve").toSet())
+        assertEquals("Nothing to compare", emptyList<String>(), similar("hablar", VerbCategory.PRETERITE, "hablé"))
+    }
+}

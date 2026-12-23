@@ -13,22 +13,27 @@ import io.github.maershal.spanigation.domain.content.PackReferences
 import io.github.maershal.spanigation.domain.content.PackValidator
 import io.github.maershal.spanigation.domain.content.ParsedPack
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.content.searchKey
 import io.github.maershal.spanigation.domain.library.BookPage
+import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.ExerciseCandidate
 import io.github.maershal.spanigation.domain.library.FormCandidate
+import io.github.maershal.spanigation.domain.library.FormChange
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.library.LibraryExcerpt
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.MatchedForm
+import io.github.maershal.spanigation.domain.library.OtherBuild
 import io.github.maershal.spanigation.domain.library.Page
 import io.github.maershal.spanigation.domain.library.PracticeChoices
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.VerbEntry
 import io.github.maershal.spanigation.domain.library.VerbMatch
+import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.VerbSearch
 import io.github.maershal.spanigation.domain.library.VerbSearchPage
 import kotlinx.coroutines.flow.Flow
@@ -46,19 +51,21 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
         "verbs", "forms", "answers", "not_applicable", "builds", "build_blocks", "notes", "note_examples",
     ).map { }
 
-    override fun search(query: String, page: Page): Flow<VerbSearchPage> =
+    override fun search(query: String, page: Page, order: VerbOrder): Flow<VerbSearchPage> =
         database.invalidationTracker.createFlow("verbs", "forms", "answers")
-            .map { searchNow(query, page) }
+            .map { searchNow(query, page, order) }
             .distinctUntilChanged()
 
     /** Verbs are merged before the page is cut, so a verb found in several ways is on one page only. */
-    private suspend fun searchNow(query: String, page: Page): VerbSearchPage = database.withTransaction {
+    private suspend fun searchNow(query: String, page: Page, order: VerbOrder): VerbSearchPage = database.withTransaction {
         val key = searchKey(query)
-        val found = VerbSearch.find(dao.searchEntries(key, key + RANGE_END), query)
+        val entries = dao.searchEntries(key, key + RANGE_END)
+        val found = VerbSearch.find(entries, query, order)
         val ids = found.drop(page.offset).take(page.limit)
         val verbs = ids.chunked(MAX_VARIABLES).flatMap { dao.verbsById(it) }.associateBy { it.id }
         val forms = if (key.isEmpty()) emptyMap() else matchingForms(ids, key)
-        VerbSearchPage(found.size, ids.map { VerbMatch(verbs.getValue(it).toDomain(), forms[it].orEmpty()) })
+        val matches = ids.map { VerbMatch(verbs.getValue(it).toDomain(), forms[it].orEmpty()) }
+        VerbSearchPage(found.size, matches, hasRanks = entries.any { it.rank != null })
     }
 
     private suspend fun matchingForms(verbIds: List<String>, key: String): Map<String, List<MatchedForm>> =
@@ -90,14 +97,36 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
     override suspend fun bookPage(verbId: String, category: VerbCategory): BookPage = database.withTransaction {
         val entry = verbEntry(verbId)
         val forms = entry?.forms.orEmpty().filter { it.slot.category == category }
+        val builds = forms.flatMap { builds(it.id) }
         BookPage.of(
             verb = entry?.verb ?: dao.verbsEvenWithdrawn(listOf(verbId)).single().toDomain(),
             category = category,
             forms = forms,
             notApplicable = entry?.notApplicable.orEmpty(),
-            builds = forms.flatMap { builds(it.id) },
+            builds = builds,
             note = note(category),
+            others = similarCandidates(verbId, category, forms, builds),
         )
+    }
+
+    /** Only for persons whose form departs from the pattern: most forms are regular and need no comparing. */
+    private suspend fun similarCandidates(
+        verbId: String,
+        category: VerbCategory,
+        forms: List<VerbForm>,
+        builds: List<FormBuild>,
+    ): List<OtherBuild> {
+        val slots = forms.associate { it.id to it.slot }
+        val persons = builds.map { it to slots.getValue(it.formId) }
+            .filter { (build, slot) -> FormChange.of(slot, build).kind != ChangeKind.REGULAR }
+            .map { (_, slot) -> slot.person.code }.distinct()
+        if (persons.isEmpty()) return emptyList()
+        return dao.changedForms(category.code, persons, verbId)
+            .groupBy { it.block.formId to it.block.answer }
+            .map { (key, rows) ->
+                val slot = slotOf(rows.first().verbId, category.code, rows.first().person)
+                OtherBuild(slot, FormBuild(key.first, key.second, rulePl = "", rows.map { it.block.toDomain() }))
+            }
     }
 
     override suspend fun formTitles(formIds: Collection<String>): Map<String, FormTitle> = database.withTransaction {
