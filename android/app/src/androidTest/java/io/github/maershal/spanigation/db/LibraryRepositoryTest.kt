@@ -25,6 +25,7 @@ import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.PackComparer
 import io.github.maershal.spanigation.domain.library.PackComparison
 import io.github.maershal.spanigation.domain.library.Page
+import io.github.maershal.spanigation.domain.library.PoolSize
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.RecordCounts
@@ -260,6 +261,52 @@ class LibraryRepositoryTest {
             listOf("levantarse.pres.2pl", "oir.nf.ger.none"),
             ids(FormFilter(persons = setOf(Person.SECOND_PLURAL, Person.NONE), pronouns = setOf("vosotros"))),
         )
+    }
+
+    @Test
+    fun poolIsCountedLikeItsCandidates() = runBlocking {
+        db.import(MIXED_PACK)
+        val filters = listOf(
+            FormFilter(),
+            FormFilter(categories = setOf(VerbCategory.PRETERITE, VerbCategory.GERUND)),
+            FormFilter(persons = setOf(Person.FIRST_SINGULAR)),
+            FormFilter(persons = setOf(Person.SECOND_PLURAL, Person.NONE), pronouns = setOf("vosotros")),
+            FormFilter(pronouns = setOf("usted")),
+            FormFilter(regularities = setOf(null, Regularity.REGULAR)),
+            FormFilter(pronominal = setOf(false)),
+            FormFilter(pronominal = setOf(null)),
+            FormFilter(pronominal = FormFilter.NON_PRONOMINAL_OR_UNKNOWN),
+            FormFilter(maxRank = 10),
+            FormFilter(maxRank = 10, includeUnranked = true),
+        )
+        suspend fun assertSame() {
+            for (filter in filters) {
+                assertEquals("$filter", PoolSize.of(db.repository.formCandidates(filter)), db.repository.countFormPool(filter))
+            }
+        }
+        assertSame()
+        assertEquals(PoolSize(6, 4), db.repository.countFormPool())
+        assertEquals("ser, ir, oír, but not levantarse", PoolSize(5, 3), db.repository.countFormPool(filters[8]))
+        db.repository.setInPractice(PracticeTarget.FORM, "ser.pret.1sg", false)
+        db.repository.setInPractice(PracticeTarget.VERB, "ir", false)
+        assertSame()
+        assertEquals(PoolSize(3, 3), db.repository.countFormPool())
+        db.execute("UPDATE verbs SET active = 0 WHERE id = 'oir'")
+        assertSame()
+    }
+
+    @Test
+    fun switchesOfPracticeAreChangesOfTheLibrary() = runBlocking {
+        db.loadStarterDeck()
+        val changes = Channel<Unit>(Channel.UNLIMITED)
+        val open = launch(Dispatchers.Default) { db.repository.changes.collect { changes.send(it) } }
+        suspend fun next() = withTimeout(10_000) { changes.receive() }
+        next()
+        db.repository.setInPractice(PracticeTarget.FORM, "hacer.pret.2sg", false)
+        next()
+        db.repository.setInPractice(PracticeTarget.FORM, "hacer.pret.2sg", true)
+        next()
+        open.cancelAndJoin()
     }
 
     @Test

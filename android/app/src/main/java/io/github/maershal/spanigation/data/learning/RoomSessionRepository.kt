@@ -27,7 +27,6 @@ import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.LibraryRepository
-import io.github.maershal.spanigation.domain.library.isMixed
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.Clock
 import java.time.LocalDate
@@ -70,19 +69,10 @@ class RoomSessionRepository(
                     available = statuses.count { it != ReviewStatus.SCHEDULED },
                     nextDueDay = nextDueDay(candidates, today),
                     categories = candidates.map { it.slot.category }.distinct().sorted(),
-                    nextRoundIsMixed = isMixed(kind, candidates, today),
+                    nextRoundIsMixed = SessionPlanner.willNextRoundBeMixed(candidates, today),
                 )
             }
         }.distinctUntilChanged()
-
-    /**
-     * Whether the next round would really hold several verbs and several persons. The seed only breaks ties,
-     * so any one shows how varied a round can be.
-     */
-    private fun isMixed(kind: ItemKind, candidates: List<PlanCandidate>, today: LocalDate): Boolean {
-        val round = SessionPlanner.plan(PlanRequest(kind, candidates, correctionsOnly = false, today, seed = 0))
-        return isMixed(round.map { it.slot })
-    }
 
     override suspend fun start(request: SessionRequest): StartResult = database.withTransaction {
         val open = openSession(request.kind)
@@ -296,7 +286,8 @@ private fun OccurrenceEntity.unfoldedForms(): Set<String>? = openBookForms?.let 
 private fun SessionEntity.toDomain(questions: List<OccurrenceEntity>, position: Int) = Session(
     id = id,
     kind = if (kind == SessionKind.QUIZ) ItemKind.EXERCISE else ItemKind.FORM,
-    filter = FilterSnapshot.decode(filters),
+    // The questions are frozen, so a round stays usable without its filter. Only "Repeat mistakes" then takes them all.
+    filter = FilterSnapshot.decodeOrNull(filters) ?: SessionFilter(),
     correctionsOnly = correctionsOnly,
     seed = seed,
     plannerVersion = plannerVersion,

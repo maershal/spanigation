@@ -78,7 +78,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
                 Text(stringResource(R.string.today_switching))
             }
         }
-        LibraryCard(state.deck, state.isDeckUpdateOffered, state.summary, actions)
+        LibraryCard(state.deck, state.areUpdatesOffered, state.summary, actions)
         ThemeCard(state.theme, state.unsavedTheme, actions.onThemeChange)
         BuildStatusCard(state.appInfo)
     }
@@ -184,7 +184,7 @@ private fun BuildStatusCard(appInfo: AppInfo) {
 @Composable
 private fun LibraryCard(
     deck: StarterDeckState,
-    isUpdateOffered: Boolean,
+    areUpdatesOffered: Boolean,
     summary: LibrarySummary?,
     actions: HomeActions,
 ) {
@@ -211,7 +211,7 @@ private fun LibraryCard(
                 ),
             )
         }
-        if (isUpdateOffered) Text(stringResource(R.string.library_update_offered))
+        if (areUpdatesOffered) Text(stringResource(R.string.library_updates_offered))
         SideButton(stringResource(R.string.library_import), actions.onImport)
         if (summary?.canUndo == true) SideButton(stringResource(R.string.library_undo), actions.onUndo)
     }

@@ -48,8 +48,10 @@ import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.PackResult
+import io.github.maershal.spanigation.domain.library.BundledPacks
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.PackFiles
+import io.github.maershal.spanigation.domain.library.PackRelease
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.home.HomeActions
@@ -61,7 +63,6 @@ import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -88,7 +89,10 @@ class ImportFlowTest {
     private val madrid = TestDatabase.sample("madryt-demo.json")
     private val reader = JsonContentPackReader()
     private var files: PackFiles = AndroidPackFiles(db.context.contentResolver, reader)
-    private var deckUpdate: Flow<String?> = flowOf(null)
+    private var bundled: BundledPacks = object : BundledPacks {
+        override val availableUpdates = flowOf(emptyList<PackRelease>())
+        override suspend fun read(release: PackRelease) = error("Nothing is offered")
+    }
     private var owner by mutableStateOf(Owner())
     private lateinit var viewModel: ImportViewModel
     private var left = 0
@@ -104,7 +108,7 @@ class ImportFlowTest {
                         CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
                             viewModel = viewModel {
                                 val packs = RoomPackImport(db.database, db.repository, reader, TestDatabase.clock)
-                                ImportViewModel(files, packs, deckUpdate)
+                                ImportViewModel(files, packs, bundled)
                             }
                             val state by viewModel.state.collectAsStateWithLifecycle()
                             ImportScreen(state, viewModel, onBack = { left++ })
@@ -203,12 +207,11 @@ class ImportFlowTest {
         val newer = db.appAsset(StarterDeckLoader.ASSET_PATH).use { it.readBytes().decodeToString() }
             .replaceFirst("\"pl\":\"mieć\"", "\"pl\":\"mieć, posiadać\"")
         val loader = db.loader(trustOf = { ContentTrust.APPROVED }) { newer.byteInputStream() }
-        loader.lookForUpdate()
-        deckUpdate = loader.update
+        loader.lookForUpdates()
+        bundled = loader
         open()
         val before = db.dump()
-        waitFor("Nowsza wersja talii startowej")
-        tap("Zobacz różnice")
+        tap(OPEN_DECK)
         waitFor("Podgląd paczki")
         scrollTo(hasText("mieć, posiadać", substring = true))
         assertEquals("A preview stores nothing", before, db.dump())
@@ -220,17 +223,18 @@ class ImportFlowTest {
         tap("Odrzuć szkic")
         compose.onNode(hasText("Odrzuć") and hasAnyAncestor(isDialog())).performClick()
         waitFor("Szkic odrzucony. Biblioteka bez zmian.")
-        compose.waitUntilDoesNotExist(hasText("Nowsza wersja talii startowej"), TIMEOUT)
+        compose.waitUntilDoesNotExist(hasText("Paczki z aplikacji"), TIMEOUT)
         assertEquals(before - "drafts", db.dump() - "drafts")
     }
 
     @Test
-    fun todayMentionsTheNewerDeckOnlyWhenItIsOffered() {
+    fun todayMentionsPacksOfTheAppOnlyWhenTheyAreOffered() {
         var state by mutableStateOf(HomeState(AppInfo("test", isTrialBuild = false), StarterDeckState.Ready(loadedNow = false)))
         compose.setContent { SpanigationTheme { HomeScreen(state, HomeActions()) } }
-        compose.onNodeWithText("Jest nowsza wersja talii startowej.", substring = true).assertDoesNotExist()
-        compose.runOnUiThread { state = state.copy(isDeckUpdateOffered = true) }
-        compose.onNodeWithText("Jest nowsza wersja talii startowej.", substring = true).assertExists()
+        val notice = "Aplikacja ma zatwierdzone paczki, których nie ma w Twojej bibliotece."
+        compose.onNodeWithText(notice, substring = true).assertDoesNotExist()
+        compose.runOnUiThread { state = state.copy(areUpdatesOffered = true) }
+        compose.onNodeWithText(notice, substring = true).assertExists()
     }
 
     @Test
@@ -477,5 +481,6 @@ class ImportFlowTest {
 
     private companion object {
         const val TIMEOUT = 15_000L
+        const val OPEN_DECK = "Zobacz różnice: talia-startowa-01"
     }
 }

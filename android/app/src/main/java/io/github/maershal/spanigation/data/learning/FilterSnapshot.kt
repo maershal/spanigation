@@ -56,6 +56,13 @@ internal data class FilterSnapshot(
             ),
         )
 
-        fun decode(text: String): SessionFilter = Json.decodeFromString<FilterSnapshot>(text).toDomain()
+        /** Null for a text that cannot be read, e.g. one naming a tense this version does not know. */
+        fun decodeOrNull(text: String): SessionFilter? = try {
+            Json.decodeFromString<FilterSnapshot>(text).toDomain()
+        } catch (_: IllegalArgumentException) {
+            null
+        } catch (_: IllegalStateException) {
+            null
+        }
     }
 }

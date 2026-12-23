@@ -49,6 +49,7 @@ import io.github.maershal.spanigation.domain.library.ConflictId
 import io.github.maershal.spanigation.domain.library.Decision
 import io.github.maershal.spanigation.domain.library.ImportDraft
 import io.github.maershal.spanigation.domain.library.PackComparison
+import io.github.maershal.spanigation.domain.library.PackRelease
 import io.github.maershal.spanigation.domain.library.RecordStatus
 import io.github.maershal.spanigation.domain.library.RecordType
 import io.github.maershal.spanigation.domain.library.Resolution
@@ -67,9 +68,9 @@ fun ImportScreen(state: ImportState, actions: ImportActions, onBack: () -> Unit,
     // No key() by class: its hash differs in every process, and a file picked after a restart would be lost.
     when (step) {
         is ImportStep.Start -> StepList(R.string.import_title, goBack, modifier) {
-            if (state.isDeckUpdateOffered) item(key = "deck update") { DeckUpdateCard(actions) }
             item { StartCard(step.notice, actions) }
             drafts(state.drafts, actions)
+            if (state.updates.isNotEmpty()) item(key = "updates") { UpdatesCard(state.updates, actions) }
         }
         ImportStep.Checking -> StepList(R.string.import_checking, goBack, modifier) {
             item {
@@ -91,10 +92,16 @@ fun ImportScreen(state: ImportState, actions: ImportActions, onBack: () -> Unit,
 }
 
 @Composable
-private fun DeckUpdateCard(actions: ImportActions) {
-    InfoCard(stringResource(R.string.import_deck_update_title)) {
-        Text(stringResource(R.string.import_deck_update_body))
-        SideButton(stringResource(R.string.import_deck_update_open), actions::openDeckUpdate)
+private fun UpdatesCard(updates: List<PackRelease>, actions: ImportActions) {
+    InfoCard(stringResource(R.string.import_updates_title)) {
+        Text(stringResource(R.string.import_updates_body))
+        for (release in updates) {
+            SideButton(
+                text = release.packId,
+                onClick = { actions.openUpdate(release) },
+                name = AnnotatedString(stringResource(R.string.import_updates_open, release.packId)),
+            )
+        }
     }
 }
 
