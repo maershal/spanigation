@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.ui.practice
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -11,10 +12,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -32,10 +36,11 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -51,10 +56,13 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.BuildBlock
 import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.ExplainedAnswer
+import io.github.maershal.spanigation.ui.BackButton
+import io.github.maershal.spanigation.ui.FoldArrow
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.SideButton
@@ -122,7 +130,8 @@ internal fun BookContent(
 }
 
 /**
- * A row for every person of one tense, separated by lines. [askedForm] is marked as the one from the card.
+ * A row for every person of one tense below a line. The space inside a row belongs to it, so all of it can be tapped.
+ * [askedForm] is marked as the one from the card.
  * With [namesTense] the listening buttons name the tense too, because the same form may serve two of them.
  */
 @Composable
@@ -134,21 +143,24 @@ internal fun BookRows(
     askedForm: String? = null,
     namesTense: Boolean = false,
 ) {
-    for (row in page.rows) {
-        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-        val formId = row.slot.formId
-        val isAsked = formId == askedForm
-        when (row) {
-            is BookRow.Form -> FormRow(
-                row = row,
-                isAsked = isAsked,
-                isOpen = formId in openForms,
-                onToggle = { isOpen -> onToggle(formId, isOpen) },
-                listen = listen,
-                namesTense = namesTense,
-            )
-            is BookRow.DoesNotExist -> EmptyRow(row.slot, isAsked, stringResource(R.string.book_not_applicable, row.reasonPl))
-            is BookRow.NoData -> EmptyRow(row.slot, isAsked, stringResource(R.string.book_no_data))
+    Column {
+        for (row in page.rows) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+            val formId = row.slot.formId
+            val isAsked = formId == askedForm
+            when (row) {
+                is BookRow.Form -> FormRow(
+                    row = row,
+                    isAsked = isAsked,
+                    isOpen = formId in openForms,
+                    onToggle = { isOpen -> onToggle(formId, isOpen) },
+                    listen = listen,
+                    namesTense = namesTense,
+                )
+                is BookRow.DoesNotExist ->
+                    EmptyRow(row.slot, isAsked, stringResource(R.string.book_not_applicable, row.reasonPl))
+                is BookRow.NoData -> EmptyRow(row.slot, isAsked, stringResource(R.string.book_no_data))
+            }
         }
     }
 }
@@ -165,7 +177,7 @@ private fun FormRow(
     val openState = stringResource(if (isOpen) R.string.unfolded else R.string.folded)
     val view = remember { BringIntoViewRequester() }
     val helpColor = LocalPalette.current.help
-    Column(Modifier.bringIntoViewRequester(view), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.bringIntoViewRequester(view)) {
         FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
@@ -177,8 +189,8 @@ private fun FormRow(
             verticalArrangement = Arrangement.Center,
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            Row {
-                Text(if (isOpen) "▾ " else "▸ ", Modifier.clearAndSetSemantics {})
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                FoldArrow(isOpen)
                 PersonLabel(row.slot, isAsked)
             }
             Text(
@@ -189,10 +201,15 @@ private fun FormRow(
                     }
                 },
                 style = MaterialTheme.typography.bodyLarge,
+                fontWeight = if (isAsked) FontWeight.Bold else FontWeight.Normal,
             )
         }
-        if (isOpen) for (answer in row.answers) {
-            Explanation(answer, row.slot, showAnswer = row.answers.size > 1, listen, namesTense)
+        if (isOpen) {
+            Column(Modifier.padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (answer in row.answers) {
+                    Explanation(answer, row.slot, showAnswer = row.answers.size > 1, listen, namesTense)
+                }
+            }
         }
     }
     // A book opened again with several persons unfolded starts at the person of the question.
@@ -219,10 +236,13 @@ private fun EmptyRow(slot: FormSlot, isAsked: Boolean, text: String) {
 
 @Composable
 private fun PersonLabel(slot: FormSlot, isAsked: Boolean) {
-    Row {
+    Row(verticalAlignment = Alignment.CenterVertically) {
         if (isAsked) {
-            val description = stringResource(R.string.book_asked)
-            Text("✓ ", Modifier.clearAndSetSemantics { contentDescription = description }, fontWeight = FontWeight.Bold)
+            Icon(
+                painter = painterResource(R.drawable.ic_check),
+                contentDescription = stringResource(R.string.book_asked),
+                modifier = Modifier.padding(end = 4.dp).size(16.dp),
+            )
         }
         Text(
             text = personName(slot)?.let(::spanish) ?: AnnotatedString(stringResource(R.string.book_no_person)),
@@ -268,22 +288,29 @@ private fun Explanation(
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (showAnswer) Text(spanish(answer.answer), fontWeight = FontWeight.Bold)
         val build = answer.build
-        if (build == null) {
-            Text(stringResource(R.string.book_no_build), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        } else {
-            // A screen reader gets the rule instead: one sentence rather than a list of fragments.
-            FlowRow(
-                modifier = Modifier.clearAndSetSemantics {},
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                for (block in build.blocks) Block(block)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (build == null) {
+                Text(
+                    text = stringResource(R.string.book_no_build),
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                // A screen reader gets the rule instead: one sentence rather than a list of fragments.
+                FlowRow(
+                    // The weight leaves room for the button, however many blocks there are.
+                    modifier = Modifier.weight(1f).clearAndSetSemantics {},
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    for (block in build.blocks) Block(block)
+                }
             }
-            Text(build.rulePl)
+            // The form alone would not do: one form often serves several persons.
+            val tense = slot.category.nameEs.takeIf { namesTense }
+            ListenButton(answer.answer, listOfNotNull(answer.answer, personName(slot), tense).joinToString(), listen)
         }
-        // The form alone would not do: one form often serves several persons.
-        val tense = slot.category.nameEs.takeIf { namesTense }
-        ListenButton(answer.answer, listOfNotNull(answer.answer, personName(slot), tense).joinToString(), listen)
+        if (build != null) Text(build.rulePl)
     }
 }
 
@@ -345,15 +372,17 @@ internal fun Note(note: CategoryNote, listen: ((String) -> Unit)?) {
     NoteHeading(R.string.note_examples)
     for (example in note.examples) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-        Column(
-            modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text(spanish(example.es), fontWeight = FontWeight.Bold)
-            Text(example.pl, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(stringResource(R.string.note_why, example.whyPl))
+        Row {
+            Column(
+                modifier = Modifier.weight(1f).semantics(mergeDescendants = true) {},
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(spanish(example.es), fontWeight = FontWeight.Bold)
+                Text(example.pl, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.note_why, example.whyPl))
+            }
+            ListenButton(example.es, example.es, listen)
         }
-        ListenButton(example.es, example.es, listen)
     }
 }
 
@@ -369,6 +398,41 @@ private fun NoteHeading(title: Int) {
 }
 
 /**
+ * The top of the table of tenses: the way back, the verb with its meaning, and the button that reads it.
+ * [modifier] belongs to the verb, which is one stop for a screen reader. Enlarged text gives it a line of its own.
+ */
+@Composable
+internal fun VerbHeader(
+    verb: Verb,
+    @StringRes backLabel: Int,
+    onBack: () -> Unit,
+    listen: ((String) -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
+    val name = @Composable { place: Modifier ->
+        Column(place.then(modifier).semantics(mergeDescendants = true) {}) {
+            Text(spanish(verb.lemma), style = MaterialTheme.typography.headlineSmall)
+            Text(verb.pl, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+    if (LocalDensity.current.fontScale > STACKING_SCALE) {
+        Column {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                BackButton(backLabel, onBack)
+                ListenButton(verb.lemma, verb.lemma, listen)
+            }
+            name(Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            BackButton(backLabel, onBack)
+            name(Modifier.weight(1f))
+            ListenButton(verb.lemma, verb.lemma, listen)
+        }
+    }
+}
+
+/**
  * Absent when the phone has no suitable voice, which is when [listen] is null.
  * A screen reader hears [name] as well, because the book has many of these buttons.
  */
@@ -376,11 +440,8 @@ private fun NoteHeading(title: Int) {
 internal fun ListenButton(text: String, name: String, listen: ((String) -> Unit)?) {
     if (listen == null) return
     val label = spanishInPolish(R.string.listen_to, name)
-    TextButton(onClick = { listen(text) }, modifier = Modifier.heightIn(min = 48.dp)) {
-        Text(
-            text = stringResource(R.string.listen),
-            modifier = Modifier.clearAndSetSemantics { this.text = label },
-            textDecoration = TextDecoration.Underline,
-        )
+    // A text rather than a content description, which would lose the language of the Spanish words.
+    IconButton(onClick = { listen(text) }, modifier = Modifier.size(48.dp).semantics { this.text = label }) {
+        Icon(painterResource(R.drawable.ic_volume), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
     }
 }

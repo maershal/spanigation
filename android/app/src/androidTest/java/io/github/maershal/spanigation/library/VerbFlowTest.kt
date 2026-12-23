@@ -2,30 +2,40 @@ package io.github.maershal.spanigation.library
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.then
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
@@ -77,7 +87,8 @@ class VerbFlowTest {
     private fun open(
         withManyTenses: Boolean = true,
         start: VerbCategory? = null,
-        width: Int? = null,
+        size: DpSize? = null,
+        fontScale: Float = 1f,
         darkTheme: Boolean = false,
     ) {
         runBlocking {
@@ -92,12 +103,11 @@ class VerbFlowTest {
                     VerbScreen(state, viewModel, R.string.tenses_back_to_list, onBack = { backs++ })
                 }
             }
-            if (width == null) {
+            if (size == null) {
                 content()
             } else {
                 DeviceConfigurationOverride(
-                    DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, 640.dp)) then
-                        DeviceConfigurationOverride.FontScale(2f),
+                    DeviceConfigurationOverride.ForcedSize(size) then DeviceConfigurationOverride.FontScale(fontScale),
                 ) { content() }
             }
         }
@@ -301,8 +311,82 @@ class VerbFlowTest {
         db.execute("ALTER TABLE hidden RENAME TO not_applicable")
         compose.onNodeWithText("Spróbuj ponownie").performClick()
         waitFor(header(PRETERITE))
-        compose.onNodeWithText("← Wróć do listy").performClick()
+        compose.onNodeWithContentDescription("Wróć do listy").performClick()
         assertEquals(1, backs)
+    }
+
+    /** What is left of an ordinary phone, 411 × 914 dp, above the bar and below the status bar. */
+    @Test
+    fun wholeTenseWithOnePersonUnfoldedFitsOnAnOrdinaryScreen() {
+        open(withManyTenses = false, size = DpSize(411.dp, 802.dp))
+        compose.onNode(header(PRETERITE)).performClick()
+        waitFor(row("salió"))
+        val place = top(header(PRETERITE))
+        compose.onNode(row("salió")).performClick()
+        waitFor(hasText("Posłuchaj: salió, él / ella / usted, $PRETERITE"))
+        compose.waitForIdle()
+        for (text in listOf(row("salieron"), hasText("Brak danych"))) {
+            val node = compose.onNode(text).assertIsDisplayed().fetchSemanticsNode()
+            assertEquals("Not cut off", node.size.height.toFloat(), node.boundsInRoot.height, 1f)
+        }
+        assertEquals("Nothing has been scrolled", place, top(header(PRETERITE)), 0.5f)
+
+        val density = compose.onNode(row("salí")).fetchSemanticsNode().layoutInfo.density.density
+        assertEquals("yo → tú", 49f, (top(row("saliste")) - top(row("salí"))) / density, 1f)
+        for (form in listOf("salí", "saliste", "salió", "salimos", "salisteis", "salieron")) {
+            compose.onNode(row(form)).assertHeightIsAtLeast(48.dp)
+        }
+    }
+
+    @Test
+    fun tabsStandUnderOneAnotherAsSoonAsANameWouldBreak() {
+        open(size = DpSize(360.dp, 640.dp), fontScale = 1.3f)
+        for (tab in TABS) assertEquals(tab, 1, lines(tab))
+        val tops = TABS.map { top(hasText(it)) }
+        assertEquals(tops.sorted().distinct(), tops)
+        tap(header(PRETERITE))
+        waitFor(hasText("salí"))
+        scrollTo(hasText("Brak danych"))
+        for (scrolledAway in listOf(hasContentDescription("Wróć do listy"), hasText("Oznajmujący"))) {
+            compose.onNode(scrolledAway).assertIsNotDisplayed()
+        }
+    }
+
+    @Test
+    fun tabsStandNextToOneAnotherWhileTheirNamesFit() {
+        open(size = DpSize(360.dp, 802.dp))
+        for (tab in TABS) assertEquals(tab, 1, lines(tab))
+        assertEquals(1, TABS.map { top(hasText(it)) }.distinct().size)
+    }
+
+    /** A screen reader goes from the left to the right and then down, and stops once at each of these. */
+    @Test
+    fun screenReaderMeetsTheWayBackTheVerbTheVoiceAndTheTabs() {
+        open(size = DpSize(411.dp, 802.dp))
+        val row = listOf(hasContentDescription("Wróć do listy"), hasText("salir") and hasText("wychodzić"), hasText("Posłuchaj: salir"))
+        val stops = (row + TABS.map { hasText(it) }).map { compose.onNode(it).assertIsDisplayed().fetchSemanticsNode() }
+        val bounds = stops.map { it.boundsInRoot }
+        val (header, tabs) = bounds.chunked(3)
+        for (line in listOf(header, tabs)) {
+            for ((left, right) in line.zipWithNext()) assertTrue("$left, $right", left.right <= right.left)
+        }
+        assertTrue("$bounds", header.maxOf { it.bottom } <= tabs.minOf { it.top })
+        val arrows = SemanticsMatcher("An arrow or a tick that would be read out") { node ->
+            val config = node.config
+            val texts = config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } +
+                config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
+            texts.any { text -> text.any { it in "←→▸▾›✓" } }
+        }
+        compose.onAllNodes(arrows).assertCountEquals(0)
+    }
+
+    private fun row(answer: String) = hasText(answer) and hasClickAction()
+
+    private fun lines(text: String): Int {
+        val results = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithText(text, useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(results) }
+        return results.single().lineCount
     }
 
     @Test
@@ -313,8 +397,8 @@ class VerbFlowTest {
 
     /** 320 dp with text at 200%. */
     private fun narrowScreen(darkTheme: Boolean) {
-        open(width = 320, darkTheme = darkTheme)
-        for (tab in listOf("Oznajmujący", "Łączący", "Inne")) {
+        open(size = DpSize(320.dp, 640.dp), fontScale = 2f, darkTheme = darkTheme)
+        for (tab in TABS) {
             scrollTo(hasText(tab))
             val node = compose.onNodeWithText(tab).assertIsDisplayed().assertHeightIsAtLeast(48.dp).fetchSemanticsNode()
             assertTrue("$tab fits in one line", node.size.height / compose.density.density < 90)
@@ -322,19 +406,22 @@ class VerbFlowTest {
         tap(header("Presente"))
         tap(header(PRETERITE))
         tap(hasText("salieron"))
-        for (text in listOf("Posłuchaj: salieron, ellos / ellas / ustedes, $PRETERITE", "O czasie: $PRETERITE", "← Wróć do listy")) {
-            scrollTo(hasText(text))
-            compose.onNodeWithText(text).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        val spoken = hasText("Posłuchaj: salieron, ellos / ellas / ustedes, $PRETERITE")
+        for (button in listOf(spoken, NOTE, hasText("Posłuchaj: salir"), hasContentDescription("Wróć do listy"))) {
+            scrollTo(button)
+            compose.onNode(button).assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
         }
         tap(NOTE)
-        for (text in listOf("← Wróć do czasów", "Wróć do czasów")) {
-            waitFor(hasText(text))
-            compose.onNodeWithText(text).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        for (button in listOf(hasContentDescription("Wróć do czasów"), hasText("Wróć do czasów"))) {
+            waitFor(button)
+            compose.onNode(button).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         }
     }
 
     private companion object {
         const val TIMEOUT = 15_000L
+
+        val TABS = listOf("Oznajmujący", "Łączący", "Inne")
         const val PRETERITE = "Pretérito perfecto simple (indefinido)"
         const val NOTHING = "Brak danych. Biblioteka nie ma jeszcze w tej grupie żadnej odmiany tego czasownika."
         val NOTE = hasText("O czasie: $PRETERITE")

@@ -134,6 +134,7 @@
 | 130 | 2026-12-23 | Pierwsza setka to pierwsze 100 rodzin rankingu bez słów, które w samych rozmowach są poza pierwszymi 200. Pominięto tylko *aprobar*; pozycje zostają oryginalne, z luką | Rozdział F pozwala, by termin specjalistyczny ustąpił codziennemu. Jawny próg zastępuje wybór „na oko” |
 | 131 | 2026-12-23 | Bezokoliczniki wymyślone przez tager (*permítar*) naprawia odmiana z własnego silnika; gdy pasuje więcej niż jeden czasownik i nic nie rozstrzyga, słowo nie jest liczone. Wyjątki są w `ranking/decisions.tsv` | Błąd był systematyczny i zaniżał m.in. *permitir* i *seguir* |
 | 132 | 2026-12-23 | Partia 3 to cztery paczki po 70 czasowników, po jednej na czas. Rangi 35 starszych czasowników są w osobnej małej paczce | Mniej importów na telefonie niż przy siedmiu partiach po 10. Starsze paczki pozostają bez zmian poza jednym zdaniem przy *oír* i *leer* |
+| 133 | 2026-12-23 | Tabele czasów: strzałka, hasło 24/32 ze znaczeniem i głośnik w jednym wierszu; osoba to 48 dp i linia. Strzałka z lewej rozwija na miejscu, strzałka w prawo przy prawej krawędzi otwiera inny ekran | 17 z 65 dp wiersza było puste i niedotykalne. Zmienia układ z 111 i 112; stała góra nad listą i wyjątek dla dużego tekstu zostają |
 
 ## Biblioteki dodane w etapie 03
 

@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Baza w wersji 3 pamięta wyłączenia z ćwiczeń, a nowe rundy je pomijają (11a); przełączników na ekranie jeszcze nie ma.
+Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza w wersji 3 pamięta wyłączenia z ćwiczeń, a nowe rundy je pomijają (11a); przełączników na ekranie jeszcze nie ma.
 
 ## Co działa
 - Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
@@ -17,6 +17,7 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, a przy trafieniu przez odmianę podaje znalezioną formę. Stąd też otwiera się import.
 - Stuknięcie hasła otwiera jego tabele czasów w zakładkach „Oznajmujący”, „Łączący” i „Inne”. Można rozwinąć kilka czasów i osób naraz. Czasy bez danych są wymienione z nazwy, a „? O czasie” jest tylko przy czasie z notką. Powrót z notki, obrót i ponowne uruchomienie wracają w to samo miejsce.
+- Strzałki, powrót, „Posłuchaj” i sekcje wyglądają tak samo na wszystkich ekranach. W telefonie trzymanym poziomo sekcje stoją w kolumnie z lewej strony.
 - „Zobacz wszystkie czasy” w książce otwiera te same tabele, gdy hasło ma formy w co najmniej dwóch czasach. Talia startowa ma jeden czas, więc przycisku na razie nie widać.
 
 Nie ma jeszcze przełączników „W ćwiczeniach”, wyboru zestawu, quizów ani ręcznego poprawiania wpisów.
@@ -106,6 +107,23 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy wspólnych elementach interfejsu
+
+Gęstsze tabele czasów i jednakowe elementy ekranów, 2026-12-23 ([decyzja](DECISIONS.md) 133). Baza, `content/` i biblioteki bez zmian; w `docs/` trzy zdania specyfikacji i zrzuty 04, 07 i 08. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne i lint | 187 testów i lint bez błędów |
+| Testy na emulatorze | 237, w tym 14 nowych: 236 przeszło, 1 pominięty (głos es-ES). Nie był to jeden czysty przebieg: w połowie zawiesił się system emulatora, a potem, na przeciążonym komputerze, przerwany został jeden test ćwiczenia. Przerwane i niewykonane testy powtórzono bez zmian w kodzie i przeszły |
+| 411 × 914 dp z dolnym paskiem, czas z jedną rozwiniętą osobą | Cała tabela i „Brak danych” widoczne naraz |
+| Cele dotyku i napisy | Co najmniej 48 dp; żaden tekst ani opis nie zawiera strzałki. Wyjątek: „← Wróć do karty” w książce |
+| Przeglądanie tabel, zrzut bazy przed i po | Identyczny |
+| Kolumna sekcji przy sześciu gęstościach i tekście 200% | Podpisy w jednej linii. Pierwsza wersja łamała „Biblioteka” przez zaokrąglenie o 1 px; test wykrywa ten błąd |
+| Zrzuty: tabela, książka z dwiema osobami, notka i lista, oba motywy, zwykły ekran, 320 dp z tekstem 200%, poziomo | Obejrzane, bez usterek po poprawce kolumny |
+| TalkBack na emulatorze, kolejność fokusu na ekranie hasła | Wróć → hasło ze znaczeniem → głośnik → zakładki |
+
+Niewykonane: telefon właściciela i odsłuch mowy TalkBacka.
 
 ## Sprawdzone przy wyłączeniach z ćwiczeń (11a)
 

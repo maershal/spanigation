@@ -21,6 +21,7 @@ val AppTypography = Typography(
     titleLarge = style(20, 28, FontWeight.Bold),
     bodyLarge = style(16, 24),
     bodyMedium = style(14, 20),
+    bodySmall = style(14, 20),
     labelLarge = style(16, 24, FontWeight.Medium),
     labelMedium = style(14, 20, FontWeight.Medium),
 )

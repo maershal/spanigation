@@ -101,7 +101,7 @@ Interfejs powstaje natywnie w Kotlinie, w Jetpack Compose z Material 3. Polskie 
 
 ### Mapa ekranów
 
-Docelowo dolny pasek ma cztery pozycje z ikoną i podpisem. Pojawia się dopiero, gdy działają co najmniej dwie sekcje, i pokazuje tylko działające. Nie ma pustych zakładek ani pozycji „Kup Pro". Ustawienia otwiera się z Dzisiaj. Przełączanie zachowuje pozycję przewinięcia, wyszukiwanie i wybór w każdej sekcji. Podczas testu, treningu i quizu pasek znika. Górna strzałka i systemowe „Wstecz" prowadzą do tego samego miejsca; przy otwartej klawiaturze systemowe „Wstecz" najpierw ją chowa.
+Docelowo dolny pasek ma cztery pozycje z ikoną i podpisem. Pojawia się dopiero, gdy działają co najmniej dwie sekcje, i pokazuje tylko działające. W telefonie trzymanym poziomo te same pozycje stoją w kolumnie z lewej strony. Nie ma pustych zakładek ani pozycji „Kup Pro". Ustawienia otwiera się z Dzisiaj. Przełączanie zachowuje pozycję przewinięcia, wyszukiwanie i wybór w każdej sekcji. Podczas testu, treningu i quizu pasek znika. Górna strzałka i systemowe „Wstecz" prowadzą do tego samego miejsca; przy otwartej klawiaturze systemowe „Wstecz" najpierw ją chowa.
 
 | Sekcja | Co użytkownik może zrobić |
 |---|---|
@@ -157,7 +157,7 @@ Na karcie kontrast tekstu głównego wynosi około **14,5:1** w motywie jasnym i
 
 #### Typografia, siatka i dotyk
 
-- Systemowy krój bezszeryfowy z polskimi i hiszpańskimi znakami. Rozmiar / wysokość wiersza w sp: bezokolicznik **36/44**, osoba i wynik **30/38**, tytuł ekranu **24/32**, kategoria **20/28**, tekst i przyciski **16/24**, etykiety **14/20**. Słowa kluczowe pogrubione. Bez wersalików w długich nazwach czasów.
+- Systemowy krój bezszeryfowy z polskimi i hiszpańskimi znakami. Rozmiar / wysokość wiersza w sp: bezokolicznik na karcie i w książce **36/44**, w nagłówku tabel czasów **24/32**, osoba i wynik **30/38**, tytuł ekranu **24/32**, kategoria **20/28**, tekst i przyciski **16/24**, etykiety **14/20**. Słowa kluczowe pogrubione. Bez wersalików w długich nazwach czasów.
 - Rytm 4 dp. Marginesy boczne 16 dp, wnętrze karty 20 dp, odstępy 8 dp w grupie i 16–24 dp między grupami. Narożniki karty 24 dp, przycisków 16 dp. Jedna kolumna do 560 dp szerokości, wyśrodkowana także w poziomie. Treść nie wchodzi pod paski systemowe.
 - Każdy cel dotyku ma co najmniej 48 × 48 dp. Główna akcja zajmuje całą szerokość, minimum 56 dp wysokości. Pomocnicze akcje mają obrys lub postać linku tekstowego. Naciśnięcie daje krótką reakcję wizualną; bez obracania karty, przymusowego gestu i oczekiwania na animację. Dwa przyciski oceny są równorzędne.
 
@@ -241,7 +241,7 @@ Każda zachowana część ma neutralne tło. Zamianę pokazują strzałka i burs
 „Posłuchaj" odtwarza tekst systemowym syntezatorem Androida. Nic nie odzywa się samo i nic nie wpływa na ocenę.
 
 - **Na karcie** przed odkryciem lub sprawdzeniem czyta wyłącznie bezokolicznik, potem wzorcową formę. Nigdy nie czyta wpisu użytkownika.
-- **W książce** czyta bezokolicznik, formę z rozwiniętego wiersza albo zdanie z przykładu. Każdy przycisk ma dla czytnika ekranu własną nazwę z czytanym tekstem, a przy formie także z osobą, np. „Posłuchaj: *salió*, él / ella / usted". Sama forma nie wystarcza, bo bywa wspólna dla kilku osób. Forma i tak jest tam widoczna, więc reguła pomocy się nie zmienia.
+- **W książce** czyta bezokolicznik, formę z rozwiniętego wiersza albo zdanie z przykładu. Każdy przycisk ma dla czytnika ekranu własną nazwę z czytanym tekstem, a przy formie także z osobą, np. „Posłuchaj: *salió*, él / ella / usted". Sama forma nie wystarcza, bo bywa wspólna dla kilku osób. Forma i tak jest tam widoczna, więc reguła pomocy się nie zmienia. W książce i tabelach czasów przycisk to sama ikona głośnika.
 - Użyj wyłącznie zainstalowanego głosu `es-ES`, który nie wymaga sieci. Nie zastępuj go innym wariantem hiszpańskiego. Gdy go brak, nie pokazuj przycisków; Ustawienia wyjaśniają, że głos można doinstalować w systemie.
 - Przejście do innej karty, wyjście z ekranu i ponowne stuknięcie zatrzymują odtwarzanie. Błąd syntezatora nie blokuje nauki.
 - Aplikacja nadal nie ma uprawnienia `INTERNET`. Manifest deklaruje jedynie zapytanie o systemową usługę syntezy mowy.

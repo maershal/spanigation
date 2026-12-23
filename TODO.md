@@ -130,6 +130,11 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] 11a: test `allTensesOpenFromTheBookAndReturnToIt` ma czekać na rozwinięcie wiersza, zamiast sprawdzać je od razu po stuknięciu.
 - [ ] Kopia prywatna (etap 12) musi obejmować tabelę `practice_exclusions` (G03). Bez niej przywrócenie włączyłoby z powrotem wszystkie formy.
 
+## Po wspólnych elementach interfejsu
+- [x] Nowe zrzuty 04, 07 i 08 w `docs/Screenshots/` (2026-12-23).
+- [ ] Na telefonie z TalkBackiem: głośnik ma się nazywać „Posłuchaj: …” z czytanym tekstem, a słowo „strzałka” nie może paść w tabelach, książce, notce ani na liście.
+- [ ] Zrzuty 02, 03, 05 i 06 pokazują jeszcze stary znak ✓ i przyciski bez ikon. Odświeżyć przy następnej zmianie karty.
+
 ## Odłożone do osobnej decyzji
 - [ ] Cel dzienny i historia kart (W2).
 - [ ] Kiedyś: usunąć rząd cyfr z klawiatury przy wpisywaniu (skutek decyzji 61). Najpierw wypróbować inny typ pola, np. adres strony lub e-mail, i sprawdzić, czy Gboard nadal nie podpowiada „comí”.

@@ -30,7 +30,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -58,24 +57,32 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.ui.BackButton
+import io.github.maershal.spanigation.ui.FoldArrow
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
+import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.categoryLabel
+import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.practice.BookRows
-import io.github.maershal.spanigation.ui.practice.ListenButton
 import io.github.maershal.spanigation.ui.practice.Note
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
-import io.github.maershal.spanigation.ui.practice.VerbHeading
+import io.github.maershal.spanigation.ui.practice.VerbHeader
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
 import io.github.maershal.spanigation.ui.spanish
 
 private val FIXED_TOP_HEIGHT = 560.dp
+private val MAX_WIDTH = 560.dp
+
+private val TAB_GAP = 8.dp
+private val TAB_PADDING = 4.dp
 
 /** One verb in all its tenses, or the note about one of them. Both backs lead from the note to the same table. */
 @Composable
@@ -111,12 +118,13 @@ fun VerbScreen(
     val top = @Composable {
         Top(content, listen, backLabel, onBack, takesFocus = !isStarted, onFocused = { isStarted = true })
     }
-    val tabs = @Composable { Tabs(state.place.tab, isEnlarged, actions::select) }
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
+            val areTabsStacked = !tabsFitInRow(minOf(maxWidth, MAX_WIDTH) - 32.dp)
+            val tabs = @Composable { Tabs(state.place.tab, areTabsStacked, actions::select) }
             // The verb and the tabs stay above the list, unless they would take too much of the screen.
-            val isTopFixed = !isEnlarged && maxHeight >= FIXED_TOP_HEIGHT
-            Column(Modifier.widthIn(max = 560.dp).fillMaxSize()) {
+            val isTopFixed = !areTabsStacked && maxHeight >= FIXED_TOP_HEIGHT
+            Column(Modifier.widthIn(max = MAX_WIDTH).fillMaxSize()) {
                 if (isTopFixed) {
                     Column(Modifier.padding(horizontal = 16.dp)) {
                         top()
@@ -165,17 +173,8 @@ private fun Top(
     onFocused: () -> Unit,
 ) {
     val focus = remember { FocusRequester() }
-    val verb = content.entry.verb
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        FlowRow(
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            itemVerticalAlignment = Alignment.CenterVertically,
-        ) {
-            BackButton(backLabel, onBack)
-            ListenButton(verb.lemma, verb.lemma, listen)
-        }
-        VerbHeading(verb, Modifier.focusRequester(focus).focusable())
+    Box(Modifier.padding(top = 8.dp)) {
+        VerbHeader(content.entry.verb, backLabel, onBack, listen, Modifier.focusRequester(focus).focusable())
     }
     if (takesFocus) {
         LaunchedEffect(Unit) {
@@ -185,19 +184,21 @@ private fun Top(
     }
 }
 
+/** Names next to each other would break inside a word when the widest one, in bold, is wider than its tab. */
 @Composable
-private fun BackButton(@StringRes label: Int, onClick: () -> Unit) {
-    TextButton(onClick, Modifier.heightIn(min = 48.dp)) { Text(stringResource(label)) }
+private fun tabsFitInRow(width: Dp): Boolean {
+    val style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
+    return fitInOneRow(TenseTab.entries.map { stringResource(it.label) }, style, width, TAB_GAP, TAB_PADDING)
 }
 
-/** A line below the selected tab marks it besides the colours. Enlarged names would break inside a word next to each other. */
+/** A line below the selected tab marks it besides the colours. */
 @Composable
 private fun Tabs(selected: TenseTab, isStacked: Boolean, onSelect: (TenseTab) -> Unit) {
     val colors = MaterialTheme.colorScheme
     FlowRow(
         modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(TAB_GAP),
+        verticalArrangement = Arrangement.spacedBy(TAB_GAP),
     ) {
         for (tab in TenseTab.entries) {
             val isSelected = tab == selected
@@ -209,7 +210,7 @@ private fun Tabs(selected: TenseTab, isStacked: Boolean, onSelect: (TenseTab) ->
                     .selectable(isSelected, role = Role.Tab) { onSelect(tab) },
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Box(Modifier.heightIn(min = 45.dp).padding(horizontal = 4.dp, vertical = 8.dp), Alignment.Center) {
+                Box(Modifier.heightIn(min = 45.dp).padding(horizontal = TAB_PADDING, vertical = 8.dp), Alignment.Center) {
                     Text(
                         text = stringResource(tab.label),
                         style = MaterialTheme.typography.labelMedium,
@@ -276,7 +277,7 @@ private fun TenseHeader(coverage: TenseCoverage, isOpen: Boolean, modifier: Modi
             .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(if (isOpen) "▾ " else "▸ ", Modifier.clearAndSetSemantics {})
+        FoldArrow(isOpen)
         Column(Modifier.padding(end = 8.dp)) {
             Text(spanish(coverage.tense.nameEs), fontWeight = FontWeight.Bold)
             if (coverage.forms < coverage.possible) {
@@ -333,8 +334,8 @@ private fun MissingTenses(tenses: List<VerbCategory>) {
 private fun NotePage(note: CategoryNote, listen: ((String) -> Unit)?, onBack: () -> Unit, modifier: Modifier) {
     val focus = remember { FocusRequester() }
     ScreenColumn(modifier, spacing = 8.dp) {
-        BackButton(R.string.tenses_note_back_top, onBack)
-        InfoCard(stringResource(R.string.book_note_title)) {
+        ScreenHeader(stringResource(R.string.book_note_title), R.string.tenses_note_back, onBack)
+        InfoCard {
             Text(
                 text = spanish(categoryLabel(note.category)),
                 fontWeight = FontWeight.Bold,
