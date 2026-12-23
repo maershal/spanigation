@@ -34,6 +34,7 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("czasowniki-1-400-futuro", "e9b7443707fd06ca01d5b0091654a5ff4aef434d722d23962d884c70e972abf1"),
     PackRelease("czasowniki-1-400-rozkazy", "1cd781c12faa916292910b305192f41ea74b7b80c4c293de69c282ac801ec440"),
     PackRelease("granada-01", "8f897a189ca9ee677f9df6aef1b2d15b6aad136a8e56d1151097b5ec2a36f57b"),
+    PackRelease("czasowniki-401-430", "157efbe9750abe92024b7cf647798ffd4407000a281883da1ca14c4c647575bb"),
 )
 
 /**
