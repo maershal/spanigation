@@ -74,8 +74,8 @@
   "corpus/parlamint_read.py",
   "corpus/rank.py",
   "Python 3.14.7",
-  "Stanza 1.15.1",
-  "PyTorch 2.16.0"
+  "Stanza 1.15.1 (Apache-2.0)",
+  "PyTorch 2.16.0 (BSD-3-Clause and others, see its package metadata)"
  ],
  "model": {
   "url": "https://huggingface.co/stanfordnlp/stanza-es/tree/v1.16.0.1",
