@@ -130,7 +130,9 @@ Pierwsza wersja „Zmień zestaw”, 2026-12-23 ([decyzje](DECISIONS.md) 137–1
 | 320 dp z tekstem 200%, ciemny motyw | Test: wszystkie wybory osiągalne i mają co najmniej 48 dp, lista zajmuje co najmniej połowę wysokości. Zrzutu nie oglądano |
 | `spanish-checker`, nowe napisy | Dwie uwagi poprawione: opis źródeł rankingu i warunek zdania o *yo* w rozkazach. Druga kontrola bez uwag |
 
-Niewykonane: telefon właściciela, ekran poziomo i TalkBack na nowym ekranie.
+Telefon właściciela, 2026-12-23: na jego polecenie aplikacja zaktualizowana do tej wersji i uruchomiona. Wszystkie tabele bazy i ustawienia są takie same jak przed aktualizacją, `integrity_check` bez błędów.
+
+Niewykonane: „Zmień zestaw” i runda z nowym zestawem na telefonie, ekran poziomo i TalkBack na nowym ekranie.
 
 ## Sprawdzone przy wspólnych elementach interfejsu
 
