@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.db
 
+import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
@@ -15,6 +16,7 @@ import io.github.maershal.spanigation.domain.learning.GradingResult
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
+import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
 import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.Conflict
 import io.github.maershal.spanigation.domain.library.ContentTrust
@@ -25,6 +27,7 @@ import io.github.maershal.spanigation.domain.library.starterDeckTrust
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.io.IOException
 import java.time.ZoneOffset
+import kotlin.system.measureTimeMillis
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -145,6 +148,43 @@ class StarterDeckTest {
     fun approvedDeckIsNotMarkedAsExample() = runBlocking {
         everyday(bundled).load()
         assertEquals(deckCounts.copy(hasExamples = false), db.repository.summary.first())
+    }
+
+    @Test
+    fun newInstallationGetsTheWholeLibraryAndImportingItAgainChangesNothing() = runBlocking {
+        val time = measureTimeMillis {
+            assertEquals(StarterDeckState.Ready(loadedNow = true), db.wholeLibraryLoader().load())
+        }
+        Log.i("BundledLibrary", "Stored in $time ms")
+        db.reopen()
+        val whole = LibrarySummary(verbs = 400, forms = 13576, builds = 13503, notes = 6, exercises = 8, hasExamples = false)
+        assertEquals(whole, db.repository.summary.first())
+        assertEquals(0L, db.long("SELECT COUNT(*) FROM verbs WHERE id IN ('ser', 'tener', 'garantizar') AND rank IS NULL"))
+        assertEquals(StarterDeckState.Ready(loadedNow = false), db.wholeLibraryLoader().load())
+        for (name in listOf("czasowniki-25-presente", "miejsca-w-rankingu-1-35", "czasowniki-1-400-rozkazy")) {
+            val checked = TestDatabase.accepted(imports.check(TestDatabase.sample("$name.json")))
+            assertEquals(emptyList<Any>(), checked.comparison.conflicts)
+            assertEquals(ApprovalResult.Approved(0, 0), imports.approve(imports.save(checked).id, checked, emptyMap()))
+        }
+        assertEquals(whole, db.repository.summary.first())
+    }
+
+    @Test
+    fun installationThatHasSomethingKeepsItsOwnChoice() = runBlocking {
+        db.loadStarterDeck()
+        val before = db.dump()
+        assertEquals(StarterDeckState.Ready(loadedNow = false), db.wholeLibraryLoader().load())
+        assertEquals("Only the deck, as before the update", before, db.dump())
+    }
+
+    @Test
+    fun aPackThatIsNotTheApprovedOneStopsTheWholeLibrary() = runBlocking {
+        val before = db.dump()
+        val changed = APPROVED_LIBRARY.take(2).map { it.copy(contentHash = "0") }
+        assertEquals(StarterDeckState.Failed(), db.wholeLibraryLoader(changed).load())
+        assertEquals(before, db.dump())
+        assertEquals(StarterDeckState.Ready(loadedNow = true), db.wholeLibraryLoader(APPROVED_LIBRARY.take(2)).load())
+        assertEquals(35, db.repository.summary.first().verbs)
     }
 
     // What the app would bundle after an edit. These are copies: the file in content/ stays as it is.

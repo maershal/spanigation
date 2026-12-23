@@ -21,6 +21,7 @@ import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
 import io.github.maershal.spanigation.domain.learning.SessionRepository
+import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
 import io.github.maershal.spanigation.domain.library.ChangeHistory
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.PackFiles
@@ -79,6 +80,8 @@ class AppContainer(context: Context) {
         database, packReader, Clock.systemUTC(),
         trustOf = { starterDeckTrust(it, appInfo.isTrialBuild) },
         openDeck = { appContext.assets.open(StarterDeckLoader.ASSET_PATH) },
+        library = APPROVED_LIBRARY,
+        openPack = { appContext.assets.open(StarterDeckLoader.assetPath(it)) },
     )
     val starterDeck: StateFlow<StarterDeckState> = starterDeckState
 

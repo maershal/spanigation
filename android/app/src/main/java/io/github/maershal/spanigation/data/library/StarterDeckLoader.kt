@@ -6,10 +6,12 @@ import io.github.maershal.spanigation.data.db.BatchOrigin
 import io.github.maershal.spanigation.data.db.ImportBatchEntity
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.domain.content.ContentPackReader
+import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.content.PackValidator
 import io.github.maershal.spanigation.domain.content.ValidPack
 import io.github.maershal.spanigation.domain.library.ContentTrust
+import io.github.maershal.spanigation.domain.library.PackJoiner
 import io.github.maershal.spanigation.domain.library.PackRelease
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import java.io.IOException
@@ -27,6 +29,9 @@ import kotlinx.coroutines.flow.map
  * Stores the bundled deck once. Later starts change nothing, even if a newer app bundles other content: an approved
  * release is then only offered as [update], for the preview and conflict rules of the importer.
  *
+ * A library that is still empty also gets the packs of [library], together with the deck or not at all. An installation
+ * that already has something keeps what the owner chose to import, so it never gets them by itself.
+ *
  * [trustOf] decides about the exact text that was bundled; null means it is not approved for this build.
  * Reads and parses on the calling thread, so call it off the main thread.
  */
@@ -36,6 +41,8 @@ class StarterDeckLoader(
     private val clock: Clock,
     private val trustOf: (PackRelease) -> ContentTrust?,
     private val openDeck: () -> InputStream,
+    private val library: List<PackRelease> = emptyList(),
+    private val openPack: (PackRelease) -> InputStream = { throw IOException("No packs") },
 ) {
     private class BundledDeck(val text: String, val pack: ValidPack) {
         val release = PackRelease(pack.content.id, contentHash(text))
@@ -98,25 +105,43 @@ class StarterDeckLoader(
         }
         val trust = trustOf(deck.release) ?: return StarterDeckState.AwaitingApproval
         val pack = deck.pack
-        val batch = ImportBatchEntity(
-            packId = deck.release.packId,
-            titlePl = pack.content.titlePl,
-            source = pack.content.source,
-            origin = BatchOrigin.BUNDLED,
-            trust = trust,
-            contentHash = deck.release.contentHash,
-            draftId = null,
-            createdAt = clock.millis(),
-        )
-        return StarterDeckState.Ready(loadedNow = inserter.insertBundledOnce(pack, batch))
+        val isLoadedNow = inserter.insertBundledOnce(pack, deck.batch(trust)) { insertLibrary(after = pack) }
+        return StarterDeckState.Ready(isLoadedNow)
     }
 
+    /** One pack at a time, because all of them together would take a lot of memory. */
+    private suspend fun insertLibrary(after: ValidPack) {
+        val joiner = PackJoiner().apply { add(after.content) }
+        for (release in library) {
+            val pack = when (val result = read(joiner.known) { openPack(release) }) {
+                is PackResult.Accepted -> result.value
+                is PackResult.Rejected -> error("${release.packId} is broken")
+            }
+            check(pack.release == release) { "${release.packId} is not the approved release" }
+            inserter.insert(joiner.add(pack.pack.content), pack.batch(ContentTrust.APPROVED))
+        }
+    }
+
+    private fun BundledDeck.batch(trust: ContentTrust) = ImportBatchEntity(
+        packId = release.packId,
+        titlePl = pack.content.titlePl,
+        source = pack.content.source,
+        origin = BatchOrigin.BUNDLED,
+        trust = trust,
+        contentHash = release.contentHash,
+        draftId = null,
+        createdAt = clock.millis(),
+    )
+
     /** The bundled deck must be complete by itself, so nothing is looked up in the library. */
-    private fun read(): PackResult<BundledDeck> {
+    private fun read(
+        known: KnownContent = KnownContent.Empty,
+        open: () -> InputStream = openDeck,
+    ): PackResult<BundledDeck> {
         // One spelling of line endings, so that a rejected draft is recognised in a build made elsewhere.
-        val text = openDeck().use { it.readBytes() }.decodeToString(throwOnInvalidSequence = true).withLfEndings()
+        val text = open().use { it.readBytes() }.decodeToString(throwOnInvalidSequence = true).withLfEndings()
         return when (val parsed = reader.read(text)) {
-            is PackResult.Accepted -> when (val pack = PackValidator.validate(parsed.value)) {
+            is PackResult.Accepted -> when (val pack = PackValidator.validate(parsed.value, known)) {
                 is PackResult.Accepted -> PackResult.Accepted(BundledDeck(text, pack.value))
                 is PackResult.Rejected -> pack
             }
@@ -133,6 +158,8 @@ class StarterDeckLoader(
     companion object {
         const val PACK_ID = "talia-startowa-01"
         const val ASSET_PATH = "packs/talia-startowa-01.json"
+
+        fun assetPath(release: PackRelease) = "packs/${release.packId}.json"
     }
 }
 
