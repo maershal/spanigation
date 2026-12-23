@@ -145,6 +145,7 @@
 | 141 | 2026-12-23 | Typ zmiany (Regularna, Inny zapis akcentu, Zmiana pisowni, Zmiana w temacie, Silnie nieregularna) liczy czysta reguła `FormChange` z bloków i końcówek regularnych, nie paczka. Forma bez bloków nie ma typu | Bez zmiany formatu i bazy. Test porównuje typ z objaśnieniem każdej z 13 503 form, więc obie rzeczy nie mogą sobie przeczyć |
 | 142 | 2026-12-23 | „Podobnie” pokazuje do czterech form innych czasowników z tą samą zmianą, od najczęstszych, i nie zważa na *-er* i *-ir*. Formy, które różnią się tylko końcówką (*leyó*, *ten*), na razie go nie mają | *Tengo*, *vengo* i *salgo* uczą się razem. Zapytanie czyta tylko zmienione formy tego czasu i tylko dla osób ze zmianą |
 | 143 | 2026-12-23 | Lista ma kolejność A–Z i „Częstość użycia”, z nagłówkami co 100 miejsc. Wybór jest w ustawieniach. Czasowniki bez miejsca stoją na końcu, a gdy żaden go nie ma, przełącznika nie widać | Życzenie właściciela; zastępuje koniec decyzji 103 i część 107. Kolejność pochodzi z naszego rankingu (decyzja 129), brakujących miejsc nie zgadujemy |
+| 144 | 2026-12-23 | Czasowniki 401–430 to jedna paczka `czasowniki-401-430` ze wszystkimi sześcioma czasami i trybami. Rozkazów nie mają *causar, constituir, poseer, surgir* | Osobne paczki na czas (decyzja 124) były potrzebne, dopóki rundy nie dało się zawęzić do czasu. Dziś robi to „Zmień zestaw” (decyzja 137). *Agregar* nie ma miejsca w rankingu |
 
 ## Biblioteki dodane w etapie 03
 

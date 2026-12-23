@@ -38,6 +38,9 @@ object Packs {
     val future = text("content/czasowniki-1-400-futuro.json")
     val commands = text("content/czasowniki-1-400-rozkazy.json")
 
+    /** Thirty more verbs with all six tenses and moods in one pack. Not approved by the owner yet. */
+    val moreEverydayVerbs = text("content/czasowniki-401-430.json")
+
     /** Only places for the verbs of [verbTenses] and [moreVerbTenses]. */
     val places = text("content/miejsca-w-rankingu-1-35.json")
 
