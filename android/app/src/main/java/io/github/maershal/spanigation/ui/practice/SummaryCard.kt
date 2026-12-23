@@ -60,12 +60,13 @@ fun SummaryCard(step: PracticeStep.Finished, actions: PracticeActions) {
             }
         }
     }
+    step.undoable?.let { last -> UndoButton(onClick = { actions.undo(last) }, Modifier.fillMaxWidth()) }
     val overview = step.overview
     if (overview.toFix > 0) {
         // The list above covers this round only; the button takes from every mistake still open.
         Text(stringResource(R.string.summary_all_mistakes, overview.toFix))
         MainButton(
-            text = repeatMistakesText(overview.toFix),
+            text = repeatMistakesText(overview.toFix, overview.roundSize),
             onClick = { actions.startAnother(correctionsOnly = true) },
         )
     } else {

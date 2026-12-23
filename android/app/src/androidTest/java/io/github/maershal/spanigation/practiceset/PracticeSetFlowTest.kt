@@ -27,22 +27,16 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.MemorySettings
 import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.FormFilter
-import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.PracticeChoices
-import io.github.maershal.spanigation.domain.settings.AnswerMethod
-import io.github.maershal.spanigation.domain.settings.Settings
-import io.github.maershal.spanigation.domain.settings.SettingsRepository
-import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import io.github.maershal.spanigation.ui.practiceset.PracticeSetScreen
 import io.github.maershal.spanigation.ui.practiceset.PracticeSetViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
-import java.io.IOException
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -59,18 +53,6 @@ class PracticeSetFlowTest {
 
     @get:Rule(order = 1)
     val compose = createComposeRule()
-
-    private class MemorySettings : SettingsRepository {
-        override val settings = MutableStateFlow(Settings())
-        var failWrites = false
-        override suspend fun setTheme(theme: ThemeChoice) = Unit
-        override suspend fun setAnswerMethod(method: AnswerMethod) = Unit
-        override suspend fun setPracticeSet(set: FormFilter) {
-            if (failWrites) throw IOException("test")
-            settings.update { it.copy(practiceSet = set) }
-        }
-        override suspend fun setVerbOrder(order: VerbOrder) = Unit
-    }
 
     private val settings = MemorySettings()
     private val stored get() = settings.settings.value.practiceSet

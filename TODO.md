@@ -148,6 +148,15 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Zawężenie osób pomija gerundio i participio, bo nie mają osoby. Gdy trafią do biblioteki, ekran ma to powiedzieć.
 - [ ] Obejrzeć ekran poziomo i z TalkBackiem.
 
+## Po wygodzie rundy (P02)
+- [ ] Właściciel: wypróbować na telefonie cofanie oceny, podpowiedź i opcje ćwiczeń. Aktualizacja przenosi bazę do wersji 4 i starsza wersja aplikacji już jej nie otworzy.
+- [ ] Na telefonie z głosem es-ES: posłuchać trzech temp i czytania odpowiedzi od razu.
+- [ ] Na telefonie z TalkBackiem: arkusz opcji, oba kroki podpowiedzi i komunikat „Prawie!”.
+- [ ] Zgoda na zmiany `docs/01-Wymagania.md`: B01 (podpowiedź na życzenie zamiast zakazu pierwszej litery), C (runda do 30 kart, „Nic nie odzywa się samo, chyba że użytkownik to włączy”, napis „Z pomocą · wróci do powtórki”), D (najwyżej tyle kart, ile wybrano; łagodniejsze zasady akcentu; cofanie ostatniej oceny).
+- [ ] Decyzja właściciela: biblioteka nie ma trybu łączącego, więc *hablara* zamiast *hablará* albo *me levante* zamiast *me levanté* wygląda jak sam błąd akcentu i łagodniejsze zasady go wybaczą. Zniknie, gdy dojdą te formy; do tego czasu pomaga zasada „Licz jako błąd”.
+- [ ] Specyfikacja, wiersz 476, zabrania zaliczać uproszczone porównanie. „Uznaj odpowiedź” robi to na życzenie z P02; doprecyzować razem ze zmianami powyżej.
+- [ ] Przenieść opcje ćwiczeń także do ekranu Ustawień (P08).
+
 ## Po rozkładzie form i kolejności listy
 - [ ] Właściciel: obejrzeć na telefonie nowy rozkład form i listę według częstości.
 - [ ] Zgoda na zmianę `docs/01-Wymagania.md`, wiersz 233. Propozycja: „Litery, które odbiegają od wzoru regularnego, są w tabeli bursztynowe i pogrubione: zamienione, dodane w temacie (*tengo*) i nietypowe końcówki”. Dziś mowa tylko o literach z bloku zamiany.

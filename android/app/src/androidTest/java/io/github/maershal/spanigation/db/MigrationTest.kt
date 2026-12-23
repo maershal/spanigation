@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.db
 
+import android.database.sqlite.SQLiteConstraintException
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.testing.MigrationTestHelper
 import androidx.sqlite.db.SupportSQLiteDatabase
@@ -183,6 +184,65 @@ class MigrationTest {
         assertEquals(ReviewState(2, due, 4), reviews.state(ItemKey(ItemKind.FORM, "hacer.pret.2sg")))
         assertEquals(AttemptResult.CORRECT, opened.learningDao().attempt("old", 0)?.result)
         assertEquals(round, sessions.resume(ItemKind.FORM))
+    }
+
+    /** From version 4 a question may be graded again once its grade has been taken back, but never twice at once. */
+    @Test
+    fun gradesOfVersion3StayAndMayBeTakenBack() {
+        val name = "migration-undo.db"
+        db.context.deleteDatabase(name)
+        val columns = "seq, sessionId, position, kind, itemId, result, helped, answerMethod, gradedAt, zoneId, localDay, " +
+            "gradingVersion, scheduleVersion, previousStep, previousDueDay, previousSeq, voidedAt"
+        fun SupportSQLiteDatabase.grade(seq: Int, voidedAt: Int? = null) = execSQL(
+            "INSERT INTO attempts($columns) VALUES ($seq, 'old', 0, 'FORM', 'hacer.pret.2sg', 'WRONG', 0, 'TYPED', 6, 'UTC', " +
+                "20000, 1, 1, NULL, NULL, NULL, $voidedAt)",
+        )
+        fun SupportSQLiteDatabase.grades() = query("SELECT $columns FROM attempts ORDER BY seq").use { rows ->
+            buildList { while (rows.moveToNext()) add(List(rows.columnCount) { rows.getString(it) }) }
+        }
+        val before = helper.createDatabase(name, 3).use {
+            fillWithRounds(it, 3)
+            it.execSQL("UPDATE attempts SET voidedAt = 9 WHERE seq = 4")
+            assertThrows("Version 3 kept the place of a voided grade", SQLiteConstraintException::class.java) { it.grade(5) }
+            it.execSQL("UPDATE attempts SET voidedAt = NULL WHERE seq = 4")
+            it.grades()
+        }
+
+        helper.runMigrationsAndValidate(name, 4, true, *SpanigationDatabase.MIGRATIONS).use {
+            assertEquals(before, it.grades())
+            assertThrows("Two valid grades", SQLiteConstraintException::class.java) { it.grade(5) }
+            it.execSQL("UPDATE attempts SET voidedAt = 9 WHERE seq = 4")
+            it.grade(5)
+            it.grade(6, voidedAt = 9)
+            assertThrows("Two valid grades", SQLiteConstraintException::class.java) { it.grade(7) }
+            assertEquals(3, it.grades().size)
+        }
+        val opened = SpanigationDatabase.open(db.context, name)
+        try {
+            assertEquals("The valid one", 5L, runBlocking { opened.learningDao().attempt("old", 0) }?.seq)
+        } finally {
+            opened.close()
+            db.context.deleteDatabase(name)
+        }
+    }
+
+    /** Room itself would create an index that also counts voided grades. */
+    @Test
+    fun newFileHasTheSameIndexAsAMigratedOne() {
+        fun index(database: SpanigationDatabase) = database.openHelper.readableDatabase
+            .query("SELECT sql FROM sqlite_master WHERE name = 'index_attempts_sessionId_position'")
+            .use { it.moveToFirst(); it.getString(0).replace(Regex("\\s+"), " ").trim() }
+        val name = "migration-index.db"
+        db.context.deleteDatabase(name)
+        helper.createDatabase(name, 3).close()
+        val migrated = SpanigationDatabase.open(db.context, name)
+        try {
+            assertEquals(index(migrated), index(db.database))
+            assertEquals(true, index(db.database).endsWith("WHERE `voidedAt` IS NULL"))
+        } finally {
+            migrated.close()
+            db.context.deleteDatabase(name)
+        }
     }
 
     private fun fillWithRounds(old: SupportSQLiteDatabase, version: Int) {

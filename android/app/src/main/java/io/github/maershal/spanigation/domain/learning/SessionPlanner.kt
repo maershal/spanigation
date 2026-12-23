@@ -30,6 +30,7 @@ data class PlanRequest(
     val today: LocalDate,
     val seed: Long,
     val version: Int = SessionPlanner.VERSION,
+    val maxQuestions: Int = SessionPlanner.MAX_QUESTIONS,
 )
 
 data class PlannedQuestion(
@@ -43,14 +44,19 @@ data class PlannedQuestion(
 
 /** Chooses and orders the questions of one round, as described in chapter D. */
 object SessionPlanner {
-    /** Stored with every round. Raise it when the same request could give a different plan. */
-    const val VERSION = 1
+    /**
+     * Stored with every round. Raise it when the same request could give a different plan. A stored round is never
+     * planned again, so rounds of older versions can still be resumed.
+     *
+     * Version 2 plans rounds of any length. Up to [EXACT_ORDER] questions it gives the same plans as version 1.
+     */
+    const val VERSION = 2
 
-    /** Ordering checks every subset and [REPEATED_VERB] relies on this limit, so do not simply raise it. */
+    /** The length of a round unless another one is asked for. */
     const val MAX_QUESTIONS = 10
 
-    /** More than any possible gain in balance of persons: the sum of squares is at most 10² = 100. */
-    private const val REPEATED_VERB = 101
+    /** The best order is found by checking every subset, which doubles the work with every question. */
+    private const val EXACT_ORDER = 12
 
     /** More than any possible number of neighbouring pairs of the same verb. */
     private const val SAME_PERSON_PAIR = 100
@@ -62,9 +68,10 @@ object SessionPlanner {
         { it.item.id },
     )
 
-    /** At most [MAX_QUESTIONS] different items; fewer, or none, when the filters leave no more. */
+    /** At most [PlanRequest.maxQuestions] different items; fewer, or none, when the filters leave no more. */
     fun plan(request: PlanRequest): List<PlannedQuestion> {
         require(request.version == VERSION) { "Unsupported planner version ${request.version}" }
+        require(request.maxQuestions > 0) { "A round needs a question" }
         require(request.candidates.all { it.item.kind == request.kind }) { "Candidates of another kind" }
 
         // The algorithms of Random and shuffled are documented, so a seed means the same on every device.
@@ -74,13 +81,13 @@ object SessionPlanner {
         fun having(status: ReviewStatus) = byStatus[status].orEmpty()
 
         val waiting = having(ReviewStatus.TO_FIX) + if (request.correctionsOnly) emptyList() else having(ReviewStatus.DUE)
-        var chosen = firstInQueue(waiting).map { Choice(it) }
+        var chosen = firstInQueue(waiting, request.maxQuestions).map { Choice(it) }
         if (request.kind == ItemKind.EXERCISE) chosen = withOtherSentences(chosen, pool, request.today)
         if (!request.correctionsOnly) {
             // A new sentence may already be in the plan as a substitute.
             val taken = chosen.mapTo(mutableSetOf()) { it.candidate.item }
             val fresh = having(ReviewStatus.NEW).filter { it.item !in taken }
-            chosen = chosen + pickNew(chosen.map { it.candidate.slot }, fresh).map { Choice(it) }
+            chosen = chosen + pickNew(chosen.map { it.candidate.slot }, fresh, request.maxQuestions).map { Choice(it) }
         }
         return arrange(chosen.shuffled(random)).map { (candidate, substituteFor) ->
             PlannedQuestion(candidate.item, candidate.slot, candidate.revision, pronounFor(candidate, random), substituteFor)
@@ -92,12 +99,17 @@ object SessionPlanner {
      * [plan] puts the number of verbs first, so another person counts only if it costs no verb. The one case in which
      * the seed decides is a tie between an impersonal form and another person; the answer is then true.
      */
-    fun willNextRoundBeMixed(candidates: List<PlanCandidate>, today: LocalDate): Boolean {
+    fun willNextRoundBeMixed(
+        candidates: List<PlanCandidate>,
+        today: LocalDate,
+        maxQuestions: Int = MAX_QUESTIONS,
+    ): Boolean {
         val byStatus = candidates.groupBy { ReviewSchedule.status(it.state, today) }
-        val fixed = firstInQueue(byStatus[ReviewStatus.TO_FIX].orEmpty() + byStatus[ReviewStatus.DUE].orEmpty()).map { it.slot }
+        val waiting = byStatus[ReviewStatus.TO_FIX].orEmpty() + byStatus[ReviewStatus.DUE].orEmpty()
+        val fixed = firstInQueue(waiting, maxQuestions).map { it.slot }
         // A sentence that stands in for a failed one has the same target, so it changes neither verbs nor persons.
         val fresh = byStatus[ReviewStatus.NEW].orEmpty().map { it.slot }
-        val free = MAX_QUESTIONS - fixed.size
+        val free = maxQuestions - fixed.size
         if (free == 0 || fresh.isEmpty()) return isMixed(fixed)
 
         val fixedVerbs = fixed.mapTo(mutableSetOf()) { it.verbId }
@@ -122,7 +134,8 @@ object SessionPlanner {
 
     private fun List<FormSlot>.persons(): Set<Person> = mapTo(mutableSetOf()) { it.person } - Person.NONE
 
-    private fun firstInQueue(waiting: List<PlanCandidate>) = waiting.sortedWith(queueOrder).take(MAX_QUESTIONS)
+    private fun firstInQueue(waiting: List<PlanCandidate>, maxQuestions: Int) =
+        waiting.sortedWith(queueOrder).take(maxQuestions)
 
     private data class Choice(val candidate: PlanCandidate, val substituteFor: String? = null)
 
@@ -156,9 +169,12 @@ object SessionPlanner {
      * even as possible. Solved as a flow source → verb → person → sink, because picking cards one by one
      * can waste the only verb that has some person. [fresh] is in seed order, which settles ties.
      */
-    private fun pickNew(fixed: List<FormSlot>, fresh: List<PlanCandidate>): List<PlanCandidate> {
-        val free = MAX_QUESTIONS - fixed.size
+    private fun pickNew(fixed: List<FormSlot>, fresh: List<PlanCandidate>, maxQuestions: Int): List<PlanCandidate> {
+        val free = maxQuestions - fixed.size
         if (free == 0 || fresh.isEmpty()) return emptyList()
+        // More than any possible gain in balance of persons. The sum of squares covers the fixed cards too, so the
+        // number of free places alone would not be enough.
+        val repeatedVerb = maxQuestions * maxQuestions + 1
 
         val groups = fresh.groupBy { it.slot.verbId to it.slot.person }
         val verbs = groups.keys.map { it.first }.distinct()
@@ -172,7 +188,7 @@ object SessionPlanner {
         val fixedVerbs = fixed.mapTo(mutableSetOf()) { it.verbId }
         for ((verb, node) in verbNodes) {
             if (verb !in fixedVerbs) flow.addEdge(source, node, capacity = 1, cost = 0)
-            flow.addEdge(source, node, capacity = free, cost = REPEATED_VERB)
+            flow.addEdge(source, node, capacity = free, cost = repeatedVerb)
         }
         // Forms of the same verb and person differ only by tense, so one edge stands for all of them.
         val groupEdges = groups.map { (key, forms) ->
@@ -190,15 +206,19 @@ object SessionPlanner {
         return groupEdges.flatMap { (forms, edge) -> forms.take(edge.flow) }
     }
 
-    /**
-     * Fewest neighbours with the same person, then fewest with the same verb. Remembers the best result for
-     * every set of remaining cards and previous card; ties go to the card that comes first in [cards].
-     */
+    /** Fewest neighbours with the same person, then fewest with the same verb. Ties go to the card that comes first. */
     private fun arrange(cards: List<Choice>): List<Choice> {
         if (cards.isEmpty()) return cards
-        val size = cards.size
+        val slots = cards.map { it.candidate.slot }
+        val pairCost = slots.map { a -> IntArray(slots.size) { b -> pairCost(a, slots[b]) } }
+        val order = if (cards.size <= EXACT_ORDER) bestOrder(pairCost) else goodOrder(pairCost, slots.map { it.person })
+        return order.map { cards[it] }
+    }
+
+    /** Remembers the best result for every set of remaining cards and previous card. */
+    private fun bestOrder(pairCost: List<IntArray>): List<Int> {
+        val size = pairCost.size
         val all = (1 shl size) - 1
-        val pairCost = List(size) { a -> IntArray(size) { b -> pairCost(cards[a].candidate.slot, cards[b].candidate.slot) } }
         // Indexed by the remaining cards and the previous one. Smaller sets have smaller numbers.
         val best = Array(all + 1) { IntArray(size) }
         fun costAfter(previous: Int?, next: Int, remaining: Int) =
@@ -214,11 +234,53 @@ object SessionPlanner {
             var previous: Int? = null
             while (remaining != 0) {
                 val next = nextOptions(remaining).minBy { costAfter(previous, it, remaining) }
-                add(cards[next])
+                add(next)
                 remaining = remaining and (1 shl next).inv()
                 previous = next
             }
         }
+    }
+
+    /**
+     * For rounds too long for [bestOrder]. Takes the cheapest next card, preferring the person with the most cards left,
+     * because those are the hardest to keep apart later. Then turns round every part of the row that gets cheaper so.
+     */
+    private fun goodOrder(pairCost: List<IntArray>, persons: List<Person>): List<Int> {
+        val left = pairCost.indices.toMutableList()
+        val order = mutableListOf<Int>()
+        while (left.isNotEmpty()) {
+            val waiting = left.groupingBy { persons[it] }.eachCount()
+            val next = left.minWith(
+                compareBy(
+                    { card -> order.lastOrNull()?.let { pairCost[it][card] } ?: 0 },
+                    { card -> if (persons[card] == Person.NONE) 0 else -waiting.getValue(persons[card]) },
+                    { card -> card },
+                ),
+            )
+            left -= next
+            order += next
+        }
+        // Every turn makes the whole row cheaper, so this comes to an end.
+        while (turnOnePart(order, pairCost)) Unit
+        return order
+    }
+
+    /** Only the two joints at the ends of the turned part change, because the cost of a pair has no direction. */
+    private fun turnOnePart(order: MutableList<Int>, pairCost: List<IntArray>): Boolean {
+        fun joint(before: Int?, after: Int?) = if (before == null || after == null) 0 else pairCost[before][after]
+        for (start in order.indices) {
+            for (end in start + 1..order.lastIndex) {
+                val before = order.getOrNull(start - 1)
+                val after = order.getOrNull(end + 1)
+                val now = joint(before, order[start]) + joint(order[end], after)
+                val turned = joint(before, order[end]) + joint(order[start], after)
+                if (turned < now) {
+                    order.subList(start, end + 1).reverse()
+                    return true
+                }
+            }
+        }
+        return false
     }
 
     private fun pairCost(a: FormSlot, b: FormSlot): Int {

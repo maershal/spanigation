@@ -15,7 +15,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  * 1. Raise [VERSION] and build; Room writes `schemas/…/<version>.json`. Commit it, never edit an old one.
  * 2. Add an [AutoMigration], or a [Migration] to [MIGRATIONS] when Room cannot write it, and a test that starts
  *    from real rows of the previous version.
- * 3. Never allow a destructive fallback. Without a migration the app must refuse to open the file.
+ * 3. The index of valid grades is partial, see [createIndexOfValidGrades]. Room does not know about it: the schema files
+ *    show a full one, and a migration that rebuilds the table `attempts` has to create the partial one again.
+ * 4. Never allow a destructive fallback. Without a migration the app must refuse to open the file.
  */
 @Database(
     version = SpanigationDatabase.VERSION,
@@ -63,15 +65,39 @@ abstract class SpanigationDatabase : RoomDatabase() {
     abstract fun learningDao(): LearningDao
 
     companion object {
-        const val VERSION = 3
+        const val VERSION = 4
         const val FILE_NAME = "spanigation.db"
 
-        val MIGRATIONS: Array<Migration> = emptyArray()
+        /** A voided grade no longer takes the place of a new one. No row changes. */
+        private val ONE_VALID_GRADE = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) = createIndexOfValidGrades(db)
+        }
+
+        val MIGRATIONS: Array<Migration> = arrayOf(ONE_VALID_GRADE)
 
         fun open(context: Context, fileName: String = FILE_NAME): SpanigationDatabase =
             Room.databaseBuilder(context, SpanigationDatabase::class.java, fileName)
                 .addMigrations(*MIGRATIONS)
+                .addCallback(
+                    object : Callback() {
+                        override fun onCreate(db: SupportSQLiteDatabase) = createIndexOfValidGrades(db)
+                    },
+                )
                 .build()
+
+        /**
+         * Replaces the full index made by Room. Room compares only the name, the columns and the uniqueness of an index,
+         * so it accepts this one.
+         */
+        private fun createIndexOfValidGrades(db: SupportSQLiteDatabase) {
+            db.execSQL("DROP INDEX IF EXISTS `index_attempts_sessionId_position`")
+            db.execSQL(
+                """
+                CREATE UNIQUE INDEX `index_attempts_sessionId_position` ON `attempts` (`sessionId`, `position`)
+                WHERE `voidedAt` IS NULL
+                """,
+            )
+        }
     }
 }
 

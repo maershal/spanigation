@@ -13,6 +13,7 @@ import io.github.maershal.spanigation.domain.learning.Mistake
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.RefusalReason
 import io.github.maershal.spanigation.domain.learning.ReviewState
+import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
@@ -200,11 +201,121 @@ class ReviewRepositoryTest {
         assertFalse(reviews.voidAttempt(99))
 
         assertEquals(3, db.long("SELECT COUNT(*) FROM attempts WHERE voidedAt IS NOT NULL"))
-        val repeated = reviews.grade(last, knewIt) as GradingResult.AlreadyRecorded
-        assertTrue("A voided question cannot be graded again", repeated.attempt.isVoided)
+        assertEquals(
+            "Voiding alone does not reopen the question",
+            GradingResult.Refused(RefusalReason.NOT_CURRENT), reviews.grade(last, knewIt),
+        )
 
         reviews.grade(question(), knewIt)
         assertEquals("Numbers are never reused", state(1, "2027-03-29", 4), reviews.state(form))
+    }
+
+    // Taking a grade back
+
+    /** Everything except the history is as it was before the grade: the schedule, the question and the position. */
+    @Test
+    fun undoingASelfAssessmentReturnsToTheRevealedCard() = runBlocking {
+        reviews.grade(question(), knewIt)
+        now = Instant.parse("2027-03-27T11:00:00Z")
+        val question = question()
+        addOccurrence(question.sessionId, position = 1, itemId = "ir.pret.1sg", phase = "QUESTION")
+        val before = db.dump()
+        reviews.grade(question, forgot)
+        assertEquals(state(0, "2027-03-27", 2), reviews.state(form))
+
+        assertTrue(reviews.undoLast(question))
+        db.reopen()
+        // The counter of rows does not go back, because the number of an attempt is never used again.
+        val history = setOf("attempts", "sqlite_sequence")
+        assertEquals(before - history, db.dump() - history)
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE voidedAt IS NOT NULL"))
+        assertFalse("Only once", reviews.undoLast(question))
+
+        val again = reviews.grade(question, knewIt) as GradingResult.Recorded
+        assertEquals("As if the mistake had never happened", state(2, "2027-03-30", 3), again.state)
+        assertEquals(1, currentPosition(question))
+        assertEquals(GradingResult.AlreadyRecorded(again.attempt, again.state), reviews.grade(question, forgot))
+        val replayed = db.dump()
+        reviews.rebuildStates()
+        assertEquals(replayed, db.dump())
+    }
+
+    @Test
+    fun undoingATypedAnswerReturnsToTheFieldWithItsText() = runBlocking {
+        val question = question(typed = true, helped = true)
+        val states = db.dump().getValue("review_states")
+        reviews.grade(question, Answer.Typed("fuy"))
+        assertEquals(state(0, "2027-03-26", 1), reviews.state(form))
+
+        assertTrue(reviews.undoLast(question))
+        db.reopen()
+        assertNull("The item is new again", reviews.state(form))
+        assertEquals(states, db.dump().getValue("review_states"))
+        assertEquals(0, currentPosition(question))
+        assertEquals(1, db.long("SELECT COUNT(*) FROM session_occurrences WHERE phase = 'QUESTION' AND draftText = 'fuy' AND helped"))
+
+        val again = reviews.grade(question, Answer.Typed("fui")) as GradingResult.Recorded
+        assertEquals(Grade.Hit, again.attempt.grade)
+        assertTrue("Help is never taken back", again.attempt.helped)
+    }
+
+    @Test
+    fun onlyTheLastGradeOfAnOpenRoundCanBeUndone() = runBlocking {
+        suspend fun refused(question: OccurrenceKey) {
+            val before = db.dump()
+            assertFalse(reviews.undoLast(question))
+            assertEquals(before, db.dump())
+        }
+        val first = question()
+        refused(first)
+        addOccurrence(first.sessionId, position = 1, itemId = "ir.pret.1sg", phase = "REVEALED")
+        val second = first.copy(position = 1)
+        reviews.grade(first, knewIt)
+        reviews.grade(second, knewIt)
+        refused(first)
+        refused(first.copy(position = 7))
+        refused(OccurrenceKey("none", 0))
+        assertTrue("From the summary", reviews.undoLast(second))
+        assertTrue("One after another", reviews.undoLast(first))
+        assertEquals(0, currentPosition(first))
+        reviews.grade(first, knewIt)
+        closeSessions()
+        refused(first)
+
+        val typed = question(typed = true)
+        reviews.grade(typed, Answer.Typed("fui"))
+        db.execute("UPDATE session_occurrences SET phase = 'DONE' WHERE sessionId = '${typed.sessionId}'")
+        db.execute("UPDATE sessions SET currentPosition = 1 WHERE id = '${typed.sessionId}'")
+        refused(typed)
+    }
+
+    @Test
+    fun failedUndoLeavesTheGrade() {
+        val question = question()
+        runBlocking { reviews.grade(question, knewIt) }
+        db.execute("CREATE TRIGGER fail_undo BEFORE UPDATE ON sessions BEGIN SELECT RAISE(ABORT, 'test'); END")
+        val before = db.dump()
+        assertThrows(SQLiteException::class.java) { runBlocking { reviews.undoLast(question) } }
+        assertEquals(before, db.dump())
+        db.execute("DROP TRIGGER fail_undo")
+        assertTrue(runBlocking { reviews.undoLast(question) })
+    }
+
+    @Test
+    fun accentPolicyDecidesWhetherAnythingIsStored() = runBlocking {
+        val question = question(typed = true)
+        val before = db.dump()
+        assertEquals(GradingResult.AccentRetry, reviews.grade(question, Answer.Typed("fuí"), AccentPolicy.RETRY_ONCE))
+        assertEquals("Nothing at all is stored", before, db.dump())
+        val strict = reviews.grade(question, Answer.Typed("fuí"), AccentPolicy.STRICT) as GradingResult.Recorded
+        assertEquals(Grade.Miss(Mistake.ACCENT), strict.attempt.grade)
+        assertEquals(2, db.long("SELECT gradingVersion FROM attempts"))
+
+        val lenient = reviews.grade(question(typed = true), Answer.Typed("fuí"), AccentPolicy.LENIENT) as GradingResult.Recorded
+        assertEquals(Grade.Hit, lenient.attempt.grade)
+        val otherForm = question(typed = true)
+        val other = reviews.grade(otherForm, Answer.Typed("fuese"), AccentPolicy.LENIENT) as GradingResult.Recorded
+        assertEquals(Grade.Miss(Mistake.OTHER_FORM), other.attempt.grade)
     }
 
     @Test

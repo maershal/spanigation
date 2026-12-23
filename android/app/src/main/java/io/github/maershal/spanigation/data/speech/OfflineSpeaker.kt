@@ -17,6 +17,9 @@ interface SpeechEngine {
     fun voices(): List<EngineVoice>
 
     /** False when the engine has refused. */
+    fun setRate(rate: Float): Boolean
+
+    /** False when the engine has refused. */
     fun speak(text: String, id: String): Boolean
     fun stop()
     fun shutdown()
@@ -55,6 +58,7 @@ class OfflineSpeaker(
     private var session: Session? = null
     private var spoken: Utterance? = null
     private var utterances = 0
+    private var rate = 1f
 
     override fun prepare() {
         // The voice may have been removed in the meantime, so it has to be confirmed again.
@@ -64,6 +68,17 @@ class OfflineSpeaker(
             current == null -> open()
             current.isConnected -> current.findVoice(isNew = false)
         }
+    }
+
+    override fun setRate(rate: Float) {
+        this.rate = rate
+        // Before the voice has been confirmed the engine may not be ready yet. It gets the rate together with the voice.
+        if (available.value) applyRate()
+    }
+
+    /** A voice that cannot change its speed is still worth listening to. */
+    private fun applyRate() {
+        attempt { session?.engine?.setRate(rate) }
     }
 
     override fun toggle(text: String) {
@@ -117,6 +132,7 @@ class OfflineSpeaker(
                 val isFound = withContext(background) { attempt { selectVoice() } }
                 if (session !== this@Session) return@launch
                 if (isFound) {
+                    applyRate()
                     available.value = true
                 } else {
                     // An engine that has died never answers again, and the user may choose another one.
