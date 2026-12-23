@@ -81,6 +81,10 @@
 - Starsza instalacja widzi w „Importuj paczkę” zatwierdzone paczki z aplikacji, których jej brakuje. Każda przechodzi przez podgląd, zgodę i możliwość cofnięcia.
 - „Dzisiaj”, „Zmień zestaw”, książka i tabele czasów wykonują mniej pracy przy dużej bibliotece.
 - Runda z nieczytelnym zapisem filtra otwiera się i można ją dokończyć.
+- „Wybieram”: odpowiedź z najwyżej czterech opcji. Po wyborze ikony i kolory pokazują, która była poprawna.
+- „Ze słuchu”: karta czyta bezokolicznik zamiast go pokazywać. Bez głosu es-ES działającego offline zmienia się w kartę w myślach i mówi o tym.
+- Skróty klawiaturowe w ćwiczeniach: spacja lub Enter (odkryj, dalej), 1 i 2 lub strzałki (ocena), 1–4 (opcje), R (posłuchaj), U (cofnij ocenę), B (książka).
+- Podsumowanie rundy osobno liczy odpowiedzi wybrane z opcji i karty ze słuchu.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

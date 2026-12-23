@@ -157,6 +157,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Specyfikacja, wiersz 476, zabrania zaliczać uproszczone porównanie. „Uznaj odpowiedź” robi to na życzenie z P02; doprecyzować razem ze zmianami powyżej.
 - [ ] Przenieść opcje ćwiczeń także do ekranu Ustawień (P08).
 
+## Po nowych sposobach odpowiadania (P03)
+- [ ] Właściciel: wypróbować na telefonie „Wybieram” i „Ze słuchu” z prawdziwym głosem es-ES.
+- [ ] Zgoda na zmiany `docs/01-Wymagania.md`: G01a (pięć grup wyników zamiast trzech: samoocena, ze słuchu, wpisane, wybór z opcji, quizy), wiersz 278 (te same wiersze w podsumowaniu), wiersz 203 (przełącznik z czterema sposobami, a „Ze słuchu” tylko z głosem es-ES) i „Nic nie odzywa się samo” (wyjątek dla kart ze słuchu).
+- [ ] Sprawdzić skróty na prawdziwej klawiaturze: tablet lub Chromebook.
+- [ ] Na telefonie z TalkBackiem: karta ze słuchu (głos aplikacji może nałożyć się na czytnik), oznaczenia opcji i menu sposobów przy dużym tekście.
+
 ## Po rozkładzie form i kolejności listy
 - [ ] Właściciel: obejrzeć na telefonie nowy rozkład form i listę według częstości.
 - [ ] Zgoda na zmianę `docs/01-Wymagania.md`, wiersz 233. Propozycja: „Litery, które odbiegają od wzoru regularnego, są w tabeli bursztynowe i pogrubione: zamienione, dodane w temacie (*tengo*) i nietypowe końcówki”. Dziś mowa tylko o literach z bloku zamiany.
