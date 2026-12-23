@@ -189,6 +189,11 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Przed etapem 14
 - [ ] Zmierzyć planowanie na telefonie przy 2000 haseł; w razie potrzeby grupować kandydatów już w zapytaniu.
 
+## Po ikonie i ekranie ładowania
+- [ ] Na telefonie: ikona na ekranie głównym, ekran ładowania i ikona jednobarwna („Ikony z motywem” w ustawieniach tapety).
+- [ ] Ekran ładowania na Androidzie 8–11 ma osobny układ (`splash_window.xml`), którego nie sprawdzono. Razem z próbą na API 26.
+- [ ] Obraz ma 512 px. Do sklepu lub większego ekranu ładowania przydałby się oryginał co najmniej 1024 px.
+
 ## Pozostało po odbiorze M1
 - [x] Telefon właściciela: Pixel 8 Pro.
 - [ ] Wersja Androida na tym telefonie. Decyzja właściciela: czy podnieść `minSdk` i zrezygnować z próby na Androidzie 8.0.

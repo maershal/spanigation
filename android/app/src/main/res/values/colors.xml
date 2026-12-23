@@ -2,4 +2,6 @@
 <resources>
     <!-- Window colour shown before Compose draws. Keep in sync with Palette.background. -->
     <color name="window_background">#F2F5F4</color>
+    <!-- The red of the icon picture, seen only if a launcher moves its layers apart. -->
+    <color name="launcher_background">#CD090B</color>
 </resources>

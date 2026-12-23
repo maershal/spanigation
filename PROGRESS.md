@@ -3,6 +3,7 @@
 Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza w wersji 3 pamięta wyłączenia z ćwiczeń, a nowe rundy je pomijają (11a); przełączników na ekranie jeszcze nie ma. „Zmień zestaw” wybiera czasy, osoby i częstość czasowników; czeka na odbiór właściciela.
 
 ## Co działa
+- Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
 - Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 400 haseł, 13 576 form, 13 503 objaśnienia, 6 notek i 8 zdań. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, zostaje bez zmian.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby i miejsca w rankingu. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
@@ -135,6 +136,20 @@ Pierwsza wersja „Zmień zestaw”, 2026-12-23 ([decyzje](DECISIONS.md) 137–1
 Telefon właściciela, 2026-12-23: na jego polecenie aplikacja zaktualizowana do tej wersji i uruchomiona. Wszystkie tabele bazy i ustawienia są takie same jak przed aktualizacją, `integrity_check` bez błędów.
 
 Niewykonane: „Zmień zestaw” i runda z nowym zestawem na telefonie, ekran poziomo i TalkBack na nowym ekranie.
+
+## Sprawdzone przy ikonie i ekranie ładowania
+
+2026-12-23 ([decyzja](DECISIONS.md) 146). Baza, `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne i lint | 205 testów i lint bez błędów |
+| Testy na emulatorze, jeden pełny przebieg | 252: 251 przeszło, 1 pominięty (głos es-ES). Pierwsza wersja zawieszała testy ekranów, bo pierwsza klatka czekała na Compose, a Compose na klatkę. Teraz motyw jest odczytany, zanim Compose ruszy |
+| Ekran ładowania, jasny i ciemny motyw systemu | Obejrzany na zrzutach: cały obraz z zaokrąglonymi rogami na tle aplikacji, potem od razu „Dzisiaj”. Zrzuty są sprzed poprawki zawieszania; po niej obraz i motywy są te same, ale zrzuty trafiły już na „Dzisiaj” |
+| Ikona w kole, w informacjach o aplikacji | Obejrzana na zrzucie: twarz, pięść i łokieć mieszczą się w kole |
+| Zimny start w wersji próbnej | 1,9–3,0 s w trzech próbach; wcześniej 3–5 s |
+
+Niewykonane: telefon, Android 8–11 (osobny układ ekranu ładowania, brak obrazu emulatora) i jednobarwna ikona w motywie systemowym.
 
 ## Sprawdzone przy wbudowanej bibliotece
 
