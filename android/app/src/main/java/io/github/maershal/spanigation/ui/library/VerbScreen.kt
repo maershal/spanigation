@@ -66,6 +66,7 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.VerbExample
+import io.github.maershal.spanigation.domain.library.VerbPractice
 import io.github.maershal.spanigation.ui.BackButton
 import io.github.maershal.spanigation.ui.FoldArrow
 import io.github.maershal.spanigation.ui.InfoCard
@@ -79,6 +80,7 @@ import io.github.maershal.spanigation.ui.practice.BookRows
 import io.github.maershal.spanigation.ui.practice.Example
 import io.github.maershal.spanigation.ui.practice.Note
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
+import io.github.maershal.spanigation.ui.practice.SwitchRow
 import io.github.maershal.spanigation.ui.practice.VerbHeader
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
 import io.github.maershal.spanigation.ui.slotLabel
@@ -122,7 +124,7 @@ fun VerbScreen(
     ReturnToTopOnChange(state.place.tab.name, listState)
     val isEnlarged = LocalDensity.current.fontScale > STACKING_SCALE
     val top = @Composable {
-        Top(content, listen, backLabel, onBack, takesFocus = !isStarted, onFocused = { isStarted = true })
+        Top(content, listen, actions::setFavorite, backLabel, onBack, takesFocus = !isStarted, onFocused = { isStarted = true })
     }
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
@@ -145,6 +147,9 @@ fun VerbScreen(
                     // Empty rather than absent, so that a saved position means the same after a rotation.
                     item(key = "verb") { if (!isTopFixed) top() }
                     item(key = "tabs") { if (!isTopFixed) tabs() }
+                    item(key = "practice") {
+                        PracticeSwitch(content.practice, state.saveFailed, actions::setVerbInPractice, actions::switchEverythingOn)
+                    }
                     items(coverage, key = { it.tense.code }) { tense ->
                         TenseCard(
                             coverage = tense,
@@ -179,6 +184,7 @@ fun VerbScreen(
 private fun Top(
     content: VerbContent.Ready,
     listen: ((String) -> Unit)?,
+    onFavorite: (Boolean) -> Unit,
     @StringRes backLabel: Int,
     onBack: () -> Unit,
     takesFocus: Boolean,
@@ -186,7 +192,10 @@ private fun Top(
 ) {
     val focus = remember { FocusRequester() }
     Box(Modifier.padding(top = 8.dp)) {
-        VerbHeader(content.entry.verb, backLabel, onBack, listen, Modifier.focusRequester(focus).focusable())
+        VerbHeader(
+            content.entry.verb, backLabel, onBack, listen, content.isFavorite, onFavorite,
+            Modifier.focusRequester(focus).focusable(),
+        )
     }
     if (takesFocus) {
         LaunchedEffect(Unit) {
@@ -195,6 +204,36 @@ private fun Top(
         }
     }
 }
+
+/** A verb without forms has nothing to practise, so nothing to switch either. The failure may be about any switch. */
+@Composable
+private fun PracticeSwitch(practice: VerbPractice, saveFailed: Boolean, onChange: (Boolean) -> Unit, onSwitchOn: () -> Unit) {
+    Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (practice.forms > 0) {
+            SwitchRow(
+                label = AnnotatedString(stringResource(R.string.switch_count, practice.practised, practice.forms)),
+                isOn = practice.isOn,
+                onChange = onChange,
+            )
+            if (!practice.isOn) Quiet(stringResource(R.string.switch_verb_off))
+            if (!practice.isWhole) {
+                Quiet(stringResource(R.string.switch_next_round))
+                SideButton(stringResource(R.string.switch_on_forms), onSwitchOn)
+            }
+        }
+        if (saveFailed) {
+            Text(
+                text = stringResource(R.string.today_save_failed),
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+    }
+}
+
+@Composable
+private fun Quiet(text: String) =
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
 /** Names next to each other would break inside a word when the widest one, in bold, is wider than its tab. */
 @Composable
@@ -274,7 +313,10 @@ private fun TenseCard(
                 if (page == null) {
                     Text(stringResource(R.string.tenses_loading))
                 } else {
-                    BookRows(page, place.openForms, actions::setUnfolded, listen, namesTense = true)
+                    BookRows(
+                        page, place.openForms, actions::setUnfolded, listen,
+                        namesTense = true, exclusions = content.marks.exclusions, onPractice = actions::setFormInPractice,
+                    )
                 }
             }
         }

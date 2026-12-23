@@ -24,6 +24,8 @@ import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.library.HintPermission
 import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.library.PracticeTarget
+import io.github.maershal.spanigation.domain.library.verbMarks
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
@@ -90,6 +92,10 @@ class QuizPlayViewModel(
         execute {}
         viewModelScope.launch {
             speaker.isAvailable.collect { isAvailable -> mutableState.update { it.copy(canListen = isAvailable) } }
+        }
+        viewModelScope.launch {
+            // Also after a visit to the table of tenses, which has the same switches.
+            library.changes.map { library.verbMarks() }.catch { }.collect { marks -> mutableState.update { it.copy(marks = marks) } }
         }
         viewModelScope.launch {
             drafts.unsaved.collect { unsaved ->
@@ -162,6 +168,11 @@ class QuizPlayViewModel(
         command { sessions.setUnfolded(question, formId, isUnfolded) }
 
     override fun closeBook(question: OccurrenceKey) = command { sessions.closeBook(question) }
+
+    override fun setFormInPractice(formId: String, isIn: Boolean) =
+        command { library.setInPractice(PracticeTarget.FORM, formId, isIn) }
+
+    override fun setFavorite(verbId: String, isFavorite: Boolean) = command { library.setFavorite(verbId, isFavorite) }
 
     override fun setPermission(question: OccurrenceKey, permission: HintPermission) {
         val exerciseId = round?.current?.takeIf { it.key == question }?.item?.id ?: return

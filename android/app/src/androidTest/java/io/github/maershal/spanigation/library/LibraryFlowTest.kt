@@ -35,6 +35,8 @@ import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.library.ApprovalResult
+import io.github.maershal.spanigation.domain.library.PracticeExclusions
+import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.library.LibraryScreen
@@ -183,7 +185,8 @@ class LibraryFlowTest {
         waitFor("6 haseł")
         scrollTo(hasText("Częstość użycia"))
         compose.onNodeWithText("Częstość użycia").performClick()
-        waitFor("Miejsca 1–100")
+        // The choices above the list may take the whole screen.
+        compose.waitUntil(TIMEOUT) { runCatching { scrollTo(hasText("Miejsca 1–100")) }.isSuccess }
         scrollTo(hasText("tener"))
         compose.onNodeWithText("tener").assertIsDisplayed()
     }
@@ -264,6 +267,63 @@ class LibraryFlowTest {
         }
         waitFor("volver")
         compose.onNodeWithText("1 hasło").assertIsDisplayed()
+    }
+
+    @Test
+    fun switchedOffVerbsHaveTheirOwnListAndComeBackTogether() {
+        runBlocking { db.loadStarterDeck() }
+        open()
+        waitFor("12 haseł")
+        compose.onNodeWithText("Wszystkie").assertIsSelected().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithText("Wyłączone").performClick()
+        waitFor("Nic nie jest wyłączone z ćwiczeń.")
+        compose.onNodeWithText("Włącz wszystko").assertDoesNotExist()
+        runBlocking {
+            db.repository.setInPractice(PracticeTarget.VERB, "hacer", false)
+            db.repository.setInPractice(PracticeTarget.FORM, "tener.pret.1sg", false)
+        }
+        waitFor("1 hasło")
+        compose.onNode(hasText("hacer") and hasText("Wyłączone z ćwiczeń")).assertExists()
+        restart()
+        waitFor("1 hasło")
+        compose.onNodeWithText("Wyłączone").assertIsSelected()
+
+        compose.onNodeWithText("W ćwiczeniach").performClick()
+        waitFor("11 haseł")
+        scrollTo(hasText("tener"))
+        compose.onNode(hasText("tener") and hasText("W ćwiczeniach: 5 z 6")).assertIsDisplayed()
+        scrollTo(hasText("Wszystkie"))
+        compose.onNodeWithText("Wszystkie").performClick()
+        waitFor("12 haseł")
+
+        compose.onNodeWithText("Wyłączone").performClick()
+        waitFor("Formy wyłączone osobno: 1")
+        compose.onNodeWithText("Włącz wszystko").performClick()
+        waitFor("Włączyć wszystko?")
+        compose.onNodeWithText("Anuluj").performClick()
+        assertEquals("Nothing before the answer", setOf("hacer"), runBlocking { db.repository.practiceExclusions() }.verbIds)
+        compose.onNodeWithText("Włącz wszystko").performClick()
+        waitFor("Włączyć wszystko?")
+        compose.onNodeWithText("Włącz").performClick()
+        waitFor("Nic nie jest wyłączone z ćwiczeń.")
+        assertEquals(PracticeExclusions(), runBlocking { db.repository.practiceExclusions() })
+    }
+
+    @Test
+    fun favouritesHaveTheirOwnList() {
+        runBlocking { db.loadStarterDeck() }
+        open()
+        waitFor("12 haseł")
+        compose.onNodeWithText("Ulubione").performClick()
+        waitFor("Nie masz jeszcze ulubionych.")
+        runBlocking { db.repository.setFavorite("vivir", true) }
+        waitFor("1 hasło")
+        compose.onNode(hasText("vivir") and hasContentDescription("Ulubiony")).assertIsDisplayed()
+        type("salir")
+        waitFor("W tej grupie nic nie pasuje do „salir”.")
+        compose.onNodeWithText("Wszystkie").performClick()
+        waitFor("1 hasło")
+        compose.onNode(hasText("salir") and hasText("wychodzić")).assertIsDisplayed()
     }
 
     @Test

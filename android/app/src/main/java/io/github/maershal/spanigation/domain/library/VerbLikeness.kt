@@ -3,9 +3,11 @@ package io.github.maershal.spanigation.domain.library
 import io.github.maershal.spanigation.domain.content.searchKey
 import kotlin.math.abs
 
-/** *ar*, *er* or *ir*, also for *oír* and *levantarse*; null for an entry that is not an infinitive. */
+val INFINITIVE_ENDINGS = listOf("ar", "er", "ir")
+
+/** One of [INFINITIVE_ENDINGS], also for *oír* and *levantarse*; null for an entry that is not an infinitive. */
 fun infinitiveEnding(lemma: String): String? =
-    searchKey(lemma).removeSuffix("se").takeLast(2).takeIf { it in setOf("ar", "er", "ir") }
+    searchKey(lemma).removeSuffix("se").takeLast(2).takeIf { it in INFINITIVE_ENDINGS }
 
 /** What decides whether the form [formId] of one verb could be taken for a form of another one. */
 data class VerbLikeness(val formId: String, val lemma: String, val rank: Int?) {

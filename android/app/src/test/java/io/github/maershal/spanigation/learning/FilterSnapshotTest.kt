@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.learning
 
 import io.github.maershal.spanigation.data.learning.FilterSnapshot
+import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.library.FormFilter
 import org.junit.Assert.assertEquals
@@ -24,10 +25,19 @@ class FilterSnapshotTest {
     }
 
     @Test
+    fun endingsAndFavouritesAreKeptAndMayBeAbsent() {
+        val filter = SessionFilter(FormFilter(endings = setOf("ar", "ir"), favoritesOnly = true))
+        assertEquals(filter, FilterSnapshot.decodeOrNull(FilterSnapshot.encode(filter)))
+        val old = """{"persons":["2sg"],"maxRank":50}"""
+        assertEquals(SessionFilter(FormFilter(persons = setOf(Person.SECOND_SINGULAR), maxRank = 50)), FilterSnapshot.decodeOrNull(old))
+    }
+
+    @Test
     fun unreadableFiltersAreNull() {
         assertEquals(SessionFilter(), FilterSnapshot.decodeOrNull("{}"))
         val unreadable = listOf(
             "", "{", "[]", """{"categories":["ind.none"]}""", """{"levels":["Z9"]}""", """{"persons":["7sg"]}""", """{"unknown":1}""",
+            """{"endings":["or"]}""",
         )
         for (text in unreadable) assertNull(text, FilterSnapshot.decodeOrNull(text))
     }

@@ -34,6 +34,7 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.PracticeChoices
+import io.github.maershal.spanigation.domain.library.PracticeSetDraft
 import io.github.maershal.spanigation.ui.practiceset.PracticeSetScreen
 import io.github.maershal.spanigation.ui.practiceset.PracticeSetViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
@@ -91,7 +92,8 @@ class PracticeSetFlowTest {
             VerbCategory.PRESENT, VerbCategory.PRETERITE, VerbCategory.IMPERFECT,
             VerbCategory.SUBJUNCTIVE_IMPERFECT, VerbCategory.GERUND,
         )
-        assertEquals(PracticeChoices(tenses, lastRank = 20, unrankedVerbs = 2), db.repository.practiceChoices())
+        val all = PracticeChoices(tenses, lastRank = 20, unrankedVerbs = 2, hasUnknownRegularity = true)
+        assertEquals(all, db.repository.practiceChoices())
         db.execute("UPDATE verbs SET active = 0 WHERE id IN ('ir', 'oir')")
         val left = listOf(VerbCategory.PRESENT, VerbCategory.PRETERITE, VerbCategory.SUBJUNCTIVE_IMPERFECT)
         assertEquals(PracticeChoices(left, lastRank = 1, unrankedVerbs = 1), db.repository.practiceChoices())
@@ -119,6 +121,66 @@ class PracticeSetFlowTest {
         compose.waitUntil(TIMEOUT) { closed == 1 }
         val tenses = setOf(VerbCategory.PRESENT, VerbCategory.SUBJUNCTIVE_IMPERFECT, VerbCategory.GERUND)
         assertEquals(FormFilter(categories = tenses, persons = setOf(Person.SECOND_PLURAL)), stored)
+    }
+
+    /** MIXED_PACK: *ser* is irregular, *levantarse* regular and pronominal, and nothing is known about *ir* and *oír*. */
+    @Test
+    fun kindsOfVerbsNarrowTheSet() {
+        open()
+        waitFor("W zestawie: 6 kart · 4 czasowniki")
+        row("Bez danych").assertIsOn().performClick().assertIsOff()
+        waitFor("W zestawie: 3 karty · 2 czasowniki")
+        row("Regularne").performClick()
+        waitFor("W zestawie: 2 karty · 1 czasownik")
+        row("Nieregularne").performClick()
+        waitFor("Wybierz co najmniej jedną grupę w części „Regularność”.")
+        compose.onNodeWithText("Zastosuj").assertDoesNotExist()
+        row("Wyczyść ograniczenia").performClick()
+        waitFor("W zestawie: 6 kart · 4 czasowniki")
+
+        row("Tylko zwrotne (-se)").performClick().assertIsSelected()
+        waitFor("W zestawie: 1 karta · 1 czasownik")
+        row("Bez zwrotnych").performClick()
+        waitFor("W zestawie: 5 kart · 3 czasowniki")
+        row("-er").performClick()
+        waitFor("W zestawie: 3 karty · 2 czasowniki")
+        compose.onNodeWithText("Zastosuj").performClick()
+        compose.waitUntil(TIMEOUT) { closed == 1 }
+        assertEquals(
+            FormFilter(pronominal = FormFilter.NON_PRONOMINAL_OR_UNKNOWN, endings = setOf("ar", "ir")), stored,
+        )
+    }
+
+    @Test
+    fun favouritesAloneCanBePractised() {
+        runBlocking { db.repository.setFavorite("oir", true) }
+        open()
+        waitFor("W zestawie: 6 kart")
+        row("Tylko ulubione (1)").assertIsOff().performClick().assertIsOn()
+        waitFor("W zestawie: 1 karta · 1 czasownik")
+        compose.onNodeWithText("Zastosuj").performClick()
+        compose.waitUntil(TIMEOUT) { closed == 1 }
+        assertEquals(FormFilter(favoritesOnly = true), stored)
+    }
+
+    @Test
+    fun pronounsAndVosotrosCanBeLeftOut() {
+        open()
+        waitFor("W zestawie: 6 kart")
+        row("Pomiń vosotros/as").assertIsOff().performClick().assertIsOn()
+        row("vosotros/as").assertIsOff()
+        row("Pomiń vosotros/as").performClick().assertIsOff()
+        compose.onNodeWithText("ustedes").assertDoesNotExist()
+        row("Wybierz pojedyncze zaimki").performClick()
+        for (pronoun in listOf("ellos", "ellas")) row(pronoun).assertIsOn().performClick().assertIsOff()
+        row("ellos / ellas / ustedes").assert(
+            SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState, ToggleableState.Indeterminate),
+        )
+        waitFor("W zestawie: 6 kart")
+        compose.onNodeWithText("Zastosuj").performClick()
+        compose.waitUntil(TIMEOUT) { closed == 1 }
+        assertEquals(PracticeSetDraft.ALL_PERSONS.flatMap { it.pronouns }.toSet() - "ellos" - "ellas", stored.pronouns)
+        assertEquals("Forms without a person stay", Person.entries.toSet(), stored.persons)
     }
 
     @Test
@@ -157,7 +219,7 @@ class PracticeSetFlowTest {
     fun narrowScreenWithLargeTextReachesEverything() {
         open(FormFilter(maxRank = 50), isNarrow = true)
         waitFor("W zestawie: 4 karty")
-        for (text in listOf("Presente", "ellos / ellas / ustedes", "Miejsca 1–50 w rankingu", "Wyczyść ograniczenia")) {
+        for (text in listOf("Presente", "ellos / ellas / ustedes", "Miejsca 1–50 w rankingu", "Pomiń vosotros/as", "Tylko zwrotne (-se)", "Tylko ulubione (0)", "Wyczyść ograniczenia")) {
             row(text).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         }
         compose.onNodeWithText("Zastosuj").assertIsDisplayed()

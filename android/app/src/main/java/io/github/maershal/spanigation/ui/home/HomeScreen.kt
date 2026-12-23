@@ -20,14 +20,17 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.INFINITIVE_ENDINGS
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.pronounsIn
@@ -52,6 +55,8 @@ class HomeActions(
     val onImport: () -> Unit = {},
     val onUndo: () -> Unit = {},
     val onChangeSet: () -> Unit = {},
+    /** Opens the library at what is switched off in practice. */
+    val onShowSwitchedOff: () -> Unit = {},
 )
 
 /** "Dzisiaj". Links to other sections are added together with those sections. */
@@ -90,11 +95,12 @@ private fun PracticeCard(practice: PracticeInfo.Ready, failed: Boolean, actions:
         // A set may hold nothing at all, and then its own tenses still have to be named.
         val tenses = practice.set.categories.sorted().ifEmpty { overview.categories }
         if (tenses.isNotEmpty()) Text(spanish(tenses.joinToString(", ") { it.nameEs }))
-        SecondaryText(personsOf(practice.set.persons, tenses))
+        SecondaryText(personsOf(practice.set, tenses))
         practice.set.maxRank?.let { rank ->
             val label = if (practice.set.includeUnranked) R.string.set_rank_and_unranked else R.string.set_rank
             SecondaryText(AnnotatedString(stringResource(label, rank)))
         }
+        kindsOf(practice.set)?.let { SecondaryText(it) }
         val open = overview.open
         if (open != null) {
             MainButton(
@@ -105,7 +111,7 @@ private fun PracticeCard(practice: PracticeInfo.Ready, failed: Boolean, actions:
             SecondaryText(stringResource(R.string.today_end_round_hint))
             if (open.filter.forms != practice.set) SecondaryText(stringResource(R.string.today_set_later))
         } else {
-            NewRound(overview, isRestricted = practice.set != FormFilter(), actions.onStart)
+            NewRound(practice, actions)
         }
         SideButton(stringResource(R.string.set_change), actions.onChangeSet)
         if (failed) {
@@ -119,7 +125,8 @@ private fun PracticeCard(practice: PracticeInfo.Ready, failed: Boolean, actions:
 }
 
 @Composable
-private fun NewRound(overview: PracticeOverview, isRestricted: Boolean, onStart: (Boolean) -> Unit) {
+private fun NewRound(practice: PracticeInfo.Ready, actions: HomeActions) {
+    val overview = practice.overview
     val size = overview.nextRoundSize
     val nextDueDay = overview.nextDueDay
     when {
@@ -135,25 +142,65 @@ private fun NewRound(overview: PracticeOverview, isRestricted: Boolean, onStart:
                 } else {
                     stringResource(R.string.today_start_short, size)
                 },
-                onClick = { onStart(false) },
+                onClick = { actions.onStart(false) },
             )
         }
         nextDueDay != null -> Text(stringResource(R.string.today_all_done, polishDay(nextDueDay)))
-        else -> Text(stringResource(if (isRestricted) R.string.set_empty else R.string.today_nothing))
+        practice.isAllSwitchedOff -> {
+            Text(stringResource(R.string.today_all_switched_off))
+            SideButton(stringResource(R.string.today_show_switched_off), actions.onShowSwitchedOff)
+        }
+        else -> Text(stringResource(if (practice.set != FormFilter()) R.string.set_empty else R.string.today_nothing))
     }
     when {
         overview.toFix > 0 -> SideButton(
             text = repeatMistakesText(overview.toFix, overview.roundSize),
-            onClick = { onStart(true) },
+            onClick = { actions.onStart(true) },
         )
         size > 0 || nextDueDay != null -> SecondaryText(stringResource(R.string.no_mistakes))
     }
 }
 
 @Composable
-private fun personsOf(persons: Set<Person>, tenses: List<VerbCategory>): AnnotatedString {
-    if (persons.isEmpty()) return AnnotatedString(stringResource(R.string.set_all_persons))
-    return spanish(persons.sorted().joinToString(", ") { pronounsLabel(pronounsIn(tenses, it)) })
+private fun personsOf(set: FormFilter, tenses: List<VerbCategory>): AnnotatedString {
+    if (set.persons.isEmpty() && set.pronouns.isEmpty()) return AnnotatedString(stringResource(R.string.set_all_persons))
+    val asked = set.persons.ifEmpty { Person.entries.toSet() }.sorted()
+        .map { person -> pronounsIn(tenses, person).filter { set.pronouns.isEmpty() || it in set.pronouns } }
+    return spanish(asked.filter { it.isNotEmpty() }.joinToString(", ") { pronounsLabel(it) })
+}
+
+/** What else narrows the verbs, or null when nothing does. */
+@Composable
+private fun kindsOf(set: FormFilter): AnnotatedString? {
+    val regularity = when (set.regularities) {
+        emptySet<Regularity?>() -> null
+        setOf(Regularity.REGULAR) -> R.string.today_only_regular
+        setOf(Regularity.IRREGULAR) -> R.string.today_only_irregular
+        setOf(null) -> R.string.today_only_unknown
+        setOf(Regularity.REGULAR, null) -> R.string.today_no_irregular
+        setOf(Regularity.IRREGULAR, null) -> R.string.today_no_regular
+        else -> R.string.today_no_unknown
+    }
+    val pronominal = when (set.pronominal) {
+        setOf(true) -> R.string.today_only_pronominal
+        FormFilter.NON_PRONOMINAL_OR_UNKNOWN -> R.string.set_pronominal_none
+        // The app stores no other choice.
+        else -> null
+    }
+    val endings = INFINITIVE_ENDINGS.filter { it in set.endings }.joinToString("/") { "-$it" }
+    val kinds = listOfNotNull(
+        regularity?.let { AnnotatedString(stringResource(it)) },
+        pronominal?.let { AnnotatedString(stringResource(it)) },
+        spanish(endings).takeIf { endings.isNotEmpty() },
+        AnnotatedString(stringResource(R.string.favorites)).takeIf { set.favoritesOnly },
+    )
+    if (kinds.isEmpty()) return null
+    return buildAnnotatedString {
+        kinds.forEachIndexed { index, kind ->
+            if (index > 0) append(" · ")
+            append(kind)
+        }
+    }
 }
 
 @Composable

@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.library
 import io.github.maershal.spanigation.domain.content.answerKey
 import io.github.maershal.spanigation.domain.content.meaningKey
 import io.github.maershal.spanigation.domain.content.searchKey
+import io.github.maershal.spanigation.domain.library.VerbFilter
 import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.VerbSearch
 import io.github.maershal.spanigation.domain.library.VerbSearchEntry
@@ -48,6 +49,26 @@ class VerbSearchTest {
         for (query in listOf("", "  \u00A0\t")) {
             assertEquals(listOf("aprender", "oír", "salir", "vivir"), VerbSearch.find(verbs, query))
         }
+    }
+
+    @Test
+    fun filtersFollowWhatCanBePractised() {
+        fun entry(id: String, isOn: Boolean, formsOn: Int, forms: Int, isFavorite: Boolean = false) =
+            VerbSearchEntry(id, id, id, "x", false, isOn = isOn, formsOn = formsOn, forms = forms, isFavorite = isFavorite)
+        val entries = listOf(
+            entry("empty", isOn = true, formsOn = 0, forms = 0, isFavorite = true),
+            entry("emptyoff", isOn = false, formsOn = 0, forms = 0),
+            entry("formsoff", isOn = true, formsOn = 0, forms = 6),
+            entry("off", isOn = false, formsOn = 6, forms = 6, isFavorite = true),
+            entry("part", isOn = true, formsOn = 1, forms = 6),
+            entry("whole", isOn = true, formsOn = 6, forms = 6),
+        )
+        fun ids(filter: VerbFilter, query: String = "") = VerbSearch.find(entries, query, filter = filter)
+        assertEquals(entries.map { it.id }, ids(VerbFilter.ALL))
+        assertEquals(listOf("part", "whole"), ids(VerbFilter.IN_PRACTICE))
+        assertEquals("No data does not mean off", listOf("formsoff", "off"), ids(VerbFilter.SWITCHED_OFF))
+        assertEquals(listOf("empty", "off"), ids(VerbFilter.FAVORITES))
+        assertEquals(listOf("off"), ids(VerbFilter.FAVORITES, "o"))
     }
 
     @Test

@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.data.library
 
 import androidx.room.withTransaction
 import io.github.maershal.spanigation.data.db.ExerciseWithForms
+import io.github.maershal.spanigation.data.db.FavoriteEntity
 import io.github.maershal.spanigation.data.db.HintPermissionEntity
 import io.github.maershal.spanigation.data.db.PracticeExclusionEntity
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
@@ -40,8 +41,10 @@ import io.github.maershal.spanigation.domain.library.PoolSize
 import io.github.maershal.spanigation.domain.library.PracticeChoices
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
+import io.github.maershal.spanigation.domain.library.SwitchedOff
 import io.github.maershal.spanigation.domain.library.VerbEntry
 import io.github.maershal.spanigation.domain.library.VerbExample
+import io.github.maershal.spanigation.domain.library.VerbFilter
 import io.github.maershal.spanigation.domain.library.VerbLikeness
 import io.github.maershal.spanigation.domain.library.VerbMatch
 import io.github.maershal.spanigation.domain.library.VerbOrder
@@ -64,24 +67,38 @@ class RoomLibraryRepository(
 
     override val changes: Flow<Unit> = database.invalidationTracker.createFlow(
         "verbs", "forms", "answers", "not_applicable", "builds", "build_blocks", "notes", "note_examples",
-        "exercises", "exercise_forms", "hint_permissions", "practice_exclusions",
+        "exercises", "exercise_forms", "hint_permissions", "practice_exclusions", "favorites",
     ).map { }
 
-    override fun search(query: String, page: Page, order: VerbOrder): Flow<VerbSearchPage> =
-        database.invalidationTracker.createFlow("verbs", "forms", "answers")
-            .map { searchNow(query, page, order) }
+    override fun search(query: String, page: Page, order: VerbOrder, filter: VerbFilter): Flow<VerbSearchPage> =
+        database.invalidationTracker.createFlow("verbs", "forms", "answers", "practice_exclusions", "favorites")
+            .map { searchNow(query, page, order, filter) }
             .distinctUntilChanged()
 
     /** Verbs are merged before the page is cut, so a verb found in several ways is on one page only. */
-    private suspend fun searchNow(query: String, page: Page, order: VerbOrder): VerbSearchPage = database.withTransaction {
+    private suspend fun searchNow(
+        query: String,
+        page: Page,
+        order: VerbOrder,
+        filter: VerbFilter,
+    ): VerbSearchPage = database.withTransaction {
         val key = searchKey(query)
         val entries = dao.searchEntries(key, key + RANGE_END)
-        val found = VerbSearch.find(entries, query, order)
+        val found = VerbSearch.find(entries, query, order, filter)
         val ids = found.drop(page.offset).take(page.limit)
         val verbs = ids.chunked(MAX_VARIABLES).flatMap { dao.verbsById(it) }.associateBy { it.id }
         val forms = if (key.isEmpty()) emptyMap() else matchingForms(ids, key)
-        val matches = ids.map { VerbMatch(verbs.getValue(it).toDomain(), forms[it].orEmpty()) }
-        VerbSearchPage(found.size, matches, hasRanks = entries.any { it.rank != null })
+        val marks = entries.associateBy { it.id }
+        val matches = ids.map {
+            val entry = marks.getValue(it)
+            VerbMatch(verbs.getValue(it).toDomain(), forms[it].orEmpty(), entry.practice, entry.isFavorite)
+        }
+        VerbSearchPage(
+            total = found.size,
+            matches = matches,
+            hasRanks = entries.any { it.rank != null },
+            switchedOff = SwitchedOff(verbs = entries.count { !it.isOn }, forms = entries.sumOf { it.forms - it.formsOn }),
+        )
     }
 
     private suspend fun matchingForms(verbIds: List<String>, key: String): Map<String, List<MatchedForm>> =
@@ -197,7 +214,10 @@ class RoomLibraryRepository(
     }
 
     override suspend fun formCandidates(filter: FormFilter): List<FormCandidate> = database.withTransaction {
-        val exclusions = practiceExclusions()
+        formCandidates(filter, practiceExclusions())
+    }
+
+    private suspend fun formCandidates(filter: FormFilter, exclusions: PracticeExclusions): List<FormCandidate> =
         dao.formCandidates(
             anyCategory = filter.categories.isEmpty(),
             categories = filter.categories.map { it.code },
@@ -209,13 +229,17 @@ class RoomLibraryRepository(
             pronominal = filter.pronominal.map { if (it == null) -1 else if (it) 1 else 0 },
             maxRank = filter.maxRank,
             includeUnranked = filter.includeUnranked,
+            anyEnding = filter.endings.isEmpty(),
+            endings = filter.endings.toList(),
+            favoritesOnly = filter.favoritesOnly,
         ).map { FormCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
             .filter { filter.allowedPronouns(it.slot) != null && exclusions.allows(it.slot) }
-    }
 
-    override suspend fun countFormPool(filter: FormFilter): PoolSize {
+    override suspend fun countFormPool(filter: FormFilter, ignoresExclusions: Boolean): PoolSize {
         // Only the registry knows which pronouns a tense uses, so SQL cannot tell what they leave out.
-        if (filter.pronouns.isNotEmpty()) return PoolSize.of(formCandidates(filter))
+        if (filter.pronouns.isNotEmpty()) {
+            return PoolSize.of(if (ignoresExclusions) formCandidates(filter, PracticeExclusions()) else formCandidates(filter))
+        }
         return dao.countFormPool(
             anyCategory = filter.categories.isEmpty(),
             categories = filter.categories.map { it.code },
@@ -227,6 +251,10 @@ class RoomLibraryRepository(
             pronominal = filter.pronominal.map { if (it == null) -1 else if (it) 1 else 0 },
             maxRank = filter.maxRank,
             includeUnranked = filter.includeUnranked,
+            anyEnding = filter.endings.isEmpty(),
+            endings = filter.endings.toList(),
+            favoritesOnly = filter.favoritesOnly,
+            ignoresExclusions = ignoresExclusions,
         )
     }
 
@@ -247,6 +275,9 @@ class RoomLibraryRepository(
             pronominal = filter.pronominal.map { if (it == null) -1 else if (it) 1 else 0 },
             maxRank = filter.maxRank,
             includeUnranked = filter.includeUnranked,
+            anyEnding = filter.endings.isEmpty(),
+            endings = filter.endings.toList(),
+            favoritesOnly = filter.favoritesOnly,
             anyLevel = levels.isEmpty(),
             levels = levels.map { it.name },
             anyTopic = topics.isEmpty(),
@@ -271,6 +302,8 @@ class RoomLibraryRepository(
             categories = dao.usedCategories().mapNotNull(VerbCategory::fromCode).sorted(),
             lastRank = ranks.maxOfOrNull { it ?: 0 }?.takeIf { it > 0 },
             unrankedVerbs = ranks.count { it == null },
+            hasUnknownRegularity = dao.hasUnknownRegularity(),
+            favorites = dao.countFavorites(),
         )
     }
 
@@ -284,6 +317,15 @@ class RoomLibraryRepository(
 
     override suspend fun setInPractice(target: PracticeTarget, id: String, isIn: Boolean) =
         if (isIn) dao.includeInPractice(target, id) else dao.excludeFromPractice(PracticeExclusionEntity(target, id))
+
+    override suspend fun includeWholeVerb(verbId: String) = dao.includeWholeVerb(verbId)
+
+    override suspend fun clearExclusions() = dao.clearExclusions()
+
+    override suspend fun favorites(): Set<String> = dao.favorites().toSet()
+
+    override suspend fun setFavorite(verbId: String, isFavorite: Boolean) =
+        if (isFavorite) dao.addFavorite(FavoriteEntity(verbId, clock.millis())) else dao.removeFavorite(verbId)
 
     override suspend fun knownContent(references: PackReferences): KnownContent = database.withTransaction {
         KnownContent(

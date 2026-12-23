@@ -17,6 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import io.github.maershal.spanigation.AppContainer
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.VerbFilter
 import io.github.maershal.spanigation.ui.home.HomeActions
 import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
@@ -55,6 +56,9 @@ private const val IMPORT_ROUTE = "import"
 private const val UNDO_ROUTE = "undo"
 private const val SET_ROUTE = "set"
 
+/** Which verbs the list shows when it opens. */
+private const val LIBRARY_FILTER = "startFilter"
+
 /** Navigation root. Add destinations only once their screens really work. */
 @Composable
 fun SpanigationApp(container: AppContainer) {
@@ -74,6 +78,15 @@ fun SpanigationApp(container: AppContainer) {
                 restoreState = true
             }
         }
+    }
+    // A new list instead of the kept one, whose query could hide what is to be shown.
+    val openSwitchedOff = {
+        navigation.clearBackStack(Section.LIBRARY.route)
+        navigation.navigate(Section.LIBRARY.route) {
+            popUpTo(HOME_ROUTE)
+            launchSingleTop = true
+        }
+        navigation.getBackStackEntry(Section.LIBRARY.route).savedStateHandle[LIBRARY_FILTER] = VerbFilter.SWITCHED_OFF.name
     }
     val openImport = { navigation.navigate(IMPORT_ROUTE) { launchSingleTop = true } }
     val openSet = { navigation.navigate(SET_ROUTE) { launchSingleTop = true } }
@@ -110,6 +123,7 @@ fun SpanigationApp(container: AppContainer) {
                         onImport = openImport,
                         onUndo = { navigation.navigate(UNDO_ROUTE) { launchSingleTop = true } },
                         onChangeSet = openSet,
+                        onShowSwitchedOff = openSwitchedOff,
                     ),
                 )
             }
@@ -167,9 +181,12 @@ fun SpanigationApp(container: AppContainer) {
                     navigation.popBackStack(QUIZ_VERB_ROUTE, inclusive = true)
                 }
             }
-            composable(Section.LIBRARY.route) {
+            composable(Section.LIBRARY.route) { entry ->
                 val viewModel = viewModel {
-                    LibraryViewModel(container.library, container.settings, container.starterDeck, createSavedStateHandle())
+                    LibraryViewModel(
+                        container.library, container.settings, container.starterDeck, createSavedStateHandle(),
+                        startFilter = entry.savedStateHandle.get<String>(LIBRARY_FILTER)?.let(VerbFilter::valueOf),
+                    )
                 }
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 // Plain "back" would forget the query and the place in the list.

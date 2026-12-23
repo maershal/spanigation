@@ -26,6 +26,8 @@ import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.library.PracticeTarget
+import io.github.maershal.spanigation.domain.library.verbMarks
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
@@ -120,6 +122,10 @@ class PracticeViewModel(
         viewModelScope.launch {
             // Read together below, because one of them may be delivered with an old value of the other.
             combine(speaker.isAvailable, speaker.isSearching) { _, _ -> }.collect { useVoice() }
+        }
+        viewModelScope.launch {
+            // Also after a visit to the table of tenses, which has the same switches.
+            library.changes.map { library.verbMarks() }.catch { }.collect { marks -> mutableState.update { it.copy(marks = marks) } }
         }
         viewModelScope.launch {
             drafts.unsaved.collect { unsaved ->
@@ -261,6 +267,11 @@ class PracticeViewModel(
         command { sessions.setUnfolded(question, formId, isUnfolded) }
 
     override fun closeBook(question: OccurrenceKey) = command { sessions.closeBook(question) }
+
+    override fun setFormInPractice(formId: String, isIn: Boolean) =
+        command { library.setInPractice(PracticeTarget.FORM, formId, isIn) }
+
+    override fun setFavorite(verbId: String, isFavorite: Boolean) = command { library.setFavorite(verbId, isFavorite) }
 
     /** A late tap may still carry a text of the screen before. */
     override fun listen(text: String) {

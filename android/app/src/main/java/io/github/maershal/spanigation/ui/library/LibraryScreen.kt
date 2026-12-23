@@ -29,6 +29,7 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.maxLength
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -68,6 +69,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.FormSlot
@@ -76,8 +78,11 @@ import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.MatchedForm
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.library.SwitchedOff
+import io.github.maershal.spanigation.domain.library.VerbFilter
 import io.github.maershal.spanigation.domain.library.VerbMatch
 import io.github.maershal.spanigation.domain.library.VerbOrder
+import io.github.maershal.spanigation.domain.library.VerbPractice
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.polishPlural
@@ -111,8 +116,8 @@ fun LibraryScreen(
     // A restored position would be lost in a list that has no rows yet, so it is taken up only with the results.
     val listState = if (results == VerbResults.Loading) remember { LazyListState() } else rememberLazyListState()
     if (results is VerbResults.Ready) {
-        ReturnToTopOnChange("${results.order}:${results.query}", listState)
-        LaunchedEffect(listState, results.query, results.order, results.matches.size, results.total) {
+        ReturnToTopOnChange("${results.order}:${results.filter}:${results.query}", listState)
+        LaunchedEffect(listState, results.query, results.order, results.filter, results.matches.size, results.total) {
             snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0 }
                 .first { it >= results.matches.size - ROWS_AHEAD }
             actions.loadMore()
@@ -138,7 +143,14 @@ fun LibraryScreen(
                     is VerbResults.Ready -> {
                         item { CountRow(results.total, state.isSearching, showsOrder = !results.hasRanks) }
                         if (results.hasRanks) item { OrderChoice(state.order, actions::sortBy) }
-                        if (results.total == 0) item { EmptyRow(results.query, state.deck) }
+                        // An empty library has nothing to divide.
+                        if (results.total > 0 || results.query.isNotBlank() || results.filter != VerbFilter.ALL) {
+                            item { FilterChoice(state.filter, actions::filterBy) }
+                        }
+                        if (results.filter == VerbFilter.SWITCHED_OFF && !results.switchedOff.isNothing) {
+                            item { SwitchedOffRow(results.switchedOff, state.saveFailed, actions::switchEverythingOn) }
+                        }
+                        if (results.total == 0) item { EmptyRow(results, state.deck) }
                         val byFrequency = results.hasRanks && results.order == VerbOrder.FREQUENCY
                         itemsIndexed(results.matches, key = { _, match -> match.verb.id }) { index, match ->
                             if (byFrequency && results.query.isBlank()) {
@@ -266,7 +278,6 @@ private fun CountRow(total: Int, isSearching: Boolean, showsOrder: Boolean) {
 /** Two halves of a row, or one below the other when enlarged text would break a word. */
 @Composable
 private fun OrderChoice(selected: VerbOrder, onSelect: (VerbOrder) -> Unit) {
-    val colors = MaterialTheme.colorScheme
     val name = stringResource(R.string.verbs_order_name)
     val labels = VerbOrder.entries.associateWith {
         stringResource(if (it == VerbOrder.ALPHABET) R.string.verbs_order_alphabet else R.string.verbs_order_frequency)
@@ -280,33 +291,111 @@ private fun OrderChoice(selected: VerbOrder, onSelect: (VerbOrder) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(ORDER_GAP),
         ) {
             for ((order, label) in labels) {
-                val isSelected = order == selected
-                Row(
-                    modifier = Modifier
-                        .then(if (isInOneRow) Modifier.weight(1f) else Modifier.fillMaxWidth())
-                        .clip(MaterialTheme.shapes.small)
-                        .background(if (isSelected) colors.primaryContainer else colors.surface)
-                        .selectable(isSelected, role = Role.RadioButton) { if (!isSelected) onSelect(order) }
-                        .heightIn(min = 48.dp)
-                        .padding(horizontal = ORDER_PADDING, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = label,
-                        style = style,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) colors.primary else colors.onSurface,
-                        textAlign = TextAlign.Center,
-                    )
-                }
+                Choice(
+                    label = label,
+                    isSelected = order == selected,
+                    onSelect = { onSelect(order) },
+                    modifier = if (isInOneRow) Modifier.weight(1f) else Modifier.fillMaxWidth(),
+                    padding = ORDER_PADDING,
+                )
             }
         }
     }
 }
 
+/** One of a few choices of which exactly one holds. */
+@Composable
+private fun Choice(label: String, isSelected: Boolean, onSelect: () -> Unit, modifier: Modifier, padding: Dp) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier = modifier
+            .clip(MaterialTheme.shapes.small)
+            .background(if (isSelected) colors.primaryContainer else colors.surface)
+            .selectable(isSelected, role = Role.RadioButton) { if (!isSelected) onSelect() }
+            .heightIn(min = 48.dp)
+            .padding(horizontal = padding, vertical = 8.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+            color = if (isSelected) colors.primary else colors.onSurface,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** Which verbs the list shows. All four stand in one line on an ordinary phone. */
+@Composable
+private fun FilterChoice(selected: VerbFilter, onSelect: (VerbFilter) -> Unit) {
+    val name = stringResource(R.string.verbs_filter_name)
+    FlowRow(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .selectableGroup()
+            .semantics { contentDescription = name },
+        horizontalArrangement = Arrangement.spacedBy(ORDER_GAP),
+        verticalArrangement = Arrangement.spacedBy(ORDER_GAP),
+    ) {
+        for (filter in VerbFilter.entries) {
+            val label = when (filter) {
+                VerbFilter.ALL -> R.string.verbs_filter_all
+                VerbFilter.IN_PRACTICE -> R.string.verbs_filter_on
+                VerbFilter.SWITCHED_OFF -> R.string.verbs_filter_off
+                VerbFilter.FAVORITES -> R.string.favorites
+            }
+            Choice(stringResource(label), filter == selected, onSelect = { onSelect(filter) }, Modifier, FILTER_PADDING)
+        }
+    }
+}
+
+/** Says how much is off, also when only single forms are, and switches all of it on after a question. */
+@Composable
+private fun SwitchedOffRow(switchedOff: SwitchedOff, saveFailed: Boolean, onSwitchOn: () -> Unit) {
+    var isAsking by rememberSaveable { mutableStateOf(false) }
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.switched_off_counts, switchedOff.verbs, switchedOff.forms))
+        if (switchedOff.forms > 0) {
+            Text(
+                text = stringResource(R.string.switched_off_forms_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        SideButton(stringResource(R.string.switch_on_all), onClick = { isAsking = true })
+        if (saveFailed) {
+            Text(
+                text = stringResource(R.string.today_save_failed),
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+    }
+    if (!isAsking) return
+    AlertDialog(
+        onDismissRequest = { isAsking = false },
+        title = { Text(stringResource(R.string.switch_on_all_question)) },
+        text = { Text(stringResource(R.string.switch_on_all_about)) },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    isAsking = false
+                    onSwitchOn()
+                },
+            ) { Text(stringResource(R.string.switch_on_all_confirm)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { isAsking = false }) { Text(stringResource(R.string.import_cancel)) }
+        },
+    )
+}
+
 private val ORDER_GAP = 8.dp
 private val ORDER_PADDING = 12.dp
+private val FILTER_PADDING = 8.dp
 
 /** Places are shown a hundred at a time. Null for verbs without a place. */
 private const val RANKS_IN_PART = 100
@@ -373,6 +462,15 @@ private fun VerbRow(
                     Text(match.verb.pl, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (match.forms.isNotEmpty()) FoundFormLines(foundForms(match, query))
+                PracticeLine(match.practice)
+            }
+            if (match.isFavorite) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_star_filled),
+                    contentDescription = stringResource(R.string.favorite_mark),
+                    modifier = Modifier.padding(start = 12.dp).size(18.dp),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
             }
             Icon(
                 painter = painterResource(R.drawable.ic_chevron_right),
@@ -386,6 +484,17 @@ private fun VerbRow(
             color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
         )
     }
+}
+
+/** Only for a verb with something switched off. */
+@Composable
+private fun PracticeLine(practice: VerbPractice) {
+    val text = when {
+        practice.isSwitchedOff -> stringResource(R.string.verbs_switched_off)
+        practice.forms == 0 || practice.isWhole -> return
+        else -> stringResource(R.string.switch_count, practice.practised, practice.forms)
+    }
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
@@ -413,10 +522,16 @@ private fun FoundFormLines(found: FoundForms) {
 }
 
 @Composable
-private fun EmptyRow(query: String, deck: StarterDeckState) {
+private fun EmptyRow(results: VerbResults.Ready, deck: StarterDeckState) {
+    val query = results.query.trim()
     Message(
         when {
-            query.isNotBlank() -> stringResource(R.string.verbs_none_found, query.trim())
+            query.isNotEmpty() && results.filter != VerbFilter.ALL -> stringResource(R.string.verbs_none_found_in_group, query)
+            query.isNotEmpty() -> stringResource(R.string.verbs_none_found, query)
+            results.filter == VerbFilter.IN_PRACTICE -> stringResource(R.string.verbs_none_on)
+            results.filter == VerbFilter.FAVORITES -> stringResource(R.string.favorites_none)
+            results.filter == VerbFilter.SWITCHED_OFF ->
+                stringResource(if (results.switchedOff.isNothing) R.string.verbs_none_off else R.string.verbs_none_wholly_off)
             deck == StarterDeckState.Preparing -> stringResource(R.string.library_preparing)
             deck == StarterDeckState.AwaitingApproval -> stringResource(R.string.library_awaiting_approval)
             deck is StarterDeckState.Failed -> stringResource(R.string.library_failed)
@@ -453,6 +568,8 @@ private fun Message(text: String) {
 private object NoActions : LibraryActions {
     override fun search(query: String) = Unit
     override fun sortBy(order: VerbOrder) = Unit
+    override fun filterBy(filter: VerbFilter) = Unit
+    override fun switchEverythingOn() = Unit
     override fun loadMore() = Unit
     override fun retry() = Unit
 }

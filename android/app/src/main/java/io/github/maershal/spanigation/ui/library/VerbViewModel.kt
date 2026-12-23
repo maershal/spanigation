@@ -8,9 +8,14 @@ import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.VerbEntry
 import io.github.maershal.spanigation.domain.library.VerbExample
+import io.github.maershal.spanigation.domain.library.VerbMarks
+import io.github.maershal.spanigation.domain.library.VerbPractice
+import io.github.maershal.spanigation.domain.library.verbMarks
 import io.github.maershal.spanigation.domain.speech.Speaker
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,6 +27,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 /** What the user has chosen in the table. Any number of tenses and forms may be unfolded, in every tab. */
 data class VerbPlace(
@@ -38,6 +44,8 @@ data class VerbState(
     val content: VerbContent = VerbContent.Loading,
     /** The phone has a suitable voice. */
     val canListen: Boolean = false,
+    /** The last change of a switch or of the star could not be stored, so they are as they were. */
+    val saveFailed: Boolean = false,
 ) {
     /** Null also when the note has left the library since. */
     val openNote: CategoryNote? get() = (content as? VerbContent.Ready)?.notes?.get(place.note)
@@ -73,7 +81,11 @@ sealed interface VerbContent {
         val pages: Map<VerbCategory, BookPage>,
         val notes: Map<VerbCategory, CategoryNote>,
         val examples: List<VerbExample> = emptyList(),
+        val marks: VerbMarks = VerbMarks(),
     ) : VerbContent {
+        val practice: VerbPractice get() = marks.practiceOf(entry)
+        val isFavorite: Boolean get() = entry.verb.id in marks.favorites
+
         /** Sentences stand next to the tenses that they teach. */
         fun examples(tab: TenseTab): List<VerbExample> = examples.filter { TenseTab.of(it.slot.category) == tab }
     }
@@ -95,6 +107,7 @@ suspend fun LibraryRepository.verbContent(
         pages = known.filter { it in openTenses }.associateWith { loaded.getOrPut(it) { bookPage(verbId, it) } },
         notes = known.mapNotNull { note(it) }.associateBy { it.category },
         examples = examples(verbId),
+        marks = verbMarks(),
     )
 }
 
@@ -111,6 +124,16 @@ interface VerbActions {
 
     fun closeNote()
 
+    /** Counts from the next round on. The switches of forms keep their places while the verb is off. */
+    fun setVerbInPractice(isIn: Boolean)
+
+    fun setFormInPractice(formId: String, isIn: Boolean)
+
+    /** Switches on the verb and all its forms. */
+    fun switchEverythingOn()
+
+    fun setFavorite(isFavorite: Boolean)
+
     fun listen(text: String)
 
     fun retry()
@@ -118,13 +141,14 @@ interface VerbActions {
 
 /**
  * All tenses of one verb. Starts at [startTense] when it was opened from the book. The place outlives the process.
- * Knows nothing about rounds and grades, so looking around here cannot change them.
+ * Knows nothing about rounds and grades, so nothing done here can change them. Switches only tell later rounds what to
+ * leave out.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class VerbViewModel(
-    verbId: String,
+    private val verbId: String,
     startTense: VerbCategory?,
-    library: LibraryRepository,
+    private val library: LibraryRepository,
     private val speaker: Speaker,
     private val saved: SavedStateHandle,
 ) : ViewModel(), VerbActions {
@@ -132,6 +156,7 @@ class VerbViewModel(
         restoredPlace() ?: startTense?.let { VerbPlace(TenseTab.of(it), setOf(it)) } ?: VerbPlace(),
     )
     private val attempt = MutableStateFlow(0)
+    private val saveFailed = MutableStateFlow(false)
 
     private val content: Flow<VerbContent> = attempt.flatMapLatest {
         library.changes.flatMapLatest {
@@ -141,7 +166,7 @@ class VerbViewModel(
         }.catch { emit(VerbContent.Failed) }
     }
 
-    val state: StateFlow<VerbState> = combine(place, content, speaker.isAvailable, ::VerbState)
+    val state: StateFlow<VerbState> = combine(place, content, speaker.isAvailable, saveFailed, ::VerbState)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), VerbState(place.value))
 
     override fun select(tab: TenseTab) = move { it.copy(tab = tab) }
@@ -157,6 +182,28 @@ class VerbViewModel(
     override fun openNote(tense: VerbCategory) = move { it.copy(note = tense) }
 
     override fun closeNote() = move { it.copy(note = null) }
+
+    override fun setVerbInPractice(isIn: Boolean) = store { setInPractice(PracticeTarget.VERB, verbId, isIn) }
+
+    override fun setFormInPractice(formId: String, isIn: Boolean) = store { setInPractice(PracticeTarget.FORM, formId, isIn) }
+
+    override fun switchEverythingOn() = store { includeWholeVerb(verbId) }
+
+    override fun setFavorite(isFavorite: Boolean) = store { setFavorite(verbId, isFavorite) }
+
+    /** The screen follows the stored state, so a failed change simply does not show. */
+    private fun store(change: suspend LibraryRepository.() -> Unit) {
+        viewModelScope.launch {
+            saveFailed.value = try {
+                library.change()
+                false
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                true
+            }
+        }
+    }
 
     /** A late tap may still carry a text that is not shown any more. */
     override fun listen(text: String) {
