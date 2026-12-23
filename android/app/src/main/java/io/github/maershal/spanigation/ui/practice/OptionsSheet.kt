@@ -136,7 +136,7 @@ private fun RoundSize(selected: Int, onSelect: (Int) -> Unit) {
 }
 
 @Composable
-private fun Section(@StringRes title: Int, content: @Composable ColumnScope.() -> Unit) {
+internal fun Section(@StringRes title: Int, content: @Composable ColumnScope.() -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             text = stringResource(title),
@@ -148,7 +148,7 @@ private fun Section(@StringRes title: Int, content: @Composable ColumnScope.() -
 }
 
 @Composable
-private fun <T> Choices(all: List<T>, selected: T, onSelect: (T) -> Unit, label: @Composable (T) -> String) {
+internal fun <T> Choices(all: List<T>, selected: T, onSelect: (T) -> Unit, label: @Composable (T) -> String) {
     FlowRow(
         modifier = Modifier.fillMaxWidth().selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -159,7 +159,7 @@ private fun <T> Choices(all: List<T>, selected: T, onSelect: (T) -> Unit, label:
 }
 
 @Composable
-private fun SwitchRow(@StringRes label: Int, isOn: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SwitchRow(@StringRes label: Int, isOn: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()

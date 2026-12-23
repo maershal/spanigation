@@ -23,6 +23,7 @@ import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -244,6 +245,28 @@ class MainActivityTest {
         back()
         tap("Zakończ rundę")
         waitFor("Zestaw")
+    }
+
+    /** The real deck holds sentences, so a quiz can be started, left and resumed from its section. */
+    @Test
+    fun quizStartsFromItsSectionAndCanBeResumed() {
+        waitFor("Zestaw")
+        val before = storedAttempts()
+        openSection("Quizy")
+        val start = hasText("Rozpocznij quiz", substring = true)
+        composeRule.waitUntilExactlyOneExists(start, TIMEOUT)
+        composeRule.onNode(start).performScrollTo().performClick()
+        waitFor("Zdanie 1 z 10")
+        composeRule.onNode(section("Dzisiaj")).assertDoesNotExist()
+        // The system "back" would only close the keyboard.
+        composeRule.onNodeWithContentDescription("Wróć do quizów").performClick()
+        waitFor("Wznów quiz · zdanie 1 z 10")
+        back()
+        waitFor("Zestaw")
+        openSection("Quizy")
+        tap("Zakończ rundę")
+        composeRule.waitUntilExactlyOneExists(start, TIMEOUT)
+        assertEquals(before, storedAttempts())
     }
 
     /** List → verb → note and back, in the installed app with its real deck, and a detour to the other section. */

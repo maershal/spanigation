@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.domain.library
 
 import io.github.maershal.spanigation.domain.content.CategoryNote
+import io.github.maershal.spanigation.domain.content.Exercise
 import io.github.maershal.spanigation.domain.content.FilledSentence
 import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.FormSlot
@@ -17,13 +18,13 @@ import io.github.maershal.spanigation.domain.content.VerbForm
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Reads active content only, except for [formTitles] and [excerptFor].
+ * Reads active content only, except for [formTitles], [exercisesById] and [excerptFor].
  * Withdrawn entries stay stored for the sake of learning history.
  */
 interface LibraryRepository {
     val summary: Flow<LibrarySummary>
 
-    /** Emits at once and then after every change of verbs, forms, explanations, sentences or switches of practice. */
+    /** Emits at once and then after every change of verbs, forms, explanations, sentences, their hints or switches of practice. */
     val changes: Flow<Unit>
 
     /**
@@ -44,6 +45,20 @@ interface LibraryRepository {
 
     /** Sentences whose target is a form of this verb, in the order of tenses and persons. */
     suspend fun examples(verbId: String): List<VerbExample>
+
+    suspend fun exercise(id: String): LibraryExercise?
+
+    /** Sentences by ID. Withdrawn ones too, because past grades refer to them. */
+    suspend fun exercisesById(ids: Collection<String>): Map<String, LibraryExercise>
+
+    /** What a quiz about sentences can be chosen from. Content switched off in practice counts too. */
+    suspend fun exerciseChoices(): ExerciseChoices
+
+    /** Every hint has to be shown unless the owner has decided otherwise about this very [revision]. */
+    suspend fun hintPermission(exerciseId: String, revision: Int): HintPermission
+
+    /** Replaces the earlier decision about the same revision. The sentence itself does not change. */
+    suspend fun setHintPermission(exerciseId: String, revision: Int, permission: HintPermission)
 
     suspend fun note(category: VerbCategory): CategoryNote?
 
@@ -127,6 +142,21 @@ data class VerbExample(
     val pl: String,
     val whyPl: String,
 )
+
+data class LibraryExercise(val exercise: Exercise, val revision: Int)
+
+/** Only sentences whose target form can be practised count. */
+data class ExerciseChoices(
+    val levels: List<Level>,
+    val topics: List<String>,
+    val sentences: Int,
+    /** At least one sentence may be asked without its tense, or without its person. */
+    val canHideCategory: Boolean = false,
+    val canHidePerson: Boolean = false,
+)
+
+/** Which hints of a sentence may be left out, because every answer that then makes sense is accepted. */
+data class HintPermission(val canHideCategory: Boolean = false, val canHidePerson: Boolean = false)
 
 /** What a question may show before it is answered. */
 data class FormTitle(val slot: FormSlot, val verb: Verb)

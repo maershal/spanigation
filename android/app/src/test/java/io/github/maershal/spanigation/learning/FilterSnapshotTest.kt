@@ -17,6 +17,13 @@ class FilterSnapshotTest {
     }
 
     @Test
+    fun hiddenHintsAreKeptApart() {
+        for (filter in listOf(SessionFilter(hideCategory = true), SessionFilter(hidePerson = true))) {
+            assertEquals(filter, FilterSnapshot.decodeOrNull(FilterSnapshot.encode(filter)))
+        }
+    }
+
+    @Test
     fun unreadableFiltersAreNull() {
         assertEquals(SessionFilter(), FilterSnapshot.decodeOrNull("{}"))
         val unreadable = listOf(

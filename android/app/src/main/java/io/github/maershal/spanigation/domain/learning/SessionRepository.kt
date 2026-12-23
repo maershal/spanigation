@@ -7,11 +7,16 @@ import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 
-/** [levels] and [topics] matter only for exercises; an empty set means no restriction. */
+/**
+ * [levels] and [topics] matter only for exercises; an empty set means no restriction.
+ * [hideCategory] and [hidePerson] leave no sentence out. They hide a hint where the owner has allowed it for the sentence.
+ */
 data class SessionFilter(
     val forms: FormFilter = FormFilter(),
     val levels: Set<Level> = emptySet(),
     val topics: Set<String> = emptySet(),
+    val hideCategory: Boolean = false,
+    val hidePerson: Boolean = false,
 )
 
 data class SessionRequest(

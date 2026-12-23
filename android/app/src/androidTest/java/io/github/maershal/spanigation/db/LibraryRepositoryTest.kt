@@ -8,6 +8,7 @@ import io.github.maershal.spanigation.data.library.RoomChangeHistory
 import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.domain.content.BuildBlock
+import io.github.maershal.spanigation.domain.content.Exercise
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.IssueCode
 import io.github.maershal.spanigation.domain.content.Level
@@ -21,8 +22,11 @@ import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.Conflict
+import io.github.maershal.spanigation.domain.library.ExerciseChoices
 import io.github.maershal.spanigation.domain.library.ExplainedAnswer
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.HintPermission
+import io.github.maershal.spanigation.domain.library.LibraryExercise
 import io.github.maershal.spanigation.domain.library.PackComparer
 import io.github.maershal.spanigation.domain.library.PackComparison
 import io.github.maershal.spanigation.domain.library.Page
@@ -87,6 +91,51 @@ class LibraryRepositoryTest {
         db.execute("UPDATE forms SET active = 0 WHERE id = 'salir.pret.3pl'")
         assertEquals("Withdrawn sentences and forms are left out", all.take(1), texts())
         assertEquals(emptyList<String>(), db.repository.examples("comer").map { it.exerciseId })
+    }
+
+    @Test
+    fun exerciseKeepsTheOrderOfItsForms() = runBlocking {
+        db.import(MIXED_PACK)
+        val expected = Exercise(
+            id = "mixed-01.01", level = Level.A2, topic = "podróż", formIds = listOf("ir.pret.1sg", "ir.impf.1sg"),
+            sentenceEs = "Ayer ___ a Toledo.", pl = "Wczoraj pojechałem do Toledo.", whyPl = "Jednorazowa podróż.",
+        )
+        assertEquals(LibraryExercise(expected, revision = 1), db.repository.exercise("mixed-01.01"))
+        assertNull(db.repository.exercise("mixed-01.99"))
+        db.execute("UPDATE exercises SET active = 0")
+        assertNull("Withdrawn", db.repository.exercise("mixed-01.01"))
+        assertEquals("Still readable for a finished question", expected, db.repository.exercisesById(listOf("mixed-01.01")).values.single().exercise)
+    }
+
+    @Test
+    fun choicesComeFromSentencesThatCanBeAsked() = runBlocking {
+        assertEquals(ExerciseChoices(emptyList(), emptyList(), 0, false, false), db.repository.exerciseChoices())
+        db.import(TestDatabase.sample("madryt-demo.json"))
+        val all = db.repository.exerciseChoices()
+        assertEquals(listOf(Level.A1, Level.A2), all.levels)
+        assertEquals(10, all.sentences)
+        assertEquals(setOf("hotel", "poranek", "muzeum", "zwiedzanie", "transport", "wieczór", "restauracja"), all.topics.toSet())
+        assertFalse(all.canHideCategory || all.canHidePerson)
+        db.execute("UPDATE exercises SET active = 0 WHERE level = 'A1'")
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'salir.impf.2pl'")
+        val rest = db.repository.exerciseChoices()
+        assertEquals(listOf(Level.A2), rest.levels)
+        assertEquals(setOf("zwiedzanie", "transport", "restauracja"), rest.topics.toSet())
+    }
+
+    @Test
+    fun hintPermissionBelongsToOneRevision() = runBlocking {
+        db.import(MIXED_PACK)
+        val id = "mixed-01.01"
+        assertEquals("Nothing is hidden unless allowed", HintPermission(), db.repository.hintPermission(id, 1))
+        db.repository.setHintPermission(id, 1, HintPermission(canHideCategory = true))
+        assertEquals(HintPermission(canHideCategory = true), db.repository.hintPermission(id, 1))
+        assertTrue(db.repository.exerciseChoices().canHideCategory)
+        db.repository.setHintPermission(id, 1, HintPermission(canHidePerson = true))
+        assertEquals("Replaced", HintPermission(canHidePerson = true), db.repository.hintPermission(id, 1))
+        db.execute("UPDATE exercises SET revision = 2")
+        assertEquals(HintPermission(), db.repository.hintPermission(id, 2))
+        assertFalse("The sentence has changed since", db.repository.exerciseChoices().canHidePerson)
     }
 
     @Test

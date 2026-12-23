@@ -99,6 +99,7 @@ import io.github.maershal.spanigation.domain.content.MAX_ANSWER_LENGTH
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
+import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.library.FormChange
 import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
@@ -169,7 +170,7 @@ fun PracticeScreen(
             when (step) {
                 PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
                 is PracticeStep.Card -> Question(step, state, actions, returning, shortcuts, onOptions = { showsOptions = true })
-                is PracticeStep.Book -> BookContent(step, state, actions, onAllTenses)
+                is PracticeStep.Book -> BookContent(step, state.canListen, state.failed, actions, onAllTenses)
                 is PracticeStep.Finished -> {
                     SummaryCard(step, actions)
                     if (state.failed) FailureNotice(actions::retry)
@@ -241,7 +242,7 @@ private fun ColumnScope.Question(
     }
     val reveal = { actions.reveal(card.key) }
     CardWithBadge(
-        category = card.title.slot.category,
+        badge = spanish(badgeLabel(card.title.slot.category)),
         onClick = reveal.takeIf { stage == CardStage.InMind || stage == CardStage.AudioOnly },
         modifier = if (stage.isRoomy) Modifier.weight(1f) else Modifier,
         arrangement = if (stage.isRoomy) Arrangement.SpaceEvenly else Arrangement.spacedBy(8.dp),
@@ -257,7 +258,16 @@ private fun ColumnScope.Question(
             is CardStage.Choosing -> AnswerLine { Gap() }
             is CardStage.Typing -> {
                 val field = Modifier.focusRequester(answerFocus).onFocusChanged { shortcuts.isFieldFocused = it.isFocused }
-                AnswerField(card, stage.field, state.problem, state.problemCount, field, actions)
+                AnswerField(
+                    question = card.key,
+                    field = stage.field,
+                    problem = state.problem,
+                    problemCount = state.problemCount,
+                    pronoun = card.pronoun,
+                    isPronominal = card.title.verb.pronominal == true,
+                    actions = actions,
+                    modifier = field,
+                )
             }
             is CardStage.Revealed -> {
                 AnswerLine { Solution(stage.answers, Modifier.focusRequester(answerFocus)) }
@@ -366,7 +376,7 @@ private fun ColumnScope.Question(
 
 /** Decorative: the same facts are given as text above it. Never shows which answers were right. */
 @Composable
-private fun ProgressBar(marks: List<Mark>, position: Int) {
+internal fun ProgressBar(marks: List<Mark>, position: Int) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(4.dp)
     Row(
@@ -521,7 +531,7 @@ internal fun ChoiceButton(
 
 /** Two equal elements in a row, or one under another when the text is enlarged. */
 @Composable
-private fun SideBySide(content: @Composable (itemModifier: Modifier) -> Unit) {
+internal fun SideBySide(content: @Composable (itemModifier: Modifier) -> Unit) {
     if (LocalDensity.current.fontScale > STACKING_SCALE) {
         Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { content(Modifier.fillMaxWidth()) }
     } else {
@@ -669,12 +679,12 @@ private fun Option(text: String, style: TextStyle, result: OptionsResult?, onCho
 }
 
 /**
- * A card with the name of [category] as a badge lying across its top edge, however many lines the name takes.
+ * A card with a [badge], usually the name of the tense, lying across its top edge, however many lines the name takes.
  * With [onClick] the whole card, badge included, is one button. [arrangement] shares out the height it is given.
  */
 @Composable
-private fun CardWithBadge(
-    category: VerbCategory,
+internal fun CardWithBadge(
+    badge: AnnotatedString,
     onClick: (() -> Unit)?,
     modifier: Modifier,
     arrangement: Arrangement.Vertical,
@@ -697,7 +707,7 @@ private fun CardWithBadge(
                     .indication(touches, LocalIndication.current),
             )
             Text(
-                text = spanish(badgeLabel(category)),
+                text = badge,
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.onPrimaryContainer,
                 textAlign = TextAlign.Center,
@@ -713,9 +723,9 @@ private fun CardWithBadge(
                 content = content,
             )
         },
-    ) { (background, badge, body), constraints ->
+    ) { (background, label, body), constraints ->
         val width = constraints.maxWidth
-        val badgePart = badge.measure(Constraints(maxWidth = width))
+        val badgePart = label.measure(Constraints(maxWidth = width))
         val bodyHeight = (constraints.minHeight - badgePart.height).coerceAtLeast(0)
         val bodyPart = body.measure(Constraints(minWidth = width, maxWidth = width, minHeight = bodyHeight))
         val top = badgePart.height / 2
@@ -737,7 +747,7 @@ private fun AnswerLine(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun RevealPrompt(modifier: Modifier = Modifier) {
+internal fun RevealPrompt(modifier: Modifier = Modifier) {
     Text(
         text = stringResource(R.string.practice_reveal),
         modifier = modifier,
@@ -768,14 +778,14 @@ private fun Solution(answers: List<String>, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun OtherVariants(answers: List<String>) {
+internal fun OtherVariants(answers: List<String>) {
     if (answers.size > 1) {
         SpanishInPolish(R.string.practice_also_correct, answers.drop(1).joinToString(", "))
     }
 }
 
 @Composable
-private fun SelfAssessment(modifier: Modifier = Modifier, enabled: Boolean = true, onRate: (knewIt: Boolean) -> Unit) {
+internal fun SelfAssessment(modifier: Modifier = Modifier, enabled: Boolean = true, onRate: (knewIt: Boolean) -> Unit) {
     val palette = LocalPalette.current
     Column(modifier, Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.practice_judge), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
@@ -788,7 +798,7 @@ private fun SelfAssessment(modifier: Modifier = Modifier, enabled: Boolean = tru
 
 /** For things that are at hand but should not draw attention away from the question. */
 @Composable
-private fun QuietButton(text: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun QuietButton(text: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
     TextButton(onClick, modifier.heightIn(min = 48.dp)) { Text(stringResource(text), textAlign = TextAlign.Center) }
 }
 
@@ -878,13 +888,16 @@ private fun RateButton(
 }
 
 @Composable
-private fun ColumnScope.AnswerField(
-    card: PracticeStep.Card,
+internal fun ColumnScope.AnswerField(
+    question: OccurrenceKey,
     field: TextFieldState,
     problem: TypingProblem?,
     problemCount: Int,
-    modifier: Modifier,
-    actions: PracticeActions,
+    /** Named as the word that does not belong to the answer. */
+    pronoun: String?,
+    isPronominal: Boolean,
+    actions: TypingActions,
+    modifier: Modifier = Modifier,
 ) {
     val message = when (problem) {
         null -> null
@@ -905,10 +918,10 @@ private fun ColumnScope.AnswerField(
             textStyle = MaterialTheme.typography.titleLarge.copy(localeList = SpanishLocale),
             labelPosition = TextFieldLabelPosition.Above(),
             label = {
-                if (card.pronoun == null) {
+                if (pronoun == null) {
                     Text(stringResource(R.string.practice_field))
                 } else {
-                    SpanishInPolish(R.string.practice_field_without, card.pronoun)
+                    SpanishInPolish(R.string.practice_field_without, pronoun)
                 }
             },
             isError = isError,
@@ -919,7 +932,7 @@ private fun ColumnScope.AnswerField(
                 imeAction = ImeAction.Done,
                 hintLocales = SpanishLocale,
             ),
-            onKeyboardAction = { actions.check(card.key) },
+            onKeyboardAction = { actions.check(question) },
             lineLimits = TextFieldLineLimits.SingleLine,
             shape = MaterialTheme.shapes.small,
         )
@@ -938,7 +951,7 @@ private fun ColumnScope.AnswerField(
         // With ordinary text [AboveKeyboard] shows this together with "Sprawdź".
         LaunchedEffect(problemCount) { if (fontScale > STACKING_SCALE) view.bringIntoView() }
     }
-    if (card.title.verb.pronominal == true) {
+    if (isPronominal) {
         SpanishInPolish(R.string.practice_keep_reflexive, "me, te, se, nos, os")
     }
 }
@@ -969,7 +982,7 @@ private fun WithoutSuggestions(content: @Composable () -> Unit) {
  * the screen may be too small for that, and then the field matters more.
  */
 @Composable
-private fun AboveKeyboard(problemCount: Int, content: @Composable () -> Unit) {
+internal fun AboveKeyboard(problemCount: Int, content: @Composable () -> Unit) {
     val view = remember { BringIntoViewRequester() }
     val density = LocalDensity.current
     val keyboardHeight = WindowInsets.ime.getBottom(density)
@@ -985,7 +998,7 @@ private fun AboveKeyboard(problemCount: Int, content: @Composable () -> Unit) {
 
 /** Each key takes the full 48 dp for touch but looks smaller, so seven of them fit in one row on most phones. */
 @Composable
-private fun SpanishKeys(onInsert: (Char) -> Unit) {
+internal fun SpanishKeys(onInsert: (Char) -> Unit) {
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
         for (char in SPANISH_KEYS) {
             Box(
@@ -1005,7 +1018,7 @@ private fun SpanishKeys(onInsert: (Char) -> Unit) {
 
 /** What was picked is marked among the options, so only a typed answer is repeated here. */
 @Composable
-private fun FeedbackText(feedback: Feedback, isTyped: Boolean) {
+internal fun FeedbackText(feedback: Feedback, isTyped: Boolean) {
     val palette = LocalPalette.current
     Column(
         modifier = Modifier.fillMaxWidth(),

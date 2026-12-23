@@ -26,9 +26,16 @@ import io.github.maershal.spanigation.ui.repeatMistakesText
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 
-/** Every number comes from stored grades. Rows may overlap, so they are never added up. */
+/**
+ * Every number comes from stored grades. Rows may overlap, so they are never added up.
+ * [repeatText] names the button for mistakes, because a quiz counts sentences and not forms.
+ */
 @Composable
-fun SummaryCard(step: PracticeStep.Finished, actions: PracticeActions) {
+fun SummaryCard(
+    step: PracticeStep.Finished,
+    actions: SummaryActions,
+    repeatText: String = repeatMistakesText(step.overview.toFix, step.overview.roundSize),
+) {
     val summary = step.summary
     val focus = remember { FocusRequester() }
     InfoCard(title = stringResource(R.string.summary_title)) {
@@ -66,7 +73,7 @@ fun SummaryCard(step: PracticeStep.Finished, actions: PracticeActions) {
         // The list above covers this round only; the button takes from every mistake still open.
         Text(stringResource(R.string.summary_all_mistakes, overview.toFix))
         MainButton(
-            text = repeatMistakesText(overview.toFix, overview.roundSize),
+            text = repeatText,
             onClick = { actions.startAnother(correctionsOnly = true) },
         )
     } else {

@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.ui.practiceset
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -59,7 +60,12 @@ import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 
 /** Chooses tenses, persons and how common the verbs are. Nothing changes before "Zastosuj". */
 @Composable
-fun PracticeSetScreen(state: PracticeSetState, actions: PracticeSetActions, onBack: () -> Unit) {
+fun PracticeSetScreen(
+    state: PracticeSetState,
+    actions: PracticeSetActions,
+    onBack: () -> Unit,
+    @StringRes backLabel: Int = R.string.practice_back,
+) {
     LaunchedEffect(state.isApplied) { if (state.isApplied) onBack() }
     val draft = state.draft
     Column {
@@ -70,7 +76,7 @@ fun PracticeSetScreen(state: PracticeSetState, actions: PracticeSetActions, onBa
                 else Modifier.consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)),
             ),
         ) {
-            ScreenHeader(stringResource(R.string.set_change), R.string.practice_back, onBack)
+            ScreenHeader(stringResource(R.string.set_change), backLabel, onBack)
             if (state.readFailed) {
                 Text(stringResource(R.string.set_read_failed), color = MaterialTheme.colorScheme.error)
             } else if (draft != null) {

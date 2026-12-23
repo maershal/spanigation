@@ -24,6 +24,8 @@ internal data class FilterSnapshot(
     val includeUnranked: Boolean = false,
     val levels: List<String> = emptyList(),
     val topics: List<String> = emptyList(),
+    val hideCategory: Boolean = false,
+    val hidePerson: Boolean = false,
 ) {
     fun toDomain() = SessionFilter(
         forms = FormFilter(
@@ -37,6 +39,8 @@ internal data class FilterSnapshot(
         ),
         levels = levels.mapTo(mutableSetOf()) { Level.valueOf(it) },
         topics = topics.toSet(),
+        hideCategory = hideCategory,
+        hidePerson = hidePerson,
     )
 
     private fun <T : Any> known(code: String, value: T?): T = checkNotNull(value) { "Unknown code in a stored filter: $code" }
@@ -53,6 +57,8 @@ internal data class FilterSnapshot(
                 includeUnranked = filter.forms.includeUnranked,
                 levels = filter.levels.map { it.name },
                 topics = filter.topics.toList(),
+                hideCategory = filter.hideCategory,
+                hidePerson = filter.hidePerson,
             ),
         )
 

@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -31,6 +32,12 @@ import io.github.maershal.spanigation.ui.practice.PracticeStep
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
 import io.github.maershal.spanigation.ui.practiceset.PracticeSetScreen
 import io.github.maershal.spanigation.ui.practiceset.PracticeSetViewModel
+import io.github.maershal.spanigation.ui.quiz.QuizHomeActions
+import io.github.maershal.spanigation.ui.quiz.QuizHomeScreen
+import io.github.maershal.spanigation.ui.quiz.QuizHomeViewModel
+import io.github.maershal.spanigation.ui.quiz.QuizPlayScreen
+import io.github.maershal.spanigation.ui.quiz.QuizPlayViewModel
+import io.github.maershal.spanigation.ui.quiz.QuizStep
 import io.github.maershal.spanigation.ui.undo.UndoScreen
 import io.github.maershal.spanigation.ui.undo.UndoViewModel
 
@@ -42,6 +49,8 @@ private const val TENSE = "tense"
 /** One verb opened from the list, within the section, and from the book, within the round. */
 private val LIBRARY_VERB_ROUTE = "${Section.LIBRARY.route}/{$VERB_ID}"
 private const val PRACTICE_VERB_ROUTE = "$PRACTICE_ROUTE/{$VERB_ID}/{$TENSE}"
+private const val QUIZ_ROUTE = "quiz/play"
+private const val QUIZ_VERB_ROUTE = "$QUIZ_ROUTE/{$VERB_ID}/{$TENSE}"
 private const val IMPORT_ROUTE = "import"
 private const val UNDO_ROUTE = "undo"
 private const val SET_ROUTE = "set"
@@ -67,6 +76,8 @@ fun SpanigationApp(container: AppContainer) {
         }
     }
     val openImport = { navigation.navigate(IMPORT_ROUTE) { launchSingleTop = true } }
+    val openSet = { navigation.navigate(SET_ROUTE) { launchSingleTop = true } }
+    val openQuiz = { navigation.navigate(QUIZ_ROUTE) { launchSingleTop = true } }
     val openPractice = { navigation.navigate(PRACTICE_ROUTE) { launchSingleTop = true } }
     WithSections(section, openSection) { modifier ->
         NavHost(
@@ -98,9 +109,63 @@ fun SpanigationApp(container: AppContainer) {
                         onThemeChange = viewModel::setTheme,
                         onImport = openImport,
                         onUndo = { navigation.navigate(UNDO_ROUTE) { launchSingleTop = true } },
-                        onChangeSet = { navigation.navigate(SET_ROUTE) { launchSingleTop = true } },
+                        onChangeSet = openSet,
                     ),
                 )
+            }
+            composable(Section.QUIZZES.route) {
+                val viewModel = viewModel {
+                    QuizHomeViewModel(
+                        container.library, container.sessions, container.settings, container.starterDeck, createSavedStateHandle(),
+                    )
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                // Plain "back" would forget the choices.
+                BackHandler { openSection(Section.TODAY) }
+                LaunchedEffect(state.opensQuiz) {
+                    if (state.opensQuiz) {
+                        viewModel.quizOpened()
+                        openQuiz()
+                    }
+                }
+                QuizHomeScreen(
+                    state = state,
+                    actions = QuizHomeActions(
+                        onStart = viewModel::start,
+                        onResume = openQuiz,
+                        onEndRound = viewModel::endRound,
+                        onChoose = viewModel::choose,
+                        onChangeSet = openSet,
+                        onImport = openImport,
+                    ),
+                )
+            }
+            composable(QUIZ_ROUTE) {
+                val viewModel = viewModel {
+                    QuizPlayViewModel(
+                        container.sessions, container.reviews, container.library, container.settings, container.quizDrafts,
+                        container.speaker,
+                    )
+                }
+                ListeningWhileResumed(container.speaker)
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                val goBack: () -> Unit = { navigation.popBackStack(Section.QUIZZES.route, inclusive = false) }
+                LaunchedEffect(state.step == QuizStep.Closed) {
+                    if (state.step == QuizStep.Closed) goBack()
+                }
+                QuizPlayScreen(
+                    state = state,
+                    actions = viewModel,
+                    onBack = goBack,
+                    onAllTenses = { verbId, tense ->
+                        navigation.navigate("$QUIZ_ROUTE/$verbId/${tense.code}") { launchSingleTop = true }
+                    },
+                )
+            }
+            composable(QUIZ_VERB_ROUTE) { entry ->
+                VerbDestination(container, entry, R.string.tenses_back_to_book) {
+                    navigation.popBackStack(QUIZ_VERB_ROUTE, inclusive = true)
+                }
             }
             composable(Section.LIBRARY.route) {
                 val viewModel = viewModel {
@@ -158,7 +223,14 @@ fun SpanigationApp(container: AppContainer) {
             composable(SET_ROUTE) {
                 val viewModel = viewModel { PracticeSetViewModel(container.library, container.settings) }
                 val state by viewModel.state.collectAsStateWithLifecycle()
-                PracticeSetScreen(state, viewModel, onBack = { navigation.popBackStack(HOME_ROUTE, inclusive = false) })
+                // Back to the section it was opened from. The name keeps a double tap from closing that one too.
+                val isFromQuizzes = remember { navigation.previousBackStackEntry?.destination?.route == Section.QUIZZES.route }
+                PracticeSetScreen(
+                    state = state,
+                    actions = viewModel,
+                    onBack = { navigation.popBackStack(SET_ROUTE, inclusive = true) },
+                    backLabel = if (isFromQuizzes) R.string.quiz_back else R.string.practice_back,
+                )
             }
             composable(UNDO_ROUTE) {
                 val viewModel = viewModel { UndoViewModel(container.changeHistory) }

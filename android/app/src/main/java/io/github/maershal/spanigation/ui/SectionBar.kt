@@ -50,6 +50,7 @@ import io.github.maershal.spanigation.R
 /** Sections of the bar in display order. Add one only once its screen really works. */
 enum class Section(val route: String, @param:StringRes val label: Int, @param:DrawableRes val icon: Int) {
     TODAY("home", R.string.home_title, R.drawable.ic_today),
+    QUIZZES("quizzes", R.string.quiz_title, R.drawable.ic_quiz),
     LIBRARY("library", R.string.library_title, R.drawable.ic_library),
 }
 

@@ -58,7 +58,7 @@ class AppContainer(context: Context) {
     private val resumes = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     val appInfo: AppInfo = readBuildAppInfo()
-    val library: LibraryRepository = RoomLibraryRepository(database)
+    val library: LibraryRepository = RoomLibraryRepository(database, Clock.systemUTC())
     val packFiles: PackFiles = AndroidPackFiles(appContext.contentResolver, packReader)
     val packImport: PackImport = RoomPackImport(database, library, packReader, Clock.systemUTC())
     val changeHistory: ChangeHistory = RoomChangeHistory(database, Clock.systemUTC())
@@ -70,6 +70,9 @@ class AppContainer(context: Context) {
         newSeed = Random.Default::nextLong,
     )
     val drafts = DraftKeeper(sessions::saveDraft, storageScope)
+
+    /** Separate, because an open quiz and an open practice round may both have a text on its way. */
+    val quizDrafts = DraftKeeper(sessions::saveDraft, storageScope)
     val settings: SettingsRepository = DataStoreSettingsRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("settings") },
     )
