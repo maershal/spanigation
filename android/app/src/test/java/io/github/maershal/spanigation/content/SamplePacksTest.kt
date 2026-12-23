@@ -103,6 +103,8 @@ class SamplePacksTest {
         assertTrue(indefinido.verbs.containsAll(starter.verbs))
         val known = packs.fold(KnownContent.Empty) { all, pack -> all + pack.asKnown() }
         assertEquals(8, valid(Packs.granada, known).exercises.size)
+        val everything = (more + future + commands).fold(known) { all, pack -> all + pack.asKnown() }
+        assertEquals(20, valid(Packs.sentences, everything).exercises.size)
     }
 
     @Test

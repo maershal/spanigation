@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "packId": "zdania-01",
+  "titlePl": "Zdania do najczęstszych czasowników 1",
+  "locale": "es-ES",
+  "source": "Zdania napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-23.",
+  "verbs": [],
+  "forms": [],
+  "exercises": [
+    {
+      "id": "zdania-01.01",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "ser.pret.3sg"
+      ],
+      "es": "La boda de mi prima ___ el sábado pasado en Toledo.",
+      "pl": "Ślub mojej kuzynki odbył się w zeszłą sobotę w Toledo.",
+      "whyPl": "Ślub to jedno zakończone wydarzenie, a el sábado pasado podaje, kiedy był, więc indefinido. Fue wygląda tak samo jak forma od ir, ale tu znaczy „odbył się”."
+    },
+    {
+      "id": "zdania-01.02",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "ser.impf.1sg"
+      ],
+      "es": "Cuando ___ pequeño, me daba miedo la oscuridad.",
+      "pl": "Kiedy byłem mały, bałem się ciemności.",
+      "whyPl": "Opisujesz, jak było w dzieciństwie, i nie wskazujesz początku ani końca. Do takiego tła służy imperfecto: era."
+    },
+    {
+      "id": "zdania-01.03",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "tener.pres.1sg"
+      ],
+      "es": "No puedo quedar esta tarde: ___ cita con el dentista.",
+      "pl": "Nie mogę się dziś po południu spotkać: mam wizytę u dentysty.",
+      "whyPl": "Puedo pokazuje, że mówisz o sobie. W presente tener ma dla yo dodatkowe g: tengo."
+    },
+    {
+      "id": "zdania-01.04",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "tener.pret.1pl"
+      ],
+      "es": "Perdimos el último tren y ___ que volver en taxi.",
+      "pl": "Uciekł nam ostatni pociąg i musieliśmy wrócić taksówką.",
+      "whyPl": "Dwa zakończone zdarzenia jedno po drugim, więc indefinido. Tener que znaczy „musieć”, a temat zmienia się na tuv-: tuvimos."
+    },
+    {
+      "id": "zdania-01.05",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "estar.pres.2pl"
+      ],
+      "es": "¿Dónde ___? Llevo diez minutos esperándoos en la puerta.",
+      "pl": "Gdzie jesteście? Czekam na was przy wejściu od dziesięciu minut.",
+      "whyPl": "Pytasz, gdzie ktoś teraz jest, więc estar, a nie ser. Esperándoos pokazuje, że mówisz do kilku osób na ty: estáis."
+    },
+    {
+      "id": "zdania-01.06",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "estar.perf.1sg"
+      ],
+      "es": "Nunca ___ en Galicia, pero tengo muchas ganas de ir.",
+      "pl": "Nigdy nie byłem w Galicji, ale bardzo chcę tam pojechać.",
+      "whyPl": "Mówisz o całym życiu aż do teraz, dlatego perfecto compuesto. Tengo wskazuje na yo: he estado."
+    },
+    {
+      "id": "zdania-01.07",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "ir.pres.1pl"
+      ],
+      "es": "Mi mujer y yo ___ casi todos los domingos a comer a casa de sus padres.",
+      "pl": "Prawie w każdą niedzielę jeździmy z żoną na obiad do jej rodziców.",
+      "whyPl": "Mi mujer y yo to razem „my”. Casi todos los domingos mówi o zwyczaju. W presente ir ma formę vamos."
+    },
+    {
+      "id": "zdania-01.08",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "ir.fut.3pl"
+      ],
+      "es": "El año que viene mis hijos ___ al instituto del barrio.",
+      "pl": "W przyszłym roku moje dzieci pójdą do szkoły średniej w naszej dzielnicy.",
+      "whyPl": "El año que viene wskazuje przyszłość, więc pasuje futuro, choć można też użyć presente: van. W futuro ir jest regularne: do całego bezokolicznika dodajesz końcówkę, czyli irán."
+    },
+    {
+      "id": "zdania-01.09",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "decir.pret.3pl"
+      ],
+      "es": "Ayer los médicos me ___ que no era nada grave.",
+      "pl": "Wczoraj lekarze powiedzieli mi, że to nic poważnego.",
+      "whyPl": "Lekarze powiedzieli to raz, wczoraj (ayer), więc indefinido. Temat to dij-, a końcówka traci i: dijeron, nie dijieron."
+    },
+    {
+      "id": "zdania-01.10",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "decir.imp.aff.2sg"
+      ],
+      "es": "Por favor, ___ algo. Llevas media hora callado.",
+      "pl": "Proszę, powiedz coś. Milczysz od pół godziny.",
+      "whyPl": "Prosisz jedną osobę, do której mówisz na ty: llevas. Decir ma tu krótki rozkaz di, bez akcentu."
+    },
+    {
+      "id": "zdania-01.11",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "hacer.pres.1sg"
+      ],
+      "es": "Entre semana ___ la cena yo, y los fines de semana cocina mi marido.",
+      "pl": "W tygodniu kolację robię ja, a w weekendy gotuje mój mąż.",
+      "whyPl": "Yo za czasownikiem podkreśla, że robisz to ty, a nie mąż. W presente hacer ma dla yo formę hago."
+    },
+    {
+      "id": "zdania-01.12",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "hacer.imp.aff.2sg"
+      ],
+      "es": "Marcos, ___ los deberes antes de cenar, por favor.",
+      "pl": "Marcos, odrób lekcje przed kolacją, proszę.",
+      "whyPl": "Zwracasz się do jednej osoby po imieniu i mówisz, co ma zrobić. Hacer ma krótki rozkaz haz, z literą z na końcu."
+    },
+    {
+      "id": "zdania-01.13",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "poder.pres.2sg"
+      ],
+      "es": "Javi, ¿me ___ ayudar con esta maleta? Pesa muchísimo.",
+      "pl": "Javi, możesz mi pomóc z tą walizką? Jest strasznie ciężka.",
+      "whyPl": "Prosisz teraz jedną osobę, do której mówisz po imieniu. W presente o pod akcentem zmienia się w ue: puedes."
+    },
+    {
+      "id": "zdania-01.14",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "poder.pret.1sg"
+      ],
+      "es": "Anoche había tanto ruido que no ___ dormir, y hoy tengo muchísimo sueño.",
+      "pl": "W nocy był taki hałas, że nie mogłem spać, i dziś jestem bardzo śpiący.",
+      "whyPl": "Patrzysz na całą noc jak na zamknięte zdarzenie: nie udało ci się spać, więc indefinido. Hałas to tło, dlatego había jest w imperfecto. Temat poder zmienia się na pud-: pude."
+    },
+    {
+      "id": "zdania-01.15",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "ver.perf.2pl"
+      ],
+      "es": "Chicos, ¿___ mis gafas? No las encuentro por ninguna parte.",
+      "pl": "Słuchajcie, widzieliście moje okulary? Nigdzie nie mogę ich znaleźć.",
+      "whyPl": "Pytasz kilka osób o coś, co ma znaczenie teraz, bo okularów nadal nie ma. Imiesłów od ver jest nieregularny: visto, czyli habéis visto."
+    },
+    {
+      "id": "zdania-01.16",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "ver.impf.3pl"
+      ],
+      "es": "De niños, mis primos ___ los dibujos animados todos los sábados por la mañana.",
+      "pl": "W dzieciństwie moi kuzyni w każdą sobotę rano oglądali kreskówki.",
+      "whyPl": "Todos los sábados mówi o powtarzającym się zwyczaju z przeszłości. W imperfecto ver zachowuje e: veían."
+    },
+    {
+      "id": "zdania-01.17",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "saber.pres.1sg"
+      ],
+      "es": "No ___ dónde he dejado las llaves.",
+      "pl": "Nie wiem, gdzie zostawiłem klucze.",
+      "whyPl": "He dejado pokazuje, że mówisz o sobie. Sé od saber ma akcent, który odróżnia je od zaimka se."
+    },
+    {
+      "id": "zdania-01.18",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "saber.fut.1pl"
+      ],
+      "es": "Hasta el lunes no ___ si nos alquilan el piso.",
+      "pl": "Dopiero w poniedziałek dowiemy się, czy wynajmą nam mieszkanie.",
+      "whyPl": "Hasta… no znaczy „dopiero”, a poniedziałek jeszcze przed wami. Nos podpowiada, że mówisz też w imieniu innych, czyli „my”. W futuro saber traci e: sabremos."
+    },
+    {
+      "id": "zdania-01.19",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "dar.pret.3sg"
+      ],
+      "es": "Anoche el camarero nos ___ la mejor mesa de la terraza.",
+      "pl": "Wczoraj wieczorem kelner dał nam najlepszy stolik w ogródku.",
+      "whyPl": "Kelner zrobił to raz, wczoraj wieczorem (anoche), więc indefinido. Dar bierze w indefinido końcówki jak czasowniki na -er i -ir: dio, bez akcentu."
+    },
+    {
+      "id": "zdania-01.20",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "dar.pres.1sg"
+      ],
+      "es": "Todas las noches le ___ un beso a mi hija antes de apagar la luz.",
+      "pl": "Co wieczór daję córce buziaka, zanim zgaszę światło.",
+      "whyPl": "Mówisz o zwyczaju, który trwa teraz, więc presente. Całujesz swoją córkę ty, czyli yo: dar ma tu formę doy."
+    }
+  ]
+}

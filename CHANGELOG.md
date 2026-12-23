@@ -70,6 +70,7 @@
 - Mała paczka z miejscami w rankingu dla 35 wcześniejszych czasowników. Jaśniejsze objaśnienie zmiany i na y (*leyó*, *oyó*).
 - Razem 400 czasowników do poziomu A2 i wczesnego B1, także w futuro simple i w rozkazach, z notkami o obu. Do zatwierdzenia.
 - Nowa ikona aplikacji i ekran ładowania z tym samym obrazem.
+- Próbka 20 zdań z luką dla dziesięciu najczęstszych czasowników, do zatwierdzenia.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

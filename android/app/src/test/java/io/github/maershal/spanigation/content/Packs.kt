@@ -46,6 +46,9 @@ object Packs {
 
     /** Eight sentences that need all of [verbTenses]. */
     val granada = text("content/granada-01.json")
+
+    /** Twenty sentences for the ten most frequent verbs. Not approved by the owner yet. */
+    val sentences = text("content/zdania-01.json")
     val valenciaSource = text("docs/walencja-01.md")
     val schema = text("docs/paczka-v1.schema.json")
 

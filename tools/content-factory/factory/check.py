@@ -1,6 +1,7 @@
 """Checks one pack file together with the packs it depends on. It never repairs anything."""
 
 import json
+import re
 from pathlib import Path
 
 from .engine import result_of, source_of
@@ -31,6 +32,11 @@ def problems(data: bytes, library: tuple[dict, ...] = ()) -> list[str]:
     schema = json.loads(SCHEMA.read_text("utf-8"))
     found = [f"schemat: {e.json_path}: {e.message[:200]}" for e in Draft202012Validator(schema).iter_errors(pack)]
     return found or _links(pack, library)
+
+
+def _words(sentence: str) -> str:
+    """Only the words and the gap, so that punctuation and capital letters hide nothing."""
+    return f" {' '.join(re.findall(r'\w+', nfc(sentence).lower()))} "
 
 
 def _links(pack: dict, library: tuple[dict, ...]) -> list[str]:
@@ -75,4 +81,14 @@ def _links(pack: dict, library: tuple[dict, ...]) -> list[str]:
             found.append(f"{exercise['id']}: nieznana forma")
         elif len({(t["verbId"], t["person"]) for t in targets}) > 1:
             found.append(f"{exercise['id']}: formy różnych haseł lub osób")
+        else:
+            words = _words(exercise["es"])
+            for answer in {nfc(a) for t in targets for a in t["answers"]}:
+                if f" {' '.join(answer.lower().split())} " in words:
+                    found.append(f"{exercise['id']}: odpowiedź {answer} widać poza luką")
+    earlier = {_words(e["es"]): e["id"] for p in library for e in p["exercises"]}
+    for exercise in pack["exercises"]:
+        copy = earlier.get(_words(exercise["es"]))
+        if copy not in (None, exercise["id"]):
+            found.append(f"{exercise['id']}: to samo zdanie co {copy}")
     return found

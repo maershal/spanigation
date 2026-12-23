@@ -170,7 +170,10 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Właściciel: przejrzeć i zatwierdzić `content/czasowniki-36-105-*.json`, potem `content/miejsca-w-rankingu-1-35.json`. Zatwierdzone na telefonie na jego polecenie (2026-12-23).
 - [x] Właściciel: zatwierdzić na telefonie `content/czasowniki-106-400-*.json`, `czasowniki-1-400-futuro.json` i `czasowniki-1-400-rozkazy.json`. Zatwierdzone na telefonie na jego polecenie (2026-12-23).
 - [ ] Pluscuamperfecto, condicional i presente de subjuntivo dla 400 czasowników, gdy właściciel dojdzie do dalszego B1. Formy są w silniku; brakuje kontroli i notek.
-- [ ] Zdania z luką dla czasowników z pierwszej setki (CF-4).
+- [ ] Właściciel: ocenić styl i trudność próbki `content/zdania-01.json`, potem zaimportować ją i zatwierdzić na telefonie.
+- [ ] Zdania z luką dla reszty czasowników z pierwszej setki (CF-4): po 3 na czasownik, w partiach po 50–60, po ocenie próbki.
+- [ ] Sekcja „Przykłady” na ekranie czasownika. Dziś zdania widać tylko w podglądzie importu.
+- [ ] Quiz: w `zdania-01` nie ukrywać czasu w 04, 05, 07, 08, 13, 14, 15, 18 i 20 ani osoby w 03, 14, 17, 18 i 20, bo pasują tam też inne formy.
 - [ ] Zgoda na zmianę `docs/01-Wymagania.md`, F: nadal podaje, że nie wykonano zliczeń na korpusach.
 - [ ] Ranking: *ser* i *ir* oraz *ver* i *venir* mają wspólne formy (*fui*, *ven*), których tager nie rozdziela. Poprawić przed progiem 500.
 - [x] Czasowniki opisane bez paczki: są w partii 4, poza *garantizar*.

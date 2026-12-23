@@ -137,6 +137,18 @@ Telefon właściciela, 2026-12-23: na jego polecenie aplikacja zaktualizowana do
 
 Niewykonane: „Zmień zestaw” i runda z nowym zestawem na telefonie, ekran poziomo i TalkBack na nowym ekranie.
 
+## Sprawdzone przy próbce zdań
+
+2026-12-23 ([decyzja](DECISIONS.md) 147). `content/zdania-01.json`: 20 zdań dla *ser, tener, estar, ir, decir, hacer, poder, ver, saber, dar*, czeka na ocenę właściciela. Aplikacja bez zmian, paczka nie jest do niej wbudowana.
+
+| Próba | Wynik |
+|---|---|
+| Testy narzędzia | 697 testów bez błędów. Kontrola paczki wykrywa teraz także odpowiedź widoczną poza luką i zdanie powtórzone z wcześniejszej paczki |
+| Testy lokalne aplikacji i lint | 205 testów i lint bez błędów, w tym walidator na tej paczce |
+| `spanish-checker` | Wszystkie formy potwierdzone w Wikisłowniku, zdania i przekłady bez błędów. Poprawione dwa objaśnienia (14 i 20), które uczyły zbyt prostej reguły o czasie. Ostatnie dwie zmiany wprowadzone w brzmieniu podanym przez niego |
+
+Niewykonane: import paczki na emulatorze i telefonie, ocena przez osobę z Hiszpanii.
+
 ## Sprawdzone przy ikonie i ekranie ładowania
 
 2026-12-23 ([decyzja](DECISIONS.md) 146). Baza, `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu.
