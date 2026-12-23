@@ -1,5 +1,7 @@
 package io.github.maershal.spanigation
 
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import android.database.Cursor
 import android.database.DatabaseUtils
 import android.database.sqlite.SQLiteDatabase
@@ -13,6 +15,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
@@ -30,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -222,7 +226,7 @@ class MainActivityTest {
         waitFor("1 hasło")
         val row = hasText("salir") and hasClickAction()
         composeRule.onNode(row).performClick()
-        waitFor("← Wróć do listy")
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do listy"), TIMEOUT)
         waitFor(PRETERITE)
         composeRule.onNodeWithText(PRETERITE).performClick()
         waitFor("salieron")
@@ -243,10 +247,52 @@ class MainActivityTest {
         composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("salio"), TIMEOUT)
         composeRule.waitUntilExactlyOneExists(row and isFocused(), TIMEOUT)
         composeRule.onNode(row).performClick()
-        waitFor("← Wróć do listy")
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do listy"), TIMEOUT)
         composeRule.onNode(section("Biblioteka")).performClick()
         waitFor("1 hasło")
         assertEquals(before, storedAttempts())
+    }
+
+    /** Sideways the sections stand in a column at the left, and turning the phone loses nothing. */
+    @Test
+    fun turnedPhoneKeepsTheQueryAndTheSections() {
+        waitFor("Zestaw")
+        openSection("Biblioteka")
+        waitFor("12 haseł")
+        composeRule.onNode(hasSetTextAction()).performTextInput("salio")
+        waitFor("1 hasło")
+        try {
+            turn(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE)
+            composeRule.waitUntilExactlyOneExists(section("Biblioteka") and isSelected(), TIMEOUT)
+            val (today, library) = listOf("Dzisiaj", "Biblioteka").map {
+                composeRule.onNode(section(it)).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+            }
+            assertEquals("One under the other", today.left, library.left, 1f)
+            assertTrue("$today, $library", library.top >= today.bottom)
+            val field = composeRule.onNode(hasSetTextAction()).fetchSemanticsNode().boundsInRoot
+            assertTrue("The screen starts beside the column", field.left >= library.right)
+            composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("salio"), TIMEOUT)
+
+            openSection("Dzisiaj")
+            waitFor("Zestaw")
+            openSection("Biblioteka")
+            composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("salio"), TIMEOUT)
+        } finally {
+            turn(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, Configuration.ORIENTATION_PORTRAIT)
+        }
+        composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("salio"), TIMEOUT)
+        composeRule.activityRule.scenario.onActivity {
+            it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+    }
+
+    private fun turn(request: Int, expected: Int) {
+        composeRule.activityRule.scenario.onActivity { it.requestedOrientation = request }
+        composeRule.waitUntil(TIMEOUT) {
+            var orientation = Configuration.ORIENTATION_UNDEFINED
+            composeRule.activityRule.scenario.onActivity { orientation = it.resources.configuration.orientation }
+            orientation == expected
+        }
     }
 
     private fun section(name: String) =
@@ -318,9 +364,9 @@ class MainActivityTest {
         waitFor("Zestaw")
         if (composeRule.onAllNodesWithText("Zakończ rundę").fetchSemanticsNodes().isNotEmpty()) tap("Zakończ rundę")
         tap("Ćwicz")
-        // The app remembers the answer method of earlier rounds. The chosen one has a tick in its name.
+        // The app remembers the answer method of earlier rounds.
         waitFor("Karta 1 z 10")
-        if (composeRule.onAllNodesWithText("W myślach").fetchSemanticsNodes().isNotEmpty()) tap("W myślach")
+        tap("W myślach")
     }
 
     private fun tap(text: String) {

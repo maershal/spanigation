@@ -273,7 +273,12 @@ private fun VerbRow(match: VerbMatch, query: String, takesFocus: Boolean, onFocu
                 }
                 if (match.forms.isNotEmpty()) FoundFormLines(foundForms(match, query))
             }
-            Text("›", Modifier.padding(start = 12.dp).clearAndSetSemantics {}, fontWeight = FontWeight.Bold)
+            Icon(
+                painter = painterResource(R.drawable.ic_chevron_right),
+                contentDescription = null,
+                modifier = Modifier.padding(start = 12.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
         HorizontalDivider(
             modifier = Modifier.padding(horizontal = 16.dp),

@@ -48,6 +48,9 @@
 - Tabele czasów hasła, otwierane z listy: trzy zakładki, kilka rozwiniętych czasów i osób naraz, „? O czasie” przy czasach z notką i lista czasów bez danych.
 - „Zobacz wszystkie czasy” w książce, gdy hasło ma formy w co najmniej dwóch czasach. Powrót prowadzi do tej samej karty.
 - Baza przechodzi do wersji 3 i pamięta czasowniki oraz formy wyłączone z ćwiczeń. Nowe rundy je pomijają, a trwająca runda, oceny i terminy zostają bez zmian (jeszcze bez przełączników na ekranie). Starsza wersja aplikacji nie otworzy już takiej bazy.
+- Gęstsze tabele czasów: hasło ze znaczeniem i głośnikiem w jednym wierszu, niższe wiersze osób dotykalne na całej wysokości. Na zwykłym ekranie mieści się cały czas z jedną rozwiniętą osobą.
+- Jednakowe na wszystkich ekranach: strzałki rozwijania i przejścia, „Wróć”, „Posłuchaj” i zaznaczenie wyboru. Znaki tekstowe zastąpiły ikony, których czytnik ekranu nie wymawia.
+- W telefonie trzymanym poziomo „Dzisiaj” i „Biblioteka” stoją w kolumnie z lewej strony. Podpisy sekcji i zakładek nie łamią się w środku słowa przy dużym tekście.
 
 ### Dokumentacja i treść
 

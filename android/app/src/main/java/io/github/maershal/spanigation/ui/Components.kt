@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.ui
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,12 +17,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -32,6 +38,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -41,7 +50,9 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -96,18 +107,72 @@ fun ScreenColumn(
     }
 }
 
+/** The arrow alone, for a screen without a title of its own. A screen reader hears [label]. */
 @Composable
-fun InfoCard(title: String, content: @Composable ColumnScope.() -> Unit) {
+fun BackButton(@StringRes label: Int, onClick: () -> Unit) {
+    IconButton(onClick, Modifier.size(48.dp)) {
+        Icon(painterResource(R.drawable.ic_arrow_back), stringResource(label))
+    }
+}
+
+@Composable
+fun ScreenHeader(title: String, @StringRes backLabel: Int, onBack: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        BackButton(backLabel, onBack)
+        Text(
+            text = title,
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.semantics { heading() },
+        )
+    }
+}
+
+/**
+ * Says whether something is unfolded, for the eye only: the row itself has to give its state to a screen reader.
+ * At the right edge ([atEnd]) it points down or up, because an arrow to the right means another screen there.
+ */
+@Composable
+fun FoldArrow(isOpen: Boolean, atEnd: Boolean = false) {
+    val angle = when {
+        atEnd && isOpen -> -90f
+        atEnd || isOpen -> 90f
+        else -> 0f
+    }
+    Icon(
+        painter = painterResource(R.drawable.ic_chevron_right),
+        contentDescription = null,
+        modifier = Modifier.rotate(angle),
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+/**
+ * Whether [labels] stand next to each other in equal parts of [width], each in one line, with [padding] at both sides
+ * of a label. Two spare dp cover the rounding of every padding to whole pixels: one pixel short would break a word.
+ */
+@Composable
+fun fitInOneRow(labels: List<String>, style: TextStyle, width: Dp, gap: Dp, padding: Dp): Boolean {
+    val measurer = rememberTextMeasurer(cacheSize = labels.size)
+    val widest = labels.maxOf { measurer.measure(it, style, softWrap = false).size.width }
+    return with(LocalDensity.current) {
+        widest <= ((width - gap * (labels.size - 1)) / labels.size - padding * 2 - 2.dp).toPx()
+    }
+}
+
+@Composable
+fun InfoCard(title: String? = null, content: @Composable ColumnScope.() -> Unit) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.semantics { heading() },
-            )
+            if (title != null) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
             content()
         }
     }
@@ -136,7 +201,7 @@ fun FoldedCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-            Text(if (isOpen) "▾" else "▸", Modifier.clearAndSetSemantics {})
+            FoldArrow(isOpen, atEnd = true)
         }
         if (isOpen) {
             Column(
@@ -164,15 +229,24 @@ fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier)
     ) { Text(text, textAlign = TextAlign.Center) }
 }
 
-/** A screen reader hears [name] instead of [text] if there is one. */
+/** A screen reader hears [name] instead of [text] if there is one. An [icon] only decorates the text. */
 @Composable
-fun SideButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, name: AnnotatedString? = null) {
+fun SideButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    name: AnnotatedString? = null,
+    @DrawableRes icon: Int? = null,
+) {
     OutlinedButton(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
         shape = MaterialTheme.shapes.small,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        // Two buttons with icons side by side would otherwise break their texts inside a word.
+        contentPadding = if (icon == null) ButtonDefaults.ContentPadding else PaddingValues(horizontal = 12.dp, vertical = 8.dp),
     ) {
+        if (icon != null) Icon(painterResource(icon), contentDescription = null, Modifier.padding(end = 8.dp).size(20.dp))
         val semantics = if (name == null) Modifier else Modifier.clearAndSetSemantics { this.text = name }
         Text(text, semantics, textAlign = TextAlign.Center)
     }

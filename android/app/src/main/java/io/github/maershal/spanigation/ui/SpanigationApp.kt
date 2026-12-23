@@ -2,15 +2,9 @@ package io.github.maershal.spanigation.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -71,16 +65,11 @@ fun SpanigationApp(container: AppContainer) {
     }
     val openImport = { navigation.navigate(IMPORT_ROUTE) { launchSingleTop = true } }
     val openPractice = { navigation.navigate(PRACTICE_ROUTE) { launchSingleTop = true } }
-    Scaffold(
-        bottomBar = { if (section != null) SectionBar(section, openSection) },
-        containerColor = MaterialTheme.colorScheme.background,
-        contentWindowInsets = WindowInsets(0),
-    ) { bar ->
+    WithSections(section, openSection) { modifier ->
         NavHost(
             navController = navigation,
             startDestination = HOME_ROUTE,
-            // Screens keep clear of system bars and the keyboard themselves, but the bar already covers a part of both.
-            modifier = Modifier.padding(bar).consumeWindowInsets(bar),
+            modifier = modifier,
         ) {
             composable(HOME_ROUTE) {
                 val viewModel = viewModel {
