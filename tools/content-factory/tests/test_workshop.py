@@ -175,7 +175,7 @@ def test_comparison_reports_a_different_form(tmp_path):
 def test_plan_counts_and_names_what_is_missing():
     lines = "\n".join(drafts.plan(50, 10))
     assert "1200 pozycji" in lines and "500 zdań" in lines and "Partie: 5" in lines
-    assert "BRAK: 16 rodzin" in lines and "Następne w rankingu: aprobar (86)" in lines
+    assert "BRAK: 49 rodzin" in lines and "Następne w rankingu: garantizar (110)" in lines
     assert "brakuje 0" in lines and lines.endswith("Niczego nie zapisano.")
     with pytest.raises(ValueError):
         drafts.plan(0)

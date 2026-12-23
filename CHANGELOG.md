@@ -62,6 +62,7 @@
 - Narzędzie do treści porównuje formy z zapisanym Wikisłownikiem, sprawdza pliki paczek, planuje kolejną partię i zapisuje wersjonowane szkice.
 - Kolejne 70 czasowników w czterech czasach, do zatwierdzenia. Razem jest ich 105, w tym pierwsza setka według częstości w dwóch zbiorach tekstów.
 - Mała paczka z miejscami w rankingu dla 35 wcześniejszych czasowników. Jaśniejsze objaśnienie zmiany i na y (*leyó*, *oyó*).
+- Razem 400 czasowników do poziomu A2 i wczesnego B1, także w futuro simple i w rozkazach, z notkami o obu. Do zatwierdzenia.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

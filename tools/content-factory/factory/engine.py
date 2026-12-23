@@ -153,7 +153,7 @@ def _spelled(verb: Verb, stem: Stem, ending: str) -> Stem:
     if verb.group == "ar" and first == "e":
         rules = (("gu", "gü"), ("c", "qu"), ("g", "gu"), ("z", "c"))
     elif verb.group != "ar" and first in "ao":
-        rules = (("gu", "g"), ("g", "j"))
+        rules = (("gu", "g"), ("g", "j"), ("c", "z"))
     else:
         return stem
     old, last = stem.pieces[-1]
@@ -208,7 +208,14 @@ def _full(verb: Verb, key: str) -> list[tuple[Answer, ...]] | None:
 def _changed(verb: Verb, new: str, why: str, kind: str = "vowel") -> Stem:
     if new == "i" and verb.root.endswith("e") and kind == "stressed":
         new = "í"
+    if new in ("í", "ú"):
+        why += f" Akcent nad {new} pokazuje, że to osobna sylaba."
     return Stem(_split_at_vowel(verb, new), why, frozenset({"vowel"}))
+
+
+def _where(verb: Verb, persons: str) -> str:
+    """Names the persons, unless the verb has only the third one: nieva, duele."""
+    return "" if "1sg" in verb.gaps else f" w formach {persons}"
 
 
 def _honest(cells: dict[str, tuple[Answer, ...]]) -> dict[str, tuple[Answer, ...]]:
@@ -237,7 +244,7 @@ def _present(verb: Verb) -> dict[str, tuple[Answer, ...]]:
                 stem = replace(stem, why=f"Tutaj {a} zostaje. W tym czasie {verb.lemma} zmienia {a} na {b} "
                                          f"tylko w formach {persons}.")
             else:
-                stem = _changed(verb, b, f"W tym czasie {verb.lemma} zmienia {a} na {b} w formach {persons}.", "stressed")
+                stem = _changed(verb, b, f"W tym czasie {verb.lemma} zmienia {a} na {b}{_where(verb, persons)}.", "stressed")
         if verb.glide and person in BOOT and not (person == "1sg" and verb.yo):
             stem = Stem((*stem.pieces, ("", "y")), "W tej formie przed końcówką pojawia się y.", frozenset({"y"}))
         out[person] = (_join(verb, _spelled(verb, stem, ending), ending),)
@@ -262,7 +269,8 @@ def _subjunctive(verb: Verb) -> dict[str, tuple[Answer, ...]]:
                                 "stressed" if person in BOOT else "vowel")
             elif person in BOOT:
                 rest = f", a dla nosotros i vosotros {a} na {weak}" if weak else ""
-                stem = _changed(verb, b, f"W tym czasie {verb.lemma} zmienia {a} na {b} w formach yo, tú, él i ellos{rest}.")
+                stem = _changed(verb, b, f"W tym czasie {verb.lemma} zmienia {a} na {b}"
+                                          f"{_where(verb, 'yo, tú, él i ellos')}{rest}.")
             elif weak:
                 stem = _changed(verb, weak, f"W tym czasie {verb.lemma} zmienia {a} na {weak} dla nosotros i vosotros, "
                                             f"a w pozostałych osobach {a} na {b}.")
@@ -453,6 +461,8 @@ def _imperative(verb: Verb, present, subjunctive) -> dict[str, tuple[Answer, ...
     if verb.pronominal:
         cuts = {"1pl": "s", "2pl": "d"}
         out = {p: tuple(_with_pronoun(a, PRONOUN[p], cuts.get(p, "")) for a in answers) for p, answers in out.items()}
+        if whole := _full(verb, "imp.aff.2pl"):  # idos, not íos
+            out["2pl"] = whole[0]
     return {p: out[p] for p in FIVE}
 
 

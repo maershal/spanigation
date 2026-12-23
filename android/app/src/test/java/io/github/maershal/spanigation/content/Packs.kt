@@ -31,6 +31,13 @@ object Packs {
     /** Seventy more verbs with their places in the ranking. */
     val rankedVerbTenses = listOf("presente", "indefinido", "imperfecto", "perfecto").map { text("content/czasowniki-36-105-$it.json") }
 
+    /** Verbs up to 400 in the same four tenses. */
+    val everydayVerbTenses = listOf("presente", "indefinido", "imperfecto", "perfecto").map { text("content/czasowniki-106-400-$it.json") }
+
+    /** One tense and one mood for all 400 verbs; commands leave out verbs that nobody commands. */
+    val future = text("content/czasowniki-1-400-futuro.json")
+    val commands = text("content/czasowniki-1-400-rozkazy.json")
+
     /** Only places for the verbs of [verbTenses] and [moreVerbTenses]. */
     val places = text("content/miejsca-w-rankingu-1-35.json")
 

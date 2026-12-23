@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from factory.engine import CATEGORIES, FIVE, SIX, conjugate, is_regular, result_of, source_of
-from factory.lexicon import CORE, NEXT, PROBES, SECOND, THIRD, VERBS
+from factory.lexicon import CORE, FOURTH, NEXT, NO_COMMANDS, PROBES, SECOND, THIRD, VERBS
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -209,7 +209,42 @@ def test_non_finite(lemma, gerund, participles):
     assert forms["nf.part", "none"] == participles
 
 
-@pytest.mark.parametrize("verb", CORE + SECOND + THIRD + NEXT + PROBES, ids=lambda v: v.lemma)
+# Typed by hand, not copied from the tool.
+@pytest.mark.parametrize("lemma, category, forms", [
+    ("convencer", "ind.pres", "convenzo convences convence convencemos convencéis convencen"),
+    ("oler", "ind.pres", "huelo hueles huele olemos oléis huelen"),
+    ("actuar", "ind.pres", "actúo actúas actúa actuamos actuáis actúan"),
+    ("esquiar", "ind.pres", "esquío esquías esquía esquiamos esquiáis esquían"),
+    ("prohibir", "ind.pres", "prohíbo prohíbes prohíbe prohibimos prohibís prohíben"),
+    ("sonreír", "ind.pres", "sonrío sonríes sonríe sonreímos sonreís sonríen"),
+    ("corregir", "ind.pres", "corrijo corriges corrige corregimos corregís corrigen"),
+    ("traducir", "ind.pret", "traduje tradujiste tradujo tradujimos tradujisteis tradujeron"),
+    ("destruir", "ind.pret", "destruí destruiste destruyó destruimos destruisteis destruyeron"),
+    ("preferir", "ind.pret", "preferí preferiste prefirió preferimos preferisteis prefirieron"),
+    ("obtener", "ind.fut", "obtendré obtendrás obtendrá obtendremos obtendréis obtendrán"),
+    ("caber", "ind.fut", "cabré cabrás cabrá cabremos cabréis cabrán"),
+    ("sonreír", "ind.fut", "sonreiré sonreirás sonreirá sonreiremos sonreiréis sonreirán"),
+    ("apagar", "imp.aff", "apaga apague apaguemos apagad apaguen"),
+    ("elegir", "imp.aff", "elige elija elijamos elegid elijan"),
+])
+def test_new_families_have_the_expected_forms(lemma, category, forms):
+    persons = table(lemma)
+    assert [persons[c][0] for c in persons if c[0] == category] == forms.split()
+
+
+@pytest.mark.parametrize("lemma, forms", [
+    ("irse", ["vete", "váyase", "vámonos/vayámonos", "idos/iros", "váyanse"]),
+    ("reírse", ["ríete", "ríase", "riámonos", "reíos", "ríanse"]),
+    ("reunirse", ["reúnete", "reúnase", "reunámonos", "reuníos", "reúnanse"]),
+    ("despedirse", ["despídete", "despídase", "despidámonos", "despedíos", "despídanse"]),
+    ("acostarse", ["acuéstate", "acuéstese", "acostémonos", "acostaos", "acuéstense"]),
+])
+def test_commands_with_a_pronoun(lemma, forms):
+    persons = table(lemma)
+    assert ["/".join(persons[c]) for c in persons if c[0] == "imp.aff"] == forms
+
+
+@pytest.mark.parametrize("verb", CORE + SECOND + THIRD + FOURTH + NEXT + PROBES, ids=lambda v: v.lemma)
 def test_every_verb_is_complete_and_rebuildable(verb):
     forms, gaps = conjugate(verb.lemma)
     cells = [(f.category, f.person) for f in forms] + list(gaps)
@@ -241,7 +276,7 @@ def test_rules_state_where_the_change_applies():
 
 
 def test_a_tense_is_called_regular_only_as_a_whole():
-    for verb in CORE + SECOND + PROBES:
+    for verb in VERBS.values():
         for category in ("ind.pres", "ind.pret", "ind.impf", "subj.pres"):
             answers = [a for f in conjugate(verb.lemma)[0] if f.category == category for a in f.answers]
             claims = ["Odmiana regularna w tym czasie." in a.rule for a in answers]
@@ -251,8 +286,10 @@ def test_a_tense_is_called_regular_only_as_a_whole():
 
 def test_unknown_verb_is_refused():
     with pytest.raises(KeyError):
-        conjugate("bailar")
+        conjugate("tejer")
 
 
 def test_reference_set_has_the_agreed_verbs():
-    assert len(CORE) == 25 and len(VERBS) == sum(map(len, (CORE, SECOND, THIRD, NEXT, PROBES)))
+    assert len(CORE) == 25 and len(VERBS) == sum(map(len, (CORE, SECOND, THIRD, FOURTH, NEXT, PROBES)))
+    assert len({v.id for v in VERBS.values()}) == len(VERBS)  # soñar is not sonar
+    assert NO_COMMANDS <= set(VERBS)

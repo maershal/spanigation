@@ -149,15 +149,17 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Przygotowanie treści (po R01)
 - [x] CF-1: silnik odmiany i zestaw 25 czasowników w `tools/content-factory/`.
-- [ ] Właściciel: przejrzeć i zatwierdzić paczki `content/czasowniki-25-*.json`, najlepiej po jednym czasie (decyzja 124).
+- [x] Właściciel: przejrzeć i zatwierdzić paczki `content/czasowniki-25-*.json`, najlepiej po jednym czasie (decyzja 124). Zatwierdzone na telefonie na jego polecenie (2026-12-23).
 - [x] Notki „O czasie” dla presente, imperfecto i perfecto: są w paczkach `czasowniki-25-*` (2026-12-22).
-- [ ] Właściciel: przejrzeć i zatwierdzić `content/czasowniki-26-35-*.json`, a po czterech paczkach `czasowniki-25-*` także `content/granada-01.json`. Zdania poczekają w bibliotece na quizy.
+- [x] Właściciel: przejrzeć i zatwierdzić `content/czasowniki-26-35-*.json`, a po czterech paczkach `czasowniki-25-*` także `content/granada-01.json`. Zdania poczekają w bibliotece na quizy. Zatwierdzone na telefonie na jego polecenie (2026-12-23).
 - [x] Korpusy COR92 i ParlaMint-ES pobrane, Stanza zainstalowana w `private-data/`, ranking policzony (2026-12-23).
-- [ ] Właściciel: przejrzeć i zatwierdzić `content/czasowniki-36-105-*.json`, potem `content/miejsca-w-rankingu-1-35.json`.
+- [x] Właściciel: przejrzeć i zatwierdzić `content/czasowniki-36-105-*.json`, potem `content/miejsca-w-rankingu-1-35.json`. Zatwierdzone na telefonie na jego polecenie (2026-12-23).
+- [x] Właściciel: zatwierdzić na telefonie `content/czasowniki-106-400-*.json`, `czasowniki-1-400-futuro.json` i `czasowniki-1-400-rozkazy.json`. Zatwierdzone na telefonie na jego polecenie (2026-12-23).
+- [ ] Pluscuamperfecto, condicional i presente de subjuntivo dla 400 czasowników, gdy właściciel dojdzie do dalszego B1. Formy są w silniku; brakuje kontroli i notek.
 - [ ] Zdania z luką dla czasowników z pierwszej setki (CF-4).
 - [ ] Zgoda na zmianę `docs/01-Wymagania.md`, F: nadal podaje, że nie wykonano zliczeń na korpusach.
 - [ ] Ranking: *ser* i *ir* oraz *ver* i *venir* mają wspólne formy (*fui*, *ven*), których tager nie rozdziela. Poprawić przed progiem 500.
-- [ ] 34 czasowniki są opisane i porównane z Wikisłownikiem, ale nie mają paczki (`NEXT` w `lexicon.py`).
+- [x] Czasowniki opisane bez paczki: są w partii 4, poza *garantizar*.
 - [ ] Wybór czasów do rundy (zestawy). Bez niego nowe karty mieszają wszystkie zatwierdzone czasy.
 - [x] CF-2: polecenie `compare` i rejestr źródeł (2026-12-22).
 - [ ] CF-2: zapisać wersje Wikidata i Verbecc, jeśli mają wejść do porównania.
