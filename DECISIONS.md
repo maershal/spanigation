@@ -134,6 +134,9 @@
 | 130 | 2026-12-23 | Pierwsza setka to pierwsze 100 rodzin rankingu bez słów, które w samych rozmowach są poza pierwszymi 200. Pominięto tylko *aprobar*; pozycje zostają oryginalne, z luką | Rozdział F pozwala, by termin specjalistyczny ustąpił codziennemu. Jawny próg zastępuje wybór „na oko” |
 | 131 | 2026-12-23 | Bezokoliczniki wymyślone przez tager (*permítar*) naprawia odmiana z własnego silnika; gdy pasuje więcej niż jeden czasownik i nic nie rozstrzyga, słowo nie jest liczone. Wyjątki są w `ranking/decisions.tsv` | Błąd był systematyczny i zaniżał m.in. *permitir* i *seguir* |
 | 132 | 2026-12-23 | Partia 3 to cztery paczki po 70 czasowników, po jednej na czas. Rangi 35 starszych czasowników są w osobnej małej paczce | Mniej importów na telefonie niż przy siedmiu partiach po 10. Starsze paczki pozostają bez zmian poza jednym zdaniem przy *oír* i *leer* |
+| 134 | 2026-12-23 | Na życzenie właściciela: 400 czasowników w czasach do A2 i wczesnego B1. To presente, indefinido, imperfecto, perfecto, rozkazy twierdzące i futuro simple. Bez pluscuamperfecto, condicional i subjuntivo | Decyzja właściciela wyprzedza tabelę progów z rozdziału F, gdzie rozkazy są dopiero przy 1000. Zestaw kategorii dobrało AI |
+| 135 | 2026-12-23 | Wybór 106–400: rodziny z pierwszych 400 miejsc rankingu, które w rozmowach są w pierwszych 300, bez dziesięciu formalnych (lista w teście), oraz codzienne czasowniki dobrane ręcznie, np. *desayunar*, *ducharse*. Czasownik spoza tabeli rankingu nie ma pozycji | Nagrania i debaty prawie nie zawierają czynności domowych. Wybór ręczny jest jawny i nie udaje rankingu |
+| 136 | 2026-12-23 | Rozkazów nie uczymy dla 58 czasowników, przy których są nienaturalne (*costar, morir, caerse*). O pogodzie uczymy tylko trzeciej osoby liczby pojedynczej, a *soler* tylko w presente i imperfecto | Forma poprawna w tabeli, której nikt nie mówi, zabiera miejsce potrzebnym kartom |
 
 ## Biblioteki dodane w etapie 03
 

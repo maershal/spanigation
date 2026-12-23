@@ -43,4 +43,28 @@ NOTES = {note["category"]: note for note in (
           ("¿Has estado alguna vez en Granada?", "Byłeś kiedyś w Granadzie?", "Pytanie o doświadczenie z całego życia do teraz."),
           ("Todavía no hemos comprado las entradas.", "Jeszcze nie kupiliśmy biletów.", "Brak biletów jest ważny teraz."),
           ("He perdido las llaves y no puedo entrar.", "Zgubiłem klucze i nie mogę wejść.", "Skutek trwa: nadal stoję przed drzwiami.")),
+    _note("ind.fut",
+          "Futuro simple mówi o przyszłości: przewiduje, zapowiada albo obiecuje. "
+          "Może też wyrażać przypuszczenie o tym, co dzieje się teraz.",
+          "Określenia mañana, la semana que viene, algún día często towarzyszą futuro, ale same nie wybierają czasu.",
+          "Voy a llamar a Ana to zwykle zamiar albo plan. Llamaré a Ana brzmi jak obietnica lub zapowiedź. "
+          "W wielu sytuacjach pasują obie formy.",
+          "Po si w znaczeniu „jeśli” nie używaj futuro. Mówimy „si llueve, nos quedaremos en casa”, "
+          "choć po polsku jest „jeśli będzie padać”.",
+          ("Mañana lloverá en el norte.", "Jutro na północy będzie padać.", "Przewidywanie."),
+          ("Te llamaré esta noche.", "Zadzwonię do ciebie dziś wieczorem.", "Obietnica."),
+          ("Si tengo tiempo, iré a verte.", "Jeśli będę mieć czas, przyjdę do ciebie.",
+           "Po si stoi presente, a futuro mówi o skutku."),
+          ("¿Dónde está Luis? Estará en casa.", "Gdzie jest Luis? Pewnie jest w domu.", "Przypuszczenie o chwili obecnej.")),
+    _note("imp.aff",
+          "Imperativo afirmativo służy do poleceń, próśb, rad i zaproszeń. Nie ma formy yo.",
+          "Zwroty por favor, venga, anda często towarzyszą rozkazom, ale rozkaz może też stać sam.",
+          "Tú i vosotros nie biorą formy z subjuntivo: habla, hablad. Usted, nosotros i ustedes biorą formę "
+          "z presente de subjuntivo: hable, hablemos, hablen.",
+          "Zakaz tworzymy inaczej: habla, ale no hables. Zaimek dołączamy na końcu rozkazu, np. siéntate, "
+          "a w zakazie stoi przed czasownikiem: no te sientes.",
+          ("Abre la ventana, por favor.", "Otwórz okno, proszę.", "Prośba do jednej osoby, z którą jesteś na ty."),
+          ("Chicos, sentaos aquí.", "Usiądźcie tutaj, chłopaki.", "Vosotros: przed os znika -d (wyjątek: idos od irse)."),
+          ("Siga todo recto y gire a la derecha.", "Proszę iść prosto i skręcić w prawo.", "Wskazówki dla osoby na usted."),
+          ("Ven a cenar con nosotros.", "Przyjdź do nas na kolację.", "Zaproszenie. Ven to krótka forma dla tú.")),
 )}

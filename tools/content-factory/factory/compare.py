@@ -17,6 +17,14 @@ ACCEPTED = {
     ("escribir", "nf.part", "none"): "Wikisłownik dodaje rzadkie escripto",
     ("haber", "ind.pres", "3sg"): "Wikisłownik dodaje nieosobowe hay",
     ("pagar", "nf.part", "none"): "Wikisłownik dodaje przymiotnikowe pago",
+    ("apagar", "nf.part", "none"): "Wikisłownik dodaje przymiotnikowe apago",
+    ("describir", "nf.part", "none"): "Wikisłownik dodaje descripto, używane w Argentynie i Urugwaju",
+    ("elegir", "nf.part", "none"): "Wikisłownik dodaje przymiotnikowe electo",
+}
+# The source also lists the form with a plain vowel, which we do not teach: (taught, also listed).
+PLAIN_TOO = {
+    "acostarse": ("uest", "ost"),  # acosta belongs to acostar "to come alongside"
+    "fregar": ("ieg", "eg"),  # frega is regional, not used in Spain
 }
 
 
@@ -75,6 +83,8 @@ def compare(verb: Verb, folder: Path) -> tuple[int, list[str]]:
             expected = {attach(w, "se") if category == "nf.ger" else f"{PRONOUN[person]} {w}" for w in expected}
         if category == "imp.neg":
             expected = {f"no {w}" for w in expected}
+        if verb.lemma in PLAIN_TOO:
+            expected -= {w.replace(*PLAIN_TOO[verb.lemma]) for w in expected if PLAIN_TOO[verb.lemma][0] in w}
         compared += 1
         actual = {a.text for a in form.answers}
         if actual != expected and (verb.lemma, category, person) not in ACCEPTED:

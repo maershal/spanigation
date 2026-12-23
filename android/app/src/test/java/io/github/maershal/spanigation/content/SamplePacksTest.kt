@@ -72,7 +72,18 @@ class SamplePacksTest {
         val ranks = (places.verbs + ranked.flatMap { it.verbs }.distinct()).map { checkNotNull(it.rank) }
         assertEquals("Every verb has its own place", 105, ranks.distinct().size)
         assertEquals(105, ranks.size)
-        for (pack in packs + more + ranked) {
+        val everyday = Packs.everydayVerbTenses.map { valid(it) }
+        assertEquals(listOf(1752, 1746, 1752, 1746), everyday.map { it.forms.size })
+        assertEquals(listOf(1746, 1740, 1746, 1758), everyday.map { it.builds.size })
+        val future = valid(Packs.future)
+        val commands = valid(Packs.commands)
+        assertEquals(listOf(400, 2372, 2372, 28, 1), future.run { listOf(verbs, forms, builds, notApplicable, notes).map { it.size } })
+        assertEquals(listOf(342, 1710, 1693, 0, 1), commands.run { listOf(verbs, forms, builds, notApplicable, notes).map { it.size } })
+        assertEquals(setOf(VerbCategory.FUTURE), future.forms.map { it.slot.category }.toSet())
+        val placed = (places.verbs + ranked.flatMap { it.verbs } + everyday.flatMap { it.verbs }).toSet()
+        assertEquals("A verb is the same in every pack", placed, future.verbs.toSet())
+        assertTrue(placed.containsAll(commands.verbs))
+        for (pack in packs + more + ranked + everyday + future + commands) {
             val lemmas = pack.verbs.associate { it.id to it.lemma }
             val forms = pack.forms.associateBy { it.id }
             for (build in pack.builds) {

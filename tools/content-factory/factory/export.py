@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .engine import CATEGORIES, conjugate, is_regular
-from .lexicon import CORE, SECOND, THIRD, Verb
+from .lexicon import CORE, FOURTH, NO_COMMANDS, SECOND, THIRD, Verb
 from .notes import NOTES
 from .ranking import ranks
 
@@ -13,6 +13,9 @@ TOOL = Path(__file__).resolve().parents[1]
 LIMIT = 5 * 1024 * 1024
 FREQUENCY = ("Kolejność: częstość w wybranych źródłach, własne obliczenie z korpusów COR92 (Språkbanken) "
              "i ParlaMint-ES 5.0 (CLARIN.SI), oba CC BY 4.0.")
+LEARNT = CORE + SECOND + THIRD + FOURTH
+CHECKED = ("Formy i objaśnienia z własnego silnika odmiany; proste formy porównane z angielskim Wikisłownikiem. "
+           "{} napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-23. " + FREQUENCY)
 START = (("presente", "ind.pres"), ("indefinido", "ind.pret"), ("imperfecto", "ind.impf"), ("perfecto", "ind.perf"))
 
 
@@ -48,6 +51,14 @@ RELEASES = {release.id: release for release in (
               f"Znaczenia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-23. {FREQUENCY}",
               TOOL.parents[1] / "content", (category,), THIRD, ranked=True)
       for name, category in START),
+    *(Release(f"czasowniki-106-400-{name}", f"Czasowniki 106–400 – {name}", CHECKED.format("Znaczenia"),
+              TOOL.parents[1] / "content", (category,), FOURTH, ranked=True)
+      for name, category in START),
+    Release("czasowniki-1-400-futuro", "400 czasowników – futuro simple", CHECKED.format("Znaczenia i notka"),
+            TOOL.parents[1] / "content", ("ind.fut",), LEARNT, notes=True, ranked=True),
+    Release("czasowniki-1-400-rozkazy", "Rozkazy – imperativo afirmativo", CHECKED.format("Znaczenia i notka"),
+            TOOL.parents[1] / "content", ("imp.aff",), tuple(v for v in LEARNT if v.lemma not in NO_COMMANDS),
+            notes=True, ranked=True),
     # The older packs stay as they are; this one only adds places to their verbs.
     Release("miejsca-w-rankingu-1-35", "Miejsca w rankingu – pierwsze 35 czasowników", FREQUENCY,
             TOOL.parents[1] / "content", (), CORE + SECOND, ranked=True),
@@ -73,7 +84,7 @@ def build_pack(release: Release) -> dict:
             raise ValueError(f"{verb.lemma} has no Polish meaning")
         entry = {"id": verb.id, "lemma": verb.lemma, "pl": verb.pl,
                  "regularity": "regular" if is_regular(verb.lemma) else "irregular"}
-        if release.ranked:
+        if verb.base in places:  # an everyday verb may be missing from both sources
             entry["rank"] = places[verb.base]
         pack["verbs"].append(entry | ({"pronominal": True} if verb.pronominal else {}))
         forms, gaps = conjugate(verb.lemma)

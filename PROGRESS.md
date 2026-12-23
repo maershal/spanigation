@@ -75,7 +75,15 @@ Ranking i pierwsza setka (CF-3), 2026-12-23 ([decyzje](DECISIONS.md) 129–132):
 - `spanish-checker` w dwóch częściach przeczytał wszystkie 1664 formy i objaśnienia: bez błędów. Przyjęto dziewięć sugestii (osiem znaczeń i zdanie o zmianie i na y); druga kontrola zmienionych wpisów też bez błędów.
 - Testy: 377 narzędzia, 187 lokalnych aplikacji i lint bez błędów. Emulator (API 37), jeden pełny przebieg na czystym urządzeniu: 223 testy, 222 przeszły, 1 pominięty (głos es-ES). Potem zmieniły się tylko opisy w paczkach, więc na ostatecznych plikach powtórzono testy lokalne i 11 testów importu, bez błędów. Test importu wczytuje wszystkie 14 plików: 105 haseł, 2498 form, 2448 objaśnień, 4 notki i 8 zdań.
 
-Niewykonane: ręczny import partii 2 i 3 na ekranie, import na telefonie właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
+400 czasowników do A2 i wczesnego B1, 2026-12-23 ([decyzje](DECISIONS.md) 134–136):
+- `content/czasowniki-106-400-*.json`: 295 czasowników w presente, indefinido, imperfecto i perfecto. `czasowniki-1-400-futuro.json`: futuro simple dla wszystkich 400. `czasowniki-1-400-rozkazy.json`: rozkazy 342 czasowników. Dwie nowe notki „O czasie”.
+- Porównanie z zapisanym Wikisłownikiem: 406 czasowników, 21 423 pozycje, bez niewyjaśnionych różnic. Nie obejmuje czasów złożonych i rozkazów z zaimkiem; te przeczytał tylko `spanish-checker`.
+- `spanish-checker` w trzech częściach znalazł dwa błędy: znaczenie *aprobar* i liczbę mnogą *nevar*. Po poprawkach dwie kolejne kontrole zmienionych wpisów bez błędów.
+- Testy: 663 narzędzia, 187 lokalnych aplikacji i lint bez błędów. Na emulatorze 11 testów importu: wszystkie 20 paczek po kolei dają 400 haseł, 13 576 form, 13 503 objaśnienia, 6 notek i 8 zdań, bez konfliktów. Pełnego zestawu testów na emulatorze nie powtarzano, bo kod aplikacji się nie zmienił.
+- Ułożenie rundy z 400 haseł w sześciu kategoriach trwało na emulatorze 0,4–1,2 s (pięć prób).
+- Telefon właściciela: aplikacja zaktualizowana bez utraty danych, zatwierdzone `czasowniki-25-presente` i `czasowniki-25-indefinido`. Pozostałe paczki czekają.
+
+Niewykonane: import pozostałych paczek na telefonie, ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## Zmiany W1–W6
 
