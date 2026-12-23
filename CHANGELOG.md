@@ -87,8 +87,13 @@
 - Podsumowanie rundy osobno liczy odpowiedzi wybrane z opcji i karty ze słuchu.
 - „Quizy”: zdania z luką do wpisania albo odpowiedzi w myślach, z wyborem poziomu i tematu. Po odpowiedzi widać całe zdanie i wyjaśnienie, można go posłuchać. Przerwany quiz wraca w to samo miejsce.
 - W wybranych zdaniach quiz może ukryć czas lub osobę. Przy ukrytym czasie uznaje każdą formę dopuszczoną w zdaniu.
+- „Zmień zestaw” filtruje też według regularności, końcówki bezokolicznika, czasowników zwrotnych, pojedynczych zaimków i ulubionych. Jeden przełącznik pomija *vosotros/as*.
+- „W ćwiczeniach”: przełącznik całego czasownika albo jednej formy, na ekranie czasownika i w książce, z licznikiem włączonych form.
+- Lista czasowników ma filtry „W ćwiczeniach”, „Wyłączone” i „Ulubione” oraz „Włącz wszystko”. Wyłączone czasowniki nadal da się znaleźć.
+- Gdy z powodu wyłączeń nie ma czego ćwiczyć, „Dzisiaj” mówi o tym i prowadzi do ich listy.
+- Ulubione czasowniki oznaczane gwiazdką.
+- Baza przechodzi z wersji 4 do 5 i pamięta ulubione. Oceny, terminy i wyłączenia zostają bez zmian. Starsza wersja aplikacji nie otworzy już takiej bazy.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 
 - Ostatnia sekcja dolnego paska: Postępy.
-- Przełączniki „W ćwiczeniach” i filtry włączenia na liście.

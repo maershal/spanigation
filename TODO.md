@@ -125,10 +125,10 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Sortowanie według rangi: decyzja właściciela, gdy pojawią się dane. Hasła bez rangi jako osobna grupa „brak danych”.
 - [x] W2: dolny pasek razem z drugą działającą sekcją (09b, „Dzisiaj” i „Biblioteka”).
 - [x] W6: tabela wyłączeń z ćwiczeń, migracja 2 → 3 i dobór nowych rund (11a, decyzje 113–115).
-- [ ] W6: przełączniki „W ćwiczeniach”, liczba x/y, „Włącz wszystkie formy” i filtry listy (11b).
-- [ ] 11b: gdy pula jest pusta przez wyłączenia, „Dzisiaj” ma wskazać je jako powód i prowadzić do ich listy (C „Wyłączenie z ćwiczeń”).
+- [x] W6: przełączniki „W ćwiczeniach”, liczba x/y, „Włącz wszystkie formy” i filtry listy (11b).
+- [x] 11b: gdy pula jest pusta przez wyłączenia, „Dzisiaj” ma wskazać je jako powód i prowadzić do ich listy (C „Wyłączenie z ćwiczeń”).
 - [x] 11a: test `allTensesOpenFromTheBookAndReturnToIt` ma czekać na rozwinięcie wiersza, zamiast sprawdzać je od razu po stuknięciu.
-- [ ] Kopia prywatna (etap 12) musi obejmować tabelę `practice_exclusions` (G03). Bez niej przywrócenie włączyłoby z powrotem wszystkie formy.
+- [ ] Kopia prywatna (etap 12) musi obejmować tabele `practice_exclusions` i `favorites` (G03, P08). Bez nich przywrócenie włączyłoby z powrotem wszystkie formy i zgubiło ulubione.
 
 ## Po wspólnych elementach interfejsu
 - [x] Nowe zrzuty 04, 07 i 08 w `docs/Screenshots/` (2026-12-23).
@@ -144,7 +144,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Po wyborze zestawu
 - [ ] Właściciel: wypróbować „Zmień zestaw” na telefonie z 400 czasownikami.
-- [ ] Reszta zestawu ze specyfikacji: poziomy, regularność, czasowniki zwrotne, ulubione i „Zapisz zestaw”.
+- [x] Regularność, czasowniki zwrotne i ulubione w zestawie (P05).
+- [ ] Reszta zestawu ze specyfikacji: poziomy i „Zapisz zestaw”.
 - [ ] Zawężenie osób pomija gerundio i participio, bo nie mają osoby. Gdy trafią do biblioteki, ekran ma to powiedzieć.
 - [ ] Obejrzeć ekran poziomo i z TalkBackiem.
 
@@ -172,10 +173,15 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Oceny i terminy nadal giną po odinstalowaniu. Ochroni je dopiero kopia prywatna (etap 12).
 
 ## Po usunięciu wąskich gardeł
-- [ ] P05: filtr „bez zwrotnych” ma użyć `FormFilter.NON_PRONOMINAL_OR_UNKNOWN`, nie samego `false` (decyzja 158).
+- [x] P05: filtr „bez zwrotnych” ma użyć `FormFilter.NON_PRONOMINAL_OR_UNKNOWN`, nie samego `false` (decyzja 158).
 - [ ] Właściciel: obejrzeć w „Importuj paczkę” kartę „Paczki z aplikacji”. Pokazuje identyfikatory paczek, bo lista wydań nie zawiera ich tytułów.
 - [ ] Zmierzyć na telefonie „Dzisiaj” i „Zmień zestaw” przy 430 czasownikach.
 - [ ] Obejrzeć kartę „Paczki z aplikacji” na 320 dp z tekstem 200% i z TalkBackiem.
+
+## Po filtrach, wyłączeniach i ulubionych (P05)
+- [ ] Właściciel: wypróbować na telefonie nowe filtry, przełączniki „W ćwiczeniach” i gwiazdkę. Aktualizacja przenosi bazę do wersji 5 i starsza wersja aplikacji już jej nie otworzy.
+- [ ] Na telefonie z TalkBackiem: gwiazdka, przełącznik hasła i formy, filtry listy.
+- [ ] Quiz bez pasujących zdań nie mówi jeszcze, że powodem mogą być wyłączenia; mówi to tylko „Dzisiaj”.
 
 ## Przed quizami (etap 09)
 - [x] Pole luki używa `fitsAnswer` i `keepWithinLimit` (decyzja 79), bez własnego limitu (P04).
