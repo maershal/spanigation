@@ -4,7 +4,7 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
-- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 606 form, 14 533 objaśnienia, 6 notek i 83 zdania. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, zostaje bez zmian.
+- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 606 form, 14 533 objaśnienia, 6 notek i 83 zdania. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby i miejsca w rankingu. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
@@ -139,6 +139,19 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 | `spanish-checker`, nowe teksty | Dziewięć uwag, wszystkie poprawione; druga kontrola bez błędów w aplikacji |
 
 Niewykonane: telefon właściciela, trzy tempa i samoczynne czytanie prawdziwym głosem (sprawdzone na atrapie silnika), TalkBack ze słuchu, ekran poziomo.
+
+## Sprawdzone przy wydajności przed P02–P10
+
+2026-12-23 ([decyzje](DECISIONS.md) 157–161), PR #52. Schemat bazy, `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu. PR scalono, zanim skończyły się testy na emulatorze.
+
+| Próba | Wynik |
+|---|---|
+| Kompilacja, testy lokalne i lint (`bdca696` i `8bcf976`) | 218 testów i lint bez błędów, 5 ostrzeżeń |
+| Zgodność prognozy mieszanej rundy z pełnym planem | Ten sam wynik dla 3000 losowych małych pul i 60 dużych |
+| Testy na emulatorze, pełny przebieg (`bdca696`) | 262: 238 przeszło, 1 pominięty (głos es-ES), 23 z błędem. Okno „System UI isn't responding” zasłoniło aplikację i zabrało jej fokus, więc nie działał m.in. schowek. Cztery błędy ekranu startowego to najpewniej zbyt wolne wczytywanie na przeciążonym komputerze |
+| Powtórka na świeżym emulatorze (`8bcf976`, wersja scalona) | 155 testów z 8 klas, w tym wszystkie klasy z błędami: wszystkie przeszły |
+
+Niewykonane: pozostałe 107 testów na `8bcf976` (na `bdca696` przeszły, poza jednym pominiętym), ponowne testy po połączeniu z wygodą rundy (PR #50) i pomiar szybkości. Dla właściciela: karta „Paczki z aplikacji” i szybkość na telefonie ([TODO](TODO.md)).
 
 ## Sprawdzone przy wyborze zestawu
 
