@@ -99,11 +99,7 @@ object SessionPlanner {
      * [plan] puts the number of verbs first, so another person counts only if it costs no verb. The one case in which
      * the seed decides is a tie between an impersonal form and another person; the answer is then true.
      */
-    fun willNextRoundBeMixed(
-        candidates: List<PlanCandidate>,
-        today: LocalDate,
-        maxQuestions: Int = MAX_QUESTIONS,
-    ): Boolean {
+    fun willNextRoundBeMixed(candidates: List<PlanCandidate>, today: LocalDate, maxQuestions: Int): Boolean {
         val byStatus = candidates.groupBy { ReviewSchedule.status(it.state, today) }
         val waiting = byStatus[ReviewStatus.TO_FIX].orEmpty() + byStatus[ReviewStatus.DUE].orEmpty()
         val fixed = firstInQueue(waiting, maxQuestions).map { it.slot }
