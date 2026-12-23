@@ -1,6 +1,7 @@
 """Sources, counting, file checks, comparison and drafts. All data here is made up or typed by hand."""
 
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -122,11 +123,20 @@ def test_sentences_have_two_contexts_for_each_target():
     assert len(exercises) == 8 and all(targets.count(t) == 2 for t in targets)
 
 
-def test_sample_sentences_use_twenty_new_forms():
-    exercises = load("zdania-01.json")["exercises"]
-    targets = {e["formIds"][0] for e in exercises}
-    earlier = {e["formIds"][0] for name in ("granada-01.json", "walencja-01.json") for e in load(name)["exercises"]}
-    assert len(exercises) == len(targets) == 20 and not targets & earlier
+def test_every_sentence_teaches_another_form():
+    packs = [load(f"zdania-{n:02}.json")["exercises"] for n in (1, 2)]
+    earlier = [load(name)["exercises"] for name in ("granada-01.json", "walencja-01.json")]
+    targets = [e["formIds"][0] for pack in packs for e in pack]
+    assert [len(pack) for pack in packs] == [20, 55] and len(set(targets)) == 75
+    assert not set(targets) & {e["formIds"][0] for pack in earlier for e in pack}
+    assert set(Counter(t.split(".")[0] for t in targets).values()) == {3}
+
+
+def test_no_sentence_is_repeated_between_packs():
+    packs = tuple(load(p.name) for p in sorted(CONTENT.glob("*.json")) if p.name != "talia-12.json")
+    for n in (1, 2):
+        path = CONTENT / f"zdania-{n:02}.json"
+        assert problems(path.read_bytes(), packs) == []
 
 
 def test_a_sentence_from_an_earlier_pack_is_found():
