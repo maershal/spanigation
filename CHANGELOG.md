@@ -55,7 +55,7 @@
 - Rozkład formy wygląda jak działanie, np. *ten + g − er + o*, ze znaczkiem typu zmiany i podobnymi formami innych czasowników. Zmienione litery są wyróżnione w tabeli dokładniej, także dodane (*tengo*).
 - Listę czasowników można ułożyć według częstości użycia, z miejscami i przedziałami po 100. Aplikacja pamięta wybór.
 - Paczka z 30 kolejnymi czasownikami, m.in. *detener, poseer, adquirir, garantizar*, w sześciu czasach i trybach.
-- Nowa instalacja ma od razu wszystkie 400 zatwierdzonych czasowników, bez importowania paczek.
+- Nowa instalacja ma od razu wszystkie 430 zatwierdzonych czasowników, bez importowania paczek.
 - Napis pod kartą mówi „Mieszane czasowniki i osoby” tylko wtedy, gdy to prawda. W rundzie z jedną osobą podaje tę osobę.
 
 ### Dokumentacja i treść

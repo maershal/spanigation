@@ -90,7 +90,7 @@ val copyBundledPacks = tasks.register<CopyPacksTask>("copyBundledPacks") {
         fileTree(repositoryDir.resolve("content")) {
             include("talia-startowa-01.json", "miejsca-w-rankingu-1-35.json", "granada-01.json")
             include("czasowniki-25-*.json", "czasowniki-26-35-*.json", "czasowniki-36-105-*.json", "czasowniki-106-400-*.json")
-            include("czasowniki-1-400-*.json")
+            include("czasowniki-1-400-*.json", "czasowniki-401-430.json")
         },
     )
 }
