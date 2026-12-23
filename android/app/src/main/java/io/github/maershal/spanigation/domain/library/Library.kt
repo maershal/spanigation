@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.Flow
 interface LibraryRepository {
     val summary: Flow<LibrarySummary>
 
-    /** Emits at once and then after every change of verbs, forms, explanations or sentences. */
+    /** Emits at once and then after every change of verbs, forms, explanations, sentences or switches of practice. */
     val changes: Flow<Unit>
 
     /**
@@ -61,7 +61,10 @@ interface LibraryRepository {
      */
     suspend fun formCandidates(filter: FormFilter = FormFilter()): List<FormCandidate>
 
-    /** The same for exercises. [filter] applies to the target form; empty [levels] or [topics] mean any. */
+    /** The size of [formCandidates], counted without reading them unless [FormFilter.pronouns] narrow the set. */
+    suspend fun countFormPool(filter: FormFilter = FormFilter()): PoolSize
+
+    /** The same as [formCandidates] for exercises. [filter] applies to the target form; empty [levels] or [topics] mean any. */
     suspend fun exerciseCandidates(
         filter: FormFilter = FormFilter(),
         levels: Set<Level> = emptySet(),
@@ -130,6 +133,7 @@ data class ExerciseCandidate(val exerciseId: String, val target: FormSlot, val r
 /**
  * An empty set or a null [maxRank] means no restriction.
  * In [regularities] and [pronominal] a null element selects verbs with no data, which are never guessed.
+ * To leave out pronominal verbs use [NON_PRONOMINAL_OR_UNKNOWN], not false alone.
  */
 data class FormFilter(
     val categories: Set<VerbCategory> = emptySet(),
@@ -155,4 +159,12 @@ data class FormFilter(
     /** A pack does not say which pronoun a sentence implies, so every cue of its person has to be allowed. */
     fun allowsSentence(target: FormSlot): Boolean =
         allowedPronouns(target) == target.category.pronouns(target.person)
+
+    companion object {
+        /**
+         * For [pronominal]: every verb that is not known to be pronominal. The bundled packs state only true and leave
+         * the field out otherwise, so false alone would match none of their verbs.
+         */
+        val NON_PRONOMINAL_OR_UNKNOWN: Set<Boolean?> = setOf(false, null)
+    }
 }

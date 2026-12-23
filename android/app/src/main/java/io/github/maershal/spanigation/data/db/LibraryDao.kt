@@ -7,6 +7,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Relation
 import androidx.room.Transaction
+import io.github.maershal.spanigation.domain.library.PoolSize
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.VerbSearchEntry
 import kotlinx.coroutines.flow.Flow
@@ -97,11 +98,11 @@ interface LibraryDao {
     @Query("SELECT * FROM notes WHERE active AND category = :category")
     suspend fun note(category: String): NoteWithExamples?
 
-    @Query("SELECT * FROM builds WHERE active AND formId = :formId ORDER BY answer")
-    suspend fun builds(formId: String): List<BuildEntity>
+    @Query("SELECT * FROM builds WHERE active AND formId IN (:formIds) ORDER BY formId, answer")
+    suspend fun buildsForForms(formIds: Collection<String>): List<BuildEntity>
 
-    @Query("SELECT * FROM build_blocks WHERE formId = :formId ORDER BY position")
-    suspend fun buildBlocks(formId: String): List<BuildBlockEntity>
+    @Query("SELECT * FROM build_blocks WHERE formId IN (:formIds) ORDER BY formId, answer, position")
+    suspend fun buildBlocksForForms(formIds: Collection<String>): List<BuildBlockEntity>
 
     /**
      * Blocks of all forms of one tense, except of [verbId], that change something besides the ending. The most frequent
@@ -143,6 +144,29 @@ interface LibraryDao {
         maxRank: Int?,
         includeUnranked: Boolean,
     ): List<CandidateRow>
+
+    /** Counts what [formCandidates] would give without everything switched off in practice. */
+    @Query(
+        """
+        SELECT COUNT(*) AS cards, COUNT(DISTINCT f.verbId) AS verbs
+        FROM forms f JOIN verbs v ON v.id = f.verbId
+        WHERE $FORM_FILTER
+            AND f.verbId NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'VERB')
+            AND f.id NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'FORM')
+        """,
+    )
+    suspend fun countFormPool(
+        anyCategory: Boolean,
+        categories: List<String>,
+        anyPerson: Boolean,
+        persons: List<String>,
+        anyRegularity: Boolean,
+        regularities: List<String>,
+        anyPronominal: Boolean,
+        pronominal: List<Int>,
+        maxRank: Int?,
+        includeUnranked: Boolean,
+    ): PoolSize
 
     /** The form columns describe the target form of the exercise. */
     @Query(

@@ -203,13 +203,13 @@
     <string name="summary_new_round">Nowa runda</string>
     <string name="summary_finish">Zakończ</string>
 
-    <string name="library_update_offered">Jest nowsza wersja talii startowej. Zmiany obejrzysz w „Importuj paczkę”. Do tego czasu uczysz się z dotychczasowej.</string>
+    <string name="library_updates_offered">Aplikacja ma zatwierdzone paczki, których nie ma w Twojej bibliotece. Obejrzysz je w „Importuj paczkę”.</string>
     <string name="library_import">Importuj paczkę</string>
     <string name="import_title">Import paczki</string>
     <string name="import_back">Wróć</string>
-    <string name="import_deck_update_title">Nowsza wersja talii startowej</string>
-    <string name="import_deck_update_body">Najpierw zobaczysz różnice. Bez Twojej zgody biblioteka się nie zmieni, a zatwierdzoną zmianę możesz cofnąć.</string>
-    <string name="import_deck_update_open">Zobacz różnice</string>
+    <string name="import_updates_title">Paczki z aplikacji</string>
+    <string name="import_updates_body">Tych zatwierdzonych paczek nie ma w Twojej bibliotece. Dodawaj je od góry, bo dalsze mogą korzystać z wcześniejszych. Najpierw zobaczysz różnice. Bez Twojej zgody biblioteka się nie zmieni, a zatwierdzoną zmianę możesz cofnąć.</string>
+    <string name="import_updates_open">Zobacz różnice: %1$s</string>
     <string name="import_new_title">Nowa paczka</string>
     <string name="import_new_body">Wklej skopiowany JSON albo wybierz jeden plik do 5 MiB. Najpierw zobaczysz podgląd.</string>
     <string name="import_paste">Wklej ze schowka</string>

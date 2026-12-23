@@ -7,6 +7,7 @@ import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbForm
+import kotlinx.coroutines.flow.Flow
 
 /**
  * The packs that come with the starter deck in a new installation, in the order they are stored. The owner imported
@@ -36,6 +37,19 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("granada-01", "8f897a189ca9ee677f9df6aef1b2d15b6aad136a8e56d1151097b5ec2a36f57b"),
     PackRelease("czasowniki-401-430", "157efbe9750abe92024b7cf647798ffd4407000a281883da1ca14c4c647575bb"),
 )
+
+/** Approved packs that come with the app but are not in the library, e.g. because it is older than they are. */
+interface BundledPacks {
+    /**
+     * In the order in which they depend on each other. Empty until the files have been looked through, and for an empty
+     * library. A release is left out while its draft waits for a decision, once the draft was rejected, and as long as
+     * the release is in force. Nothing here changes the library: that takes [PackImport].
+     */
+    val availableUpdates: Flow<List<PackRelease>>
+
+    /** The text of [release] for [PackImport.check]. Throws [java.io.IOException] unless it is that very release. */
+    suspend fun read(release: PackRelease): String
+}
 
 /**
  * Joins packs that repeat each other's verbs, so that every record is stored once. A record that comes back with

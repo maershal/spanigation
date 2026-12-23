@@ -43,16 +43,24 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.db.CountingLibrary
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.ui.library.VerbContent
 import io.github.maershal.spanigation.ui.library.VerbScreen
 import io.github.maershal.spanigation.ui.library.VerbViewModel
 import io.github.maershal.spanigation.ui.library.verbContent
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -339,6 +347,34 @@ class VerbFlowTest {
         waitFor(header(PRETERITE))
         compose.onNodeWithContentDescription("Wróć do listy").performClick()
         assertEquals(1, backs)
+    }
+
+    @Test
+    fun unfoldingATenseReadsOnlyThatOneUntilTheLibraryChanges() = runBlocking {
+        db.loadStarterDeck()
+        db.import(TENSES_PACK)
+        val library = CountingLibrary(db.repository)
+        viewModel = VerbViewModel("salir", null, library, speaker, saved)
+        val shown = launch(Dispatchers.Default) { viewModel.state.collect { } }
+        suspend fun waitForPages(vararg tenses: VerbCategory) = withTimeout(TIMEOUT) {
+            viewModel.state.first { (it.content as? VerbContent.Ready)?.pages?.keys == tenses.toSet() }
+        }
+        val (present, past) = listOf(VerbCategory.PRESENT, VerbCategory.PRETERITE)
+        waitForPages()
+        viewModel.setUnfolded(present, true)
+        waitForPages(present)
+        viewModel.setUnfolded(past, true)
+        waitForPages(present, past)
+        viewModel.setUnfolded(present, false)
+        waitForPages(past)
+        viewModel.setUnfolded(present, true)
+        waitForPages(present, past)
+        assertEquals(listOf(present, past), library.pages)
+
+        db.repository.setInPractice(PracticeTarget.FORM, "salir.pret.1sg", false)
+        withTimeout(TIMEOUT) { while (library.pages.size < 4) delay(20) }
+        assertEquals("Both again", setOf(present, past), library.pages.drop(2).toSet())
+        shown.cancelAndJoin()
     }
 
     /** What is left of an ordinary phone, 411 × 914 dp, above the bar and below the status bar. */
