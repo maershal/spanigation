@@ -1,11 +1,13 @@
 package io.github.maershal.spanigation.domain.settings
 
+import io.github.maershal.spanigation.domain.library.FormFilter
 import kotlinx.coroutines.flow.Flow
 
-/** [answerMethod] is the default for new rounds; an open round keeps its own method. */
+/** [answerMethod] and [practiceSet] are for new rounds; an open round keeps its own. */
 data class Settings(
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
     val answerMethod: AnswerMethod = AnswerMethod.IN_MIND,
+    val practiceSet: FormFilter = FormFilter(),
 )
 
 enum class ThemeChoice { SYSTEM, LIGHT, DARK }
@@ -18,4 +20,6 @@ interface SettingsRepository {
     suspend fun setTheme(theme: ThemeChoice)
 
     suspend fun setAnswerMethod(method: AnswerMethod)
+
+    suspend fun setPracticeSet(set: FormFilter)
 }

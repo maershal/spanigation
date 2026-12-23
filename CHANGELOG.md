@@ -51,6 +51,8 @@
 - Gęstsze tabele czasów: hasło ze znaczeniem i głośnikiem w jednym wierszu, niższe wiersze osób dotykalne na całej wysokości. Na zwykłym ekranie mieści się cały czas z jedną rozwiniętą osobą.
 - Jednakowe na wszystkich ekranach: strzałki rozwijania i przejścia, „Wróć”, „Posłuchaj” i zaznaczenie wyboru. Znaki tekstowe zastąpiły ikony, których czytnik ekranu nie wymawia.
 - W telefonie trzymanym poziomo „Dzisiaj” i „Biblioteka” stoją w kolumnie z lewej strony. Podpisy sekcji i zakładek nie łamią się w środku słowa przy dużym tekście.
+- „Zmień zestaw”: wybór czasów, osób i częstości czasowników do następnych rund, z liczbą pasujących kart. „Dzisiaj” pokazuje wybrany zestaw, a gdy trwa runda ze starszym, mówi o tym.
+- Napis pod kartą mówi „Mieszane czasowniki i osoby” tylko wtedy, gdy to prawda. W rundzie z jedną osobą podaje tę osobę.
 
 ### Dokumentacja i treść
 

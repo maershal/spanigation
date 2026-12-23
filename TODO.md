@@ -17,7 +17,7 @@
 
 ## Po aktualnych terminach (02b)
 - [x] Nowy zrzut `docs/Screenshots/01-home.png` ze zwiniętym motywem i szczegółami wersji (2026-12-22).
-- [ ] Napis „Mieszane czasowniki i osoby” pod kartą pojawia się także przy jednym czasowniku. Użyć tego samego warunku co na Dzisiaj (decyzja 67).
+- [x] Napis „Mieszane czasowniki i osoby” pod kartą ma ten sam warunek co na Dzisiaj (decyzja 67). Przy jednej osobie karta mówi np. „Tylko *tú*” (2026-12-23).
 
 ## Po karcie jak w Z01 (03)
 - [ ] Zgoda na zmianę `docs/01-Wymagania.md`, B01 i C „Ćwicz”: plakietka karty używa krótkiej nazwy dla `ind.pret` (decyzja 70), a tekst i makieta nadal podają pełną.
@@ -142,6 +142,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Prompty
 - [ ] Prompt 08. Prompty 05–07 nie są zapisane w `docs/prompty/`; były tylko w rozmowie.
 
+## Po wyborze zestawu
+- [ ] Właściciel: wypróbować „Zmień zestaw” na telefonie z 400 czasownikami.
+- [ ] Reszta zestawu ze specyfikacji: poziomy, regularność, czasowniki zwrotne, ulubione i „Zapisz zestaw”.
+- [ ] Zawężenie osób pomija gerundio i participio, bo nie mają osoby. Gdy trafią do biblioteki, ekran ma to powiedzieć.
+- [ ] Obejrzeć ekran poziomo i z TalkBackiem.
+
 ## Przed quizami (etap 09)
 - [ ] Pole luki ma użyć `fitsAnswer` i `keepWithinLimit` (decyzja 79), bez własnego limitu.
 - [ ] Zdanie nie mówi, którego zaimka dotyczy, np. *ellos* czy *ustedes*. Filtr samego *ustedes* pomija więc zdania w 3. osobie. Ustalić, jak to oznaczać.
@@ -160,7 +166,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Zgoda na zmianę `docs/01-Wymagania.md`, F: nadal podaje, że nie wykonano zliczeń na korpusach.
 - [ ] Ranking: *ser* i *ir* oraz *ver* i *venir* mają wspólne formy (*fui*, *ven*), których tager nie rozdziela. Poprawić przed progiem 500.
 - [x] Czasowniki opisane bez paczki: są w partii 4, poza *garantizar*.
-- [ ] Wybór czasów do rundy (zestawy). Bez niego nowe karty mieszają wszystkie zatwierdzone czasy.
+- [x] Wybór czasów, osób i częstości do rundy: „Zmień zestaw” (2026-12-23).
 - [x] CF-2: polecenie `compare` i rejestr źródeł (2026-12-22).
 - [ ] CF-2: zapisać wersje Wikidata i Verbecc, jeśli mają wejść do porównania.
 - [ ] Decyzja właściciela: repozytorium na GitHubie jest publiczne, a rozdział A specyfikacji zakłada prywatne.

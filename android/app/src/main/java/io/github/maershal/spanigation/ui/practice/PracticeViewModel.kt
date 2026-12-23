@@ -19,10 +19,12 @@ import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.Mistake
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.OccurrencePhase
+import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.RefusalReason
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
 import io.github.maershal.spanigation.domain.learning.RoundSummary
 import io.github.maershal.spanigation.domain.learning.Session
+import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionQuestion
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
@@ -43,6 +45,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
@@ -180,10 +183,12 @@ class PracticeViewModel(
 
     override fun next(question: OccurrenceKey) = command { sessions.advance(question) }
 
+    /** Mistakes come from the set of the finished round; a new round takes the set chosen now. */
     override fun startAnother(correctionsOnly: Boolean) {
         val finished = round ?: return
         command {
-            sessions.start(SessionRequest(ItemKind.FORM, finished.filter, correctionsOnly, finished.answerMethod))
+            val filter = if (correctionsOnly) finished.filter else SessionFilter(settings.settings.first().practiceSet)
+            sessions.start(SessionRequest(ItemKind.FORM, filter, correctionsOnly, finished.answerMethod))
         }
     }
 
@@ -278,6 +283,7 @@ class PracticeViewModel(
             correctionsOnly = session.correctionsOnly,
             stage = stage(question, attempts, title),
             helped = question.helped,
+            variety = Variety.of(titles.values.map { it.slot }),
         )
     }
 
@@ -346,7 +352,7 @@ class PracticeViewModel(
                 CardName(titles.getValue(question.item.id), question.pronoun)
             },
             skipped = session.questions.count { it.phase == OccurrencePhase.SKIPPED },
-            overview = sessions.overview(ItemKind.FORM, session.filter).first(),
+            overview = overviewAfter(session.filter).first(),
             filter = session.filter,
         )
     }
@@ -354,11 +360,22 @@ class PracticeViewModel(
     /** A summary stays on screen for a long time, and what can be practised next may change under it. */
     private fun withCurrentOverview(state: PracticeState): Flow<PracticeState> {
         val step = state.step as? PracticeStep.Finished ?: return flowOf(state)
-        return sessions.overview(ItemKind.FORM, step.filter)
+        return overviewAfter(step.filter)
             .map { state.copy(step = step.copy(overview = it)) }
             // The numbers read with the results stay.
             .catch { emit(state) }
     }
+
+    /** What [startAnother] can offer after a round with the [finished] filter. */
+    private fun overviewAfter(finished: SessionFilter): Flow<PracticeOverview> =
+        settings.settings.map { SessionFilter(it.practiceSet) }.distinctUntilChanged().flatMapLatest { chosen ->
+            val next = sessions.overview(ItemKind.FORM, chosen)
+            if (chosen == finished) {
+                next
+            } else {
+                combine(next, sessions.overview(ItemKind.FORM, finished)) { new, old -> new.copy(toFix = old.toFix) }
+            }
+        }
 
     private companion object {
         /** The same limit Android uses to tell a double tap from two taps. */

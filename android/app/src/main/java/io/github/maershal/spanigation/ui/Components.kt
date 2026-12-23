@@ -295,6 +295,11 @@ fun categoryLabel(category: VerbCategory): String = when (category.group) {
 fun badgeLabel(category: VerbCategory): String =
     if (category == VerbCategory.PRETERITE) "Indicativo · Pretérito indefinido" else categoryLabel(category)
 
+/** E.g. *él / ella / usted*, and *nosotros/as* for the two forms of one pronoun. */
+fun pronounsLabel(pronouns: List<String>): String =
+    // Short for nosotros, nosotras and for vosotros, vosotras.
+    if (pronouns.size == 2) "${pronouns.first()}/as" else pronouns.joinToString(" / ")
+
 /** E.g. *tú · Presente*. A [pronoun] narrows the person down to the cue that was really shown. */
 fun slotLabel(slot: FormSlot, pronoun: String? = null): String {
     val person = pronoun ?: slot.category.pronouns(slot.person).joinToString("/")

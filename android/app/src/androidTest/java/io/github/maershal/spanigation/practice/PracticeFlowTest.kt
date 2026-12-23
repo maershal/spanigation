@@ -161,6 +161,7 @@ class PracticeFlowTest {
             settings.update { it.copy(theme = theme) }
         }
         override suspend fun setAnswerMethod(method: AnswerMethod) = settings.update { it.copy(answerMethod = method) }
+        override suspend fun setPracticeSet(set: FormFilter) = settings.update { it.copy(practiceSet = set) }
     }
 
     /** Follows the contract of [Speaker] without any sound. Nothing it reads ever ends by itself. */
@@ -1418,6 +1419,34 @@ class PracticeFlowTest {
     // Today
 
     @Test
+    fun chosenSetNamesItselfAndGivesTheRound() {
+        runBlocking { db.loadStarterDeck() }
+        showHome()
+        waitFor("Wszystkie osoby")
+        settings.settings.update { it.copy(practiceSet = FormFilter(persons = setOf(Person.SECOND_PLURAL))) }
+        waitFor("vosotros/as")
+        waitFor("10 kart")
+        compose.onNodeWithText("10 kart · Różne czasowniki i osoby").assertDoesNotExist()
+        tap("Ćwicz")
+        waitFor("Wznów · karta 1/10")
+        val round = checkNotNull(runBlocking { sessions.resume(ItemKind.FORM) })
+        assertTrue(round.questions.all { it.item.id.endsWith(".2pl") })
+
+        // The open round keeps its own set, and says so.
+        compose.onNodeWithText("Ta runda ma jeszcze poprzedni zestaw", substring = true).assertDoesNotExist()
+        settings.settings.update { it.copy(practiceSet = FormFilter(categories = setOf(VerbCategory.FUTURE))) }
+        waitFor("Ta runda ma jeszcze poprzedni zestaw. Nowy zacznie się od następnej.")
+        waitFor("Futuro simple")
+        display(home = false)
+        waitFor("Tylko vosotros/as")
+
+        showHome()
+        tap("Zakończ rundę")
+        waitFor("Brak pasujących kart.")
+        compose.onNodeWithText("Ćwicz").assertDoesNotExist()
+    }
+
+    @Test
     fun emptyAndExhaustedPoolsOfferNoRound() {
         showHome()
         waitFor("Brak materiałów do ćwiczeń.")
@@ -1514,6 +1543,28 @@ class PracticeFlowTest {
         assertEquals(ThemeChoice.DARK, settings.settings.value.theme)
         tap("Motyw")
         compose.onNodeWithText("Ciemny").assertIsSelected()
+    }
+
+    /** The set may change on "Dzisiaj" while a round is open. */
+    @Test
+    fun afterTheRoundANewOneTakesTheNewSetAndMistakesStay() {
+        runBlocking { db.loadStarterDeck() }
+        db.execute("UPDATE verbs SET active = 0 WHERE id <> 'hacer'")
+        val old = FormFilter(persons = setOf(Person.FIRST_SINGULAR, Person.SECOND_SINGULAR))
+        settings.settings.update { it.copy(practiceSet = old) }
+        runBlocking { sessions.start(SessionRequest(ItemKind.FORM, SessionFilter(old))) }
+        settings.settings.update { it.copy(practiceSet = FormFilter(persons = setOf(Person.SECOND_PLURAL))) }
+        display(home = false)
+        for (number in 1..2) {
+            waitFor("Karta $number z 2")
+            tap(REVEAL)
+            tap(if (number == 1) "Powtórz" else "Umiem")
+        }
+        waitFor("Samodzielnie poprawne: 1 z 2")
+        waitFor("Powtórz błędy · 1 forma")
+        tap("Nowa runda")
+        waitFor("Karta 1 z 1")
+        assertEquals("hacer.pret.2pl", question().item.id)
     }
 
     @Test

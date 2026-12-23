@@ -143,6 +143,13 @@ interface LibraryDao {
         topics: List<String>,
     ): List<CandidateRow>
 
+    @Query("SELECT DISTINCT f.category FROM forms f JOIN verbs v ON v.id = f.verbId WHERE f.active AND v.active")
+    suspend fun usedCategories(): List<String>
+
+    /** One entry for every active verb, null without a place in the ranking. */
+    @Query("SELECT rank FROM verbs WHERE active")
+    suspend fun ranks(): List<Int?>
+
     @Query("SELECT * FROM practice_exclusions")
     suspend fun practiceExclusions(): List<PracticeExclusionEntity>
 
