@@ -10,8 +10,8 @@ Na początku sesji przeczytaj [PROGRESS.md](PROGRESS.md) i [TODO.md](TODO.md), p
 - Rozmowa, interfejs i dokumentacja po polsku. Kod, commity i opisy PR po angielsku.
 - Jeden etap naraz. Po raporcie zatrzymaj się i czekaj na zgodę.
 - Rozróżniaj testy wykonane, niewykonane i wymagające właściciela.
-- Po skończonej pracy commituj na osobnej gałęzi (nie na `main`) i otwórz pull request. Commituj tylko zmiany z tej pracy, bez cudzych plików. Nie scalaj PR bez zgody.
-- Bez zgody: żadnego scalania PR, publikowania poza PR, instalowania oprogramowania, usuwania danych ani instalacji na prywatnym telefonie.
+- Po skończonej pracy commituj na osobnej gałęzi (nie na `main`) i otwórz pull request. Commituj tylko zmiany z tej pracy, bez cudzych plików. Gotowe PR scalaj sam, na autopilocie (stała zgoda właściciela z 2026-12-23).
+- Bez zgody: żadnego publikowania poza PR, instalowania oprogramowania, usuwania danych ani instalacji na prywatnym telefonie.
 - Po etapie zaktualizuj PROGRESS, ROADMAP, TODO i CHANGELOG, a ważne decyzje dopisz do DECISIONS.
 
 ## Język hiszpański
