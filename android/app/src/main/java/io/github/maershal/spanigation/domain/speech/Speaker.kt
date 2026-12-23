@@ -10,6 +10,9 @@ interface Speaker {
     /** Looks for a voice again, because the user can install one at any time. */
     fun prepare()
 
+    /** 1 is the ordinary speed of the voice. Applies from the next reading on, also after the voice has been found again. */
+    fun setRate(rate: Float)
+
     /** Reads [text] instead of whatever is being read. The same text again only stops it. */
     fun toggle(text: String)
 

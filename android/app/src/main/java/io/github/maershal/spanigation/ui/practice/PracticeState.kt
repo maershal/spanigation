@@ -10,9 +10,12 @@ import io.github.maershal.spanigation.domain.learning.RoundSummary
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
+import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.library.isMixed
+import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
+import io.github.maershal.spanigation.domain.settings.Settings
 
 data class PracticeState(
     val step: PracticeStep = PracticeStep.Loading,
@@ -26,6 +29,11 @@ data class PracticeState(
     val problemCount: Int = 0,
     /** The phone has a suitable voice. */
     val canListen: Boolean = false,
+    val options: Settings = Settings(),
+    /** The last change of [options] could not be stored, so they are as they were. */
+    val optionFailed: Boolean = false,
+    /** The question whose hidden meaning has been asked for. */
+    val meaningShown: OccurrenceKey? = null,
 )
 
 enum class TypingProblem {
@@ -34,6 +42,9 @@ enum class TypingProblem {
 
     /** The text would have become too long, so it was left as it was. */
     TOO_LONG,
+
+    /** Only an accent is wrong. Nothing was graded and the text can be corrected once. */
+    ACCENT,
 }
 
 sealed interface PracticeStep {
@@ -54,9 +65,13 @@ sealed interface PracticeStep {
         val graded: Int,
         val correctionsOnly: Boolean,
         val stage: CardStage,
-        /** The book was used before answering, so even a correct answer comes back as a correction. */
+        /** The book or a part of the solution was seen before answering, so even a correct answer comes back. */
         val helped: Boolean,
         val variety: Variety = Variety.Mixed,
+        /** What has been asked for so far. It stays after revealing, so that nothing on the screen moves. */
+        val hint: FormHint? = null,
+        /** The question whose grade can be taken back: this one after checking, or the one before. */
+        val undoable: OccurrenceKey? = null,
     ) : PracticeStep {
         /** What may be read aloud now: the solution only once it is visible. */
         val spoken: String
@@ -95,6 +110,8 @@ sealed interface PracticeStep {
         /** What can be practised next: mistakes within [filter], new rounds within the chosen set. It keeps changing. */
         val overview: PracticeOverview,
         val filter: SessionFilter,
+        /** The last question, if its grade can still be taken back. */
+        val undoable: OccurrenceKey? = null,
     ) : PracticeStep
 }
 
@@ -129,6 +146,9 @@ data class CardName(val title: FormTitle, val pronoun: String?)
 sealed interface CardStage {
     val method: AnswerMethod
 
+    /** The solution is on the screen. */
+    val isAnswered: Boolean get() = this is Revealed || this is Checked
+
     data object InMind : CardStage {
         override val method get() = AnswerMethod.IN_MIND
     }
@@ -149,8 +169,11 @@ sealed interface CardStage {
 }
 
 sealed interface Feedback {
-    /** [typedVariant] is what was typed when it does not look like the answer shown, otherwise null. */
-    data class Right(val helped: Boolean, val typedVariant: String?) : Feedback
+    /**
+     * [typedVariant] is what was typed when it does not look like the answer shown, otherwise null.
+     * [spelling] is the proper form of an answer that was accepted in spite of its accent.
+     */
+    data class Right(val helped: Boolean, val typedVariant: String?, val spelling: String? = null) : Feedback
 
     data class Accent(val typed: String, val expected: String) : Feedback
 
@@ -162,11 +185,27 @@ sealed interface Feedback {
     data object DontKnow : Feedback
 }
 
+/** Preferences that can be changed during a round. All of them are stored at once. */
+interface OptionActions {
+    fun setHideTranslation(isHidden: Boolean)
+    fun setAccentPolicy(policy: AccentPolicy)
+    fun setSpeechRate(rate: Float)
+    fun setAutoPlayTts(isOn: Boolean)
+    fun setRoundSize(size: Int)
+}
+
 /** Commands name the question they were meant for, so a late tap never reaches another one. */
-interface PracticeActions {
+interface PracticeActions : OptionActions {
     fun setMethod(method: AnswerMethod)
     fun reveal(question: OccurrenceKey)
     fun rate(question: OccurrenceKey, knewIt: Boolean)
+
+    /** Takes back the grade of [question] and returns to it. */
+    fun undo(question: OccurrenceKey)
+
+    /** The next step of the hint. The second one counts as help. */
+    fun hint(question: OccurrenceKey)
+    fun showMeaning(question: OccurrenceKey)
     fun insert(char: Char)
 
     /** The field has just refused a text over the limit. */

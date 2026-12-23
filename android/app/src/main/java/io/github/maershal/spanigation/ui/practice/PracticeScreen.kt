@@ -35,6 +35,7 @@ import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -44,9 +45,12 @@ import androidx.compose.material3.TextFieldLabelPosition
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -81,10 +85,13 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.BuildBlock
 import io.github.maershal.spanigation.domain.content.MAX_ANSWER_LENGTH
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
+import io.github.maershal.spanigation.domain.library.FormChange
+import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.ui.MainButton
@@ -123,6 +130,7 @@ fun PracticeScreen(
     val step = state.step
     // Consumed by the card that appears once the book is closed.
     val returning = remember { mutableStateOf(false) }
+    var showsOptions by rememberSaveable { mutableStateOf(false) }
     if (step is PracticeStep.Book) {
         BackHandler { actions.closeBook(step.key) }
         LaunchedEffect(step.key) { returning.value = true }
@@ -131,7 +139,13 @@ fun PracticeScreen(
     key((step as? PracticeStep.Card)?.key, (step as? PracticeStep.Book)?.key) {
         // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
         ScreenColumn(modifier, spacing = 8.dp, fillsHeight = (step as? PracticeStep.Card)?.stage?.isRoomy == true) {
-            if (step !is PracticeStep.Book) ScreenHeader(stringResource(R.string.practice_title), R.string.practice_back, onBack)
+            if (step !is PracticeStep.Book) {
+                ScreenHeader(stringResource(R.string.practice_title), R.string.practice_back, onBack) {
+                    IconButton({ showsOptions = true }, Modifier.size(48.dp)) {
+                        Icon(painterResource(R.drawable.ic_tune), stringResource(R.string.options_open))
+                    }
+                }
+            }
             when (step) {
                 PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
                 is PracticeStep.Card -> Question(step, state, actions, returning)
@@ -143,6 +157,7 @@ fun PracticeScreen(
             }
         }
     }
+    if (showsOptions) OptionsSheet(state, actions, onClose = { showsOptions = false })
 }
 
 /** Looks for the voice on every return, because it can be installed or removed at any time. Silent in the background. */
@@ -179,15 +194,18 @@ private fun ColumnScope.Question(
             )
         }
         ProgressBar(card.marks, card.key.position)
-        val isAnswered = stage is CardStage.Revealed || stage is CardStage.Checked
-        MethodSwitch(stage.method, enabled = !isAnswered, actions::setMethod)
+        MethodSwitch(stage.method, enabled = !stage.isAnswered, actions::setMethod)
     }
 
     val questionFocus = remember { FocusRequester() }
     val answerFocus = remember { FocusRequester() }
     val bookFocus = remember { FocusRequester() }
+    val hidesMeaning = state.options.hideTranslation
+    val showMeaning = { actions.showMeaning(card.key) }
     VerbHeading(
         verb = card.title.verb,
+        keepsPlaceOfButton = hidesMeaning,
+        onShowMeaning = showMeaning.takeIf { hidesMeaning && !stage.isAnswered && state.meaningShown != card.key },
         modifier = Modifier
             .focusRequester(questionFocus)
             .focusable()
@@ -251,6 +269,8 @@ private fun ColumnScope.Question(
             )
         }
     }
+    card.hint?.let { HintPanel(it, isAnswered = stage.isAnswered) }
+    HintAndUndo(card, actions)
     if (state.failed) {
         FailureNotice(actions::retry)
     } else if (state.unsavedDraft == card.key) {
@@ -313,7 +333,8 @@ private fun ProgressBar(marks: List<Mark>, position: Int) {
     val shape = RoundedCornerShape(4.dp)
     Row(
         modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        // The segments of a long round would otherwise be narrower than the gaps.
+        horizontalArrangement = Arrangement.spacedBy(if (marks.size > 15) 2.dp else 4.dp),
     ) {
         marks.forEachIndexed { index, mark ->
             val fill = when {
@@ -334,34 +355,45 @@ private fun ProgressBar(marks: List<Mark>, position: Int) {
 
 @Composable
 private fun MethodSwitch(selected: AnswerMethod, enabled: Boolean, onSelect: (AnswerMethod) -> Unit) {
-    val shape = MaterialTheme.shapes.small
     SideBySide(Modifier.selectableGroup().alpha(if (enabled) 1f else 0.5f)) { itemModifier ->
         for (method in AnswerMethod.entries) {
-            val isSelected = method == selected
             val label = stringResource(
                 when (method) {
                     AnswerMethod.IN_MIND -> R.string.practice_in_mind
                     AnswerMethod.TYPED -> R.string.practice_typed
                 },
             )
-            val background = if (isSelected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent
-            Row(
-                modifier = itemModifier
-                    .heightIn(min = 48.dp)
-                    .clip(shape)
-                    .background(background)
-                    .border(1.dp, MaterialTheme.colorScheme.outline, shape)
-                    .selectable(isSelected, enabled, Role.RadioButton) { if (!isSelected) onSelect(method) }
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (isSelected) {
-                    Icon(painterResource(R.drawable.ic_check), contentDescription = null, Modifier.padding(end = 4.dp).size(16.dp))
-                }
-                Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
-            }
+            ChoiceButton(label, isSelected = method == selected, onSelect = { onSelect(method) }, itemModifier, enabled)
         }
+    }
+}
+
+/** One of several choices next to each other. The group around it needs [selectableGroup]. */
+@Composable
+internal fun ChoiceButton(
+    label: String,
+    isSelected: Boolean,
+    onSelect: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    val shape = MaterialTheme.shapes.small
+    val background = if (isSelected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent
+    Row(
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .clip(shape)
+            .background(background)
+            .border(1.dp, MaterialTheme.colorScheme.outline, shape)
+            .selectable(isSelected, enabled, Role.RadioButton) { if (!isSelected) onSelect() }
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (isSelected) {
+            Icon(painterResource(R.drawable.ic_check), contentDescription = null, Modifier.padding(end = 4.dp).size(16.dp))
+        }
+        Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
 }
 
@@ -375,13 +407,28 @@ private fun SideBySide(modifier: Modifier = Modifier, content: @Composable (item
     }
 }
 
+/**
+ * With [onShowMeaning] a button stands in place of the meaning. [keepsPlaceOfButton] gives both the same height, so that
+ * the card below does not move when one replaces the other.
+ */
 @Composable
-internal fun VerbHeading(verb: Verb, modifier: Modifier = Modifier) {
+internal fun VerbHeading(
+    verb: Verb,
+    modifier: Modifier = Modifier,
+    keepsPlaceOfButton: Boolean = false,
+    onShowMeaning: (() -> Unit)? = null,
+) {
     Column(
         modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(verb.pl, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        Box(if (keepsPlaceOfButton) Modifier.heightIn(min = 48.dp) else Modifier, contentAlignment = Alignment.Center) {
+            if (onShowMeaning == null) {
+                Text(verb.pl, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+            } else {
+                QuietButton(R.string.practice_show_meaning, onShowMeaning)
+            }
+        }
         Text(
             text = spanish(verb.lemma),
             style = MaterialTheme.typography.headlineLarge,
@@ -508,6 +555,70 @@ private fun SelfAssessment(modifier: Modifier = Modifier, enabled: Boolean = tru
     }
 }
 
+/** For things that are at hand but should not draw attention away from the question. */
+@Composable
+private fun QuietButton(text: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    TextButton(onClick, modifier.heightIn(min = 48.dp)) { Text(stringResource(text), textAlign = TextAlign.Center) }
+}
+
+@Composable
+internal fun UndoButton(onClick: () -> Unit, modifier: Modifier = Modifier) =
+    QuietButton(R.string.practice_undo, onClick, modifier)
+
+/** The place of the hint button stays empty once the solution is visible, so that nothing below it moves. */
+@Composable
+private fun HintAndUndo(card: PracticeStep.Card, actions: PracticeActions) {
+    val hasPlaceForHint = card.stage !is CardStage.Checked && card.hint?.opening == null
+    val undoable = card.undoable
+    if (!hasPlaceForHint && undoable == null) return
+    SideBySide { itemModifier ->
+        if (hasPlaceForHint) {
+            val visibility = if (card.stage.isAnswered) Modifier.reserved() else Modifier
+            QuietButton(R.string.practice_hint, { actions.hint(card.key) }, itemModifier.then(visibility))
+        }
+        if (undoable != null) UndoButton({ actions.undo(undoable) }, itemModifier)
+    }
+}
+
+@Composable
+private fun HintPanel(hint: FormHint, isAnswered: Boolean) {
+    Column(
+        modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        val kind = hint.kind
+        if (kind == null) Text(stringResource(R.string.hint_no_build), textAlign = TextAlign.Center) else ChangeBadge(kind)
+        hint.infinitiveEnding?.let { SpanishInPolish(R.string.hint_group, "-$it") }
+        val opening = hint.opening
+        if (opening == null) {
+            Hint(stringResource(R.string.hint_next_is_help), if (isAnswered) Modifier.reserved() else Modifier)
+        } else {
+            SpanishInPolish(if (opening.isLastWord) R.string.hint_last_word_starts else R.string.hint_starts, opening.mask)
+            opening.way?.let { Equation(it, description = inWords(it)) }
+        }
+    }
+}
+
+/** E.g. *cons, e zmienia się, gu, odpada ir, dochodzi nowa część*. */
+@Composable
+private fun inWords(way: FormChange): AnnotatedString {
+    val parts = way.parts.map { part ->
+        when (part) {
+            is BuildBlock.Keep -> spanish(part.text)
+            is BuildBlock.Remove -> spanishInPolish(R.string.hint_part_removed, part.text)
+            is BuildBlock.Add -> AnnotatedString(stringResource(R.string.hint_part_added))
+            is BuildBlock.Replace -> spanishInPolish(R.string.hint_part_replaced, part.from)
+        }
+    }
+    return buildAnnotatedString {
+        parts.forEachIndexed { index, part ->
+            if (index > 0) append(", ")
+            append(part)
+        }
+    }
+}
+
 /** Takes the place of the element without drawing it, reacting to touch or telling a screen reader about it. */
 private fun Modifier.reserved() = clearAndSetSemantics {}.layout { measurable, constraints ->
     val size = measurable.measure(constraints)
@@ -548,7 +659,10 @@ private fun ColumnScope.AnswerField(
         null -> null
         TypingProblem.BLANK -> stringResource(R.string.practice_blank)
         TypingProblem.TOO_LONG -> stringResource(R.string.practice_too_long, MAX_ANSWER_LENGTH)
+        TypingProblem.ACCENT -> stringResource(R.string.practice_accent_retry)
     }
+    // Nearly right is not an error, and the field must not be announced as one.
+    val isError = message != null && problem != TypingProblem.ACCENT
     // Covers the keyboard and pasting; the Spanish keys follow the same limit in the view model.
     val limit = remember(actions) { InputTransformation { if (!keepWithinLimit()) actions.refuseTooLong() } }
     WithoutSuggestions {
@@ -557,7 +671,7 @@ private fun ColumnScope.AnswerField(
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(focus)
-                .semantics { if (message != null) error(message) },
+                .semantics { if (message != null && isError) error(message) },
             textStyle = MaterialTheme.typography.titleLarge.copy(localeList = SpanishLocale),
             labelPosition = TextFieldLabelPosition.Above(),
             label = {
@@ -567,7 +681,7 @@ private fun ColumnScope.AnswerField(
                     SpanishInPolish(R.string.practice_field_without, card.pronoun)
                 }
             },
-            isError = message != null,
+            isError = isError,
             inputTransformation = limit,
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.None,
@@ -585,7 +699,7 @@ private fun ColumnScope.AnswerField(
         val fontScale = LocalDensity.current.fontScale
         Text(
             text = message,
-            color = MaterialTheme.colorScheme.error,
+            color = if (isError) MaterialTheme.colorScheme.error else LocalPalette.current.help,
             modifier = Modifier
                 .align(Alignment.Start)
                 .bringIntoViewRequester(view)
@@ -675,6 +789,7 @@ private fun FeedbackText(feedback: Feedback) {
                     Verdict(R.string.result_right, palette.success)
                 }
                 feedback.typedVariant?.let { SpanishInPolish(R.string.result_typed, it) }
+                feedback.spelling?.let { SpanishInPolish(R.string.result_accent_reminder, it) }
             }
             is Feedback.Accent -> {
                 Verdict(R.string.result_accent, palette.error)

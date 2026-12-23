@@ -40,6 +40,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 
@@ -71,8 +73,9 @@ class AppContainer(context: Context) {
     val settings: SettingsRepository = DataStoreSettingsRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("settings") },
     )
+    private val mainScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     val speaker: Speaker = OfflineSpeaker(
-        main = CoroutineScope(SupervisorJob() + Dispatchers.Main),
+        main = mainScope,
         background = Dispatchers.IO.limitedParallelism(1),
         connect = { events -> AndroidSpeechEngine(appContext, events) },
     )
@@ -94,6 +97,8 @@ class AppContainer(context: Context) {
     }
 
     init {
+        // For every screen that reads aloud, not only for the one where the speed is chosen.
+        mainScope.launch { settings.settings.map { it.speechRate }.distinctUntilChanged().collect(speaker::setRate) }
         storageScope.launch {
             starterDeckState.value = starterDeckLoader.load()
             starterDeckLoader.lookForUpdate()

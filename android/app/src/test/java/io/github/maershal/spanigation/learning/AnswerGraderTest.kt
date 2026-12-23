@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.domain.learning.AnswerCheck
 import io.github.maershal.spanigation.domain.learning.AnswerGrader
 import io.github.maershal.spanigation.domain.learning.Grade
 import io.github.maershal.spanigation.domain.learning.Mistake
+import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -73,6 +74,31 @@ class AnswerGraderTest {
         for (case in cases) {
             val check = AnswerGrader.check(case.typed, case.accepted, case.others)
             assertEquals(case.toString(), case.expected, (check as AnswerCheck.Graded).grade)
+        }
+    }
+
+    /** Only a missing or misplaced accent is treated differently. Everything else is as strict as before. */
+    @Test
+    fun accentPolicyDecidesOnlyAboutAccents() {
+        val comer = listOf(form("comer.pres.1sg", "como"), form("comer.pret.1sg", "comí"), form("comer.pret.3sg", "comió"))
+        fun check(typed: String, accepted: String, others: List<VerbForm>, policy: AccentPolicy) =
+            AnswerGrader.check(typed, listOf(accepted), others, policy)
+
+        assertEquals(AnswerCheck.Graded(Grade.Miss(Mistake.ACCENT)), check("comi", "comí", comer, AccentPolicy.STRICT))
+        assertEquals(AnswerCheck.AccentRetry, check("comi", "comí", comer, AccentPolicy.RETRY_ONCE))
+        assertEquals(AnswerCheck.Graded(Grade.Hit), check("comi", "comí", comer, AccentPolicy.LENIENT))
+        assertEquals("Strict unless asked otherwise", AnswerGrader.check("comi", listOf("comí"), comer), check("comi", "comí", comer, AccentPolicy.STRICT))
+
+        for (policy in AccentPolicy.entries) {
+            fun mistake(typed: String, accepted: String, others: List<VerbForm> = emptyList()) =
+                ((check(typed, accepted, others, policy) as AnswerCheck.Graded).grade as Grade.Miss).mistake
+            assertEquals("$policy", Mistake.OTHER_FORM, mistake("hablo", "habló", hablar))
+            assertEquals("$policy", Mistake.OTHER_FORM, mistake("habló", "hablo", hablar))
+            assertEquals("$policy", Mistake.OTHER, mistake("ano", "año"))
+            assertEquals("$policy", Mistake.OTHER, mistake("averigue", "averigüe"))
+            assertEquals("$policy", Mistake.OTHER, mistake("comio", "comí", listOf(form("comer.pret.1sg", "comí"))))
+            assertEquals("$policy", AnswerCheck.Graded(Grade.Hit), check("comí", "comí", comer, policy))
+            assertEquals("$policy", AnswerCheck.Blank, check(" ", "comí", comer, policy))
         }
     }
 

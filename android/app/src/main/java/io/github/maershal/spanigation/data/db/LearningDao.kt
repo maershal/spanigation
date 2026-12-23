@@ -83,7 +83,8 @@ interface LearningDao {
     @Query("SELECT * FROM session_occurrences WHERE sessionId = :sessionId AND position = :position")
     suspend fun occurrence(sessionId: String, position: Int): OccurrenceEntity?
 
-    @Query("SELECT * FROM attempts WHERE sessionId = :sessionId AND position = :position")
+    /** The valid grade of a question. There is at most one, next to any number of voided ones. */
+    @Query("SELECT * FROM attempts WHERE sessionId = :sessionId AND position = :position AND voidedAt IS NULL")
     suspend fun attempt(sessionId: String, position: Int): AttemptEntity?
 
     @Query("SELECT * FROM attempts WHERE seq = :seq")
@@ -103,6 +104,13 @@ interface LearningDao {
         """,
     )
     suspend fun setPhase(sessionId: String, position: Int, phase: OccurrencePhase)
+
+    /** Goes back to an earlier phase after its grade was voided. Unlike [setPhase] it leaves the typed text alone. */
+    @Query("UPDATE session_occurrences SET phase = :phase WHERE sessionId = :sessionId AND position = :position")
+    suspend fun returnToPhase(sessionId: String, position: Int, phase: OccurrencePhase)
+
+    @Query("UPDATE session_occurrences SET helped = 1 WHERE sessionId = :sessionId AND position = :position")
+    suspend fun setHelped(sessionId: String, position: Int)
 
     /** Keeps the graded text for the feedback, which is shown until the user goes on. */
     @Query(

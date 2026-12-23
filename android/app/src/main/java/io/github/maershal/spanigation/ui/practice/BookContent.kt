@@ -314,7 +314,7 @@ private fun Explanation(
 private const val MAX_SIMILAR = 4
 
 @Composable
-private fun ChangeBadge(kind: ChangeKind) {
+internal fun ChangeBadge(kind: ChangeKind) {
     val palette = LocalPalette.current
     val (label, icon, color) = when (kind) {
         ChangeKind.REGULAR -> Triple(R.string.change_regular, R.drawable.ic_check, palette.success)
@@ -336,16 +336,16 @@ private fun ChangeBadge(kind: ChangeKind) {
 
 /**
  * The way from the infinitive to the form as a sum: *ten + g − er + o*. A dot joins what was in the infinitive
- * already, so a plus always means added letters. A screen reader gets the rule instead: one sentence rather than a
- * list of fragments.
+ * already, so a plus always means added letters. A screen reader gets [description], or nothing when the rule follows as
+ * one sentence, but never a list of fragments.
  */
 @Composable
-private fun Equation(change: FormChange) {
+internal fun Equation(change: FormChange, description: AnnotatedString? = null) {
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.background, RoundedCornerShape(12.dp))
-            .clearAndSetSemantics {}
+            .clearAndSetSemantics { if (description != null) text = description }
             .padding(horizontal = 12.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalArrangement = Arrangement.spacedBy(4.dp),

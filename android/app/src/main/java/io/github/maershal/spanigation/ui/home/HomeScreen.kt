@@ -27,7 +27,6 @@ import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
-import io.github.maershal.spanigation.domain.learning.SessionPlanner
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.StarterDeckState
@@ -131,7 +130,7 @@ private fun NewRound(overview: PracticeOverview, isRestricted: Boolean, onStart:
                 if (overview.nextRoundIsMixed) "$count · ${stringResource(R.string.today_mixed)}" else count,
             )
             MainButton(
-                text = if (size == SessionPlanner.MAX_QUESTIONS) {
+                text = if (size == overview.roundSize) {
                     stringResource(R.string.today_start)
                 } else {
                     stringResource(R.string.today_start_short, size)
@@ -144,7 +143,7 @@ private fun NewRound(overview: PracticeOverview, isRestricted: Boolean, onStart:
     }
     when {
         overview.toFix > 0 -> SideButton(
-            text = repeatMistakesText(overview.toFix),
+            text = repeatMistakesText(overview.toFix, overview.roundSize),
             onClick = { onStart(true) },
         )
         size > 0 || nextDueDay != null -> SecondaryText(stringResource(R.string.no_mistakes))

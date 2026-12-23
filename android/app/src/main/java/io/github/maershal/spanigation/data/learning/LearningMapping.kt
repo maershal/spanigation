@@ -3,9 +3,13 @@ package io.github.maershal.spanigation.data.learning
 import io.github.maershal.spanigation.data.db.AttemptEntity
 import io.github.maershal.spanigation.data.db.AttemptResult
 import io.github.maershal.spanigation.data.db.EventRow
+import io.github.maershal.spanigation.data.db.OccurrenceEntity
 import io.github.maershal.spanigation.data.db.ReviewStateEntity
+import io.github.maershal.spanigation.data.db.SessionEntity
+import io.github.maershal.spanigation.data.db.SessionKind
 import io.github.maershal.spanigation.domain.learning.AnswerSource
 import io.github.maershal.spanigation.domain.learning.Attempt
+import io.github.maershal.spanigation.domain.learning.Draft
 import io.github.maershal.spanigation.domain.learning.Grade
 import io.github.maershal.spanigation.domain.learning.ItemKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
@@ -13,10 +17,13 @@ import io.github.maershal.spanigation.domain.learning.Mistake
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.ReviewEvent
 import io.github.maershal.spanigation.domain.learning.ReviewState
+import io.github.maershal.spanigation.domain.learning.Session
+import io.github.maershal.spanigation.domain.learning.SessionQuestion
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlinx.serialization.json.Json
 
 /** One column holds both the result and the kind of mistake, so they can never contradict each other. */
 internal fun Grade.toResult(): AttemptResult = when (this) {
@@ -61,3 +68,33 @@ internal fun ReviewStateEntity.toDomain() = ReviewState(step, LocalDate.ofEpochD
 
 internal fun ReviewState.toEntity(item: ItemKey) =
     ReviewStateEntity(item.kind, item.id, step, dueDay.toEpochDay(), lastSeq)
+
+internal fun OccurrenceEntity.frozenAnswers(): List<String> = Json.decodeFromString(answerSnapshot)
+
+internal fun OccurrenceEntity.unfoldedForms(): Set<String>? = openBookForms?.let { Json.decodeFromString(it) }
+
+internal fun SessionEntity.toDomain(questions: List<OccurrenceEntity>, position: Int) = Session(
+    id = id,
+    kind = if (kind == SessionKind.QUIZ) ItemKind.EXERCISE else ItemKind.FORM,
+    filter = FilterSnapshot.decode(filters),
+    correctionsOnly = correctionsOnly,
+    seed = seed,
+    plannerVersion = plannerVersion,
+    answerMethod = answerMethod,
+    questions = questions.map {
+        SessionQuestion(
+            key = OccurrenceKey(it.sessionId, it.position),
+            item = ItemKey(it.kind, it.itemId),
+            pronoun = it.pronoun,
+            revision = it.contentRevision,
+            answers = it.frozenAnswers(),
+            substituteFor = it.substituteFor,
+            phase = it.phase,
+            answerMethod = it.answerMethod,
+            helped = it.helped,
+            draft = Draft(it.draftText, it.draftCursor, it.draftVersion),
+            openBookForms = it.unfoldedForms(),
+        )
+    },
+    position = position,
+)

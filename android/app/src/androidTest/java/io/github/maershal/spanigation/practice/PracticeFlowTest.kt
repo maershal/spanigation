@@ -72,6 +72,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.MemorySettings
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
@@ -93,12 +94,11 @@ import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.FormFilter
-import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.UndoResult
+import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
-import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.ui.SpanishLocale
@@ -111,7 +111,6 @@ import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
 import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
-import java.io.IOException
 import java.time.ZoneId
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -154,18 +153,6 @@ class PracticeFlowTest {
         override val viewModelStore = ViewModelStore()
     }
 
-    private class MemorySettings : SettingsRepository {
-        override val settings = MutableStateFlow(Settings())
-        var failThemeWrites = false
-        override suspend fun setTheme(theme: ThemeChoice) {
-            if (failThemeWrites) throw IOException("test")
-            settings.update { it.copy(theme = theme) }
-        }
-        override suspend fun setAnswerMethod(method: AnswerMethod) = settings.update { it.copy(answerMethod = method) }
-        override suspend fun setPracticeSet(set: FormFilter) = settings.update { it.copy(practiceSet = set) }
-        override suspend fun setVerbOrder(order: VerbOrder) = Unit
-    }
-
     /** Follows the contract of [Speaker] without any sound. Nothing it reads ever ends by itself. */
     private class FakeSpeaker : Speaker {
         override val isAvailable = MutableStateFlow(true)
@@ -173,6 +160,7 @@ class PracticeFlowTest {
         var reading: String? = null
         var searches = 0
         override fun prepare() { searches++ }
+        override fun setRate(rate: Float) = Unit
         override fun toggle(text: String) {
             if (text == reading) return stop()
             heard += text
@@ -815,6 +803,271 @@ class PracticeFlowTest {
         compose.onNode(hasText("Z pomocą") and hasText("1")).assertExists()
         assertEquals(1, allTexts().count { it.startsWith("conseguir · ") })
         waitFor("Powtórz błędy · 1 forma")
+    }
+
+    // Taking a grade back
+
+    @Test
+    fun lastSelfAssessmentCanBeUndoneFromTheNextCard() {
+        openRound()
+        waitFor(REVEAL)
+        compose.onNodeWithText(UNDO).assertDoesNotExist()
+        tap(REVEAL)
+        waitFor("Umiem")
+        compose.onNodeWithText(UNDO).assertDoesNotExist()
+        tap("Umiem")
+        waitFor("Karta 2 z 10")
+        compose.onNodeWithText(UNDO).performScrollTo().assertHeightIsAtLeast(48.dp)
+        tap(UNDO)
+        waitFor("Karta 1 z 10")
+        waitFor("conseguí")
+        waitFor("Oceniono: 0")
+        compose.onNodeWithText(UNDO).assertDoesNotExist()
+        assertEquals(0, db.long("SELECT COUNT(*) FROM review_states"))
+
+        tap("Powtórz")
+        waitFor("Karta 2 z 10")
+        waitFor("Oceniono: 1")
+        assertEquals("The first one stays in the history", 2, attempts())
+        assertEquals(0, db.long("SELECT step FROM review_states"))
+        restart()
+        waitFor(UNDO)
+    }
+
+    @Test
+    fun lastCardCanBeUndoneFromTheSummary() {
+        runBlocking { db.loadStarterDeck() }
+        db.execute("UPDATE forms SET active = 0 WHERE id <> 'trabajar.pret.1sg'")
+        show(AnswerMethod.IN_MIND)
+        tap(REVEAL)
+        tap("Umiem")
+        waitFor("Samodzielnie poprawne: 1 z 1")
+        tap(UNDO)
+        waitFor("Karta 1 z 1")
+        tap("Powtórz")
+        waitFor("Samodzielnie poprawne: 0 z 1")
+        waitFor("Powtórz błędy · 1 forma")
+    }
+
+    @Test
+    fun typedAnswerCanBeUndoneUntilTheNextCard() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        type("conseguo")
+        tap("Sprawdź")
+        waitFor("Do powtórki")
+        tap(UNDO)
+        waitForField("conseguo")
+        assertFalse(allTexts().any { "conseguí" in it })
+        waitFor("Oceniono: 0")
+        type("conseguí")
+        tap("Sprawdź")
+        waitFor("Dobrze!")
+        assertEquals(1, db.long("SELECT step FROM review_states"))
+        waitFor(UNDO)
+        tap("Dalej")
+        waitFor("Karta 2 z 10")
+        waitUntilGone(UNDO)
+    }
+
+    // Hints
+
+    @Test
+    fun firstHintIsFreeAndTheSecondIsHelp() {
+        openRound()
+        tap(HINT)
+        waitFor("Regularna")
+        waitFor("Czasownik na -ir")
+        assertFalse(question().helped)
+        assertFalse(allTexts().any { "conseguí" in it || "co…" in it })
+        compose.onNodeWithText(HELPED).assertDoesNotExist()
+
+        tap(HINT)
+        waitFor("Początek: co…")
+        waitFor(HELPED)
+        assertTrue("Stored before anything is shown", question().helped)
+        assertFalse(allTexts().any { "conseguí" in it })
+        compose.onNodeWithText(HINT).assertDoesNotExist()
+        assertEquals(0, attempts())
+
+        tap(REVEAL)
+        tap("Umiem")
+        waitFor("Karta 2 z 10")
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE helped"))
+        assertEquals("The next card starts without a hint", 0, allTexts().count { it.startsWith("Czasownik na") })
+        compose.onNodeWithText(HELPED).assertDoesNotExist()
+    }
+
+    @Test
+    fun formWithoutAnExplanationSaysSo() {
+        runBlocking { db.import(CONSEGUIR_PACK) }
+        show(AnswerMethod.TYPED)
+        tap(HINT)
+        waitFor("Nie mamy jeszcze objaśnienia budowy tej formy.")
+        waitFor("Czasownik na -ir")
+        assertFalse(question().helped)
+        tap(HINT)
+        waitFor("Początek: co…")
+        assertTrue(question().helped)
+        assertEquals(0, attempts())
+    }
+
+    // Options
+
+    @Test
+    fun hiddenMeaningIsShownOnRequestAndWithTheSolution() {
+        settings.settings.update { it.copy(hideTranslation = true) }
+        openRound()
+        val meaning = "zdobyć, uzyskać"
+        waitFor(SHOW_MEANING)
+        assertFalse(allTexts().any { meaning in it })
+        val lemma = top("conseguir", unmerged = true)
+        tap(SHOW_MEANING)
+        waitFor(meaning)
+        assertEquals("Nothing moves", lemma, top("conseguir", unmerged = true), 0.5f)
+        assertFalse("This is not help", question().helped)
+        tap(REVEAL)
+        waitFor(meaning)
+        tap("Umiem")
+
+        waitFor("Karta 2 z 10")
+        waitFor(SHOW_MEANING)
+        assertFalse("Only that one card", allTexts().any { "uczyć się" in it })
+        tap(REVEAL)
+        waitFor("uczyć się")
+        compose.onNodeWithText(SHOW_MEANING).assertDoesNotExist()
+        assertEquals(1, attempts())
+    }
+
+    @Test
+    fun accentCanBeCorrectedOnce() {
+        settings.settings.update { it.copy(accentPolicy = AccentPolicy.RETRY_ONCE) }
+        openRound(AnswerMethod.TYPED)
+        type("consegui")
+        tap("Sprawdź")
+        waitFor(ACCENT_RETRY)
+        assertField("consegui", TextRange(8))
+        assertFalse(allTexts().any { "conseguí" in it })
+        assertEquals(0, attempts())
+        type("conseguí")
+        waitUntilGone(ACCENT_RETRY)
+        tap("Sprawdź")
+        waitFor("Dobrze!")
+        assertEquals(1, attempts())
+        tap("Dalej")
+
+        waitFor("Karta 2 z 10")
+        type("aprendio")
+        tap("Sprawdź")
+        waitFor(ACCENT_RETRY)
+        tap("Sprawdź")
+        waitFor("aprendio → aprendió")
+        assertEquals(2, attempts())
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE result = 'ACCENT'"))
+    }
+
+    @Test
+    fun forgivenAccentIsRightWithAReminder() {
+        settings.settings.update { it.copy(accentPolicy = AccentPolicy.LENIENT) }
+        openRound(AnswerMethod.TYPED)
+        type("consegui")
+        tap("Sprawdź")
+        repeat(2) { round ->
+            waitFor("Dobrze!")
+            waitFor("Uwaga na akcent. Poprawny zapis: conseguí")
+            if (round == 0) restart()
+        }
+        tap("Dalej")
+        waitFor("Karta 2 z 10")
+        type("aprendió")
+        tap("Sprawdź")
+        waitFor("Dobrze!")
+        assertFalse(allTexts().any { "Uwaga na akcent" in it })
+    }
+
+    @Test
+    fun solutionIsReadOnceWhenItAppears() {
+        settings.settings.update { it.copy(autoPlayTts = true) }
+        openRound()
+        waitFor(REVEAL)
+        assertEquals(emptyList<String>(), speaker.heard)
+        tap(REVEAL)
+        waitFor("Umiem")
+        assertEquals(listOf("conseguí"), speaker.heard)
+        tap("Książka")
+        tap("Wróć do karty")
+        waitFor("Umiem")
+        restart()
+        waitFor("Umiem")
+        settle()
+        assertEquals("Neither after the book nor after a restart", listOf("conseguí"), speaker.heard)
+        tap("Umiem")
+        waitFor("Karta 2 z 10")
+        tap("Wpisuję")
+        type("x")
+        tap("Sprawdź")
+        waitFor("Do powtórki")
+        assertEquals(listOf("conseguí", "aprendió"), speaker.heard)
+
+        speaker.isAvailable.value = false
+        tap("Dalej")
+        tap("Nie wiem")
+        waitFor("Do powtórki")
+        assertEquals(2, speaker.heard.size)
+    }
+
+    @Test
+    fun optionsAreChangedInTheSheetAndStored() {
+        openRound()
+        openOptions()
+        tapOption("Ukrywaj polskie znaczenie do czasu odpowiedzi")
+        tapOption("Daj drugą próbę")
+        tapOption("Czytaj odpowiedź od razu po jej pokazaniu")
+        tapOption("Wolniej")
+        tapOption("15 kart")
+        val chosen = Settings(
+            hideTranslation = true, accentPolicy = AccentPolicy.RETRY_ONCE, speechRate = 0.75f, autoPlayTts = true, roundSize = 15,
+        )
+        compose.waitUntil(TIMEOUT) { settings.settings.value == chosen }
+        compose.onNodeWithText("15 kart").assertIsSelected()
+
+        settings.failWrites = true
+        tapOption("30 kart")
+        waitFor("Nie udało się zapisać zmiany. Spróbuj ponownie.")
+        compose.onNodeWithText("15 kart").assertIsSelected()
+        settings.failWrites = false
+        tapOption("30 kart")
+        waitUntilGone("Nie udało się zapisać zmiany. Spróbuj ponownie.")
+        Espresso.pressBack()
+        waitUntilGone("Długość rundy")
+        waitFor(SHOW_MEANING)
+        waitFor("Karta 1 z 10")
+        assertEquals("Only looked at", 0, attempts())
+    }
+
+    @Test
+    fun sheetWithoutAVoiceOnlyAdvises() {
+        speaker.isAvailable.value = false
+        forcedSize = DpSize(320.dp, 560.dp)
+        openRound()
+        openOptions()
+        compose.onNodeWithText("Telefon nie ma głosu", substring = true).performScrollTo().assertIsDisplayed()
+        for (dead in listOf("Czytaj odpowiedź od razu po jej pokazaniu", "Wolniej", "Szybciej")) {
+            compose.onNodeWithText(dead).assertDoesNotExist()
+        }
+        compose.onNodeWithText("30 kart").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+    }
+
+    @Test
+    fun newRoundAndRepeatedMistakesFollowTheChosenLength() {
+        settings.settings.update { it.copy(roundSize = 5) }
+        runBlocking {
+            db.loadStarterDeck()
+            answerRound(wrong = 8)
+        }
+        openFinishedRound()
+        tap("Powtórz błędy · 5 z 8 form")
+        waitFor("Karta 1 z 5")
     }
 
     // The book
@@ -1537,7 +1790,7 @@ class PracticeFlowTest {
         runBlocking { db.loadStarterDeck() }
         showHome()
         tap("Motyw")
-        settings.failThemeWrites = true
+        settings.failWrites = true
         tap("Ciemny")
         waitFor(message)
         compose.onNodeWithText("Jak w systemie").assertIsSelected()
@@ -1545,7 +1798,7 @@ class PracticeFlowTest {
 
         tap("Motyw")
         waitFor(message)
-        settings.failThemeWrites = false
+        settings.failWrites = false
         tap("Ponów zapis motywu")
         waitUntilGone(message)
         assertEquals(ThemeChoice.DARK, settings.settings.value.theme)
@@ -1801,6 +2054,24 @@ class PracticeFlowTest {
         if (waitForWrites) runBlocking { storage.coroutineContext.job.children.forEach { it.join() } }
     }
 
+    private fun openOptions() {
+        waitFor("Karta 1 z 10")
+        compose.onNodeWithContentDescription("Opcje ćwiczeń").performClick()
+        waitFor("Długość rundy")
+        pause()
+    }
+
+    private fun tapOption(text: String) {
+        compose.onNodeWithText(text).performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
+    /** The summary of the round that [answerRound] has left open. */
+    private fun openFinishedRound() {
+        display(home = false)
+        waitFor("Koniec sesji")
+    }
+
     private fun failDraftWrites() = db.execute(
         "CREATE TRIGGER fail_draft BEFORE UPDATE OF draftText ON session_occurrences BEGIN SELECT RAISE(ABORT, 'test'); END",
     )
@@ -1940,7 +2211,11 @@ class PracticeFlowTest {
         const val REVEAL = "Stuknij, aby pokazać odpowiedź"
         const val BLANK = "Wpisz formę albo wybierz „Nie wiem”."
         const val TOO_LONG = "Tekst bez zmian. Limit: 120 znaków."
-        const val HELPED = "Z pomocą książki · wróci do powtórki"
+        const val HELPED = "Z pomocą · wróci do powtórki"
+        const val UNDO = "Cofnij ocenę"
+        const val HINT = "Podpowiedź"
+        const val SHOW_MEANING = "Pokaż znaczenie"
+        const val ACCENT_RETRY = "Prawie! Sprawdź akcent i spróbuj jeszcze raz."
         const val ALL_TENSES = "Zobacz wszystkie czasy"
         const val RETRY = "Spróbuj ponownie"
         const val DRAFT_FAILED = "Nie udało się zapisać wpisanego tekstu. Nadal jest w polu, a ponowienie niczego nie ocenia."

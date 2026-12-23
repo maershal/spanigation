@@ -60,7 +60,6 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.CategoryGroup
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.VerbCategory
-import io.github.maershal.spanigation.domain.learning.SessionPlanner
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -115,15 +114,17 @@ fun BackButton(@StringRes label: Int, onClick: () -> Unit) {
     }
 }
 
+/** [action] stands at the right edge. */
 @Composable
-fun ScreenHeader(title: String, @StringRes backLabel: Int, onBack: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+fun ScreenHeader(title: String, @StringRes backLabel: Int, onBack: () -> Unit, action: @Composable () -> Unit = {}) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         BackButton(backLabel, onBack)
         Text(
             text = title,
             style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() },
+            modifier = Modifier.weight(1f).semantics { heading() },
         )
+        action()
     }
 }
 
@@ -263,11 +264,11 @@ fun polishPlural(count: Int, @StringRes one: Int, @StringRes few: Int, @StringRe
     else -> many
 }
 
-/** One round takes at most [SessionPlanner.MAX_QUESTIONS] mistakes, so a longer queue is named as such. */
+/** One round takes at most [roundSize] mistakes, so a longer queue is named as such. */
 @Composable
-fun repeatMistakesText(toFix: Int): String {
-    if (toFix > SessionPlanner.MAX_QUESTIONS) {
-        return stringResource(R.string.repeat_mistakes_part, SessionPlanner.MAX_QUESTIONS, toFix)
+fun repeatMistakesText(toFix: Int, roundSize: Int): String {
+    if (toFix > roundSize) {
+        return stringResource(R.string.repeat_mistakes_part, roundSize, toFix)
     }
     val label = polishPlural(
         toFix, R.string.repeat_mistakes_one, R.string.repeat_mistakes_few, R.string.repeat_mistakes_many,

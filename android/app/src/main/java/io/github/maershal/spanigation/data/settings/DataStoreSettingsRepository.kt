@@ -4,13 +4,17 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import io.github.maershal.spanigation.data.learning.FilterSnapshot
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.VerbOrder
+import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
@@ -33,6 +37,11 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
                 answerMethod = AnswerMethod.entries.find { it.name == stored[ANSWER_METHOD] } ?: defaults.answerMethod,
                 practiceSet = stored[PRACTICE_SET]?.let(::readSet) ?: defaults.practiceSet,
                 verbOrder = VerbOrder.entries.find { it.name == stored[VERB_ORDER] } ?: defaults.verbOrder,
+                hideTranslation = stored[HIDE_TRANSLATION] ?: defaults.hideTranslation,
+                accentPolicy = AccentPolicy.entries.find { it.name == stored[ACCENT_POLICY] } ?: defaults.accentPolicy,
+                speechRate = stored[SPEECH_RATE]?.takeIf { it in Settings.SPEECH_RATES } ?: defaults.speechRate,
+                autoPlayTts = stored[AUTO_PLAY_TTS] ?: defaults.autoPlayTts,
+                roundSize = stored[ROUND_SIZE]?.takeIf { it in Settings.ROUND_SIZES } ?: defaults.roundSize,
             )
         }
 
@@ -52,6 +61,26 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         store.edit { it[VERB_ORDER] = order.name }
     }
 
+    override suspend fun setHideTranslation(isHidden: Boolean) {
+        store.edit { it[HIDE_TRANSLATION] = isHidden }
+    }
+
+    override suspend fun setAccentPolicy(policy: AccentPolicy) {
+        store.edit { it[ACCENT_POLICY] = policy.name }
+    }
+
+    override suspend fun setSpeechRate(rate: Float) {
+        store.edit { it[SPEECH_RATE] = rate }
+    }
+
+    override suspend fun setAutoPlayTts(isOn: Boolean) {
+        store.edit { it[AUTO_PLAY_TTS] = isOn }
+    }
+
+    override suspend fun setRoundSize(size: Int) {
+        store.edit { it[ROUND_SIZE] = size }
+    }
+
     /** Null for a text that cannot be read, e.g. one naming a tense this version does not know. */
     private fun readSet(text: String): FormFilter? = try {
         FilterSnapshot.decode(text).forms
@@ -66,6 +95,11 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         private val ANSWER_METHOD = stringPreferencesKey("answer_method")
         private val PRACTICE_SET = stringPreferencesKey("practice_set")
         private val VERB_ORDER = stringPreferencesKey("verb_order")
+        private val HIDE_TRANSLATION = booleanPreferencesKey("hide_translation")
+        private val ACCENT_POLICY = stringPreferencesKey("accent_policy")
+        private val SPEECH_RATE = floatPreferencesKey("speech_rate")
+        private val AUTO_PLAY_TTS = booleanPreferencesKey("auto_play_tts")
+        private val ROUND_SIZE = intPreferencesKey("round_size")
 
         /** Create one store per file; DataStore refuses to open the same file twice. */
         fun createStore(scope: CoroutineScope, file: () -> File): DataStore<Preferences> =

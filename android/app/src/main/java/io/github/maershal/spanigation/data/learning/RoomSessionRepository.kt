@@ -22,7 +22,6 @@ import io.github.maershal.spanigation.domain.learning.ReviewStatus
 import io.github.maershal.spanigation.domain.learning.Session
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionPlanner
-import io.github.maershal.spanigation.domain.learning.SessionQuestion
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
@@ -55,7 +54,7 @@ class RoomSessionRepository(
 ) : SessionRepository {
     private val dao = database.learningDao()
 
-    override fun overview(kind: ItemKind, filter: SessionFilter): Flow<PracticeOverview> =
+    override fun overview(kind: ItemKind, filter: SessionFilter, maxQuestions: Int): Flow<PracticeOverview> =
         combine(
             database.invalidationTracker.createFlow(*OVERVIEW_TABLES),
             timeSignals.onStart { emit(Unit) },
@@ -70,7 +69,8 @@ class RoomSessionRepository(
                     available = statuses.count { it != ReviewStatus.SCHEDULED },
                     nextDueDay = nextDueDay(candidates, today),
                     categories = candidates.map { it.slot.category }.distinct().sorted(),
-                    nextRoundIsMixed = isMixed(kind, candidates, today),
+                    nextRoundIsMixed = isMixed(kind, candidates, today, maxQuestions),
+                    roundSize = maxQuestions,
                 )
             }
         }.distinctUntilChanged()
@@ -79,8 +79,9 @@ class RoomSessionRepository(
      * Whether the next round would really hold several verbs and several persons. The seed only breaks ties,
      * so any one shows how varied a round can be.
      */
-    private fun isMixed(kind: ItemKind, candidates: List<PlanCandidate>, today: LocalDate): Boolean {
-        val round = SessionPlanner.plan(PlanRequest(kind, candidates, correctionsOnly = false, today, seed = 0))
+    private fun isMixed(kind: ItemKind, candidates: List<PlanCandidate>, today: LocalDate, maxQuestions: Int): Boolean {
+        val request = PlanRequest(kind, candidates, correctionsOnly = false, today, seed = 0, maxQuestions = maxQuestions)
+        val round = SessionPlanner.plan(request)
         return isMixed(round.map { it.slot })
     }
 
@@ -92,7 +93,11 @@ class RoomSessionRepository(
         val today = now.atZone(zone()).toLocalDate()
         val candidates = candidates(request.kind, request.filter)
         val seed = newSeed()
-        val plan = SessionPlanner.plan(PlanRequest(request.kind, candidates, request.correctionsOnly, today, seed))
+        val plan = SessionPlanner.plan(
+            PlanRequest(
+                request.kind, candidates, request.correctionsOnly, today, seed, maxQuestions = request.maxQuestions,
+            ),
+        )
         if (plan.isEmpty()) return@withTransaction StartResult.NothingToAsk(nextDueDay(candidates, today))
 
         // Nothing is left to answer there, so a round whose summary was never dismissed must not block a new one.
@@ -137,6 +142,12 @@ class RoomSessionRepository(
 
     override suspend fun saveDraft(question: OccurrenceKey, draft: Draft): Boolean =
         dao.saveDraft(question.sessionId, question.position, draft.text, draft.cursor, draft.version) == 1
+
+    override suspend fun recordHelp(question: OccurrenceKey): Boolean = database.withTransaction {
+        if (currentOf(question)?.phase != OccurrencePhase.QUESTION) return@withTransaction false
+        dao.setHelped(question.sessionId, question.position)
+        true
+    }
 
     override suspend fun openBook(question: OccurrenceKey): Boolean = database.withTransaction {
         val row = currentOf(question) ?: return@withTransaction false
@@ -197,6 +208,11 @@ class RoomSessionRepository(
         var position = row.currentPosition
         while (true) {
             val question = questions.getOrNull(position) ?: break
+            // Skipped earlier, and met again because the grade before it was taken back.
+            if (question.phase == OccurrencePhase.SKIPPED) {
+                position++
+                continue
+            }
             val isUngraded = question.phase == OccurrencePhase.QUESTION || question.phase == OccurrencePhase.REVEALED
             if (!isUngraded || currentAnswers(question.kind, question.itemId) == question.frozenAnswers()) break
             dao.setPhase(row.id, position, OccurrencePhase.SKIPPED)
@@ -288,33 +304,3 @@ private fun ItemKind.toSessionKind() = when (this) {
 }
 
 private fun PlanningStateRow.toState() = ReviewState(step, LocalDate.ofEpochDay(dueDay), lastSeq)
-
-private fun OccurrenceEntity.frozenAnswers(): List<String> = Json.decodeFromString(answerSnapshot)
-
-private fun OccurrenceEntity.unfoldedForms(): Set<String>? = openBookForms?.let { Json.decodeFromString(it) }
-
-private fun SessionEntity.toDomain(questions: List<OccurrenceEntity>, position: Int) = Session(
-    id = id,
-    kind = if (kind == SessionKind.QUIZ) ItemKind.EXERCISE else ItemKind.FORM,
-    filter = FilterSnapshot.decode(filters),
-    correctionsOnly = correctionsOnly,
-    seed = seed,
-    plannerVersion = plannerVersion,
-    answerMethod = answerMethod,
-    questions = questions.map {
-        SessionQuestion(
-            key = OccurrenceKey(it.sessionId, it.position),
-            item = ItemKey(it.kind, it.itemId),
-            pronoun = it.pronoun,
-            revision = it.contentRevision,
-            answers = it.frozenAnswers(),
-            substituteFor = it.substituteFor,
-            phase = it.phase,
-            answerMethod = it.answerMethod,
-            helped = it.helped,
-            draft = Draft(it.draftText, it.draftCursor, it.draftVersion),
-            openBookForms = it.unfoldedForms(),
-        )
-    },
-    position = position,
-)

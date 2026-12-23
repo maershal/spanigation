@@ -83,8 +83,8 @@ class HomeViewModel(
     private var shownSet: FormFilter? = null
 
     private val practice: Flow<PracticeInfo> =
-        settings.settings.map { it.practiceSet }.distinctUntilChanged().flatMapLatest { set ->
-            sessions.overview(ItemKind.FORM, SessionFilter(set))
+        settings.settings.map { it.practiceSet to it.roundSize }.distinctUntilChanged().flatMapLatest { (set, roundSize) ->
+            sessions.overview(ItemKind.FORM, SessionFilter(set), roundSize)
                 .map<PracticeOverview, PracticeInfo> { PracticeInfo.Ready(it, set) }
                 .onStart {
                     // Counting takes a moment in a big library, and the numbers of the old set would mislead.
@@ -119,7 +119,9 @@ class HomeViewModel(
     /** Opens the stored round; a second tap finds the round planned by the first one. */
     fun start(correctionsOnly: Boolean) = execute {
         val chosen = settings.settings.first()
-        val request = SessionRequest(ItemKind.FORM, SessionFilter(chosen.practiceSet), correctionsOnly, chosen.answerMethod)
+        val request = SessionRequest(
+            ItemKind.FORM, SessionFilter(chosen.practiceSet), correctionsOnly, chosen.answerMethod, chosen.roundSize,
+        )
         sessions.start(request) !is StartResult.NothingToAsk
     }
 
