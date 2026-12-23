@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.ui.practice
 
 import androidx.compose.foundation.text.input.TextFieldState
 import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
@@ -10,6 +11,7 @@ import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.FormTitle
+import io.github.maershal.spanigation.domain.library.isMixed
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 
 data class PracticeState(
@@ -54,6 +56,7 @@ sealed interface PracticeStep {
         val stage: CardStage,
         /** The book was used before answering, so even a correct answer comes back as a correction. */
         val helped: Boolean,
+        val variety: Variety = Variety.Mixed,
     ) : PracticeStep {
         /** What may be read aloud now: the solution only once it is visible. */
         val spoken: String
@@ -89,10 +92,32 @@ sealed interface PracticeStep {
         val summary: RoundSummary,
         val toRepeat: List<CardName>,
         val skipped: Int,
-        /** What can be practised next within [filter]. Unlike the results, it keeps changing. */
+        /** What can be practised next: mistakes within [filter], new rounds within the chosen set. It keeps changing. */
         val overview: PracticeOverview,
         val filter: SessionFilter,
     ) : PracticeStep
+}
+
+/** What the questions of one round have in common, for the caption of the card. */
+sealed interface Variety {
+    data object Mixed : Variety
+
+    /** Several verbs, always the person with these [pronouns]. */
+    data class OnePerson(val pronouns: List<String>) : Variety
+
+    /** One verb, or no persons at all: the card says it all. */
+    data object Other : Variety
+
+    companion object {
+        fun of(slots: List<FormSlot>): Variety {
+            val person = slots.map { it.person }.distinct().singleOrNull()
+            return when {
+                isMixed(slots) -> Mixed
+                person != null && person != Person.NONE && slots.distinctBy { it.verbId }.size > 1 -> OnePerson(slots.flatMap { it.category.pronouns(person) }.distinct())
+                else -> Other
+            }
+        }
+    }
 }
 
 /** State of one question in the progress bar. */

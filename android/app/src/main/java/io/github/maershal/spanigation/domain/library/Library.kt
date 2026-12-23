@@ -59,6 +59,9 @@ interface LibraryRepository {
         topics: Set<String> = emptySet(),
     ): List<ExerciseCandidate>
 
+    /** What a practice set can be chosen from. Content switched off in practice counts too. */
+    suspend fun practiceChoices(): PracticeChoices
+
     suspend fun practiceExclusions(): PracticeExclusions
 
     /**

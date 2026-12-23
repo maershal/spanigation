@@ -19,15 +19,19 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.AppInfo
+import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.SessionPlanner
+import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.library.pronounsIn
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import io.github.maershal.spanigation.ui.FoldedCard
 import io.github.maershal.spanigation.ui.InfoCard
@@ -36,6 +40,7 @@ import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.polishPlural
+import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.repeatMistakesText
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
@@ -47,6 +52,7 @@ class HomeActions(
     val onThemeChange: (ThemeChoice) -> Unit = {},
     val onImport: () -> Unit = {},
     val onUndo: () -> Unit = {},
+    val onChangeSet: () -> Unit = {},
 )
 
 /** "Dzisiaj". Links to other sections are added together with those sections. */
@@ -66,7 +72,10 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
             )
             // While the deck is being prepared, the library card below says so.
             is PracticeInfo.Ready -> if (state.deck != StarterDeckState.Preparing) {
-                PracticeCard(practice.overview, state.command.failed, actions)
+                PracticeCard(practice, state.command.failed, actions)
+            }
+            PracticeInfo.Switching -> InfoCard(title = stringResource(R.string.today_set_title)) {
+                Text(stringResource(R.string.today_switching))
             }
         }
         LibraryCard(state.deck, state.isDeckUpdateOffered, state.summary, actions)
@@ -76,10 +85,16 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
 }
 
 @Composable
-private fun PracticeCard(overview: PracticeOverview, failed: Boolean, actions: HomeActions) {
+private fun PracticeCard(practice: PracticeInfo.Ready, failed: Boolean, actions: HomeActions) {
     InfoCard(title = stringResource(R.string.today_set_title)) {
-        if (overview.categories.isNotEmpty()) {
-            Text(spanish(overview.categories.joinToString(", ") { it.nameEs }))
+        val overview = practice.overview
+        // A set may hold nothing at all, and then its own tenses still have to be named.
+        val tenses = practice.set.categories.sorted().ifEmpty { overview.categories }
+        if (tenses.isNotEmpty()) Text(spanish(tenses.joinToString(", ") { it.nameEs }))
+        SecondaryText(personsOf(practice.set.persons, tenses))
+        practice.set.maxRank?.let { rank ->
+            val label = if (practice.set.includeUnranked) R.string.set_rank_and_unranked else R.string.set_rank
+            SecondaryText(AnnotatedString(stringResource(label, rank)))
         }
         val open = overview.open
         if (open != null) {
@@ -89,9 +104,11 @@ private fun PracticeCard(overview: PracticeOverview, failed: Boolean, actions: H
             )
             SideButton(stringResource(R.string.today_end_round), onClick = { actions.onEndRound(open.id) })
             SecondaryText(stringResource(R.string.today_end_round_hint))
+            if (open.filter.forms != practice.set) SecondaryText(stringResource(R.string.today_set_later))
         } else {
-            NewRound(overview, actions.onStart)
+            NewRound(overview, isRestricted = practice.set != FormFilter(), actions.onStart)
         }
+        SideButton(stringResource(R.string.set_change), actions.onChangeSet)
         if (failed) {
             Text(
                 text = stringResource(R.string.today_save_failed),
@@ -103,7 +120,7 @@ private fun PracticeCard(overview: PracticeOverview, failed: Boolean, actions: H
 }
 
 @Composable
-private fun NewRound(overview: PracticeOverview, onStart: (Boolean) -> Unit) {
+private fun NewRound(overview: PracticeOverview, isRestricted: Boolean, onStart: (Boolean) -> Unit) {
     val size = overview.nextRoundSize
     val nextDueDay = overview.nextDueDay
     when {
@@ -123,7 +140,7 @@ private fun NewRound(overview: PracticeOverview, onStart: (Boolean) -> Unit) {
             )
         }
         nextDueDay != null -> Text(stringResource(R.string.today_all_done, polishDay(nextDueDay)))
-        else -> Text(stringResource(R.string.today_nothing))
+        else -> Text(stringResource(if (isRestricted) R.string.set_empty else R.string.today_nothing))
     }
     when {
         overview.toFix > 0 -> SideButton(
@@ -135,7 +152,16 @@ private fun NewRound(overview: PracticeOverview, onStart: (Boolean) -> Unit) {
 }
 
 @Composable
-private fun SecondaryText(text: String) {
+private fun personsOf(persons: Set<Person>, tenses: List<VerbCategory>): AnnotatedString {
+    if (persons.isEmpty()) return AnnotatedString(stringResource(R.string.set_all_persons))
+    return spanish(persons.sorted().joinToString(", ") { pronounsLabel(pronounsIn(tenses, it)) })
+}
+
+@Composable
+private fun SecondaryText(text: String) = SecondaryText(AnnotatedString(text))
+
+@Composable
+private fun SecondaryText(text: AnnotatedString) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,

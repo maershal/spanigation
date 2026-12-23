@@ -29,6 +29,8 @@ import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
 import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeStep
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
+import io.github.maershal.spanigation.ui.practiceset.PracticeSetScreen
+import io.github.maershal.spanigation.ui.practiceset.PracticeSetViewModel
 import io.github.maershal.spanigation.ui.undo.UndoScreen
 import io.github.maershal.spanigation.ui.undo.UndoViewModel
 
@@ -42,6 +44,7 @@ private val LIBRARY_VERB_ROUTE = "${Section.LIBRARY.route}/{$VERB_ID}"
 private const val PRACTICE_VERB_ROUTE = "$PRACTICE_ROUTE/{$VERB_ID}/{$TENSE}"
 private const val IMPORT_ROUTE = "import"
 private const val UNDO_ROUTE = "undo"
+private const val SET_ROUTE = "set"
 
 /** Navigation root. Add destinations only once their screens really work. */
 @Composable
@@ -94,6 +97,7 @@ fun SpanigationApp(container: AppContainer) {
                         onThemeChange = viewModel::setTheme,
                         onImport = openImport,
                         onUndo = { navigation.navigate(UNDO_ROUTE) { launchSingleTop = true } },
+                        onChangeSet = { navigation.navigate(SET_ROUTE) { launchSingleTop = true } },
                     ),
                 )
             }
@@ -147,6 +151,11 @@ fun SpanigationApp(container: AppContainer) {
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 // Back to the section it was opened from. The name keeps a double tap from closing that one too.
                 ImportScreen(state, viewModel, onBack = { navigation.popBackStack(IMPORT_ROUTE, inclusive = true) })
+            }
+            composable(SET_ROUTE) {
+                val viewModel = viewModel { PracticeSetViewModel(container.library, container.settings) }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                PracticeSetScreen(state, viewModel, onBack = { navigation.popBackStack(HOME_ROUTE, inclusive = false) })
             }
             composable(UNDO_ROUTE) {
                 val viewModel = viewModel { UndoViewModel(container.changeHistory) }

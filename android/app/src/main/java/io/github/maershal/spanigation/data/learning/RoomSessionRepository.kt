@@ -6,7 +6,6 @@ import io.github.maershal.spanigation.data.db.PlanningStateRow
 import io.github.maershal.spanigation.data.db.SessionEntity
 import io.github.maershal.spanigation.data.db.SessionKind
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
-import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.learning.Attempt
 import io.github.maershal.spanigation.domain.learning.Draft
 import io.github.maershal.spanigation.domain.learning.ItemKey
@@ -28,6 +27,7 @@ import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.library.isMixed
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.Clock
 import java.time.LocalDate
@@ -81,9 +81,7 @@ class RoomSessionRepository(
      */
     private fun isMixed(kind: ItemKind, candidates: List<PlanCandidate>, today: LocalDate): Boolean {
         val round = SessionPlanner.plan(PlanRequest(kind, candidates, correctionsOnly = false, today, seed = 0))
-        val verbs = round.map { it.slot.verbId }.distinct()
-        val persons = round.map { it.slot.person }.filter { it != Person.NONE }.distinct()
-        return verbs.size > 1 && persons.size > 1
+        return isMixed(round.map { it.slot })
     }
 
     override suspend fun start(request: SessionRequest): StartResult = database.withTransaction {

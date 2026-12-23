@@ -68,6 +68,7 @@ import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.categoryLabel
+import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.LocalPalette
 
@@ -252,15 +253,8 @@ private fun PersonLabel(slot: FormSlot, isAsked: Boolean) {
 }
 
 /** Null for a form without a person. */
-private fun personName(slot: FormSlot): String? {
-    val pronouns = slot.category.pronouns(slot.person)
-    return when (pronouns.size) {
-        0 -> null
-        // Short for nosotros, nosotras and for vosotros, vosotras.
-        2 -> "${pronouns.first()}/as"
-        else -> pronouns.joinToString(" / ")
-    }
-}
+private fun personName(slot: FormSlot): String? =
+    slot.category.pronouns(slot.person).takeIf { it.isNotEmpty() }?.let(::pronounsLabel)
 
 /** Letters that replace others are bold as well, because colour alone must not carry information. */
 private fun withChangesMarked(answer: ExplainedAnswer, color: Color): AnnotatedString = buildAnnotatedString {

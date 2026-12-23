@@ -1,8 +1,15 @@
 package io.github.maershal.spanigation
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
+import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
@@ -46,15 +53,32 @@ class SettingsRepositoryTest {
     }
 
     @Test
+    fun practiceSetSurvivesAndAnUnreadableOneMeansNoRestriction() {
+        val set = FormFilter(setOf(VerbCategory.PRESENT), setOf(Person.SECOND_PLURAL), maxRank = 100, includeUnranked = true)
+        withRepository {
+            it.setTheme(ThemeChoice.DARK)
+            it.setPracticeSet(set)
+        }
+        withRepository { assertEquals(set, it.settings.first().practiceSet) }
+        for (unreadable in listOf("{", """{"categories": ["ind.unknown"]}""", """{"persons": 1}""")) {
+            withStore { store -> store.edit { it[stringPreferencesKey("practice_set")] = unreadable } }
+            withRepository { assertEquals(Settings(theme = ThemeChoice.DARK), it.settings.first()) }
+        }
+    }
+
+    @Test
     fun damagedFileFallsBackToDefaults() {
         file.writeBytes(byteArrayOf(1, 2, 3, 4))
         withRepository { assertEquals(Settings(), it.settings.first()) }
     }
 
     /** Cancelling the scope releases the file, so the next repository really reads it from disk. */
-    private fun withRepository(block: suspend (SettingsRepository) -> Unit) = runBlocking {
+    private fun withRepository(block: suspend (SettingsRepository) -> Unit) =
+        withStore { block(DataStoreSettingsRepository(it)) }
+
+    private fun withStore(block: suspend (DataStore<Preferences>) -> Unit) = runBlocking {
         val job = Job()
-        block(DataStoreSettingsRepository(DataStoreSettingsRepository.createStore(CoroutineScope(Dispatchers.IO + job)) { file }))
+        block(DataStoreSettingsRepository.createStore(CoroutineScope(Dispatchers.IO + job)) { file })
         job.cancelAndJoin()
     }
 }

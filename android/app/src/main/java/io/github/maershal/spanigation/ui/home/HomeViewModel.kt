@@ -5,9 +5,11 @@ import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
+import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
+import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.StarterDeckState
@@ -15,13 +17,16 @@ import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
@@ -47,12 +52,17 @@ sealed interface PracticeInfo {
 
     data object Failed : PracticeInfo
 
-    data class Ready(val overview: PracticeOverview) : PracticeInfo
+    /** Another set has just been chosen and its cards are being counted. */
+    data object Switching : PracticeInfo
+
+    /** [overview] describes what [set] holds. */
+    data class Ready(val overview: PracticeOverview, val set: FormFilter = FormFilter()) : PracticeInfo
 }
 
 /** [openPractice] asks the screen to navigate once; [failed] means that the last command stored nothing. */
 data class CommandState(val openPractice: Boolean = false, val failed: Boolean = false)
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModel(
     appInfo: AppInfo,
     library: LibraryRepository,
@@ -70,9 +80,18 @@ class HomeViewModel(
             state to (update != null)
         }
 
+    private var shownSet: FormFilter? = null
+
     private val practice: Flow<PracticeInfo> =
-        sessions.overview(ItemKind.FORM).map<PracticeOverview, PracticeInfo> { PracticeInfo.Ready(it) }
-            .catch { emit(PracticeInfo.Failed) }
+        settings.settings.map { it.practiceSet }.distinctUntilChanged().flatMapLatest { set ->
+            sessions.overview(ItemKind.FORM, SessionFilter(set))
+                .map<PracticeOverview, PracticeInfo> { PracticeInfo.Ready(it, set) }
+                .onStart {
+                    // Counting takes a moment in a big library, and the numbers of the old set would mislead.
+                    if (shownSet != null && shownSet != set) emit(PracticeInfo.Switching)
+                    shownSet = set
+                }
+        }.catch { emit(PracticeInfo.Failed) }
 
     private val command = MutableStateFlow(CommandState())
     private var busy = false
@@ -99,8 +118,8 @@ class HomeViewModel(
 
     /** Opens the stored round; a second tap finds the round planned by the first one. */
     fun start(correctionsOnly: Boolean) = execute {
-        val method = settings.settings.first().answerMethod
-        val request = SessionRequest(ItemKind.FORM, correctionsOnly = correctionsOnly, answerMethod = method)
+        val chosen = settings.settings.first()
+        val request = SessionRequest(ItemKind.FORM, SessionFilter(chosen.practiceSet), correctionsOnly, chosen.answerMethod)
         sessions.start(request) !is StartResult.NothingToAsk
     }
 

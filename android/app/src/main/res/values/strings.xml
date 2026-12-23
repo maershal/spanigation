@@ -53,6 +53,8 @@
     <string name="today_nothing">Brak materiałów do ćwiczeń.</string>
     <string name="today_read_failed">Nie udało się odczytać postępów. Zamknij aplikację i otwórz ją ponownie.</string>
     <string name="today_save_failed">Nie udało się zapisać. Spróbuj ponownie.</string>
+    <string name="today_switching">Przygotowuję zestaw…</string>
+    <string name="today_set_later">Ta runda ma jeszcze poprzedni zestaw. Nowy zacznie się od następnej.</string>
     <string name="cards_one">%1$d karta</string>
     <string name="cards_few">%1$d karty</string>
     <string name="cards_many">%1$d kart</string>
@@ -62,6 +64,33 @@
     <string name="repeat_mistakes_many">Powtórz błędy · %1$d form</string>
     <string name="repeat_mistakes_part">Powtórz błędy · %1$d z %2$d form</string>
     <string name="no_mistakes">Brak błędów do powtórki</string>
+
+    <string name="set_change">Zmień zestaw</string>
+    <string name="set_next_round">Zmiana dotyczy następnej rundy. Postępy i terminy powtórek zostają.</string>
+    <string name="set_tenses">Czasy</string>
+    <string name="set_commands">Rozkazy</string>
+    <string name="set_non_finite">Formy nieosobowe</string>
+    <string name="set_periphrasis">Konstrukcje</string>
+    <string name="set_persons">Osoby</string>
+    <string name="set_all_persons">Wszystkie osoby</string>
+    <string name="set_no_first_person">Rozkazy nie mają formy „yo”.</string>
+    <string name="set_ranks">Częstość w wybranych źródłach</string>
+    <string name="set_ranks_hint">Ranking powstał z nagrań z lat 1991–1992 i debat hiszpańskiego parlamentu.</string>
+    <string name="set_all_verbs">Wszystkie czasowniki</string>
+    <string name="set_rank">Miejsca 1–%1$d w rankingu</string>
+    <string name="set_rank_and_unranked">Miejsca 1–%1$d i czasowniki spoza rankingu</string>
+    <string name="set_unranked">Także czasowniki spoza rankingu (%1$d)</string>
+    <string name="set_clear">Wyczyść ograniczenia</string>
+    <string name="set_size">W zestawie: %1$s · %2$s</string>
+    <string name="set_counting">Liczę karty…</string>
+    <string name="set_empty">Brak pasujących kart.</string>
+    <string name="set_nothing_selected">Wybierz co najmniej jeden czas i jedną osobę.</string>
+    <string name="set_apply">Zastosuj</string>
+    <string name="set_read_failed">Nie udało się odczytać biblioteki. Zestaw został bez zmian.</string>
+    <string name="set_save_failed">Nie udało się zapisać zestawu. Został poprzedni.</string>
+    <string name="verbs_one">%1$d czasownik</string>
+    <string name="verbs_few">%1$d czasowniki</string>
+    <string name="verbs_many">%1$d czasowników</string>
 
     <string name="practice_title">Ćwicz</string>
     <string name="practice_back">Wróć do ekranu Dzisiaj</string>
@@ -84,6 +113,7 @@
     <string name="practice_dont_know">Nie wiem</string>
     <string name="practice_next">Dalej</string>
     <string name="practice_to_summary">Podsumowanie</string>
+    <string name="practice_one_person">Tylko %1$s</string>
     <string name="practice_mixed">Mieszane czasowniki i osoby</string>
     <string name="practice_corrections">Powtórka trudnych form</string>
     <string name="practice_failed">Nie udało się zapisać lub wczytać danych. Ponowienie nie naliczy oceny drugi raz.</string>

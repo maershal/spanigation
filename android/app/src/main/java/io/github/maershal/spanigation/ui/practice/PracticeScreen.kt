@@ -93,6 +93,7 @@ import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.badgeLabel
+import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.LocalPalette
@@ -282,10 +283,14 @@ private fun ColumnScope.Question(
             )
         }
     }
-    Hint(
-        text = stringResource(if (card.correctionsOnly) R.string.practice_corrections else R.string.practice_mixed),
-        modifier = Modifier.fillMaxWidth(),
-    )
+    val variety = card.variety
+    val caption = when {
+        card.correctionsOnly -> AnnotatedString(stringResource(R.string.practice_corrections))
+        variety is Variety.OnePerson -> spanishInPolish(R.string.practice_one_person, pronounsLabel(variety.pronouns))
+        variety == Variety.Mixed -> AnnotatedString(stringResource(R.string.practice_mixed))
+        else -> null
+    }
+    if (caption != null) Hint(text = caption, modifier = Modifier.fillMaxWidth())
 
     val accessibility = LocalContext.current.getSystemService(AccessibilityManager::class.java)
     LaunchedEffect(card.key, stage::class) {
@@ -745,7 +750,10 @@ internal fun FailureNotice(onRetry: () -> Unit, message: Int = R.string.practice
 }
 
 @Composable
-private fun Hint(text: String, modifier: Modifier = Modifier) {
+private fun Hint(text: String, modifier: Modifier = Modifier) = Hint(AnnotatedString(text), modifier)
+
+@Composable
+private fun Hint(text: AnnotatedString, modifier: Modifier = Modifier) {
     Text(
         text = text,
         modifier = modifier,

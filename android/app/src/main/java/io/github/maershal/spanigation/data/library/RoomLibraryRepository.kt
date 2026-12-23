@@ -24,6 +24,7 @@ import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.MatchedForm
 import io.github.maershal.spanigation.domain.library.Page
+import io.github.maershal.spanigation.domain.library.PracticeChoices
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.VerbEntry
@@ -148,6 +149,15 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
             topics = topics.toList(),
         ).map { ExerciseCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
             .filter { filter.allowsSentence(it.target) && exclusions.allows(it.target) }
+    }
+
+    override suspend fun practiceChoices(): PracticeChoices = database.withTransaction {
+        val ranks = dao.ranks()
+        PracticeChoices(
+            categories = dao.usedCategories().mapNotNull(VerbCategory::fromCode).sorted(),
+            lastRank = ranks.maxOfOrNull { it ?: 0 }?.takeIf { it > 0 },
+            unrankedVerbs = ranks.count { it == null },
+        )
     }
 
     override suspend fun practiceExclusions(): PracticeExclusions {

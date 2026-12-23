@@ -159,6 +159,37 @@ class MainActivityTest {
         choose("Jak w systemie")
     }
 
+    /** Through the installed app: its settings, navigation and database. */
+    @Test
+    fun setChosenOnItsScreenIsUsedAndSurvivesRecreation() {
+        tap("Zmień zestaw")
+        waitFor("W zestawie: 72 karty · 12 czasowników")
+        tap("Wszystkie osoby")
+        tap("tú")
+        waitFor("W zestawie: 12 kart · 12 czasowników")
+        composeRule.activityRule.scenario.recreate()
+        waitFor("W zestawie: 12 kart · 12 czasowników")
+        composeRule.onNodeWithText("Zastosuj").performClick()
+        waitForTitle("Dzisiaj")
+        // Earlier tests may have graded some of these cards, and a button for fewer than ten says how many.
+        val start = hasText("Ćwicz", substring = true) and hasClickAction()
+        composeRule.waitUntilExactlyOneExists(start, TIMEOUT)
+        Thread.sleep(350)
+        composeRule.onNode(start).performScrollTo().performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("Karta 1 z", substring = true), TIMEOUT)
+        assertEquals(0L, read("SELECT COUNT(*) FROM session_occurrences WHERE itemId NOT LIKE '%.2sg' AND sessionId IN (SELECT id FROM sessions WHERE openKind IS NOT NULL)") {
+            it.getLong(0)
+        })
+        waitFor("Tylko tú")
+        back()
+        tap("Zakończ rundę")
+        tap("Zmień zestaw")
+        tap("Wyczyść ograniczenia")
+        waitFor("W zestawie: 72 karty · 12 czasowników")
+        composeRule.onNodeWithText("Zastosuj").performClick()
+        waitFor("Wszystkie osoby")
+    }
+
     @Test
     fun importOpensFromTheLibraryCardAndReturns() {
         tap("Importuj paczkę")
