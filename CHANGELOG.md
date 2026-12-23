@@ -85,8 +85,10 @@
 - „Ze słuchu”: karta czyta bezokolicznik zamiast go pokazywać. Bez głosu es-ES działającego offline zmienia się w kartę w myślach i mówi o tym.
 - Skróty klawiaturowe w ćwiczeniach: spacja lub Enter (odkryj, dalej), 1 i 2 lub strzałki (ocena), 1–4 (opcje), R (posłuchaj), U (cofnij ocenę), B (książka).
 - Podsumowanie rundy osobno liczy odpowiedzi wybrane z opcji i karty ze słuchu.
+- „Quizy”: zdania z luką do wpisania albo odpowiedzi w myślach, z wyborem poziomu i tematu. Po odpowiedzi widać całe zdanie i wyjaśnienie, można go posłuchać. Przerwany quiz wraca w to samo miejsce.
+- W wybranych zdaniach quiz może ukryć czas lub osobę. Przy ukrytym czasie uznaje każdą formę dopuszczoną w zdaniu.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 
-- Pozostałe sekcje dolnego paska: Quizy i Postępy.
+- Ostatnia sekcja dolnego paska: Postępy.
 - Przełączniki „W ćwiczeniach” i filtry włączenia na liście.
