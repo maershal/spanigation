@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 1,
+  "packId": "zdania-02",
+  "titlePl": "Zdania do najczęstszych czasowników 2",
+  "locale": "es-ES",
+  "source": "Zdania napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-23.",
+  "verbs": [],
+  "forms": [],
+  "exercises": [
+    {
+      "id": "zdania-02.01",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "ser.pres.2pl"
+      ],
+      "es": "¿Vosotros ___ de aquí o estáis de vacaciones?",
+      "pl": "Jesteście stąd czy przyjechaliście na wakacje?",
+      "whyPl": "Pytasz o pochodzenie, więc ser: sois. Pobyt na wakacjach to stan na teraz, dlatego obok stoi estáis."
+    },
+    {
+      "id": "zdania-02.02",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "tener.fut.2sg"
+      ],
+      "es": "Si sales ahora, ___ tiempo de sobra para coger el tren.",
+      "pl": "Jeśli wyjdziesz teraz, będziesz mieć mnóstwo czasu, żeby zdążyć na pociąg.",
+      "whyPl": "Sales pokazuje, że mówisz do jednej osoby na ty. Po si stoi presente, choć chodzi o przyszłość, a skutek podaje futuro. Tener ma w nim temat tendr-: tendrás."
+    },
+    {
+      "id": "zdania-02.03",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "estar.impf.3sg"
+      ],
+      "es": "Te llamé anoche, pero tu móvil ___ apagado.",
+      "pl": "Dzwoniłem do ciebie wczoraj wieczorem, ale twój telefon był wyłączony.",
+      "whyPl": "Telefon był już wyłączony, gdy dzwoniłeś. Taki stan w tle opisuje imperfecto: estaba."
+    },
+    {
+      "id": "zdania-02.04",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "ir.perf.3sg"
+      ],
+      "es": "Carmen no está en casa: ___ a comprar pan y vuelve enseguida.",
+      "pl": "Carmen nie ma w domu: poszła kupić chleb i zaraz wróci.",
+      "whyPl": "Carmen wyszła i jeszcze nie wróciła, więc skutek trwa teraz. W Hiszpanii używa się wtedy perfecto compuesto. Imiesłów od ir to ido: ha ido."
+    },
+    {
+      "id": "zdania-02.05",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "decir.impf.3sg"
+      ],
+      "es": "Mi abuela siempre ___ que la sopa lo cura todo.",
+      "pl": "Moja babcia zawsze mówiła, że zupa leczy wszystko.",
+      "whyPl": "Babcia powtarzała to wiele razy i nie wskazujesz początku ani końca, więc imperfecto: decía."
+    },
+    {
+      "id": "zdania-02.06",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "hacer.pret.3sg"
+      ],
+      "es": "Ayer mi hermano ___ una tortilla enorme para diez personas.",
+      "pl": "Wczoraj mój brat zrobił ogromną hiszpańską tortillę dla dziesięciu osób.",
+      "whyPl": "Brat zrobił to raz i skończył, więc indefinido. Przed o piszesz z zamiast c, żeby wymowa się nie zmieniła: hizo."
+    },
+    {
+      "id": "zdania-02.07",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "poder.fut.3pl"
+      ],
+      "es": "A partir de mañana los niños ya ___ bañarse en la piscina.",
+      "pl": "Od jutra dzieci będą już mogły kąpać się w basenie.",
+      "whyPl": "Zmiana nastąpi dopiero jutro, więc pasuje futuro. Poder traci w nim e: podrán."
+    },
+    {
+      "id": "zdania-02.08",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "ver.pres.1sg"
+      ],
+      "es": "No ___ bien la pizarra desde aquí. ¿Me puedo sentar delante?",
+      "pl": "Nie widzę stąd dobrze tablicy. Mogę usiąść z przodu?",
+      "whyPl": "Mówisz o sobie i o tym, co jest teraz. Ver zachowuje dla yo literę e: veo."
+    },
+    {
+      "id": "zdania-02.09",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "saber.impf.1sg"
+      ],
+      "es": "No ___ que hablabas alemán. ¿Dónde lo aprendiste?",
+      "pl": "Nie wiedziałem, że mówisz po niemiecku. Gdzie się nauczyłeś?",
+      "whyPl": "Niewiedza trwała aż do tej chwili i nie wskazujesz jej początku, dlatego imperfecto: sabía. Supe znaczyłoby „dowiedziałem się”."
+    },
+    {
+      "id": "zdania-02.10",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "dar.perf.3pl"
+      ],
+      "es": "¡Por fin! Esta mañana me ___ las llaves del piso nuevo.",
+      "pl": "Nareszcie! Dziś rano dali mi klucze do nowego mieszkania.",
+      "whyPl": "Stało się to dziś, więc w Hiszpanii typowe jest perfecto compuesto. Nie mówisz, kto dał klucze, dlatego używasz formy „oni”: han dado."
+    },
+    {
+      "id": "zdania-02.11",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "querer.pres.2pl"
+      ],
+      "es": "Esta noche vamos al cine. ¿Tú y Ana ___ venir con nosotros?",
+      "pl": "Idziemy dziś wieczorem do kina. Chcecie z Aną iść z nami?",
+      "whyPl": "Tú y Ana to w Hiszpanii razem vosotros. Akcent pada na końcówkę, więc e w temacie się nie zmienia: queréis, ale quieres."
+    },
+    {
+      "id": "zdania-02.12",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "querer.impf.1sg"
+      ],
+      "es": "Buenos días, ___ cambiar esta camisa por una talla más grande.",
+      "pl": "Dzień dobry, chciałbym wymienić tę koszulę na większy rozmiar.",
+      "whyPl": "Prosisz o coś teraz, ale imperfecto brzmi w sklepie grzeczniej niż quiero: quería."
+    },
+    {
+      "id": "zdania-02.13",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "querer.pret.3sg"
+      ],
+      "es": "Le ofrecí ayuda a Pablo, pero no ___ escucharme.",
+      "pl": "Zaproponowałem Pablowi pomoc, ale nie chciał mnie słuchać.",
+      "whyPl": "Pablo odmówił wtedy, w tej jednej sytuacji, więc indefinido. Temat zmienia się na quis-, końcówka nie ma akcentu: quiso."
+    },
+    {
+      "id": "zdania-02.14",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "creer.pres.1sg"
+      ],
+      "es": "___ que va a llover. Coge el paraguas, por si acaso.",
+      "pl": "Myślę, że będzie padać. Weź na wszelki wypadek parasol.",
+      "whyPl": "Podajesz własną opinię, czyli mówisz jako yo. Creer jest tu regularne: odrzucasz -er i dodajesz -o, czyli creo."
+    },
+    {
+      "id": "zdania-02.15",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "creer.pret.3sg"
+      ],
+      "es": "Le conté la verdad a mi jefe, pero no me ___.",
+      "pl": "Powiedziałem szefowi prawdę, ale mi nie uwierzył.",
+      "whyPl": "Szef zareagował raz, na twoje słowa, więc indefinido. Litera i bez akcentu zmienia się między dwiema samogłoskami w y: creyó. W creía ta litera ma akcent, więc zostaje."
+    },
+    {
+      "id": "zdania-02.16",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "creer.impf.3pl"
+      ],
+      "es": "De pequeños, mis hijos ___ en los Reyes Magos.",
+      "pl": "Kiedy moje dzieci były małe, wierzyły w Trzech Króli.",
+      "whyPl": "Wierzyły przez dłuższy czas i nie podajesz, kiedy przestały, więc imperfecto: creían. „Wierzyć w coś” to creer en."
+    },
+    {
+      "id": "zdania-02.17",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "ponerse.pres.3sg"
+      ],
+      "es": "Mi hermana ___ muy nerviosa antes de los exámenes.",
+      "pl": "Moja siostra bardzo się denerwuje przed egzaminami.",
+      "whyPl": "Ponerse z przymiotnikiem mówi tu o zmianie nastroju. Siostra tak ma przed każdym egzaminem, także teraz, więc presente: se pone."
+    },
+    {
+      "id": "zdania-02.18",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "ponerse.imp.aff.2sg"
+      ],
+      "es": "Hace mucho frío. Lucas, ___ el abrigo antes de salir.",
+      "pl": "Jest bardzo zimno. Lucas, włóż płaszcz, zanim wyjdziesz.",
+      "whyPl": "Mówisz jednej osobie na ty, co ma zrobić. Krótki rozkaz od poner to pon. Zaimek te dopisujesz na końcu: ponte."
+    },
+    {
+      "id": "zdania-02.19",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "ponerse.perf.1sg"
+      ],
+      "es": "Hoy ___ los zapatos nuevos y me duelen los pies.",
+      "pl": "Włożyłem dziś nowe buty i bolą mnie stopy.",
+      "whyPl": "Stało się to dziś, a skutek czujesz teraz, więc w Hiszpanii typowe jest perfecto compuesto. Zaimek stoi przed he, imiesłów jest nieregularny: me he puesto."
+    },
+    {
+      "id": "zdania-02.20",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "hablar.perf.2sg"
+      ],
+      "es": "¿Ya ___ con tu jefe sobre las vacaciones?",
+      "pl": "Rozmawiałeś już z szefem o urlopie?",
+      "whyPl": "Tu jefe wskazuje, że pytasz jedną osobę na ty. Chodzi o to, czy do tej chwili rozmowa się odbyła, więc perfecto compuesto: has hablado."
+    },
+    {
+      "id": "zdania-02.21",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "hablar.impf.3pl"
+      ],
+      "es": "No entendí nada, porque todos ___ a la vez.",
+      "pl": "Nic nie zrozumiałem, bo wszyscy mówili naraz.",
+      "whyPl": "Rozmowa trwała w tle, gdy próbowałeś coś zrozumieć, dlatego imperfecto. Todos to tutaj „oni”: hablaban."
+    },
+    {
+      "id": "zdania-02.22",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "hablar.fut.1sg"
+      ],
+      "es": "Mañana ___ con mi profesora y te cuento qué me dice.",
+      "pl": "Jutro porozmawiam z moją nauczycielką i dam ci znać, co powie.",
+      "whyPl": "Mówisz o sobie i o jutrze. Pasuje futuro, choć można też użyć presente: hablo. Futuro tworzysz od całego bezokolicznika: hablar i końcówka -é dają hablaré."
+    },
+    {
+      "id": "zdania-02.23",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "pasar.pret.1pl"
+      ],
+      "es": "El verano pasado Elena y yo ___ dos semanas en Cádiz.",
+      "pl": "Zeszłego lata spędziliśmy z Eleną dwa tygodnie w Kadyksie.",
+      "whyPl": "Elena y yo to razem „my”. Dwa tygodnie są tu zamkniętą całością, więc indefinido. Pasamos wygląda tak samo w presente, ale zdanie mówi o zeszłym lecie."
+    },
+    {
+      "id": "zdania-02.24",
+      "level": "A1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "pasar.pres.3sg"
+      ],
+      "es": "¿Qué ___? ¿Por qué lloras?",
+      "pl": "Co się dzieje? Dlaczego płaczesz?",
+      "whyPl": "Pytasz o to, co dzieje się teraz. Podmiotem jest qué, czyli „co”, dlatego trzecia osoba: pasa."
+    },
+    {
+      "id": "zdania-02.25",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "pasar.imp.aff.3sg"
+      ],
+      "es": "Buenos días, señora Gil. ___ y siéntese, por favor.",
+      "pl": "Dzień dobry, pani Gil. Proszę wejść i usiąść.",
+      "whyPl": "Zwracasz się grzecznie, przez usted, tak jak w siéntese. Rozkaz dla usted od czasowników na -ar kończy się na e: pase."
+    },
+    {
+      "id": "zdania-02.26",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "venir.pres.1sg"
+      ],
+      "es": "___ de la farmacia: te he traído el jarabe.",
+      "pl": "Wracam z apteki: przyniosłem ci syrop.",
+      "whyPl": "Te he traído pokazuje, że mówisz o sobie. Venir ma w presente dla yo dodatkowe g: vengo."
+    },
+    {
+      "id": "zdania-02.27",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "venir.pret.3pl"
+      ],
+      "es": "El domingo ___ mis tíos a comer y se quedaron hasta la noche.",
+      "pl": "W niedzielę przyszli do nas na obiad wujek z ciocią i zostali do wieczora.",
+      "whyPl": "Mis tíos to „oni”. Przyszli i zostali: to dwa zamknięte zdarzenia, więc indefinido. Temat zmienia się na vin-: vinieron."
+    },
+    {
+      "id": "zdania-02.28",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "venir.imp.aff.2sg"
+      ],
+      "es": "Sofía, ___ aquí un momento, quiero enseñarte una cosa.",
+      "pl": "Sofía, chodź tu na chwilę, chcę ci coś pokazać.",
+      "whyPl": "Wołasz jedną osobę, do której mówisz na ty: enseñarte. Krótki rozkaz od venir to ven, bez końcówki."
+    },
+    {
+      "id": "zdania-02.29",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "parecer.pres.3pl"
+      ],
+      "es": "Estos zapatos ___ cómodos, pero cuestan demasiado.",
+      "pl": "Te buty wyglądają na wygodne, ale kosztują za dużo.",
+      "whyPl": "Podmiotem są buty, czyli trzecia osoba liczby mnogiej. Nieregularne jest tu tylko yo (parezco), dlatego parecen ma zwykłą budowę."
+    },
+    {
+      "id": "zdania-02.30",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "parecer.pret.3sg"
+      ],
+      "es": "¿Qué te ___ la película de anoche?",
+      "pl": "Jak ci się podobał wczorajszy film?",
+      "whyPl": "Film był wczoraj wieczorem i pytasz o niego jako o całość, więc indefinido. W Hiszpanii częste jest też ¿qué te ha parecido? Podmiotem jest film, który „wydał ci się” jakiś: pareció."
+    },
+    {
+      "id": "zdania-02.31",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "parecer.impf.3sg"
+      ],
+      "es": "El examen ___ fácil, pero al final suspendió media clase.",
+      "pl": "Egzamin wydawał się łatwy, ale ostatecznie pół klasy nie zdało.",
+      "whyPl": "Wrażenie trwało, zanim przyszedł wynik. To tło, więc imperfecto: parecía. Wynik podaje indefinido: suspendió."
+    },
+    {
+      "id": "zdania-02.32",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "quedar.perf.1pl"
+      ],
+      "es": "Luis y yo ___ con Marta a las ocho. ¿Te vienes?",
+      "pl": "Luis i ja umówiliśmy się z Martą na ósmą. Idziesz z nami?",
+      "whyPl": "Luis y yo to razem „my”. Umowa nadal obowiązuje, dlatego perfecto compuesto: hemos quedado. Quedar con znaczy „umówić się z”."
+    },
+    {
+      "id": "zdania-02.33",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "quedar.pres.3pl"
+      ],
+      "es": "Solo ___ dos entradas para el concierto. ¡Date prisa!",
+      "pl": "Zostały tylko dwa bilety na koncert. Pospiesz się!",
+      "whyPl": "Podmiotem jest to, co zostało: dos entradas. To liczba mnoga, więc quedan. Po polsku mówimy „zostały”, po hiszpańsku stoi presente."
+    },
+    {
+      "id": "zdania-02.34",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "quedar.pret.1sg"
+      ],
+      "es": "Ayer ___ con un amigo después del trabajo y llegué tarde a casa.",
+      "pl": "Wczoraj spotkałem się po pracy z kolegą i późno wróciłem do domu.",
+      "whyPl": "Llegué pokazuje, że mówisz o sobie. Spotkanie odbyło się i skończyło, więc indefinido: quedé, z akcentem na é."
+    },
+    {
+      "id": "zdania-02.35",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "quedarse.pret.3sg"
+      ],
+      "es": "Mi hija estaba enferma y ___ todo el día en la cama.",
+      "pl": "Moja córka była chora i cały dzień spędziła w łóżku.",
+      "whyPl": "Choroba to tło (estaba). Cały dzień w łóżku ujmujesz jako zamkniętą całość, więc indefinido: se quedó."
+    },
+    {
+      "id": "zdania-02.36",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "quedarse.fut.1sg"
+      ],
+      "es": "Si mañana llueve, no iré a la playa: ___ en casa.",
+      "pl": "Jeśli jutro będzie padać, nie pójdę na plażę, tylko zostanę w domu.",
+      "whyPl": "Mówisz o sobie, tak jak w iré. Po si stoi tu presente (llueve), a skutek podaje futuro. Zaimek me stoi osobno, przed czasownikiem: me quedaré."
+    },
+    {
+      "id": "zdania-02.37",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "quedarse.imp.aff.2pl"
+      ],
+      "es": "Niños, ___ aquí conmigo, que hay muchos coches.",
+      "pl": "Dzieci, zostańcie tu ze mną, bo jeździ dużo samochodów.",
+      "whyPl": "Mówisz do kilku osób na ty, czyli vosotros. Przed zaimkiem os znika d z quedad: quedaos."
+    },
+    {
+      "id": "zdania-02.38",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "llevar.pres.3sg"
+      ],
+      "es": "Mi profesora ___ gafas y tiene el pelo corto.",
+      "pl": "Moja nauczycielka nosi okulary i ma krótkie włosy.",
+      "whyPl": "Opisujesz, jak ktoś zwykle wygląda, więc presente. Nauczycielka to ella: lleva."
+    },
+    {
+      "id": "zdania-02.39",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "llevar.fut.1pl"
+      ],
+      "es": "Mañana nosotros ___ el postre y vosotros, la bebida.",
+      "pl": "Jutro my przyniesiemy deser, a wy napoje.",
+      "whyPl": "Umawiacie się na jutro i mówisz w imieniu grupy: nosotros. Futuro tworzysz od całego bezokolicznika: llevar i końcówka -emos dają llevaremos."
+    },
+    {
+      "id": "zdania-02.40",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "llevar.pret.3sg"
+      ],
+      "es": "El domingo mi abuelo me ___ a pescar por primera vez.",
+      "pl": "W niedzielę dziadek pierwszy raz zabrał mnie na ryby.",
+      "whyPl": "To jedna, zakończona wyprawa, więc indefinido: llevó. Llevar a alguien znaczy tu „zabrać kogoś dokądś”."
+    },
+    {
+      "id": "zdania-02.41",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "deber.pres.2sg"
+      ],
+      "es": "Tienes mucha fiebre: ___ ir al médico hoy mismo.",
+      "pl": "Masz wysoką gorączkę: musisz jeszcze dziś iść do lekarza.",
+      "whyPl": "Tienes pokazuje, że mówisz do jednej osoby na ty. Deber jest tu regularne, a następny czasownik zostaje w bezokoliczniku: debes ir."
+    },
+    {
+      "id": "zdania-02.42",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "deber.pres.1sg"
+      ],
+      "es": "Gracias por comprarme el pan. ¿Cuánto te ___?",
+      "pl": "Dzięki, że kupiłeś mi chleb. Ile jestem ci winien?",
+      "whyPl": "Bez drugiego czasownika deber znaczy „być winnym”, np. pieniądze. Pytasz o swój dług teraz: debo."
+    },
+    {
+      "id": "zdania-02.43",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "deber.impf.3sg"
+      ],
+      "es": "El tren ___ salir a las ocho, pero salió con una hora de retraso.",
+      "pl": "Pociąg miał odjechać o ósmej, ale odjechał z godzinnym opóźnieniem.",
+      "whyPl": "Taki był plan, zanim coś się zmieniło, dlatego imperfecto: debía salir znaczy „miał odjechać”. Co się stało, podaje indefinido: salió."
+    },
+    {
+      "id": "zdania-02.44",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "llegar.pret.1sg"
+      ],
+      "es": "Ayer ___ tarde al trabajo porque perdí el autobús.",
+      "pl": "Wczoraj spóźniłem się do pracy, bo uciekł mi autobus.",
+      "whyPl": "Perdí pokazuje, że mówisz o sobie. Oba zdarzenia są zakończone, więc indefinido. Przed é dopisujesz u, żeby g brzmiało tak samo: llegué."
+    },
+    {
+      "id": "zdania-02.45",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "llegar.impf.3sg"
+      ],
+      "es": "Cuando éramos pequeños, mi padre ___ a casa muy tarde casi todos los días.",
+      "pl": "Kiedy byliśmy mali, tata prawie codziennie wracał do domu bardzo późno.",
+      "whyPl": "To zwyczaj z dzieciństwa, bez wskazanego początku i końca, więc imperfecto: llegaba."
+    },
+    {
+      "id": "zdania-02.46",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "llegar.perf.3sg"
+      ],
+      "es": "¿Ya ___ el paquete? Lo estoy esperando desde el lunes.",
+      "pl": "Przyszła już paczka? Czekam na nią od poniedziałku.",
+      "whyPl": "Pytasz, czy do tej chwili to się stało, więc perfecto compuesto. Paczka to trzecia osoba: ha llegado."
+    },
+    {
+      "id": "zdania-02.47",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "llamar.imp.aff.2sg"
+      ],
+      "es": "Si tienes algún problema, ___ a este número.",
+      "pl": "Jeśli będziesz mieć jakiś problem, zadzwoń pod ten numer.",
+      "whyPl": "Tienes pokazuje, że mówisz do jednej osoby na ty. Regularny rozkaz dla tú wygląda jak trzecia osoba presente: llama."
+    },
+    {
+      "id": "zdania-02.48",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "llamar.fut.3pl"
+      ],
+      "es": "Han dicho que me ___ la semana que viene para darme el resultado.",
+      "pl": "Powiedzieli, że zadzwonią do mnie w przyszłym tygodniu, żeby podać mi wynik.",
+      "whyPl": "Zadzwonią ci sami „oni”, którzy to powiedzieli: han dicho. Telefon dopiero będzie, więc pasuje futuro: llamarán."
+    },
+    {
+      "id": "zdania-02.49",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "llamar.pres.1sg"
+      ],
+      "es": "Buenas tardes, ___ por el anuncio del piso.",
+      "pl": "Dzień dobry, dzwonię w sprawie ogłoszenia o mieszkaniu.",
+      "whyPl": "Mówisz, co właśnie robisz, więc presente: llamo. Llamar por znaczy tu „dzwonić w sprawie”."
+    },
+    {
+      "id": "zdania-02.50",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "mirar.imp.aff.2sg"
+      ],
+      "es": "¡___, está nevando! Ven a la ventana.",
+      "pl": "Patrz, pada śnieg! Chodź do okna.",
+      "whyPl": "Ven pokazuje, że mówisz do jednej osoby na ty. Rozkaz od mirar jest regularny: mira."
+    },
+    {
+      "id": "zdania-02.51",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "mirar.impf.3sg"
+      ],
+      "es": "Mientras yo cocinaba, el gato me ___ desde la silla.",
+      "pl": "Kiedy gotowałem, kot patrzył na mnie z krzesła.",
+      "whyPl": "Obie czynności trwały obok siebie i nie wskazujesz ich końca, dlatego imperfecto: cocinaba, miraba."
+    },
+    {
+      "id": "zdania-02.52",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "mirar.perf.2pl"
+      ],
+      "es": "Niños, ¿___ debajo de la cama? Seguro que la pelota está allí.",
+      "pl": "Dzieci, zaglądałyście pod łóżko? Piłka na pewno tam jest.",
+      "whyPl": "Pytasz kilka osób na ty, czyli vosotros. Chodzi o to, czy do tej chwili to zrobiły, więc perfecto compuesto: habéis mirado."
+    },
+    {
+      "id": "zdania-02.53",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "seguir.pres.2sg"
+      ],
+      "es": "¿___ viviendo con tus padres o ya tienes tu propio piso?",
+      "pl": "Nadal mieszkasz z rodzicami czy masz już własne mieszkanie?",
+      "whyPl": "Tienes pokazuje, że pytasz jedną osobę na ty. Seguir z gerundio znaczy „nadal coś robić”. W presente seguir zmienia e w i pod akcentem: sigues."
+    },
+    {
+      "id": "zdania-02.54",
+      "level": "A2",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "seguir.imp.aff.3sg"
+      ],
+      "es": "Para ir a la estación, ___ todo recto y gire a la izquierda en el semáforo.",
+      "pl": "Żeby dojść na dworzec, proszę iść cały czas prosto i na światłach skręcić w lewo.",
+      "whyPl": "Gire pokazuje, że mówisz grzecznie, przez usted. W tym rozkazie e zmienia się w i, a z gu zostaje samo g: siga."
+    },
+    {
+      "id": "zdania-02.55",
+      "level": "B1",
+      "topic": "Codzienne sytuacje",
+      "formIds": [
+        "seguir.pret.3pl"
+      ],
+      "es": "Nosotros nos fuimos a las doce, pero ellos ___ bailando hasta las seis.",
+      "pl": "My wyszliśmy o dwunastej, ale oni tańczyli dalej do szóstej.",
+      "whyPl": "Mówisz, do kiedy tańczyli, czyli ujmujesz to jako zamkniętą całość: indefinido. W trzeciej osobie e zmienia się w i: siguieron."
+    }
+  ]
+}

@@ -137,6 +137,18 @@ Telefon właściciela, 2026-12-23: na jego polecenie aplikacja zaktualizowana do
 
 Niewykonane: „Zmień zestaw” i runda z nowym zestawem na telefonie, ekran poziomo i TalkBack na nowym ekranie.
 
+## Sprawdzone przy zdaniach dla 25 czasowników
+
+2026-12-23 ([decyzja](DECISIONS.md) 147). `content/zdania-01.json` (20 zdań) i `content/zdania-02.json` (55): po trzy zdania dla każdego z 25 najczęstszych czasowników, każde do innej formy. Styl próbki właściciel przyjął. Obie paczki czekają na jego zatwierdzenie na telefonie, aplikacja bez zmian.
+
+| Próba | Wynik |
+|---|---|
+| Testy narzędzia | 698 testów bez błędów. Kontrola paczki wykrywa teraz także odpowiedź widoczną poza luką i zdanie powtórzone z wcześniejszej paczki |
+| Testy lokalne aplikacji i lint | 205 testów i lint bez błędów, w tym walidator na obu paczkach |
+| `spanish-checker` | Hiszpańskie zdania i formy bez błędów. Formy nieregularne potwierdzone w Wikisłowniku, część regularnych tylko wzorcem. Poprawione trzy objaśnienia (01.14, 01.20, 02.15) i dwa przekłady (02.32, 02.35). Ponowna kontrola bez błędów; dwie ostatnie drobne zmiany wprowadzone w brzmieniu podanym przez niego |
+
+Niewykonane: import tych paczek na emulatorze i telefonie, ocena przez osobę z Hiszpanii.
+
 ## Sprawdzone przy ikonie i ekranie ładowania
 
 2026-12-23 ([decyzja](DECISIONS.md) 146). Baza, `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu.

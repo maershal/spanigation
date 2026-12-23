@@ -1,6 +1,7 @@
 """Sources, counting, file checks, comparison and drafts. All data here is made up or typed by hand."""
 
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -122,6 +123,31 @@ def test_sentences_have_two_contexts_for_each_target():
     assert len(exercises) == 8 and all(targets.count(t) == 2 for t in targets)
 
 
+def test_every_sentence_teaches_another_form():
+    packs = [load(f"zdania-{n:02}.json")["exercises"] for n in (1, 2)]
+    earlier = [load(name)["exercises"] for name in ("granada-01.json", "walencja-01.json")]
+    targets = [e["formIds"][0] for pack in packs for e in pack]
+    assert [len(pack) for pack in packs] == [20, 55] and len(set(targets)) == 75
+    assert not set(targets) & {e["formIds"][0] for pack in earlier for e in pack}
+    assert set(Counter(t.split(".")[0] for t in targets).values()) == {3}
+
+
+def test_no_sentence_is_repeated_between_packs():
+    packs = tuple(load(p.name) for p in sorted(CONTENT.glob("*.json")) if p.name != "talia-12.json")
+    for n in (1, 2):
+        path = CONTENT / f"zdania-{n:02}.json"
+        assert problems(path.read_bytes(), packs) == []
+
+
+def test_a_sentence_from_an_earlier_pack_is_found():
+    earlier = load("granada-01.json")
+    copy = json.loads(json.dumps(earlier))
+    copy["exercises"][0].update(id="x.1", es=copy["exercises"][0]["es"].replace("¿", "").upper())
+    library = (*(load(f"{r}.json") for r in RELEASES if r.startswith("czasowniki-25-")), earlier)
+    found = problems(json.dumps(copy, ensure_ascii=False).encode(), library)
+    assert found == ["x.1: to samo zdanie co granada-01.01"]
+
+
 def broken(change):
     pack = json.loads(pack_bytes(PACK))
     pack["exercises"] = [{"id": "x.1", "level": "A2", "topic": "t", "formIds": ["poder.pres.2pl"],
@@ -138,6 +164,7 @@ def broken(change):
     (lambda p: p["exercises"][0].update(formIds=["poder.pret.2pl"]), "nieznana forma"),
     (lambda p: p["exercises"][0].update(formIds=["poder.pres.2pl", "poder.pres.3pl"]), "różnych haseł lub osób"),
     (lambda p: p["exercises"].append(p["exercises"][0] | {"id": "x.2"}), "treść zdań: powtórzone"),
+    (lambda p: p["exercises"][0].update(es="Podéis pasar. ¿Vosotros ___ venir?"), "widać poza luką"),
     (lambda p: p.update(status="ok"), "schemat"),
     (lambda p: p["forms"][0].update(person="2sg"), "ID nie zgadza się"),
     (lambda p: p["forms"][0].update(answers=["pueda"]), "objaśnienie nieznanej odpowiedzi"),
