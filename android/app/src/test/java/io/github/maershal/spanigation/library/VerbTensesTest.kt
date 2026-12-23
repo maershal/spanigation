@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.library
 
 import io.github.maershal.spanigation.domain.content.CategoryGroup
 import io.github.maershal.spanigation.domain.content.CategoryNote
+import io.github.maershal.spanigation.domain.content.FilledSentence
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.NoteExample
@@ -11,6 +12,7 @@ import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.VerbEntry
+import io.github.maershal.spanigation.domain.library.VerbExample
 import io.github.maershal.spanigation.ui.library.TenseCoverage
 import io.github.maershal.spanigation.ui.library.TenseTab
 import io.github.maershal.spanigation.ui.library.VerbContent
@@ -96,5 +98,25 @@ class VerbTensesTest {
         assertEquals(setOf("Ayer salí."), state.copy(place = state.place.copy(note = VerbCategory.PRETERITE)).audible)
         assertNull("No note, so the table stays", state.copy(place = state.place.copy(note = VerbCategory.GERUND)).openNote)
         assertEquals(emptySet<String>(), state.copy(content = VerbContent.Loading).audible)
+    }
+
+    @Test
+    fun examplesStandWithTheirTensesAndAreReadOnlyWhenUnfolded() {
+        fun example(tense: VerbCategory, person: Person, sentence: String, answer: String) =
+            VerbExample(sentence, FormSlot("salir", tense, person), FilledSentence.of(sentence, answer), "Test", "Test")
+        val content = VerbContent.Ready(
+            entry, emptyMap(), emptyMap(),
+            listOf(
+                example(VerbCategory.PRETERITE, Person.FIRST_SINGULAR, "Ayer ___ tarde.", "salí"),
+                example(VerbCategory.COMMAND, Person.SECOND_SINGULAR, "___ de ahí.", "sal"),
+            ),
+        )
+        val folded = VerbState(content = content)
+        assertEquals(setOf("salir"), folded.audible)
+        val unfolded = folded.copy(place = VerbPlace(areExamplesOpen = true))
+        assertEquals(setOf("salir", "Ayer salí tarde."), unfolded.audible)
+        val other = unfolded.copy(place = unfolded.place.copy(tab = TenseTab.OTHER))
+        assertEquals(setOf("salir", "Sal de ahí."), other.audible)
+        assertEquals(emptyList<VerbExample>(), content.examples(TenseTab.SUBJUNCTIVE))
     }
 }

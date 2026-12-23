@@ -57,6 +57,8 @@
 - Paczka z 30 kolejnymi czasownikami, m.in. *detener, poseer, adquirir, garantizar*, w sześciu czasach i trybach.
 - Nowa instalacja ma od razu wszystkie 430 zatwierdzonych czasowników, bez importowania paczek.
 - Napis pod kartą mówi „Mieszane czasowniki i osoby” tylko wtedy, gdy to prawda. W rundzie z jedną osobą podaje tę osobę.
+- „Przykłady” na ekranie czasownika: zdania z wyróżnioną formą, przekładem, wyjaśnieniem i odsłuchem.
+- Podgląd paczki pokazuje zdanie z wielką literą, gdy zaczyna je wstawiona forma.
 
 ### Dokumentacja i treść
 

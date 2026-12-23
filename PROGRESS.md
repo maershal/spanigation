@@ -19,6 +19,7 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, a przy trafieniu przez odmianę podaje znalezioną formę. Stąd też otwiera się import.
 - Stuknięcie hasła otwiera jego tabele czasów w zakładkach „Oznajmujący”, „Łączący” i „Inne”. Można rozwinąć kilka czasów i osób naraz. Czasy bez danych są wymienione z nazwy, a „? O czasie” jest tylko przy czasie z notką. Powrót z notki, obrót i ponowne uruchomienie wracają w to samo miejsce.
+- Pod czasami hasła jest karta „Przykłady”, gdy biblioteka ma zdania do form z otwartej zakładki. Zdanie ma wstawioną i wyróżnioną formę, osobę i czas, przekład, „Dlaczego?” i „Posłuchaj”.
 - Strzałki, powrót, „Posłuchaj” i sekcje wyglądają tak samo na wszystkich ekranach. W telefonie trzymanym poziomo sekcje stoją w kolumnie z lewej strony.
 - Rozwinięta forma pokazuje znaczek typu zmiany, działanie od bezokolicznika do formy, regułę i do czterech podobnych form, np. przy *tengo*: *me pongo, vengo, salgo, valgo*. Tak samo w książce i w tabelach czasów.
 - Listę można ułożyć A–Z albo według częstości użycia, z numerem miejsca i nagłówkami co 100.
@@ -137,6 +138,19 @@ Telefon właściciela, 2026-12-23: na jego polecenie aplikacja zaktualizowana do
 
 Niewykonane: „Zmień zestaw” i runda z nowym zestawem na telefonie, ekran poziomo i TalkBack na nowym ekranie.
 
+## Sprawdzone przy „Przykładach” na ekranie czasownika
+
+2026-12-23 ([decyzja](DECISIONS.md) 148). Schemat bazy, `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne i lint | 209 testów i lint bez błędów, w tym 4 nowe: wielka litera na początku zdania, forma wewnątrz zdania, położenie formy, czytanie na głos tylko rozwiniętych zdań |
+| Testy na emulatorze | Wszystkie 254 testy w dwóch przebiegach: 253 przeszły, 1 pominięty (głos es-ES, którego emulator nie ma). Dwa nowe: karta na ekranie czasownika i odczyt zdań z bazy |
+| Import obu paczek na emulatorze | `zdania-01`: 20 nowych, `zdania-02`: 55 nowych, bez konfliktów. Obie zatwierdzone w aplikacji z całą biblioteką |
+| Obejrzany ekran *creer* | Trzy zdania w kolejności czasów, motyw jasny i ciemny. Wąski ekran 320 dp z tekstem 200% sprawdza test |
+
+Niewykonane: telefon, TalkBack ze słuchu, odczyt zdań głosem es-ES. We wbudowanej bibliotece jest na razie tylko 8 zdań z Granady (*dormir, pedir, vivir, hacer*); przy innych czasownikach karta pojawi się po zatwierdzeniu paczek.
+
 ## Sprawdzone przy zdaniach dla 25 czasowników
 
 2026-12-23 ([decyzja](DECISIONS.md) 147). `content/zdania-01.json` (20 zdań) i `content/zdania-02.json` (55): po trzy zdania dla każdego z 25 najczęstszych czasowników, każde do innej formy. Styl próbki właściciel przyjął. Obie paczki czekają na jego zatwierdzenie na telefonie, aplikacja bez zmian.
@@ -147,7 +161,7 @@ Niewykonane: „Zmień zestaw” i runda z nowym zestawem na telefonie, ekran po
 | Testy lokalne aplikacji i lint | 205 testów i lint bez błędów, w tym walidator na obu paczkach |
 | `spanish-checker` | Hiszpańskie zdania i formy bez błędów. Formy nieregularne potwierdzone w Wikisłowniku, część regularnych tylko wzorcem. Poprawione trzy objaśnienia (01.14, 01.20, 02.15) i dwa przekłady (02.32, 02.35). Ponowna kontrola bez błędów; dwie ostatnie drobne zmiany wprowadzone w brzmieniu podanym przez niego |
 
-Niewykonane: import tych paczek na emulatorze i telefonie, ocena przez osobę z Hiszpanii.
+Niewykonane: import tych paczek na telefonie, ocena przez osobę z Hiszpanii.
 
 ## Sprawdzone przy ikonie i ekranie ładowania
 

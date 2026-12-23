@@ -52,6 +52,24 @@ data class Exercise(
     }
 }
 
+/** A complete sentence. The [answer] stays apart from the rest, so that a screen can mark it. */
+data class FilledSentence(val before: String, val answer: String, val after: String) {
+    val text: String get() = before + answer + after
+
+    companion object {
+        /** Answers are stored in small letters, so one that opens a sentence gets a capital here. */
+        fun of(sentence: String, answer: String): FilledSentence {
+            val (before, after) = sentence.split(Exercise.GAP, limit = 2)
+            val previous = before.trimEnd { it.isWhitespace() || it in OPENING_MARKS }.lastOrNull()
+            val opens = previous == null || previous in SENTENCE_ENDS
+            return FilledSentence(before, if (opens) answer.replaceFirstChar { it.titlecase() } else answer, after)
+        }
+
+        private const val OPENING_MARKS = "¿¡«\"“—–"
+        private const val SENTENCE_ENDS = ".!?"
+    }
+}
+
 data class CategoryNote(
     val category: VerbCategory,
     val meaningPl: String,

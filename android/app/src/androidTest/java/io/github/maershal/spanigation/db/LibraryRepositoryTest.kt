@@ -62,6 +62,31 @@ class LibraryRepositoryTest {
         .map { "${it.slot.formId}: ${it.answers.joinToString()}" }
 
     @Test
+    fun examplesAreActiveSentencesAboutFormsOfTheVerb() = runBlocking {
+        db.loadStarterDeck()
+        fun sentence(id: String, es: String, vararg forms: String) =
+            """{"id": "$id", "level": "A2", "topic": "t", "formIds": [${forms.joinToString { "\"$it\"" }}],
+                "es": "$es", "pl": "pl $id", "whyPl": "why $id"}"""
+        db.import(
+            """{"schemaVersion": 1, "packId": "s-01", "titlePl": "Zdania", "locale": "es-ES", "source": "test",
+                "verbs": [], "forms": [], "exercises": [
+                ${sentence("s.1", "Ayer ellos ___ tarde.", "salir.pret.3pl")},
+                ${sentence("s.2", "___ de casa y cerré la puerta.", "salir.pret.1sg")},
+                ${sentence("s.3", "¿Dónde ___ ella?", "vivir.pret.3sg")},
+                ${sentence("s.4", "Anoche ___ tarde.", "salir.pret.2sg")}]}""",
+        )
+        suspend fun texts() = db.repository.examples("salir").map { it.sentence.text }
+        val all = listOf("Salí de casa y cerré la puerta.", "Anoche saliste tarde.", "Ayer ellos salieron tarde.")
+        assertEquals("In the order of persons", all, texts())
+        val first = db.repository.examples("salir").first()
+        assertEquals(listOf("s.2", "salir.pret.1sg", "pl s.2", "why s.2"), first.run { listOf(exerciseId, slot.formId, pl, whyPl) })
+        db.execute("UPDATE exercises SET active = 0 WHERE id = 's.4'")
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'salir.pret.3pl'")
+        assertEquals("Withdrawn sentences and forms are left out", all.take(1), texts())
+        assertEquals(emptyList<String>(), db.repository.examples("comer").map { it.exerciseId })
+    }
+
+    @Test
     fun infinitiveFormAndMeaningLeadToTheSameVerb() = runBlocking {
         db.loadStarterDeck()
         for (query in listOf("salir", "salió", "salio", "SALIÓ", "wychodzić", "wychodzic")) {

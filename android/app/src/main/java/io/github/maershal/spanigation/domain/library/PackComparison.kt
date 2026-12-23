@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.domain.library
 
 import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.Exercise
+import io.github.maershal.spanigation.domain.content.FilledSentence
 import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.NotApplicable
@@ -135,7 +136,7 @@ data class ComparedRecord<out T>(
 data class FilledExercise(val exercise: Exercise, val sentences: List<String>)
 
 internal fun Exercise.sentences(formOf: (String) -> VerbForm?): List<String> =
-    formIds.mapNotNull(formOf).flatMap { it.answers }.distinct().map { sentenceEs.replace(Exercise.GAP, it) }
+    formIds.mapNotNull(formOf).flatMap { it.answers }.distinct().map { FilledSentence.of(sentenceEs, it).text }
 
 /** Other records that the proposal would touch, whether they come from the library or from the pack itself. */
 data class Affected(
