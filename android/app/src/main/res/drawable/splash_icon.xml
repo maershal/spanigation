@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 draws this at 288 dp and cuts it to a circle of 192 dp. The inset leaves a picture of 150 dp, whose
+     rounded corners just fit in that circle. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/splash_picture"
+    android:inset="24%" />
