@@ -27,7 +27,7 @@ class FormChangeTest {
 
     /** All explanations of the 400 verbs. */
     private val library: List<Explained> by lazy {
-        val packs = with(Packs) { verbTenses + moreVerbTenses + rankedVerbTenses + everydayVerbTenses + future + commands }
+        val packs = with(Packs) { verbTenses + moreVerbTenses + rankedVerbTenses + everydayVerbTenses + future + commands + moreEverydayVerbs }
         packs.map { parsed(it).content }.flatMap { pack ->
             val slots = pack.forms.associate { it.id to it.slot }
             pack.builds.map { Explained(slots.getValue(it.formId), it) }
@@ -128,10 +128,16 @@ class FormChangeTest {
             return page.rows.filterIsInstance<BookRow.Form>().flatMap { it.answers }.single { it.answer == answer }.similar
         }
         assertEquals(
-            setOf("mantengo", "obtengo", "propongo", "supongo", "me pongo", "valgo", "salgo", "vengo"),
+            setOf(
+                "mantengo", "obtengo", "contengo", "detengo", "sostengo", "propongo", "supongo", "dispongo", "impongo",
+                "me pongo", "valgo", "salgo", "vengo",
+            ),
             similar("tener", VerbCategory.PRESENT, "tengo").toSet(),
         )
-        assertEquals(setOf("mantuve", "obtuve"), similar("tener", VerbCategory.PRETERITE, "tuve").toSet())
+        assertEquals(
+            setOf("mantuve", "obtuve", "contuve", "detuve", "sostuve"),
+            similar("tener", VerbCategory.PRETERITE, "tuve").toSet(),
+        )
         assertEquals("Nothing to compare", emptyList<String>(), similar("hablar", VerbCategory.PRETERITE, "hablé"))
     }
 }

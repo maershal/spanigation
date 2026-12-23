@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from factory.engine import CATEGORIES, FIVE, SIX, conjugate, is_regular, result_of, source_of
-from factory.lexicon import CORE, FOURTH, NEXT, NO_COMMANDS, PROBES, SECOND, THIRD, VERBS
+from factory.lexicon import CORE, FIFTH, FOURTH, NO_COMMANDS, NO_COMMANDS_FIFTH, PROBES, SECOND, THIRD, VERBS
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -244,7 +244,7 @@ def test_commands_with_a_pronoun(lemma, forms):
     assert ["/".join(persons[c]) for c in persons if c[0] == "imp.aff"] == forms
 
 
-@pytest.mark.parametrize("verb", CORE + SECOND + THIRD + FOURTH + NEXT + PROBES, ids=lambda v: v.lemma)
+@pytest.mark.parametrize("verb", CORE + SECOND + THIRD + FOURTH + FIFTH + PROBES, ids=lambda v: v.lemma)
 def test_every_verb_is_complete_and_rebuildable(verb):
     forms, gaps = conjugate(verb.lemma)
     cells = [(f.category, f.person) for f in forms] + list(gaps)
@@ -290,6 +290,6 @@ def test_unknown_verb_is_refused():
 
 
 def test_reference_set_has_the_agreed_verbs():
-    assert len(CORE) == 25 and len(VERBS) == sum(map(len, (CORE, SECOND, THIRD, FOURTH, NEXT, PROBES)))
+    assert len(CORE) == 25 and len(VERBS) == sum(map(len, (CORE, SECOND, THIRD, FOURTH, FIFTH, PROBES)))
     assert len({v.id for v in VERBS.values()}) == len(VERBS)  # soñar is not sonar
-    assert NO_COMMANDS <= set(VERBS)
+    assert NO_COMMANDS <= set(VERBS) and NO_COMMANDS_FIFTH <= {v.lemma for v in FIFTH}

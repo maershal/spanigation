@@ -503,9 +503,38 @@ FOURTH = (
     Verb("volar", "latać, lecieć", change=("o", "ue")),
 )
 
-# Described and compared with Wiktionary, but not in any pack yet.
-NEXT = (
+# Verbs 401-430: common in other lists for learners, but left out of the first 400.
+FIFTH = (
+    Verb("adquirir", "nabywać, zdobywać", change=("i", "ie")),
+    Verb("afirmar", "twierdzić"),
+    Verb("agregar", "dodawać (w Hiszpanii częściej añadir)"),
+    Verb("amar", "kochać"),
+    Verb("asegurar", "zapewniać; ubezpieczać"),
+    Verb("avanzar", "posuwać się naprzód, robić postępy"),
+    Verb("basar", "opierać (na czymś)"),
+    Verb("causar", "powodować"),
+    Verb("constituir", "stanowić, tworzyć", glide=True),
+    Verb("contener", "zawierać; powstrzymywać", change=("e", "ie"), yo="conteng", pret="contuv", fut="contendr", imp_tu="contén"),
+    Verb("declarar", "oświadczać; zeznawać"),
+    Verb("destacar", "wyróżniać się; podkreślać"),
+    Verb("detener", "zatrzymywać (też o policji)", change=("e", "ie"), yo="deteng", pret="detuv", fut="detendr", imp_tu="detén"),
+    Verb("determinar", "ustalać, określać"),
+    Verb("disponer", "dysponować (disponer de); rozmieszczać", yo="dispong", pret="dispus", fut="dispondr", part=("dispuesto",), imp_tu="dispón"),
+    Verb("enfrentar", "stawiać czoła (częściej enfrentarse a)"),
+    Verb("expresar", "wyrażać"),
+    Verb("extender", "rozszerzać; rozkładać", change=("e", "ie")),
     Verb("garantizar", "gwarantować, zapewniać"),
+    Verb("generar", "wytwarzać, powodować"),
+    Verb("identificar", "rozpoznawać, identyfikować"),
+    Verb("imponer", "narzucać; nakładać (np. karę)", yo="impong", pret="impus", fut="impondr", part=("impuesto",), imp_tu="impón"),
+    Verb("iniciar", "rozpoczynać"),
+    Verb("orientar", "ukierunkowywać; doradzać"),
+    Verb("permanecer", "pozostawać", yo="permanezc"),
+    Verb("poseer", "posiadać"),
+    Verb("regresar", "wracać (w Hiszpanii częściej volver)"),
+    Verb("salvar", "ratować, ocalać"),
+    Verb("sostener", "podtrzymywać; twierdzić", change=("e", "ie"), yo="sosteng", pret="sostuv", fut="sostendr", imp_tu="sostén"),
+    Verb("surgir", "pojawiać się, powstawać"),
 )
 
 # Their commands exist, but nobody needs them at this level, so the pack with commands leaves them out.
@@ -516,6 +545,7 @@ NO_COMMANDS = frozenset("""
     perderse pertenecer poder preferir pretender querer referirse
     resfriarse resultar saber significar soler sonar suceder sufrir tardar valer
 """.split())
+NO_COMMANDS_FIFTH = frozenset({"causar", "constituir", "poseer", "surgir"})
 
 # Verbs that only test the rules. They have no meanings and are never exported.
 PROBES = (
@@ -525,4 +555,4 @@ PROBES = (
     Verb("reír", change=("e", "i")),
 )
 
-VERBS = {verb.lemma: verb for verb in CORE + SECOND + THIRD + FOURTH + NEXT + PROBES}
+VERBS = {verb.lemma: verb for verb in CORE + SECOND + THIRD + FOURTH + FIFTH + PROBES}

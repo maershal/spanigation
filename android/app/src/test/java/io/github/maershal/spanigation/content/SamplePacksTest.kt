@@ -83,7 +83,10 @@ class SamplePacksTest {
         val placed = (places.verbs + ranked.flatMap { it.verbs } + everyday.flatMap { it.verbs }).toSet()
         assertEquals("A verb is the same in every pack", placed, future.verbs.toSet())
         assertTrue(placed.containsAll(commands.verbs))
-        for (pack in packs + more + ranked + everyday + future + commands) {
+        val late = valid(Packs.moreEverydayVerbs)
+        assertEquals(listOf(30, 1030, 1030, 0, 0), late.run { listOf(verbs, forms, builds, notApplicable, notes).map { it.size } })
+        assertTrue("Only new verbs", late.verbs.none { verb -> placed.any { it.id == verb.id } })
+        for (pack in packs + more + ranked + everyday + future + commands + late) {
             val lemmas = pack.verbs.associate { it.id to it.lemma }
             val forms = pack.forms.associateBy { it.id }
             for (build in pack.builds) {

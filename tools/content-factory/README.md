@@ -21,6 +21,7 @@ Uruchamiaj je w katalogu `tools/content-factory`.
 | Jeden czas kolejnych 70 czasowników, z miejscami w rankingu | `.venv\Scripts\python -X utf8 -m factory export czasowniki-36-105-presente` (i pozostałe czasy) |
 | Jeden czas czasowników 106–400 | `.venv\Scripts\python -X utf8 -m factory export czasowniki-106-400-presente` (i pozostałe czasy) |
 | Futuro i rozkazy dla 400 | `.venv\Scripts\python -X utf8 -m factory export czasowniki-1-400-futuro` (lub `czasowniki-1-400-rozkazy`) |
+| Czasowniki 401–430, wszystkie czasy naraz | `.venv\Scripts\python -X utf8 -m factory export czasowniki-401-430` |
 | Miejsca w rankingu dla pierwszych 35 | `.venv\Scripts\python -X utf8 -m factory export miejsca-w-rankingu-1-35` |
 | Kontrola pliku paczki | `.venv\Scripts\python -X utf8 -m factory check <plik> --with <paczki, od których zależy>` |
 | Porównanie z zapisanym Wikisłownikiem | `.venv\Scripts\python -X utf8 -m factory compare ..\..\private-data\wiktionary` |
@@ -34,7 +35,7 @@ Odmiana, eksport, porównanie i plan potrzebują tylko biblioteki standardowej P
 
 ## Budowa
 
-- [lexicon.py](factory/lexicon.py): ręcznie wpisane cechy czasowników. `CORE` to zestaw 25, `SECOND` druga partia, `THIRD` reszta pierwszej setki, `FOURTH` czasowniki 106–400, `NO_COMMANDS` czasowniki bez kart z rozkazem, `NEXT` czasowniki opisane, ale jeszcze bez paczki. `PROBES` tylko sprawdza reguły i nie trafia do paczek.
+- [lexicon.py](factory/lexicon.py): ręcznie wpisane cechy czasowników. `CORE` to zestaw 25, `SECOND` druga partia, `THIRD` reszta pierwszej setki, `FOURTH` czasowniki 106–400, `FIFTH` czasowniki 401–430. `NO_COMMANDS` i `NO_COMMANDS_FIFTH` to czasowniki bez kart z rozkazem. `PROBES` tylko sprawdza reguły i nie trafia do paczek.
 - [engine.py](factory/engine.py): reguły odmiany, bloki i objaśnienia.
 - [spelling.py](factory/spelling.py): sylaby i akcent po dołączeniu zaimka.
 - [notes.py](factory/notes.py): wspólne notki „O czasie”.

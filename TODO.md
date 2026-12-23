@@ -153,7 +153,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Zgoda na zmianę `docs/01-Wymagania.md`, wiersz 233. Propozycja: „Litery, które odbiegają od wzoru regularnego, są w tabeli bursztynowe i pogrubione: zamienione, dodane w temacie (*tengo*) i nietypowe końcówki”. Dziś mowa tylko o literach z bloku zamiany.
 - [ ] „Podobnie” dla form różniących się tylko końcówką: *leyó*, *oíste*, *ten*, *sal*.
 - [ ] Obejrzeć ekran poziomo i z TalkBackiem.
-- [ ] Dopisać 29 czasowników, które ma ConjuGato, a my nie, np. *detener, poseer, adquirir*.
+- [ ] Właściciel: zaimportować i zatwierdzić na telefonie `content/czasowniki-401-430.json`.
 - [ ] Wbudować zatwierdzone paczki w aplikację, żeby po ponownej instalacji lista była od razu. Oceny i terminy ochroni dopiero kopia prywatna (etap 12).
 
 ## Przed quizami (etap 09)

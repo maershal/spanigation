@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .engine import CATEGORIES, conjugate, is_regular
-from .lexicon import CORE, FOURTH, NO_COMMANDS, SECOND, THIRD, Verb
+from .lexicon import CORE, FIFTH, FOURTH, NO_COMMANDS, NO_COMMANDS_FIFTH, SECOND, THIRD, Verb
 from .notes import NOTES
 from .ranking import ranks
 
@@ -29,6 +29,7 @@ class Release:
     verbs: tuple[Verb, ...] = CORE
     notes: bool = False
     ranked: bool = False
+    no_commands: frozenset[str] = frozenset()  # verbs of this pack that get no cards with commands
 
 
 RELEASES = {release.id: release for release in (
@@ -59,6 +60,10 @@ RELEASES = {release.id: release for release in (
     Release("czasowniki-1-400-rozkazy", "Rozkazy – imperativo afirmativo", CHECKED.format("Znaczenia i notka"),
             TOOL.parents[1] / "content", ("imp.aff",), tuple(v for v in LEARNT if v.lemma not in NO_COMMANDS),
             notes=True, ranked=True),
+    # The app can limit a round to chosen tenses now, so these verbs come with all of them at once.
+    Release("czasowniki-401-430", "Czasowniki 401–430 – sześć czasów i trybów", CHECKED.format("Znaczenia"),
+            TOOL.parents[1] / "content", tuple(c for _, c in START) + ("ind.fut", "imp.aff"), FIFTH, ranked=True,
+            no_commands=NO_COMMANDS_FIFTH),
     # The older packs stay as they are; this one only adds places to their verbs.
     Release("miejsca-w-rankingu-1-35", "Miejsca w rankingu – pierwsze 35 czasowników", FREQUENCY,
             TOOL.parents[1] / "content", (), CORE + SECOND, ranked=True),
@@ -89,7 +94,7 @@ def build_pack(release: Release) -> dict:
         pack["verbs"].append(entry | ({"pronominal": True} if verb.pronominal else {}))
         forms, gaps = conjugate(verb.lemma)
         for form in forms:
-            if form.category not in release.categories:
+            if form.category not in release.categories or (form.category == "imp.aff" and verb.lemma in release.no_commands):
                 continue
             pack["forms"].append({"id": form.id, "verbId": verb.id, "category": form.category,
                                   "person": form.person, "answers": [a.text for a in form.answers]})

@@ -136,6 +136,19 @@ Telefon właściciela, 2026-12-23: na jego polecenie aplikacja zaktualizowana do
 
 Niewykonane: „Zmień zestaw” i runda z nowym zestawem na telefonie, ekran poziomo i TalkBack na nowym ekranie.
 
+## Sprawdzone przy czasownikach 401–430
+
+2026-12-23 ([decyzja](DECISIONS.md) 144). Paczka `content/czasowniki-401-430.json` czeka na zatwierdzenie przez właściciela na telefonie.
+
+| Próba | Wynik |
+|---|---|
+| Porównanie prostych form z angielskim Wikisłownikiem | 1620 z 1620 zgodnych |
+| Testy narzędzia | 694 bez błędów |
+| Testy lokalne aplikacji | Paczka przechodzi walidator, a typy zmian zgadzają się z objaśnieniami |
+| `spanish-checker` | 0 błędów. Sześć doprecyzowanych znaczeń i rozkazy *generar* dodane po jego uwagach; druga kontrola zmian bez uwag |
+
+Niewykonane: import tej paczki na telefonie i na emulatorze.
+
 ## Sprawdzone przy rozkładzie form i kolejności listy
 
 2026-12-23 ([decyzje](DECISIONS.md) 140–143). Baza, `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu.
