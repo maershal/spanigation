@@ -69,7 +69,6 @@
     <string name="practice_graded">Oceniono: %1$d</string>
     <string name="practice_in_mind">W myślach</string>
     <string name="practice_typed">Wpisuję</string>
-    <string name="practice_selected" translatable="false">✓ %1$s</string>
     <string name="practice_reveal">Stuknij, aby pokazać odpowiedź</string>
     <string name="practice_reveal_hint">Najpierw odpowiedz w myślach lub na głos.</string>
     <string name="practice_judge">Czy Twoja odpowiedź była poprawna?</string>
@@ -117,8 +116,8 @@
     <string name="note_examples">Przykłady</string>
     <string name="note_why">Dlaczego? %1$s</string>
 
-    <string name="tenses_back_to_list">← Wróć do listy</string>
-    <string name="tenses_back_to_book">← Wróć do książki</string>
+    <string name="tenses_back_to_list">Wróć do listy</string>
+    <string name="tenses_back_to_book">Wróć do książki</string>
     <string name="tenses_indicative">Oznajmujący</string>
     <string name="tenses_subjunctive">Łączący</string>
     <string name="tenses_other">Inne</string>
@@ -130,7 +129,6 @@
     <string name="tenses_gone">Tego hasła nie ma już w bibliotece.</string>
     <string name="tenses_note">\? O czasie</string>
     <string name="tenses_note_named">O czasie: %1$s</string>
-    <string name="tenses_note_back_top">← Wróć do czasów</string>
     <string name="tenses_note_back">Wróć do czasów</string>
 
     <string name="result_right">Dobrze!</string>

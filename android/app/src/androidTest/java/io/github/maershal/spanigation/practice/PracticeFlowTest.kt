@@ -26,6 +26,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -43,6 +44,8 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
@@ -53,6 +56,7 @@ import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.then
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -570,7 +574,7 @@ class PracticeFlowTest {
 
         restart()
         waitForField("coñísegu")
-        compose.onNodeWithText("✓ Wpisuję").assertIsSelected()
+        compose.onNodeWithText("Wpisuję").assertIsSelected()
         tapKey("á")
         waitForField("coñíásegu")
         assertEquals(0, attempts())
@@ -1256,7 +1260,7 @@ class PracticeFlowTest {
         compose.onNodeWithText(ALL_TENSES).performScrollTo()
         val place = top(ALL_TENSES)
         tap(ALL_TENSES)
-        waitFor("← Wróć do książki")
+        compose.waitUntilExactlyOneExists(hasContentDescription("Wróć do książki"), TIMEOUT)
         waitFor("consiguió")
         // The other tense is unfolded here only and never becomes a part of the open book.
         compose.onNode(hasText("Presente") and hasClickAction()).performScrollTo().performClick()
@@ -1264,7 +1268,7 @@ class PracticeFlowTest {
         settle()
         assertEquals(stored, db.dump())
         // Stays above the list, so there is nothing to scroll.
-        compose.onNodeWithText("← Wróć do książki").performClick()
+        compose.onNodeWithContentDescription("Wróć do książki").performClick()
 
         waitFor("Budowa formy")
         settle()
@@ -1344,6 +1348,51 @@ class PracticeFlowTest {
         waitFor("Cofnij zmianę treści")
         undoGaps()
         waitUntilGone("Cofnij zmianę treści")
+    }
+
+    /** Five blocks take the whole width of the card, and still the button stands next to them. */
+    @Test
+    fun blocksLeaveRoomForTheListeningButton() {
+        forcedSize = DpSize(360.dp, 800.dp)
+        fontScale = 1f
+        openRound()
+        tap("Książka")
+        tapRow("consiguió")
+        val name = "Posłuchaj: consiguió, él / ella / usted"
+        waitFor(name)
+        compose.waitForIdle()
+        val button = compose.onNodeWithText(name).assertIsDisplayed()
+            .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp).fetchSemanticsNode()
+        assertTrue("Whole on the screen", button.boundsInRoot.width >= button.size.width - 1f)
+        // The only blocks of this person that the unfolded first person does not have.
+        for (block in listOf("e → i", "+ ió")) {
+            val bounds = compose.onNodeWithText(block, useUnmergedTree = true).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+            assertTrue("$block ends before the button", bounds.right <= button.boundsInRoot.left)
+        }
+        for (block in listOf("cons", "gu", "ir")) {
+            val both = compose.onAllNodesWithText(block, useUnmergedTree = true).assertCountEquals(2)
+            both[1].assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun buttonsWithIconsBelowTheCardKeepTheirTextsInOneLine() {
+        fontScale = 1f
+        forcedSize = DpSize(360.dp, 800.dp)
+        openRound()
+        for ((width, scale) in listOf(360 to 1f, 320 to 1f, 360 to 1.3f)) {
+            forcedSize = DpSize(width.dp, 800.dp)
+            fontScale = scale
+            compose.waitForIdle()
+            val book = compose.onNodeWithText("Książka", useUnmergedTree = true)
+            val results = mutableListOf<TextLayoutResult>()
+            book.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(results) }
+            assertEquals("$width dp, $scale", 1, results.single().lineCount)
+            // Its name for a screen reader hides the text itself, so the height has to tell.
+            val listen = compose.onNodeWithText("Posłuchaj: conseguir", useUnmergedTree = true).fetchSemanticsNode()
+            assertEquals("$width dp, $scale", book.fetchSemanticsNode().size.height, listen.size.height)
+            assertEquals("Side by side", top("Książka"), top("Posłuchaj: conseguir"), 0.5f)
+        }
     }
 
     @Test
@@ -1589,8 +1638,8 @@ class PracticeFlowTest {
     private var keyboardRequest: PlatformTextInputMethodRequest? = null
     private var isHome by mutableStateOf(false)
     private var shownTense by mutableStateOf<Pair<String, VerbCategory>?>(null)
-    private var forcedSize: DpSize? = null
-    private var fontScale = 2f
+    private var forcedSize by mutableStateOf<DpSize?>(null)
+    private var fontScale by mutableStateOf(2f)
     private var darkTheme by mutableStateOf(false)
     private var clock: TimeSource = TimeSource.Monotonic
     private lateinit var model: PracticeViewModel

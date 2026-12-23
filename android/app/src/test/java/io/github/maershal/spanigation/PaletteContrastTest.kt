@@ -18,6 +18,8 @@ class PaletteContrastTest {
                 "text on selection" to (p.text to p.selection),
                 "secondary text on background" to (p.secondaryText to p.background),
                 "secondary text on card" to (p.secondaryText to p.card),
+                "primary icon on background" to (p.primary to p.background),
+                "primary icon on card" to (p.primary to p.card),
                 "label on primary" to (p.onPrimary to p.primary),
                 "success on card" to (p.success to p.card),
                 "error on card" to (p.error to p.card),

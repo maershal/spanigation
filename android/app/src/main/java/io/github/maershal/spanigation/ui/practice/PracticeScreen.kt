@@ -35,7 +35,6 @@ import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -67,7 +66,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.error
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -91,6 +89,7 @@ import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
+import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.badgeLabel
@@ -131,7 +130,7 @@ fun PracticeScreen(
     key((step as? PracticeStep.Card)?.key, (step as? PracticeStep.Book)?.key) {
         // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
         ScreenColumn(modifier, spacing = 8.dp, fillsHeight = (step as? PracticeStep.Card)?.stage?.isRoomy == true) {
-            if (step !is PracticeStep.Book) Header(onBack)
+            if (step !is PracticeStep.Book) ScreenHeader(stringResource(R.string.practice_title), R.string.practice_back, onBack)
             when (step) {
                 PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
                 is PracticeStep.Card -> Question(step, state, actions, returning)
@@ -151,20 +150,6 @@ fun ListeningWhileResumed(speaker: Speaker) {
     LifecycleResumeEffect(speaker) {
         speaker.prepare()
         onPauseOrDispose { speaker.stop() }
-    }
-}
-
-@Composable
-private fun Header(onBack: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onBack) {
-            Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.practice_back))
-        }
-        Text(
-            text = stringResource(R.string.practice_title),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() },
-        )
     }
 }
 
@@ -285,6 +270,7 @@ private fun ColumnScope.Question(
             onClick = { actions.openBook(card.key) },
             // Buttons normally take no focus on a touch screen.
             modifier = itemModifier.focusRequester(bookFocus).focusProperties { canFocus = true },
+            icon = R.drawable.ic_book,
         )
         if (state.canListen) {
             SideButton(
@@ -292,6 +278,7 @@ private fun ColumnScope.Question(
                 onClick = { actions.listen(card.spoken) },
                 modifier = itemModifier,
                 name = spanishInPolish(R.string.listen_to, card.spoken),
+                icon = R.drawable.ic_volume,
             )
         }
     }
@@ -353,7 +340,7 @@ private fun MethodSwitch(selected: AnswerMethod, enabled: Boolean, onSelect: (An
                 },
             )
             val background = if (isSelected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent
-            Box(
+            Row(
                 modifier = itemModifier
                     .heightIn(min = 48.dp)
                     .clip(shape)
@@ -361,13 +348,13 @@ private fun MethodSwitch(selected: AnswerMethod, enabled: Boolean, onSelect: (An
                     .border(1.dp, MaterialTheme.colorScheme.outline, shape)
                     .selectable(isSelected, enabled, Role.RadioButton) { if (!isSelected) onSelect(method) }
                     .padding(horizontal = 12.dp, vertical = 8.dp),
-                contentAlignment = Alignment.Center,
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = if (isSelected) stringResource(R.string.practice_selected, label) else label,
-                    style = MaterialTheme.typography.labelLarge,
-                    textAlign = TextAlign.Center,
-                )
+                if (isSelected) {
+                    Icon(painterResource(R.drawable.ic_check), contentDescription = null, Modifier.padding(end = 4.dp).size(16.dp))
+                }
+                Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
             }
         }
     }
@@ -585,6 +572,7 @@ private fun ColumnScope.AnswerField(
             ),
             onKeyboardAction = { actions.check(card.key) },
             lineLimits = TextFieldLineLimits.SingleLine,
+            shape = MaterialTheme.shapes.small,
         )
     }
     if (message != null) {
