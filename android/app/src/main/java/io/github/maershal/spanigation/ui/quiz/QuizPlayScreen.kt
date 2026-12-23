@@ -1,0 +1,346 @@
+package io.github.maershal.spanigation.ui.quiz
+
+import android.view.accessibility.AccessibilityManager
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.FilledSentence
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.HintPermission
+import io.github.maershal.spanigation.ui.FoldedCard
+import io.github.maershal.spanigation.ui.MainButton
+import io.github.maershal.spanigation.ui.ScreenColumn
+import io.github.maershal.spanigation.ui.ScreenHeader
+import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.badgeLabel
+import io.github.maershal.spanigation.ui.practice.AboveKeyboard
+import io.github.maershal.spanigation.ui.practice.AnswerField
+import io.github.maershal.spanigation.ui.practice.BookContent
+import io.github.maershal.spanigation.ui.practice.CardWithBadge
+import io.github.maershal.spanigation.ui.practice.FailureNotice
+import io.github.maershal.spanigation.ui.practice.FeedbackText
+import io.github.maershal.spanigation.ui.practice.OtherVariants
+import io.github.maershal.spanigation.ui.practice.ProgressBar
+import io.github.maershal.spanigation.ui.practice.RevealPrompt
+import io.github.maershal.spanigation.ui.practice.SelfAssessment
+import io.github.maershal.spanigation.ui.practice.SideBySide
+import io.github.maershal.spanigation.ui.practice.SpanishKeys
+import io.github.maershal.spanigation.ui.practice.SummaryCard
+import io.github.maershal.spanigation.ui.practice.SwitchRow
+import io.github.maershal.spanigation.ui.practice.UndoButton
+import io.github.maershal.spanigation.ui.practice.spanishInPolish
+import io.github.maershal.spanigation.ui.pronounsLabel
+import io.github.maershal.spanigation.ui.spanish
+import io.github.maershal.spanigation.ui.theme.LocalPalette
+
+/** Always of the same width, so it says nothing about the solution. These spaces never break into two lines. */
+private val GAP = "\u00A0".repeat(12)
+
+/** [onAllTenses] opens the table of all tenses of a verb at the given one. The book stays open below it. */
+@Composable
+fun QuizPlayScreen(
+    state: QuizPlayState,
+    actions: QuizPlayActions,
+    onBack: () -> Unit,
+    onAllTenses: (verbId: String, tense: VerbCategory) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val step = state.step
+    // Consumed by the question that appears once the book is closed.
+    val returning = remember { mutableStateOf(false) }
+    val book = (step as? QuizStep.Book)?.book
+    if (book != null) {
+        BackHandler { actions.closeBook(book.key) }
+        LaunchedEffect(book.key) { returning.value = true }
+    }
+    // A new question and the book start at the top of the page.
+    key((step as? QuizStep.Question)?.key, book?.key) {
+        // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
+        ScreenColumn(modifier, spacing = 8.dp) {
+            if (step !is QuizStep.Book) ScreenHeader(stringResource(R.string.quiz_title), R.string.quiz_back, onBack)
+            when (step) {
+                QuizStep.Loading, QuizStep.Closed -> if (state.failed) FailureNotice(actions::retry)
+                is QuizStep.Question -> Question(step, state, actions, returning)
+                is QuizStep.Book -> BookContent(step.book, state.marks, state.canListen, state.failed, actions, onAllTenses)
+                is QuizStep.Finished -> {
+                    val overview = step.result.overview
+                    SummaryCard(step.result, actions, repeatSentencesText(overview.toFix, overview.roundSize))
+                    if (state.failed) FailureNotice(actions::retry)
+                }
+            }
+        }
+    }
+}
+
+/** [returning] says that the book has just been closed; the focus then goes back to its button. */
+@Composable
+private fun Question(
+    question: QuizStep.Question,
+    state: QuizPlayState,
+    actions: QuizPlayActions,
+    returning: MutableState<Boolean>,
+) {
+    val stage = question.stage
+    val questionFocus = remember { FocusRequester() }
+    val answerFocus = remember { FocusRequester() }
+    val bookFocus = remember { FocusRequester() }
+
+    Progress(question)
+    CardWithBadge(
+        badge = when (val tense = question.tense) {
+            Hint.Hidden -> AnnotatedString(stringResource(R.string.quiz_tense_hidden))
+            is Hint.Shown -> spanish(badgeLabel(tense.value))
+        },
+        onClick = { actions.reveal(question.key) }.takeIf { stage == QuizStage.InMind },
+        modifier = Modifier,
+        arrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text = question.pl,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.focusRequester(questionFocus).focusable(),
+        )
+        if (stage is QuizStage.Answered) {
+            WholeSentence(stage.sentence, Modifier.focusRequester(answerFocus).focusable())
+        } else {
+            SentenceWithGap(question.before, question.after)
+        }
+        Text(verbAndPerson(question), textAlign = TextAlign.Center)
+        when (stage) {
+            QuizStage.InMind -> RevealPrompt()
+            is QuizStage.Typing -> AnswerField(
+                question = question.key,
+                field = stage.field,
+                problem = state.problem,
+                problemCount = state.problemCount,
+                pronoun = null,
+                isPronominal = question.isPronominal,
+                actions = actions,
+                modifier = Modifier.focusRequester(answerFocus),
+            )
+            is QuizStage.Answered -> {
+                OtherVariants(stage.answers)
+                stage.feedback?.let { FeedbackText(it, isTyped = true) }
+                Text(stringResource(R.string.note_why, stage.whyPl), Modifier.fillMaxWidth())
+            }
+        }
+    }
+    Commands(question, stage, state.problemCount, actions)
+    question.undoable?.let { last -> UndoButton({ actions.undo(last) }, Modifier.fillMaxWidth()) }
+    if (state.failed) {
+        FailureNotice(actions::retry)
+    } else if (state.unsavedDraft == question.key) {
+        FailureNotice({ actions.retryDraft(question.key) }, R.string.practice_draft_failed)
+    }
+    if (question.helped) {
+        Text(
+            text = stringResource(R.string.practice_helped),
+            color = LocalPalette.current.help,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+    SideBySide { itemModifier ->
+        SideButton(
+            text = stringResource(R.string.practice_book),
+            onClick = { actions.openBook(question.key) },
+            // Buttons normally take no focus on a touch screen.
+            modifier = itemModifier.focusRequester(bookFocus).focusProperties { canFocus = true },
+            icon = R.drawable.ic_book,
+        )
+        // Before answering there is nothing to hear: the sentence would give the solution away.
+        if (state.canListen && stage is QuizStage.Answered) {
+            SideButton(
+                text = stringResource(R.string.listen),
+                onClick = { actions.listen(stage.sentence.text) },
+                modifier = itemModifier,
+                name = spanishInPolish(R.string.listen_to, stage.sentence.text),
+                icon = R.drawable.ic_volume,
+            )
+        }
+    }
+    if (question.correctionsOnly) {
+        Text(
+            text = stringResource(R.string.quiz_corrections),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+    // Only after grading: another set of accepted answers would make an ungraded question out of date.
+    if (stage is QuizStage.Answered && stage.feedback != null) Permission(question, actions)
+
+    val accessibility = LocalContext.current.getSystemService(AccessibilityManager::class.java)
+    LaunchedEffect(question.key, stage::class) {
+        if (returning.value) {
+            returning.value = false
+            bookFocus.requestFocus()
+            return@LaunchedEffect
+        }
+        // A screen reader has to read the new question first. Everyone else can start typing at once.
+        val readQuestion = stage == QuizStage.InMind ||
+            stage is QuizStage.Typing && accessibility?.isTouchExplorationEnabled == true
+        (if (readQuestion) questionFocus else answerFocus).requestFocus()
+    }
+}
+
+@Composable
+private fun Progress(question: QuizStep.Question) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(
+                text = stringResource(R.string.quiz_position, question.key.position + 1, question.marks.size),
+                style = MaterialTheme.typography.labelMedium,
+            )
+            Text(
+                text = stringResource(R.string.practice_graded, question.graded),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        ProgressBar(question.marks, question.key.position)
+    }
+}
+
+/** A screen reader hears a word in place of the gap, because it passes over spaces in silence. */
+@Composable
+private fun SentenceWithGap(before: String, after: String, modifier: Modifier = Modifier) {
+    val gapName = stringResource(R.string.quiz_gap)
+    val spoken = buildAnnotatedString {
+        append(spanish(before))
+        append(gapName)
+        append(spanish(after))
+    }
+    val gap = SpanStyle(
+        background = MaterialTheme.colorScheme.primaryContainer,
+        color = MaterialTheme.colorScheme.primary,
+        textDecoration = TextDecoration.Underline,
+    )
+    Text(
+        text = buildAnnotatedString {
+            append(spanish(before))
+            withStyle(gap) { append(GAP) }
+            append(spanish(after))
+        },
+        style = MaterialTheme.typography.titleLarge,
+        textAlign = TextAlign.Center,
+        modifier = modifier.clearAndSetSemantics { text = spoken },
+    )
+}
+
+@Composable
+private fun WholeSentence(sentence: FilledSentence, modifier: Modifier = Modifier) {
+    val answer = SpanStyle(
+        color = MaterialTheme.colorScheme.primary,
+        fontWeight = FontWeight.Bold,
+        textDecoration = TextDecoration.Underline,
+    )
+    Text(
+        text = buildAnnotatedString {
+            append(spanish(sentence.before))
+            withStyle(answer) { append(spanish(sentence.answer)) }
+            append(spanish(sentence.after))
+        },
+        style = MaterialTheme.typography.titleLarge,
+        textAlign = TextAlign.Center,
+        modifier = modifier,
+    )
+}
+
+/** E.g. *ir · él / ella / usted*. A form without a person, such as a gerund, leaves the infinitive alone. */
+@Composable
+private fun verbAndPerson(question: QuizStep.Question): AnnotatedString {
+    val person = when (val person = question.person) {
+        Hint.Hidden -> AnnotatedString(stringResource(R.string.quiz_person_hidden))
+        is Hint.Shown -> person.value.takeIf { it.isNotEmpty() }?.let { spanish(pronounsLabel(it)) }
+    }
+    return buildAnnotatedString {
+        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(spanish(question.lemma)) }
+        if (person != null) {
+            append(" · ")
+            append(person)
+        }
+    }
+}
+
+@Composable
+private fun Commands(question: QuizStep.Question, stage: QuizStage, problemCount: Int, actions: QuizPlayActions) {
+    when (stage) {
+        QuizStage.InMind -> Text(
+            text = stringResource(R.string.practice_reveal_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        is QuizStage.Typing -> {
+            SpanishKeys(actions::insert)
+            AboveKeyboard(problemCount) {
+                MainButton(stringResource(R.string.practice_check), onClick = { actions.check(question.key) })
+            }
+            TextButton(
+                onClick = { actions.dontKnow(question.key) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.practice_dont_know), textDecoration = TextDecoration.Underline)
+            }
+        }
+        is QuizStage.Answered -> if (stage.feedback == null) {
+            SelfAssessment(onRate = { actions.rate(question.key, it) })
+        } else {
+            val isLast = question.key.position == question.marks.lastIndex
+            MainButton(
+                text = stringResource(if (isLast) R.string.practice_to_summary else R.string.practice_next),
+                onClick = { actions.next(question.key) },
+            )
+        }
+    }
+}
+
+/** What later quizzes may hide in this sentence. Nobody but the user can say whether its words are enough of a cue. */
+@Composable
+private fun Permission(question: QuizStep.Question, actions: QuizPlayActions) {
+    val permission = question.permission
+    val set = { changed: HintPermission -> actions.setPermission(question.key, changed) }
+    FoldedCard(title = stringResource(R.string.quiz_permission_title)) {
+        Text(stringResource(R.string.quiz_permission_about))
+        SwitchRow(R.string.quiz_permission_tense, permission.canHideCategory) { set(permission.copy(canHideCategory = it)) }
+        val person = question.person
+        if (person is Hint.Shown && person.value.isNotEmpty()) {
+            SwitchRow(R.string.quiz_permission_person, permission.canHidePerson) { set(permission.copy(canHidePerson = it)) }
+        }
+    }
+}

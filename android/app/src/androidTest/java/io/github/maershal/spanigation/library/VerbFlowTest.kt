@@ -16,6 +16,8 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasClickAction
@@ -46,6 +48,7 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.db.CountingLibrary
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.ui.library.VerbContent
@@ -80,6 +83,7 @@ class VerbFlowTest {
 
     private class FakeSpeaker : Speaker {
         override val isAvailable = MutableStateFlow(true)
+        override val isSearching = MutableStateFlow(false)
         val heard = mutableListOf<String>()
         override fun prepare() = Unit
         override fun setRate(rate: Float) = Unit
@@ -140,6 +144,9 @@ class VerbFlowTest {
                 runCatching { compose.onNode(matcher).assertIsDisplayed() }.isSuccess
         }
     }
+
+    /** What has just changed may be outside the screen, and then the list does not hold it. */
+    private fun reach(matcher: SemanticsMatcher) = compose.waitUntil(TIMEOUT) { runCatching { scrollTo(matcher) }.isSuccess }
 
     private fun header(tense: String) = hasText(tense) and isHeading() and hasClickAction()
 
@@ -332,6 +339,49 @@ class VerbFlowTest {
     }
 
     @Test
+    fun verbAndFormsAreSwitchedOffAndOnAgain() {
+        open(withManyTenses = false, start = VerbCategory.PRETERITE)
+        val content = db.dump() - "practice_exclusions"
+        fun exclusions() = runBlocking { db.repository.practiceExclusions() }
+        val form = hasText("W ćwiczeniach: salió, él / ella / usted, $PRETERITE")
+        reach(hasText("W ćwiczeniach: 6 z 6"))
+        compose.onNodeWithText("Włącz wszystkie formy").assertDoesNotExist()
+        tap(row("salió"))
+        reach(form)
+        compose.onNode(form).assertIsOn().assertHeightIsAtLeast(48.dp).performClick()
+        reach(hasText("W ćwiczeniach: 5 z 6"))
+        reach(form)
+        compose.onNode(form).assertIsOff()
+        assertEquals(PracticeExclusions(formIds = setOf("salir.pret.3sg")), exclusions())
+
+        tap(hasText("W ćwiczeniach: 5 z 6"))
+        waitFor(hasText("W ćwiczeniach: 0 z 6"))
+        waitFor(hasText("Cały czasownik jest wyłączony. Ustawienia pojedynczych form są zapamiętane i wrócą, gdy go włączysz."))
+        assertEquals(0, runBlocking { db.repository.formCandidates() }.count { it.slot.verbId == "salir" })
+        tap(hasText("W ćwiczeniach: 0 z 6"))
+        reach(hasText("W ćwiczeniach: 5 z 6"))
+
+        tap(hasText("Włącz wszystkie formy"))
+        reach(hasText("W ćwiczeniach: 6 z 6"))
+        assertEquals(PracticeExclusions(), exclusions())
+        assertEquals("Only the switches were written", content, db.dump() - "practice_exclusions")
+    }
+
+    @Test
+    fun starIsKeptAndSaysWhatATapWouldDo() {
+        open()
+        val star = compose.onNodeWithContentDescription("Dodaj do ulubionych")
+        star.assertIsOff().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp).performClick()
+        waitFor(hasContentDescription("Usuń z ulubionych"))
+        assertEquals(setOf("salir"), runBlocking { db.repository.favorites() })
+        restart()
+        waitFor(hasContentDescription("Usuń z ulubionych"))
+        compose.onNodeWithContentDescription("Usuń z ulubionych").assertIsOn().performClick()
+        waitFor(hasContentDescription("Dodaj do ulubionych"))
+        assertEquals(emptySet<String>(), runBlocking { db.repository.favorites() })
+    }
+
+    @Test
     fun failedReadCanBeRepeated() {
         runBlocking { db.loadStarterDeck() }
         db.execute("ALTER TABLE not_applicable RENAME TO hidden")
@@ -470,7 +520,7 @@ class VerbFlowTest {
         tap(header(PRETERITE))
         tap(hasText("salieron"))
         val spoken = hasText("Posłuchaj: salieron, ellos / ellas / ustedes, $PRETERITE")
-        for (button in listOf(spoken, NOTE, hasText("Posłuchaj: salir"), hasContentDescription("Wróć do listy"))) {
+        for (button in listOf(spoken, NOTE, hasText("Posłuchaj: salir"), hasContentDescription("Dodaj do ulubionych"), SWITCH, hasContentDescription("Wróć do listy"))) {
             scrollTo(button)
             compose.onNode(button).assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
         }
@@ -491,6 +541,7 @@ class VerbFlowTest {
         val TABS = listOf("Oznajmujący", "Łączący", "Inne")
         const val PRETERITE = "Pretérito perfecto simple (indefinido)"
         const val NOTHING = "Brak danych. Biblioteka nie ma jeszcze w tej grupie żadnej odmiany tego czasownika."
+        val SWITCH = hasText("W ćwiczeniach: ", substring = true) and hasText(" z ", substring = true)
         val NOTE = hasText("O czasie: $PRETERITE")
     }
 }

@@ -8,6 +8,8 @@ import io.github.maershal.spanigation.data.library.RoomChangeHistory
 import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.domain.content.BuildBlock
+import io.github.maershal.spanigation.domain.content.Exercise
+import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.IssueCode
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.PackReferences
@@ -20,8 +22,12 @@ import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.Conflict
+import io.github.maershal.spanigation.domain.library.ExerciseChoices
 import io.github.maershal.spanigation.domain.library.ExplainedAnswer
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.HintPermission
+import io.github.maershal.spanigation.domain.library.INFINITIVE_ENDINGS
+import io.github.maershal.spanigation.domain.library.LibraryExercise
 import io.github.maershal.spanigation.domain.library.PackComparer
 import io.github.maershal.spanigation.domain.library.PackComparison
 import io.github.maershal.spanigation.domain.library.Page
@@ -31,7 +37,11 @@ import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.RecordCounts
 import io.github.maershal.spanigation.domain.library.RecordStatus
 import io.github.maershal.spanigation.domain.library.RecordType
+import io.github.maershal.spanigation.domain.library.SwitchedOff
+import io.github.maershal.spanigation.domain.library.VerbFilter
+import io.github.maershal.spanigation.domain.library.VerbPractice
 import io.github.maershal.spanigation.domain.library.VerbSearchPage
+import io.github.maershal.spanigation.domain.library.infinitiveEnding
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancelAndJoin
@@ -41,6 +51,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -85,6 +96,51 @@ class LibraryRepositoryTest {
         db.execute("UPDATE forms SET active = 0 WHERE id = 'salir.pret.3pl'")
         assertEquals("Withdrawn sentences and forms are left out", all.take(1), texts())
         assertEquals(emptyList<String>(), db.repository.examples("comer").map { it.exerciseId })
+    }
+
+    @Test
+    fun exerciseKeepsTheOrderOfItsForms() = runBlocking {
+        db.import(MIXED_PACK)
+        val expected = Exercise(
+            id = "mixed-01.01", level = Level.A2, topic = "podróż", formIds = listOf("ir.pret.1sg", "ir.impf.1sg"),
+            sentenceEs = "Ayer ___ a Toledo.", pl = "Wczoraj pojechałem do Toledo.", whyPl = "Jednorazowa podróż.",
+        )
+        assertEquals(LibraryExercise(expected, revision = 1), db.repository.exercise("mixed-01.01"))
+        assertNull(db.repository.exercise("mixed-01.99"))
+        db.execute("UPDATE exercises SET active = 0")
+        assertNull("Withdrawn", db.repository.exercise("mixed-01.01"))
+        assertEquals("Still readable for a finished question", expected, db.repository.exercisesById(listOf("mixed-01.01")).values.single().exercise)
+    }
+
+    @Test
+    fun choicesComeFromSentencesThatCanBeAsked() = runBlocking {
+        assertEquals(ExerciseChoices(emptyList(), emptyList(), 0, false, false), db.repository.exerciseChoices())
+        db.import(TestDatabase.sample("madryt-demo.json"))
+        val all = db.repository.exerciseChoices()
+        assertEquals(listOf(Level.A1, Level.A2), all.levels)
+        assertEquals(10, all.sentences)
+        assertEquals(setOf("hotel", "poranek", "muzeum", "zwiedzanie", "transport", "wieczór", "restauracja"), all.topics.toSet())
+        assertFalse(all.canHideCategory || all.canHidePerson)
+        db.execute("UPDATE exercises SET active = 0 WHERE level = 'A1'")
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'salir.impf.2pl'")
+        val rest = db.repository.exerciseChoices()
+        assertEquals(listOf(Level.A2), rest.levels)
+        assertEquals(setOf("zwiedzanie", "transport", "restauracja"), rest.topics.toSet())
+    }
+
+    @Test
+    fun hintPermissionBelongsToOneRevision() = runBlocking {
+        db.import(MIXED_PACK)
+        val id = "mixed-01.01"
+        assertEquals("Nothing is hidden unless allowed", HintPermission(), db.repository.hintPermission(id, 1))
+        db.repository.setHintPermission(id, 1, HintPermission(canHideCategory = true))
+        assertEquals(HintPermission(canHideCategory = true), db.repository.hintPermission(id, 1))
+        assertTrue(db.repository.exerciseChoices().canHideCategory)
+        db.repository.setHintPermission(id, 1, HintPermission(canHidePerson = true))
+        assertEquals("Replaced", HintPermission(canHidePerson = true), db.repository.hintPermission(id, 1))
+        db.execute("UPDATE exercises SET revision = 2")
+        assertEquals(HintPermission(), db.repository.hintPermission(id, 2))
+        assertFalse("The sentence has changed since", db.repository.exerciseChoices().canHidePerson)
     }
 
     @Test
@@ -278,7 +334,11 @@ class LibraryRepositoryTest {
             FormFilter(pronominal = FormFilter.NON_PRONOMINAL_OR_UNKNOWN),
             FormFilter(maxRank = 10),
             FormFilter(maxRank = 10, includeUnranked = true),
+            FormFilter(endings = setOf("ir")),
+            FormFilter(endings = setOf("ar", "er"), regularities = setOf(Regularity.REGULAR)),
+            FormFilter(favoritesOnly = true),
         )
+        db.repository.setFavorite("oir", true)
         suspend fun assertSame() {
             for (filter in filters) {
                 assertEquals("$filter", PoolSize.of(db.repository.formCandidates(filter)), db.repository.countFormPool(filter))
@@ -291,8 +351,100 @@ class LibraryRepositoryTest {
         db.repository.setInPractice(PracticeTarget.VERB, "ir", false)
         assertSame()
         assertEquals(PoolSize(3, 3), db.repository.countFormPool())
+        assertEquals(PoolSize(6, 4), db.repository.countFormPool(ignoresExclusions = true))
+        val withPronouns = FormFilter(persons = setOf(Person.FIRST_SINGULAR), pronouns = setOf("yo"))
+        assertEquals(PoolSize(1, 1), db.repository.countFormPool(withPronouns))
+        assertEquals(PoolSize(4, 2), db.repository.countFormPool(withPronouns, ignoresExclusions = true))
         db.execute("UPDATE verbs SET active = 0 WHERE id = 'oir'")
         assertSame()
+    }
+
+    /** The numbers given by the owner for the first 400 verbs, and those of the whole library. */
+    @Test
+    fun kindsOfVerbsAreCountedInTheRealLibrary() = runBlocking {
+        db.wholeLibraryLoader().load()
+        suspend fun verbs(filter: FormFilter) = db.repository.countFormPool(filter).verbs
+        suspend fun counts() = listOf(
+            verbs(FormFilter()),
+            verbs(FormFilter(pronominal = FormFilter.NON_PRONOMINAL_OR_UNKNOWN)),
+            verbs(FormFilter(pronominal = setOf(true))),
+        ) + INFINITIVE_ENDINGS.map { verbs(FormFilter(endings = setOf(it))) }
+        assertEquals(listOf(430, 376, 54, 275, 81, 74), counts())
+        assertFalse(db.repository.practiceChoices().hasUnknownRegularity)
+
+        val endings = db.repository.search(page = Page(limit = 1000)).first().matches.groupBy({ infinitiveEnding(it.verb.lemma) }, { it.verb.id })
+        for (ending in INFINITIVE_ENDINGS) {
+            val found = db.repository.formCandidates(FormFilter(endings = setOf(ending))).map { it.slot.verbId }.toSet()
+            assertEquals("SQL agrees with the domain about -$ending", endings.getValue(ending).toSet(), found)
+        }
+
+        db.execute("UPDATE verbs SET active = 0 WHERE batchId IN (SELECT id FROM import_batches WHERE packId = 'czasowniki-401-430')")
+        assertEquals(listOf(400, 346, 54, 256, 73, 71), counts())
+    }
+
+    @Test
+    fun verbIsSwitchedOnTogetherWithItsForms() = runBlocking {
+        db.loadStarterDeck()
+        val repository = db.repository
+        repository.setInPractice(PracticeTarget.VERB, "hacer", false)
+        for (form in listOf("hacer.pret.1sg", "hacer.pret.2sg", "salir.pret.1sg")) repository.setInPractice(PracticeTarget.FORM, form, false)
+        repository.setInPractice(PracticeTarget.VERB, "tener", false)
+        repository.includeWholeVerb("hacer")
+        assertEquals("Only this verb", PracticeExclusions(setOf("tener"), setOf("salir.pret.1sg")), repository.practiceExclusions())
+        repository.clearExclusions()
+        assertEquals(PracticeExclusions(), repository.practiceExclusions())
+        assertEquals(72, repository.formCandidates().size)
+    }
+
+    @Test
+    fun filtersOfTheListFollowTheSwitches() = runBlocking {
+        db.loadStarterDeck()
+        val repository = db.repository
+        suspend fun page(filter: VerbFilter) = repository.search(filter = filter).first()
+        suspend fun ids(filter: VerbFilter) = page(filter).matches.map { it.verb.id }
+        assertEquals(12, ids(VerbFilter.IN_PRACTICE).size)
+        assertEquals(emptyList<String>(), ids(VerbFilter.SWITCHED_OFF))
+
+        repository.setInPractice(PracticeTarget.VERB, "hacer", false)
+        for (person in listOf("1sg", "2sg", "3sg", "1pl", "2pl", "3pl")) {
+            repository.setInPractice(PracticeTarget.FORM, "salir.pret.$person", false)
+        }
+        repository.setInPractice(PracticeTarget.FORM, "tener.pret.1sg", false)
+        assertEquals(listOf("hacer", "salir"), ids(VerbFilter.SWITCHED_OFF))
+        assertEquals(10, ids(VerbFilter.IN_PRACTICE).size)
+        assertEquals("Nothing leaves the list", 12, ids(VerbFilter.ALL).size)
+        val all = page(VerbFilter.ALL)
+        assertEquals(SwitchedOff(verbs = 1, forms = 7), all.switchedOff)
+        val practice = all.matches.associate { it.verb.id to it.practice }
+        assertEquals(VerbPractice(isOn = false, formsOn = 6, forms = 6), practice["hacer"])
+        assertEquals(VerbPractice(isOn = true, formsOn = 5, forms = 6), practice["tener"])
+        assertEquals("Found by a form that is off", listOf("hacer"), found("hiciste"))
+    }
+
+    @Test
+    fun favouritesOutliveTheirVerbAndAreNoContent() = runBlocking {
+        db.loadStarterDeck()
+        val content = db.dump() - "favorites"
+        repeat(2) { db.repository.setFavorite("hacer", true) }
+        db.repository.setFavorite("salir", true)
+        db.reopen()
+        val repository = db.repository
+        assertEquals(setOf("hacer", "salir"), repository.favorites())
+        assertEquals("Only the stars were written", content, db.dump() - "favorites")
+        val favorites = FormFilter(favoritesOnly = true)
+        assertEquals(PoolSize(12, 2), repository.countFormPool(favorites))
+        assertEquals(2, repository.practiceChoices().favorites)
+
+        db.execute("UPDATE verbs SET active = 0 WHERE id = 'hacer'")
+        assertEquals("Kept for its return", setOf("hacer", "salir"), repository.favorites())
+        assertEquals(1, repository.practiceChoices().favorites)
+        assertEquals(PoolSize(6, 1), repository.countFormPool(favorites))
+        assertEquals(listOf("salir"), repository.search(filter = VerbFilter.FAVORITES).first().matches.map { it.verb.id })
+        db.execute("UPDATE verbs SET active = 1 WHERE id = 'hacer'")
+        assertEquals(PoolSize(12, 2), repository.countFormPool(favorites))
+
+        repeat(2) { repository.setFavorite("hacer", false) }
+        assertEquals(setOf("salir"), repository.favorites())
     }
 
     @Test
@@ -305,6 +457,8 @@ class LibraryRepositoryTest {
         db.repository.setInPractice(PracticeTarget.FORM, "hacer.pret.2sg", false)
         next()
         db.repository.setInPractice(PracticeTarget.FORM, "hacer.pret.2sg", true)
+        next()
+        db.repository.setFavorite("hacer", true)
         next()
         open.cancelAndJoin()
     }
@@ -471,6 +625,22 @@ class LibraryRepositoryTest {
 
         db.execute("UPDATE verbs SET active = 0 WHERE id = 'mantener'")
         assertEquals(SIMILAR_TO_TENGO - "mantengo", yo("tener").similar)
+    }
+
+    @Test
+    fun formsLikeOneAreOtherVerbsInTheSamePlace() = runBlocking {
+        db.import(TestDatabase.sample("czasowniki-25-presente.json"))
+        db.import(TestDatabase.sample("czasowniki-36-105-presente.json"))
+        val slot = FormSlot("hablar", VerbCategory.PRESENT, Person.FIRST_SINGULAR)
+        val forms = db.repository.formsLike(slot, limit = 8)
+        assertEquals(8, forms.map { it.slot.verbId }.toSet().size)
+        assertFalse(forms.any { it.slot.verbId == "hablar" })
+        assertTrue(forms.all { it.slot.category == slot.category && it.slot.person == slot.person })
+        assertTrue("The same ending first", forms.all { it.slot.verbId.removeSuffix("se").endsWith("ar") })
+
+        val nearest = forms.first().slot.verbId
+        db.execute("UPDATE verbs SET active = 0 WHERE id = '$nearest'")
+        assertFalse(db.repository.formsLike(slot, limit = 8).any { it.slot.verbId == nearest })
     }
 
     @Test

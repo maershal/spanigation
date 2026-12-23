@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.data.db.PlanningStateRow
 import io.github.maershal.spanigation.data.db.SessionEntity
 import io.github.maershal.spanigation.data.db.SessionKind
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.domain.content.answerKey
 import io.github.maershal.spanigation.domain.learning.Attempt
 import io.github.maershal.spanigation.domain.learning.Draft
 import io.github.maershal.spanigation.domain.learning.ItemKey
@@ -105,7 +106,7 @@ class RoomSessionRepository(
             endedAt = null,
         )
         dao.insertSession(row)
-        dao.insertOccurrences(plan.mapIndexed { position, question -> question.toEntity(row, position) })
+        dao.insertOccurrences(plan.mapIndexed { position, question -> question.toEntity(row, position, request.filter) })
         StartResult.Started(checkNotNull(openSession(request.kind)))
     }
 
@@ -120,11 +121,13 @@ class RoomSessionRepository(
         true
     }
 
-    override suspend fun reveal(question: OccurrenceKey): Boolean = database.withTransaction {
+    override suspend fun reveal(question: OccurrenceKey, shownAs: AnswerMethod): Boolean = database.withTransaction {
         val row = currentOf(question)
-        if (row?.phase != OccurrencePhase.QUESTION || row.answerMethod != AnswerMethod.IN_MIND) {
+        if (row?.phase != OccurrencePhase.QUESTION || row.answerMethod == AnswerMethod.TYPED) return@withTransaction false
+        if (shownAs != AnswerMethod.IN_MIND && (shownAs != row.answerMethod || !shownAs.isSelfAssessed)) {
             return@withTransaction false
         }
+        if (shownAs != row.answerMethod) dao.setQuestionMethod(question.sessionId, question.position, shownAs)
         dao.setPhase(question.sessionId, question.position, OccurrencePhase.REVEALED)
         true
     }
@@ -194,6 +197,7 @@ class RoomSessionRepository(
     private suspend fun openSession(kind: ItemKind): Session? {
         val row = dao.openSession(kind.toSessionKind()) ?: return null
         val questions = dao.occurrences(row.id).toMutableList()
+        val filter = FilterSnapshot.decodeOrNull(row.filters) ?: SessionFilter()
         var position = row.currentPosition
         while (true) {
             val question = questions.getOrNull(position) ?: break
@@ -203,7 +207,7 @@ class RoomSessionRepository(
                 continue
             }
             val isUngraded = question.phase == OccurrencePhase.QUESTION || question.phase == OccurrencePhase.REVEALED
-            if (!isUngraded || currentAnswers(question.kind, question.itemId) == question.frozenAnswers()) break
+            if (!isUngraded || currentAnswers(question.kind, question.itemId, filter) == question.frozenAnswers()) break
             dao.setPhase(row.id, position, OccurrencePhase.SKIPPED)
             questions[position] = question.copy(phase = OccurrencePhase.SKIPPED, draftText = "", draftCursor = 0)
             position++
@@ -248,17 +252,30 @@ class RoomSessionRepository(
         .filter { ReviewSchedule.status(it, today) == ReviewStatus.SCHEDULED }
         .minOfOrNull { it.dueDay }
 
-    /**
-     * Empty when the content is withdrawn. For an exercise these are the answers of the target form only,
-     * which is right as long as the question states the tense.
-     */
-    private suspend fun currentAnswers(kind: ItemKind, itemId: String): List<String> {
+    /** Empty when the content is withdrawn. The answers of the target form of an exercise come first. */
+    private suspend fun currentAnswers(kind: ItemKind, itemId: String, filter: SessionFilter): List<String> {
         val formId = if (kind == ItemKind.FORM) itemId else dao.activeTargetForm(itemId)
-        return formId?.let { dao.activeAnswers(it) }.orEmpty()
+        val answers = formId?.let { dao.activeAnswers(it) }.orEmpty()
+        if (kind == ItemKind.FORM || answers.isEmpty()) return answers
+        return (answers + alternatives(itemId, checkNotNull(formId), filter)).distinctBy(::answerKey)
     }
 
-    private suspend fun PlannedQuestion.toEntity(session: SessionEntity, position: Int): OccurrenceEntity {
-        val answers = currentAnswers(item.kind, item.id)
+    /**
+     * Answers of the other accepted forms, as far as the hints let them in: with the tense in sight only that tense is
+     * right, and with both hints in sight nothing but the target form.
+     */
+    private suspend fun alternatives(exerciseId: String, targetForm: String, filter: SessionFilter): List<String> {
+        if (!filter.hideCategory && !filter.hidePerson) return emptyList()
+        val permission = dao.currentHintPermission(exerciseId) ?: return emptyList()
+        val hidesCategory = filter.hideCategory && permission.canHideCategory
+        val hidesPerson = filter.hidePerson && permission.canHidePerson
+        if (!hidesCategory && !hidesPerson) return emptyList()
+        val shownCategory = if (hidesCategory) null else dao.categoryOf(targetForm)
+        return dao.activeAlternatives(exerciseId).filter { shownCategory == null || it.category == shownCategory }.map { it.text }
+    }
+
+    private suspend fun PlannedQuestion.toEntity(session: SessionEntity, position: Int, filter: SessionFilter): OccurrenceEntity {
+        val answers = currentAnswers(item.kind, item.id, filter)
         check(answers.isNotEmpty()) { "A planned question has no answer" }
         return OccurrenceEntity(
             sessionId = session.id,
@@ -282,7 +299,7 @@ class RoomSessionRepository(
     private companion object {
         val OVERVIEW_TABLES = arrayOf(
             "verbs", "forms", "answers", "exercises", "exercise_forms",
-            "sessions", "session_occurrences", "attempts", "review_states", "practice_exclusions",
+            "sessions", "session_occurrences", "attempts", "review_states", "practice_exclusions", "favorites",
         )
     }
 }

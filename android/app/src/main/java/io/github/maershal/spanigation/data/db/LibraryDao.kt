@@ -7,12 +7,13 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Relation
 import androidx.room.Transaction
+import androidx.room.Upsert
 import io.github.maershal.spanigation.domain.library.PoolSize
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.VerbSearchEntry
 import kotlinx.coroutines.flow.Flow
 
-/** Read-only queries over active content, and the owner's exclusions from practice. */
+/** Read-only queries over active content, and the owner's decisions: exclusions from practice, favourites and hidden hints. */
 @Dao
 interface LibraryDao {
     @Query(
@@ -47,8 +48,16 @@ interface LibraryDao {
         SELECT v.id, v.lemma, v.searchKey, v.pl, v.rank, (:from <> '' AND v.id IN (
             SELECT f.verbId FROM answers a JOIN forms f ON f.id = a.formId
             WHERE f.active AND a.searchKey BETWEEN :from AND :to
-        )) AS hasMatchingForm
-        FROM verbs v WHERE v.active
+        )) AS hasMatchingForm,
+            v.id NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'VERB') AS isOn,
+            COALESCE(c.formsOn, 0) AS formsOn, COALESCE(c.forms, 0) AS forms,
+            v.id IN (SELECT verbId FROM favorites) AS isFavorite
+        FROM verbs v LEFT JOIN (
+            SELECT verbId, COUNT(*) AS forms,
+                SUM(id NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'FORM')) AS formsOn
+            FROM forms WHERE active GROUP BY verbId
+        ) c ON c.verbId = v.id
+        WHERE v.active
         """,
     )
     suspend fun searchEntries(from: String, to: String): List<VerbSearchEntry>
@@ -95,6 +104,34 @@ interface LibraryDao {
     suspend fun examples(verbId: String): List<ExampleRow>
 
     @Transaction
+    @Query("SELECT * FROM exercises WHERE active AND id = :id")
+    suspend fun exercise(id: String): ExerciseWithForms?
+
+    @Transaction
+    @Query("SELECT * FROM exercises WHERE id IN (:ids)")
+    suspend fun exercisesEvenWithdrawn(ids: Collection<String>): List<ExerciseWithForms>
+
+    /** Active sentences with an active target form, counted by level and topic. */
+    @Query(
+        """
+        SELECT e.level, e.topic, COUNT(*) AS sentences,
+            COALESCE(MAX(h.canHideCategory), 0) AS canHideCategory, COALESCE(MAX(h.canHidePerson), 0) AS canHidePerson
+        FROM exercises e JOIN exercise_forms ef ON ef.exerciseId = e.id AND ef.position = 0
+            JOIN forms f ON f.id = ef.formId JOIN verbs v ON v.id = f.verbId
+            LEFT JOIN hint_permissions h ON h.exerciseId = e.id AND h.exerciseRevision = e.revision
+        WHERE e.active AND f.active AND v.active
+        GROUP BY e.level, e.topic
+        """,
+    )
+    suspend fun exerciseGroups(): List<ExerciseGroupRow>
+
+    @Query("SELECT * FROM hint_permissions WHERE exerciseId = :exerciseId AND exerciseRevision = :revision")
+    suspend fun hintPermission(exerciseId: String, revision: Int): HintPermissionEntity?
+
+    @Upsert
+    suspend fun putHintPermission(row: HintPermissionEntity)
+
+    @Transaction
     @Query("SELECT * FROM notes WHERE active AND category = :category")
     suspend fun note(category: String): NoteWithExamples?
 
@@ -123,6 +160,15 @@ interface LibraryDao {
     )
     suspend fun changedForms(category: String, persons: Collection<String>, verbId: String): List<ChangedFormRow>
 
+    /** One row for every verb that has a form in this tense and person. */
+    @Query(
+        """
+        SELECT f.id, f.verbId, v.lemma, v.rank FROM forms f JOIN verbs v ON v.id = f.verbId
+        WHERE f.active AND v.active AND f.category = :category AND f.person = :person
+        """,
+    )
+    suspend fun formsAt(category: String, person: String): List<VerbFormRow>
+
     /** Lists are ignored when their `any` flag is set. Unknown regularity is `''`, unknown pronominal is -1. */
     @Query(
         """
@@ -143,16 +189,21 @@ interface LibraryDao {
         pronominal: List<Int>,
         maxRank: Int?,
         includeUnranked: Boolean,
+        anyEnding: Boolean,
+        endings: List<String>,
+        favoritesOnly: Boolean,
     ): List<CandidateRow>
 
-    /** Counts what [formCandidates] would give without everything switched off in practice. */
+    /** Counts what [formCandidates] would give, unless [ignoresExclusions] without everything switched off in practice. */
     @Query(
         """
         SELECT COUNT(*) AS cards, COUNT(DISTINCT f.verbId) AS verbs
         FROM forms f JOIN verbs v ON v.id = f.verbId
         WHERE $FORM_FILTER
-            AND f.verbId NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'VERB')
-            AND f.id NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'FORM')
+            AND (:ignoresExclusions OR (
+                f.verbId NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'VERB')
+                AND f.id NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'FORM')
+            ))
         """,
     )
     suspend fun countFormPool(
@@ -166,6 +217,10 @@ interface LibraryDao {
         pronominal: List<Int>,
         maxRank: Int?,
         includeUnranked: Boolean,
+        anyEnding: Boolean,
+        endings: List<String>,
+        favoritesOnly: Boolean,
+        ignoresExclusions: Boolean,
     ): PoolSize
 
     /** The form columns describe the target form of the exercise. */
@@ -191,6 +246,9 @@ interface LibraryDao {
         pronominal: List<Int>,
         maxRank: Int?,
         includeUnranked: Boolean,
+        anyEnding: Boolean,
+        endings: List<String>,
+        favoritesOnly: Boolean,
         anyLevel: Boolean,
         levels: List<String>,
         anyTopic: Boolean,
@@ -204,6 +262,12 @@ interface LibraryDao {
     @Query("SELECT rank FROM verbs WHERE active")
     suspend fun ranks(): List<Int?>
 
+    @Query("SELECT EXISTS(SELECT 1 FROM verbs WHERE active AND regularity IS NULL)")
+    suspend fun hasUnknownRegularity(): Boolean
+
+    @Query("SELECT COUNT(*) FROM favorites s JOIN verbs v ON v.id = s.verbId WHERE v.active")
+    suspend fun countFavorites(): Int
+
     @Query("SELECT * FROM practice_exclusions")
     suspend fun practiceExclusions(): List<PracticeExclusionEntity>
 
@@ -212,16 +276,43 @@ interface LibraryDao {
 
     @Query("DELETE FROM practice_exclusions WHERE kind = :kind AND itemId = :itemId")
     suspend fun includeInPractice(kind: PracticeTarget, itemId: String)
+
+    @Query(
+        """
+        DELETE FROM practice_exclusions WHERE (kind = 'VERB' AND itemId = :verbId)
+            OR (kind = 'FORM' AND itemId IN (SELECT id FROM forms WHERE verbId = :verbId))
+        """,
+    )
+    suspend fun includeWholeVerb(verbId: String)
+
+    @Query("DELETE FROM practice_exclusions")
+    suspend fun clearExclusions()
+
+    @Query("SELECT verbId FROM favorites")
+    suspend fun favorites(): List<String>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun addFavorite(row: FavoriteEntity)
+
+    @Query("DELETE FROM favorites WHERE verbId = :verbId")
+    suspend fun removeFavorite(verbId: String)
 }
 
-/** Shared by candidates of both kinds, so that the same filter always means the same. */
+/**
+ * Shared by candidates of both kinds, so that the same filter always means the same. The search key has no accents, so
+ * its ending without *se* is the one given by the domain, e.g. *ir* for *reírse*.
+ */
 private const val FORM_FILTER = """
             f.active AND v.active
             AND (:anyCategory OR f.category IN (:categories))
             AND (:anyPerson OR f.person IN (:persons))
             AND (:anyRegularity OR COALESCE(v.regularity, '') IN (:regularities))
             AND (:anyPronominal OR COALESCE(v.pronominal, -1) IN (:pronominal))
-            AND (:maxRank IS NULL OR v.rank <= :maxRank OR (:includeUnranked AND v.rank IS NULL))"""
+            AND (:maxRank IS NULL OR v.rank <= :maxRank OR (:includeUnranked AND v.rank IS NULL))
+            AND (:anyEnding OR substr(
+                CASE WHEN v.searchKey LIKE '%se' THEN substr(v.searchKey, 1, length(v.searchKey) - 2) ELSE v.searchKey END, -2
+            ) IN (:endings))
+            AND (NOT :favoritesOnly OR v.id IN (SELECT verbId FROM favorites))"""
 
 data class SummaryRow(
     val verbs: Int,
@@ -250,7 +341,17 @@ data class ExampleRow(
     val whyPl: String,
 )
 
+data class ExerciseGroupRow(
+    val level: String,
+    val topic: String,
+    val sentences: Int,
+    val canHideCategory: Boolean,
+    val canHidePerson: Boolean,
+)
+
 data class ChangedFormRow(val verbId: String, val person: String, @Embedded val block: BuildBlockEntity)
+
+data class VerbFormRow(val id: String, val verbId: String, val lemma: String, val rank: Int?)
 
 data class CandidateRow(
     val id: String,

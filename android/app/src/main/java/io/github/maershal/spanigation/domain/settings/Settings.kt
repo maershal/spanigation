@@ -29,7 +29,20 @@ data class Settings(
 
 enum class ThemeChoice { SYSTEM, LIGHT, DARK }
 
-enum class AnswerMethod { IN_MIND, TYPED }
+/** The names are stored with rounds, grades and settings, so they must never change. */
+enum class AnswerMethod {
+    IN_MIND,
+    TYPED,
+
+    /** One of a few options, see `DistractorPicker`. */
+    MULTIPLE_CHOICE,
+
+    /** The infinitive is heard instead of read, then as [IN_MIND]. Needs a voice. */
+    AUDIO_ONLY;
+
+    /** The solution is revealed first and the user judges the answer. */
+    val isSelfAssessed: Boolean get() = this == IN_MIND || this == AUDIO_ONLY
+}
 
 /**
  * What happens to a typed answer that lacks nothing but an accent. Another form of the verb, e.g. *hablo* for *habló*,

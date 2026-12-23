@@ -16,7 +16,9 @@ import io.github.maershal.spanigation.domain.learning.Session
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionQuestion
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
+import io.github.maershal.spanigation.domain.settings.AnswerMethod.AUDIO_ONLY
 import io.github.maershal.spanigation.domain.settings.AnswerMethod.IN_MIND
+import io.github.maershal.spanigation.domain.settings.AnswerMethod.MULTIPLE_CHOICE
 import io.github.maershal.spanigation.domain.settings.AnswerMethod.TYPED
 import java.time.Instant
 import java.time.LocalDate
@@ -44,6 +46,13 @@ class UndoableGradeTest {
     fun nothingIsLeftToTakeBackWithoutAValidGrade() {
         assertEquals(null, undoable(0, emptyList(), IN_MIND, QUESTION))
         assertEquals("Taken back already", null, undoable(0, emptyList(), IN_MIND, REVEALED, QUESTION))
+    }
+
+    @Test
+    fun newMethodsFollowTheOnesTheyResemble() {
+        assertEquals("As in self-assessment", 0, undoable(1, listOf(0), AUDIO_ONLY, DONE, QUESTION))
+        assertEquals("As when typing", 0, undoable(0, listOf(0), MULTIPLE_CHOICE, CHECKED, QUESTION))
+        assertEquals(null, undoable(1, listOf(0), MULTIPLE_CHOICE, DONE, QUESTION))
     }
 
     /** The position of the question that can be taken back. */

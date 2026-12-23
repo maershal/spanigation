@@ -9,6 +9,7 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.Answer
+import io.github.maershal.spanigation.domain.learning.Grade
 import io.github.maershal.spanigation.domain.learning.GradingResult
 import io.github.maershal.spanigation.domain.learning.ItemKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
@@ -20,6 +21,7 @@ import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.HintPermission
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.Clock
@@ -241,6 +243,30 @@ class SessionRepositoryTest {
         assertFalse("The solution is already visible", sessions.setAnswerMethod(session.id, AnswerMethod.IN_MIND))
         assertFalse(sessions.setAnswerMethod("none", AnswerMethod.IN_MIND))
         assertEquals(before, db.dump())
+    }
+
+    /** A card that could not be asked as chosen is remembered as it was really asked. The rest of the round is not touched. */
+    @Test
+    fun revealingRemembersHowTheCardWasShown() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(SessionRequest(ItemKind.FORM, answerMethod = AnswerMethod.AUDIO_ONLY))
+        val question = checkNotNull(session.current)
+        assertFalse("Never shown like this", sessions.reveal(question.key, AnswerMethod.MULTIPLE_CHOICE))
+        assertTrue(sessions.reveal(question.key))
+        db.reopen()
+
+        val resumed = checkNotNull(sessions.resume(ItemKind.FORM))
+        assertEquals(AnswerMethod.AUDIO_ONLY, resumed.answerMethod)
+        assertEquals(
+            listOf(AnswerMethod.IN_MIND) + List(9) { AnswerMethod.AUDIO_ONLY },
+            resumed.questions.map { it.answerMethod },
+        )
+        reviews.grade(question.key, Answer.SelfAssessed(true))
+        val second = checkNotNull(sessions.resume(ItemKind.FORM)?.current)
+        assertTrue(sessions.reveal(second.key, AnswerMethod.AUDIO_ONLY))
+        assertTrue(reviews.grade(second.key, Answer.SelfAssessed(true)) is GradingResult.Recorded)
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE answerMethod = 'AUDIO_ONLY'"))
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE answerMethod = 'IN_MIND'"))
     }
 
     @Test
@@ -480,7 +506,7 @@ class SessionRepositoryTest {
         assertEquals(listOf(0, 0, 0), listOf(empty.toFix, empty.available, empty.nextRoundSize))
         assertNull("The due days of hidden cards are not announced", empty.nextDueDay)
         assertEquals(StartResult.NothingToAsk(null), sessions.start(practice))
-        assertEquals(verbs, db.repository.search().first())
+        assertEquals(verbs.matches.map { it.verb }, db.repository.search().first().matches.map { it.verb })
 
         for (id in ids) db.repository.setInPractice(PracticeTarget.VERB, id, true)
         assertEquals(full, sessions.overview(ItemKind.FORM).first())
@@ -503,6 +529,22 @@ class SessionRepositoryTest {
         assertEquals(66, next())
         db.repository.setInPractice(PracticeTarget.VERB, "hacer", true)
         assertEquals(71, next())
+        open.cancelAndJoin()
+    }
+
+    @Test
+    fun starJoinsAnOpenOverviewOfFavourites() = runBlocking {
+        db.loadStarterDeck()
+        val available = Channel<Int>(Channel.UNLIMITED)
+        val open = launch(Dispatchers.Default) {
+            sessions.overview(ItemKind.FORM, SessionFilter(FormFilter(favoritesOnly = true))).collect { available.send(it.available) }
+        }
+        suspend fun next() = withTimeout(10_000) { available.receive() }
+        assertEquals(0, next())
+        db.repository.setFavorite("hacer", true)
+        assertEquals(6, next())
+        db.repository.setFavorite("hacer", false)
+        assertEquals(0, next())
         open.cancelAndJoin()
     }
 
@@ -592,6 +634,56 @@ class SessionRepositoryTest {
         assertEquals("mixed-01.01", question.item.id)
         assertEquals(listOf("fui"), question.answers)
         db.execute("UPDATE exercises SET active = 0")
+        assertEquals(OccurrencePhase.SKIPPED, sessions.resume(ItemKind.EXERCISE)?.questions?.single()?.phase)
+    }
+
+    @Test
+    fun practiceAndQuizStayOpenSideBySide() = runBlocking {
+        db.import(MIXED_PACK)
+        val round = started(practice)
+        val sentence = started(quiz)
+        assertEquals(StartResult.AlreadyOpen(round), sessions.start(practice))
+        assertEquals(StartResult.AlreadyOpen(sentence), sessions.start(quiz))
+        reviews.grade(checkNotNull(sentence.current).key, Answer.Typed("fui"))
+        sessions.close(sentence.id)
+        db.reopen()
+        assertEquals("The quiz has changed nothing in practice", round, sessions.resume(ItemKind.FORM))
+        assertNull(sessions.resume(ItemKind.EXERCISE))
+    }
+
+    @Test
+    fun hiddenTenseLetsInTheOtherFormsBehindTheTarget() = runBlocking {
+        db.import(MIXED_PACK)
+        val hiding = quiz.copy(filter = SessionFilter(hideCategory = true))
+        suspend fun answers(request: SessionRequest): List<String> =
+            started(request).also { sessions.close(it.id) }.questions.single().answers
+        assertEquals("Nobody has allowed it", listOf("fui"), answers(hiding))
+
+        db.repository.setHintPermission("mixed-01.01", 1, HintPermission(canHideCategory = true))
+        assertEquals("The tense is shown", listOf("fui"), answers(quiz))
+        assertEquals(listOf("fui", "iba"), answers(hiding))
+
+        db.repository.setHintPermission("mixed-01.01", 1, HintPermission(canHidePerson = true))
+        assertEquals("The other form has another tense", listOf("fui"), answers(quiz.copy(filter = SessionFilter(hidePerson = true))))
+    }
+
+    @Test
+    fun openQuizKeepsTheAnswersOfAHiddenTense() = runBlocking {
+        db.import(MIXED_PACK)
+        db.repository.setHintPermission("mixed-01.01", 1, HintPermission(canHideCategory = true))
+        val open = started(quiz.copy(filter = SessionFilter(hideCategory = true)))
+        db.reopen()
+        assertEquals("Not skipped", open, sessions.resume(ItemKind.EXERCISE))
+        val result = reviews.grade(checkNotNull(open.current).key, Answer.Typed("iba"))
+        assertTrue("$result", (result as GradingResult.Recorded).attempt.grade == Grade.Hit)
+    }
+
+    @Test
+    fun withdrawnAlternativeSkipsAnOpenQuestion() = runBlocking {
+        db.import(MIXED_PACK)
+        db.repository.setHintPermission("mixed-01.01", 1, HintPermission(canHideCategory = true))
+        started(quiz.copy(filter = SessionFilter(hideCategory = true)))
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'ir.impf.1sg'")
         assertEquals(OccurrencePhase.SKIPPED, sessions.resume(ItemKind.EXERCISE)?.questions?.single()?.phase)
     }
 

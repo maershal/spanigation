@@ -5,6 +5,8 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.INFINITIVE_ENDINGS
+import io.github.maershal.spanigation.domain.library.MissingChoice
 import io.github.maershal.spanigation.domain.library.PracticeChoices
 import io.github.maershal.spanigation.domain.library.PracticeSetDraft
 import io.github.maershal.spanigation.domain.library.pronounsIn
@@ -45,21 +47,25 @@ class PracticeSetTest {
     }
 
     @Test
-    fun restrictionsThatTheScreenDoesNotShowAreKept() {
-        val hidden = FormFilter(
+    fun everyRestrictionComesBackFromAStoredSet() {
+        val narrow = FormFilter(
             persons = setOf(Person.THIRD_SINGULAR, Person.NONE),
             pronouns = setOf("usted"),
             regularities = setOf(Regularity.IRREGULAR, null),
             pronominal = FormFilter.NON_PRONOMINAL_OR_UNKNOWN,
+            endings = setOf("ir"),
+            favoritesOnly = true,
         )
         val stored = listOf(
-            hidden,
-            hidden.copy(persons = emptySet()),
-            hidden.copy(persons = Person.entries.toSet()),
+            narrow,
             FormFilter(persons = setOf(Person.NONE)),
-            FormFilter(pronouns = setOf("vosotras")),
             FormFilter(regularities = setOf(null)),
+            FormFilter(regularities = setOf(Regularity.REGULAR)),
             FormFilter(pronominal = setOf(true)),
+            // The screen offers no such choice, but it must not drop it either.
+            FormFilter(pronominal = setOf(false)),
+            FormFilter(endings = setOf("ar", "er")),
+            FormFilter(favoritesOnly = true),
         )
         for (filter in stored) {
             val draft = PracticeSetDraft.of(filter, choices)
@@ -67,16 +73,73 @@ class PracticeSetTest {
             assertFalse("$filter", draft.isUnrestricted)
             assertEquals(everything, draft.cleared())
         }
-        val changed = PracticeSetDraft.of(hidden, choices).withPersons(listOf(Person.FIRST_SINGULAR), isSelected = true).copy(maxRank = 50)
-        val expected = hidden.copy(persons = hidden.persons + Person.FIRST_SINGULAR, maxRank = 50)
+        val changed = PracticeSetDraft.of(narrow, choices).withPersons(listOf(Person.FIRST_SINGULAR), isSelected = true).copy(maxRank = 50)
+        val expected = narrow.copy(
+            persons = narrow.persons + Person.FIRST_SINGULAR, pronouns = setOf("yo", "usted"), maxRank = 50,
+        )
         assertEquals("Other choices do not touch them", expected, changed.toFilter())
         assertFalse("Person.NONE is never shown as a choice", Person.NONE in changed.persons)
     }
 
     @Test
+    fun oneOfThePronounsCanBeLeftOut() {
+        val third = Person.THIRD_SINGULAR
+        val withoutUsted = everything.withPronoun(third, "usted", isSelected = false)
+        val pronouns = PracticeSetDraft.ALL_PERSONS.flatMap { it.pronouns }.toSet() - "usted"
+        assertEquals("Gerunds stay", FormFilter(persons = Person.entries.toSet(), pronouns = pronouns), withoutUsted.toFilter())
+        assertEquals(withoutUsted.toFilter(), PracticeSetDraft.of(checkNotNull(withoutUsted.toFilter()), choices).toFilter())
+        assertTrue(withoutUsted.isSelected(third, "ella"))
+        assertFalse(withoutUsted.isSelected(third, "usted"))
+        assertEquals(FormFilter(), withoutUsted.withPronoun(third, "usted", isSelected = true).toFilter())
+        assertEquals("The whole person again", FormFilter(), withoutUsted.withPersons(listOf(third), isSelected = true).toFilter())
+
+        val nobody = everything.withPersons(PracticeSetDraft.ALL_PERSONS, isSelected = false)
+        val onlyUsted = nobody.withPronoun(third, "usted", isSelected = true)
+        assertEquals(FormFilter(persons = setOf(third), pronouns = setOf("usted")), onlyUsted.toFilter())
+        assertEquals("The last one takes the person away", nobody, onlyUsted.withPronoun(third, "usted", isSelected = false))
+        assertEquals(onlyUsted.toFilter(), PracticeSetDraft.of(FormFilter(pronouns = setOf("usted")), choices).toFilter())
+    }
+
+    @Test
+    fun onlyPronounsWithAFormOfTheirOwnAreOffered() {
+        assertEquals(listOf("él", "ella", "usted"), everything.offeredPronouns(Person.THIRD_SINGULAR))
+        assertEquals(listOf("ellos", "ellas", "ustedes"), everything.offeredPronouns(Person.THIRD_PLURAL))
+        assertEquals(emptyList<String>(), everything.offeredPronouns(Person.SECOND_PLURAL))
+        val commands = everything.withCategories(tenses - VerbCategory.COMMAND, isSelected = false)
+        assertEquals("Commands leave no choice", emptyList<String>(), commands.offeredPronouns(Person.THIRD_SINGULAR))
+    }
+
+    @Test
+    fun leavingOutVosotrosIsOnePersonLess() {
+        val filter = everything.withPersons(listOf(Person.SECOND_PLURAL), isSelected = false).toFilter()
+        assertEquals(FormFilter(persons = PracticeSetDraft.ALL_PERSONS.toSet() - Person.SECOND_PLURAL), filter)
+    }
+
+    @Test
+    fun verbsWithoutDataAreOfferedOnlyWhenThereAreAny() {
+        assertEquals(listOf(Regularity.REGULAR, Regularity.IRREGULAR), everything.offeredRegularities)
+        val unknown = PracticeSetDraft.of(FormFilter(), choices.copy(hasUnknownRegularity = true))
+        assertEquals(listOf(Regularity.REGULAR, Regularity.IRREGULAR, null), unknown.offeredRegularities)
+        assertEquals(FormFilter(), unknown.toFilter())
+        val known = unknown.withRegularity(null, isSelected = false)
+        assertEquals(setOf(Regularity.REGULAR, Regularity.IRREGULAR), known.toFilter()?.regularities)
+        assertTrue("A stored choice stays visible", null in PracticeSetDraft.of(FormFilter(regularities = setOf(null)), choices).offeredRegularities)
+    }
+
+    @Test
     fun nothingSelectedIsNotTheSameAsEverything() {
-        assertNull(everything.withCategories(tenses, isSelected = false).toFilter())
-        assertNull(everything.withPersons(PracticeSetDraft.ALL_PERSONS, isSelected = false).toFilter())
+        fun assertMissing(what: MissingChoice, draft: PracticeSetDraft) {
+            assertEquals(what, draft.missing)
+            assertNull(draft.toFilter())
+        }
+        assertNull(everything.missing)
+        assertMissing(MissingChoice.TENSE_OR_PERSON, everything.withCategories(tenses, isSelected = false))
+        assertMissing(MissingChoice.TENSE_OR_PERSON, everything.withPersons(PracticeSetDraft.ALL_PERSONS, isSelected = false))
+        assertMissing(
+            MissingChoice.REGULARITY,
+            everything.withRegularity(Regularity.REGULAR, isSelected = false).withRegularity(Regularity.IRREGULAR, isSelected = false),
+        )
+        assertMissing(MissingChoice.ENDING, INFINITIVE_ENDINGS.fold(everything) { draft, it -> draft.withEnding(it, isSelected = false) })
     }
 
     @Test

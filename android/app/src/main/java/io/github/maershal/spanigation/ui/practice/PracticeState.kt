@@ -12,6 +12,7 @@ import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.library.FormTitle
+import io.github.maershal.spanigation.domain.library.VerbMarks
 import io.github.maershal.spanigation.domain.library.isMixed
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
@@ -29,11 +30,17 @@ data class PracticeState(
     val problemCount: Int = 0,
     /** The phone has a suitable voice. */
     val canListen: Boolean = false,
+    /** Nobody knows yet whether the phone has a suitable voice. */
+    val isSearchingVoice: Boolean = false,
     val options: Settings = Settings(),
     /** The last change of [options] could not be stored, so they are as they were. */
     val optionFailed: Boolean = false,
     /** The question whose hidden meaning has been asked for. */
     val meaningShown: OccurrenceKey? = null,
+    /** The audio question whose infinitive has been asked for in writing. */
+    val infinitiveShown: OccurrenceKey? = null,
+    /** Switches of practice and stars, for the book. Null until they have been read. */
+    val marks: VerbMarks? = null,
 )
 
 enum class TypingProblem {
@@ -48,7 +55,7 @@ enum class TypingProblem {
 }
 
 sealed interface PracticeStep {
-    /** The only texts that may be read aloud now. All of them are on the screen. */
+    /** The only texts that may be read aloud now. All of them are on the screen, except the question of an audio card. */
     val audible: Set<String> get() = emptySet()
 
     data object Loading : PracticeStep
@@ -72,11 +79,33 @@ sealed interface PracticeStep {
         val hint: FormHint? = null,
         /** The question whose grade can be taken back: this one after checking, or the one before. */
         val undoable: OccurrenceKey? = null,
+        /** The method of the round. This card is shown in another way when it has a [fallback]. */
+        val chosenMethod: AnswerMethod = stage.method,
+        val fallback: Fallback? = null,
     ) : PracticeStep {
+        /** What the switch of methods should show as selected. */
+        val method: AnswerMethod get() = if (fallback == null) stage.method else chosenMethod
+
+        /** An audio card without a voice is an ordinary one with a notice, and the other way round once a voice is found. */
+        fun withVoice(hasVoice: Boolean): Card = when {
+            chosenMethod != AnswerMethod.AUDIO_ONLY -> this
+            stage == CardStage.InMind || stage == CardStage.AudioOnly ->
+                if (hasVoice) {
+                    copy(stage = CardStage.AudioOnly, fallback = null)
+                } else {
+                    copy(stage = CardStage.InMind, fallback = Fallback.NO_VOICE)
+                }
+            // Revealed without a voice, unless it was asked before the method was changed.
+            stage is CardStage.Revealed && stage.method == AnswerMethod.IN_MIND ->
+                copy(fallback = Fallback.NO_VOICE.takeUnless { hasVoice })
+            else -> this
+        }
+
         /** What may be read aloud now: the solution only once it is visible. */
         val spoken: String
             get() = when (stage) {
-                CardStage.InMind, is CardStage.Typing -> title.verb.lemma
+                CardStage.InMind, CardStage.AudioOnly -> title.verb.lemma
+                is CardStage.Typing, is CardStage.Choosing -> title.verb.lemma
                 is CardStage.Revealed -> stage.answers.first()
                 is CardStage.Checked -> stage.answers.first()
             }
@@ -137,6 +166,15 @@ sealed interface Variety {
     }
 }
 
+/** Why a card is asked in mind although another method was chosen. */
+enum class Fallback {
+    /** The phone has no Spanish voice that works offline. */
+    NO_VOICE,
+
+    /** The library has too few forms to make wrong options from. */
+    NO_OPTIONS,
+}
+
 /** State of one question in the progress bar. */
 enum class Mark { WAITING, GRADED, SKIPPED }
 
@@ -153,20 +191,30 @@ sealed interface CardStage {
         override val method get() = AnswerMethod.IN_MIND
     }
 
+    /** The infinitive is heard. It is not on the screen unless asked for. */
+    data object AudioOnly : CardStage {
+        override val method get() = AnswerMethod.AUDIO_ONLY
+    }
+
+    data class Choosing(val options: List<String>) : CardStage {
+        override val method get() = AnswerMethod.MULTIPLE_CHOICE
+    }
+
     data class Typing(val field: TextFieldState) : CardStage {
         override val method get() = AnswerMethod.TYPED
     }
 
     /** Not graded yet. */
-    data class Revealed(val answers: List<String>) : CardStage {
-        override val method get() = AnswerMethod.IN_MIND
-    }
+    data class Revealed(val answers: List<String>, override val method: AnswerMethod = AnswerMethod.IN_MIND) : CardStage
 
-    /** Graded already; the only way out is the next card. */
-    data class Checked(val answers: List<String>, val feedback: Feedback) : CardStage {
-        override val method get() = AnswerMethod.TYPED
+    /** Graded already; the only way out is the next card. [choice] is null when the answer was typed. */
+    data class Checked(val answers: List<String>, val feedback: Feedback, val choice: Choice? = null) : CardStage {
+        override val method get() = if (choice == null) AnswerMethod.TYPED else AnswerMethod.MULTIPLE_CHOICE
     }
 }
+
+/** The [options] of a question together with the one that was [picked]. */
+data class Choice(val options: List<String>, val picked: String)
 
 sealed interface Feedback {
     /**
@@ -194,31 +242,52 @@ interface OptionActions {
     fun setRoundSize(size: Int)
 }
 
-/** Commands name the question they were meant for, so a late tap never reaches another one. */
-interface PracticeActions : OptionActions {
-    fun setMethod(method: AnswerMethod)
-    fun reveal(question: OccurrenceKey)
-    fun rate(question: OccurrenceKey, knewIt: Boolean)
+/** What the book opened from a question can do. */
+interface BookActions {
+    fun setUnfolded(question: OccurrenceKey, formId: String, isUnfolded: Boolean)
+    fun closeBook(question: OccurrenceKey)
 
+    /** Counts from the next round on. Neither this nor the star is help, and no grade changes. */
+    fun setFormInPractice(formId: String, isIn: Boolean)
+    fun setFavorite(verbId: String, isFavorite: Boolean)
+    fun listen(text: String)
+    fun retry()
+}
+
+/** What the summary of a round can do. */
+interface SummaryActions {
     /** Takes back the grade of [question] and returns to it. */
     fun undo(question: OccurrenceKey)
+    fun startAnother(correctionsOnly: Boolean)
+    fun finish()
+}
 
-    /** The next step of the hint. The second one counts as help. */
-    fun hint(question: OccurrenceKey)
-    fun showMeaning(question: OccurrenceKey)
+/** What can be done with the field for an answer. */
+interface TypingActions {
     fun insert(char: Char)
 
     /** The field has just refused a text over the limit. */
     fun refuseTooLong()
     fun check(question: OccurrenceKey)
+}
+
+/** Commands name the question they were meant for, so a late tap never reaches another one. */
+interface PracticeActions : OptionActions, BookActions, SummaryActions, TypingActions {
+    fun setMethod(method: AnswerMethod)
+    fun reveal(question: OccurrenceKey)
+    fun rate(question: OccurrenceKey, knewIt: Boolean)
+
+    /** The next step of the hint. The second one counts as help. */
+    fun hint(question: OccurrenceKey)
+    fun showMeaning(question: OccurrenceKey)
+
+    /** Shows the infinitive of an audio card. It is the question itself, so this is no help. */
+    fun showInfinitive(question: OccurrenceKey)
+
+    /** Answers a multiple choice question with one of its options. */
+    fun choose(question: OccurrenceKey, option: String)
     fun dontKnow(question: OccurrenceKey)
     fun openBook(question: OccurrenceKey)
-    fun setUnfolded(question: OccurrenceKey, formId: String, isUnfolded: Boolean)
-    fun closeBook(question: OccurrenceKey)
-    fun listen(text: String)
     fun next(question: OccurrenceKey)
-    fun startAnother(correctionsOnly: Boolean)
-    fun finish()
-    fun retry()
     fun retryDraft(question: OccurrenceKey)
 }

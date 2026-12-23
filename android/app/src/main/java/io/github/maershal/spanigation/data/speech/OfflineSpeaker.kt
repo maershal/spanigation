@@ -55,12 +55,17 @@ class OfflineSpeaker(
     private val available = MutableStateFlow(false)
     override val isAvailable: StateFlow<Boolean> = available.asStateFlow()
 
+    private val searching = MutableStateFlow(true)
+    override val isSearching: StateFlow<Boolean> = searching.asStateFlow()
+
     private var session: Session? = null
     private var spoken: Utterance? = null
     private var utterances = 0
     private var rate = 1f
 
     override fun prepare() {
+        // Set before the other flag, and cleared after it, so that both false always means that there is no voice.
+        searching.value = true
         // The voice may have been removed in the meantime, so it has to be confirmed again.
         available.value = false
         val current = session
@@ -100,7 +105,13 @@ class OfflineSpeaker(
     private fun open() {
         val opened = Session()
         session = opened
-        if (!attempt { opened.engine = connect(opened) }) close()
+        if (!attempt { opened.engine = connect(opened) }) giveUp()
+    }
+
+    /** Until the next [prepare]. */
+    private fun giveUp() {
+        close()
+        searching.value = false
     }
 
     private fun close() {
@@ -119,7 +130,7 @@ class OfflineSpeaker(
 
         override fun connected(isSuccess: Boolean) = ifCurrent {
             isConnected = isSuccess
-            if (isSuccess) findVoice(isNew = true) else close()
+            if (isSuccess) findVoice(isNew = true) else giveUp()
         }
 
         override fun finished(id: String) = ifCurrent {
@@ -134,10 +145,11 @@ class OfflineSpeaker(
                 if (isFound) {
                     applyRate()
                     available.value = true
+                    searching.value = false
                 } else {
                     // An engine that has died never answers again, and the user may choose another one.
                     close()
-                    if (!isNew) open()
+                    if (isNew) searching.value = false else open()
                 }
             }
         }

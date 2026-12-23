@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.domain.library
 
 import io.github.maershal.spanigation.domain.content.CategoryNote
+import io.github.maershal.spanigation.domain.content.Exercise
 import io.github.maershal.spanigation.domain.content.FilledSentence
 import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.FormSlot
@@ -17,13 +18,13 @@ import io.github.maershal.spanigation.domain.content.VerbForm
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Reads active content only, except for [formTitles] and [excerptFor].
+ * Reads active content only, except for [formTitles], [exercisesById] and [excerptFor].
  * Withdrawn entries stay stored for the sake of learning history.
  */
 interface LibraryRepository {
     val summary: Flow<LibrarySummary>
 
-    /** Emits at once and then after every change of verbs, forms, explanations, sentences or switches of practice. */
+    /** Emits at once and then after every change of verbs, forms, explanations, sentences, their hints, switches of practice or favourites. */
     val changes: Flow<Unit>
 
     /**
@@ -32,18 +33,34 @@ interface LibraryRepository {
      * alphabet, then the ID.
      * Every change of the content gives a new page, also after an import or undoing it.
      *
-     * Only withdrawn content is left out. Content switched off in practice has to stay here.
+     * Only withdrawn content and what [filter] rules out is left out. Without a filter, content switched off in practice
+     * has to stay here.
      */
     fun search(
         query: String = "",
         page: Page = Page(),
         order: VerbOrder = VerbOrder.ALPHABET,
+        filter: VerbFilter = VerbFilter.ALL,
     ): Flow<VerbSearchPage>
 
     suspend fun verbEntry(verbId: String): VerbEntry?
 
     /** Sentences whose target is a form of this verb, in the order of tenses and persons. */
     suspend fun examples(verbId: String): List<VerbExample>
+
+    suspend fun exercise(id: String): LibraryExercise?
+
+    /** Sentences by ID. Withdrawn ones too, because past grades refer to them. */
+    suspend fun exercisesById(ids: Collection<String>): Map<String, LibraryExercise>
+
+    /** What a quiz about sentences can be chosen from. Content switched off in practice counts too. */
+    suspend fun exerciseChoices(): ExerciseChoices
+
+    /** Every hint has to be shown unless the owner has decided otherwise about this very [revision]. */
+    suspend fun hintPermission(exerciseId: String, revision: Int): HintPermission
+
+    /** Replaces the earlier decision about the same revision. The sentence itself does not change. */
+    suspend fun setHintPermission(exerciseId: String, revision: Int, permission: HintPermission)
 
     suspend fun note(category: VerbCategory): CategoryNote?
 
@@ -61,8 +78,11 @@ interface LibraryRepository {
      */
     suspend fun formCandidates(filter: FormFilter = FormFilter()): List<FormCandidate>
 
-    /** The size of [formCandidates], counted without reading them unless [FormFilter.pronouns] narrow the set. */
-    suspend fun countFormPool(filter: FormFilter = FormFilter()): PoolSize
+    /**
+     * The size of [formCandidates], counted without reading them unless [FormFilter.pronouns] narrow the set.
+     * With [ignoresExclusions] also what is switched off in practice counts.
+     */
+    suspend fun countFormPool(filter: FormFilter = FormFilter(), ignoresExclusions: Boolean = false): PoolSize
 
     /** The same as [formCandidates] for exercises. [filter] applies to the target form; empty [levels] or [topics] mean any. */
     suspend fun exerciseCandidates(
@@ -70,6 +90,12 @@ interface LibraryRepository {
         levels: Set<Level> = emptySet(),
         topics: Set<String> = emptySet(),
     ): List<ExerciseCandidate>
+
+    /**
+     * Forms of other verbs in the tense and person of [slot], those most like its verb first, see [VerbLikeness].
+     * At most [limit].
+     */
+    suspend fun formsLike(slot: FormSlot, limit: Int): List<VerbForm>
 
     /** What a practice set can be chosen from. Content switched off in practice counts too. */
     suspend fun practiceChoices(): PracticeChoices
@@ -81,6 +107,18 @@ interface LibraryRepository {
      * round, grades, due days and the content stay as they are, and so do the separate switches of a verb's forms.
      */
     suspend fun setInPractice(target: PracticeTarget, id: String, isIn: Boolean)
+
+    /** Switches on this verb and every form of it that is off on its own. */
+    suspend fun includeWholeVerb(verbId: String)
+
+    /** Switches on everything, also what has been withdrawn since. */
+    suspend fun clearExclusions()
+
+    /** IDs of verbs marked by the owner. A withdrawn verb stays among them and is back with its star once it returns. */
+    suspend fun favorites(): Set<String>
+
+    /** Repeating it changes nothing. */
+    suspend fun setFavorite(verbId: String, isFavorite: Boolean)
 
     /** What the validator needs in order to check a pack that refers to existing content. */
     suspend fun knownContent(references: PackReferences): KnownContent
@@ -122,6 +160,21 @@ data class VerbExample(
     val whyPl: String,
 )
 
+data class LibraryExercise(val exercise: Exercise, val revision: Int)
+
+/** Only sentences whose target form can be practised count. */
+data class ExerciseChoices(
+    val levels: List<Level>,
+    val topics: List<String>,
+    val sentences: Int,
+    /** At least one sentence may be asked without its tense, or without its person. */
+    val canHideCategory: Boolean = false,
+    val canHidePerson: Boolean = false,
+)
+
+/** Which hints of a sentence may be left out, because every answer that then makes sense is accepted. */
+data class HintPermission(val canHideCategory: Boolean = false, val canHidePerson: Boolean = false)
+
 /** What a question may show before it is answered. */
 data class FormTitle(val slot: FormSlot, val verb: Verb)
 
@@ -145,6 +198,9 @@ data class FormFilter(
     val maxRank: Int? = null,
     /** Only matters together with [maxRank]. */
     val includeUnranked: Boolean = false,
+    /** Endings of the infinitive out of [INFINITIVE_ENDINGS], see [infinitiveEnding]. */
+    val endings: Set<String> = emptySet(),
+    val favoritesOnly: Boolean = false,
 ) {
     /** Cues that may be shown for [slot], or null when [pronouns] rule the form out. */
     fun allowedPronouns(slot: FormSlot): List<String>? {

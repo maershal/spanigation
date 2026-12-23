@@ -50,10 +50,15 @@ internal fun AttemptEntity.toDomain() = Attempt(
     occurrence = OccurrenceKey(sessionId, position),
     item = ItemKey(kind, itemId),
     grade = result.toGrade(),
-    source = when {
-        kind == ItemKind.EXERCISE -> AnswerSource.QUIZ
-        answerMethod == AnswerMethod.TYPED -> AnswerSource.TYPED
-        else -> AnswerSource.SELF_ASSESSED
+    source = if (kind == ItemKind.EXERCISE) {
+        AnswerSource.QUIZ
+    } else {
+        when (answerMethod) {
+            AnswerMethod.IN_MIND -> AnswerSource.SELF_ASSESSED
+            AnswerMethod.TYPED -> AnswerSource.TYPED
+            AnswerMethod.MULTIPLE_CHOICE -> AnswerSource.MULTIPLE_CHOICE
+            AnswerMethod.AUDIO_ONLY -> AnswerSource.AUDIO_ONLY
+        }
     },
     helped = helped,
     gradedAt = Instant.ofEpochMilli(gradedAt),

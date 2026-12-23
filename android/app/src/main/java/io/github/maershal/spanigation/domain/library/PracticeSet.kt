@@ -13,6 +13,9 @@ data class PracticeChoices(
     /** The last place taken in the ranking, or null when no verb has a place. */
     val lastRank: Int?,
     val unrankedVerbs: Int,
+    /** Nobody has said about some verb whether it is regular. */
+    val hasUnknownRegularity: Boolean = false,
+    val favorites: Int = 0,
 )
 
 /** How much one set holds, whether due today or not. */
@@ -23,10 +26,12 @@ data class PoolSize(val cards: Int, val verbs: Int) {
     }
 }
 
+/** What is missing in a [PracticeSetDraft], so that no question could be asked. */
+enum class MissingChoice { TENSE_OR_PERSON, REGULARITY, ENDING }
+
 /**
- * A set being chosen. Unlike in [FormFilter], every selected tense and person is listed, so nothing selected is
- * different from everything selected. Restrictions that the screen does not show yet are only carried over, so that
- * applying a set never drops them; [cleared] does.
+ * A set being chosen. Unlike in [FormFilter], everything selected is listed, so nothing selected is different from
+ * everything selected.
  */
 data class PracticeSetDraft(
     val choices: PracticeChoices,
@@ -34,10 +39,14 @@ data class PracticeSetDraft(
     val persons: Set<Person>,
     val maxRank: Int?,
     val includeUnranked: Boolean,
-    val pronouns: Set<String> = emptySet(),
-    val regularities: Set<Regularity?> = emptySet(),
+    /** Pronouns of [persons] that no question may ask with, e.g. *usted*. At least one pronoun of every person is left. */
+    val skippedPronouns: Set<String> = emptySet(),
+    val regularities: Set<Regularity?>,
+    val endings: Set<String> = INFINITIVE_ENDINGS.toSet(),
+    /** One of [PRONOMINAL_CHOICES]. A stored set may hold another one, which is then only carried over. */
     val pronominal: Set<Boolean?> = emptySet(),
-    /** The stored set names [Person.NONE], which is never a part of [persons]. */
+    val favoritesOnly: Boolean = false,
+    /** The stored set names [Person.NONE], which is never a part of [persons]. Dropped once persons are left out. */
     val includeNoPerson: Boolean = false,
 ) {
     /** Also tenses of the stored set that have left the library, so that they can be switched off. */
@@ -47,6 +56,10 @@ data class PracticeSetDraft(
     val offeredRanks: List<Int?> =
         listOf(null) + (RANKS.filter { it < (choices.lastRank ?: 0) } + listOfNotNull(maxRank)).distinct().sorted()
 
+    /** Null stands for verbs with no data. */
+    val offeredRegularities: List<Regularity?> =
+        regularitiesWith(unknown = choices.hasUnknownRegularity || null in regularities)
+
     val isUnrestricted: Boolean get() = toFilter() == FormFilter()
 
     /** Commands alone never ask for *yo*. */
@@ -54,48 +67,115 @@ data class PracticeSetDraft(
         get() = categories.any { it.group == CategoryGroup.IMPERATIVO } &&
             categories.none { Person.FIRST_SINGULAR in it.persons }
 
+    /** Null when the set can be used. */
+    val missing: MissingChoice?
+        get() = when {
+            categories.isEmpty() && choices.categories.isNotEmpty() || persons.isEmpty() && !includeNoPerson ->
+                MissingChoice.TENSE_OR_PERSON
+            regularities.isEmpty() -> MissingChoice.REGULARITY
+            endings.isEmpty() -> MissingChoice.ENDING
+            else -> null
+        }
+
+    /**
+     * Pronouns of [person] that can be chosen one by one: *él*, *ella* and *usted*, but not both genders of one person.
+     * Empty when the chosen tenses leave no choice.
+     */
+    fun offeredPronouns(person: Person): List<String> =
+        if (person in PERSONS_WITH_USTED) pronounsIn(categories, person).takeIf { it.size > 1 }.orEmpty() else emptyList()
+
+    fun isSelected(person: Person, pronoun: String): Boolean = person in persons && pronoun !in skippedPronouns
+
     fun withCategories(changed: Collection<VerbCategory>, isSelected: Boolean) =
         copy(categories = if (isSelected) categories + changed else categories - changed.toSet())
 
-    fun withPersons(changed: Collection<Person>, isSelected: Boolean) =
-        copy(persons = if (isSelected) persons + changed else persons - changed.toSet())
+    /** A person comes back with all pronouns. */
+    fun withPersons(changed: Collection<Person>, isSelected: Boolean) = copy(
+        persons = if (isSelected) persons + changed else persons - changed.toSet(),
+        skippedPronouns = skippedPronouns - changed.flatMap { it.pronouns }.toSet(),
+        includeNoPerson = includeNoPerson && isSelected,
+    )
+
+    /** The last pronoun switches the whole person off, and the first one switches it on for that pronoun alone. */
+    fun withPronoun(person: Person, pronoun: String, isSelected: Boolean): PracticeSetDraft {
+        val before = person.pronouns.filter { isSelected(person, it) }.toSet()
+        val after = if (isSelected) before + pronoun else before - pronoun
+        if (after.none { it in offeredPronouns(person) }) return withPersons(listOf(person), isSelected = false)
+        return copy(
+            persons = persons + person,
+            skippedPronouns = skippedPronouns - person.pronouns.toSet() + (person.pronouns - after),
+        )
+    }
+
+    fun withRegularity(changed: Regularity?, isSelected: Boolean) =
+        copy(regularities = if (isSelected) regularities + changed else regularities - changed)
+
+    fun withEnding(changed: String, isSelected: Boolean) =
+        copy(endings = if (isSelected) endings + changed else endings - changed)
 
     fun cleared() = of(FormFilter(), choices)
 
     /**
-     * Null when no tense or nobody at all is selected. Everything selected gives no restriction, so that a tense imported
-     * later joins the set by itself.
+     * Null when something is [missing]. Everything selected gives no restriction, so that a tense imported later joins
+     * the set by itself.
      */
     fun toFilter(): FormFilter? {
-        val allPersons = if (includeNoPerson) persons + Person.NONE else persons
-        if (categories.isEmpty() && choices.categories.isNotEmpty() || allPersons.isEmpty()) return null
+        if (missing != null) return null
+        val asked = persons.flatMap { it.pronouns }
+        val pronouns = if (asked.any { it in skippedPronouns }) asked.toSet() - skippedPronouns else emptySet()
+        val areAllPersons = persons.containsAll(ALL_PERSONS)
         return FormFilter(
             categories = if (categories.containsAll(choices.categories)) emptySet() else categories,
-            // With Person.NONE the list stays explicit, because it matters together with pronouns.
-            persons = if (!includeNoPerson && persons.containsAll(ALL_PERSONS)) emptySet() else allPersons,
+            persons = when {
+                areAllPersons && pronouns.isEmpty() -> emptySet()
+                // Leaving out one pronoun says nothing about forms without a person, and pronouns alone would drop them.
+                areAllPersons || includeNoPerson -> persons + Person.NONE
+                else -> persons
+            },
             pronouns = pronouns,
-            regularities = regularities,
+            regularities = if (regularities.containsAll(offeredRegularities)) emptySet() else regularities,
             pronominal = pronominal,
             maxRank = maxRank,
             includeUnranked = maxRank != null && includeUnranked,
+            endings = if (endings.containsAll(INFINITIVE_ENDINGS)) emptySet() else endings,
+            favoritesOnly = favoritesOnly,
         )
     }
 
     companion object {
         val ALL_PERSONS: List<Person> = Person.entries - Person.NONE
+
+        /** Every verb, only pronominal ones, only the others. */
+        val PRONOMINAL_CHOICES: List<Set<Boolean?>> =
+            listOf(emptySet(), setOf(true), FormFilter.NON_PRONOMINAL_OR_UNKNOWN)
+        private val PERSONS_WITH_USTED = setOf(Person.THIRD_SINGULAR, Person.THIRD_PLURAL)
         private val RANKS = listOf(50, 100, 200, 300, 500, 1000)
 
-        fun of(filter: FormFilter, choices: PracticeChoices) = PracticeSetDraft(
-            choices = choices,
-            categories = filter.categories.ifEmpty { choices.categories.toSet() },
-            persons = filter.persons.ifEmpty { ALL_PERSONS.toSet() } - Person.NONE,
-            maxRank = filter.maxRank,
-            includeUnranked = filter.includeUnranked,
-            pronouns = filter.pronouns,
-            regularities = filter.regularities,
-            pronominal = filter.pronominal,
-            includeNoPerson = Person.NONE in filter.persons,
-        )
+        private fun regularitiesWith(unknown: Boolean): List<Regularity?> =
+            if (unknown) Regularity.entries + listOf(null) else Regularity.entries
+
+        fun of(filter: FormFilter, choices: PracticeChoices): PracticeSetDraft {
+            // A person whose pronouns are all ruled out is not asked for at all.
+            val persons = (filter.persons.ifEmpty { ALL_PERSONS.toSet() } - Person.NONE)
+                .filterTo(mutableSetOf()) { filter.pronouns.isEmpty() || it.pronouns.any(filter.pronouns::contains) }
+            return PracticeSetDraft(
+                choices = choices,
+                categories = filter.categories.ifEmpty { choices.categories.toSet() },
+                persons = persons,
+                maxRank = filter.maxRank,
+                includeUnranked = filter.includeUnranked,
+                skippedPronouns = if (filter.pronouns.isEmpty()) {
+                    emptySet()
+                } else {
+                    persons.flatMap { it.pronouns }.toSet() - filter.pronouns
+                },
+                regularities = filter.regularities.ifEmpty { regularitiesWith(choices.hasUnknownRegularity).toSet() },
+                endings = filter.endings.ifEmpty { INFINITIVE_ENDINGS.toSet() },
+                pronominal = filter.pronominal,
+                favoritesOnly = filter.favoritesOnly,
+                includeNoPerson = Person.NONE in filter.persons,
+            )
+        }
     }
 }
 

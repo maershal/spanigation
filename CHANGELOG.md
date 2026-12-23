@@ -73,17 +73,27 @@
 - Mała paczka z miejscami w rankingu dla 35 wcześniejszych czasowników. Jaśniejsze objaśnienie zmiany i na y (*leyó*, *oyó*).
 - Razem 400 czasowników do poziomu A2 i wczesnego B1, także w futuro simple i w rozkazach, z notkami o obu. Do zatwierdzenia.
 - Nowa ikona aplikacji i ekran ładowania z tym samym obrazem.
-- 75 zdań z luką dla 25 najczęstszych czasowników, po trzy na czasownik, do zatwierdzenia.
+- 75 zdań z luką dla 25 najczęstszych czasowników, po trzy na czasownik.
 - „Cofnij ocenę”: ostatnią ocenę w rundzie można cofnąć i dać ponownie, a termin powtórki wraca do poprzedniego.
 - „Podpowiedź” na karcie: najpierw typ zmiany i grupa czasownika, potem początek odpowiedzi. Dopiero drugi krok liczy się jako pomoc.
 - Opcje ćwiczeń pod ikoną nad kartą: ukryte polskie znaczenie, zasada dla samego akcentu, tempo wymowy, czytanie odpowiedzi od razu i długość rundy od 5 do 30 kart.
 - Baza przechodzi z wersji 3 do 4 bez zmiany zapisanych ocen. Starsza wersja aplikacji nie otworzy już takiej bazy.
-- 75 zdań z luką dla 25 najczęstszych czasowników, po trzy na czasownik.
 - Starsza instalacja widzi w „Importuj paczkę” zatwierdzone paczki z aplikacji, których jej brakuje. Każda przechodzi przez podgląd, zgodę i możliwość cofnięcia.
 - „Dzisiaj”, „Zmień zestaw”, książka i tabele czasów wykonują mniej pracy przy dużej bibliotece.
 - Runda z nieczytelnym zapisem filtra otwiera się i można ją dokończyć.
+- „Wybieram”: odpowiedź z najwyżej czterech opcji. Po wyborze ikony i kolory pokazują, która była poprawna.
+- „Ze słuchu”: karta czyta bezokolicznik zamiast go pokazywać. Bez głosu es-ES działającego offline zmienia się w kartę w myślach i mówi o tym.
+- Skróty klawiaturowe w ćwiczeniach: spacja lub Enter (odkryj, dalej), 1 i 2 lub strzałki (ocena), 1–4 (opcje), R (posłuchaj), U (cofnij ocenę), B (książka).
+- Podsumowanie rundy osobno liczy odpowiedzi wybrane z opcji i karty ze słuchu.
+- „Quizy”: zdania z luką do wpisania albo odpowiedzi w myślach, z wyborem poziomu i tematu. Po odpowiedzi widać całe zdanie i wyjaśnienie, można go posłuchać. Przerwany quiz wraca w to samo miejsce.
+- W wybranych zdaniach quiz może ukryć czas lub osobę. Przy ukrytym czasie uznaje każdą formę dopuszczoną w zdaniu.
+- „Zmień zestaw” filtruje też według regularności, końcówki bezokolicznika, czasowników zwrotnych, pojedynczych zaimków i ulubionych. Jeden przełącznik pomija *vosotros/as*.
+- „W ćwiczeniach”: przełącznik całego czasownika albo jednej formy, na ekranie czasownika i w książce, z licznikiem włączonych form.
+- Lista czasowników ma filtry „W ćwiczeniach”, „Wyłączone” i „Ulubione” oraz „Włącz wszystko”. Wyłączone czasowniki nadal da się znaleźć.
+- Gdy z powodu wyłączeń nie ma czego ćwiczyć, „Dzisiaj” mówi o tym i prowadzi do ich listy.
+- Ulubione czasowniki oznaczane gwiazdką.
+- Baza przechodzi z wersji 4 do 5 i pamięta ulubione. Oceny, terminy i wyłączenia zostają bez zmian. Starsza wersja aplikacji nie otworzy już takiej bazy.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 
-- Pozostałe sekcje dolnego paska: Quizy i Postępy.
-- Przełączniki „W ćwiczeniach” i filtry włączenia na liście.
+- Ostatnia sekcja dolnego paska: Postępy.

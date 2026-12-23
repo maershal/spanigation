@@ -1,13 +1,14 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 4) pamięta wyłączenia z ćwiczeń, a nowe rundy je pomijają (11a); przełączników na ekranie jeszcze nie ma. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela. „Zmień zestaw” wybiera czasy, osoby i częstość czasowników; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 5) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
 - Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 606 form, 14 533 objaśnienia, 6 notek i 83 zdania. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
-- „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby i miejsca w rankingu. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
+- „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby lub pojedyncze zaimki, miejsca w rankingu, regularność, końcówkę bezokolicznika, czasowniki zwrotne i ulubione. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
+- „Wybieram” daje najwyżej cztery opcje, a „Ze słuchu” czyta bezokolicznik zamiast go pokazywać. Gdy opcji lub głosu es-ES brakuje, karta jest zadana w myślach i mówi o tym. Z klawiaturą sprzętową działają skróty.
 - „Cofnij ocenę” cofa ostatnią ocenę: samoocenę z następnej karty lub podsumowania, wpisaną odpowiedź przed „Dalej”. Termin wraca do poprzedniego, a cofnięta ocena zostaje w historii.
 - „Podpowiedź” najpierw podaje typ zmiany i grupę czasownika, a za drugim razem początek odpowiedzi. Tylko drugi krok jest pomocą.
 - Ikona nad kartą otwiera opcje: ukryte znaczenie, zasada dla samego akcentu, tempo i samoczynne czytanie odpowiedzi, długość rundy. Bez głosu es-ES jest tam tylko rada, jak go zainstalować.
@@ -17,7 +18,7 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Zgoda dotyczy tylko tego wydania; nowsze zatwierdzone aplikacja proponuje w imporcie, a sama niczego nie podmienia. Walencja i Madryt nie są wczytywane.
 - Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 30 pytań, zapisać ją i wznowić.
 - „Importuj paczkę” na karcie Biblioteka przyjmuje JSON ze schowka lub z pliku i pokazuje różnice albo usterki. Poprawną paczkę można zapisać jako szkic, wznowić po restarcie i odrzucić. Szkic nie zmienia biblioteki ani nauki.
-- Szkic można zatwierdzić na końcu podglądu, po decyzji przy każdym konflikcie i potwierdzeniu. Nowe karty odmiany wchodzą wtedy do nauki; zdania poczekają na quizy.
+- Szkic można zatwierdzić na końcu podglądu, po decyzji przy każdym konflikcie i potwierdzeniu. Nowe karty odmiany wchodzą wtedy do nauki; zdania trafiają do quizów.
 - „Cofnij zmianę treści” na karcie Biblioteka pojawia się, gdy jest co cofnąć. Pokazuje skutki i po potwierdzeniu cofa tylko najnowszą zmianę. Przy starszej podaje, co ją blokuje i w jakiej kolejności cofać. Oceny, terminy i dziennik zmian zostają.
 
 - „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, a przy trafieniu przez odmianę podaje znalezioną formę. Stąd też otwiera się import.
@@ -26,9 +27,12 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Strzałki, powrót, „Posłuchaj” i sekcje wyglądają tak samo na wszystkich ekranach. W telefonie trzymanym poziomo sekcje stoją w kolumnie z lewej strony.
 - Rozwinięta forma pokazuje znaczek typu zmiany, działanie od bezokolicznika do formy, regułę i do czterech podobnych form, np. przy *tengo*: *me pongo, vengo, salgo, valgo*. Tak samo w książce i w tabelach czasów.
 - Listę można ułożyć A–Z albo według częstości użycia, z numerem miejsca i nagłówkami co 100.
+- „Quizy” na dolnym pasku pytają zdaniami z luką: wpisywanymi albo w myślach. Można wybrać poziom i temat, wznowić przerwany quiz i powtórzyć błędy. Po odpowiedzi jest pełne zdanie, ocena, „Dlaczego?” i „Posłuchaj”. Czas i osobę ukrywa się tylko w zdaniach, w których na to pozwolono.
 - „Zobacz wszystkie czasy” w książce otwiera te same tabele, gdy hasło ma formy w co najmniej dwóch czasach.
 
-Nie ma jeszcze przełączników „W ćwiczeniach”, zapisywania kilku zestawów pod nazwą, quizów ani ręcznego poprawiania wpisów.
+- Na ekranie czasownika i w książce przełącznik „W ćwiczeniach” wyłącza całe hasło albo jedną formę, a gwiazdka dodaje hasło do ulubionych. Lista ma filtry „Wszystkie”, „W ćwiczeniach”, „Wyłączone” i „Ulubione” oraz „Włącz wszystko”. Wyłączone hasło zostaje na liście i w wyszukiwarce. Gdy z powodu wyłączeń nie ma czego ćwiczyć, „Dzisiaj” mówi o tym i prowadzi do ich listy.
+
+Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
 ## Przygotowanie treści
 
@@ -105,7 +109,7 @@ Niewykonane: runda z 400 czasownikami na telefonie, ocena osoby biegłej w hiszp
 | W3 · Kilka osób w książce | Uzgodnione, zgoda na migrację 2026-12-21 | Gotowe, baza w wersji 2 | Przyjęte z M1; ocena układu książki na telefonie czeka |
 | W4 · O czasie | Uzgodnione | Gotowe | Przyjęte z M1 |
 | W5 · Wszystkie czasy | Uzgodnione | Gotowe (10) | Układ przyjęty 2026-12-22 |
-| W6 · Lista i wyłączenia | Uzgodnione | Lista i wyszukiwanie (09b); wyłączenia w bazie i w doborze rund (11a), bez przełączników i filtrów | Lista przyjęta 2026-12-22 |
+| W6 · Lista i wyłączenia | Uzgodnione | Lista i wyszukiwanie (09b); wyłączenia w bazie i w doborze rund (11a), przełączniki, liczniki i filtry (11b) | Lista przyjęta 2026-12-22; przełączniki czekają |
 
 ## Odbiór M1
 
@@ -123,6 +127,42 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Filtry, wyłączenia i ulubione (P05, 11b)
+
+2026-12-23 ([decyzje](DECISIONS.md) 172–178). Baza przechodzi z wersji 4 do 5: dochodzi pusta tabela `favorites`. `docs/`, `content/` i biblioteki bez zmian.
+
+| Próba | Wynik |
+|---|---|
+| Logika `domain`, filtr rundy, lista i wyszukiwarka, uruchomione poza Androidem | 91 z 91 testów |
+| Liczenie puli na SQLite ze schematem bazy i wbudowanymi paczkami | Pierwsze 400 czasowników: 346 bez zwrotnych, 54 zwrotne, 256/73/71 na `-ar/-er/-ir`. Cała biblioteka (430): 376, 54, 275/81/74 |
+| `spanish-checker`, nowe teksty | Bez błędów; trzy drobne uwagi do polskich zdań poprawione |
+
+Niewykonane jeszcze: kompilacja aplikacji, lint, pełne testy lokalne, testy na emulatorze (w tym migracja 4 → 5), oglądanie ekranów, TalkBack i telefon właściciela.
+
+## Quizy z luką (P04)
+
+2026-12-23 ([decyzje](DECISIONS.md) 168–171). Baza zostaje w wersji 4. `docs/`, `content/`, lista zatwierdzonych paczek i biblioteki bez zmian. Hiszpańskich treści nie zmieniano, więc `spanish-checker` nie był potrzebny.
+
+| Próba | Wynik |
+|---|---|
+| Kompilacja aplikacji i testów na emulator | Bez błędów i bez nowych ostrzeżeń |
+| Testy lokalne | 243 z 243, w tym zapis ukrytych wskazówek w filtrze rundy |
+| Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach bibliotek; uprawnienia brak |
+| Zapytania o formy alternatywne, zgody i wybór zdań na bazie SQLite ze schematu wersji 4 | Forma wycofana pominięta, zgoda dla starszej wersji zdania nie działa |
+
+Niewykonane jeszcze: testy na emulatorze (nowe `QuizFlowTest` oraz rozszerzone `SectionBarTest`, `SessionRepositoryTest`, `LibraryRepositoryTest`, `MainActivityTest`), oglądanie ekranów, prawdziwy głos es-ES, TalkBack i telefon właściciela.
+
+## Sprawdzone przy nowych sposobach odpowiadania (P03)
+
+2026-12-23 ([decyzje](DECISIONS.md) 162–167). Baza zostaje w wersji 4. `docs/`, `content/` i biblioteki bez zmian.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne | 242 z 242, w tym dobór opcji: powtarzalność, brak powtórzeń, wykluczenie wszystkich poprawnych wariantów, mała pula |
+| Kompilacja aplikacji i testów na emulator, lint | Bez błędów |
+
+Niewykonane: testy na emulatorze (nowe i dotychczasowe), oglądanie ekranów w obu motywach i na 320 dp z tekstem 200%, prawdziwy głos es-ES, prawdziwa klawiatura, TalkBack, telefon właściciela.
 
 ## Sprawdzone przy wygodzie rundy (P02)
 
@@ -609,20 +649,22 @@ Stan „przed” w czterech pierwszych wierszach pochodzi z poleceń SQL starego
 
 ## Kontrakt dla cofania i quizów
 
-- `LibraryRepository.search` to jedyna wyszukiwarka i lista haseł. Oddaje strumień jednej strony z łączną liczbą haseł; filtry wyłączeń z W6 mają dojść obok `active`, nie zamiast niego.
-- Wyłączenia z ćwiczeń: `LibraryRepository.setInPractice` ustawia jawny stan hasła lub formy, a `practiceExclusions` go oddaje. Pomijają je `formCandidates` i `exerciseCandidates`, więc każdy nowy sposób układania rundy ma brać kandydatów stamtąd. Zdanie liczy się według formy docelowej.
+- `LibraryRepository.search` to jedyna wyszukiwarka i lista haseł. Oddaje strumień jednej strony z łączną liczbą haseł; filtr listy (`VerbFilter`) działa obok `active`, nie zamiast niego.
+- Wyłączenia z ćwiczeń: `LibraryRepository.setInPractice` ustawia jawny stan hasła lub formy, a `practiceExclusions` go oddaje. Pomijają je `formCandidates` i `exerciseCandidates`, więc każdy nowy sposób układania rundy ma brać kandydatów stamtąd. Zdanie liczy się według formy docelowej. `countFormPool(filter, ignoresExclusions = true)` mówi, czy pula jest pusta przez wyłączenia.
+- Ulubione: `LibraryRepository.setFavorite` i `favorites`, bez klucza obcego. Wycofane hasło zostaje w `favorites`, a aktywne zapytania je pomijają.
+- W `PracticeSetDraft` wybór jest jawny, a w `FormFilter` pusty zbiór znaczy „bez ograniczeń”. Zamienia je tylko `toFilter()`; brak wyboru daje `null`.
 - `PackImport.approve` to jedyna droga ze szkicu do biblioteki. W jednej transakcji rozpoznaje ponowienie, liczy porównanie od nowa, sprawdza cały wynik (`PackResolver`) i zapisuje go (`PlanWriter`).
 - `ChangeHistory` to jedyna droga cofania. `undo` przyjmuje obejrzany podgląd, w transakcji liczy go od nowa i przy każdej różnicy niczego nie zapisuje. Ręczna korekta (etapy 10–11) ma zapisywać partię z wpisami `changes`, inaczej nie da się jej cofnąć i zablokuje cofnięcie wcześniejszej zmiany.
 - `changes`: `recordType` to nazwa `RecordType`, a `before` i `after` mają format z `recordSnapshot`, z numerem wersji, aktywnością i partią. Wiersze `DECISION` to wybory użytkownika, nie zmiany.
 - Edycja ręczna ma tworzyć partię `MANUAL`; po niej import pyta o zgodę na zastąpienie wpisu.
 
-- `DraftKeeper` (`domain/learning`) jest jeden na aplikację i zapisuje wpisywany tekst po kolei. `unsaved` to tekst jeszcze niepotwierdzony przez bazę. Ma jedno miejsce, bo tekst przyjmuje tylko pytanie na ekranie; quizy mają to uwzględnić.
+- `DraftKeeper` (`domain/learning`) jest jeden na rodzaj rundy i zapisuje wpisywany tekst po kolei. `unsaved` to tekst jeszcze niepotwierdzony przez bazę. Ma jedno miejsce, bo tekst przyjmuje tylko pytanie na ekranie, dlatego quizy mają osobny egzemplarz.
 - `LearningDao.setPhase` zmienia fazę i czyści tekst. Wyjątkiem jest `setChecked`, który zachowuje oceniony wpis.
 - `BookPage.of` (`domain/library`) składa stronę książki z danych. Rozkład, który nie odtwarza bezokolicznika i odpowiedzi, jest pomijany, a ekran pisze „Brak objaśnienia budowy”.
 - `LibraryRepository.bookPage` czyta wszystko w jednej transakcji. Po wycofaniu czasownika strona zostaje, ale bez form.
 - `SessionRepository`: `openBook` zapisuje pomoc i otwarcie jednym poleceniem SQL, dalej `setUnfolded` i `closeBook`. Wszystkie trzy działają tylko dla bieżącego pytania otwartej rundy, a `setUnfolded` tylko dla form z tej samej strony. Zbiór rozwiniętych form jest w `session_occurrences.openBookForms` jako lista JSON: brak wartości to zamknięta książka, pusta lista to otwarta ze zwiniętymi wierszami.
 - `ReviewRepository.undoLast` cofa tylko to, co wskaże `Session.undoable`, i korzysta z `voidAttempt`. Samo `voidAttempt` nie otwiera pytania ponownie. `LearningDao.attempt(sessionId, position)` oddaje tylko ważną ocenę.
-- `ReviewRepository.grade` przyjmuje zasadę akcentu. Wynik `AccentRetry` niczego nie zapisuje; o tym, czy szansa została już użyta, pamięta ekran. Quizy mają podać własną zasadę albo zostać przy ścisłej.
+- `ReviewRepository.grade` przyjmuje zasadę akcentu. Wynik `AccentRetry` niczego nie zapisuje; o tym, czy szansa została już użyta, pamięta ekran. Quizy używają tej samej zasady co ćwiczenia.
 - `SessionRepository.recordHelp` zapisuje pomoc przed pokazaniem części rozwiązania. `FormHint` nigdy nie zawiera całej odpowiedzi.
 - Książka to krok ekranu ćwiczeń (`PracticeStep.Book`), a nie osobny adres nawigacji.
 - `Speaker` (`domain/speech`) czyta tekst. `PracticeStep.Card.spoken` pilnuje, żeby przed odkryciem był to tylko bezokolicznik.
