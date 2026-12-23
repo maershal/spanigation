@@ -3,11 +3,13 @@ package io.github.maershal.spanigation.data.library
 import androidx.room.withTransaction
 import io.github.maershal.spanigation.data.db.PracticeExclusionEntity
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.data.db.VerbFormRow
 import io.github.maershal.spanigation.data.db.slotOf
 import io.github.maershal.spanigation.data.db.toDomain
 import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.FilledSentence
 import io.github.maershal.spanigation.domain.content.FormBuild
+import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.PackReferences
@@ -35,6 +37,7 @@ import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.VerbEntry
 import io.github.maershal.spanigation.domain.library.VerbExample
+import io.github.maershal.spanigation.domain.library.VerbLikeness
 import io.github.maershal.spanigation.domain.library.VerbMatch
 import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.VerbSearch
@@ -214,6 +217,16 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
         ).map { ExerciseCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
             .filter { filter.allowsSentence(it.target) && exclusions.allows(it.target) }
     }
+
+    override suspend fun formsLike(slot: FormSlot, limit: Int): List<VerbForm> = database.withTransaction {
+        val rows = dao.formsAt(slot.category.code, slot.person.code)
+        val target = rows.find { it.verbId == slot.verbId } ?: return@withTransaction emptyList()
+        val ids = VerbLikeness.nearest(target.toLikeness(), (rows - target).map { it.toLikeness() }, limit).map { it.formId }
+        val forms = ids.chunked(MAX_VARIABLES).flatMap { dao.formsById(it) }.associateBy { it.form.id }
+        ids.map { forms.getValue(it).toDomain() }
+    }
+
+    private fun VerbFormRow.toLikeness() = VerbLikeness(id, lemma, rank)
 
     override suspend fun practiceChoices(): PracticeChoices = database.withTransaction {
         val ranks = dao.ranks()

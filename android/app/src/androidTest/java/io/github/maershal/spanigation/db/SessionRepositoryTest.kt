@@ -243,6 +243,30 @@ class SessionRepositoryTest {
         assertEquals(before, db.dump())
     }
 
+    /** A card that could not be asked as chosen is remembered as it was really asked. The rest of the round is not touched. */
+    @Test
+    fun revealingRemembersHowTheCardWasShown() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(SessionRequest(ItemKind.FORM, answerMethod = AnswerMethod.AUDIO_ONLY))
+        val question = checkNotNull(session.current)
+        assertFalse("Never shown like this", sessions.reveal(question.key, AnswerMethod.MULTIPLE_CHOICE))
+        assertTrue(sessions.reveal(question.key))
+        db.reopen()
+
+        val resumed = checkNotNull(sessions.resume(ItemKind.FORM))
+        assertEquals(AnswerMethod.AUDIO_ONLY, resumed.answerMethod)
+        assertEquals(
+            listOf(AnswerMethod.IN_MIND) + List(9) { AnswerMethod.AUDIO_ONLY },
+            resumed.questions.map { it.answerMethod },
+        )
+        reviews.grade(question.key, Answer.SelfAssessed(true))
+        val second = checkNotNull(sessions.resume(ItemKind.FORM)?.current)
+        assertTrue(sessions.reveal(second.key, AnswerMethod.AUDIO_ONLY))
+        assertTrue(reviews.grade(second.key, Answer.SelfAssessed(true)) is GradingResult.Recorded)
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE answerMethod = 'AUDIO_ONLY'"))
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE answerMethod = 'IN_MIND'"))
+    }
+
     @Test
     fun bookBeforeTheAnswerIsHelpAndAfterwardsIsNot() = runBlocking {
         db.loadStarterDeck()

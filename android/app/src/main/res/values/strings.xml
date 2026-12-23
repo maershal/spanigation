@@ -104,6 +104,18 @@
     <string name="practice_graded">Oceniono: %1$d</string>
     <string name="practice_in_mind">W myślach</string>
     <string name="practice_typed">Wpisuję</string>
+    <string name="practice_choose">Wybieram</string>
+    <string name="practice_audio">Ze słuchu</string>
+    <string name="practice_change_method">Zmień sposób odpowiadania</string>
+    <string name="practice_audio_prompt">Posłuchaj bezokolicznika</string>
+    <string name="practice_audio_searching">Szukam głosu hiszpańskiego…</string>
+    <string name="practice_show_infinitive">Pokaż tekst bezokolicznika</string>
+    <string name="fallback_no_voice">Brak głosu hiszpańskiego (es-ES), który działa bez internetu. Przeczytaj bezokolicznik i odpowiedz w myślach.</string>
+    <string name="fallback_install_voice">Jak zainstalować głos</string>
+    <string name="fallback_no_options">W bibliotece jest za mało podobnych form, żeby ułożyć opcje. Odpowiedz w myślach.</string>
+    <string name="option_right">poprawna odpowiedź</string>
+    <string name="option_picked_right">Twój wybór, poprawny</string>
+    <string name="option_picked_wrong">Twój wybór, błędny</string>
     <string name="practice_reveal">Stuknij, aby pokazać odpowiedź</string>
     <string name="practice_reveal_hint">Najpierw odpowiedz w myślach lub na głos.</string>
     <string name="practice_judge">Czy Twoja odpowiedź była poprawna?</string>
@@ -162,6 +174,7 @@
     <string name="options_round_size">Długość rundy</string>
     <string name="options_round_size_later">Zmiana dotyczy następnej rundy.</string>
     <string name="listen">Posłuchaj</string>
+    <string name="listen_again">Posłuchaj ponownie</string>
     <string name="listen_to">Posłuchaj: %1$s</string>
 
     <string name="book_back_top">← Wróć do karty</string>
@@ -227,7 +240,9 @@
     <string name="summary_score">Samodzielnie poprawne: %1$d z %2$d</string>
     <string name="summary_no_answers">Jeszcze bez odpowiedzi</string>
     <string name="summary_self_assessed">Samoocena</string>
+    <string name="summary_audio">Ze słuchu (samoocena)</string>
     <string name="summary_typed">Odpowiedzi wpisane</string>
+    <string name="summary_choice">Wybór z opcji</string>
     <string name="summary_quiz">Quizy</string>
     <string name="summary_ratio">%1$d z %2$d</string>
     <string name="summary_helped">Z pomocą</string>

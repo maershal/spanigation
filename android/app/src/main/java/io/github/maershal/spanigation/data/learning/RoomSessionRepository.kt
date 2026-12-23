@@ -120,11 +120,13 @@ class RoomSessionRepository(
         true
     }
 
-    override suspend fun reveal(question: OccurrenceKey): Boolean = database.withTransaction {
+    override suspend fun reveal(question: OccurrenceKey, shownAs: AnswerMethod): Boolean = database.withTransaction {
         val row = currentOf(question)
-        if (row?.phase != OccurrencePhase.QUESTION || row.answerMethod != AnswerMethod.IN_MIND) {
+        if (row?.phase != OccurrencePhase.QUESTION || row.answerMethod == AnswerMethod.TYPED) return@withTransaction false
+        if (shownAs != AnswerMethod.IN_MIND && (shownAs != row.answerMethod || !shownAs.isSelfAssessed)) {
             return@withTransaction false
         }
+        if (shownAs != row.answerMethod) dao.setQuestionMethod(question.sessionId, question.position, shownAs)
         dao.setPhase(question.sessionId, question.position, OccurrencePhase.REVEALED)
         true
     }

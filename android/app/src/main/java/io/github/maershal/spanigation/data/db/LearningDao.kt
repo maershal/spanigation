@@ -34,6 +34,9 @@ interface LearningDao {
     )
     suspend fun setQuestionMethods(sessionId: String, from: Int, method: AnswerMethod)
 
+    @Query("UPDATE session_occurrences SET answerMethod = :method WHERE sessionId = :sessionId AND position = :position")
+    suspend fun setQuestionMethod(sessionId: String, position: Int, method: AnswerMethod)
+
     @Query("SELECT * FROM session_occurrences WHERE sessionId = :sessionId ORDER BY position")
     suspend fun occurrences(sessionId: String): List<OccurrenceEntity>
 

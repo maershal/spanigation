@@ -8,6 +8,7 @@ import io.github.maershal.spanigation.data.library.RoomChangeHistory
 import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.domain.content.BuildBlock
+import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.IssueCode
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.PackReferences
@@ -471,6 +472,22 @@ class LibraryRepositoryTest {
 
         db.execute("UPDATE verbs SET active = 0 WHERE id = 'mantener'")
         assertEquals(SIMILAR_TO_TENGO - "mantengo", yo("tener").similar)
+    }
+
+    @Test
+    fun formsLikeOneAreOtherVerbsInTheSamePlace() = runBlocking {
+        db.import(TestDatabase.sample("czasowniki-25-presente.json"))
+        db.import(TestDatabase.sample("czasowniki-36-105-presente.json"))
+        val slot = FormSlot("hablar", VerbCategory.PRESENT, Person.FIRST_SINGULAR)
+        val forms = db.repository.formsLike(slot, limit = 8)
+        assertEquals(8, forms.map { it.slot.verbId }.toSet().size)
+        assertFalse(forms.any { it.slot.verbId == "hablar" })
+        assertTrue(forms.all { it.slot.category == slot.category && it.slot.person == slot.person })
+        assertTrue("The same ending first", forms.all { it.slot.verbId.removeSuffix("se").endsWith("ar") })
+
+        val nearest = forms.first().slot.verbId
+        db.execute("UPDATE verbs SET active = 0 WHERE id = '$nearest'")
+        assertFalse(db.repository.formsLike(slot, limit = 8).any { it.slot.verbId == nearest })
     }
 
     @Test

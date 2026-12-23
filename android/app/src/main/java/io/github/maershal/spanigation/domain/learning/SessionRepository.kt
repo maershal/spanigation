@@ -24,7 +24,7 @@ data class SessionRequest(
 )
 
 /**
- * QUESTION → REVEALED → DONE in self-assessment, QUESTION → CHECKED → DONE when typing.
+ * QUESTION → REVEALED → DONE in self-assessment, QUESTION → CHECKED → DONE when typing or choosing.
  * SKIPPED questions were never graded because their content had been withdrawn or its key changed.
  */
 enum class OccurrencePhase { QUESTION, REVEALED, CHECKED, DONE, SKIPPED }
@@ -66,14 +66,14 @@ data class Session(
     /**
      * The question whose grade can still be taken back, given the valid [attempts] of this open round. It is the one
      * graded last, as long as nothing has been graded or left unread since: a self-assessed one from the next card or
-     * the summary, a typed one only while its result is on the screen, because later its text is gone.
+     * the summary, any other only while its result is on the screen, because later its text is gone.
      */
     fun undoable(attempts: List<Attempt>): OccurrenceKey? {
         val last = attempts.filterNot { it.isVoided }.maxByOrNull { it.seq }?.occurrence ?: return null
         val question = questions.getOrNull(last.position) ?: return null
         val canReturn = when (question.phase) {
             OccurrencePhase.CHECKED -> position == last.position
-            OccurrencePhase.DONE -> question.answerMethod == AnswerMethod.IN_MIND && position > last.position &&
+            OccurrencePhase.DONE -> question.answerMethod.isSelfAssessed && position > last.position &&
                 questions.subList(last.position + 1, position).all { it.phase == OccurrencePhase.SKIPPED }
             else -> false
         }
@@ -138,8 +138,12 @@ interface SessionRepository {
     /**
      * Uncovers the solution in self-assessment and drops anything typed before. Records no grade.
      * Returns false when the question is not the current unanswered one.
+     *
+     * [shownAs] is how the question was really asked. It is [AnswerMethod.IN_MIND] also when the method of the round
+     * could not be used, e.g. without a voice, and is then stored with this question only, so that its grade is
+     * reported in the right group.
      */
-    suspend fun reveal(question: OccurrenceKey): Boolean
+    suspend fun reveal(question: OccurrenceKey, shownAs: AnswerMethod = AnswerMethod.IN_MIND): Boolean
 
     /**
      * Returns false and changes nothing when the stored draft is as new or newer, or when the question no longer
