@@ -148,6 +148,14 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Zawężenie osób pomija gerundio i participio, bo nie mają osoby. Gdy trafią do biblioteki, ekran ma to powiedzieć.
 - [ ] Obejrzeć ekran poziomo i z TalkBackiem.
 
+## Po rozkładzie form i kolejności listy
+- [ ] Właściciel: obejrzeć na telefonie nowy rozkład form i listę według częstości.
+- [ ] Zgoda na zmianę `docs/01-Wymagania.md`, wiersz 233. Propozycja: „Litery, które odbiegają od wzoru regularnego, są w tabeli bursztynowe i pogrubione: zamienione, dodane w temacie (*tengo*) i nietypowe końcówki”. Dziś mowa tylko o literach z bloku zamiany.
+- [ ] „Podobnie” dla form różniących się tylko końcówką: *leyó*, *oíste*, *ten*, *sal*.
+- [ ] Obejrzeć ekran poziomo i z TalkBackiem.
+- [ ] Dopisać 29 czasowników, które ma ConjuGato, a my nie, np. *detener, poseer, adquirir*.
+- [ ] Wbudować zatwierdzone paczki w aplikację, żeby po ponownej instalacji lista była od razu. Oceny i terminy ochroni dopiero kopia prywatna (etap 12).
+
 ## Przed quizami (etap 09)
 - [ ] Pole luki ma użyć `fitsAnswer` i `keepWithinLimit` (decyzja 79), bez własnego limitu.
 - [ ] Zdanie nie mówi, którego zaimka dotyczy, np. *ellos* czy *ustedes*. Filtr samego *ustedes* pomija więc zdania w 3. osobie. Ustalić, jak to oznaczać.

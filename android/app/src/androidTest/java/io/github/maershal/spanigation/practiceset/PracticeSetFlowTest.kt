@@ -32,6 +32,7 @@ import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.PracticeChoices
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
@@ -68,6 +69,7 @@ class PracticeSetFlowTest {
             if (failWrites) throw IOException("test")
             settings.update { it.copy(practiceSet = set) }
         }
+        override suspend fun setVerbOrder(order: VerbOrder) = Unit
     }
 
     private val settings = MemorySettings()

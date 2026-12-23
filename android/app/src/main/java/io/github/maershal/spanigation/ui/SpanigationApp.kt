@@ -102,7 +102,9 @@ fun SpanigationApp(container: AppContainer) {
                 )
             }
             composable(Section.LIBRARY.route) {
-                val viewModel = viewModel { LibraryViewModel(container.library, container.starterDeck, createSavedStateHandle()) }
+                val viewModel = viewModel {
+                    LibraryViewModel(container.library, container.settings, container.starterDeck, createSavedStateHandle())
+                }
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 // Plain "back" would forget the query and the place in the list.
                 BackHandler { openSection(Section.TODAY) }

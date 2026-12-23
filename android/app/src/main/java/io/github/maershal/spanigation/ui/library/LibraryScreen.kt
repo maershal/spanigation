@@ -1,8 +1,10 @@
 package io.github.maershal.spanigation.ui.library
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,8 +18,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -44,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -53,6 +58,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -60,6 +66,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
@@ -70,7 +77,9 @@ import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.MatchedForm
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.VerbMatch
+import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
@@ -86,7 +95,7 @@ private const val ROWS_AHEAD = 15
 /** The place of the search field or the tabs in a list, below the title. */
 private const val CONTROLS_INDEX = 1
 
-/** "Biblioteka": all verbs from A to Z. After a return from a verb the focus is on its row again. */
+/** "Biblioteka": all verbs, from A to Z or by frequency. After a return from a verb the focus is on its row again. */
 @Composable
 fun LibraryScreen(
     state: LibraryState,
@@ -102,8 +111,8 @@ fun LibraryScreen(
     // A restored position would be lost in a list that has no rows yet, so it is taken up only with the results.
     val listState = if (results == VerbResults.Loading) remember { LazyListState() } else rememberLazyListState()
     if (results is VerbResults.Ready) {
-        ReturnToTopOnChange(results.query, listState)
-        LaunchedEffect(listState, results.query, results.matches.size, results.total) {
+        ReturnToTopOnChange("${results.order}:${results.query}", listState)
+        LaunchedEffect(listState, results.query, results.order, results.matches.size, results.total) {
             snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0 }
                 .first { it >= results.matches.size - ROWS_AHEAD }
             actions.loadMore()
@@ -127,11 +136,19 @@ fun LibraryScreen(
                     VerbResults.Loading -> item { LoadingRow() }
                     VerbResults.Failed -> item { FailedRow(actions::retry) }
                     is VerbResults.Ready -> {
-                        item { CountRow(results.total, state.isSearching) }
+                        item { CountRow(results.total, state.isSearching, showsOrder = !results.hasRanks) }
+                        if (results.hasRanks) item { OrderChoice(state.order, actions::sortBy) }
                         if (results.total == 0) item { EmptyRow(results.query, state.deck) }
-                        items(results.matches, key = { it.verb.id }) { match ->
+                        val byFrequency = results.hasRanks && results.order == VerbOrder.FREQUENCY
+                        itemsIndexed(results.matches, key = { _, match -> match.verb.id }) { index, match ->
+                            if (byFrequency && results.query.isBlank()) {
+                                val previous = results.matches.getOrNull(index - 1)
+                                val part = rankPart(match.verb.rank)
+                                if (previous == null || rankPart(previous.verb.rank) != part) RankHeading(part)
+                            }
                             VerbRow(
                                 match = match,
+                                showsRank = byFrequency,
                                 query = results.query,
                                 takesFocus = match.verb.id == returningFrom,
                                 onFocused = {
@@ -217,7 +234,7 @@ private fun SearchField(field: TextFieldState) {
 }
 
 @Composable
-private fun CountRow(total: Int, isSearching: Boolean) {
+private fun CountRow(total: Int, isSearching: Boolean, showsOrder: Boolean) {
     // Most searches end before anyone could read this, so only a slow one is mentioned.
     var isSlow by remember { mutableStateOf(false) }
     LaunchedEffect(isSearching) {
@@ -236,17 +253,91 @@ private fun CountRow(total: Int, isSearching: Boolean) {
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(end = 16.dp).semantics { liveRegion = LiveRegionMode.Polite },
         )
-        Text(
-            text = stringResource(R.string.verbs_order),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (showsOrder) {
+            Text(
+                text = stringResource(R.string.verbs_order),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
+}
+
+/** Two halves of a row, or one below the other when enlarged text would break a word. */
+@Composable
+private fun OrderChoice(selected: VerbOrder, onSelect: (VerbOrder) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val name = stringResource(R.string.verbs_order_name)
+    val labels = VerbOrder.entries.associateWith {
+        stringResource(if (it == VerbOrder.ALPHABET) R.string.verbs_order_alphabet else R.string.verbs_order_frequency)
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        val style = MaterialTheme.typography.labelLarge
+        val isInOneRow = fitInOneRow(labels.values.toList(), style, maxWidth, ORDER_GAP, ORDER_PADDING)
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().selectableGroup().semantics { contentDescription = name },
+            horizontalArrangement = Arrangement.spacedBy(ORDER_GAP),
+            verticalArrangement = Arrangement.spacedBy(ORDER_GAP),
+        ) {
+            for ((order, label) in labels) {
+                val isSelected = order == selected
+                Row(
+                    modifier = Modifier
+                        .then(if (isInOneRow) Modifier.weight(1f) else Modifier.fillMaxWidth())
+                        .clip(MaterialTheme.shapes.small)
+                        .background(if (isSelected) colors.primaryContainer else colors.surface)
+                        .selectable(isSelected, role = Role.RadioButton) { if (!isSelected) onSelect(order) }
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = ORDER_PADDING, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = label,
+                        style = style,
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                        color = if (isSelected) colors.primary else colors.onSurface,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+        }
+    }
+}
+
+private val ORDER_GAP = 8.dp
+private val ORDER_PADDING = 12.dp
+
+/** Places are shown a hundred at a time. Null for verbs without a place. */
+private const val RANKS_IN_PART = 100
+
+private fun rankPart(rank: Int?): Int? = rank?.let { (it - 1) / RANKS_IN_PART }
+
+@Composable
+private fun RankHeading(part: Int?) {
+    val first = (part ?: 0) * RANKS_IN_PART + 1
+    Text(
+        text = if (part == null) {
+            stringResource(R.string.verbs_without_rank)
+        } else {
+            stringResource(R.string.verbs_ranks, first, first + RANKS_IN_PART - 1)
+        },
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp).semantics { heading() },
+    )
 }
 
 /** One stop for a screen reader. The meaning stands on the right, or below the verb when both do not fit in a line. */
 @Composable
-private fun VerbRow(match: VerbMatch, query: String, takesFocus: Boolean, onFocused: () -> Unit, onOpen: () -> Unit) {
+private fun VerbRow(
+    match: VerbMatch,
+    showsRank: Boolean,
+    query: String,
+    takesFocus: Boolean,
+    onFocused: () -> Unit,
+    onOpen: () -> Unit,
+) {
     val focus = remember { FocusRequester() }
     if (takesFocus) {
         LaunchedEffect(Unit) {
@@ -266,6 +357,16 @@ private fun VerbRow(match: VerbMatch, query: String, takesFocus: Boolean, onFocu
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            val rank = match.verb.rank
+            if (showsRank && rank != null) {
+                val place = stringResource(R.string.verbs_rank, rank)
+                Text(
+                    text = rank.toString(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(end = 12.dp).widthIn(min = 28.dp).semantics { contentDescription = place },
+                )
+            }
             Column(Modifier.weight(1f)) {
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(spanish(match.verb.lemma), Modifier.padding(end = 16.dp), fontWeight = FontWeight.Bold)
@@ -351,6 +452,7 @@ private fun Message(text: String) {
 
 private object NoActions : LibraryActions {
     override fun search(query: String) = Unit
+    override fun sortBy(order: VerbOrder) = Unit
     override fun loadMore() = Unit
     override fun retry() = Unit
 }

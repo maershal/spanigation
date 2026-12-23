@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import io.github.maershal.spanigation.data.learning.FilterSnapshot
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
@@ -31,6 +32,7 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
                 theme = ThemeChoice.entries.find { it.name == stored[THEME] } ?: defaults.theme,
                 answerMethod = AnswerMethod.entries.find { it.name == stored[ANSWER_METHOD] } ?: defaults.answerMethod,
                 practiceSet = stored[PRACTICE_SET]?.let(::readSet) ?: defaults.practiceSet,
+                verbOrder = VerbOrder.entries.find { it.name == stored[VERB_ORDER] } ?: defaults.verbOrder,
             )
         }
 
@@ -46,6 +48,10 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         store.edit { it[PRACTICE_SET] = FilterSnapshot.encode(SessionFilter(set)) }
     }
 
+    override suspend fun setVerbOrder(order: VerbOrder) {
+        store.edit { it[VERB_ORDER] = order.name }
+    }
+
     /** Null for a text that cannot be read, e.g. one naming a tense this version does not know. */
     private fun readSet(text: String): FormFilter? = try {
         FilterSnapshot.decode(text).forms
@@ -59,6 +65,7 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         private val THEME = stringPreferencesKey("theme")
         private val ANSWER_METHOD = stringPreferencesKey("answer_method")
         private val PRACTICE_SET = stringPreferencesKey("practice_set")
+        private val VERB_ORDER = stringPreferencesKey("verb_order")
 
         /** Create one store per file; DataStore refuses to open the same file twice. */
         fun createStore(scope: CoroutineScope, file: () -> File): DataStore<Preferences> =

@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.library
 import io.github.maershal.spanigation.domain.content.answerKey
 import io.github.maershal.spanigation.domain.content.meaningKey
 import io.github.maershal.spanigation.domain.content.searchKey
+import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.VerbSearch
 import io.github.maershal.spanigation.domain.library.VerbSearchEntry
 import org.junit.Assert.assertEquals
@@ -64,6 +65,14 @@ class VerbSearchTest {
 
         val same = listOf(entry("ir", "x", id = "ir-b"), entry("ir", "x", id = "ir-a"))
         assertEquals(listOf("ir-a", "ir-b"), VerbSearch.find(same, "ir"))
+    }
+
+    @Test
+    fun frequencyPutsVerbsWithoutAPlaceLast() {
+        val ranks = mapOf("ser" to 1, "tener" to 3, "abrir" to 90, "zurcir" to null, "coser" to null)
+        val entries = ranks.map { (lemma, rank) -> entry(lemma, "x").copy(rank = rank) }
+        assertEquals(listOf("ser", "tener", "abrir", "coser", "zurcir"), VerbSearch.find(entries, "", VerbOrder.FREQUENCY))
+        assertEquals(listOf("abrir", "coser", "ser", "tener", "zurcir"), VerbSearch.find(entries, ""))
     }
 
     @Test
