@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.library
 
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.PracticeChoices
@@ -41,6 +42,35 @@ class PracticeSetTest {
         assertEquals(draft, PracticeSetDraft.of(filter, choices))
         assertFalse(draft.isUnrestricted)
         assertEquals(everything, draft.cleared())
+    }
+
+    @Test
+    fun restrictionsThatTheScreenDoesNotShowAreKept() {
+        val hidden = FormFilter(
+            persons = setOf(Person.THIRD_SINGULAR, Person.NONE),
+            pronouns = setOf("usted"),
+            regularities = setOf(Regularity.IRREGULAR, null),
+            pronominal = FormFilter.NON_PRONOMINAL_OR_UNKNOWN,
+        )
+        val stored = listOf(
+            hidden,
+            hidden.copy(persons = emptySet()),
+            hidden.copy(persons = Person.entries.toSet()),
+            FormFilter(persons = setOf(Person.NONE)),
+            FormFilter(pronouns = setOf("vosotras")),
+            FormFilter(regularities = setOf(null)),
+            FormFilter(pronominal = setOf(true)),
+        )
+        for (filter in stored) {
+            val draft = PracticeSetDraft.of(filter, choices)
+            assertEquals(filter, draft.toFilter())
+            assertFalse("$filter", draft.isUnrestricted)
+            assertEquals(everything, draft.cleared())
+        }
+        val changed = PracticeSetDraft.of(hidden, choices).withPersons(listOf(Person.FIRST_SINGULAR), isSelected = true).copy(maxRank = 50)
+        val expected = hidden.copy(persons = hidden.persons + Person.FIRST_SINGULAR, maxRank = 50)
+        assertEquals("Other choices do not touch them", expected, changed.toFilter())
+        assertFalse("Person.NONE is never shown as a choice", Person.NONE in changed.persons)
     }
 
     @Test

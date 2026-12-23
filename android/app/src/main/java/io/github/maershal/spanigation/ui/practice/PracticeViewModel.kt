@@ -5,6 +5,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.text.TextRange
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.looksTheSame
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.AnswerCheck
@@ -28,6 +29,7 @@ import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionQuestion
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
+import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.library.FormTitle
@@ -97,6 +99,14 @@ class PracticeViewModel(
 
     private data class Hinted(val question: OccurrenceKey, val withOpening: Boolean)
 
+    /** Kept until the library changes, so that unfolding a person does not read the whole page again. */
+    private var loadedBook: LoadedBook? = null
+
+    /** Null while changes of the library are not followed; nothing may be kept then. */
+    private var libraryVersion: Int? = null
+
+    private class LoadedBook(val verbId: String, val page: BookPage, val hasOtherTenses: Boolean)
+
     /** Kept while the same question is open, so switching to self-assessment and back loses nothing. */
     private class Editor(val question: OccurrenceKey, draft: Draft) {
         val field = TextFieldState(draft.text, TextRange(draft.cursor.coerceIn(0, draft.text.length)))
@@ -109,6 +119,15 @@ class PracticeViewModel(
         // Read before the first card, which must not show for a moment what the options hide.
         execute { useOptions(settings.settings.first()) }
         viewModelScope.launch { settings.settings.collect(::useOptions) }
+        viewModelScope.launch {
+            // A library that cannot be read is reported by the commands.
+            library.changes.catch { }.collect {
+                libraryVersion = (libraryVersion ?: 0) + 1
+                loadedBook = null
+            }
+            libraryVersion = null
+            loadedBook = null
+        }
         viewModelScope.launch {
             speaker.isAvailable.collect { available -> mutableState.update { it.copy(canListen = available) } }
         }
@@ -334,9 +353,8 @@ class PracticeViewModel(
         val question = session.current ?: return finished(session, attempts, titles, undoable)
         val title = titles.getValue(question.item.id)
         if (question.openBookForms != null) {
-            val page = library.bookPage(title.verb.id, title.slot.category)
-            val tenses = library.verbEntry(title.verb.id)?.tensesWithForms.orEmpty()
-            return PracticeStep.Book(question.key, page, question.item.id, question.openBookForms, tenses.size > 1)
+            val book = readBook(title.verb.id, title.slot.category)
+            return PracticeStep.Book(question.key, book.page, question.item.id, question.openBookForms, book.hasOtherTenses)
         }
         return PracticeStep.Card(
             key = question.key,
@@ -363,9 +381,20 @@ class PracticeViewModel(
         val asked = hinted?.takeIf { it.question == question.key && question.phase != OccurrencePhase.CHECKED } ?: return null
         val answer = question.answers.first()
         // From the page of the book, which leaves out explanations that do not lead to the answer.
-        val row = library.bookPage(title.verb.id, title.slot.category).rows.find { it.slot == title.slot }
+        val row = readBook(title.verb.id, title.slot.category).page.rows.find { it.slot == title.slot }
         val change = (row as? BookRow.Form)?.answers?.find { it.answer == answer }?.change
         return FormHint.of(title.verb.lemma, answer, change, asked.withOpening)
+    }
+
+    private suspend fun readBook(verbId: String, tense: VerbCategory): LoadedBook {
+        loadedBook?.takeIf { it.verbId == verbId && it.page.category == tense }?.let { return it }
+        val version = libraryVersion
+        val page = library.bookPage(verbId, tense)
+        val tenses = library.verbEntry(verbId)?.tensesWithForms.orEmpty()
+        return LoadedBook(verbId, page, hasOtherTenses = tenses.size > 1).also {
+            // Something may have changed while it was being read.
+            if (version != null && version == libraryVersion) loadedBook = it
+        }
     }
 
     private suspend fun stage(question: SessionQuestion, attempts: List<Attempt>, title: FormTitle): CardStage =

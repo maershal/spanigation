@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.domain.library
 import io.github.maershal.spanigation.domain.content.CategoryGroup
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
 
 /** What the library offers for a practice set. Withdrawn content does not count. */
@@ -24,7 +25,8 @@ data class PoolSize(val cards: Int, val verbs: Int) {
 
 /**
  * A set being chosen. Unlike in [FormFilter], every selected tense and person is listed, so nothing selected is
- * different from everything selected.
+ * different from everything selected. Restrictions that the screen does not show yet are only carried over, so that
+ * applying a set never drops them; [cleared] does.
  */
 data class PracticeSetDraft(
     val choices: PracticeChoices,
@@ -32,6 +34,11 @@ data class PracticeSetDraft(
     val persons: Set<Person>,
     val maxRank: Int?,
     val includeUnranked: Boolean,
+    val pronouns: Set<String> = emptySet(),
+    val regularities: Set<Regularity?> = emptySet(),
+    val pronominal: Set<Boolean?> = emptySet(),
+    /** The stored set names [Person.NONE], which is never a part of [persons]. */
+    val includeNoPerson: Boolean = false,
 ) {
     /** Also tenses of the stored set that have left the library, so that they can be switched off. */
     val offeredCategories: List<VerbCategory> = (choices.categories + categories).distinct().sorted()
@@ -56,14 +63,19 @@ data class PracticeSetDraft(
     fun cleared() = of(FormFilter(), choices)
 
     /**
-     * Null when no tense or no person is selected. Everything selected gives no restriction, so that a tense imported
+     * Null when no tense or nobody at all is selected. Everything selected gives no restriction, so that a tense imported
      * later joins the set by itself.
      */
     fun toFilter(): FormFilter? {
-        if (categories.isEmpty() && choices.categories.isNotEmpty() || persons.isEmpty()) return null
+        val allPersons = if (includeNoPerson) persons + Person.NONE else persons
+        if (categories.isEmpty() && choices.categories.isNotEmpty() || allPersons.isEmpty()) return null
         return FormFilter(
             categories = if (categories.containsAll(choices.categories)) emptySet() else categories,
-            persons = if (persons.containsAll(ALL_PERSONS)) emptySet() else persons,
+            // With Person.NONE the list stays explicit, because it matters together with pronouns.
+            persons = if (!includeNoPerson && persons.containsAll(ALL_PERSONS)) emptySet() else allPersons,
+            pronouns = pronouns,
+            regularities = regularities,
+            pronominal = pronominal,
             maxRank = maxRank,
             includeUnranked = maxRank != null && includeUnranked,
         )
@@ -79,6 +91,10 @@ data class PracticeSetDraft(
             persons = filter.persons.ifEmpty { ALL_PERSONS.toSet() } - Person.NONE,
             maxRank = filter.maxRank,
             includeUnranked = filter.includeUnranked,
+            pronouns = filter.pronouns,
+            regularities = filter.regularities,
+            pronominal = filter.pronominal,
+            includeNoPerson = Person.NONE in filter.persons,
         )
     }
 }

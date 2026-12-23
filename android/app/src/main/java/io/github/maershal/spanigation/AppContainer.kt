@@ -22,6 +22,7 @@ import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
+import io.github.maershal.spanigation.domain.library.BundledPacks
 import io.github.maershal.spanigation.domain.library.ChangeHistory
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.PackFiles
@@ -36,7 +37,6 @@ import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -88,8 +88,8 @@ class AppContainer(context: Context) {
     )
     val starterDeck: StateFlow<StarterDeckState> = starterDeckState
 
-    /** The text of a newer approved deck, or null. Only the importer may store it, after a preview. */
-    val starterDeckUpdate: Flow<String?> = starterDeckLoader.update
+    /** Approved packs of the app that the library lacks. Only the importer may store them, after a preview. */
+    val bundledPacks: BundledPacks = starterDeckLoader
 
     /** Call it whenever the app returns to the front. */
     fun onResume() {
@@ -101,7 +101,7 @@ class AppContainer(context: Context) {
         mainScope.launch { settings.settings.map { it.speechRate }.distinctUntilChanged().collect(speaker::setRate) }
         storageScope.launch {
             starterDeckState.value = starterDeckLoader.load()
-            starterDeckLoader.lookForUpdate()
+            starterDeckLoader.lookForUpdates()
         }
     }
 }

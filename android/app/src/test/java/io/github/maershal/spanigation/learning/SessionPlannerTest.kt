@@ -13,6 +13,7 @@ import io.github.maershal.spanigation.domain.learning.PlannedQuestion
 import io.github.maershal.spanigation.domain.learning.ReviewState
 import io.github.maershal.spanigation.domain.learning.SessionPlanner
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.isMixed
 import java.time.LocalDate
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
@@ -316,6 +317,102 @@ class SessionPlannerTest {
         assertEquals(0, plan.samePersonPairs())
         // The impersonal bucket counts as the seventh one.
         assertEquals(listOf(2, 2, 2, 1, 1, 1, 1), plan.groupingBy { it.slot.person }.eachCount().values.sortedDescending())
+    }
+
+    // Whether the next round will be mixed
+
+    /** Every seed must agree, except when an impersonal form ties with another person: then one mixed plan is enough. */
+    private fun assertForecast(
+        name: String,
+        pool: List<PlanCandidate>,
+        seeds: Long = 40,
+        kind: ItemKind = ItemKind.FORM,
+        size: Int = SessionPlanner.MAX_QUESTIONS,
+    ): Boolean {
+        val plans = (0L until seeds).map { seed -> isMixed(plan(pool, seed, kind = kind, size = size).map { it.slot }) }
+        val forecast = SessionPlanner.willNextRoundBeMixed(pool, today, size)
+        assertEquals("$name: ${pool.map { "${it.item.id} ${it.state?.step}" }}", plans.any { it }, forecast)
+        if (pool.none { it.slot.person == Person.NONE }) assertEquals("$name depends on the seed", 1, plans.distinct().size)
+        return forecast
+    }
+
+    private fun due(verb: String, person: Person, category: VerbCategory = PRETERITE) =
+        card(FormSlot(verb, category, person), state(1, "2026-12-01", 1))
+
+    @Test
+    fun forecastOfSmallAndUniformPools() {
+        val yo = Person.FIRST_SINGULAR
+        val tu = Person.SECOND_SINGULAR
+        val gerunds = List(12) { card(FormSlot("verb$it", VerbCategory.GERUND, Person.NONE)) }
+        assertEquals(false, assertForecast("nothing", emptyList()))
+        assertEquals(false, assertForecast("one card", listOf(card("ir", yo))))
+        assertEquals(true, assertForecast("two cards", listOf(card("ir", yo), card("ser", tu))))
+        assertEquals(false, assertForecast("one person", List(12) { card("verb$it", yo) }))
+        assertEquals(false, assertForecast("one verb", persons.map { card("ir", it) }))
+        assertEquals(false, assertForecast("no person", gerunds))
+        assertEquals(false, assertForecast("one person and none", gerunds + card("verb0", yo)))
+        assertEquals(false, assertForecast("scheduled", starter.map { it.copy(state = state(1, "2026-12-21", 1)) }))
+        assertEquals(true, assertForecast("whole deck", starter))
+        for (size in listOf(10, 11)) {
+            val waiting = List(size) { due("verb$it", yo) }
+            assertEquals("No place left", false, assertForecast("$size due", waiting + starter))
+        }
+    }
+
+    @Test
+    fun forecastForTheLastFreePlace() {
+        val yo = Person.FIRST_SINGULAR
+        val tu = Person.SECOND_SINGULAR
+        val oneVerb = VerbCategory.entries.filter { yo in it.persons }.take(9).map { due("ir", yo, it) }
+        assertEquals(9, oneVerb.size)
+        assertEquals("One card brings both", true, assertForecast("both", oneVerb + card("ser", tu)))
+        assertEquals(false, assertForecast("person only", oneVerb + card("ir", tu)))
+        assertEquals(false, assertForecast("verb only", oneVerb + card("ser", yo)))
+        assertEquals("Another verb goes first", false, assertForecast("one or the other", oneVerb + card("ser", yo) + card("ir", tu)))
+        val impersonal = List(9) { due("verb$it", Person.NONE, VerbCategory.GERUND) }
+        assertEquals("One place for two persons", false, assertForecast("impersonal", impersonal + card("ir", yo) + card("ser", tu)))
+    }
+
+    @Test
+    fun forecastAgreesWithPlansOfRandomPools() {
+        val random = Random(20261223)
+        val categories = listOf(PRETERITE, VerbCategory.PRESENT, VerbCategory.GERUND, VerbCategory.PARTICIPLE)
+        val answers = List(3000) { round ->
+            val verbs = List(1 + random.nextInt(12)) { "verb$it" }
+            val people = persons.shuffled(random).take(1 + random.nextInt(3)) + Person.NONE
+            val waits = random.nextInt(10)
+            val pool = verbs.flatMap { verb -> categories.flatMap { tense -> tense.persons.filter { it in people }.map { FormSlot(verb, tense, it) } } }
+                .shuffled(random).take(random.nextInt(16))
+                .map { card(it, if (random.nextInt(10) < waits) state(random.nextInt(2), "2026-12-01", 1) else null) }
+            assertForecast(
+                "pool $round",
+                if (round % 2 == 0) pool else pool.filter { it.slot.person != Person.NONE },
+                size = if (round % 3 == 0) 5 else 10,
+            )
+        }
+        assertTrue("Both answers are common", answers.count { it } in 500..2500)
+    }
+
+    @Test
+    fun forecastAgreesWithPlansOfLargePools() {
+        val random = Random(7)
+        repeat(60) { round ->
+            val people = persons.shuffled(random).take(1 + round % 3)
+            val pool = List(100) { "verb$it" }.flatMap { verb ->
+                listOf(PRETERITE, VerbCategory.PRESENT, VerbCategory.IMPERFECT, VerbCategory.PERFECT, VerbCategory.FUTURE)
+                    .flatMap { tense -> people.map { card(FormSlot(verb, tense, it)) } }
+            }
+            assertTrue(pool.size >= 500)
+            val waiting = pool.shuffled(random).take(random.nextInt(12)).map { it.item }.toSet()
+            assertForecast("pool $round", pool.map { if (it.item in waiting) it.copy(state = state(0, "2026-12-20", 1)) else it }, seeds = 3)
+        }
+    }
+
+    @Test
+    fun forecastIsNotChangedBySubstituteSentences() {
+        val other = sentence("c").copy(slot = FormSlot("ir", VerbCategory.PRESENT, Person.FIRST_SINGULAR))
+        assertEquals(false, assertForecast("substitute", listOf(failedA, sentence("b")), kind = ItemKind.EXERCISE))
+        assertEquals(true, assertForecast("another target", listOf(failedA, sentence("b"), other), kind = ItemKind.EXERCISE))
     }
 
     // Another sentence after a mistake

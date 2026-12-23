@@ -9,7 +9,10 @@ import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
+import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.ExplainedAnswer
+import io.github.maershal.spanigation.domain.library.FormChange
+import io.github.maershal.spanigation.domain.library.OtherBuild
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -60,6 +63,31 @@ class BookPageTest {
         assertEquals(listOf(BuildBlock.Replace("hac", "hic"), BuildBlock.Remove("er"), BuildBlock.Add("iste")), blocks("hacer", "hiciste"))
         assertEquals(listOf(BuildBlock.Keep("habl"), BuildBlock.Remove("ar"), BuildBlock.Add("é")), blocks("hablar", "hablé"))
         assertEquals(listOf(BuildBlock.Keep("com"), BuildBlock.Remove("er"), BuildBlock.Add("ieron")), blocks("comer", "comieron"))
+    }
+
+    /** The rule written out for every pair of forms, as it was before the similar forms were grouped once per page. */
+    @Test
+    fun similarFormsAreTheSameAsComparedOneByOne() {
+        val pack = valid(Packs.future)
+        val slots = pack.forms.associate { it.id to it.slot }
+        val all = pack.builds.map { OtherBuild(slots.getValue(it.formId), it) }
+        val changes = all.associateWith { FormChange.of(it.slot, it.build) }
+        val byForm = all.groupBy { it.slot.formId }
+        var found = 0
+        for (verb in pack.verbs.take(60)) {
+            val page = BookPage.of(verb, VerbCategory.FUTURE, pack.forms.filter { it.slot.verbId == verb.id }, emptyList(), pack.builds, null, all)
+            for (row in page.rows.filterIsInstance<BookRow.Form>()) for (answer in row.answers) {
+                val own = byForm[row.slot.formId].orEmpty().find { it.build === answer.build }?.let(changes::getValue)
+                val expected = if (own == null || own.kind == ChangeKind.REGULAR) emptyList() else all.filter {
+                    val change = changes.getValue(it)
+                    it.slot.person == row.slot.person && it.slot.category == row.slot.category && it.slot.verbId != verb.id &&
+                        change.kind == own.kind && change.pattern == own.pattern
+                }.map { it.build.answer }.distinct() - answer.answer
+                assertEquals(answer.answer, expected, answer.similar)
+                found += expected.size
+            }
+        }
+        assertTrue("Some forms are similar", found > 0)
     }
 
     @Test

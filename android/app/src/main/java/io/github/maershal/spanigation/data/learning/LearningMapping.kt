@@ -18,6 +18,7 @@ import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.ReviewEvent
 import io.github.maershal.spanigation.domain.learning.ReviewState
 import io.github.maershal.spanigation.domain.learning.Session
+import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionQuestion
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.Instant
@@ -76,7 +77,8 @@ internal fun OccurrenceEntity.unfoldedForms(): Set<String>? = openBookForms?.let
 internal fun SessionEntity.toDomain(questions: List<OccurrenceEntity>, position: Int) = Session(
     id = id,
     kind = if (kind == SessionKind.QUIZ) ItemKind.EXERCISE else ItemKind.FORM,
-    filter = FilterSnapshot.decode(filters),
+    // The questions are frozen, so a round stays usable without its filter. Only "Repeat mistakes" then takes them all.
+    filter = FilterSnapshot.decodeOrNull(filters) ?: SessionFilter(),
     correctionsOnly = correctionsOnly,
     seed = seed,
     plannerVersion = plannerVersion,

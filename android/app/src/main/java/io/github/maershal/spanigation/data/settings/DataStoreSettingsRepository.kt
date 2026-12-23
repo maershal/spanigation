@@ -35,7 +35,7 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
             Settings(
                 theme = ThemeChoice.entries.find { it.name == stored[THEME] } ?: defaults.theme,
                 answerMethod = AnswerMethod.entries.find { it.name == stored[ANSWER_METHOD] } ?: defaults.answerMethod,
-                practiceSet = stored[PRACTICE_SET]?.let(::readSet) ?: defaults.practiceSet,
+                practiceSet = stored[PRACTICE_SET]?.let(FilterSnapshot::decodeOrNull)?.forms ?: defaults.practiceSet,
                 verbOrder = VerbOrder.entries.find { it.name == stored[VERB_ORDER] } ?: defaults.verbOrder,
                 hideTranslation = stored[HIDE_TRANSLATION] ?: defaults.hideTranslation,
                 accentPolicy = AccentPolicy.entries.find { it.name == stored[ACCENT_POLICY] } ?: defaults.accentPolicy,
@@ -81,15 +81,6 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         store.edit { it[ROUND_SIZE] = size }
     }
 
-    /** Null for a text that cannot be read, e.g. one naming a tense this version does not know. */
-    private fun readSet(text: String): FormFilter? = try {
-        FilterSnapshot.decode(text).forms
-    } catch (_: IllegalArgumentException) {
-        null
-    } catch (_: IllegalStateException) {
-        null
-    }
-
     companion object {
         private val THEME = stringPreferencesKey("theme")
         private val ANSWER_METHOD = stringPreferencesKey("answer_method")
@@ -104,7 +95,7 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         /** Create one store per file; DataStore refuses to open the same file twice. */
         fun createStore(scope: CoroutineScope, file: () -> File): DataStore<Preferences> =
             PreferenceDataStoreFactory.create(
-                // Losing two preferences is better than refusing to start.
+                // Losing four preferences is better than refusing to start.
                 corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
                 scope = scope,
                 produceFile = file,

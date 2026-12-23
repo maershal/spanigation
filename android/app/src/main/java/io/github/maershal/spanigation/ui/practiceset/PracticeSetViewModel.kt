@@ -7,11 +7,14 @@ import io.github.maershal.spanigation.domain.library.PoolSize
 import io.github.maershal.spanigation.domain.library.PracticeSetDraft
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import java.io.IOException
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -36,6 +39,7 @@ interface PracticeSetActions {
 }
 
 /** Edits a copy of the stored set. Leaving without [apply] changes nothing, and no open round ever changes. */
+@OptIn(FlowPreview::class)
 class PracticeSetViewModel(
     private val library: LibraryRepository,
     private val settings: SettingsRepository,
@@ -49,11 +53,11 @@ class PracticeSetViewModel(
             try {
                 val draft = PracticeSetDraft.of(settings.settings.first().practiceSet, library.practiceChoices())
                 mutableState.update { it.copy(draft = draft) }
-                mutableState.map { it.draft }.filterNotNull().distinctUntilChanged().collectLatest { current ->
-                    val filter = current.toFilter()
-                    val size = if (filter == null) PoolSize(0, 0) else PoolSize.of(library.formCandidates(filter))
-                    mutableState.update { it.copy(size = size) }
-                }
+                mutableState.map { it.draft }.filterNotNull().distinctUntilChanged().debounce(QUICK_TAPS)
+                    .collectLatest { current ->
+                        val size = current.toFilter()?.let { library.countFormPool(it) } ?: PoolSize(0, 0)
+                        mutableState.update { it.copy(size = size) }
+                    }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -79,5 +83,10 @@ class PracticeSetViewModel(
                 isSaving = false
             }
         }
+    }
+
+    private companion object {
+        /** Several choices made one after another are counted once. */
+        val QUICK_TAPS = 100.milliseconds
     }
 }

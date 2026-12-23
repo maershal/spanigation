@@ -77,7 +77,8 @@ fun SpanigationApp(container: AppContainer) {
             composable(HOME_ROUTE) {
                 val viewModel = viewModel {
                     HomeViewModel(
-                        container.appInfo, container.library, container.starterDeck, container.starterDeckUpdate,
+                        container.appInfo, container.library, container.starterDeck,
+                        container.bundledPacks.availableUpdates,
                         container.sessions, container.settings,
                     )
                 }
@@ -149,7 +150,7 @@ fun SpanigationApp(container: AppContainer) {
                 }
             }
             composable(IMPORT_ROUTE) {
-                val viewModel = viewModel { ImportViewModel(container.packFiles, container.packImport, container.starterDeckUpdate) }
+                val viewModel = viewModel { ImportViewModel(container.packFiles, container.packImport, container.bundledPacks) }
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 // Back to the section it was opened from. The name keeps a double tap from closing that one too.
                 ImportScreen(state, viewModel, onBack = { navigation.popBackStack(IMPORT_ROUTE, inclusive = true) })

@@ -12,6 +12,7 @@ import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.LibrarySummary
+import io.github.maershal.spanigation.domain.library.PackRelease
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
@@ -37,8 +38,8 @@ import kotlinx.coroutines.launch
 data class HomeState(
     val appInfo: AppInfo,
     val deck: StarterDeckState = StarterDeckState.Preparing,
-    /** A newer approved deck waits in the importer. */
-    val isDeckUpdateOffered: Boolean = false,
+    /** The importer offers approved packs of the app that the library lacks. */
+    val areUpdatesOffered: Boolean = false,
     val summary: LibrarySummary? = null,
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
     /** The last chosen theme that could not be stored; [theme] is still the stored one. */
@@ -67,7 +68,7 @@ class HomeViewModel(
     appInfo: AppInfo,
     library: LibraryRepository,
     starterDeck: StateFlow<StarterDeckState>,
-    starterDeckUpdate: Flow<String?>,
+    availableUpdates: Flow<List<PackRelease>>,
     private val sessions: SessionRepository,
     private val settings: SettingsRepository,
 ) : ViewModel() {
@@ -76,8 +77,8 @@ class HomeViewModel(
         library.summary.map<LibrarySummary, LibrarySummary?> { it }.catch { emit(null) }
 
     private val deck: Flow<Pair<StarterDeckState, Boolean>> =
-        combine(starterDeck, starterDeckUpdate.onStart { emit(null) }.catch { emit(null) }) { state, update ->
-            state to (update != null)
+        combine(starterDeck, availableUpdates.onStart { emit(emptyList()) }.catch { emit(emptyList()) }) { state, updates ->
+            state to updates.isNotEmpty()
         }
 
     private var shownSet: FormFilter? = null

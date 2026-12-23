@@ -407,6 +407,18 @@ class SessionRepositoryTest {
         assertEquals(filter, sessions.resume(ItemKind.EXERCISE)?.filter)
     }
 
+    /** E.g. written by a newer version. The questions do not depend on it, so the round goes on. */
+    @Test
+    fun unreadableFilterDoesNotBlockTheRound() = runBlocking {
+        db.loadStarterDeck()
+        val session = started(practice.copy(filter = SessionFilter(FormFilter(persons = setOf(Person.SECOND_SINGULAR)))))
+        for (text in listOf("{", "{\"categories\":[\"ind.none\"]}")) {
+            db.execute("UPDATE sessions SET filters = '$text'")
+            assertEquals(session.copy(filter = SessionFilter()), sessions.resume(ItemKind.FORM))
+        }
+        assertEquals(10, gradeAll { true }.size)
+    }
+
     // Switched off in practice
 
     @Test

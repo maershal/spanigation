@@ -7,6 +7,7 @@ import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbForm
+import kotlinx.coroutines.flow.Flow
 
 /**
  * The packs that come with the starter deck in a new installation, in the order they are stored. They were imported
@@ -38,6 +39,19 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("zdania-01", "a0b413e8ba0462c5e680dcabc150400ff909a20e14672aba16cadc1ac8a4b777"),
     PackRelease("zdania-02", "6d12815adf991ac5c77d880be43a9bc97fbdd5c7ed2b11cb736795ed671cbfc0"),
 )
+
+/** Approved packs that come with the app but are not in the library, e.g. because it is older than they are. */
+interface BundledPacks {
+    /**
+     * In the order in which they depend on each other. Empty until the files have been looked through, and for an empty
+     * library. A release is left out while its draft waits for a decision, once the draft was rejected, and as long as
+     * the release is in force. Nothing here changes the library: that takes [PackImport].
+     */
+    val availableUpdates: Flow<List<PackRelease>>
+
+    /** The text of [release] for [PackImport.check]. Throws [java.io.IOException] unless it is that very release. */
+    suspend fun read(release: PackRelease): String
+}
 
 /**
  * Joins packs that repeat each other's verbs, so that every record is stored once. A record that comes back with

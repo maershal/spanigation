@@ -29,6 +29,7 @@ import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.MatchedForm
 import io.github.maershal.spanigation.domain.library.OtherBuild
 import io.github.maershal.spanigation.domain.library.Page
+import io.github.maershal.spanigation.domain.library.PoolSize
 import io.github.maershal.spanigation.domain.library.PracticeChoices
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
@@ -51,7 +52,7 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
 
     override val changes: Flow<Unit> = database.invalidationTracker.createFlow(
         "verbs", "forms", "answers", "not_applicable", "builds", "build_blocks", "notes", "note_examples",
-        "exercises", "exercise_forms",
+        "exercises", "exercise_forms", "practice_exclusions",
     ).map { }
 
     override fun search(query: String, page: Page, order: VerbOrder): Flow<VerbSearchPage> =
@@ -102,15 +103,19 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
 
     override suspend fun note(category: VerbCategory): CategoryNote? = dao.note(category.code)?.toDomain()
 
-    override suspend fun builds(formId: String): List<FormBuild> = database.withTransaction {
-        val blocks = dao.buildBlocks(formId).groupBy { it.answer }
-        dao.builds(formId).map { it.toDomain(blocks[it.answer].orEmpty()) }
+    override suspend fun builds(formId: String): List<FormBuild> = buildsOf(listOf(formId))
+
+    private suspend fun buildsOf(formIds: List<String>): List<FormBuild> = database.withTransaction {
+        formIds.chunked(MAX_VARIABLES).flatMap { ids ->
+            val blocks = dao.buildBlocksForForms(ids).groupBy { it.formId to it.answer }
+            dao.buildsForForms(ids).map { it.toDomain(blocks[it.formId to it.answer].orEmpty()) }
+        }
     }
 
     override suspend fun bookPage(verbId: String, category: VerbCategory): BookPage = database.withTransaction {
         val entry = verbEntry(verbId)
         val forms = entry?.forms.orEmpty().filter { it.slot.category == category }
-        val builds = forms.flatMap { builds(it.id) }
+        val builds = buildsOf(forms.map { it.id })
         BookPage.of(
             verb = entry?.verb ?: dao.verbsEvenWithdrawn(listOf(verbId)).single().toDomain(),
             category = category,
@@ -166,6 +171,23 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
             includeUnranked = filter.includeUnranked,
         ).map { FormCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
             .filter { filter.allowedPronouns(it.slot) != null && exclusions.allows(it.slot) }
+    }
+
+    override suspend fun countFormPool(filter: FormFilter): PoolSize {
+        // Only the registry knows which pronouns a tense uses, so SQL cannot tell what they leave out.
+        if (filter.pronouns.isNotEmpty()) return PoolSize.of(formCandidates(filter))
+        return dao.countFormPool(
+            anyCategory = filter.categories.isEmpty(),
+            categories = filter.categories.map { it.code },
+            anyPerson = filter.persons.isEmpty(),
+            persons = filter.persons.map { it.code },
+            anyRegularity = filter.regularities.isEmpty(),
+            regularities = filter.regularities.map { it?.code.orEmpty() },
+            anyPronominal = filter.pronominal.isEmpty(),
+            pronominal = filter.pronominal.map { if (it == null) -1 else if (it) 1 else 0 },
+            maxRank = filter.maxRank,
+            includeUnranked = filter.includeUnranked,
+        )
     }
 
     override suspend fun exerciseCandidates(

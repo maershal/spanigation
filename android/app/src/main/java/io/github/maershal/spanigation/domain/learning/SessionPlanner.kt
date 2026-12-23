@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.domain.learning
 
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.library.isMixed
 import java.time.LocalDate
 import java.util.Random
 
@@ -80,7 +81,7 @@ object SessionPlanner {
         fun having(status: ReviewStatus) = byStatus[status].orEmpty()
 
         val waiting = having(ReviewStatus.TO_FIX) + if (request.correctionsOnly) emptyList() else having(ReviewStatus.DUE)
-        var chosen = waiting.sortedWith(queueOrder).take(request.maxQuestions).map { Choice(it) }
+        var chosen = firstInQueue(waiting, request.maxQuestions).map { Choice(it) }
         if (request.kind == ItemKind.EXERCISE) chosen = withOtherSentences(chosen, pool, request.today)
         if (!request.correctionsOnly) {
             // A new sentence may already be in the plan as a substitute.
@@ -92,6 +93,49 @@ object SessionPlanner {
             PlannedQuestion(candidate.item, candidate.slot, candidate.revision, pronounFor(candidate, random), substituteFor)
         }
     }
+
+    /**
+     * Whether an ordinary round planned now can hold several verbs and several persons, found without planning it.
+     * [plan] puts the number of verbs first, so another person counts only if it costs no verb. The one case in which
+     * the seed decides is a tie between an impersonal form and another person; the answer is then true.
+     */
+    fun willNextRoundBeMixed(
+        candidates: List<PlanCandidate>,
+        today: LocalDate,
+        maxQuestions: Int = MAX_QUESTIONS,
+    ): Boolean {
+        val byStatus = candidates.groupBy { ReviewSchedule.status(it.state, today) }
+        val waiting = byStatus[ReviewStatus.TO_FIX].orEmpty() + byStatus[ReviewStatus.DUE].orEmpty()
+        val fixed = firstInQueue(waiting, maxQuestions).map { it.slot }
+        // A sentence that stands in for a failed one has the same target, so it changes neither verbs nor persons.
+        val fresh = byStatus[ReviewStatus.NEW].orEmpty().map { it.slot }
+        val free = maxQuestions - fixed.size
+        if (free == 0 || fresh.isEmpty()) return isMixed(fixed)
+
+        val fixedVerbs = fixed.mapTo(mutableSetOf()) { it.verbId }
+        val newVerbs = fresh.mapTo(mutableSetOf()) { it.verbId } - fixedVerbs
+        if (fixedVerbs.size + newVerbs.size < 2) return false
+
+        // Every new verb takes one place first. Only the places left may repeat a verb.
+        val spare = free - newVerbs.size
+        val (ofNewVerbs, ofFixedVerbs) = fresh.filter { it.person != Person.NONE }.partition { it.verbId in newVerbs }
+        val fixedPersons = fixed.persons()
+        val newPersons = ofNewVerbs.persons()
+        val reachable = fixedPersons + newPersons + if (spare > 0) ofFixedVerbs.persons() else emptySet()
+        return when {
+            fixedPersons.size > 1 -> true
+            reachable.size < 2 -> false
+            fixedPersons.size == 1 || spare > 1 -> true
+            // Two persons have to come from two new cards, and at most one of these may repeat a verb.
+            spare == 1 -> newPersons.isNotEmpty()
+            else -> free > 1 && ofNewVerbs.distinctBy { it.verbId }.size > 1
+        }
+    }
+
+    private fun List<FormSlot>.persons(): Set<Person> = mapTo(mutableSetOf()) { it.person } - Person.NONE
+
+    private fun firstInQueue(waiting: List<PlanCandidate>, maxQuestions: Int) =
+        waiting.sortedWith(queueOrder).take(maxQuestions)
 
     private data class Choice(val candidate: PlanCandidate, val substituteFor: String? = null)
 
