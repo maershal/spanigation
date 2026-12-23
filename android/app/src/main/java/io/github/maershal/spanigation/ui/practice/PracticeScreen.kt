@@ -451,7 +451,9 @@ private fun MethodMenu(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(selected.label), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+            // A chosen method that is not offered now is replaced by a card asked in mind.
+            val shown = if (selected in methods) selected else AnswerMethod.IN_MIND
+            Text(stringResource(shown.label), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
             FoldArrow(isOpen)
         }
         DropdownMenu(isOpen, onDismissRequest = { isOpen = false }) {
@@ -464,10 +466,13 @@ private fun MethodMenu(
                         if (!isSelected) onSelect(method)
                     },
                     modifier = Modifier.semantics { this.selected = isSelected },
-                    leadingIcon = if (isSelected) {
-                        { Icon(painterResource(R.drawable.ic_check), contentDescription = null) }
-                    } else {
-                        null
+                    // The empty place keeps all names in one line.
+                    leadingIcon = {
+                        if (isSelected) {
+                            Icon(painterResource(R.drawable.ic_check), contentDescription = null)
+                        } else {
+                            Spacer(Modifier.size(24.dp))
+                        }
                     },
                 )
             }
