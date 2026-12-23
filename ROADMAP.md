@@ -28,7 +28,9 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 6. **Zmień zestaw.** Pierwsza wersja z czasami, osobami i częstością ([decyzje](DECISIONS.md) 137–139) jest w kodzie i czeka na odbiór właściciela. Poziomy, pozostałe filtry i zapisane zestawy zostają na później.
 7. **Rozkład form i kolejność listy.** Działanie ze znaczkiem typu zmiany, podobne formy i lista według częstości ([decyzje](DECISIONS.md) 140–143) są na telefonie właściciela i czekają na jego odbiór. Wszystkie 430 zatwierdzonych czasowników jest wbudowanych w aplikację.
 8. **Wygoda rundy** (P02). Cofanie oceny, podpowiedzi, zasada akcentu, ukryte znaczenie, tempo wymowy i długość rundy ([decyzje](DECISIONS.md) 149–156) są w kodzie i czekają na odbiór właściciela.
-9. **Quizy** (etap 09).
+9. **Wydajność przed P02–P10.** Lżejsze liczenie, pamięć stron książki i propozycje brakujących paczek ([decyzje](DECISIONS.md) 157–161) są w kodzie.
+10. **Nowe sposoby odpowiadania** (P03). Wybór z opcji, karty ze słuchu i skróty klawiaturowe ([decyzje](DECISIONS.md) 162–167) są w kodzie i czekają na odbiór właściciela.
+11. **Quizy** (etap 09).
 
 ## Przygotowanie treści
 

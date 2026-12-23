@@ -78,6 +78,9 @@
 - „Podpowiedź” na karcie: najpierw typ zmiany i grupa czasownika, potem początek odpowiedzi. Dopiero drugi krok liczy się jako pomoc.
 - Opcje ćwiczeń pod ikoną nad kartą: ukryte polskie znaczenie, zasada dla samego akcentu, tempo wymowy, czytanie odpowiedzi od razu i długość rundy od 5 do 30 kart.
 - Baza przechodzi z wersji 3 do 4 bez zmiany zapisanych ocen. Starsza wersja aplikacji nie otworzy już takiej bazy.
+- Starsza instalacja widzi w „Importuj paczkę” zatwierdzone paczki z aplikacji, których jej brakuje. Każda przechodzi przez podgląd, zgodę i możliwość cofnięcia.
+- „Dzisiaj”, „Zmień zestaw”, książka i tabele czasów wykonują mniej pracy przy dużej bibliotece.
+- Runda z nieczytelnym zapisem filtra otwiera się i można ją dokończyć.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

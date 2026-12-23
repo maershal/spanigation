@@ -165,6 +165,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Czasowniki 401–430 zatwierdzone przez właściciela na telefonie i wbudowane w aplikację.
 - [ ] Oceny i terminy nadal giną po odinstalowaniu. Ochroni je dopiero kopia prywatna (etap 12).
 
+## Po usunięciu wąskich gardeł
+- [ ] P05: filtr „bez zwrotnych” ma użyć `FormFilter.NON_PRONOMINAL_OR_UNKNOWN`, nie samego `false` (decyzja 158).
+- [ ] Właściciel: obejrzeć w „Importuj paczkę” kartę „Paczki z aplikacji”. Pokazuje identyfikatory paczek, bo lista wydań nie zawiera ich tytułów.
+- [ ] Zmierzyć na telefonie „Dzisiaj” i „Zmień zestaw” przy 430 czasownikach.
+- [ ] Obejrzeć kartę „Paczki z aplikacji” na 320 dp z tekstem 200% i z TalkBackiem.
+
 ## Przed quizami (etap 09)
 - [ ] Pole luki ma użyć `fitsAnswer` i `keepWithinLimit` (decyzja 79), bez własnego limitu.
 - [ ] Zdanie nie mówi, którego zaimka dotyczy, np. *ellos* czy *ustedes*. Filtr samego *ustedes* pomija więc zdania w 3. osobie. Ustalić, jak to oznaczać.
