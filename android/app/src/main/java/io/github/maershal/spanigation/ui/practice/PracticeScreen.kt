@@ -227,7 +227,7 @@ private fun ColumnScope.Question(
     val hidesMeaning = state.options.hideTranslation
     val showMeaning = { actions.showMeaning(card.key) }
     if (stage == CardStage.AudioOnly) {
-        AudioHeading(card, state, actions, promptModifier = Modifier.focusRequester(questionFocus))
+        AudioHeading(card, state, actions, questionFocus)
     } else {
         VerbHeading(
             verb = card.title.verb,
@@ -565,18 +565,17 @@ private fun AudioHeading(
     card: PracticeStep.Card,
     state: PracticeState,
     actions: PracticeActions,
-    promptModifier: Modifier,
-    modifier: Modifier = Modifier,
+    focus: FocusRequester,
 ) {
     val verb = card.title.verb
     val showsInfinitive = state.infinitiveShown == card.key
     val showsMeaning = state.meaningShown == card.key
-    Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = stringResource(if (state.canListen) R.string.practice_audio_prompt else R.string.practice_audio_searching),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = promptModifier.focusable(),
+            modifier = Modifier.focusRequester(focus).focusable(),
         )
         if (state.canListen) {
             SideButton(
