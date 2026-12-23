@@ -1,0 +1,106 @@
+{
+ "releaseId": "ranking-2026-12-23",
+ "namePl": "Częstość w wybranych źródłach",
+ "inputs": [
+  {
+   "id": "cor92",
+   "citation": "Språkbanken (2017). Oral Copus for Reference of Contemporary Spanish (updated: 2017-11-10). [Data set]. https://doi.org/10.23695/sc0f-v539. Compiled at the Universidad Autónoma de Madrid under Francisco Marcos Marín.",
+   "url": "https://sprakbanken.se/nedladdningar/cor92.xml.bz2",
+   "version": "2017-11-10",
+   "licence": "CC BY 4.0",
+   "fetched": "2026-12-23",
+   "bytes": 2445367,
+   "sha256": "2525ec4a37b4983c4cc35eb7785c807b66723b2838f5267fbe654447a29c70f5",
+   "documents": 443,
+   "wordsAfterCleaning": 1041840,
+   "verbWords": 153034,
+   "repaired": 248,
+   "excluded": 2690,
+   "excludedMostOften": [
+    "eh (eh) 1834",
+    "ay (ay) 37",
+    "huy (huy) 31",
+    "adiós (adiós) 16",
+    "hola (hola) 13",
+    "cago (cagar) 8",
+    "ojo (ojo) 8",
+    "asiste (asir) 7",
+    "pa (pa) 7",
+    "cagas (cagar) 6",
+    "ventidós (ventidar) 6",
+    "mola (molar) 6",
+    "eh (eher) 5",
+    "meando (mear) 5",
+    "pares (par) 4"
+   ]
+  },
+  {
+   "id": "parlamint-es",
+   "citation": "Erjavec, Tomaž; et al., Linguistically annotated multilingual comparable corpora of parliamentary debates ParlaMint.ana 5.0, CLARIN.SI, http://hdl.handle.net/11356/2005. Spanish part: María Calzada Pérez, Monica Albini, María del Mar Bonet Ramos, Rubén de Líbano and others.",
+   "url": "https://hdl.handle.net/11356/2005",
+   "file": "ParlaMint-ES.ana.tgz",
+   "version": "5.0",
+   "licence": "CC BY 4.0",
+   "fetched": "2026-12-23",
+   "bytes": 1049093599,
+   "sha256": "0b8f7dac59b351d7f187d839b1167b04c69b343f643cf5089b72b17bd2baecf0",
+   "documents": 450,
+   "words": 22533601,
+   "verbWords": 2989074,
+   "repaired": 45601,
+   "excluded": 19341,
+   "excludedMostOften": [
+    "eligen (eligir) 134",
+    "decí (decer) 125",
+    "atienda (atiender) 121",
+    "subyace (subyacer) 115",
+    "apueste (apuestar) 106",
+    "elijan (elijar) 100",
+    "promueva (promovar) 94",
+    "niegue (niegar) 92",
+    "díga (dígar) 92",
+    "déen (déar) 84",
+    "avergüenza (avergüenzar) 84",
+    "resuelvan (resuelvar) 82",
+    "asienta (asientar) 82",
+    "rigen (rigir) 78",
+    "corrigiendo (corrigir) 77"
+   ]
+  }
+ ],
+ "tools": [
+  "corpus/cor92_extract.py",
+  "corpus/cor92_tag.py",
+  "corpus/parlamint_read.py",
+  "corpus/rank.py",
+  "Python 3.14.7",
+  "Stanza 1.15.1 (Apache-2.0)",
+  "PyTorch 2.16.0 (BSD-3-Clause and others, see its package metadata)"
+ ],
+ "model": {
+  "url": "https://huggingface.co/stanfordnlp/stanza-es/tree/v1.16.0.1",
+  "licence": "Apache-2.0",
+  "sha256": {
+   "backward_charlm/newswiki.pt": "fa39e5adec4b8c8b744bbe676e30d3935666a4d83f46dac1255a5b520331a0e6",
+   "forward_charlm/newswiki.pt": "96f8dea1c92da87d71d87af5305d0614cb052336026c174b220daaffc22b4795",
+   "lemma/combined_nocharlm.pt": "2d7d1ec7591f9d2a4566c0fe033a6eca0e467d1aaeddcab83873cd8d7e348eec",
+   "pos/combined_charlm.pt": "e02c21cc268fdd81a90c3be192e6d17b40e2ee87fc53d8d797bb8b0acc37721f",
+   "pretrain/conll17.pt": "c05eb66a2a464caa6e3f40556a4cd8c3a9eb54cfd441e33bc31a9578f5c0b48f",
+   "tokenize/combined_nocharlm.pt": "d053328a5457880ebf5fc0bc4c7a4b43b1d6b5a31bd7567e6a8d50da54eebf5f"
+  }
+ },
+ "weights": {
+  "cor92": 7,
+  "parlamint-es": 3
+ },
+ "changes": "Selection of verbs, repair of infinitives, manual decisions from decisions.tsv, weighting and sorting. No text of the corpora is published here.",
+ "firstHundredPl": "Pierwsze 100 rodzin z tabeli bez słów, które w samych rozmowach (rankCor92) są poza pierwszymi 200. Pominięto: aprobar (86). Pozycje zostają oryginalne, z luką.",
+ "families": 2956,
+ "tableRows": 1000,
+ "reviewPl": "Kontrola ręczna przez AI: po 100 losowych czasowników z każdego źródła (98 i 98 z właściwym bezokolicznikiem) i po 100 losowych słów odrzuconych (0 i 0 pominiętych czasowników). Bez kontroli przez osobę.",
+ "limitsPl": [
+  "Tagery nie odróżniają pewnie form wspólnych: fui i fue trafiają zwykle do ser, nie do ir; ven do ver, nie do venir.",
+  "Vale i mira jako wtrącenia podnoszą miejsce valer i mirar.",
+  "COR92 to nagrania z lat 1991-1992, w tym wykłady, radio i telewizja; ParlaMint to mowa oficjalna."
+ ]
+}

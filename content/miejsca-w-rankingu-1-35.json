@@ -1,0 +1,260 @@
+{
+ "schemaVersion": 1,
+ "packId": "miejsca-w-rankingu-1-35",
+ "titlePl": "Miejsca w rankingu – pierwsze 35 czasowników",
+ "locale": "es-ES",
+ "source": "Kolejność: częstość w wybranych źródłach, własne obliczenie z korpusów COR92 (Språkbanken) i ParlaMint-ES 5.0 (CLARIN.SI), oba CC BY 4.0.",
+ "verbs": [
+  {
+   "id": "conseguir",
+   "lemma": "conseguir",
+   "pl": "zdobyć, uzyskać",
+   "regularity": "irregular",
+   "rank": 56
+  },
+  {
+   "id": "hablar",
+   "lemma": "hablar",
+   "pl": "mówić, rozmawiać",
+   "regularity": "regular",
+   "rank": 15
+  },
+  {
+   "id": "comer",
+   "lemma": "comer",
+   "pl": "jeść",
+   "regularity": "regular",
+   "rank": 59
+  },
+  {
+   "id": "hacer",
+   "lemma": "hacer",
+   "pl": "robić",
+   "regularity": "irregular",
+   "rank": 7
+  },
+  {
+   "id": "trabajar",
+   "lemma": "trabajar",
+   "pl": "pracować",
+   "regularity": "regular",
+   "rank": 41
+  },
+  {
+   "id": "tener",
+   "lemma": "tener",
+   "pl": "mieć",
+   "regularity": "irregular",
+   "rank": 3
+  },
+  {
+   "id": "beber",
+   "lemma": "beber",
+   "pl": "pić",
+   "regularity": "regular",
+   "rank": 296
+  },
+  {
+   "id": "comprar",
+   "lemma": "comprar",
+   "pl": "kupować",
+   "regularity": "regular",
+   "rank": 52
+  },
+  {
+   "id": "salir",
+   "lemma": "salir",
+   "pl": "wychodzić",
+   "regularity": "irregular",
+   "rank": 27
+  },
+  {
+   "id": "escribir",
+   "lemma": "escribir",
+   "pl": "pisać",
+   "regularity": "irregular",
+   "rank": 107
+  },
+  {
+   "id": "vivir",
+   "lemma": "vivir",
+   "pl": "mieszkać, żyć",
+   "regularity": "regular",
+   "rank": 40
+  },
+  {
+   "id": "aprender",
+   "lemma": "aprender",
+   "pl": "uczyć się",
+   "regularity": "regular",
+   "rank": 168
+  },
+  {
+   "id": "ser",
+   "lemma": "ser",
+   "pl": "być (kimś, jakimś)",
+   "regularity": "irregular",
+   "rank": 1
+  },
+  {
+   "id": "estar",
+   "lemma": "estar",
+   "pl": "być (gdzieś, w jakimś stanie)",
+   "regularity": "irregular",
+   "rank": 4
+  },
+  {
+   "id": "ir",
+   "lemma": "ir",
+   "pl": "iść, jechać",
+   "regularity": "irregular",
+   "rank": 5
+  },
+  {
+   "id": "producir",
+   "lemma": "producir",
+   "pl": "produkować, wytwarzać",
+   "regularity": "irregular",
+   "rank": 58
+  },
+  {
+   "id": "pedir",
+   "lemma": "pedir",
+   "pl": "prosić, zamawiać",
+   "regularity": "irregular",
+   "rank": 32
+  },
+  {
+   "id": "dormir",
+   "lemma": "dormir",
+   "pl": "spać",
+   "regularity": "irregular",
+   "rank": 211
+  },
+  {
+   "id": "decir",
+   "lemma": "decir",
+   "pl": "mówić, powiedzieć",
+   "regularity": "irregular",
+   "rank": 6
+  },
+  {
+   "id": "haber",
+   "lemma": "haber",
+   "pl": "czasownik posiłkowy w czasach złożonych",
+   "regularity": "irregular",
+   "rank": 2
+  },
+  {
+   "id": "levantarse",
+   "lemma": "levantarse",
+   "pl": "wstawać",
+   "regularity": "regular",
+   "rank": 154,
+   "pronominal": true
+  },
+  {
+   "id": "ponerse",
+   "lemma": "ponerse",
+   "pl": "zakładać (na siebie), stawać się",
+   "regularity": "irregular",
+   "rank": 14,
+   "pronominal": true
+  },
+  {
+   "id": "oir",
+   "lemma": "oír",
+   "pl": "słyszeć",
+   "regularity": "irregular",
+   "rank": 29
+  },
+  {
+   "id": "leer",
+   "lemma": "leer",
+   "pl": "czytać",
+   "regularity": "irregular",
+   "rank": 82
+  },
+  {
+   "id": "volver",
+   "lemma": "volver",
+   "pl": "wracać",
+   "regularity": "irregular",
+   "rank": 34
+  },
+  {
+   "id": "poder",
+   "lemma": "poder",
+   "pl": "móc",
+   "regularity": "irregular",
+   "rank": 8
+  },
+  {
+   "id": "querer",
+   "lemma": "querer",
+   "pl": "chcieć, kochać",
+   "regularity": "irregular",
+   "rank": 12
+  },
+  {
+   "id": "saber",
+   "lemma": "saber",
+   "pl": "wiedzieć, umieć",
+   "regularity": "irregular",
+   "rank": 10
+  },
+  {
+   "id": "venir",
+   "lemma": "venir",
+   "pl": "przychodzić, przyjeżdżać (do mówiącego)",
+   "regularity": "irregular",
+   "rank": 17
+  },
+  {
+   "id": "dar",
+   "lemma": "dar",
+   "pl": "dawać",
+   "regularity": "irregular",
+   "rank": 11
+  },
+  {
+   "id": "ver",
+   "lemma": "ver",
+   "pl": "widzieć, oglądać",
+   "regularity": "irregular",
+   "rank": 9
+  },
+  {
+   "id": "conocer",
+   "lemma": "conocer",
+   "pl": "znać, poznawać",
+   "regularity": "irregular",
+   "rank": 39
+  },
+  {
+   "id": "empezar",
+   "lemma": "empezar",
+   "pl": "zaczynać",
+   "regularity": "irregular",
+   "rank": 36
+  },
+  {
+   "id": "llegar",
+   "lemma": "llegar",
+   "pl": "docierać, przyjeżdżać",
+   "regularity": "regular",
+   "rank": 22
+  },
+  {
+   "id": "buscar",
+   "lemma": "buscar",
+   "pl": "szukać",
+   "regularity": "regular",
+   "rank": 68
+  }
+ ],
+ "forms": [],
+ "exercises": [],
+ "builds": [],
+ "notApplicable": []
+}

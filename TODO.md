@@ -147,8 +147,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Właściciel: przejrzeć i zatwierdzić paczki `content/czasowniki-25-*.json`, najlepiej po jednym czasie (decyzja 124).
 - [x] Notki „O czasie” dla presente, imperfecto i perfecto: są w paczkach `czasowniki-25-*` (2026-12-22).
 - [ ] Właściciel: przejrzeć i zatwierdzić `content/czasowniki-26-35-*.json`, a po czterech paczkach `czasowniki-25-*` także `content/granada-01.json`. Zdania poczekają w bibliotece na quizy.
-- [ ] Decyzja właściciela: pobranie korpusów COR92 i ParlaMint-ES oraz instalacja Stanza. Bez tego nie ma rankingu, a więc i progu 100.
-- [ ] Do progu 100 brakuje 65 rodzin czasowników.
+- [x] Korpusy COR92 i ParlaMint-ES pobrane, Stanza zainstalowana w `private-data/`, ranking policzony (2026-12-23).
+- [ ] Właściciel: przejrzeć i zatwierdzić `content/czasowniki-36-105-*.json`, potem `content/miejsca-w-rankingu-1-35.json`.
+- [ ] Zdania z luką dla czasowników z pierwszej setki (CF-4).
+- [ ] Zgoda na zmianę `docs/01-Wymagania.md`, F: nadal podaje, że nie wykonano zliczeń na korpusach.
+- [ ] Ranking: *ser* i *ir* oraz *ver* i *venir* mają wspólne formy (*fui*, *ven*), których tager nie rozdziela. Poprawić przed progiem 500.
+- [ ] 34 czasowniki są opisane i porównane z Wikisłownikiem, ale nie mają paczki (`NEXT` w `lexicon.py`).
 - [ ] Wybór czasów do rundy (zestawy). Bez niego nowe karty mieszają wszystkie zatwierdzone czasy.
 - [x] CF-2: polecenie `compare` i rejestr źródeł (2026-12-22).
 - [ ] CF-2: zapisać wersje Wikidata i Verbecc, jeśli mają wejść do porównania.

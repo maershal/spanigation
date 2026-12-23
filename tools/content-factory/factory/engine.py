@@ -177,7 +177,7 @@ def _join(verb: Verb, stem: Stem, ending: str, regular: str = REGULAR) -> Answer
     vowel_end = text[-1:] in tuple("aeou") and not text.endswith(("gu", "qu"))  # the u of gu, qu is silent
     if vowel_end and ending[:2] in ("ió", "ie") and verb.group != "ar":
         ending = "y" + ending[1:]
-        why = f"{why} Nieakcentowane i między samogłoskami zapisujemy jako y.".strip()
+        why = f"{why} Litera i bez akcentu między samogłoskami zmienia się tu w y.".strip()
         kinds.add("y")
     elif text and text[-1] in "aeo" and ending[0] == "i" and ending[1:2] not in tuple("aeoó"):
         ending = "í" + ending[1:]

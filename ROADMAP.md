@@ -39,7 +39,8 @@ Osobny tor, niezależny od ekranów. Zasady: [decyzje](DECISIONS.md) 116–128 i
 | CF-2 | Polecenie `compare`, rejestr źródeł, kontrola plików (R02–R04) | Ukończony dla Wikisłownika; Wikidata i Verbecc czekają na zapis wersji |
 | Partia 2 | 10 kolejnych czasowników, trzy notki „O czasie” i 8 zdań (R05–R08) | Gotowa, czeka na zatwierdzenie właściciela |
 | R10 | Plan bez zapisu i wersjonowane szkice | Ukończony |
-| CF-3 | Ranking 100 czasowników | Liczenie gotowe na danych próbnych; korpusy i Stanza wymagają zgody |
-| CF-4 | Znaczenia, zdania i notki dla 100 czasowników | Po CF-3 |
+| CF-3 | Ranking 100 czasowników | Ukończony; ranking na podstawie COR92 i ParlaMint-ES |
+| Partia 3 | 70 czasowników z pozycjami, razem 105 | Gotowa, czeka na zatwierdzenie właściciela |
+| CF-4 | Znaczenia, zdania i notki dla 100 czasowników | Znaczenia i cztery notki gotowe; brakuje zdań |
 | CF-5 | Pomiary i projekt formatu v2 przed progiem 500 | Po CF-4 |
-| R09 | Skalowanie do 500, 1000 i 2000 | Wstrzymane: brak przyjętego progu 100, rankingu i kopii prywatnej (etap 12) |
+| R09 | Skalowanie do 500, 1000 i 2000 | Wstrzymane: próg 100 czeka na odbiór właściciela, nie ma kopii prywatnej (etap 12) |

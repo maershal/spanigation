@@ -138,8 +138,8 @@ class PackApprovalTest {
     @Test
     fun verbPacksJoinTheStarterDeckOneByOne() = runBlocking {
         val tenses = listOf("presente", "indefinido", "imperfecto", "perfecto")
-        val packs = listOf("25", "26-35").flatMap { verbs -> tenses.map { TestDatabase.sample("czasowniki-$verbs-$it.json") } } +
-            TestDatabase.sample("granada-01.json")
+        val packs = listOf("25", "26-35", "36-105").flatMap { verbs -> tenses.map { TestDatabase.sample("czasowniki-$verbs-$it.json") } } +
+            TestDatabase.sample("miejsca-w-rankingu-1-35.json") + TestDatabase.sample("granada-01.json")
         db.loadStarterDeck()
         gradeHacer()
         val before = learning()
@@ -150,11 +150,11 @@ class PackApprovalTest {
             approve(draft)
         }
         // Verbs are new only once and the starter deck already has 72 forms with builds in indefinido.
-        assertEquals(ADDED.map { ApprovalResult.Approved(added = it, changed = 0) }, results)
+        assertEquals(APPROVED.map { (added, changed) -> ApprovalResult.Approved(added, changed) }, results)
         db.reopen()
         val summary = db.repository.summary.first()
         assertEquals(
-            listOf(35, 834, 784, 4, 8),
+            listOf(105, 2498, 2448, 4, 8),
             summary.run { listOf(verbs, forms, builds, notes, exercises) },
         )
         assertEquals(before, learning())
@@ -361,6 +361,7 @@ class PackApprovalTest {
         const val HACER = "hacer.pret.2pl"
 
         /** New records in four tenses of 25 verbs, four tenses of 10 more, and the sentences. */
-        val ADDED = listOf(290, 144, 289, 295, 128, 120, 120, 120, 8)
+        /** Added and changed records of every pack; the last but one only gives places to 35 known verbs. */
+        val APPROVED = listOf(290, 144, 289, 295, 128, 120, 120, 120, 906, 836, 836, 836).map { it to 0 } + listOf(0 to 35, 8 to 0)
     }
 }

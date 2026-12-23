@@ -26,7 +26,7 @@ def load(name):
 def test_a_source_is_used_only_as_recorded():
     assert sources.use("kaikki", "compare").licence == "CC BY-SA, GFDL"
     for source, operation, reason in (("kaikki", "publish", "brak zgody"), ("spanishdict", "compare", "brak zgody"),
-                                      ("wikidata", "compare", "nieznana wersja"), ("cor92", "rank", "zgoda właściciela"),
+                                      ("wikidata", "compare", "nieznana wersja"), ("cor92", "publish", "brak zgody"),
                                       ("nowe", "compare", "nieznane źródło")):
         with pytest.raises(sources.SourceError, match=reason):
             sources.use(source, operation)
@@ -68,6 +68,7 @@ def test_miniature_counts_each_verb_word_once():
     counts = count(read_words(words()), {"irse": "ir"}, {key: "ir"})
     assert counts.families == {"ir": 3, "haber": 2, "ser": 1} and counts.total == 6
     assert counts.aux == {"haber": 2, "ser": 1}
+    assert count(iter(read_words(words())), {"irse": "ir"}, {key: "ir"}).families == counts.families
     undecided = count(read_words(words()), {"irse": "ir"}, {key: None})
     assert undecided.families == {"ir": 2, "haber": 2, "ser": 1} and undecided.unresolved == 1
 
@@ -174,9 +175,15 @@ def test_comparison_reports_a_different_form(tmp_path):
 def test_plan_counts_and_names_what_is_missing():
     lines = "\n".join(drafts.plan(50, 10))
     assert "1200 pozycji" in lines and "500 zdań" in lines and "Partie: 5" in lines
-    assert "BRAK: 50 rodzin" in lines and "BRAK rankingu" in lines and lines.endswith("Niczego nie zapisano.")
+    assert "BRAK: 16 rodzin" in lines and "Następne w rankingu: aprobar (86)" in lines
+    assert "brakuje 0" in lines and lines.endswith("Niczego nie zapisano.")
     with pytest.raises(ValueError):
         drafts.plan(0)
+
+
+def test_plan_without_a_ranking_says_so(monkeypatch):
+    monkeypatch.setattr(drafts, "ranks", dict)
+    assert any(line.startswith("BRAK rankingu") for line in drafts.plan(1))
 
 
 def test_repeated_draft_changes_nothing_and_new_content_gets_a_new_folder(tmp_path, monkeypatch):
