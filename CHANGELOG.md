@@ -73,6 +73,9 @@
 - Razem 400 czasowników do poziomu A2 i wczesnego B1, także w futuro simple i w rozkazach, z notkami o obu. Do zatwierdzenia.
 - Nowa ikona aplikacji i ekran ładowania z tym samym obrazem.
 - 75 zdań z luką dla 25 najczęstszych czasowników, po trzy na czasownik, do zatwierdzenia.
+- Starsza instalacja widzi w „Importuj paczkę” zatwierdzone paczki z aplikacji, których jej brakuje. Każda przechodzi przez podgląd, zgodę i możliwość cofnięcia.
+- „Dzisiaj”, „Zmień zestaw”, książka i tabele czasów wykonują mniej pracy przy dużej bibliotece.
+- Runda z nieczytelnym zapisem filtra otwiera się i można ją dokończyć.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 
