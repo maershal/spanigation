@@ -132,11 +132,12 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 
 | Próba | Wynik |
 |---|---|
-| Sprawdzenie typów kodu quizów i testów bez Android SDK: Kotlin 2.2.10 i Compose dla komputera, z atrapami Androida | Bez błędów w nowym kodzie. To nie zastępuje kompilacji aplikacji |
-| Testy lokalne logiki uruchomione tym samym sposobem | 157 z 157, w tym zapis ukrytych wskazówek w filtrze rundy. Pominięte klasy, które wymagają Androida lub biblioteki do schematów |
+| Kompilacja aplikacji i testów na emulator | Bez błędów i bez nowych ostrzeżeń |
+| Testy lokalne | 243 z 243, w tym zapis ukrytych wskazówek w filtrze rundy |
+| Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach bibliotek; uprawnienia brak |
 | Zapytania o formy alternatywne, zgody i wybór zdań na bazie SQLite ze schematu wersji 4 | Forma wycofana pominięta, zgoda dla starszej wersji zdania nie działa |
 
-Niewykonane jeszcze: kompilacja aplikacji, lint, pełne testy lokalne, testy na emulatorze (nowe `QuizFlowTest` oraz rozszerzone `SectionBarTest`, `SessionRepositoryTest`, `LibraryRepositoryTest`, `MainActivityTest`), oglądanie ekranów, prawdziwy głos es-ES, TalkBack i telefon właściciela.
+Niewykonane jeszcze: testy na emulatorze (nowe `QuizFlowTest` oraz rozszerzone `SectionBarTest`, `SessionRepositoryTest`, `LibraryRepositoryTest`, `MainActivityTest`), oglądanie ekranów, prawdziwy głos es-ES, TalkBack i telefon właściciela.
 
 ## Sprawdzone przy nowych sposobach odpowiadania (P03)
 
