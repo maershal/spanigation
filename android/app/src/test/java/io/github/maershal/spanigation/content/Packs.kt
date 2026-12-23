@@ -49,6 +49,9 @@ object Packs {
     val valenciaSource = text("docs/walencja-01.md")
     val schema = text("docs/paczka-v1.schema.json")
 
+    /** One of the packs that come with the app. */
+    fun bundled(packId: String) = text("content/$packId.json")
+
     /** Small valid pack that uses every list and every optional field. */
     val complete = """
         {

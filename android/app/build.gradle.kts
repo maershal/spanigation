@@ -84,8 +84,15 @@ abstract class CopyPacksTask : DefaultTask() {
 }
 
 val repositoryDir: File = rootDir.parentFile
-val copyStarterDeck = tasks.register<CopyPacksTask>("copyStarterDeck") {
-    packs.from(repositoryDir.resolve("content/talia-startowa-01.json"))
+// Only packs approved by the owner. APPROVED_LIBRARY names the same files and their exact texts.
+val copyBundledPacks = tasks.register<CopyPacksTask>("copyBundledPacks") {
+    packs.from(
+        fileTree(repositoryDir.resolve("content")) {
+            include("talia-startowa-01.json", "miejsca-w-rankingu-1-35.json", "granada-01.json")
+            include("czasowniki-25-*.json", "czasowniki-26-35-*.json", "czasowniki-36-105-*.json", "czasowniki-106-400-*.json")
+            include("czasowniki-1-400-*.json")
+        },
+    )
 }
 val copySamplePacks = tasks.register<CopyPacksTask>("copySamplePacks") {
     packs.from(
@@ -97,8 +104,8 @@ val copySamplePacks = tasks.register<CopyPacksTask>("copySamplePacks") {
 
 androidComponents {
     onVariants { variant ->
-        variant.sources.assets?.addGeneratedSourceDirectory(copyStarterDeck, CopyPacksTask::outputDir)
-        // Madrid, Valencia and the verb packs are for tests only and must not reach the app.
+        variant.sources.assets?.addGeneratedSourceDirectory(copyBundledPacks, CopyPacksTask::outputDir)
+        // Madrid, Valencia and packs that wait for approval are for tests only and must not reach the app.
         variant.androidTest?.sources?.assets?.addGeneratedSourceDirectory(copySamplePacks, CopyPacksTask::outputDir)
     }
 }

@@ -3,7 +3,7 @@
 Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza w wersji 3 pamięta wyłączenia z ćwiczeń, a nowe rundy je pomijają (11a); przełączników na ekranie jeszcze nie ma. „Zmień zestaw” wybiera czasy, osoby i częstość czasowników; czeka na odbiór właściciela.
 
 ## Co działa
-- Aplikacja przy pierwszym uruchomieniu zapisuje talię startową w bazie na telefonie: 12 haseł, 72 formy, 72 objaśnienia, 1 notkę i 0 zdań z luką. Kolejne uruchomienia niczego nie powielają.
+- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 400 haseł, 13 576 form, 13 503 objaśnienia, 6 notek i 8 zdań. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, zostaje bez zmian.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby i miejsca w rankingu. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę do 10 kart: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
@@ -21,7 +21,7 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Strzałki, powrót, „Posłuchaj” i sekcje wyglądają tak samo na wszystkich ekranach. W telefonie trzymanym poziomo sekcje stoją w kolumnie z lewej strony.
 - Rozwinięta forma pokazuje znaczek typu zmiany, działanie od bezokolicznika do formy, regułę i do czterech podobnych form, np. przy *tengo*: *me pongo, vengo, salgo, valgo*. Tak samo w książce i w tabelach czasów.
 - Listę można ułożyć A–Z albo według częstości użycia, z numerem miejsca i nagłówkami co 100.
-- „Zobacz wszystkie czasy” w książce otwiera te same tabele, gdy hasło ma formy w co najmniej dwóch czasach. Talia startowa ma jeden czas, więc przycisku na razie nie widać.
+- „Zobacz wszystkie czasy” w książce otwiera te same tabele, gdy hasło ma formy w co najmniej dwóch czasach.
 
 Nie ma jeszcze przełączników „W ćwiczeniach”, zapisywania kilku zestawów pod nazwą, quizów ani ręcznego poprawiania wpisów.
 
@@ -135,6 +135,18 @@ Pierwsza wersja „Zmień zestaw”, 2026-12-23 ([decyzje](DECISIONS.md) 137–1
 Telefon właściciela, 2026-12-23: na jego polecenie aplikacja zaktualizowana do tej wersji i uruchomiona. Wszystkie tabele bazy i ustawienia są takie same jak przed aktualizacją, `integrity_check` bez błędów.
 
 Niewykonane: „Zmień zestaw” i runda z nowym zestawem na telefonie, ekran poziomo i TalkBack na nowym ekranie.
+
+## Sprawdzone przy wbudowanej bibliotece
+
+2026-12-23 ([decyzja](DECISIONS.md) 145). Baza bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne i lint | 205 testów i lint bez błędów. Skróty wszystkich 20 paczek zgadzają się z listą |
+| Testy na emulatorze | Wszystkie 252 testy, w tym 3 nowe, na końcowej wersji: 251 przeszło, 1 pominięty (głos es-ES). Nie w jednym przebiegu: w pierwszym 19 testów z czterech klas nie przeszło, bo na przeciążonym emulatorze systemowe okno „Pixel Launcher isn't responding” zasłoniło aplikację. Na świeżym emulatorze te klasy przeszły w całości, 88 z 88 |
+| Pierwsze uruchomienie | 400 haseł widać po ok. 10 s od startu na emulatorze (sam zapis 13 s w teście). Dzieje się to raz. Zwykły start trwa tyle samo z 400 i z 12 hasłami, ok. 3–5 s w wersji próbnej |
+
+Niewykonane: ponowna instalacja na telefonie. Usunęłaby odpowiedzi i terminy, bo kopii prywatnej jeszcze nie ma.
 
 ## Sprawdzone przy czasownikach 401–430
 

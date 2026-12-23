@@ -154,7 +154,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] „Podobnie” dla form różniących się tylko końcówką: *leyó*, *oíste*, *ten*, *sal*.
 - [ ] Obejrzeć ekran poziomo i z TalkBackiem.
 - [ ] Właściciel: zaimportować i zatwierdzić na telefonie `content/czasowniki-401-430.json`.
-- [ ] Wbudować zatwierdzone paczki w aplikację, żeby po ponownej instalacji lista była od razu. Oceny i terminy ochroni dopiero kopia prywatna (etap 12).
+- [ ] Po zatwierdzeniu czasowników 401–430 dopisać ich skrót do `APPROVED_LIBRARY` i plik do `copyBundledPacks`.
+- [ ] Oceny i terminy nadal giną po odinstalowaniu. Ochroni je dopiero kopia prywatna (etap 12).
 
 ## Przed quizami (etap 09)
 - [ ] Pole luki ma użyć `fitsAnswer` i `keepWithinLimit` (decyzja 79), bez własnego limitu.

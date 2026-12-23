@@ -11,6 +11,13 @@ interface ContentInsertDao {
     @Query("SELECT EXISTS(SELECT 1 FROM import_batches WHERE packId = :packId AND origin = 'BUNDLED')")
     suspend fun hasBundledPack(packId: String): Boolean
 
+    @Query("SELECT EXISTS(SELECT 1 FROM import_batches)")
+    suspend fun hasAnyPack(): Boolean
+
+    /** Fills in a place that an earlier pack of the same bundle did not state. */
+    @Query("UPDATE verbs SET rank = :rank WHERE id = :verbId AND rank IS NULL")
+    suspend fun addRank(verbId: String, rank: Int)
+
     @Upsert
     suspend fun upsertCategories(rows: List<CategoryEntity>)
 

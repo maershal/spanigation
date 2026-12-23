@@ -13,7 +13,9 @@ import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.content.PackValidator
 import io.github.maershal.spanigation.domain.content.ValidPack
 import io.github.maershal.spanigation.domain.library.ContentTrust
+import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
 import io.github.maershal.spanigation.domain.library.PackRelease
+import io.github.maershal.spanigation.domain.library.starterDeckTrust
 import java.io.InputStream
 import java.time.Clock
 import java.time.Instant
@@ -50,6 +52,15 @@ class TestDatabase : ExternalResource() {
     ) = StarterDeckLoader(database, JsonContentPackReader(), clock, trustOf, openDeck)
 
     suspend fun loadStarterDeck() = loader().load()
+
+    /** The loader of the real app, with all the packs that come with it. */
+    fun wholeLibraryLoader(library: List<PackRelease> = APPROVED_LIBRARY) = StarterDeckLoader(
+        database, JsonContentPackReader(), clock,
+        trustOf = { starterDeckTrust(it, isTrialBuild = false) },
+        openDeck = { appAsset(StarterDeckLoader.ASSET_PATH) },
+        library = library,
+        openPack = { appAsset(StarterDeckLoader.assetPath(it)) },
+    )
 
     /** Checks the pack against the current library, then stores it. */
     suspend fun import(text: String): Long {

@@ -1,0 +1,83 @@
+package io.github.maershal.spanigation.domain.library
+
+import io.github.maershal.spanigation.domain.content.CategoryNote
+import io.github.maershal.spanigation.domain.content.ContentPack
+import io.github.maershal.spanigation.domain.content.FormBuild
+import io.github.maershal.spanigation.domain.content.KnownContent
+import io.github.maershal.spanigation.domain.content.NotApplicable
+import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.content.VerbForm
+
+/**
+ * The packs that come with the starter deck in a new installation, in the order they are stored. The owner imported
+ * and approved these very texts on the phone on 2026-12-23. As with [APPROVED_STARTER_DECK], never copy a new hash
+ * here just to make a test pass: a changed or a new pack needs a report and the owner's consent first.
+ */
+val APPROVED_LIBRARY = listOf(
+    PackRelease("miejsca-w-rankingu-1-35", "08b6860120aacd70fece39f5e49b1756b13919ce397fdd056ffc87747a2dfd0b"),
+    PackRelease("czasowniki-25-presente", "9c8fb9be63f461130ba5411b825e22dcdd31227fb428f0eafcc06d859f79e945"),
+    PackRelease("czasowniki-25-indefinido", "4c888459d8c646ed0ec303b72905a5b057701ef526bcd9429ebb6c47e1459563"),
+    PackRelease("czasowniki-25-imperfecto", "814980e67639557d03f95ac1f4b237f569fc30e175e407f5f8eeaf3253c40a99"),
+    PackRelease("czasowniki-25-perfecto", "c0927673e3f61bbd2ce73d41f740ba2dcb44d18508d8356fae4126c24e6a9746"),
+    PackRelease("czasowniki-26-35-presente", "c593132744be8387989e9052ed7db0e598b6534125695bda82c2bfc645c9cf8b"),
+    PackRelease("czasowniki-26-35-indefinido", "7dc2beb97d0f760c7ba72816995c230717b07a3d738f8ea34dd075a7b9cd351d"),
+    PackRelease("czasowniki-26-35-imperfecto", "abb6e969ba37e57780da51b79ed66c9bfdacbd5fa95448bd4cda4948df27c672"),
+    PackRelease("czasowniki-26-35-perfecto", "3a05af16145f57818206f3af9d159a79184fd423f6e55c0f4df7c98c63d1982b"),
+    PackRelease("czasowniki-36-105-presente", "d1e766dd70fac7cc8ad4cd129f6db6db05ab6cb3123bb2f6b62097e74892f163"),
+    PackRelease("czasowniki-36-105-indefinido", "03cb3772f30c887434cea217f1f26e29b253b5efba601a3d467befab6a2cf69b"),
+    PackRelease("czasowniki-36-105-imperfecto", "8def979e8b97cfffd5fac7217430f5e590536e959c1d40befc663857ff28065b"),
+    PackRelease("czasowniki-36-105-perfecto", "930ce8d82d44395bd6d41e14f741d652a2f2c9924f54c0b516e4ed7f5b0b9dc1"),
+    PackRelease("czasowniki-106-400-presente", "b6b4b40e5373623c2c0707348014bd43a7eb5632b92638fc5dce1cd3ac08753f"),
+    PackRelease("czasowniki-106-400-indefinido", "2b4710a01f721ad8d0bc16f6200b3fcc7df27fa1695e2b946ccc4d2bbfc7ac03"),
+    PackRelease("czasowniki-106-400-imperfecto", "8e34fbfdd7ccd9d19060246660bc0cbc3df40a7f35d99358797bc5d2c311c472"),
+    PackRelease("czasowniki-106-400-perfecto", "456756e5069ed0d990dd1092486a0b63c23b639181fcb6c1ec4c93e03c02c582"),
+    PackRelease("czasowniki-1-400-futuro", "e9b7443707fd06ca01d5b0091654a5ff4aef434d722d23962d884c70e972abf1"),
+    PackRelease("czasowniki-1-400-rozkazy", "1cd781c12faa916292910b305192f41ea74b7b80c4c293de69c282ac801ec440"),
+    PackRelease("granada-01", "8f897a189ca9ee677f9df6aef1b2d15b6aad136a8e56d1151097b5ec2a36f57b"),
+)
+
+/**
+ * Joins packs that repeat each other's verbs, so that every record is stored once. A record that comes back with
+ * another text is a mistake in the packs and throws [IllegalStateException].
+ */
+class PackJoiner {
+    private val verbs = HashMap<String, Verb>()
+    private val forms = HashMap<String, VerbForm>()
+    private val notes = HashMap<String, CategoryNote>()
+    private val builds = HashMap<String, FormBuild>()
+    private val gaps = HashMap<String, NotApplicable>()
+
+    /** What a later pack may refer to. It grows with every [add]. */
+    val known = KnownContent(verbs, forms)
+
+    /** [content] has only the new records of a pack. [ranks] are places for verbs that came earlier without one. */
+    class Addition(val content: ContentPack, val ranks: Map<String, Int>)
+
+    fun add(pack: ContentPack): Addition {
+        val ranks = HashMap<String, Int>()
+        val newVerbs = pack.verbs.filter { verb ->
+            val stored = verbs[verb.id]
+            val rank = verb.rank
+            // A pack without a place does not say that the verb has none.
+            check(stored == null || stored.copy(rank = null) == verb.copy(rank = null)) { "Another ${verb.id}" }
+            check(stored?.rank == null || rank == null || stored.rank == rank) { "Another place of ${verb.id}" }
+            if (stored != null && stored.rank == null && rank != null) ranks[verb.id] = rank
+            if (stored == null || verb.id in ranks) verbs[verb.id] = verb
+            stored == null
+        }
+        val content = pack.copy(
+            verbs = newVerbs,
+            forms = pack.forms.filter { forms.isNew(it.id, it) },
+            notes = pack.notes.filter { notes.isNew(it.category.code, it) },
+            builds = pack.builds.filter { builds.isNew("${it.formId} ${it.answer}", it) },
+            notApplicable = pack.notApplicable.filter { gaps.isNew(it.slot.formId, it) },
+        )
+        return Addition(content, ranks)
+    }
+
+    private fun <T : Any> MutableMap<String, T>.isNew(id: String, record: T): Boolean {
+        val stored = getOrPut(id) { record }
+        check(stored == record) { "Another $id" }
+        return stored === record
+    }
+}
