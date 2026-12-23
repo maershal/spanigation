@@ -171,7 +171,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Właściciel: zatwierdzić na telefonie `content/czasowniki-106-400-*.json`, `czasowniki-1-400-futuro.json` i `czasowniki-1-400-rozkazy.json`. Zatwierdzone na telefonie na jego polecenie (2026-12-23).
 - [ ] Pluscuamperfecto, condicional i presente de subjuntivo dla 400 czasowników, gdy właściciel dojdzie do dalszego B1. Formy są w silniku; brakuje kontroli i notek.
 - [x] Właściciel ocenił styl i trudność próbki `content/zdania-01.json`: pasują (2026-12-23).
-- [ ] Właściciel: zaimportować i zatwierdzić na telefonie `content/zdania-01.json` i `content/zdania-02.json`. Dopiero potem skróty do `APPROVED_LIBRARY` i pliki do `copyBundledPacks`.
+- [x] `content/zdania-01.json` i `content/zdania-02.json` zatwierdzone na telefonie na polecenie właściciela i wbudowane w aplikację (2026-12-23).
+- [ ] Właściciel: przejrzeć zdania w kartach „Przykłady” i podać te, które nie pasują.
 - [ ] Zdania z luką dla czasowników z miejsc 26–100 (CF-4): po 3 na czasownik, w partiach po 50–60.
 - [x] Sekcja „Przykłady” na ekranie czasownika (decyzja 148, 2026-12-23).
 - [ ] Na telefonie: rozwinąć „Przykłady”, posłuchać zdania i przejść kartę z TalkBackiem.

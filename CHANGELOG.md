@@ -58,6 +58,7 @@
 - Nowa instalacja ma od razu wszystkie 430 zatwierdzonych czasowników, bez importowania paczek.
 - Napis pod kartą mówi „Mieszane czasowniki i osoby” tylko wtedy, gdy to prawda. W rundzie z jedną osobą podaje tę osobę.
 - „Przykłady” na ekranie czasownika: zdania z wyróżnioną formą, przekładem, wyjaśnieniem i odsłuchem.
+- Nowa instalacja ma od razu 75 zdań dla 25 najczęstszych czasowników, bez importowania paczek.
 - Podgląd paczki pokazuje zdanie z wielką literą, gdy zaczyna je wstawiona forma.
 
 ### Dokumentacja i treść
@@ -72,7 +73,7 @@
 - Mała paczka z miejscami w rankingu dla 35 wcześniejszych czasowników. Jaśniejsze objaśnienie zmiany i na y (*leyó*, *oyó*).
 - Razem 400 czasowników do poziomu A2 i wczesnego B1, także w futuro simple i w rozkazach, z notkami o obu. Do zatwierdzenia.
 - Nowa ikona aplikacji i ekran ładowania z tym samym obrazem.
-- 75 zdań z luką dla 25 najczęstszych czasowników, po trzy na czasownik, do zatwierdzenia.
+- 75 zdań z luką dla 25 najczęstszych czasowników, po trzy na czasownik.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 
