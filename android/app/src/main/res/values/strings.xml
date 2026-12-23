@@ -172,6 +172,7 @@
     <string name="tenses_note">\? O czasie</string>
     <string name="tenses_note_named">O czasie: %1$s</string>
     <string name="tenses_note_back">Wróć do czasów</string>
+    <string name="examples_count">Zdania: %1$d</string>
 
     <string name="result_right">Dobrze!</string>
     <string name="result_helped">Poprawnie z pomocą. Wróci do powtórki.</string>

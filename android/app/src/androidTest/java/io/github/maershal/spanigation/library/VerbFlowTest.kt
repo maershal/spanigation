@@ -86,6 +86,7 @@ class VerbFlowTest {
 
     private fun open(
         withManyTenses: Boolean = true,
+        withSentences: Boolean = false,
         start: VerbCategory? = null,
         size: DpSize? = null,
         fontScale: Float = 1f,
@@ -94,6 +95,7 @@ class VerbFlowTest {
         runBlocking {
             db.loadStarterDeck()
             if (withManyTenses) db.import(TENSES_PACK)
+            if (withSentences) db.import(SENTENCES_PACK)
         }
         viewModel = VerbViewModel("salir", start, db.repository, speaker, saved)
         restoration.setContent {
@@ -265,6 +267,30 @@ class VerbFlowTest {
     }
 
     @Test
+    fun examplesUnfoldNextToTheirTensesAndCanBeHeard() {
+        open()
+        compose.onNode(header("Przykłady")).assertDoesNotExist()
+        runBlocking { db.import(SENTENCES_PACK) }
+        assertHeader("Przykłady", isOpen = false)
+        compose.onNode(header("Przykłady") and hasText("Zdania: 2")).assertExists()
+        tap(header("Przykłady"))
+        val sentence = hasText("Ayer salí tarde.")
+        scrollTo(sentence)
+        compose.onNode(sentence and hasText("yo · $PRETERITE") and hasText("Dlaczego? Powód 2")).assertExists()
+        assertTrue("Tenses in their order", top(hasText("Salgo a las ocho.")) < top(sentence))
+        tap(hasText("Posłuchaj: Ayer salí tarde."))
+        assertEquals(listOf("Ayer salí tarde."), speaker.heard)
+
+        restart()
+        assertHeader("Przykłady", isOpen = true)
+        tap(hasText("Inne"))
+        scrollTo(hasText("¡Sal de ahí!"))
+        compose.onNodeWithText("Ayer salí tarde.").assertDoesNotExist()
+        tap(hasText("Łączący"))
+        compose.onNode(header("Przykłady")).assertDoesNotExist()
+    }
+
+    @Test
     fun withoutAVoiceNothingOffersToListen() {
         speaker.isAvailable.value = false
         open(start = VerbCategory.PRETERITE)
@@ -397,7 +423,7 @@ class VerbFlowTest {
 
     /** 320 dp with text at 200%. */
     private fun narrowScreen(darkTheme: Boolean) {
-        open(size = DpSize(320.dp, 640.dp), fontScale = 2f, darkTheme = darkTheme)
+        open(withSentences = true, size = DpSize(320.dp, 640.dp), fontScale = 2f, darkTheme = darkTheme)
         for (tab in TABS) {
             scrollTo(hasText(tab))
             val node = compose.onNodeWithText(tab).assertIsDisplayed().assertHeightIsAtLeast(48.dp).fetchSemanticsNode()
@@ -411,6 +437,10 @@ class VerbFlowTest {
             scrollTo(button)
             compose.onNode(button).assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
         }
+        tap(header("Przykłady"))
+        val sentence = hasText("Posłuchaj: Ayer salí tarde.")
+        scrollTo(sentence)
+        compose.onNode(sentence).assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
         tap(NOTE)
         for (button in listOf(hasContentDescription("Wróć do czasów"), hasText("Wróć do czasów"))) {
             waitFor(button)
@@ -450,6 +480,22 @@ val TENSES_PACK = """
          "blocks": [{"op": "keep", "text": "sal"}, {"op": "remove", "text": "ir"}, {"op": "add", "text": "iera"}]}
       ],
       "notApplicable": [{"verbId": "salir", "category": "imp.aff", "person": "1pl", "reasonPl": "Przykład testowy"}]
+    }
+""".trimIndent()
+
+/** Sentences for two tenses of one tab and for a command, not in the order of the tenses. */
+private val SENTENCES_PACK = """
+    {
+      "schemaVersion": 1, "packId": "sentences-01", "titlePl": "Zdania", "locale": "es-ES", "source": "test",
+      "verbs": [], "forms": [],
+      "exercises": [
+        {"id": "s.1", "level": "A2", "topic": "test", "formIds": ["salir.imp.aff.2sg"],
+         "es": "¡___ de ahí!", "pl": "Wyjdź stamtąd!", "whyPl": "Powód 1"},
+        {"id": "s.2", "level": "A2", "topic": "test", "formIds": ["salir.pret.1sg"],
+         "es": "Ayer ___ tarde.", "pl": "Wczoraj wyszedłem późno.", "whyPl": "Powód 2"},
+        {"id": "s.3", "level": "A2", "topic": "test", "formIds": ["salir.pres.1sg"],
+         "es": "___ a las ocho.", "pl": "Wychodzę o ósmej.", "whyPl": "Powód 3"}
+      ]
     }
 """.trimIndent()
 

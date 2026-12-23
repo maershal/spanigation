@@ -82,6 +82,17 @@ interface LibraryDao {
     @Query("SELECT * FROM not_applicable WHERE active AND verbId = :verbId")
     suspend fun notApplicable(verbId: String): List<NotApplicableEntity>
 
+    /** Sentences that teach a form of [verbId], each with the first answer of that form. */
+    @Query(
+        """
+        SELECT e.id, f.category, f.person, e.sentenceEs, a.text AS answer, e.pl, e.whyPl
+        FROM forms f JOIN exercise_forms ef ON ef.formId = f.id AND ef.position = 0
+            JOIN exercises e ON e.id = ef.exerciseId JOIN answers a ON a.formId = f.id AND a.position = 0
+        WHERE f.verbId = :verbId AND f.active AND e.active
+        """,
+    )
+    suspend fun examples(verbId: String): List<ExampleRow>
+
     @Transaction
     @Query("SELECT * FROM notes WHERE active AND category = :category")
     suspend fun note(category: String): NoteWithExamples?
@@ -203,6 +214,16 @@ data class AnswerMatchRow(
     val category: String,
     val person: String,
     val answer: String,
+)
+
+data class ExampleRow(
+    val id: String,
+    val category: String,
+    val person: String,
+    val sentenceEs: String,
+    val answer: String,
+    val pl: String,
+    val whyPl: String,
 )
 
 data class ChangedFormRow(val verbId: String, val person: String, @Embedded val block: BuildBlockEntity)

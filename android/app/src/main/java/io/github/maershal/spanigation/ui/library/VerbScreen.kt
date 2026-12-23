@@ -55,6 +55,9 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -62,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.VerbExample
 import io.github.maershal.spanigation.ui.BackButton
 import io.github.maershal.spanigation.ui.FoldArrow
 import io.github.maershal.spanigation.ui.InfoCard
@@ -72,10 +76,12 @@ import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.categoryLabel
 import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.practice.BookRows
+import io.github.maershal.spanigation.ui.practice.Example
 import io.github.maershal.spanigation.ui.practice.Note
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.practice.VerbHeader
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
+import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 
 private val FIXED_TOP_HEIGHT = 560.dp
@@ -150,6 +156,12 @@ fun VerbScreen(
                             takesFocus = tense.tense == cameFrom,
                             onFocused = { cameFrom = null },
                         )
+                    }
+                    item(key = "examples") {
+                        val examples = content.examples(state.place.tab)
+                        if (examples.isNotEmpty()) {
+                            ExamplesCard(examples, state.place.areExamplesOpen, actions::setExamplesUnfolded, listen)
+                        }
                     }
                     item(key = "missing") {
                         when {
@@ -237,17 +249,23 @@ private fun TenseCard(
 ) {
     val tense = coverage.tense
     val isOpen = tense in place.openTenses
+    val title = spanish(tense.nameEs)
+    val detail = if (coverage.forms < coverage.possible) {
+        stringResource(R.string.tenses_coverage, coverage.forms, coverage.possible)
+    } else {
+        null
+    }
     val noteButton = @Composable {
         if (tense in content.notes) NoteButton(tense, { actions.openNote(tense) }, takesFocus, onFocused)
     }
     Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (isEnlarged) {
-                TenseHeader(coverage, isOpen, Modifier.fillMaxWidth()) { actions.setUnfolded(tense, !isOpen) }
+                FoldHeader(title, detail, isOpen, Modifier.fillMaxWidth()) { actions.setUnfolded(tense, !isOpen) }
                 noteButton()
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    TenseHeader(coverage, isOpen, Modifier.weight(1f)) { actions.setUnfolded(tense, !isOpen) }
+                    FoldHeader(title, detail, isOpen, Modifier.weight(1f)) { actions.setUnfolded(tense, !isOpen) }
                     noteButton()
                 }
             }
@@ -263,8 +281,54 @@ private fun TenseCard(
     }
 }
 
+/** The form is marked by its weight and colour, and named above the sentence, because the tense is not obvious. */
 @Composable
-private fun TenseHeader(coverage: TenseCoverage, isOpen: Boolean, modifier: Modifier, onToggle: () -> Unit) {
+private fun ExamplesCard(
+    examples: List<VerbExample>,
+    isOpen: Boolean,
+    setUnfolded: (Boolean) -> Unit,
+    listen: ((String) -> Unit)?,
+) {
+    val marked = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+    Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            FoldHeader(
+                title = AnnotatedString(stringResource(R.string.note_examples)),
+                detail = stringResource(R.string.examples_count, examples.size),
+                isOpen = isOpen,
+                modifier = Modifier.fillMaxWidth(),
+            ) { setUnfolded(!isOpen) }
+            if (isOpen) {
+                for (example in examples) {
+                    Example(example.sentence.text, example.pl, example.whyPl, listen) {
+                        Text(
+                            text = spanish(slotLabel(example.slot)),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(
+                            buildAnnotatedString {
+                                append(spanish(example.sentence.text))
+                                val start = example.sentence.before.length
+                                addStyle(marked, start, start + example.sentence.answer.length)
+                            },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The line that unfolds a card, with an optional [detail] below its [title]. */
+@Composable
+private fun FoldHeader(
+    title: AnnotatedString,
+    detail: String?,
+    isOpen: Boolean,
+    modifier: Modifier,
+    onToggle: () -> Unit,
+) {
     val openState = stringResource(if (isOpen) R.string.unfolded else R.string.folded)
     Row(
         modifier = modifier
@@ -279,10 +343,10 @@ private fun TenseHeader(coverage: TenseCoverage, isOpen: Boolean, modifier: Modi
     ) {
         FoldArrow(isOpen)
         Column(Modifier.padding(end = 8.dp)) {
-            Text(spanish(coverage.tense.nameEs), fontWeight = FontWeight.Bold)
-            if (coverage.forms < coverage.possible) {
+            Text(title, fontWeight = FontWeight.Bold)
+            if (detail != null) {
                 Text(
-                    text = stringResource(R.string.tenses_coverage, coverage.forms, coverage.possible),
+                    text = detail,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

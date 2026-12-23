@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.db.slotOf
 import io.github.maershal.spanigation.data.db.toDomain
 import io.github.maershal.spanigation.domain.content.CategoryNote
+import io.github.maershal.spanigation.domain.content.FilledSentence
 import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.Level
@@ -32,6 +33,7 @@ import io.github.maershal.spanigation.domain.library.PracticeChoices
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.VerbEntry
+import io.github.maershal.spanigation.domain.library.VerbExample
 import io.github.maershal.spanigation.domain.library.VerbMatch
 import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.VerbSearch
@@ -49,6 +51,7 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
 
     override val changes: Flow<Unit> = database.invalidationTracker.createFlow(
         "verbs", "forms", "answers", "not_applicable", "builds", "build_blocks", "notes", "note_examples",
+        "exercises", "exercise_forms",
     ).map { }
 
     override fun search(query: String, page: Page, order: VerbOrder): Flow<VerbSearchPage> =
@@ -86,6 +89,16 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
             )
         }
     }
+
+    override suspend fun examples(verbId: String): List<VerbExample> = dao.examples(verbId).map {
+        VerbExample(
+            exerciseId = it.id,
+            slot = slotOf(verbId, it.category, it.person),
+            sentence = FilledSentence.of(it.sentenceEs, it.answer),
+            pl = it.pl,
+            whyPl = it.whyPl,
+        )
+    }.sortedWith(compareBy({ it.slot.category }, { it.slot.person }, { it.exerciseId }))
 
     override suspend fun note(category: VerbCategory): CategoryNote? = dao.note(category.code)?.toDomain()
 

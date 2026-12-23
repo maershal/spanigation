@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.domain.library
 
 import io.github.maershal.spanigation.domain.content.CategoryNote
+import io.github.maershal.spanigation.domain.content.FilledSentence
 import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.KnownContent
@@ -22,7 +23,7 @@ import kotlinx.coroutines.flow.Flow
 interface LibraryRepository {
     val summary: Flow<LibrarySummary>
 
-    /** Emits at once and then after every change of verbs, forms or explanations. */
+    /** Emits at once and then after every change of verbs, forms, explanations or sentences. */
     val changes: Flow<Unit>
 
     /**
@@ -40,6 +41,9 @@ interface LibraryRepository {
     ): Flow<VerbSearchPage>
 
     suspend fun verbEntry(verbId: String): VerbEntry?
+
+    /** Sentences whose target is a form of this verb, in the order of tenses and persons. */
+    suspend fun examples(verbId: String): List<VerbExample>
 
     suspend fun note(category: VerbCategory): CategoryNote?
 
@@ -105,6 +109,15 @@ data class VerbEntry(val verb: Verb, val forms: List<VerbForm>, val notApplicabl
     /** In display order. A tense known only from its confirmed gaps does not count. */
     val tensesWithForms: List<VerbCategory> get() = forms.map { it.slot.category }.distinct().sorted()
 }
+
+/** A sentence of the library shown with its answer. [slot] is the form that it teaches. */
+data class VerbExample(
+    val exerciseId: String,
+    val slot: FormSlot,
+    val sentence: FilledSentence,
+    val pl: String,
+    val whyPl: String,
+)
 
 /** What a question may show before it is answered. */
 data class FormTitle(val slot: FormSlot, val verb: Verb)

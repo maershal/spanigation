@@ -415,18 +415,24 @@ internal fun Note(note: CategoryNote, listen: ((String) -> Unit)?) {
     }
     NoteHeading(R.string.note_examples)
     for (example in note.examples) {
-        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-        Row {
-            Column(
-                modifier = Modifier.weight(1f).semantics(mergeDescendants = true) {},
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Text(spanish(example.es), fontWeight = FontWeight.Bold)
-                Text(example.pl, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(stringResource(R.string.note_why, example.whyPl))
-            }
-            ListenButton(example.es, example.es, listen)
+        Example(example.es, example.pl, example.whyPl, listen) { Text(spanish(example.es), fontWeight = FontWeight.Bold) }
+    }
+}
+
+/** One sentence below a line. [title] shows [es] in its own way. A screen reader stops once at the texts. */
+@Composable
+internal fun Example(es: String, pl: String, whyPl: String, listen: ((String) -> Unit)?, title: @Composable () -> Unit) {
+    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+    Row {
+        Column(
+            modifier = Modifier.weight(1f).semantics(mergeDescendants = true) {},
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            title()
+            Text(pl, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.note_why, whyPl))
         }
+        ListenButton(es, es, listen)
     }
 }
 

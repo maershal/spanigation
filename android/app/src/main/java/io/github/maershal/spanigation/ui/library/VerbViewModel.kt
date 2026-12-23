@@ -9,6 +9,7 @@ import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.VerbEntry
+import io.github.maershal.spanigation.domain.library.VerbExample
 import io.github.maershal.spanigation.domain.speech.Speaker
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -27,6 +28,7 @@ data class VerbPlace(
     val tab: TenseTab = TenseTab.INDICATIVE,
     val openTenses: Set<VerbCategory> = emptySet(),
     val openForms: Set<String> = emptySet(),
+    val areExamplesOpen: Boolean = false,
     /** The tense whose note covers the table. */
     val note: VerbCategory? = null,
 )
@@ -52,6 +54,7 @@ data class VerbState(
                         if (row is BookRow.Form && row.slot.formId in place.openForms) addAll(row.answers.map { it.answer })
                     }
                 }
+                if (place.areExamplesOpen) addAll(content.examples(place.tab).map { it.sentence.text })
             }
         }
 }
@@ -69,7 +72,11 @@ sealed interface VerbContent {
         val entry: VerbEntry,
         val pages: Map<VerbCategory, BookPage>,
         val notes: Map<VerbCategory, CategoryNote>,
-    ) : VerbContent
+        val examples: List<VerbExample> = emptyList(),
+    ) : VerbContent {
+        /** Sentences stand next to the tenses that they teach. */
+        fun examples(tab: TenseTab): List<VerbExample> = examples.filter { TenseTab.of(it.slot.category) == tab }
+    }
 }
 
 /** Reads the availability of all tenses, but the forms and explanations only of [openTenses]. */
@@ -80,6 +87,7 @@ suspend fun LibraryRepository.verbContent(verbId: String, openTenses: Set<VerbCa
         entry = entry,
         pages = known.filter { it in openTenses }.associateWith { bookPage(verbId, it) },
         notes = known.mapNotNull { note(it) }.associateBy { it.category },
+        examples = examples(verbId),
     )
 }
 
@@ -89,6 +97,8 @@ interface VerbActions {
     fun setUnfolded(tense: VerbCategory, isUnfolded: Boolean)
 
     fun setUnfolded(formId: String, isUnfolded: Boolean)
+
+    fun setExamplesUnfolded(isUnfolded: Boolean)
 
     fun openNote(tense: VerbCategory)
 
@@ -133,6 +143,8 @@ class VerbViewModel(
     override fun setUnfolded(formId: String, isUnfolded: Boolean) =
         move { it.copy(openForms = it.openForms.with(formId, isUnfolded)) }
 
+    override fun setExamplesUnfolded(isUnfolded: Boolean) = move { it.copy(areExamplesOpen = isUnfolded) }
+
     override fun openNote(tense: VerbCategory) = move { it.copy(note = tense) }
 
     override fun closeNote() = move { it.copy(note = null) }
@@ -157,6 +169,7 @@ class VerbViewModel(
         saved[TAB] = next.tab.name
         saved[TENSES] = ArrayList(next.openTenses.map { it.code })
         saved[FORMS] = ArrayList(next.openForms)
+        saved[EXAMPLES] = next.areExamplesOpen
         saved[NOTE] = next.note?.code
         place.value = next
     }
@@ -167,6 +180,7 @@ class VerbViewModel(
             tab = TenseTab.valueOf(tab),
             openTenses = saved.get<List<String>>(TENSES).orEmpty().mapNotNull(VerbCategory::fromCode).toSet(),
             openForms = saved.get<List<String>>(FORMS).orEmpty().toSet(),
+            areExamplesOpen = saved[EXAMPLES] ?: false,
             note = saved.get<String>(NOTE)?.let(VerbCategory::fromCode),
         )
     }
@@ -175,6 +189,7 @@ class VerbViewModel(
         const val TAB = "tab"
         const val TENSES = "openTenses"
         const val FORMS = "openForms"
+        const val EXAMPLES = "openExamples"
         const val NOTE = "note"
     }
 }
