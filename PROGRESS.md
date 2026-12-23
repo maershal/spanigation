@@ -125,6 +125,17 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
 
+## Sprawdzone przy nowych sposobach odpowiadania (P03)
+
+2026-12-23 ([decyzje](DECISIONS.md) 162–167). Baza zostaje w wersji 4. `docs/`, `content/` i biblioteki bez zmian.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne | 242 z 242, w tym dobór opcji: powtarzalność, brak powtórzeń, wykluczenie wszystkich poprawnych wariantów, mała pula |
+| Kompilacja aplikacji i testów na emulator, lint | Bez błędów |
+
+Niewykonane: testy na emulatorze (nowe i dotychczasowe), oglądanie ekranów w obu motywach i na 320 dp z tekstem 200%, prawdziwy głos es-ES, prawdziwa klawiatura, TalkBack, telefon właściciela.
+
 ## Sprawdzone przy wygodzie rundy (P02)
 
 2026-12-23 ([decyzje](DECISIONS.md) 149–156). Baza przechodzi z wersji 3 do 4. `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu.
