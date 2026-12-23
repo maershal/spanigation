@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.data.library
 
 import androidx.room.withTransaction
 import io.github.maershal.spanigation.data.db.BatchOrigin
+import io.github.maershal.spanigation.data.db.DraftDao
 import io.github.maershal.spanigation.data.db.DraftEntity
 import io.github.maershal.spanigation.data.db.DraftRow
 import io.github.maershal.spanigation.data.db.ImportBatchEntity
@@ -79,7 +80,7 @@ class RoomPackImport(
     }
 
     override suspend fun open(draftId: String): OpenedDraft? {
-        val (row, text) = database.withTransaction { dao.waiting(draftId)?.let { it to content(draftId) } } ?: return null
+        val (row, text) = database.withTransaction { dao.waiting(draftId)?.let { it to dao.content(draftId) } } ?: return null
         val pack = check(text, row.draftBase)
         val isChanged = pack is PackResult.Accepted && pack.value.comparison.baseBatchId != row.baseBatchId ||
             dao.wasAnythingRevertedSince(row.updatedAt)
@@ -96,7 +97,7 @@ class RoomPackImport(
         database.withTransaction {
             dao.approvedAs(draftId)?.let { return@withTransaction approved(it) }
             val row = dao.waiting(draftId) ?: return@withTransaction ApprovalResult.Gone
-            check(content(draftId) == seen.text) { "The pack does not come from this draft" }
+            check(dao.content(draftId) == seen.text) { "The pack does not come from this draft" }
 
             // Compared from scratch with the library of this transaction. The numbers of batches are a part of the
             // comparison, so any change since the preview stops it, even one that this pack does not touch.
@@ -133,24 +134,23 @@ class RoomPackImport(
 
     override suspend fun reject(draftId: String) = dao.reject(draftId, clock.instant().toEpochMilli())
 
-    private suspend fun content(id: String): String = buildString {
-        var start = 1
-        while (true) {
-            val part = dao.contentPart(id, start, PART_LENGTH)
-            append(part)
-            val length = part.codePointCount(0, part.length)
-            if (length < PART_LENGTH) break
-            start += length
-        }
-    }
-
     /** A draft saved in an empty library is older than every batch. */
     private val DraftRow.draftBase get() = baseBatchId ?: 0
 
     private fun DraftRow.toDomain() = ImportDraft(id, titlePl, Instant.ofEpochMilli(updatedAt))
+}
 
-    private companion object {
-        /** At most 1 MiB in UTF-8, half of the window. */
-        const val PART_LENGTH = 256 * 1024
+/** The whole text of a draft, read in parts that fit in the window of a database cursor. */
+internal suspend fun DraftDao.content(id: String): String = buildString {
+    var start = 1
+    while (true) {
+        val part = contentPart(id, start, PART_LENGTH)
+        append(part)
+        val length = part.codePointCount(0, part.length)
+        if (length < PART_LENGTH) break
+        start += length
     }
 }
+
+/** At most 1 MiB in UTF-8, half of the window. */
+private const val PART_LENGTH = 256 * 1024

@@ -7,11 +7,12 @@ import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbForm
+import kotlinx.coroutines.flow.Flow
 
 /**
- * The packs that come with the starter deck in a new installation, in the order they are stored. The owner imported
- * and approved these very texts on the phone on 2026-12-23. As with [APPROVED_STARTER_DECK], never copy a new hash
- * here just to make a test pass: a changed or a new pack needs a report and the owner's consent first.
+ * The packs that come with the starter deck in a new installation, in the order they are stored. They were imported
+ * and approved on the owner's phone, at the owner's word, on 2026-12-23. As with [APPROVED_STARTER_DECK], never copy
+ * a new hash here just to make a test pass: a changed or a new pack needs a report and the owner's consent first.
  */
 val APPROVED_LIBRARY = listOf(
     PackRelease("miejsca-w-rankingu-1-35", "08b6860120aacd70fece39f5e49b1756b13919ce397fdd056ffc87747a2dfd0b"),
@@ -35,7 +36,22 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("czasowniki-1-400-rozkazy", "1cd781c12faa916292910b305192f41ea74b7b80c4c293de69c282ac801ec440"),
     PackRelease("granada-01", "8f897a189ca9ee677f9df6aef1b2d15b6aad136a8e56d1151097b5ec2a36f57b"),
     PackRelease("czasowniki-401-430", "157efbe9750abe92024b7cf647798ffd4407000a281883da1ca14c4c647575bb"),
+    PackRelease("zdania-01", "a0b413e8ba0462c5e680dcabc150400ff909a20e14672aba16cadc1ac8a4b777"),
+    PackRelease("zdania-02", "6d12815adf991ac5c77d880be43a9bc97fbdd5c7ed2b11cb736795ed671cbfc0"),
 )
+
+/** Approved packs that come with the app but are not in the library, e.g. because it is older than they are. */
+interface BundledPacks {
+    /**
+     * In the order in which they depend on each other. Empty until the files have been looked through, and for an empty
+     * library. A release is left out while its draft waits for a decision, once the draft was rejected, and as long as
+     * the release is in force. Nothing here changes the library: that takes [PackImport].
+     */
+    val availableUpdates: Flow<List<PackRelease>>
+
+    /** The text of [release] for [PackImport.check]. Throws [java.io.IOException] unless it is that very release. */
+    suspend fun read(release: PackRelease): String
+}
 
 /**
  * Joins packs that repeat each other's verbs, so that every record is stored once. A record that comes back with

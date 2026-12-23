@@ -28,7 +28,8 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 6. **Zmień zestaw.** Pierwsza wersja z czasami, osobami i częstością ([decyzje](DECISIONS.md) 137–139) jest w kodzie i czeka na odbiór właściciela. Poziomy, pozostałe filtry i zapisane zestawy zostają na później.
 7. **Rozkład form i kolejność listy.** Działanie ze znaczkiem typu zmiany, podobne formy i lista według częstości ([decyzje](DECISIONS.md) 140–143) są na telefonie właściciela i czekają na jego odbiór. Wszystkie 430 zatwierdzonych czasowników jest wbudowanych w aplikację.
 8. **Wygoda rundy** (P02). Cofanie oceny, podpowiedzi, zasada akcentu, ukryte znaczenie, tempo wymowy i długość rundy ([decyzje](DECISIONS.md) 149–156) są w kodzie i czekają na odbiór właściciela.
-9. **Quizy** (etap 09).
+9. **Wydajność przed P02–P10.** Lżejsze liczenie, pamięć stron książki i propozycje brakujących paczek ([decyzje](DECISIONS.md) 157–161) są w kodzie.
+10. **Quizy** (etap 09).
 
 ## Przygotowanie treści
 
@@ -45,6 +46,6 @@ Osobny tor, niezależny od ekranów. Zasady: [decyzje](DECISIONS.md) 116–128 i
 | CF-3 | Ranking 100 czasowników | Ukończony; ranking na podstawie COR92 i ParlaMint-ES |
 | Partia 3 | 70 czasowników z pozycjami, razem 105 | Zatwierdzona na telefonie właściciela |
 | Partia 4 | 295 czasowników do A2 i wczesnego B1, futuro i rozkazy, razem 400 | Zatwierdzona na telefonie właściciela |
-| CF-4 | Znaczenia, zdania i notki dla 100 czasowników | Znaczenia i cztery notki gotowe; 75 zdań dla 25 najczęstszych czasowników czeka na zatwierdzenie właściciela na telefonie |
+| CF-4 | Znaczenia, zdania i notki dla 100 czasowników | Znaczenia i cztery notki gotowe; 75 zdań dla 25 najczęstszych czasowników zatwierdzone i wbudowane; zostają zdania dla miejsc 26–100 |
 | CF-5 | Pomiary i projekt formatu v2 przed progiem 500 | Po CF-4 |
 | R09 | Skalowanie do 500, 1000 i 2000 | Częściowo: 400 na życzenie właściciela. Dalej wstrzymane do czasu kopii prywatnej (etap 12) |

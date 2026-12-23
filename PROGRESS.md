@@ -4,7 +4,7 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
-- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 606 form, 14 533 objaśnienia, 6 notek i 8 zdań. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, zostaje bez zmian.
+- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 606 form, 14 533 objaśnienia, 6 notek i 83 zdania. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, zostaje bez zmian.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby i miejsca w rankingu. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
@@ -157,6 +157,20 @@ Telefon właściciela, 2026-12-23: na jego polecenie aplikacja zaktualizowana do
 
 Niewykonane: „Zmień zestaw” i runda z nowym zestawem na telefonie, ekran poziomo i TalkBack na nowym ekranie.
 
+## Sprawdzone przy wbudowaniu 75 zdań
+
+2026-12-23. Nowa instalacja dostaje teraz 23 paczki, w tym `zdania-01` i `zdania-02`. Zmieniły się tylko lista paczek i oczekiwane liczby w testach. Istniejącej instalacji to nie dotyczy.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne i lint | 209 testów i lint bez błędów. Skróty 23 paczek zgadzają się z listą |
+| Testy na emulatorze | 40 testów startu, biblioteki i zatwierdzania bez błędów |
+| Czas pierwszego zapisu | Porównanie na tym samym emulatorze: bez obu paczek 14,6–14,9 s, z nimi 14,7–15,0 s i raz 29,8 s. Wcześniejsze 10–11 s zmierzono przy mniej zajętym komputerze. Zaraz po starcie emulatora zapis trwał raz 66 s |
+
+Telefon właściciela, 2026-12-23: aplikacja zaktualizowana do wersji z PR 49, tabele i ustawienia bez zmian. Potem na jego polecenie zaimportowane i zatwierdzone `czasowniki-401-430`, `zdania-01` i `zdania-02`, bez konfliktów i bez przejrzenia zdań przez właściciela. Baza: 430 haseł, 14 606 form, 14 533 objaśnienia, 6 notek, 83 zdania, `integrity_check` bez błędów. Odpowiedzi, terminy powtórek i trwająca runda bez zmian. Karta „Przykłady” przy *creer* pokazuje trzy zdania.
+
+Niewykonane: pozostałe testy na emulatorze (kod, który sprawdzają, się nie zmienił), odsłuch zdań i TalkBack na telefonie, ocena zdań przez osobę z Hiszpanii.
+
 ## Sprawdzone przy „Przykładach” na ekranie czasownika
 
 2026-12-23 ([decyzja](DECISIONS.md) 148). Schemat bazy, `docs/`, `content/` i biblioteki bez zmian. Emulator API 37, profil `Spanigation_M1_Testy` tylko do odczytu.
@@ -172,7 +186,7 @@ Niewykonane: telefon, TalkBack ze słuchu, odczyt zdań głosem es-ES. We wbudow
 
 ## Sprawdzone przy zdaniach dla 25 czasowników
 
-2026-12-23 ([decyzja](DECISIONS.md) 147). `content/zdania-01.json` (20 zdań) i `content/zdania-02.json` (55): po trzy zdania dla każdego z 25 najczęstszych czasowników, każde do innej formy. Styl próbki właściciel przyjął. Obie paczki czekają na jego zatwierdzenie na telefonie, aplikacja bez zmian.
+2026-12-23 ([decyzja](DECISIONS.md) 147). `content/zdania-01.json` (20 zdań) i `content/zdania-02.json` (55): po trzy zdania dla każdego z 25 najczęstszych czasowników, każde do innej formy. Styl próbki właściciel przyjął. Obie paczki zatwierdzone na telefonie na jego polecenie tego samego dnia.
 
 | Próba | Wynik |
 |---|---|
@@ -180,7 +194,7 @@ Niewykonane: telefon, TalkBack ze słuchu, odczyt zdań głosem es-ES. We wbudow
 | Testy lokalne aplikacji i lint | 205 testów i lint bez błędów, w tym walidator na obu paczkach |
 | `spanish-checker` | Hiszpańskie zdania i formy bez błędów. Formy nieregularne potwierdzone w Wikisłowniku, część regularnych tylko wzorcem. Poprawione trzy objaśnienia (01.14, 01.20, 02.15) i dwa przekłady (02.32, 02.35). Ponowna kontrola bez błędów; dwie ostatnie drobne zmiany wprowadzone w brzmieniu podanym przez niego |
 
-Niewykonane: import tych paczek na telefonie, ocena przez osobę z Hiszpanii.
+Niewykonane: ocena przez osobę z Hiszpanii.
 
 ## Sprawdzone przy ikonie i ekranie ładowania
 
@@ -207,7 +221,7 @@ Niewykonane: telefon, Android 8–11 (osobny układ ekranu ładowania, brak obra
 | Testy na emulatorze | 40 testów biblioteki, importu i ekranów bez błędów |
 | Pierwsze uruchomienie | Sam zapis 10–11 s w teście, w dwóch próbach. 430 haseł widać po 17–21 s od startu, razem z narzutem odczytu ekranu. Przy przeciążonym komputerze zapis trwał raz 52 s, a system raz zgłosił brak odpowiedzi; na spokojnym komputerze się to nie powtórzyło |
 
-Telefon właściciela, 2026-12-23: na jego polecenie aplikacja zaktualizowana do wersji z PR 43–45. Wszystkie 23 tabele i ustawienia były po aktualizacji identyczne, `integrity_check` bez błędów. Potem właściciel sam zaimportował i zatwierdził czasowniki 401–430.
+Telefon właściciela, 2026-12-23: na jego polecenie aplikacja zaktualizowana do wersji z PR 43–45. Wszystkie 23 tabele i ustawienia były po aktualizacji identyczne, `integrity_check` bez błędów. Czasowniki 401–430 trafiły do biblioteki telefonu dopiero po aktualizacji do wersji z PR 49: baza nie miała wcześniej śladu ich zatwierdzenia.
 
 Niewykonane: pozostałe testy na emulatorze (kod, który sprawdzają, się nie zmienił), odczyt bazy telefonu po tym imporcie (telefon był odłączony) i aktualizacja telefonu do tej wersji. Istniejącej instalacji ta zmiana nie dotyczy.
 
@@ -225,7 +239,7 @@ Niewykonane: ponowna instalacja na telefonie. Usunęłaby odpowiedzi i terminy, 
 
 ## Sprawdzone przy czasownikach 401–430
 
-2026-12-23 ([decyzja](DECISIONS.md) 144). Paczkę `content/czasowniki-401-430.json` właściciel zatwierdził na telefonie tego samego dnia.
+2026-12-23 ([decyzja](DECISIONS.md) 144). Paczka `content/czasowniki-401-430.json` zatwierdzona na telefonie na polecenie właściciela tego samego dnia.
 
 | Próba | Wynik |
 |---|---|

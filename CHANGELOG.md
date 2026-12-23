@@ -58,6 +58,7 @@
 - Nowa instalacja ma od razu wszystkie 430 zatwierdzonych czasowników, bez importowania paczek.
 - Napis pod kartą mówi „Mieszane czasowniki i osoby” tylko wtedy, gdy to prawda. W rundzie z jedną osobą podaje tę osobę.
 - „Przykłady” na ekranie czasownika: zdania z wyróżnioną formą, przekładem, wyjaśnieniem i odsłuchem.
+- Nowa instalacja ma od razu 75 zdań dla 25 najczęstszych czasowników, bez importowania paczek.
 - Podgląd paczki pokazuje zdanie z wielką literą, gdy zaczyna je wstawiona forma.
 
 ### Dokumentacja i treść
@@ -77,6 +78,10 @@
 - „Podpowiedź” na karcie: najpierw typ zmiany i grupa czasownika, potem początek odpowiedzi. Dopiero drugi krok liczy się jako pomoc.
 - Opcje ćwiczeń pod ikoną nad kartą: ukryte polskie znaczenie, zasada dla samego akcentu, tempo wymowy, czytanie odpowiedzi od razu i długość rundy od 5 do 30 kart.
 - Baza przechodzi z wersji 3 do 4 bez zmiany zapisanych ocen. Starsza wersja aplikacji nie otworzy już takiej bazy.
+- 75 zdań z luką dla 25 najczęstszych czasowników, po trzy na czasownik.
+- Starsza instalacja widzi w „Importuj paczkę” zatwierdzone paczki z aplikacji, których jej brakuje. Każda przechodzi przez podgląd, zgodę i możliwość cofnięcia.
+- „Dzisiaj”, „Zmień zestaw”, książka i tabele czasów wykonują mniej pracy przy dużej bibliotece.
+- Runda z nieczytelnym zapisem filtra otwiera się i można ją dokończyć.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

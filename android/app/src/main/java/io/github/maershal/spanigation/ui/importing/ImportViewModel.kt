@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.library.ApprovalResult
+import io.github.maershal.spanigation.domain.library.BundledPacks
 import io.github.maershal.spanigation.domain.library.CheckedPack
 import io.github.maershal.spanigation.domain.library.ConflictId
 import io.github.maershal.spanigation.domain.library.Decision
@@ -11,12 +12,12 @@ import io.github.maershal.spanigation.domain.library.ImportDraft
 import io.github.maershal.spanigation.domain.library.OpenedDraft
 import io.github.maershal.spanigation.domain.library.PackFiles
 import io.github.maershal.spanigation.domain.library.PackImport
+import io.github.maershal.spanigation.domain.library.PackRelease
 import io.github.maershal.spanigation.domain.library.Resolution
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -32,7 +33,8 @@ import kotlinx.coroutines.withContext
 data class ImportState(
     val step: ImportStep = ImportStep.Start(),
     val drafts: List<ImportDraft>? = emptyList(),
-    val isDeckUpdateOffered: Boolean = false,
+    /** Approved packs of the app that the library lacks, in the order in which to add them. */
+    val updates: List<PackRelease> = emptyList(),
 )
 
 sealed interface ImportStep {
@@ -75,8 +77,8 @@ interface ImportActions {
     fun pickerMissing()
     fun openDraft(draftId: String)
 
-    /** Shows what the newer bundled deck would change. It goes the same way as any other pack. */
-    fun openDeckUpdate()
+    /** Shows what a pack of the app would change. It goes the same way as any other pack. */
+    fun openUpdate(release: PackRelease)
     fun save()
     fun decide(conflict: ConflictId, decision: Decision)
 
@@ -92,20 +94,19 @@ interface ImportActions {
 class ImportViewModel(
     private val files: PackFiles,
     private val packs: PackImport,
-    starterDeckUpdate: Flow<String?>,
+    private val bundled: BundledPacks,
 ) : ViewModel(), ImportActions {
     private val step = MutableStateFlow<ImportStep>(ImportStep.Start())
     private var checking: Job? = null
     private var resolving: Job? = null
     private var storing = false
-    private val deckUpdate = starterDeckUpdate.onStart { emit(null) }.catch { emit(null) }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val state: StateFlow<ImportState> = combine(
         step,
         packs.drafts.map<List<ImportDraft>, List<ImportDraft>?> { it }.catch { emit(null) },
-        deckUpdate,
-    ) { step, drafts, update -> ImportState(step, drafts, isDeckUpdateOffered = update != null) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ImportState())
+        bundled.availableUpdates.onStart { emit(emptyList()) }.catch { emit(emptyList()) },
+        ::ImportState,
+    ).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ImportState())
 
     override fun paste(text: String?) {
         if (text.isNullOrBlank()) return showStart(StartNotice.NO_TEXT)
@@ -125,10 +126,7 @@ class ImportViewModel(
         packs.open(draftId)?.let { show(it) } ?: ImportStep.Start(StartNotice.DRAFT_GONE)
     }
 
-    override fun openDeckUpdate() {
-        val text = deckUpdate.value ?: return
-        check { check(text) }
-    }
+    override fun openUpdate(release: PackRelease) = check { check(bundled.read(release)) }
 
     override fun save() {
         val shown = step.value as? ImportStep.Preview ?: return

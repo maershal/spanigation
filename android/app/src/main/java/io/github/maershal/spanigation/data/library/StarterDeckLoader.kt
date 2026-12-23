@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.data.library
 
 import android.database.sqlite.SQLiteException
 import android.util.Log
+import androidx.room.withTransaction
 import io.github.maershal.spanigation.data.db.BatchOrigin
 import io.github.maershal.spanigation.data.db.ImportBatchEntity
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
@@ -10,6 +11,7 @@ import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.content.PackValidator
 import io.github.maershal.spanigation.domain.content.ValidPack
+import io.github.maershal.spanigation.domain.library.BundledPacks
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.PackJoiner
 import io.github.maershal.spanigation.domain.library.PackRelease
@@ -18,22 +20,27 @@ import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
 import java.time.Clock
+import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 
 /**
  * Stores the bundled deck once. Later starts change nothing, even if a newer app bundles other content: an approved
- * release is then only offered as [update], for the preview and conflict rules of the importer.
+ * release is then only offered in [availableUpdates], for the preview and conflict rules of the importer.
  *
  * A library that is still empty also gets the packs of [library], together with the deck or not at all. An installation
- * that already has something keeps what the owner chose to import, so it never gets them by itself.
+ * that already has something keeps what the owner chose to import: the packs it lacks are only offered too.
  *
  * [trustOf] decides about the exact text that was bundled; null means it is not approved for this build.
- * Reads and parses on the calling thread, so call it off the main thread.
+ * [load] and [lookForUpdates] read and parse on the calling thread, so call them off the main thread.
  */
 class StarterDeckLoader(
     private val database: SpanigationDatabase,
@@ -43,27 +50,45 @@ class StarterDeckLoader(
     private val openDeck: () -> InputStream,
     private val library: List<PackRelease> = emptyList(),
     private val openPack: (PackRelease) -> InputStream = { throw IOException("No packs") },
-) {
+) : BundledPacks {
     private class BundledDeck(val text: String, val pack: ValidPack) {
         val release = PackRelease(pack.content.id, contentHash(text))
     }
 
     private val inserter = ContentInserter(database)
-    private val approved = MutableStateFlow<BundledDeck?>(null)
+    private val approved = MutableStateFlow<List<PackRelease>>(emptyList())
 
-    /**
-     * The text of an approved release that an earlier one in the library could be updated to, or null. It is not
-     * offered while its draft waits for a decision, after the draft was rejected, or once it was approved here and
-     * not undone.
-     */
+    /** By ID of the draft. The text of a draft never changes, so it is read only once. */
+    private val draftHashes = ConcurrentHashMap<String, String>()
+
+    // Only names and hashes are kept: the texts together take several megabytes.
     @OptIn(ExperimentalCoroutinesApi::class)
-    val update: Flow<String?> = approved.flatMapLatest { deck ->
-        if (deck == null) {
-            flowOf(null)
+    override val availableUpdates: Flow<List<PackRelease>> = approved.flatMapLatest { releases ->
+        if (releases.isEmpty()) {
+            flowOf(emptyList())
         } else {
-            database.draftDao().canBeOffered(deck.release.packId, deck.release.contentHash, deck.text)
-                .map { canBeOffered -> deck.text.takeIf { canBeOffered } }
+            // One flow for both tables: an approval changes them together and must not be seen half done.
+            database.invalidationTracker.createFlow("import_batches", "drafts").map { missing(releases) }
         }
+    }.distinctUntilChanged().flowOn(Dispatchers.IO)
+
+    private suspend fun missing(releases: List<PackRelease>): List<PackRelease> {
+        val (inForce, drafts) = database.withTransaction {
+            if (!database.contentInsertDao().hasAnyPack()) return@withTransaction null
+            database.draftDao().run { releasesInForce() to unapproved(releases.map { it.packId }) }
+        } ?: return emptyList()
+        val decided = drafts.map { draft ->
+            val hash = draftHashes[draft.id]
+                ?: contentHash(database.draftDao().content(draft.id)).also { draftHashes[draft.id] = it }
+            PackRelease(draft.packId, hash)
+        }
+        return releases - inForce.toSet() - decided.toSet()
+    }
+
+    override suspend fun read(release: PackRelease): String = withContext(Dispatchers.IO) {
+        val text = readText { if (release.packId == PACK_ID) openDeck() else openPack(release) }
+        if (contentHash(text) != release.contentHash) throw IOException("Not the approved release")
+        text
     }
 
     suspend fun load(): StarterDeckState {
@@ -84,18 +109,18 @@ class StarterDeckLoader(
     }
 
     /**
-     * Fills [update] and stores nothing. Call it after [load], which does not wait for it: neither reading the
+     * Fills [availableUpdates] and stores nothing. Call it after [load], which does not wait for it: neither reading the
      * bundled file nor trouble with it may hold up learning from the library that is already there.
      */
-    fun lookForUpdate() {
+    fun lookForUpdates() {
         val deck = try {
-            (read() as? PackResult.Accepted)?.value
+            (read() as? PackResult.Accepted)?.value?.release
         } catch (e: IOException) {
             failed(e)
             null
         }
         // A trial build does not offer an unapproved release: approving an import would mark it as approved.
-        approved.value = deck?.takeIf { trustOf(it.release) == ContentTrust.APPROVED }
+        approved.value = listOfNotNull(deck?.takeIf { trustOf(it) == ContentTrust.APPROVED }) + library
     }
 
     private suspend fun readAndStore(): StarterDeckState {
@@ -138,8 +163,7 @@ class StarterDeckLoader(
         known: KnownContent = KnownContent.Empty,
         open: () -> InputStream = openDeck,
     ): PackResult<BundledDeck> {
-        // One spelling of line endings, so that a rejected draft is recognised in a build made elsewhere.
-        val text = open().use { it.readBytes() }.decodeToString(throwOnInvalidSequence = true).withLfEndings()
+        val text = readText(open)
         return when (val parsed = reader.read(text)) {
             is PackResult.Accepted -> when (val pack = PackValidator.validate(parsed.value, known)) {
                 is PackResult.Accepted -> PackResult.Accepted(BundledDeck(text, pack.value))
@@ -148,6 +172,10 @@ class StarterDeckLoader(
             is PackResult.Rejected -> parsed
         }
     }
+
+    /** One spelling of line endings, so that a pack is recognised in a build made elsewhere. */
+    private fun readText(open: () -> InputStream): String =
+        open().use { it.readBytes() }.decodeToString(throwOnInvalidSequence = true).withLfEndings()
 
     private fun failed(cause: Exception): StarterDeckState {
         // The type alone: messages may quote content.

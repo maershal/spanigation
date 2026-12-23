@@ -26,7 +26,6 @@ import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.LibraryRepository
-import io.github.maershal.spanigation.domain.library.isMixed
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.Clock
 import java.time.LocalDate
@@ -69,21 +68,11 @@ class RoomSessionRepository(
                     available = statuses.count { it != ReviewStatus.SCHEDULED },
                     nextDueDay = nextDueDay(candidates, today),
                     categories = candidates.map { it.slot.category }.distinct().sorted(),
-                    nextRoundIsMixed = isMixed(kind, candidates, today, maxQuestions),
+                    nextRoundIsMixed = SessionPlanner.willNextRoundBeMixed(candidates, today, maxQuestions),
                     roundSize = maxQuestions,
                 )
             }
         }.distinctUntilChanged()
-
-    /**
-     * Whether the next round would really hold several verbs and several persons. The seed only breaks ties,
-     * so any one shows how varied a round can be.
-     */
-    private fun isMixed(kind: ItemKind, candidates: List<PlanCandidate>, today: LocalDate, maxQuestions: Int): Boolean {
-        val request = PlanRequest(kind, candidates, correctionsOnly = false, today, seed = 0, maxQuestions = maxQuestions)
-        val round = SessionPlanner.plan(request)
-        return isMixed(round.map { it.slot })
-    }
 
     override suspend fun start(request: SessionRequest): StartResult = database.withTransaction {
         val open = openSession(request.kind)

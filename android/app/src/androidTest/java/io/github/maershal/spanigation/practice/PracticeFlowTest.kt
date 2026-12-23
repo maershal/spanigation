@@ -79,6 +79,7 @@ import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.data.library.RoomChangeHistory
 import io.github.maershal.spanigation.data.library.RoomPackImport
+import io.github.maershal.spanigation.db.CountingLibrary
 import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
@@ -94,6 +95,8 @@ import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.UndoResult
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
@@ -187,6 +190,9 @@ class PracticeFlowTest {
     private val sessions
         get() = RoomSessionRepository(db.database, db.repository, time, { time.zone }, timeSignals) { 7 }
     private val reviews get() = RoomReviewRepository(db.database, time) { time.zone }
+
+    /** Takes the place of the plain repository under the practice screen. */
+    private var library: LibraryRepository? = null
 
     private fun newDraftKeeper() = DraftKeeper(
         store = { question, draft ->
@@ -1161,6 +1167,27 @@ class PracticeFlowTest {
         assertRows("conseguí" to true, "consiguieron" to false)
     }
 
+    @Test
+    fun pageOfTheBookIsReadAgainOnlyAfterAChange() {
+        val counting = CountingLibrary(db.repository)
+        library = counting
+        openRound()
+        tap("Książka")
+        waitFor("Budowa formy")
+        tapRow("consiguieron")
+        compose.waitUntilAtLeastOneExists(hasText("Posłuchaj: consiguieron", substring = true), TIMEOUT)
+        tapRow("conseguí")
+        waitUntilGone("Posłuchaj: conseguí, yo")
+        assertRows("conseguí" to false, "consiguieron" to true)
+        assertEquals(listOf(VerbCategory.PRETERITE), counting.pages)
+        assertEquals(setOf("conseguir.pret.3pl"), question().openBookForms)
+
+        runBlocking { db.repository.setInPractice(PracticeTarget.FORM, "conseguir.pret.2sg", false) }
+        // The news travels on its own, so the first tap may still come before it.
+        repeat(10) { if (counting.pages.size == 1) tapRow("consiguió") }
+        compose.waitUntil(TIMEOUT) { counting.pages.size == 2 }
+    }
+
     /** Back right after a tap on a row may win or lose the race, but it must leave a consistent screen. */
     @Test
     fun quickBackAfterUnfoldingLosesNothing() {
@@ -2008,7 +2035,7 @@ class PracticeFlowTest {
         if (isHome) {
             val model = viewModel {
                 val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = false))
-                HomeViewModel(AppInfo("test", isTrialBuild = true), db.repository, deck, flowOf(null), sessions, settings)
+                HomeViewModel(AppInfo("test", isTrialBuild = true), db.repository, deck, flowOf(emptyList()), sessions, settings)
             }
             val state by model.state.collectAsStateWithLifecycle()
             HomeScreen(
@@ -2016,7 +2043,7 @@ class PracticeFlowTest {
                 HomeActions(onStart = model::start, onEndRound = model::endRound, onThemeChange = model::setTheme),
             )
         } else {
-            val model = viewModel { PracticeViewModel(sessions, reviews, db.repository, settings, drafts, speaker, clock) }
+            val model = viewModel { PracticeViewModel(sessions, reviews, library ?: db.repository, settings, drafts, speaker, clock) }
             this.model = model
             // Keeps the state of a covered screen, as the navigation of the app does.
             val screens = rememberSaveableStateHolder()

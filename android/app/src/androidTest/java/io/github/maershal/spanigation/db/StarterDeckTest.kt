@@ -21,6 +21,7 @@ import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.Conflict
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.LibrarySummary
+import io.github.maershal.spanigation.domain.library.PackRelease
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.UndoResult
 import io.github.maershal.spanigation.domain.library.starterDeckTrust
@@ -37,6 +38,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -157,11 +159,11 @@ class StarterDeckTest {
         }
         Log.i("BundledLibrary", "Stored in $time ms")
         db.reopen()
-        val whole = LibrarySummary(verbs = 430, forms = 14606, builds = 14533, notes = 6, exercises = 8, hasExamples = false)
+        val whole = LibrarySummary(verbs = 430, forms = 14606, builds = 14533, notes = 6, exercises = 83, hasExamples = false)
         assertEquals(whole, db.repository.summary.first())
         assertEquals(0L, db.long("SELECT COUNT(*) FROM verbs WHERE id IN ('ser', 'tener', 'garantizar') AND rank IS NULL"))
         assertEquals(StarterDeckState.Ready(loadedNow = false), db.wholeLibraryLoader().load())
-        for (name in listOf("czasowniki-25-presente", "miejsca-w-rankingu-1-35", "czasowniki-1-400-rozkazy", "czasowniki-401-430")) {
+        for (name in listOf("czasowniki-25-presente", "miejsca-w-rankingu-1-35", "czasowniki-1-400-rozkazy", "czasowniki-401-430", "zdania-02")) {
             val checked = TestDatabase.accepted(imports.check(TestDatabase.sample("$name.json")))
             assertEquals(emptyList<Any>(), checked.comparison.conflicts)
             assertEquals(ApprovalResult.Approved(0, 0), imports.approve(imports.save(checked).id, checked, emptyMap()))
@@ -187,6 +189,55 @@ class StarterDeckTest {
         assertEquals(35, db.repository.summary.first().verbs)
     }
 
+    @Test
+    fun libraryOlderThanThePacksIsOfferedTheMissingOnesInOrder() = runBlocking {
+        everyday(bundled).load()
+        val before = db.dump()
+        val loader = db.wholeLibraryLoader()
+        assertEquals(StarterDeckState.Ready(loadedNow = false), loader.load())
+        assertEquals("Nothing before the files are looked through", emptyList<PackRelease>(), loader.availableUpdates.first())
+        loader.lookForUpdates()
+        assertEquals(APPROVED_LIBRARY, loader.availableUpdates.first())
+        assertEquals("Only offered", before, db.dump())
+
+        val (places, present, past) = APPROVED_LIBRARY
+        // Approved from the app.
+        val checked = TestDatabase.accepted(imports.check(loader.read(places)))
+        val draft = imports.save(checked)
+        assertEquals("Its draft is on the list instead", APPROVED_LIBRARY - places, loader.availableUpdates.first())
+        assertTrue(imports.approve(draft.id, checked, emptyMap()) is ApprovalResult.Approved)
+        assertEquals(APPROVED_LIBRARY - places, loader.availableUpdates.first())
+        // Approved from a file, saved with other line endings.
+        val file = TestDatabase.accepted(imports.check(loader.read(present).replace("\n", "\r\n")))
+        assertTrue(imports.approve(imports.save(file).id, file, emptyMap()) is ApprovalResult.Approved)
+        // Rejected.
+        imports.reject(imports.save(TestDatabase.accepted(imports.check(loader.read(past)))).id)
+        val left = APPROVED_LIBRARY.drop(3)
+        assertEquals(left, loader.availableUpdates.first())
+
+        db.reopen()
+        val restarted = db.wholeLibraryLoader().apply { lookForUpdates() }
+        assertEquals("A rejected pack does not come back", left, restarted.availableUpdates.first())
+        val history = RoomChangeHistory(db.database, TestDatabase.clock)
+        assertTrue(history.undo(checkNotNull(history.preview(history.undoable.first().first().batchId))) is UndoResult.Undone)
+        assertEquals("An undone one does", listOf(present) + left, restarted.availableUpdates.first())
+    }
+
+    @Test
+    fun missingPacksAreNotOfferedToAnEmptyOrACompleteLibrary() = runBlocking {
+        val loader = db.wholeLibraryLoader(APPROVED_LIBRARY.take(2)).apply { lookForUpdates() }
+        assertEquals("Empty", emptyList<PackRelease>(), loader.availableUpdates.first())
+        assertEquals(StarterDeckState.Ready(loadedNow = true), loader.load())
+        assertEquals("Complete", emptyList<PackRelease>(), loader.availableUpdates.first())
+    }
+
+    @Test
+    fun aFileThatIsNotTheOfferedReleaseIsNotRead() = runBlocking {
+        val changed = APPROVED_LIBRARY.first().copy(contentHash = "0")
+        assertThrows(IOException::class.java) { runBlocking { db.wholeLibraryLoader(listOf(changed)).read(changed) } }
+        Unit
+    }
+
     // What the app would bundle after an edit. These are copies: the file in content/ stays as it is.
     private val bundled by lazy {
         db.appAsset(StarterDeckLoader.ASSET_PATH).use { it.readBytes().decodeToString() }.replace("\r\n", "\n")
@@ -204,11 +255,11 @@ class StarterDeckTest {
         trustOf = { if (it.contentHash == contentHash(text)) ContentTrust.APPROVED else null },
     ) { text.byteInputStream() }
 
-    /** One start of the app over a library that already has the deck. Returns what it offers. */
+    /** One start of the app over a library that already has the deck. Returns the text of the deck it offers. */
     private suspend fun start(loader: StarterDeckLoader): String? {
         assertEquals(StarterDeckState.Ready(loadedNow = false), loader.load())
-        loader.lookForUpdate()
-        return loader.update.first()
+        loader.lookForUpdates()
+        return loader.availableUpdates.first().singleOrNull()?.let { loader.read(it) }
     }
 
     private val imports get() = RoomPackImport(db.database, db.repository, JsonContentPackReader(), TestDatabase.clock)

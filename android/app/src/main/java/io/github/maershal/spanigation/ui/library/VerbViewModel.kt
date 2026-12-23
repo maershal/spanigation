@@ -79,13 +79,20 @@ sealed interface VerbContent {
     }
 }
 
-/** Reads the availability of all tenses, but the forms and explanations only of [openTenses]. */
-suspend fun LibraryRepository.verbContent(verbId: String, openTenses: Set<VerbCategory>): VerbContent {
+/**
+ * Reads the availability of all tenses, but the forms and explanations only of [openTenses]. Pages found in [loaded]
+ * are not read again and new ones are added there, so it must not outlive a change of the library.
+ */
+suspend fun LibraryRepository.verbContent(
+    verbId: String,
+    openTenses: Set<VerbCategory>,
+    loaded: MutableMap<VerbCategory, BookPage> = mutableMapOf(),
+): VerbContent {
     val entry = verbEntry(verbId) ?: return VerbContent.Gone
     val known = TenseTab.entries.flatMap { entry.coverage(it) }.map { it.tense }
     return VerbContent.Ready(
         entry = entry,
-        pages = known.filter { it in openTenses }.associateWith { bookPage(verbId, it) },
+        pages = known.filter { it in openTenses }.associateWith { loaded.getOrPut(it) { bookPage(verbId, it) } },
         notes = known.mapNotNull { note(it) }.associateBy { it.category },
         examples = examples(verbId),
     )
@@ -126,11 +133,13 @@ class VerbViewModel(
     )
     private val attempt = MutableStateFlow(0)
 
-    private val content: Flow<VerbContent> =
-        combine(place.map { it.openTenses }.distinctUntilChanged(), attempt) { openTenses, _ -> openTenses }
-            .flatMapLatest { openTenses ->
-                library.changes.map { library.verbContent(verbId, openTenses) }.catch { emit(VerbContent.Failed) }
-            }
+    private val content: Flow<VerbContent> = attempt.flatMapLatest {
+        library.changes.flatMapLatest {
+            // Lives until the next change, so unfolding a tense reads only that one.
+            val loaded = mutableMapOf<VerbCategory, BookPage>()
+            place.map { it.openTenses }.distinctUntilChanged().map { library.verbContent(verbId, it, loaded) }
+        }.catch { emit(VerbContent.Failed) }
+    }
 
     val state: StateFlow<VerbState> = combine(place, content, speaker.isAvailable, ::VerbState)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), VerbState(place.value))

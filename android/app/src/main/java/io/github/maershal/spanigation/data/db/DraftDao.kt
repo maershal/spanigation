@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.data.db
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import io.github.maershal.spanigation.domain.library.PackRelease
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -50,24 +51,23 @@ interface DraftDao {
     )
     suspend fun changeCounts(batchId: Long): ChangeCountsRow
 
-    /**
-     * Whether a newer release of the bundled pack is still to be decided about: the library has another one, this
-     * one is not in force, and its text is neither waiting among the drafts nor rejected.
-     */
+    /** Packs in force, each with the hash of its text. */
     @Query(
         """
-        SELECT EXISTS(SELECT 1 FROM import_batches WHERE packId = :packId AND origin = 'BUNDLED')
-            AND NOT EXISTS(
-                SELECT 1 FROM import_batches
-                WHERE packId = :packId AND contentHash = :contentHash AND revertedAt IS NULL
-            )
-            AND NOT EXISTS(
-                SELECT 1 FROM drafts WHERE packId = :packId AND content = :content
-                AND NOT EXISTS (SELECT 1 FROM import_batches WHERE draftId = drafts.id)
-            )
+        SELECT packId, contentHash FROM import_batches
+        WHERE packId IS NOT NULL AND contentHash IS NOT NULL AND revertedAt IS NULL
         """,
     )
-    fun canBeOffered(packId: String, contentHash: String, content: String): Flow<Boolean>
+    suspend fun releasesInForce(): List<PackRelease>
+
+    /** Drafts of [packIds] that were never approved: they still wait or were rejected. */
+    @Query(
+        """
+        SELECT id, packId FROM drafts
+        WHERE packId IN (:packIds) AND NOT EXISTS (SELECT 1 FROM import_batches WHERE draftId = drafts.id)
+        """,
+    )
+    suspend fun unapproved(packIds: Collection<String>): List<DraftPackRow>
 
     @Query("SELECT EXISTS(SELECT 1 FROM import_batches WHERE revertedAt >= :time)")
     suspend fun wasAnythingRevertedSince(time: Long): Boolean
@@ -78,5 +78,7 @@ private const val IS_WAITING = "rejectedAt IS NULL AND packId IS NOT NULL " +
     "AND NOT EXISTS (SELECT 1 FROM import_batches WHERE draftId = drafts.id)"
 
 data class ChangeCountsRow(val added: Int, val changed: Int)
+
+data class DraftPackRow(val id: String, val packId: String)
 
 data class DraftRow(val id: String, val titlePl: String, val baseBatchId: Long?, val updatedAt: Long)
