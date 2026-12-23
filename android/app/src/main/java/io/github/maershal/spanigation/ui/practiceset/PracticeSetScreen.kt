@@ -150,7 +150,7 @@ private fun Persons(draft: PracticeSetDraft, change: ((PracticeSetDraft) -> Prac
             isOn = plural !in draft.persons,
         ) { isSkipped -> change { it.withPersons(listOf(plural), !isSkipped) } }
         Pronouns(draft, change)
-        if (draft.isWithoutFirstPerson) Secondary(stringResource(R.string.set_no_first_person))
+        if (draft.isWithoutFirstPerson) Secondary(spanishInPolish(R.string.set_no_first_person, "yo"))
     }
 }
 

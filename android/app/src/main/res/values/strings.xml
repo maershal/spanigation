@@ -97,7 +97,7 @@
     <string name="set_periphrasis">Konstrukcje</string>
     <string name="set_persons">Osoby</string>
     <string name="set_all_persons">Wszystkie osoby</string>
-    <string name="set_no_first_person">Rozkazy nie mają formy „yo”.</string>
+    <string name="set_no_first_person">Rozkazy nie mają formy %1$s.</string>
     <string name="set_ranks">Częstość w wybranych źródłach</string>
     <string name="set_ranks_hint">Ranking powstał z nagrań z lat 1991–1992 i debat hiszpańskiego parlamentu.</string>
     <string name="set_all_verbs">Wszystkie czasowniki</string>
@@ -113,7 +113,7 @@
     <string name="set_no_ending">Wybierz co najmniej jedną końcówkę bezokolicznika.</string>
     <string name="set_skip">Pomiń %1$s</string>
     <string name="set_pronouns">Wybierz pojedyncze zaimki</string>
-    <string name="set_pronouns_hint">Zdania z luką nie rozróżniają tych zaimków. Quizy pomijają osobę, której zaimki są wybrane tylko częściowo.</string>
+    <string name="set_pronouns_hint">Przy zdaniach z luką zapisana jest tylko osoba, a nie konkretny zaimek. Dlatego quizy pomijają osobę, której zaimki są wybrane tylko częściowo.</string>
     <string name="set_regularity">Regularność</string>
     <string name="set_regular">Regularne</string>
     <string name="set_irregular">Nieregularne</string>
@@ -266,7 +266,7 @@
     <string name="switch_next_round">Zmiana działa od następnej rundy. Oceny i terminy powtórek zostają.</string>
     <string name="switch_on_forms">Włącz wszystkie formy</string>
     <string name="switched_off_counts">Czasowniki wyłączone w całości przełącznikiem: %1$d\nFormy wyłączone osobno: %2$d</string>
-    <string name="switched_off_forms_hint">Czasownik, któremu zostały włączone formy, jest w grupie „W ćwiczeniach” z ich liczbą.</string>
+    <string name="switched_off_forms_hint">Czasownik, który ma jeszcze włączone formy, jest w grupie „W ćwiczeniach”. Obok widać ich liczbę.</string>
     <string name="switch_on_all">Włącz wszystko</string>
     <string name="switch_on_all_confirm">Włącz</string>
     <string name="switch_on_all_question">Włączyć wszystko?</string>
