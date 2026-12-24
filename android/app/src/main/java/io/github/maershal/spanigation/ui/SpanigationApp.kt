@@ -97,7 +97,8 @@ fun SpanigationApp(container: AppContainer) {
     val openSwitchedOff = {
         navigation.clearBackStack(Section.LIBRARY.route)
         navigation.navigate(Section.LIBRARY.route) {
-            popUpTo(HOME_ROUTE)
+            // Without it the way back to this section would open the list again.
+            popUpTo(HOME_ROUTE) { saveState = true }
             launchSingleTop = true
         }
         navigation.getBackStackEntry(Section.LIBRARY.route).savedStateHandle[LIBRARY_FILTER] = VerbFilter.SWITCHED_OFF.name

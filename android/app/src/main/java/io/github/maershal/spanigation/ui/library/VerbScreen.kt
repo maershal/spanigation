@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Card
@@ -38,6 +40,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -148,9 +151,8 @@ fun VerbScreen(
                     // Empty rather than absent, so that a saved position means the same after a rotation.
                     item(key = "verb") { if (!isTopFixed) top() }
                     item(key = "tabs") { if (!isTopFixed) tabs() }
-                    item(key = "practice") {
-                        PracticeSwitch(content.practice, state.saveFailed, actions::setVerbInPractice, actions::switchEverythingOn)
-                    }
+                    // About the star or any switch, so it stands above all of them.
+                    item(key = "failure") { if (state.saveFailed) SaveFailure() }
                     items(state.listed(coverage), key = { it.tense.code }) { tense ->
                         TenseCard(
                             coverage = tense,
@@ -179,6 +181,10 @@ fun VerbScreen(
                             coverage.isEmpty() -> Text(stringResource(R.string.tenses_none), Modifier.padding(vertical = 16.dp))
                             missing.isNotEmpty() -> MissingTenses(missing)
                         }
+                    }
+                    // Below the tenses, so that one of them still fits on an ordinary screen with a person unfolded.
+                    item(key = "practice") {
+                        PracticeSwitch(content.practice, actions::setVerbInPractice, actions::switchEverythingOn)
                     }
                 }
             }
@@ -211,10 +217,11 @@ private fun Top(
     }
 }
 
-/** A verb without forms has nothing to practise, so nothing to switch either. The failure may be about any switch. */
+/** A verb without forms has nothing to practise, so nothing to switch either. */
 @Composable
-private fun PracticeSwitch(practice: VerbPractice, saveFailed: Boolean, onChange: (Boolean) -> Unit, onSwitchOn: () -> Unit) {
-    Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+private fun PracticeSwitch(practice: VerbPractice, onChange: (Boolean) -> Unit, onSwitchOn: () -> Unit) {
+    val view = remember { BringIntoViewRequester() }
+    Column(Modifier.bringIntoViewRequester(view).padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (practice.forms > 0) {
             SwitchRow(
                 label = AnnotatedString(stringResource(R.string.switch_count, practice.practised, practice.forms)),
@@ -227,15 +234,25 @@ private fun PracticeSwitch(practice: VerbPractice, saveFailed: Boolean, onChange
                 SideButton(stringResource(R.string.switch_on_forms), onSwitchOn)
             }
         }
-        if (saveFailed) {
-            Text(
-                text = stringResource(R.string.today_save_failed),
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            )
+    }
+    // Switched off at the edge of the screen, the explanation would appear below it.
+    var wasOn by remember { mutableStateOf(practice.isOn) }
+    LaunchedEffect(practice.isOn) {
+        val isJustSwitchedOff = wasOn && !practice.isOn
+        wasOn = practice.isOn
+        if (isJustSwitchedOff) {
+            withFrameNanos {}
+            view.bringIntoView()
         }
     }
 }
+
+@Composable
+private fun SaveFailure() = Text(
+    text = stringResource(R.string.today_save_failed),
+    color = MaterialTheme.colorScheme.error,
+    modifier = Modifier.padding(bottom = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
+)
 
 @Composable
 private fun Quiet(text: String) =
