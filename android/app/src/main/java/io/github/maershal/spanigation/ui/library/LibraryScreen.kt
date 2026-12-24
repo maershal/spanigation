@@ -146,6 +146,7 @@ fun LibraryScreen(
             firstVisible = { if (isCompact) CONTROLS_INDEX else gridState.firstVisibleItemIndex },
             scrollTo = { gridState.scrollToItem(it) },
         )
+        if (isCompact) KeepTitleAwayWhenShrinking(gridState)
         LaunchedEffect(gridState, results.query, results.order, results.filter, results.matches.size, results.total) {
             snapshotFlow { gridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0 }
                 .first { it >= results.matches.size - ROWS_AHEAD }
@@ -289,6 +290,21 @@ internal fun ReturnToTopOnChange(choice: String, firstVisible: () -> Int, scroll
             shownChoice = choice
             // The controls stay where they are, also when the title has been scrolled away.
             if (firstVisible() >= CONTROLS_INDEX) scrollTo(CONTROLS_INDEX)
+        }
+    }
+}
+
+/**
+ * As long as everything fits, a list cannot scroll its title away. When the keyboard then takes its part of the screen,
+ * the title would stay and push the results under it.
+ */
+@Composable
+private fun KeepTitleAwayWhenShrinking(gridState: LazyGridState) {
+    LaunchedEffect(gridState) {
+        var height = 0
+        snapshotFlow { gridState.layoutInfo.viewportSize.height }.collect {
+            if (it < height && gridState.firstVisibleItemIndex < CONTROLS_INDEX) gridState.scrollToItem(CONTROLS_INDEX)
+            height = it
         }
     }
 }
