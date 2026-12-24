@@ -147,6 +147,8 @@ fun VerbScreen(
                     // Empty rather than absent, so that a saved position means the same after a rotation.
                     item(key = "verb") { if (!isTopFixed) top() }
                     item(key = "tabs") { if (!isTopFixed) tabs() }
+                    // About the star or any switch, so it stands above all of them.
+                    item(key = "failure") { if (state.saveFailed) SaveFailure() }
                     items(coverage, key = { it.tense.code }) { tense ->
                         TenseCard(
                             coverage = tense,
@@ -173,7 +175,7 @@ fun VerbScreen(
                     }
                     // Below the tenses, so that one of them still fits on an ordinary screen with a person unfolded.
                     item(key = "practice") {
-                        PracticeSwitch(content.practice, state.saveFailed, actions::setVerbInPractice, actions::switchEverythingOn)
+                        PracticeSwitch(content.practice, actions::setVerbInPractice, actions::switchEverythingOn)
                     }
                 }
             }
@@ -206,9 +208,9 @@ private fun Top(
     }
 }
 
-/** A verb without forms has nothing to practise, so nothing to switch either. The failure may be about any switch. */
+/** A verb without forms has nothing to practise, so nothing to switch either. */
 @Composable
-private fun PracticeSwitch(practice: VerbPractice, saveFailed: Boolean, onChange: (Boolean) -> Unit, onSwitchOn: () -> Unit) {
+private fun PracticeSwitch(practice: VerbPractice, onChange: (Boolean) -> Unit, onSwitchOn: () -> Unit) {
     Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (practice.forms > 0) {
             SwitchRow(
@@ -222,15 +224,15 @@ private fun PracticeSwitch(practice: VerbPractice, saveFailed: Boolean, onChange
                 SideButton(stringResource(R.string.switch_on_forms), onSwitchOn)
             }
         }
-        if (saveFailed) {
-            Text(
-                text = stringResource(R.string.today_save_failed),
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            )
-        }
     }
 }
+
+@Composable
+private fun SaveFailure() = Text(
+    text = stringResource(R.string.today_save_failed),
+    color = MaterialTheme.colorScheme.error,
+    modifier = Modifier.padding(bottom = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
+)
 
 @Composable
 private fun Quiet(text: String) =

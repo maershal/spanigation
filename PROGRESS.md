@@ -139,7 +139,7 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 | Liczenie puli na SQLite ze schematem bazy i wbudowanymi paczkami | Pierwsze 400 czasowników: 346 bez zwrotnych, 54 zwrotne, 256/73/71 na `-ar/-er/-ir`. Cała biblioteka (430): 376, 54, 275/81/74 |
 | `spanish-checker`, nowe teksty | Bez błędów; trzy drobne uwagi do polskich zdań poprawione |
 
-Niewykonane jeszcze: kompilacja aplikacji, lint, pełne testy lokalne, testy na emulatorze (w tym migracja 4 → 5), oglądanie ekranów, TalkBack i telefon właściciela.
+Niewykonane jeszcze: pełny przebieg na emulatorze, oglądanie ekranów, TalkBack i telefon właściciela.
 
 ## Quizy z luką (P04)
 
