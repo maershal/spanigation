@@ -143,7 +143,7 @@ Wykonane w chmurze:
 - Testy narzędzia (872, w tym 118 nowych), bez błędów.
 - Eksport: 400, 2338 i 4676 zdań dla 400 czasowników, 2514 z czasownikami 401–430.
 - Cała droga na sztucznych odpowiedziach: sześć batchy, poprawki, wznowienie i dwie paczki, które przeszły `factory check`.
-- 83 polskie przekłady z `zdania-01` i `zdania-02` przechodzą regułę „wygląda na polski”.
+- 75 polskich przekładów z `zdania-01` i `zdania-02` przechodzi regułę „wygląda na polski”.
 
 Niewykonane: próba z prawdziwym modelem i import takiej paczki w telefonie. `spanish-checker` nie był potrzebny: nie doszła żadna treść dla ucznia.
 
