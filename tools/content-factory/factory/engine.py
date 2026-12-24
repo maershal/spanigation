@@ -40,6 +40,8 @@ REGULAR = "Odmiana regularna w tym czasie."
 REGULAR_FORM = "Ta forma jest regularna."
 NO_REASON = (REGULAR, REGULAR_FORM)
 ONE_SYLLABLE = "Forma jednosylabowa nie ma znaku akcentu."
+# Friais and riais: only the spelling counts them as one syllable, and dé in the same tense does have an accent.
+ONE_WRITTEN_SYLLABLE = "W pisowni to jedna sylaba, dlatego ta forma nie ma znaku akcentu."
 HIATUS = "Akcent nad í pokazuje, że to osobna sylaba."
 SUBJ = "presente de subjuntivo"
 STRESS = " Znak akcentu pokazuje, że nacisk zostaje na tej samej sylabie."
@@ -187,8 +189,9 @@ def _join(verb: Verb, stem: Stem, ending: str, regular: str = REGULAR) -> Answer
         ending = ending[1:]
     whole = text + ending
     if len(nuclei(whole)) == 1 and ending.translate(PLAIN) != ending:
+        reason = ONE_WRITTEN_SYLLABLE if ending == "áis" and verb.group == "ir" else ONE_SYLLABLE
         ending = ending.translate(PLAIN)  # rio, riais, vi, veis
-        why = f"{why} {ONE_SYLLABLE}".strip()
+        why = f"{why} {reason}".strip()
         kinds.add("one syllable")
     inf = verb.base[-2:]
     blocks = _tidy([*(("replace", a, b) for a, b in stem.pieces),
