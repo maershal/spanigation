@@ -138,8 +138,10 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 | Schemat bazy | `5.json` różni się od `4.json` tylko tabelą `favorites`, wersją i skrótem |
 | Liczenie puli na SQLite ze schematem bazy i wbudowanymi paczkami | Pierwsze 400 czasowników: 346 bez zwrotnych, 54 zwrotne, 256/73/71 na `-ar/-er/-ir`. Cała biblioteka (430): 376, 54, 275/81/74 |
 | `spanish-checker`, nowe teksty | Bez błędów; trzy drobne uwagi do polskich zdań poprawione |
+| Testy na emulatorze (API 37), commit 42a497b | 335: 334 przeszły, 1 pominięty (głos es-ES). Pełny przebieg przerwała awaria systemu emulatora; klasy, których nie ukończył, powtórzono w całości na świeżym |
+| Obejrzane ekrany: zestaw, biblioteka, czasownik, książka, „Dzisiaj” | Jasny i ciemny motyw oraz tekst 200% (w ciemnym) bez ucięć. Znaleziona usterka: z listy otwartej przez „Pokaż wyłączone” nie dało się wrócić na „Dzisiaj”. Poprawiona, z testem |
 
-Niewykonane jeszcze: pełny przebieg na emulatorze, oglądanie ekranów, TalkBack i telefon właściciela.
+Niewykonane: rozwinięta lista pojedynczych zaimków na zrzutach, prawdziwy głos es-ES, TalkBack i telefon właściciela.
 
 ## Quizy z luką (P04)
 

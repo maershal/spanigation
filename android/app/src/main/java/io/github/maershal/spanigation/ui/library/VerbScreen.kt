@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Card
@@ -38,6 +40,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -211,7 +214,8 @@ private fun Top(
 /** A verb without forms has nothing to practise, so nothing to switch either. */
 @Composable
 private fun PracticeSwitch(practice: VerbPractice, onChange: (Boolean) -> Unit, onSwitchOn: () -> Unit) {
-    Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val view = remember { BringIntoViewRequester() }
+    Column(Modifier.bringIntoViewRequester(view).padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (practice.forms > 0) {
             SwitchRow(
                 label = AnnotatedString(stringResource(R.string.switch_count, practice.practised, practice.forms)),
@@ -223,6 +227,16 @@ private fun PracticeSwitch(practice: VerbPractice, onChange: (Boolean) -> Unit, 
                 Quiet(stringResource(R.string.switch_next_round))
                 SideButton(stringResource(R.string.switch_on_forms), onSwitchOn)
             }
+        }
+    }
+    // Switched off at the edge of the screen, the explanation would appear below it.
+    var wasOn by remember { mutableStateOf(practice.isOn) }
+    LaunchedEffect(practice.isOn) {
+        val isJustSwitchedOff = wasOn && !practice.isOn
+        wasOn = practice.isOn
+        if (isJustSwitchedOff) {
+            withFrameNanos {}
+            view.bringIntoView()
         }
     }
 }
