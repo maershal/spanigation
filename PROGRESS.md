@@ -173,8 +173,10 @@ Niewykonane: tryb samolotowy, pomiar skuteczności (np. *hablo* i *habló*), odm
 - `spanish-checker` przeczytał wszystkie. Znalazł 37 błędów, głównie w przekładach, i ponad 100 uwag. Błędy poprawiono, uwagi naniesiono poza kilkoma stylistycznymi, a ponowna kontrola zmienionych zdań nie wykazała błędów.
 - *Consistir* i *apetecer* mają zdania tylko w 3. osobie, bo w innych brzmią sztucznie.
 - Testy w chmurze: 880 narzędzia, 346 lokalnych aplikacji, lint i kompilacja, także testów na emulator, bez błędów. Wszystkie pięć paczek jest w APK.
+- Emulator na `26497a8`: 155 z 155 testów (`StarterDeckTest`, `MainActivityTest`, `VerbFlowTest`, `PracticeFlowTest`). Na 8 obejrzanych kartach ze wszystkich sześciu czasów wyróżniona jest właściwa forma, a skrypt potwierdził to dla wszystkich 2338 zdań.
+- Przy 320 dp i tekście 200% do przycisków oceny pod zdaniem trzeba przewinąć.
 
-Niewykonane: emulator, telefon właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
+Niewykonane: „Przykłady” w ciemnym motywie i przy 320 dp, czas pierwszego wczytania z nowymi paczkami, telefon właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## Narzędzia do przykładów zdań (E02)
 
