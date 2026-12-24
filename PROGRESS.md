@@ -147,7 +147,7 @@ Wykonane w chmurze:
 
 Niewykonane: testy na emulatorze i telefonie, TalkBack, odsłuch prawdziwym głosem. `spanish-checker` nie był potrzebny: nie doszła żadna treść dla ucznia, zdania są tylko w testach.
 
-Wymagają właściciela: zgoda na dopisanie pola do `docs/01-Wymagania.md` ([TODO](TODO.md)).
+Pole `examples` jest też opisane w `docs/01-Wymagania.md`, za zgodą właściciela z 2026-12-24.
 
 ## Przewodniki gramatyczne (P10)
 

@@ -274,7 +274,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po przykładach zdań (E01)
 - [ ] Testy na emulatorze: cały zestaw. W chmurze testy ekranów i bazy działały tylko na symulowanym Androidzie.
 - [ ] Treść: żadna paczka nie ma jeszcze `examples`, więc karta ćwiczenia nic nowego nie pokazuje. Tworzenie paczek to E02; każda wymaga `spanish-checker` i zgody właściciela.
-- [ ] Zgoda na uzupełnienie `docs/01-Wymagania.md`, format v1. Propozycja wiersza tabeli: „`examples` | Opcjonalna lista przykładów: `id`, `verbId`, `formId`, `answer`, `es`, `pl`, `targetStart`, `targetEnd` oraz opcjonalne `register` i `whyPl`. Miejsce formy liczy się w znakach Unicode po NFC, od zera, z końcem tuż za formą”. Pod tabelą „jedna z sześciu list” zmienia się na „jedna z siedmiu list”.
+- [x] Pole `examples` opisane w `docs/01-Wymagania.md` (format v1), za zgodą właściciela z 2026-12-24.
 - [ ] Na telefonie: rozwinąć „Przykłady”, przefiltrować czas, posłuchać zdania na karcie i przejść oba miejsca z TalkBackiem.
 
 ## Przed etapem 14
