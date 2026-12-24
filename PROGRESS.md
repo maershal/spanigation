@@ -152,7 +152,9 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 | `PracticeFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest` w Robolectric | 141 ze 147 po poprawce testu i powtórzeniu nieudanych. Sześć pozostałych nie przechodzi tam także bez tej zmiany |
 | Testy na emulatorze, commit 52656d3: `PracticeFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, `StatsDaoTest` | 156 z 156, bez pominiętych |
 
-Niewykonane: telefon właściciela, prawdziwe rozpoznawanie mowy i jego skuteczność, okno zgody na mikrofon, TalkBack. Rozpoznawanie w testach to atrapa.
+Telefon właściciela (Pixel 8 Pro, Android 17), 2026-12-24: aktualizacja do `19db996` zachowała postępy (baza 5 → 7, porównane wiersze). Właściciel sprawdził „Mówię” i ocenił, że jest okej. Mowę rozpoznaje tam `com.google.android.as`, pakiet bez uprawnienia `INTERNET`; współpracuje z `com.google.android.as.oss`, który je ma.
+
+Niewykonane: tryb samolotowy, pomiar skuteczności (np. *hablo* i *habló*), odmowa zgody na mikrofon, TalkBack. Rozpoznawanie w testach to atrapa.
 
 ## Narzędzia do przykładów zdań (E02)
 
