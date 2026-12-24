@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.MatchedForm
 import io.github.maershal.spanigation.domain.library.Page
+import io.github.maershal.spanigation.domain.library.VerbFilter
 import io.github.maershal.spanigation.domain.library.VerbMatch
 import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.VerbSearchPage
@@ -47,7 +48,7 @@ class VerbListTest {
         val slowAnswer = CompletableDeferred<Unit>()
         val slowStarted = CompletableDeferred<Unit>()
         // Even a search that ignores being cancelled must not get through.
-        val search = { query: String, page: Page, _: VerbOrder ->
+        val search = { query: String, page: Page, _: VerbOrder, _: VerbFilter ->
             flow {
                 if (query == "s") withContext(NonCancellable) {
                     slowStarted.complete(Unit)
@@ -76,7 +77,7 @@ class VerbListTest {
     @Test
     fun failureIsShownAndRepeatingTheSameQueryWorks() = runBlocking {
         var isBroken = true
-        val search = { _: String, page: Page, _: VerbOrder ->
+        val search = { _: String, page: Page, _: VerbOrder, _: VerbFilter ->
             flow {
                 if (isBroken) throw IOException("test")
                 emit(page(3, page))
@@ -92,7 +93,7 @@ class VerbListTest {
 
     @Test
     fun pagesGrowUntilEverythingIsLoaded() = runBlocking {
-        val search: (String, Page, VerbOrder) -> Flow<VerbSearchPage> = { _, page, _ -> flowOf(page(120, page)) }
+        val search: (String, Page, VerbOrder, VerbFilter) -> Flow<VerbSearchPage> = { _, page, _, _ -> flowOf(page(120, page)) }
         var request = VerbRequest()
         val sizes = mutableListOf<Int>()
         while (true) {
@@ -116,6 +117,8 @@ class VerbListTest {
         assertSame("Already on its way", next, next.withNextPage(results))
         val other = VerbRequest("sa")
         assertSame("Results of another query", other, other.withNextPage(results))
+        val favorites = VerbRequest("s", filter = VerbFilter.FAVORITES)
+        assertSame("Results of another filter", favorites, favorites.withNextPage(results))
         assertSame(request, request.withNextPage(VerbResults.Loading))
         assertSame(request, request.withNextPage(VerbResults.Failed))
         assertSame("Exactly one page", request, request.withNextPage(VerbResults.Ready("s", 50, verbs(50))))

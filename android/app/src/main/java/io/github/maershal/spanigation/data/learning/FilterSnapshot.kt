@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.INFINITIVE_ENDINGS
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -26,6 +27,8 @@ internal data class FilterSnapshot(
     val topics: List<String> = emptyList(),
     val hideCategory: Boolean = false,
     val hidePerson: Boolean = false,
+    val endings: List<String> = emptyList(),
+    val favoritesOnly: Boolean = false,
 ) {
     fun toDomain() = SessionFilter(
         forms = FormFilter(
@@ -36,6 +39,8 @@ internal data class FilterSnapshot(
             pronominal = pronominal.toSet(),
             maxRank = maxRank,
             includeUnranked = includeUnranked,
+            endings = endings.mapTo(mutableSetOf()) { ending -> known(ending, ending.takeIf { it in INFINITIVE_ENDINGS }) },
+            favoritesOnly = favoritesOnly,
         ),
         levels = levels.mapTo(mutableSetOf()) { Level.valueOf(it) },
         topics = topics.toSet(),
@@ -59,6 +64,8 @@ internal data class FilterSnapshot(
                 topics = filter.topics.toList(),
                 hideCategory = filter.hideCategory,
                 hidePerson = filter.hidePerson,
+                endings = filter.forms.endings.toList(),
+                favoritesOnly = filter.forms.favoritesOnly,
             ),
         )
 

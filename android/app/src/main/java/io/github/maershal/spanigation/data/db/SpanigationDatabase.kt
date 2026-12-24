@@ -42,11 +42,14 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         OccurrenceEntity::class,
         AttemptEntity::class,
         PracticeExclusionEntity::class,
+        FavoriteEntity::class,
     ],
     autoMigrations = [
         AutoMigration(from = 1, to = 2, spec = SeveralFormsInBook::class),
         // Only adds the empty table of practice exclusions.
         AutoMigration(from = 2, to = 3),
+        // Only adds the empty table of favourites.
+        AutoMigration(from = 4, to = 5),
     ],
 )
 abstract class SpanigationDatabase : RoomDatabase() {
@@ -65,7 +68,7 @@ abstract class SpanigationDatabase : RoomDatabase() {
     abstract fun learningDao(): LearningDao
 
     companion object {
-        const val VERSION = 4
+        const val VERSION = 5
         const val FILE_NAME = "spanigation.db"
 
         /** A voided grade no longer takes the place of a new one. No row changes. */

@@ -170,7 +170,7 @@ fun PracticeScreen(
             when (step) {
                 PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
                 is PracticeStep.Card -> Question(step, state, actions, returning, shortcuts, onOptions = { showsOptions = true })
-                is PracticeStep.Book -> BookContent(step, state.canListen, state.failed, actions, onAllTenses)
+                is PracticeStep.Book -> BookContent(step, state.marks, state.canListen, state.failed, actions, onAllTenses)
                 is PracticeStep.Finished -> {
                     SummaryCard(step, actions)
                     if (state.failed) FailureNotice(actions::retry)

@@ -5,6 +5,7 @@ import io.github.maershal.spanigation.domain.content.FilledSentence
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.library.HintPermission
+import io.github.maershal.spanigation.domain.library.VerbMarks
 import io.github.maershal.spanigation.ui.practice.BookActions
 import io.github.maershal.spanigation.ui.practice.Feedback
 import io.github.maershal.spanigation.ui.practice.Mark
@@ -25,6 +26,8 @@ data class QuizPlayState(
     val problemCount: Int = 0,
     /** The phone has a suitable voice. */
     val canListen: Boolean = false,
+    /** Switches of practice and stars, for the book. Null until they have been read. */
+    val marks: VerbMarks? = null,
 )
 
 sealed interface QuizStep {

@@ -159,7 +159,11 @@ internal fun <T> Choices(all: List<T>, selected: T, onSelect: (T) -> Unit, label
 }
 
 @Composable
-internal fun SwitchRow(@StringRes label: Int, isOn: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SwitchRow(@StringRes label: Int, isOn: Boolean, onChange: (Boolean) -> Unit) =
+    SwitchRow(AnnotatedString(stringResource(label)), isOn, onChange)
+
+@Composable
+internal fun SwitchRow(label: AnnotatedString, isOn: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -168,7 +172,7 @@ internal fun SwitchRow(@StringRes label: Int, isOn: Boolean, onChange: (Boolean)
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(label), Modifier.weight(1f))
+        Text(label, Modifier.weight(1f))
         Switch(isOn, onCheckedChange = null)
     }
 }

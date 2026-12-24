@@ -91,7 +91,7 @@ fun QuizPlayScreen(
             when (step) {
                 QuizStep.Loading, QuizStep.Closed -> if (state.failed) FailureNotice(actions::retry)
                 is QuizStep.Question -> Question(step, state, actions, returning)
-                is QuizStep.Book -> BookContent(step.book, state.canListen, state.failed, actions, onAllTenses)
+                is QuizStep.Book -> BookContent(step.book, state.marks, state.canListen, state.failed, actions, onAllTenses)
                 is QuizStep.Finished -> {
                     val overview = step.result.overview
                     SummaryCard(step.result, actions, repeatSentencesText(overview.toFix, overview.roundSize))

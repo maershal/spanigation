@@ -12,6 +12,7 @@ import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.library.FormTitle
+import io.github.maershal.spanigation.domain.library.VerbMarks
 import io.github.maershal.spanigation.domain.library.isMixed
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
@@ -38,6 +39,8 @@ data class PracticeState(
     val meaningShown: OccurrenceKey? = null,
     /** The audio question whose infinitive has been asked for in writing. */
     val infinitiveShown: OccurrenceKey? = null,
+    /** Switches of practice and stars, for the book. Null until they have been read. */
+    val marks: VerbMarks? = null,
 )
 
 enum class TypingProblem {
@@ -243,6 +246,10 @@ interface OptionActions {
 interface BookActions {
     fun setUnfolded(question: OccurrenceKey, formId: String, isUnfolded: Boolean)
     fun closeBook(question: OccurrenceKey)
+
+    /** Counts from the next round on. Neither this nor the star is help, and no grade changes. */
+    fun setFormInPractice(formId: String, isIn: Boolean)
+    fun setFavorite(verbId: String, isFavorite: Boolean)
     fun listen(text: String)
     fun retry()
 }

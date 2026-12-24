@@ -33,6 +33,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.click
@@ -91,6 +92,7 @@ import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
@@ -102,6 +104,7 @@ import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.UndoResult
@@ -1742,6 +1745,46 @@ class PracticeFlowTest {
     }
 
     @Test
+    fun aSetSwitchedOffWholeSaysSoAndLeadsToTheList() {
+        runBlocking {
+            db.loadStarterDeck()
+            db.repository.setFavorite("hacer", true)
+        }
+        settings.settings.update { it.copy(practiceSet = FormFilter(regularities = setOf(Regularity.IRREGULAR), favoritesOnly = true)) }
+        showHome()
+        waitFor("Tylko nieregularne · Ulubione")
+        waitFor("6 kart")
+        runBlocking { db.repository.setInPractice(PracticeTarget.VERB, "hacer", false) }
+        waitFor("Wszystkie karty z tego zestawu są wyłączone z ćwiczeń.")
+        tap("Pokaż wyłączone")
+        assertEquals(1, switchedOffOpened)
+        // The other reason for an empty set.
+        settings.settings.update { it.copy(practiceSet = FormFilter(categories = setOf(VerbCategory.FUTURE))) }
+        waitFor("Brak pasujących kart.")
+        compose.onNodeWithText("Pokaż wyłączone").assertDoesNotExist()
+    }
+
+    /** Neither the switch nor the star touches the open question. */
+    @Test
+    fun bookSwitchesTheFormOffAndMarksTheVerb() {
+        openRound()
+        tap("Książka")
+        waitFor("Budowa formy")
+        val asked = question()
+        tap("W ćwiczeniach: conseguí, yo")
+        compose.waitUntil(TIMEOUT) {
+            runBlocking { db.repository.practiceExclusions() } == PracticeExclusions(formIds = setOf("conseguir.pret.1sg"))
+        }
+        compose.onNodeWithText("W ćwiczeniach: conseguí, yo").assertIsOff()
+        pause()
+        compose.onNodeWithContentDescription("Dodaj do ulubionych").performScrollTo().performClick()
+        compose.waitUntilExactlyOneExists(hasContentDescription("Usuń z ulubionych"), TIMEOUT)
+        assertEquals(setOf("conseguir"), runBlocking { db.repository.favorites() })
+        assertEquals(asked, question())
+        assertEquals(0, attempts())
+    }
+
+    @Test
     fun emptyAndExhaustedPoolsOfferNoRound() {
         showHome()
         waitFor("Brak materiałów do ćwiczeń.")
@@ -2224,6 +2267,7 @@ class PracticeFlowTest {
 
     private var keyboardRequest: PlatformTextInputMethodRequest? = null
     private var isHome by mutableStateOf(false)
+    private var switchedOffOpened = 0
     private var shownTense by mutableStateOf<Pair<String, VerbCategory>?>(null)
     private var forcedSize by mutableStateOf<DpSize?>(null)
     private var fontScale by mutableStateOf(2f)
@@ -2288,7 +2332,10 @@ class PracticeFlowTest {
             val state by model.state.collectAsStateWithLifecycle()
             HomeScreen(
                 state,
-                HomeActions(onStart = model::start, onEndRound = model::endRound, onThemeChange = model::setTheme),
+                HomeActions(
+                    onStart = model::start, onEndRound = model::endRound, onThemeChange = model::setTheme,
+                    onShowSwitchedOff = { switchedOffOpened++ },
+                ),
             )
         } else {
             val model = viewModel { PracticeViewModel(sessions, reviews, library ?: db.repository, settings, drafts, speaker, clock) }

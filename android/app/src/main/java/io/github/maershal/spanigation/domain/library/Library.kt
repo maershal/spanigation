@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.Flow
 interface LibraryRepository {
     val summary: Flow<LibrarySummary>
 
-    /** Emits at once and then after every change of verbs, forms, explanations, sentences, their hints or switches of practice. */
+    /** Emits at once and then after every change of verbs, forms, explanations, sentences, their hints, switches of practice or favourites. */
     val changes: Flow<Unit>
 
     /**
@@ -33,12 +33,14 @@ interface LibraryRepository {
      * alphabet, then the ID.
      * Every change of the content gives a new page, also after an import or undoing it.
      *
-     * Only withdrawn content is left out. Content switched off in practice has to stay here.
+     * Only withdrawn content and what [filter] rules out is left out. Without a filter, content switched off in practice
+     * has to stay here.
      */
     fun search(
         query: String = "",
         page: Page = Page(),
         order: VerbOrder = VerbOrder.ALPHABET,
+        filter: VerbFilter = VerbFilter.ALL,
     ): Flow<VerbSearchPage>
 
     suspend fun verbEntry(verbId: String): VerbEntry?
@@ -76,8 +78,11 @@ interface LibraryRepository {
      */
     suspend fun formCandidates(filter: FormFilter = FormFilter()): List<FormCandidate>
 
-    /** The size of [formCandidates], counted without reading them unless [FormFilter.pronouns] narrow the set. */
-    suspend fun countFormPool(filter: FormFilter = FormFilter()): PoolSize
+    /**
+     * The size of [formCandidates], counted without reading them unless [FormFilter.pronouns] narrow the set.
+     * With [ignoresExclusions] also what is switched off in practice counts.
+     */
+    suspend fun countFormPool(filter: FormFilter = FormFilter(), ignoresExclusions: Boolean = false): PoolSize
 
     /** The same as [formCandidates] for exercises. [filter] applies to the target form; empty [levels] or [topics] mean any. */
     suspend fun exerciseCandidates(
@@ -102,6 +107,18 @@ interface LibraryRepository {
      * round, grades, due days and the content stay as they are, and so do the separate switches of a verb's forms.
      */
     suspend fun setInPractice(target: PracticeTarget, id: String, isIn: Boolean)
+
+    /** Switches on this verb and every form of it that is off on its own. */
+    suspend fun includeWholeVerb(verbId: String)
+
+    /** Switches on everything, also what has been withdrawn since. */
+    suspend fun clearExclusions()
+
+    /** IDs of verbs marked by the owner. A withdrawn verb stays among them and is back with its star once it returns. */
+    suspend fun favorites(): Set<String>
+
+    /** Repeating it changes nothing. */
+    suspend fun setFavorite(verbId: String, isFavorite: Boolean)
 
     /** What the validator needs in order to check a pack that refers to existing content. */
     suspend fun knownContent(references: PackReferences): KnownContent
@@ -181,6 +198,9 @@ data class FormFilter(
     val maxRank: Int? = null,
     /** Only matters together with [maxRank]. */
     val includeUnranked: Boolean = false,
+    /** Endings of the infinitive out of [INFINITIVE_ENDINGS], see [infinitiveEnding]. */
+    val endings: Set<String> = emptySet(),
+    val favoritesOnly: Boolean = false,
 ) {
     /** Cues that may be shown for [slot], or null when [pronouns] rule the form out. */
     fun allowedPronouns(slot: FormSlot): List<String>? {

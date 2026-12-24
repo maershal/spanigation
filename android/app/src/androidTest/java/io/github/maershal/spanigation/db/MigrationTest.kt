@@ -319,6 +319,35 @@ class MigrationTest {
         )
     }
 
+    /** Switches of practice, grades and the open round of version 4 stay, and no verb has a star yet. */
+    @Test
+    fun favouritesStartEmptyAndDoNotTouchVersion4() {
+        val name = "migration-favourites.db"
+        db.context.deleteDatabase(name)
+        helper.createDatabase(name, 4).use {
+            fillWithRounds(it, 4)
+            it.execSQL("INSERT INTO practice_exclusions(kind, itemId) VALUES ('VERB', 'hacer'), ('FORM', 'hacer.pret.1sg')")
+        }
+        helper.runMigrationsAndValidate(name, 5, true, *SpanigationDatabase.MIGRATIONS).close()
+        val opened = SpanigationDatabase.open(db.context, name)
+        try {
+            runBlocking {
+                val library = RoomLibraryRepository(opened, TestDatabase.clock)
+                assertEquals(emptySet<String>(), library.favorites())
+                assertEquals(PracticeExclusions(setOf("hacer"), setOf("hacer.pret.1sg")), library.practiceExclusions())
+                assertEquals(AttemptResult.CORRECT, opened.learningDao().attempt("old", 0)?.result)
+                val sessions = RoomSessionRepository(opened, library, TestDatabase.clock, { ZoneOffset.UTC }) { 1 }
+                val round = checkNotNull(sessions.resume(ItemKind.FORM))
+                library.setFavorite("hacer", true)
+                assertEquals(setOf("hacer"), library.favorites())
+                assertEquals(round, sessions.resume(ItemKind.FORM))
+            }
+        } finally {
+            opened.close()
+            db.context.deleteDatabase(name)
+        }
+    }
+
     @Test
     fun newerVersionIsRefusedAndKept() {
         runBlocking { db.loadStarterDeck() }

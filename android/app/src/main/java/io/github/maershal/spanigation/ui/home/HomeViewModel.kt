@@ -56,8 +56,12 @@ sealed interface PracticeInfo {
     /** Another set has just been chosen and its cards are being counted. */
     data object Switching : PracticeInfo
 
-    /** [overview] describes what [set] holds. */
-    data class Ready(val overview: PracticeOverview, val set: FormFilter = FormFilter()) : PracticeInfo
+    /** [overview] describes what [set] holds. [isAllSwitchedOff]: it would hold cards, but all of them are off. */
+    data class Ready(
+        val overview: PracticeOverview,
+        val set: FormFilter = FormFilter(),
+        val isAllSwitchedOff: Boolean = false,
+    ) : PracticeInfo
 }
 
 /** [openPractice] asks the screen to navigate once; [failed] means that the last command stored nothing. */
@@ -86,7 +90,12 @@ class HomeViewModel(
     private val practice: Flow<PracticeInfo> =
         settings.settings.map { it.practiceSet to it.roundSize }.distinctUntilChanged().flatMapLatest { (set, roundSize) ->
             sessions.overview(ItemKind.FORM, SessionFilter(set), roundSize)
-                .map<PracticeOverview, PracticeInfo> { PracticeInfo.Ready(it, set) }
+                .map<PracticeOverview, PracticeInfo> {
+                    val isEmpty = it.available == 0 && it.nextDueDay == null
+                    PracticeInfo.Ready(
+                        it, set, isAllSwitchedOff = isEmpty && library.countFormPool(set, ignoresExclusions = true).cards > 0,
+                    )
+                }
                 .onStart {
                     // Counting takes a moment in a big library, and the numbers of the old set would mislead.
                     if (shownSet != null && shownSet != set) emit(PracticeInfo.Switching)

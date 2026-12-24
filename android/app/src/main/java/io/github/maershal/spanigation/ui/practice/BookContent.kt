@@ -7,20 +7,25 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -33,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -64,6 +70,8 @@ import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.ExplainedAnswer
 import io.github.maershal.spanigation.domain.library.FormChange
+import io.github.maershal.spanigation.domain.library.PracticeExclusions
+import io.github.maershal.spanigation.domain.library.VerbMarks
 import io.github.maershal.spanigation.domain.library.isSeparateWord
 import io.github.maershal.spanigation.ui.BackButton
 import io.github.maershal.spanigation.ui.FoldArrow
@@ -72,14 +80,18 @@ import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.categoryLabel
+import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.LocalPalette
 
-/** The whole tense of one verb with any number of persons unfolded, and below it the note about the tense. */
+/**
+ * [marks] are null until they have been read; their switches and the star appear with them.
+ * The whole tense of one verb with any number of persons unfolded, and below it the note about the tense. */
 @Composable
 internal fun BookContent(
     book: PracticeStep.Book,
+    marks: VerbMarks?,
     canListen: Boolean,
     failed: Boolean,
     actions: BookActions,
@@ -97,7 +109,11 @@ internal fun BookContent(
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         TextButton(close, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.book_back_top)) }
-        ListenButton(book.page.verb.lemma, book.page.verb.lemma, listen)
+        Row {
+            val verb = book.page.verb
+            if (marks != null) FavoriteButton(verb.id in marks.favorites) { actions.setFavorite(verb.id, it) }
+            ListenButton(verb.lemma, verb.lemma, listen)
+        }
     }
     VerbHeading(book.page.verb, Modifier.focusRequester(focus).focusable())
     if (failed) FailureNotice(actions::retry)
@@ -121,6 +137,8 @@ internal fun BookContent(
             onToggle = { formId, isOpen -> actions.setUnfolded(book.key, formId, isOpen) },
             listen = listen,
             askedForm = book.questionForm,
+            exclusions = marks?.exclusions,
+            onPractice = actions::setFormInPractice,
         )
     }
     InfoCard(stringResource(R.string.book_note_title)) {
@@ -139,6 +157,7 @@ internal fun BookContent(
  * A row for every person of one tense below a line. The space inside a row belongs to it, so all of it can be tapped.
  * [askedForm] is marked as the one from the card.
  * With [namesTense] the listening buttons name the tense too, because the same form may serve two of them.
+ * Unfolded forms have a switch of practice, unless [exclusions] are null because nobody knows them yet.
  */
 @Composable
 internal fun BookRows(
@@ -148,6 +167,8 @@ internal fun BookRows(
     listen: ((String) -> Unit)?,
     askedForm: String? = null,
     namesTense: Boolean = false,
+    exclusions: PracticeExclusions? = null,
+    onPractice: (formId: String, isIn: Boolean) -> Unit = { _, _ -> },
 ) {
     Column {
         for (row in page.rows) {
@@ -162,6 +183,8 @@ internal fun BookRows(
                     onToggle = { isOpen -> onToggle(formId, isOpen) },
                     listen = listen,
                     namesTense = namesTense,
+                    exclusions = exclusions,
+                    onPractice = { isIn -> onPractice(formId, isIn) },
                 )
                 is BookRow.DoesNotExist ->
                     EmptyRow(row.slot, isAsked, stringResource(R.string.book_not_applicable, row.reasonPl))
@@ -179,6 +202,8 @@ private fun FormRow(
     onToggle: (Boolean) -> Unit,
     listen: ((String) -> Unit)?,
     namesTense: Boolean,
+    exclusions: PracticeExclusions?,
+    onPractice: (Boolean) -> Unit,
 ) {
     val openState = stringResource(if (isOpen) R.string.unfolded else R.string.folded)
     val view = remember { BringIntoViewRequester() }
@@ -212,8 +237,21 @@ private fun FormRow(
         }
         if (isOpen) {
             Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val isOnlyAnswer = row.answers.size == 1
+                val switch: (@Composable () -> Unit)? = exclusions?.let {
+                    { FormSwitch(row, isOn = row.slot.formId !in it.formIds, namesTense, onPractice) }
+                }
                 for (answer in row.answers) {
-                    Explanation(answer, row.slot, showAnswer = row.answers.size > 1, listen, namesTense)
+                    // Next to the only answer the switch takes no height of its own.
+                    Explanation(answer, row.slot, showAnswer = !isOnlyAnswer, listen, namesTense, switch.takeIf { isOnlyAnswer })
+                }
+                if (!isOnlyAnswer) switch?.invoke()
+                if (exclusions != null && row.slot.verbId in exclusions.verbIds) {
+                    Text(
+                        text = stringResource(R.string.switch_form_of_verb_off),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
         }
@@ -228,6 +266,26 @@ private fun FormRow(
             withFrameNanos {}
             view.bringIntoView()
         }
+    }
+}
+
+/** Shows the stored switch of this form alone, whatever its verb says. A screen reader hears which form it is about. */
+@Composable
+private fun FormSwitch(row: BookRow.Form, isOn: Boolean, namesTense: Boolean, onChange: (Boolean) -> Unit) {
+    val tense = row.slot.category.nameEs.takeIf { namesTense }
+    val form = listOfNotNull(row.answers.joinToString("/") { it.answer }, personName(row.slot), tense).joinToString()
+    val name = spanishInPolish(R.string.switch_form_named, form)
+    Row(
+        modifier = Modifier.toggleable(isOn, role = Role.Switch, onValueChange = onChange).heightIn(min = 48.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.switch_form),
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.clearAndSetSemantics { text = name },
+        )
+        Switch(isOn, onCheckedChange = null)
     }
 }
 
@@ -283,6 +341,7 @@ private fun Explanation(
     showAnswer: Boolean,
     listen: ((String) -> Unit)?,
     namesTense: Boolean,
+    switch: (@Composable () -> Unit)?,
 ) {
     val change = answer.change
     // Tight, so that a whole tense with one person unfolded still fits on the screen.
@@ -290,12 +349,17 @@ private fun Explanation(
         if (showAnswer) Text(spanish(answer.answer), fontWeight = FontWeight.Bold)
         Row(verticalAlignment = Alignment.CenterVertically) {
             // The weight leaves room for the button, however large the text is.
-            Box(Modifier.weight(1f)) {
+            FlowRow(
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
                 if (change == null) {
                     Text(stringResource(R.string.book_no_build), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
                     ChangeBadge(change.kind)
                 }
+                switch?.invoke()
             }
             // The form alone would not do: one form often serves several persons.
             val tense = slot.category.nameEs.takeIf { namesTense }
@@ -449,8 +513,9 @@ private fun NoteHeading(title: Int) {
 }
 
 /**
- * The top of the table of tenses: the way back, the verb with its meaning, and the button that reads it.
- * [modifier] belongs to the verb, which is one stop for a screen reader. Enlarged text gives it a line of its own.
+ * The top of the table of tenses: the way back, the verb with its meaning, the button that reads it and the star.
+ * [modifier] belongs to the verb, which is one stop for a screen reader. It gets a line of its own when the text is
+ * enlarged or when the infinitive would break next to the buttons.
  */
 @Composable
 internal fun VerbHeader(
@@ -458,6 +523,8 @@ internal fun VerbHeader(
     @StringRes backLabel: Int,
     onBack: () -> Unit,
     listen: ((String) -> Unit)?,
+    isFavorite: Boolean,
+    onFavorite: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val name = @Composable { place: Modifier ->
@@ -466,20 +533,48 @@ internal fun VerbHeader(
             Text(verb.pl, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
-    if (LocalDensity.current.fontScale > STACKING_SCALE) {
-        Column {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                BackButton(backLabel, onBack)
-                ListenButton(verb.lemma, verb.lemma, listen)
+    val buttons = @Composable {
+        ListenButton(verb.lemma, verb.lemma, listen)
+        FavoriteButton(isFavorite, onFavorite)
+    }
+    BoxWithConstraints {
+        val besideButtons = maxWidth - 48.dp * if (listen == null) 2 else 3
+        val fits = fitInOneRow(listOf(verb.lemma), MaterialTheme.typography.headlineSmall, besideButtons, 0.dp, 0.dp)
+        if (LocalDensity.current.fontScale > STACKING_SCALE || !fits) {
+            Column {
+                Row(Modifier.fillMaxWidth()) {
+                    BackButton(backLabel, onBack)
+                    Spacer(Modifier.weight(1f))
+                    buttons()
+                }
+                name(Modifier.fillMaxWidth())
             }
-            name(Modifier.fillMaxWidth())
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                BackButton(backLabel, onBack)
+                name(Modifier.weight(1f))
+                buttons()
+            }
         }
-    } else {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            BackButton(backLabel, onBack)
-            name(Modifier.weight(1f))
-            ListenButton(verb.lemma, verb.lemma, listen)
-        }
+    }
+}
+
+/** The star of a verb. Its fill shows the state, and a screen reader hears what a tap would do. */
+@Composable
+internal fun FavoriteButton(isFavorite: Boolean, onChange: (Boolean) -> Unit) {
+    val label = stringResource(if (isFavorite) R.string.favorite_remove else R.string.favorite_add)
+    Box(
+        modifier = Modifier
+            .size(48.dp)
+            .clip(CircleShape)
+            .toggleable(isFavorite, role = Role.Checkbox, onValueChange = onChange),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painter = painterResource(if (isFavorite) R.drawable.ic_star_filled else R.drawable.ic_star),
+            contentDescription = label,
+            tint = MaterialTheme.colorScheme.primary,
+        )
     }
 }
 

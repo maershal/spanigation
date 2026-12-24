@@ -506,7 +506,7 @@ class SessionRepositoryTest {
         assertEquals(listOf(0, 0, 0), listOf(empty.toFix, empty.available, empty.nextRoundSize))
         assertNull("The due days of hidden cards are not announced", empty.nextDueDay)
         assertEquals(StartResult.NothingToAsk(null), sessions.start(practice))
-        assertEquals(verbs, db.repository.search().first())
+        assertEquals(verbs.matches.map { it.verb }, db.repository.search().first().matches.map { it.verb })
 
         for (id in ids) db.repository.setInPractice(PracticeTarget.VERB, id, true)
         assertEquals(full, sessions.overview(ItemKind.FORM).first())
@@ -529,6 +529,22 @@ class SessionRepositoryTest {
         assertEquals(66, next())
         db.repository.setInPractice(PracticeTarget.VERB, "hacer", true)
         assertEquals(71, next())
+        open.cancelAndJoin()
+    }
+
+    @Test
+    fun starJoinsAnOpenOverviewOfFavourites() = runBlocking {
+        db.loadStarterDeck()
+        val available = Channel<Int>(Channel.UNLIMITED)
+        val open = launch(Dispatchers.Default) {
+            sessions.overview(ItemKind.FORM, SessionFilter(FormFilter(favoritesOnly = true))).collect { available.send(it.available) }
+        }
+        suspend fun next() = withTimeout(10_000) { available.receive() }
+        assertEquals(0, next())
+        db.repository.setFavorite("hacer", true)
+        assertEquals(6, next())
+        db.repository.setFavorite("hacer", false)
+        assertEquals(0, next())
         open.cancelAndJoin()
     }
 
