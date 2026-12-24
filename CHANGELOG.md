@@ -122,9 +122,6 @@
 - Biblioteka z filtrami w jednym rzędzie i menu „Przewodniki i import”.
 - „Macierz pomyłek” w „Postępach”: mylone czasy, osoby i pary form z ostatnich 30 dni albo z całej historii, z „Rundą snajperską” i „Ćwicz tę parę”.
 - Baza przechodzi z wersji 6 do 7 bez utraty danych. Przy pomyłce zapisuje identyfikator podanej formy, nigdy wpisany tekst.
-<<<<<<< HEAD
-- Sposób „Mówię”: odpowiedź na głos rozpoznaje telefon, bez internetu i bez zapisywania nagrania. Nierozpoznana odpowiedź nie jest błędem. Wymaga Androida 13, hiszpańskiego (es-ES) w telefonie i zgody na mikrofon.
-=======
 - Osoby przy formach zapisane tak samo jak na listach: „nosotros/as” i „vosotros/as”.
 - 88 form nieregularnych, np. *soy*, *voy* i *estoy*, ma teraz objaśnienie budowy. Nowa instalacja dostaje je od razu, a istniejąca może je zatwierdzić w imporcie.
->>>>>>> origin/main
+- Sposób „Mówię”: odpowiedź na głos rozpoznaje telefon, bez internetu i bez zapisywania nagrania. Nierozpoznana odpowiedź nie jest błędem. Wymaga Androida 13, hiszpańskiego (es-ES) w telefonie i zgody na mikrofon.
