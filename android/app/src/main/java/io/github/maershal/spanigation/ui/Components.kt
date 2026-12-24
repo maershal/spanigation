@@ -350,12 +350,14 @@ fun badgeLabel(category: VerbCategory): String =
     if (category == VerbCategory.PRETERITE) "Indicativo · Pretérito indefinido" else categoryLabel(category)
 
 /** E.g. *él / ella / usted*, and *nosotros/as* for the two genders of one pronoun, but *él / ella*. */
-fun pronounsLabel(pronouns: List<String>): String =
-    // Short for nosotros, nosotras and for vosotros, vosotras.
-    if (pronouns.size == 2 && pronouns.last().endsWith("otras")) "${pronouns.first()}/as" else pronouns.joinToString(" / ")
+fun pronounsLabel(pronouns: List<String>): String = pronounsLabel(pronouns, " / ")
 
-/** E.g. *tú · Presente*. A [pronoun] narrows the person down to the cue that was really shown. */
+private fun pronounsLabel(pronouns: List<String>, separator: String): String =
+    // Short for nosotros, nosotras and for vosotros, vosotras.
+    if (pronouns.size == 2 && pronouns.last().endsWith("otras")) "${pronouns.first()}/as" else pronouns.joinToString(separator)
+
+/** E.g. *tú · Presente* or *nosotros/as · Presente*. A [pronoun] narrows the person down to the cue that was really shown. */
 fun slotLabel(slot: FormSlot, pronoun: String? = null): String {
-    val person = pronoun ?: slot.category.pronouns(slot.person).joinToString("/")
+    val person = pronoun ?: pronounsLabel(slot.category.pronouns(slot.person), "/")
     return listOf(person, slot.category.nameEs).filter { it.isNotEmpty() }.joinToString(" · ")
 }
