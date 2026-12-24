@@ -174,9 +174,9 @@ class MainActivityTest {
         waitFor("W zestawie: 23512 kart · 430 czasowników")
         tap("Wszystkie osoby")
         tap("tú")
-        waitFor("W zestawie: 2492 karty · 425 czasowników")
+        waitFor("W zestawie: 4029 kart · 425 czasowników")
         composeRule.activityRule.scenario.recreate()
-        waitFor("W zestawie: 2492 karty · 425 czasowników")
+        waitFor("W zestawie: 4029 kart · 425 czasowników")
         composeRule.onNodeWithText("Zastosuj").performClick()
         waitForTitle("Dzisiaj")
         // Earlier tests may have graded some of these cards, and a button for fewer than ten says how many.
