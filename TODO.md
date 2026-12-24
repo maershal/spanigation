@@ -306,9 +306,16 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Właściciel ocenia na telefonie wygląd w obu motywach, płytki celu i mapę opanowania.
 - [ ] TalkBack: jedno zdanie o celu na „Dzisiaj”, stany pól na mapie opanowania.
 - [ ] Nowe zrzuty w `docs/Screenshots/` i nagranie; obecne pokazują poprzedni wygląd.
-- [ ] Decyzja właściciela: przypomnienia o nauce i odpowiadanie głosem. Oba wymagają nowych uprawnień.
+- [x] Decyzja właściciela: przypomnienia o nauce i odpowiadanie głosem, oba tak (2026-12-24).
 
 ## Po macierzy pomyłek (C03)
 - [ ] Testy na emulatorze: `ConfusionFlowTest`, `MigrationTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, potem cały zestaw.
 - [ ] Na telefonie: pomylić formę w trybie „Wpisuję”, otworzyć Postępy → Macierz pomyłek, przejść rundę i sprawdzić, że „Wstecz” wraca do macierzy.
 - [ ] TalkBack: czy pary „oczekiwano → podano” są zrozumiałe, a hiszpańskie nazwy czyta głos hiszpański.
+
+## Po odpowiadaniu głosem
+- [ ] Testy na emulatorze: `PracticeFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, `StatsDaoTest`.
+- [ ] Na telefonie właściciela: czy „Mówię” jest na liście, czy pobranie hiszpańskiego działa i czy rozpoznawanie działa w trybie samolotowym.
+- [ ] Na telefonie: czy usługa rozpoznaje pojedyncze formy, zwłaszcza pary *hablo* i *habló*. Skuteczności nie zmierzono.
+- [ ] Na telefonie: odmowa i cofnięcie zgody na mikrofon, TalkBack w czasie mówienia.
+- [ ] Specyfikacja nadal opisuje przełącznik jako „W myślach / Wpisuję”, choć sposobów jest pięć.

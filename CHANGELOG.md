@@ -121,3 +121,4 @@
 - Biblioteka z filtrami w jednym rzędzie i menu „Przewodniki i import”.
 - „Macierz pomyłek” w „Postępach”: mylone czasy, osoby i pary form z ostatnich 30 dni albo z całej historii, z „Rundą snajperską” i „Ćwicz tę parę”.
 - Baza przechodzi z wersji 6 do 7 bez utraty danych. Przy pomyłce zapisuje identyfikator podanej formy, nigdy wpisany tekst.
+- Sposób „Mówię”: odpowiedź na głos rozpoznaje telefon, bez internetu i bez zapisywania nagrania. Nierozpoznana odpowiedź nie jest błędem. Wymaga Androida 13, hiszpańskiego (es-ES) w telefonie i zgody na mikrofon.

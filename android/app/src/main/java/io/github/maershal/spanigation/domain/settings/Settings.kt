@@ -45,10 +45,13 @@ enum class AnswerMethod {
     MULTIPLE_CHOICE,
 
     /** The infinitive is heard instead of read, then as [IN_MIND]. Needs a voice. */
-    AUDIO_ONLY;
+    AUDIO_ONLY,
 
-    /** The solution is revealed first and the user judges the answer. */
-    val isSelfAssessed: Boolean get() = this == IN_MIND || this == AUDIO_ONLY
+    /** Said aloud and recognised by the phone. What it does not recognise is judged by the user, as [IN_MIND]. */
+    SPOKEN;
+
+    /** The solution can be revealed before there is any grade, and then the user judges the answer. */
+    val isSelfAssessed: Boolean get() = this == IN_MIND || this == AUDIO_ONLY || this == SPOKEN
 }
 
 /**
