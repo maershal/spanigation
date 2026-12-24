@@ -178,7 +178,7 @@
 | 174 | 2026-12-23 | „Pomiń vosotros/as” i pojedyncze zaimki nie usuwają form bez osoby, np. gerundio, dopóki wybrane są wszystkie osoby | Pominięcie jednego zaimka nie jest rezygnacją z form, które osoby nie mają |
 | 175 | 2026-12-23 | „Włącz wszystkie formy” włącza też sam czasownik. „Włącz wszystko” na liście czyści też wyłączenia treści wycofanych | Po naciśnięciu czasownik ma naprawdę wrócić do ćwiczeń. Ukryte wyłączenie wróciłoby niespodziewanie razem z przywróconą treścią |
 | 176 | 2026-12-23 | Filtr „Wyłączone” pokazuje hasła wyłączone w całości albo bez żadnej włączonej formy. Hasło częściowo wyłączone jest w „W ćwiczeniach” z licznikiem x z y, a hasło bez form tylko we „Wszystkie” | Zgodnie ze specyfikacją. Ten filtr zastępuje osobny ekran zarządzania wyłączeniami |
-| 177 | 2026-12-23 | Przełącznik hasła jest pierwszą pozycją przewijanej listy, a przełącznik formy stoi obok znaczka typu zmiany | Nieruchoma góra ekranu i wiersze osób zostają tak niskie jak w przyjętym układzie |
+| 177 | 2026-12-23 | Przełącznik hasła stoi na dole ekranu, pod czasami, a przełącznik formy stoi obok znaczka typu zmiany | W przyjętym układzie cały czas z jedną rozwiniętą osobą mieści się bez przewijania. Przełącznik nad czasami zabierał na to miejsce |
 | 178 | 2026-12-23 | Przycisk do wyłączonych na „Dzisiaj” pojawia się tylko wtedy, gdy nie ma kart ani terminów, a bez wyłączeń zestaw nie byłby pusty. Otwiera nową listę z filtrem „Wyłączone” | Przy zestawie pustym z innego powodu włączanie form nic by nie dało |
 
 ## Biblioteki dodane w etapie 03

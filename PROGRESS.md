@@ -134,7 +134,8 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 
 | Próba | Wynik |
 |---|---|
-| Logika `domain`, filtr rundy, lista i wyszukiwarka, uruchomione poza Androidem | 91 z 91 testów |
+| Kompilacja, testy lokalne, lint, `INTERNET` | 249 z 249; lint bez błędów, 5 ostrzeżeń o nowszych wersjach bibliotek; uprawnienia brak |
+| Schemat bazy | `5.json` różni się od `4.json` tylko tabelą `favorites`, wersją i skrótem |
 | Liczenie puli na SQLite ze schematem bazy i wbudowanymi paczkami | Pierwsze 400 czasowników: 346 bez zwrotnych, 54 zwrotne, 256/73/71 na `-ar/-er/-ir`. Cała biblioteka (430): 376, 54, 275/81/74 |
 | `spanish-checker`, nowe teksty | Bez błędów; trzy drobne uwagi do polskich zdań poprawione |
 

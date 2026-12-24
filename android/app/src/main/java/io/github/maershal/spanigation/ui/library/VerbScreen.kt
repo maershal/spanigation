@@ -147,9 +147,6 @@ fun VerbScreen(
                     // Empty rather than absent, so that a saved position means the same after a rotation.
                     item(key = "verb") { if (!isTopFixed) top() }
                     item(key = "tabs") { if (!isTopFixed) tabs() }
-                    item(key = "practice") {
-                        PracticeSwitch(content.practice, state.saveFailed, actions::setVerbInPractice, actions::switchEverythingOn)
-                    }
                     items(coverage, key = { it.tense.code }) { tense ->
                         TenseCard(
                             coverage = tense,
@@ -173,6 +170,10 @@ fun VerbScreen(
                             coverage.isEmpty() -> Text(stringResource(R.string.tenses_none), Modifier.padding(vertical = 16.dp))
                             missing.isNotEmpty() -> MissingTenses(missing)
                         }
+                    }
+                    // Below the tenses, so that one of them still fits on an ordinary screen with a person unfolded.
+                    item(key = "practice") {
+                        PracticeSwitch(content.practice, state.saveFailed, actions::setVerbInPractice, actions::switchEverythingOn)
                     }
                 }
             }
