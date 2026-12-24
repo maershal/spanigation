@@ -2,6 +2,8 @@ package io.github.maershal.spanigation.library
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DeviceConfigurationOverride
@@ -9,6 +11,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
@@ -26,12 +29,14 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.then
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -43,6 +48,7 @@ import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.settings.VerbLayout
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.library.LibraryScreen
@@ -74,9 +80,12 @@ class LibraryFlowTest {
     private lateinit var viewModel: LibraryViewModel
     private var imports = 0
     private val opened = mutableListOf<String>()
+    private var windowHeight by mutableStateOf<Int?>(null)
 
-    private fun open(width: Int? = null, fontScale: Float = 1f, darkTheme: Boolean = false) {
+    /** With a [height] of its own the screen ignores the real keyboard, which that height already leaves out. */
+    private fun open(width: Int? = null, height: Int? = null, fontScale: Float = 1f, darkTheme: Boolean = false) {
         viewModel = LibraryViewModel(db.repository, settings, deck, saved)
+        windowHeight = height
         restoration.setContent {
             val content = @Composable {
                 SpanigationTheme(darkTheme) {
@@ -89,10 +98,10 @@ class LibraryFlowTest {
             if (width == null) {
                 content()
             } else {
-                DeviceConfigurationOverride(
-                    DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, 640.dp)) then
-                        DeviceConfigurationOverride.FontScale(fontScale),
-                ) { content() }
+                val size = DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, (windowHeight ?: 640).dp)) then
+                    DeviceConfigurationOverride.FontScale(fontScale)
+                val noInsets = DeviceConfigurationOverride.WindowInsets(WindowInsetsCompat.Builder().build())
+                DeviceConfigurationOverride(if (windowHeight == null) size else noInsets then size) { content() }
             }
         }
     }
@@ -471,6 +480,49 @@ class LibraryFlowTest {
         db.execute("ALTER TABLE hidden RENAME TO verbs")
         compose.onNodeWithText("Spróbuj ponownie").assertHeightIsAtLeast(48.dp).performClick()
         waitFor("12 haseł")
+    }
+
+    /** What a keyboard leaves of a small phone with text at 200%. */
+    @Test
+    fun resultIsVisibleAboveTheKeyboard() {
+        importRanked()
+        open(width = 320, height = 300, fontScale = 2f)
+        // The title and the field fill the screen, so the number of verbs is still below it.
+        compose.waitUntil(TIMEOUT) { runCatching { scrollTo(hasText("6 haseł")) }.isSuccess }
+        scrollTo(hasText("Importuj paczkę"))
+        type("zurc")
+        waitFor("1 hasło")
+        waitFor("zurcir")
+        compose.onNodeWithText("zurcir").assertIsDisplayed()
+        // The row may still be on its way to the place below the field.
+        compose.waitUntil(TIMEOUT) { runCatching { compose.onNodeWithText("Ulubione").performScrollTo() }.isSuccess }
+        compose.onNodeWithText("Ulubione").assertHeightIsAtLeast(48.dp).performClick()
+        waitFor("W tej grupie nic nie pasuje do „zurc”.")
+        compose.onNodeWithText("Częstość użycia").performScrollTo().performClick()
+        compose.waitUntil(TIMEOUT) {
+            compose.waitForIdle()
+            viewModel.state.value.order == VerbOrder.FREQUENCY
+        }
+        type("")
+        compose.waitUntil(TIMEOUT) { runCatching { scrollTo(hasText("Wszystkie")) }.isSuccess }
+        compose.onNodeWithText("Wszystkie").assertIsNotSelected()
+    }
+
+    /** Everything fits at first, so the title is still there when the keyboard slides in after the first letters. */
+    @Test
+    fun keyboardThatComesLateDoesNotCoverTheResult() {
+        importRanked()
+        open(width = 320, height = 640, fontScale = 2f)
+        waitFor("6 haseł")
+        type("zurc")
+        waitFor("1 hasło")
+        compose.onNodeWithText("Biblioteka").assertIsDisplayed()
+        for (height in listOf(500, 400, 300)) {
+            compose.runOnIdle { windowHeight = height }
+            compose.waitForIdle()
+        }
+        compose.onNodeWithText("zurcir").assertIsDisplayed()
+        compose.onNodeWithText("Wszystkie").assertIsDisplayed()
     }
 
     @Test

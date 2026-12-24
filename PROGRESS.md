@@ -159,7 +159,16 @@ Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
 | `factory check` na obu szkicach | Bez błędów |
 | `spanish-checker`, dwa szkice, raport i 10 tekstów interfejsu | Wszystkie formy poprawne; cztery uwagi do objaśnień i powodów poprawione |
 
-Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
+Emulator (API 37), 2026-12-24:
+
+| Próba | Wynik |
+|---|---|
+| Wszystkie klasy na `292bf63`, w dwóch częściach, bo za pierwszym razem przerwał je błąd sterownika grafiki emulatora | 348 testów: 345 przeszło (3 dopiero przy powtórce), 2 niestabilne, 1 pominięty z braku głosu es-ES |
+| Oba niestabilne: tekst 200% na 320 dp, klawiatura wysuwa się po wpisaniu | Prawdziwa usterka: tytuł zostawał i spychał wynik pod klawiaturę. Poprawione, z osobnym testem |
+| `LibraryFlowTest` po poprawce, scalony z następnymi zmianami | Trzy razy 21 z 21 |
+| Ekrany: lista, siatka, skok do litery, odznaki, „ued”, „salio”, „salimos”, książka ze strzałką, tekst 200% z klawiaturą | Działają. Przy „salimos” w siatce druga forma chowa się pod klawiaturą; na liście widać obie |
+
+Niesprawdzone: brzmienie „Posłuchaj” (emulator nie ma głosu es-ES), okno liter i książka w ciemnym motywie i przy 200%, TalkBack, telefon właściciela.
 
 ## Filtry, wyłączenia i ulubione (P05, 11b)
 
