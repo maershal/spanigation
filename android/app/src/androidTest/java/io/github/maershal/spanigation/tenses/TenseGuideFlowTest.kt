@@ -143,6 +143,8 @@ class TenseGuideFlowTest {
         val sideways = SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange)
         compose.onAllNodes(sideways).assertCountEquals(1)
         compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy) and !sideways).assertExists()
+        // Scrolling to a cell moves only the table itself, so the page has to show the table first.
+        compose.onNode(sideways).performScrollTo()
         compose.onNodeWithText("yo, -ar: -ara / -ase, -er: -iera / -iese, -ir: -iera / -iese").performScrollTo().assertIsDisplayed()
     }
 

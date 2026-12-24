@@ -22,12 +22,14 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -137,13 +139,20 @@ private const val NO_SUGGESTIONS = InputType.TYPE_CLASS_TEXT or
 /** Above this text scale, pairs of buttons are stacked instead of squeezed. */
 internal const val STACKING_SCALE = 1.3f
 
-/** The least height of a screen whose card has room for an explanation, and the room itself: a rule of three lines. */
-private val EXPLANATION_SCREEN = 780.dp
-private val EXPLANATION_HEIGHT = 120.dp
+/**
+ * The least height between the system bars on which the card has room for an explanation without scrolling, and the room
+ * itself: a rule of three lines.
+ */
+private val EXPLANATION_SCREEN = 788.dp
+private val EXPLANATION_HEIGHT = 128.dp
 
 /** The same for an example with the build of the form above it. */
-private val EXAMPLE_SCREEN = 860.dp
+private val EXAMPLE_SCREEN = 824.dp
 private val EXAMPLE_HEIGHT = 164.dp
+
+/** On a narrower screen the methods take a second row, of this height with its gap. */
+private val ONE_ROW_WIDTH = 400.dp
+private val METHOD_ROW = 52.dp
 
 private val KEYBOARD_SETTLED = 100.milliseconds
 
@@ -175,7 +184,7 @@ fun PracticeScreen(
     key((step as? PracticeStep.Card)?.key, (step as? PracticeStep.Book)?.key) {
         val explanation = ((step as? PracticeStep.Card)?.stage as? CardStage.Revealed)?.explanation
         BoxWithConstraints(modifier) {
-            val detailsHeight = detailsHeight(maxHeight)
+            val detailsHeight = detailsHeight(maxWidth, maxHeight)
             // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
             ScreenColumn(
                 modifier = Modifier.shortcuts(shortcuts, state, actions),
@@ -207,11 +216,15 @@ fun PracticeScreen(
 
 /** The room that the card keeps for what stands below the solution, or none on a screen too small for it. */
 @Composable
-private fun detailsHeight(screen: Dp): Dp = when {
-    LocalDensity.current.fontScale > STACKING_SCALE -> 0.dp
-    screen >= EXAMPLE_SCREEN -> EXAMPLE_HEIGHT
-    screen >= EXPLANATION_SCREEN -> EXPLANATION_HEIGHT
-    else -> 0.dp
+private fun detailsHeight(width: Dp, height: Dp): Dp {
+    val bars = WindowInsets.systemBars.asPaddingValues()
+    val free = height - bars.calculateTopPadding() - bars.calculateBottomPadding() - if (width < ONE_ROW_WIDTH) METHOD_ROW else 0.dp
+    return when {
+        LocalDensity.current.fontScale > STACKING_SCALE -> 0.dp
+        free >= EXAMPLE_SCREEN -> EXAMPLE_HEIGHT
+        free >= EXPLANATION_SCREEN -> EXPLANATION_HEIGHT
+        else -> 0.dp
+    }
 }
 
 /** Looks for the voice on every return, because it can be installed or removed at any time. Silent in the background. */
@@ -271,7 +284,7 @@ private fun ColumnScope.Question(
             modifier = Modifier
                 .focusRequester(questionFocus)
                 .focusable()
-                .padding(vertical = if (stage.isRoomy) 16.dp else 0.dp),
+                .padding(vertical = if (stage.isRoomy) 8.dp else 0.dp),
         )
     }
     val reveal = { actions.reveal(card.key) }
@@ -318,7 +331,7 @@ private fun ColumnScope.Question(
                     val explanation = stage.explanation.takeIf { detailsHeight > 0.dp }
                     if (card.example != null) {
                         // The rule itself is then left to the book.
-                        ExampleBlock(card, state.canListen, actions, explanation?.change)
+                        ExampleBlock(card, state.canListen, actions, explanation?.change.takeIf { detailsHeight >= EXAMPLE_HEIGHT })
                     } else if (explanation != null) {
                         AnswerExplanation(explanation)
                     }
@@ -482,7 +495,7 @@ private fun MethodSwitch(selected: AnswerMethod, hasAudio: Boolean, enabled: Boo
                 onSelect = { onSelect(method) },
                 enabled = enabled,
                 // Lets four of them stand in one row on an ordinary phone.
-                padding = 8.dp,
+                padding = 6.dp,
             )
         }
     }
