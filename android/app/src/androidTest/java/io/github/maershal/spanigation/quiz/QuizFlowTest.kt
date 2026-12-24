@@ -199,33 +199,32 @@ class QuizFlowTest {
         )
         waitFor("Czas ukryty")
         assertFalse(allTexts().any { "Pretérito" in it })
-        assertFalse("The sign would give the tense away", hasSign())
+        assertFalse("The sign would give the tense away", hasSign("Czas ukryty"))
         type("iba")
         tap("Sprawdź")
         waitFor("Dobrze!")
         waitFor("Poprawne też: iba")
         waitFor("Indicativo · Pretérito indefinido")
-        assertTrue(hasSign())
+        assertTrue(hasSign("Indicativo · Pretérito indefinido"))
     }
 
     @Test
     fun shownTenseHasItsSign() {
         startMixed()
         waitFor("Indicativo · Pretérito indefinido")
-        assertTrue(hasSign())
+        assertTrue(hasSign("Indicativo · Pretérito indefinido"))
     }
 
     /**
-     * The sign says nothing to a screen reader, so only its quieter blue in the corner tells of it. The gap has the same
-     * colour, but stands below the Polish sentence.
+     * The sign says nothing to a screen reader, so only its quieter blue in the corner, under the [badge], tells of it.
+     * The gap has the same colour, but stands nearer the middle.
      */
-    private fun hasSign(): Boolean {
+    private fun hasSign(badge: String): Boolean {
         compose.waitForIdle()
-        val sentence = compose.onNodeWithText("Wczoraj pojechałem do Toledo.").performScrollTo().fetchSemanticsNode().boundsInRoot
+        val top = compose.onNodeWithText(badge).performScrollTo().fetchSemanticsNode().boundsInRoot.top.toInt()
         val pixels = compose.onRoot().captureToImage().toPixelMap()
         val corner = with(compose.density) { 32.dp.roundToPx()..72.dp.roundToPx() }
-        val height = with(compose.density) { 32.dp.roundToPx() }
-        val top = sentence.top.toInt()
+        val height = with(compose.density) { 64.dp.roundToPx() }
         return (top..top + height).any { y -> corner.any { x -> pixels[x, y] == LightPalette.heroDeep } }
     }
 

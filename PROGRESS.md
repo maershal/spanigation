@@ -43,6 +43,8 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Przewodnik po czasach” w Bibliotece opisuje 20 czasów: regułę, końcówki, nieregularności, częste określenia i zdanie z *hablar*. Przykład prowadzi do odmiany czasownika, gdy hasło jest w bibliotece. Czas bez danych mówi, że notki i form jeszcze nie zaimportowano.
 
+- Ikona w nagłówku „Przewodnika po czasach” zamienia listę na „Mapę czasów”: 18 czasów osobowych wokół linii „teraz”, a niżej *gerundio* i *participio*. Czasy wybrane w „Zmień zestaw” mają znacznik. Znak czasu jest też na karcie, w „Postępach” i w „Mapie opanowania”, a osoby stoją tam w siatce 2×3.
+
 - „Gramatyka” w Bibliotece ma pięć przewodników z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
 
 - „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
@@ -142,6 +144,21 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Znaki czasów, Mapa czasów i siatka osób (2026-12-24)
+
+[Decyzja](DECISIONS.md) 263. Baza, uprawnienia, biblioteki i `content/` bez zmian. W `docs/01-Wymagania.md` jedno zdanie w brzmieniu właściciela.
+
+| Próba | Wynik |
+|---|---|
+@@RESULTS@@
+
+- Na ekranie węższym niż 360 dp i przy tekście powyżej 130% karta nie ma znaku ani siatki, bo zasłoniłyby zaimek. Mapa ma wtedy jedną kolumnę.
+- `spanish-checker` potwierdził 20 form z mapy i ich miejsca. Zgłosił nagłówek „Gdyby…” nad *condicional* (po *si* stoi *subjuntivo*) i niepełną notkę o *hablara*. Oba teksty podał właściciel, więc czekają na jego decyzję.
+
+Niewykonane: testy na emulatorze, TalkBack.
+
+Wymagające właściciela: czytelność znaków 32–40 dp na Pixelu 8 Pro w obu motywach.
 
 ## Wygoda karty i akcent na samogłosce (2026-12-24)
 
