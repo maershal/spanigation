@@ -123,3 +123,4 @@
 - „Macierz pomyłek” w „Postępach”: mylone czasy, osoby i pary form z ostatnich 30 dni albo z całej historii, z „Rundą snajperską” i „Ćwicz tę parę”.
 - Baza przechodzi z wersji 6 do 7 bez utraty danych. Przy pomyłce zapisuje identyfikator podanej formy, nigdy wpisany tekst.
 - „Przypomnienie” w „Ustawieniach”: jedno powiadomienie dziennie o wybranej porze, gdy cel dzienny nie jest jeszcze osiągnięty. Domyślnie wyłączone.
+- Osoby przy formach zapisane tak samo jak na listach: „nosotros/as” i „vosotros/as”.
