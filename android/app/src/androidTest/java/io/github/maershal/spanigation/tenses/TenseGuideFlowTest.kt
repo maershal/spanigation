@@ -14,9 +14,11 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -34,10 +36,12 @@ import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.ui.tenses.TenseGuideScreen
 import io.github.maershal.spanigation.ui.tenses.TenseGuideViewModel
 import io.github.maershal.spanigation.ui.tenses.TenseGuidesScreen
+import io.github.maershal.spanigation.ui.tenses.TenseMapPlaces
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -67,8 +71,8 @@ class TenseGuideFlowTest {
     private val opened = mutableListOf<Any>()
     private var backs = 0
 
-    private fun show(isNarrow: Boolean = false, content: @Composable () -> Unit) = compose.setContent {
-        SpanigationTheme(darkTheme = isNarrow) {
+    private fun show(isNarrow: Boolean = false, isDark: Boolean = isNarrow, content: @Composable () -> Unit) = compose.setContent {
+        SpanigationTheme(darkTheme = isDark) {
             if (isNarrow) {
                 DeviceConfigurationOverride(
                     DeviceConfigurationOverride.ForcedSize(DpSize(320.dp, 640.dp)) then DeviceConfigurationOverride.FontScale(2f),
@@ -104,6 +108,67 @@ class TenseGuideFlowTest {
         compose.onNodeWithText("Zaawansowane / rzadsze").assert(isHeading())
         compose.onNodeWithContentDescription("Wróć do biblioteki").performScrollTo().performClick()
         assertEquals(1, backs)
+    }
+
+    private fun showGuides(active: Set<VerbCategory> = emptySet(), isNarrow: Boolean = false, isDark: Boolean = isNarrow) =
+        show(isNarrow, isDark) { TenseGuidesScreen(onOpen = { opened += it }, onBack = { backs++ }, activeCategories = active) }
+
+    private fun place(tense: VerbCategory) =
+        compose.onNode(hasText("${TenseMapPlaces.all.single { it.tense == tense }.example}, ${tense.nameEs}") and hasClickAction())
+
+    @Test
+    fun mapShowsEveryTenseAndOpensItsGuide() {
+        showGuides()
+        compose.onNodeWithContentDescription("Pokaż mapę czasów").assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp).performClick()
+        compose.onNodeWithText("Mapa czasów").assert(isHeading())
+        for (tense in VerbCategory.entries) {
+            place(tense).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
+        }
+        assertEquals(VerbCategory.entries, opened)
+        compose.onNodeWithText("hablara odpowiada i hablaba, i hablé").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("ćwiczysz teraz").assertDoesNotExist()
+        // The stated tenses on the left of the axis, the wished ones on the right, at the same height of the line.
+        fun left(tense: VerbCategory) = place(tense).fetchSemanticsNode().boundsInRoot
+        assertTrue(left(VerbCategory.PLUPERFECT).right <= left(VerbCategory.SUBJUNCTIVE_PLUPERFECT).left)
+        assertEquals(left(VerbCategory.PLUPERFECT).top, left(VerbCategory.SUBJUNCTIVE_PLUPERFECT).top, 1f)
+
+        compose.onNodeWithContentDescription("Pokaż listę czasów").performScrollTo().performClick()
+        compose.onNodeWithText("Przewodnik po czasach").assertIsDisplayed()
+        compose.onNodeWithText("Zaawansowane / rzadsze").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun mapFitsANarrowScreenWithLargeText() = checkNarrowMap(isDark = false)
+
+    @Test
+    fun darkMapFitsANarrowScreenWithLargeText() = checkNarrowMap(isDark = true)
+
+    private fun checkNarrowMap(isDark: Boolean) {
+        showGuides(setOf(VerbCategory.PRETERITE), isNarrow = true, isDark = isDark)
+        compose.onNodeWithContentDescription("Pokaż mapę czasów").performScrollTo().performClick()
+        val screen = compose.onNode(isRoot()).fetchSemanticsNode().boundsInRoot
+        for (tense in VerbCategory.entries) {
+            val bounds = place(tense).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
+                .fetchSemanticsNode().boundsInRoot
+            assertTrue("$tense: $bounds in $screen", bounds.left >= screen.left && bounds.right <= screen.right)
+        }
+        assertEquals(VerbCategory.entries, opened)
+        val sideways = SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange)
+        compose.onAllNodes(sideways).assertCountEquals(0)
+    }
+
+    @Test
+    fun mapMarksOnlyTheTensesOfTheSet() {
+        showGuides(setOf(VerbCategory.PRETERITE))
+        compose.onNodeWithContentDescription("Pokaż mapę czasów").performClick()
+        compose.onNodeWithText("ćwiczysz teraz").assertIsDisplayed()
+        val marked = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "w Twoim zestawie")
+        compose.onAllNodes(marked).assertCountEquals(1)
+        place(VerbCategory.PRETERITE).assert(marked)
+        // The name once, and nothing from the sign or the mark.
+        val spoken = place(VerbCategory.PRETERITE).fetchSemanticsNode().config
+        assertEquals(1, spoken[SemanticsProperties.Text].size)
+        assertFalse(SemanticsProperties.ContentDescription in spoken)
     }
 
     @Test

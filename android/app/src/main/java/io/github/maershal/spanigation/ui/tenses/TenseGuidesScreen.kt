@@ -11,12 +11,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -43,6 +49,7 @@ import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
+import io.github.maershal.spanigation.ui.WithTenseTile
 import io.github.maershal.spanigation.ui.categoryLabel
 import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.grammar.RelatedGuides
@@ -52,14 +59,35 @@ import io.github.maershal.spanigation.ui.practice.spanishInPolish
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 
-/** Every tense with one sentence, the rare ones last. Needs nothing from the library. */
+/**
+ * Every tense with one sentence, the rare ones last, or all of them on a map. Needs nothing from the library.
+ * [activeCategories] are the tenses chosen for practice; empty when the set does not choose any.
+ */
 @Composable
-fun TenseGuidesScreen(onOpen: (VerbCategory) -> Unit, onBack: () -> Unit) {
+fun TenseGuidesScreen(
+    onOpen: (VerbCategory) -> Unit,
+    onBack: () -> Unit,
+    activeCategories: Set<VerbCategory> = emptySet(),
+    startsWithMap: Boolean = false,
+) {
+    var showsMap by rememberSaveable { mutableStateOf(startsWithMap) }
     ScreenColumn {
-        ScreenHeader(stringResource(R.string.guides_title), R.string.guides_back_to_library, onBack)
-        val (advanced, basic) = VerbCategory.entries.partition { it.isAdvanced }
-        for ((mood, tenses) in basic.groupBy { it.group.moodLabel }) Tenses(mood, tenses, onOpen)
-        Tenses(R.string.tenses_advanced, advanced, onOpen)
+        val title = if (showsMap) R.string.map_title else R.string.guides_title
+        ScreenHeader(stringResource(title), R.string.guides_back_to_library, onBack) {
+            IconButton({ showsMap = !showsMap }, Modifier.size(48.dp)) {
+                Icon(
+                    painter = painterResource(if (showsMap) R.drawable.ic_list else R.drawable.ic_grid),
+                    contentDescription = stringResource(if (showsMap) R.string.map_show_list else R.string.map_show),
+                )
+            }
+        }
+        if (showsMap) {
+            TenseMap(activeCategories, onOpen)
+        } else {
+            val (advanced, basic) = VerbCategory.entries.partition { it.isAdvanced }
+            for ((mood, tenses) in basic.groupBy { it.group.moodLabel }) Tenses(mood, tenses, onOpen)
+            Tenses(R.string.tenses_advanced, advanced, onOpen)
+        }
     }
 }
 
@@ -77,13 +105,15 @@ private fun Tenses(@StringRes title: Int, tenses: List<VerbCategory>, onOpen: (V
                         .padding(vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(spanish(tense.nameEs), fontWeight = FontWeight.Bold)
-                        Text(
-                            text = anchorText(tense.formation.anchor),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    WithTenseTile(tense, 36.dp, Modifier.weight(1f)) {
+                        Column {
+                            Text(spanish(tense.nameEs), fontWeight = FontWeight.Bold)
+                            Text(
+                                text = anchorText(tense.formation.anchor),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                     Icon(
                         painter = painterResource(R.drawable.ic_chevron_right),

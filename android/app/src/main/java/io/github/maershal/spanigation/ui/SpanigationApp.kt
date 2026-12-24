@@ -324,9 +324,11 @@ fun SpanigationApp(container: AppContainer) {
                 }
             }
             composable(TENSES_ROUTE) {
+                val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
                 TenseGuidesScreen(
                     onOpen = { navigation.navigate("$TENSES_ROUTE/${it.code}") { launchSingleTop = true } },
                     onBack = { navigation.popBackStack(TENSES_ROUTE, inclusive = true) },
+                    activeCategories = settings?.practiceSet?.categories.orEmpty(),
                 )
             }
             composable(TENSE_GUIDE_ROUTE) { entry ->
