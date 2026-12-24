@@ -29,7 +29,7 @@ Uruchamiaj je w katalogu `tools/content-factory`.
 | Szkic jednej paczki w `out/drafts/` | `.venv\Scripts\python -X utf8 -m factory draft czasowniki-26-35-presente` |
 | Szkic jednego z 14 dalszych czasów dla 400 czasowników (nazwy w `WAVES`) | `.venv\Scripts\python -X utf8 -m factory draft czasowniki-1-400-condicional` |
 | Szkice: brakujące objaśnienia i rozkazy, których nie uczymy, z raportem w `out/missing_builds_report.md` | `.venv\Scripts\python -X utf8 -m factory gaps` |
-| Szkic 25 zdań do przewodników gramatycznych, `out/grammar-quiz-01.json` | `.venv\Scripts\python -X utf8 -m factory grammar-quiz` |
+| 25 zdań do przewodników gramatycznych, `content/grammar-quiz-01.json` | `.venv\Scripts\python -X utf8 -m factory grammar-quiz` |
 | Batche form do zdań: `s` 400, `m` 2338, `l` 4676 zdań | `.venv\Scripts\python -X utf8 -m factory export-example-batches --tier m --out out/examples/batches` |
 | Kontrola odpowiedzi modelu | `.venv\Scripts\python -X utf8 -m factory validate-example-batch --batch <batch> --response <odpowiedź> --accepted-out <przyjęte> --retry-out <poprawki>` |
 | Paczka z przyjętych zdań | `.venv\Scripts\python -X utf8 -m factory build-example-pack --accepted-dir out/examples/accepted --pack-id <id> --title-pl <tytuł> --source <źródło>` |

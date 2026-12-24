@@ -37,7 +37,7 @@ def main() -> None:
     draft = commands.add_parser("draft", help="save one checked, unapproved draft")
     draft.add_argument("pack", choices=RELEASES)
     commands.add_parser("gaps", help="write both draft packs about gaps and their report to out/")
-    commands.add_parser("grammar-quiz", help="write the draft sentences for the grammar guides to out/")
+    commands.add_parser("grammar-quiz", help="write the sentences for the grammar guides to content/")
     commands.add_parser("status", help="list saved drafts")
     batches = commands.add_parser("export-example-batches", help="write batches of forms that need a sentence")
     batches.add_argument("--tier", choices=TIERS, required=True, help="s: presente, m: one sentence for each tense, l: two")
@@ -108,8 +108,7 @@ def run(args: argparse.Namespace) -> None:
         path.write_text(report(unexplained(missing), build_pack(silent)["notApplicable"], NOT_TAUGHT, COMMANDS_IN_USE), "utf-8", newline="\n")
         print(path)
     elif args.command == "grammar-quiz":
-        path = TOOL / "out" / f"{GRAMMAR_QUIZ}.json"
-        path.parent.mkdir(exist_ok=True)
+        path = TOOL.parents[1] / "content" / f"{GRAMMAR_QUIZ}.json"
         path.write_text(json.dumps(build_grammar_quiz(), ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
         print(path)
     elif args.command == "export-example-batches":

@@ -59,9 +59,13 @@ def test_library_has_the_same_packs_in_the_same_order_as_the_app():
     listed = re.findall(r'PackRelease\("([^"]+)"', KOTLIN.read_text("utf-8"))
     used = [*APPROVED, FIFTH_PACK]
     assert [name for name in ["talia-startowa-01", *listed] if name in used] == used
-    # A pack left out here must not know any other verb or form.
+    # A pack left out here must not know any other verb, or any other form in the exported tenses. The five forms of
+    # grammar-quiz-01 in other tenses only serve its sentences.
     whole = join(json.loads((CONTENT / f"{name}.json").read_text("utf-8")) for name in ["talia-startowa-01", *listed])
-    assert (whole.verbs, whole.forms) == (approved(with_fifth=True).verbs, approved(with_fifth=True).forms)
+    exported = approved(with_fifth=True)
+    tenses = {category for _, category in exported.pairs()}
+    assert whole.verbs == exported.verbs
+    assert {i: f for i, f in whole.forms.items() if f["category"] in tenses} == exported.forms
     assert len(APPROVED) == 21
 
 
