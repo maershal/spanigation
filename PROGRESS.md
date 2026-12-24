@@ -223,6 +223,20 @@ Niewykonane: próba na telefonie, TalkBack.
 
 Właściciel przyjął treść pięciu przewodników i 25 zdań 2026-12-24, więc „Szkic do sprawdzenia” zniknął. Tego samego dnia zgodził się wbudować zdania razem z 5 formami z niezatwierdzonych paczek P09.
 
+## Podpowiedzi w quizach kontrastowych (2026-12-24)
+
+[Decyzja](DECISIONS.md) 261. Baza zostaje w wersji 7. `docs/01-Wymagania.md`, `content/` i `APPROVED_GUIDES` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Zdania quizów „Ser czy estar?”, „Indefinido czy imperfecto?” i „Który tryb?” pokazują przed odpowiedzią wybór zamiast właściwego bezokolicznika lub czasu, niezależnie od tego, skąd zaczęto quiz. Pozostałe zdania mają podpowiedzi jak dotąd. Gdy przewodników nie da się odczytać, quiz działa ze zwykłymi podpowiedziami.
+
+Wykonane:
+- 350 testów lokalnych, w tym 4 nowe w `GrammarQuizCuesTest`, lint i kompilacja, także testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `QuizFlowTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 30 z 30. Nowe plakietki obejrzano na zrzutach na 320 dp z tekstem 200% w obu motywach: mieszczą się w dwóch wierszach.
+
+Niewykonane: testy na emulatorze.
+
+Wymagające właściciela: przejście trzech quizów na telefonie, także z TalkBackiem.
+
 ## Przewodniki i szkice 14 czasów (P09)
 
 2026-12-24. Pierwsze cztery z 14 paczek są w aplikacji, opis niżej. Poniższe liczby dotyczą szkiców wszystkich 14. Szkice dla 400 czasowników powstają w `tools/content-factory/out/`: 28 311 form, 33 953 objaśnienia i 14 notek, razem 17,7 MiB, największa 2,33 MiB. PR #61 nie zmienił `APPROVED_LIBRARY` ani `copyBundledPacks`.
