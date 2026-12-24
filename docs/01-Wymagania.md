@@ -147,7 +147,7 @@ Najwyżej na ekranie stoi kobaltowe pole z celem dnia i przyciskiem „Ćwicz" l
 
 ### Język wizualny
 
-Styl „Kobalt i szafran" (wybór właściciela z 2026-12-24) zastępuje morską zieleń prototypu: chłodne tło, spokojne karty z dużymi zaokrągleniami, jedno kobaltowe pole na ekranie i szafranowy przycisk główny. Motyw płytek azulejo pojawia się tylko przy celu dnia. Kolory nie zależą od tapety. Motyw domyślnie podąża za systemem; można wymusić jasny lub ciemny.
+Styl „Kobalt i szafran" (wybór właściciela z 2026-12-24) zastępuje morską zieleń prototypu: chłodne tło, spokojne karty z dużymi zaokrągleniami, jedno kobaltowe pole na ekranie i szafranowy przycisk główny. Motyw płytek azulejo pojawia się przy celu dnia oraz jako małe znaki czasów (kropka, fala, gwiazda, obrys, grot, rozwidlenie) obok nazw kategorii. Kolory nie zależą od tapety. Motyw domyślnie podąża za systemem; można wymusić jasny lub ciemny.
 
 | Rola | Jasny | Ciemny |
 |---|---|---|

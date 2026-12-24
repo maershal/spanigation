@@ -249,7 +249,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Przed progiem 500: gdzie trzymać objaśnienia form. Przy 2000 czasowników wszystkie zajęłyby ok. 70 MiB (szacunek ze średniej z talii).
 
 ## Po podpowiedziach w quizach kontrastowych
-- [ ] Testy na emulatorze: `QuizFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`.
+- [x] Testy na emulatorze: `QuizFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest` (30 z 30).
 - [ ] Na telefonie: tematy „Ser vs estar”, „Indefinido vs imperfecto” i „Subjuntivo vs indicativo” z zakładki Quizy; czy TalkBack czyta wybór hiszpańskim głosem.
 - [ ] Przy najbliższej zmianie tekstów przewodników: przenieść wybór czasu z `GrammarQuizCues.kt` do bloku quizu w `grammar-v1`.
 
@@ -351,6 +351,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Testy na emulatorze: `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`.
 - [ ] Na telefonie właściciela (Pixel 8 Pro) z Gboardem, w obu motywach: „Nie wiem” i „Sprawdź” nad klawiaturą, stawianie akcentu, „Wybieram” bez przesuwania opcji.
 - [ ] Na telefonie z TalkBackiem: nazwy samogłosek i przycisk sposobu odpowiadania.
+
+## Po znakach czasów i Mapie czasów
+- [ ] Testy na emulatorze: `TenseGuideFlowTest`, `QuizFlowTest`, `PracticeFlowTest`, `VerbFlowTest`, `ProgressFlowTest`, `MasteryCardTest`, `MainActivityTest`.
+- [ ] Na telefonie właściciela (Pixel 8 Pro), w obu motywach: czy znaki 32–40 dp są czytelne i czy dają się odróżnić.
+- [ ] Decyzja właściciela: nagłówek „Gdyby…” nad *condicional* i notka o *hablara* na mapie.
+- [ ] TalkBack: kolejność czytania dwóch stron mapy.
 
 ## Po siatce pomyłek i nowym końcu rundy
 - [ ] Testy na emulatorze: `ConfusionFlowTest`, `StatsDaoTest`, `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`, `ProgressFlowTest`.
