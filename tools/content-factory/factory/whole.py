@@ -1,4 +1,4 @@
-"""Draft explanations for the forms that the engine leaves without blocks: soy, voy, he, estoy.
+"""Explanations for the forms that the engine leaves without blocks: soy, voy, he, estoy.
 
 A form that comes from another word is one replacement of the whole infinitive, never a made-up split.
 Only where the infinitive really gives the stem are the stem and the ending shown.
@@ -88,13 +88,13 @@ def _why(form: Form, text: str) -> str:
 
 REPORT = """# Brakujące objaśnienia form i rozkazy, których nie uczymy
 
-Szkic przygotowany przez narzędzie. Nic z niego nie jest w aplikacji ani w `content/`.
+Przygotowane przez narzędzie. Objaśnienia są w `content/objasnienia-form-nieregularnych.json` i w aplikacji. Wpisy „Nie dotyczy” są tylko szkicem.
 
 ## Skąd braki
 
-W zatwierdzonych paczkach {count} odpowiedzi nie ma objaśnienia budowy: {verbs}. Silnik celowo zostawia je bez bloków (`blocks = None`), żeby nie uczyć fałszywego podziału.
+W paczkach z odmianą {count} odpowiedzi nie ma objaśnienia budowy: {verbs}. Silnik celowo zostawia je bez bloków (`blocks = None`), żeby nie uczyć fałszywego podziału.
 
-## Propozycja
+## Objaśnienia
 
 - **{whole} odpowiedzi: zamiana całego słowa.** Bezokolicznik nie daje tu rdzenia albo forma jest zbyt krótka na uczciwy podział. Zaimek przy irse jest osobnym blokiem.
 - **{stem} odpowiedzi: rdzeń i końcówka.** Bezokolicznik daje tu rdzeń: est-, hab-, d-, i-.
@@ -121,9 +121,7 @@ Czasowniki: {silent_verbs}.
 
 ## Co dalej
 
-1. `spanish-checker` czyta obie paczki z `out/`.
-2. Właściciel zatwierdza je po raporcie.
-3. Dopiero wtedy trafiają do `content/` i do `APPROVED_LIBRARY`.
+Właściciel rozstrzyga zakres wpisów „Nie dotyczy”. Do tego czasu zostają w `out/`.
 """
 
 

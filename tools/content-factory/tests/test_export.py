@@ -94,20 +94,21 @@ def test_commands_leave_out_only_the_listed_verbs():
 
 @cache
 def approved() -> tuple[dict, ...]:
+    """Without the pack that fills the gaps of the others."""
     # The sentences for the grammar guides borrow five forms of the drafts, see test_grammar_quiz.
-    left_out = {"walencja-01", "talia-12", "grammar-quiz-01"}
+    left_out = {"walencja-01", "talia-12", "grammar-quiz-01", "objasnienia-form-nieregularnych"}
     packs = [json.loads(path.read_text("utf-8")) for path in sorted((ROOT / "content").glob("*.json"))]
     return tuple(pack for pack in packs if pack["packId"] not in left_out)
 
 
-def test_draft_explanations_fill_every_gap_of_the_approved_library_and_nothing_else():
+def test_explanations_fill_every_gap_of_the_approved_library_and_nothing_else():
     packs = approved()
     forms = {f["id"]: f for p in packs for f in p["forms"]}
     explained = {(b["formId"], b["answer"]) for p in packs for b in p.get("builds", [])}
     missing = {(f["id"], a) for f in forms.values() for a in f["answers"]} - explained
-    draft = build_pack(RELEASES["szkic-brakujace-objasnienia"])
+    draft = build_pack(RELEASES["objasnienia-form-nieregularnych"])
     assert {(b["formId"], b["answer"]) for b in draft["builds"]} == missing and len(missing) == 88
-    # Repeated records are the same, so importing the draft can only add explanations.
+    # Repeated records are the same, so importing the pack can only add explanations.
     assert all(forms[f["id"]] == f for f in draft["forms"])
     places = {v["id"]: v for p in packs for v in p["verbs"] if "rank" in v}
     assert all(places[v["id"]] == v for v in draft["verbs"])
@@ -121,16 +122,15 @@ def test_draft_commands_do_not_overlap_with_any_form():
     assert not taken & {g["verbId"] for g in draft["notApplicable"]}
 
 
-@pytest.mark.parametrize("name", ["szkic-brakujace-objasnienia", "szkic-rozkazy-nie-dotyczy"])
-def test_drafts_pass_the_check_alone_and_with_the_library(name):
+@pytest.mark.parametrize("name", ["objasnienia-form-nieregularnych", "szkic-rozkazy-nie-dotyczy"])
+def test_packs_about_gaps_pass_the_check_alone_and_with_the_library(name):
     data = pack_bytes(RELEASES[name])
     assert problems(data) == [] == problems(data, approved())
-    assert RELEASES[name].folder.name == "out"
 
 
 def test_a_replacement_covers_the_whole_infinitive():
     """Only a stem that the infinitive really has may be split off: soy is not s + oy, but estoy is est + oy."""
-    builds = {(b["formId"], b["answer"]): b["blocks"] for b in build_pack(RELEASES["szkic-brakujace-objasnienia"])["builds"]}
+    builds = {(b["formId"], b["answer"]): b["blocks"] for b in build_pack(RELEASES["objasnienia-form-nieregularnych"])["builds"]}
     assert builds["ser.pres.1sg", "soy"] == [{"op": "replace", "from": "ser", "to": "soy"}]
     assert [b.get("text") for b in builds["estar.pres.1sg", "estoy"]] == ["est", "ar", "oy"]
     for (form, answer), blocks in builds.items():
@@ -146,7 +146,7 @@ def test_a_replacement_covers_the_whole_infinitive():
 
 
 def test_only_the_command_says_that_it_sounds_like_the_present():
-    rules = {(b["formId"], b["answer"]): b["rulePl"] for b in build_pack(RELEASES["szkic-brakujace-objasnienia"])["builds"]}
+    rules = {(b["formId"], b["answer"]): b["rulePl"] for b in build_pack(RELEASES["objasnienia-form-nieregularnych"])["builds"]}
     assert "Rozkaz" not in rules["ir.pres.1pl", "vamos"] and "presente" in rules["ir.imp.aff.1pl", "vamos"]
     assert "Częściej mówi się vámonos." in rules["irse.imp.aff.1pl", "vayámonos"]
 

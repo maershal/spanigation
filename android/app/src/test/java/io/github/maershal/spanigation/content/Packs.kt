@@ -41,6 +41,9 @@ object Packs {
     /** Thirty more verbs with all six tenses and moods in one pack. */
     val moreEverydayVerbs = text("content/czasowniki-401-430.json")
 
+    /** Explanations of the forms that the packs above leave without any: *soy, voy, he, estoy*. */
+    val irregularForms = text("content/objasnienia-form-nieregularnych.json")
+
     /** Only places for the verbs of [verbTenses] and [moreVerbTenses]. */
     val places = text("content/miejsca-w-rankingu-1-35.json")
 
