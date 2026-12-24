@@ -73,15 +73,27 @@ private fun FormationTable(formation: TenseFormation) {
     val rows = formation.rows.mapIndexed { index, row -> listOf(persons[index]).takeIf { hasPersons }.orEmpty() + row.cells }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val (widths, isWhole) = columnWidths(listOf(header) + rows, style, maxWidth)
-        Column(if (widths.sum() > maxWidth) Modifier.horizontalScroll(rememberScrollState()) else Modifier) {
-            TableRow(header, widths, style, isHeader = true, hasPersons, Modifier.clearAndSetSemantics {})
-            rows.forEachIndexed { index, cells ->
-                HorizontalDivider(Modifier.width(widths.sum()), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-                val spoken = formation.columns.zip(formation.rows[index].cells) { column, cell -> "$column: $cell" }
-                val name = spanish((listOf(persons[index]).filter { it.isNotEmpty() } + spoken).joinToString())
-                // A slash that ends a line, or stands alone in one, only disturbs.
-                val shown = if (isWhole) cells else cells.mapIndexed { i, cell -> if (hasPersons && i == 0) cell else cell.replace(" / ", "\n") }
-                TableRow(shown, widths, style, isHeader = false, hasPersons, Modifier.clearAndSetSemantics { text = name })
+        val isWider = widths.sum() > maxWidth
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (isWider) {
+                Text(
+                    text = stringResource(R.string.guide_table_wider),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    // Above the table, which can be higher than the screen. A screen reader hears every row whole.
+                    modifier = Modifier.clearAndSetSemantics {},
+                )
+            }
+            Column(if (isWider) Modifier.horizontalScroll(rememberScrollState()) else Modifier) {
+                TableRow(header, widths, style, isHeader = true, hasPersons, Modifier.clearAndSetSemantics {})
+                rows.forEachIndexed { index, cells ->
+                    HorizontalDivider(Modifier.width(widths.sum()), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                    val spoken = formation.columns.zip(formation.rows[index].cells) { column, cell -> "$column: $cell" }
+                    val name = spanish((listOf(persons[index]).filter { it.isNotEmpty() } + spoken).joinToString())
+                    // A slash that ends a line, or stands alone in one, only disturbs.
+                    val shown = if (isWhole) cells else cells.mapIndexed { i, cell -> if (hasPersons && i == 0) cell else cell.replace(" / ", "\n") }
+                    TableRow(shown, widths, style, isHeader = false, hasPersons, Modifier.clearAndSetSemantics { text = name })
+                }
             }
         }
     }

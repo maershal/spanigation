@@ -152,7 +152,9 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 | `PracticeFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest` w Robolectric | 141 ze 147 po poprawce testu i powtórzeniu nieudanych. Sześć pozostałych nie przechodzi tam także bez tej zmiany |
 | Testy na emulatorze, commit 52656d3: `PracticeFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, `StatsDaoTest` | 156 z 156, bez pominiętych |
 
-Niewykonane: telefon właściciela, prawdziwe rozpoznawanie mowy i jego skuteczność, okno zgody na mikrofon, TalkBack. Rozpoznawanie w testach to atrapa.
+Telefon właściciela (Pixel 8 Pro, Android 17), 2026-12-24: aktualizacja do `19db996` zachowała postępy (baza 5 → 7, porównane wiersze). Właściciel sprawdził „Mówię” i ocenił, że jest okej. Mowę rozpoznaje tam `com.google.android.as`, pakiet bez uprawnienia `INTERNET`; współpracuje z `com.google.android.as.oss`, który je ma.
+
+Niewykonane: tryb samolotowy, pomiar skuteczności (np. *hablo* i *habló*), odmowa zgody na mikrofon, TalkBack. Rozpoznawanie w testach to atrapa.
 
 ## Narzędzia do przykładów zdań (E02)
 
@@ -988,6 +990,8 @@ Właściciel wybrał wygląd na karcie decyzji. Zmieniły się kolory, kroje pis
 Wykonane: testy jednostkowe, w tym kontrast palety, kafelki celu i progi mapy, lint oraz kompilacja testów ekranowych. Testy ekranów i bazy uruchomiono także bez emulatora, w Robolectric. Ekrany obejrzano na zrzutach w obu motywach oraz na 320 dp z tekstem 200%.
 
 Na emulatorze (411 × 914 dp), razem z następnym etapem C03: pierwszy przebieg dał 408 z 413. Cztery błędy układu wywołane nowym krojem poprawiono, a powtórka siedmiu klas przeszła 165 z 165. Mapa opanowania i „Ćwicz tylko…” stoją od tego czasu pod czasami, żeby otwarty czas mieścił się na ekranie.
+
+Poprawki po przeglądzie ekranów na emulatorze: przewijanie do pola nad klawiaturą, podpis przy szerokiej tabeli końcówek, dzielenie długich nazw, niższy panel w „Zmień zestaw”, ciaśniejsze „Dzisiaj” i filtry przykładów w jednym rzędzie. Na emulatorze 147 ze 148 testów przeszło od razu, a jeden (`quickReturnWaitsForTheTextOnItsWay`) dopiero w dwóch powtórkach. Po połączeniu z głosem i przypomnieniem sprawdzone testami lokalnymi i w Robolectric, bez emulatora.
 
 Wymagające właściciela: ocena wyglądu na telefonie, także w słońcu, oraz TalkBack na „Dzisiaj” i mapie opanowania.
 
