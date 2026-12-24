@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 5) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 6) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
@@ -23,7 +23,8 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, także w środku słowa, a przy trafieniu przez odmianę podaje znalezioną formę i otwiera hasło na jej czasie. Listę można zamienić na siatkę, a „Przejdź do…” prowadzi do litery. Stąd też otwiera się import.
 - Stuknięcie hasła otwiera jego tabele czasów w zakładkach „Oznajmujący”, „Łączący” i „Inne”. Można rozwinąć kilka czasów i osób naraz. Czasy bez danych są wymienione z nazwy, a „? O czasie” przy każdym czasie pokazuje tabelę końcówek i notkę, jeśli jest w bibliotece. Rzadsze czasy odsłania „Pokaż czasy zaawansowane”. Powrót z notki, obrót i ponowne uruchomienie wracają w to samo miejsce.
-- Pod czasami hasła jest karta „Przykłady”, gdy biblioteka ma zdania do form z otwartej zakładki. Zdanie ma wstawioną i wyróżnioną formę, osobę i czas, przekład, „Dlaczego?” i „Posłuchaj”.
+- Pod czasami hasła jest karta „Przykłady (N)” ze zdaniami ze wszystkich czasów i filtrem czasu, gdy biblioteka jakieś ma. Zdanie ma wyróżnioną formę, osobę i czas, przekład, „Dlaczego?” i „Posłuchaj”.
+- Karta ćwiczenia pokazuje po odpowiedzi zdanie z formą, o którą pytała, gdy biblioteka ma do niej przykład. Na razie żadna paczka ich nie ma.
 - Strzałki, powrót, „Posłuchaj” i sekcje wyglądają tak samo na wszystkich ekranach. W telefonie trzymanym poziomo sekcje stoją w kolumnie z lewej strony.
 - Rozwinięta forma pokazuje znaczek typu zmiany, działanie od bezokolicznika do formy, regułę i do czterech podobnych form, np. przy *tengo*: *me pongo, vengo, salgo, valgo*. Tak samo w książce i w tabelach czasów.
 - Listę można ułożyć A–Z albo według częstości użycia, z numerem miejsca i nagłówkami co 100.
@@ -133,6 +134,20 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Przykłady zdań (E01)
+
+2026-12-24 ([decyzje](DECISIONS.md) 206–216). Schemat paczki ma za zgodą właściciela pole `examples`. Baza ma wersję 6. Paczki w `content/`, ich skróty i uprawnienia bez zmian.
+
+Wykonane w chmurze:
+- Testy lokalne (306), lint i kompilacja, także testów na emulator, bez błędów; lint zgłasza tylko nowsze wersje bibliotek.
+- Testy narzędzia (754), bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium, cały zestaw 696 testów. Przeszły wszystkie nowe: migracja 5 → 6 z zachowaniem wierszy, import i cofnięcie samych przykładów bez zmiany haseł i form, lista z filtrem, karta z przykładem dopiero po odpowiedzi, przyciski oceny w tym samym miejscu, 320 dp z tekstem 200%. Dziesięć starszych nie przeszło: dwa przeszły po powtórzeniu, a osiem tak samo zawodzi tam na kodzie sprzed tych zmian. `InstalledVoiceTest` przerwano, bo wymaga prawdziwego głosu.
+- Zrzuty karty i ekranu czasownika obejrzane w obu motywach i przy tekście 200%.
+
+Niewykonane: testy na emulatorze i telefonie, TalkBack, odsłuch prawdziwym głosem. `spanish-checker` nie był potrzebny: nie doszła żadna treść dla ucznia, zdania są tylko w testach.
+
+Wymagają właściciela: zgoda na dopisanie pola do `docs/01-Wymagania.md` ([TODO](TODO.md)).
 
 ## Przewodniki gramatyczne (P10)
 
