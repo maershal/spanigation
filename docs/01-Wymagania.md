@@ -450,8 +450,9 @@ Dodatkowe wektory testowe:
 | `forms` | Formy: `id`, `verbId`, `category`, `person`, niepusta lista `answers`. Pierwsza odpowiedź służy do prezentacji, wszystkie zatwierdzone są poprawne. |
 | `exercises` | Pytania: `id`, poziom zdania `level` (A1-C2), `topic`, `formIds`, `es`, `pl` i `whyPl`. |
 | `notes`, `builds`, `notApplicable` | Opcjonalne listy: notki o kategoriach, objaśnienia budowy i uzasadnione wyłączenia z tabeli. |
+| `examples` | Opcjonalna lista przykładów: `id`, `verbId`, `formId`, `answer`, `es`, `pl`, `targetStart`, `targetEnd` oraz opcjonalne `register` i `whyPl`. Miejsce formy liczy się w znakach Unicode po NFC, od zera, z końcem tuż za formą. |
 
-Trzy podstawowe listy są obowiązkowe, ale każda może być pusta. Przynajmniej jedna z sześciu list musi zawierać wpis. W kolejnym zestawie można przekazać same ćwiczenia wskazujące wcześniejsze formy. Brak opcjonalnego pola nie kasuje poprzedniej wartości. Nieznana regularność lub pozycja w rankingu nie oznacza „regularny" ani „najrzadszy": w odpowiednim filtrze pokaż osobną grupę „brak danych".
+Trzy podstawowe listy są obowiązkowe, ale każda może być pusta. Przynajmniej jedna z siedmiu list musi zawierać wpis. W kolejnym zestawie można przekazać same ćwiczenia wskazujące wcześniejsze formy. Brak opcjonalnego pola nie kasuje poprzedniej wartości. Nieznana regularność lub pozycja w rankingu nie oznacza „regularny" ani „najrzadszy": w odpowiednim filtrze pokaż osobną grupę „brak danych".
 
 #### Identyfikatory raz nadane pozostają stałe
 

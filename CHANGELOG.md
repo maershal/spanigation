@@ -114,6 +114,7 @@
 - „Przykłady (N)” przy czasowniku pokazują zdania ze wszystkich czasów, z filtrem czasu, a przy długiej liście z „Pokaż więcej”.
 - Karta ćwiczenia po odkryciu lub sprawdzeniu pokazuje zdanie z wyróżnioną formą, przekładem i odsłuchem. „Kolejny przykład” zmienia zdanie.
 - Baza przechodzi z wersji 5 do 6 bez utraty danych. Starsza wersja aplikacji nie otworzy już takiej bazy.
+- Narzędzie do treści przygotowuje formy do zdań przykładowych, sprawdza zdania napisane przez zewnętrzny model i składa z nich paczki `examples`. Aplikacja bez zmian.
 - Nowy wygląd „Kobalt i szafran” z własnymi krojami pisma i pływającym paskiem sekcji.
 - „Dzisiaj” z celem dnia ułożonym z płytek; motyw, import i wersja w „Ustawieniach”.
 - Karta od razu po odpowiedzi pokazuje budowę formy i regułę.
@@ -121,4 +122,5 @@
 - Biblioteka z filtrami w jednym rzędzie i menu „Przewodniki i import”.
 - „Macierz pomyłek” w „Postępach”: mylone czasy, osoby i pary form z ostatnich 30 dni albo z całej historii, z „Rundą snajperską” i „Ćwicz tę parę”.
 - Baza przechodzi z wersji 6 do 7 bez utraty danych. Przy pomyłce zapisuje identyfikator podanej formy, nigdy wpisany tekst.
+- Osoby przy formach zapisane tak samo jak na listach: „nosotros/as” i „vosotros/as”.
 - 88 form nieregularnych, np. *soy*, *voy* i *estoy*, ma teraz objaśnienie budowy. Nowa instalacja dostaje je od razu, a istniejąca może je zatwierdzić w imporcie.

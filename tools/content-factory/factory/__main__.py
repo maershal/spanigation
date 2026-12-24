@@ -1,11 +1,15 @@
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from .check import problems
 from .compare import compare
 from .drafts import DRAFTS, plan, save, state
 from .engine import conjugate
+from .examples_build import build_files
+from .examples_export import TIERS, InputError, export_batches
+from .examples_validate import validate_files
 from .export import COMMANDS_IN_USE, NOT_TAUGHT, RELEASES, TOOL, build_pack, unexplained, write_pack
 from .grammar_quiz import ID as GRAMMAR_QUIZ
 from .grammar_quiz import build as build_grammar_quiz
@@ -35,7 +39,42 @@ def main() -> None:
     commands.add_parser("gaps", help="write the draft about missing commands and the report on explanations to out/")
     commands.add_parser("grammar-quiz", help="write the sentences for the grammar guides to content/")
     commands.add_parser("status", help="list saved drafts")
+    batches = commands.add_parser("export-example-batches", help="write batches of forms that need a sentence")
+    batches.add_argument("--tier", choices=TIERS, required=True, help="s: presente, m: one sentence for each tense, l: two")
+    batches.add_argument("--batch-verbs", type=int, default=12)
+    batches.add_argument("--max-items", type=int, default=72)
+    batches.add_argument("--out", type=Path, default=TOOL / "out" / "examples" / "batches")
+    batches.add_argument("--include-401-430", dest="with_fifth", action="store_true")
+    batches.add_argument("--pack-prefix", help="start of every ID, ex-<tier> by default")
+    batches.add_argument("--resume-dir", type=Path, help="leave out sentences accepted in this folder")
+    batches.add_argument("--force", action="store_true", help="replace other batches in the folder")
+    answer = commands.add_parser("validate-example-batch", help="split one response into accepted sentences and a retry file")
+    answer.add_argument("--batch", type=Path, required=True, help="a batch or a retry file")
+    answer.add_argument("--response", type=Path, required=True)
+    answer.add_argument("--accepted-out", type=Path, required=True)
+    answer.add_argument("--retry-out", type=Path, required=True)
+    answer.add_argument("--seen-sentences", type=Path, help="folder with sentences that must not come back")
+    answer.add_argument("--report-out", type=Path)
+    answer.add_argument("--strip-fences", action="store_true", help="accept JSON inside one markdown fence")
+    answer.add_argument("--force", action="store_true", help="replace the accepted file")
+    examples = commands.add_parser("build-example-pack", help="join accepted sentences into checked packs")
+    examples.add_argument("--accepted-dir", type=Path, required=True)
+    examples.add_argument("--pack-id", required=True)
+    examples.add_argument("--title-pl", required=True)
+    examples.add_argument("--source", required=True)
+    examples.add_argument("--out-dir", type=Path, default=TOOL / "out" / "examples" / "packs")
+    examples.add_argument("--split-by-rank", action="store_true")
+    examples.add_argument("--max-bytes", type=int, default=1024 * 1024)
+    examples.add_argument("--with-library", action="store_true", help="check links with content/; always on, the flag only says so")
     args = parser.parse_args()
+    try:
+        run(args)
+    except InputError as error:
+        print(error, file=sys.stderr)
+        raise SystemExit(2) from None
+
+
+def run(args: argparse.Namespace) -> None:
     if args.command == "show":
         forms, gaps = conjugate(args.lemma)
         for form in forms:
@@ -71,6 +110,15 @@ def main() -> None:
         path = TOOL.parents[1] / "content" / f"{GRAMMAR_QUIZ}.json"
         path.write_text(json.dumps(build_grammar_quiz(), ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
         print(path)
+    elif args.command == "export-example-batches":
+        print("\n".join(export_batches(args.tier, args.out, args.batch_verbs, args.max_items, args.with_fifth, args.pack_prefix,
+                                       args.resume_dir, args.force)))
+    elif args.command == "validate-example-batch":
+        print("\n".join(validate_files(args.batch, args.response, args.accepted_out, args.retry_out, args.seen_sentences,
+                                       args.report_out, args.strip_fences, args.force)))
+    elif args.command == "build-example-pack":
+        print("\n".join(build_files(args.accepted_dir, args.pack_id, args.title_pl, args.source, args.out_dir, args.split_by_rank,
+                                    args.max_bytes)))
     elif args.command == "status":
         for folder in sorted(DRAFTS.glob("[!.]*")):
             print(folder.name, state(folder), sep="\t")

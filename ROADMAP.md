@@ -35,9 +35,9 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 13. **Wyszukiwanie i biblioteka** (P06). Szukanie w środku słów, kolejność trafień, siatka, „Przejdź do…”, odznaki i szybki odsłuch ([decyzje](DECISIONS.md) 179–184) są w kodzie. 88 brakujących objaśnień jest w `content/` i w aplikacji (decyzja 237). Szkic wpisów „Nie dotyczy” (decyzja 185) czeka na właściciela.
 14. **Postępy** (P07). Cel dzienny, seria dni, mapa aktywności, skuteczność, trudne formy i kroki powtórek ([decyzje](DECISIONS.md) 186–192) są w kodzie i czekają na odbiór właściciela.
 15. **Przewodniki po czasach** (P09). Tabele końcówek, grupy nieregularne i zdania z *hablar* dla 20 czasów, czasy zaawansowane i formy nieosobowe w „Zmień zestaw” ([decyzje](DECISIONS.md) 193–198) są w kodzie i czekają na odbiór właściciela.
-16. **Przewodniki gramatyczne** (P10). Pięć tematów z tabelami, pułapkami, linkami do czasowników i czasów oraz quizem ([decyzje](DECISIONS.md) 200–205) jest w kodzie, a treść przyjął właściciel. Zostają testy na emulatorze.
-17. **Przykłady zdań** (E01). Pole `examples` w paczce, import samych przykładów, lista przy czasowniku i zdanie na karcie po odpowiedzi ([decyzje](DECISIONS.md) 206–216) są w kodzie i czekają na testy na emulatorze. Treści jeszcze nie ma: narzędzie do jej tworzenia to E02.
-18. **Nowy wygląd** (U01). Kolory i kroje „Kobalt i szafran”, „Ustawienia”, wyjaśnienie na karcie, runda z jednego czasownika i mapa opanowania ([decyzje](DECISIONS.md) 220–227) są w kodzie i czekają na testy na emulatorze oraz odbiór właściciela.
+16. **Przewodniki gramatyczne** (P10). Pięć tematów z tabelami, pułapkami, linkami do czasowników i czasów oraz quizem ([decyzje](DECISIONS.md) 200–205) jest w kodzie, a treść przyjął właściciel.
+17. **Przykłady zdań** (E01). Pole `examples` w paczce, import samych przykładów, lista przy czasowniku i zdanie na karcie po odpowiedzi ([decyzje](DECISIONS.md) 206–216) są w kodzie i czekają na odbiór właściciela. Treści jeszcze nie ma. Narzędzie do jej tworzenia (E02, decyzje 217–219) jest gotowe.
+18. **Nowy wygląd** (U01). Kolory i kroje „Kobalt i szafran”, „Ustawienia”, wyjaśnienie na karcie, runda z jednego czasownika i mapa opanowania ([decyzje](DECISIONS.md) 220–227) są w kodzie i czekają na odbiór właściciela.
 19. **Macierz pomyłek** (C03). Zapis formy podanej zamiast właściwej, ekran pomyłek w „Postępach” i Runda snajperska ([decyzje](DECISIONS.md) 228–236) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 
 ## Przygotowanie treści
