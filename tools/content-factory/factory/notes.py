@@ -112,7 +112,7 @@ NOTES = {note["category"]: note for note in (
           "Creo que viene podaje moje zdanie jako informację, więc stoi indicativo. No creo que venga wyraża wątpliwość, "
           "więc stoi subjuntivo.",
           "Po polskim „żeby” stoi forma na -ł, a po hiszpańsku presente de subjuntivo: quiero que vengas. "
-          "Gdy obie czynności dotyczą tej samej osoby, użyj bezokolicznika: quiero ir.",
+          "Gdy po querer obie czynności dotyczą tej samej osoby, użyj bezokolicznika: quiero ir.",
           ("Quiero que me llames mañana.", "Chcę, żebyś do mnie jutro zadzwonił/zadzwoniła.", "Życzenie wobec innej osoby."),
           ("Cuando llegues a casa, escríbeme.", "Kiedy dotrzesz do domu, napisz do mnie.",
            "Po cuando mowa o czymś, co dopiero nastąpi."),

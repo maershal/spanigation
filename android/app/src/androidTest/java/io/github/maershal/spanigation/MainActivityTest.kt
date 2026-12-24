@@ -63,7 +63,7 @@ class MainActivityTest {
 
     @Test
     fun newInstallationHasTheWholeApprovedLibrary() {
-        val counts = composeRule.activity.getString(R.string.library_counts, 430, 14611, 14625, 6, 108)
+        val counts = composeRule.activity.getString(R.string.library_counts, 430, 23512, 23478, 10, 108)
         openSettings()
         waitFor(counts)
         composeRule.onNodeWithText(counts).performScrollTo().assertIsDisplayed()
@@ -167,7 +167,7 @@ class MainActivityTest {
     @Test
     fun setChosenOnItsScreenIsUsedAndSurvivesRecreation() {
         tap("Zmień zestaw")
-        waitFor("W zestawie: 14611 kart · 430 czasowników")
+        waitFor("W zestawie: 23512 kart · 430 czasowników")
         tap("Wszystkie osoby")
         tap("tú")
         waitFor("W zestawie: 2492 karty · 425 czasowników")
@@ -189,7 +189,7 @@ class MainActivityTest {
         tap("Zakończ rundę")
         tap("Zmień zestaw")
         tap("Wyczyść ograniczenia")
-        waitFor("W zestawie: 14611 kart · 430 czasowników")
+        waitFor("W zestawie: 23512 kart · 430 czasowników")
         composeRule.onNodeWithText("Zastosuj").performClick()
         waitFor("Wszystkie osoby")
     }

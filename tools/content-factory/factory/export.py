@@ -24,6 +24,10 @@ COMMANDS_IN_USE = frozenset({"estar", "importar", "perderse", "querer"})
 START = (("presente", "ind.pres"), ("indefinido", "ind.pret"), ("imperfecto", "ind.impf"), ("perfecto", "ind.perf"))
 
 DRAFT = "Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka napisane przez AI. Szkic, niezatwierdzony do nauki. "
+# Every form comes from the engine. The simple tenses were compared with Wiktionary once, these packs were not.
+ACCEPTED = ("Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka napisane przez AI. "
+            "Sprawdzone przez AI (spanish-checker) 2026-12-24. ")
+PUBLISHED_WAVES = frozenset({"A"})  # the owner's word from 2026-12-24
 # One category in one pack, from the most useful to the rarest: wave, name, category, verbs without natural cards.
 WAVES = (
     ("A", "pluscuamperfecto", "ind.plup", frozenset()),
@@ -93,10 +97,13 @@ RELEASES = {release.id: release for release in (
     # The older packs stay as they are; this one only adds places to their verbs.
     Release("miejsca-w-rankingu-1-35", "Miejsca w rankingu – pierwsze 35 czasowników", FREQUENCY,
             TOOL.parents[1] / "content", (), CORE + SECOND, ranked=True),
-    # Drafts of the remaining fourteen categories. They move to content/ only after the owner accepts them.
-    *(Release(f"czasowniki-1-400-{name}", f"400 czasowników – {name.replace('-', ' ')}", DRAFT + FREQUENCY, TOOL / "out",
+    # The remaining fourteen categories. A wave moves from drafts to content/ only after the owner accepts it.
+    *(Release(f"czasowniki-1-400-{name}",
+              "Zakazy – imperativo negativo" if category == "imp.neg" else f"400 czasowników – {name.replace('-', ' ')}",
+              (ACCEPTED if wave in PUBLISHED_WAVES else DRAFT) + FREQUENCY,
+              TOOL.parents[1] / "content" if wave in PUBLISHED_WAVES else TOOL / "out",
               (category,), tuple(v for v in LEARNT if v.lemma not in left_out), notes=True, ranked=True)
-      for _, name, category, left_out in WAVES),
+      for wave, name, category, left_out in WAVES),
     # The packs above leave these forms without blocks. The forms are repeated only because explanations need them.
     Release("objasnienia-form-nieregularnych", "Objaśnienia form nieregularnych",
             "Bloki i objaśnienia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-24. " + FREQUENCY,

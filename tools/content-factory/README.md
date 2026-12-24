@@ -27,7 +27,8 @@ Uruchamiaj je w katalogu `tools/content-factory`.
 | Porównanie z zapisanym Wikisłownikiem | `.venv\Scripts\python -X utf8 -m factory compare ..\..\private-data\wiktionary` |
 | Plan kolejnej partii, bez zapisu | `.venv\Scripts\python -X utf8 -m factory plan --verbs 50 --sentences 10` |
 | Szkic jednej paczki w `out/drafts/` | `.venv\Scripts\python -X utf8 -m factory draft czasowniki-26-35-presente` |
-| Szkic jednego z 14 dalszych czasów dla 400 czasowników (nazwy w `WAVES`) | `.venv\Scripts\python -X utf8 -m factory draft czasowniki-1-400-condicional` |
+| Cztery czasy z fali A dla 400 (nazwy w `WAVES`) | `.venv\Scripts\python -X utf8 -m factory export czasowniki-1-400-condicional` |
+| Szkic jednego z dziesięciu czasów z fal B i C | `.venv\Scripts\python -X utf8 -m factory draft czasowniki-1-400-gerundio` |
 | 25 zdań do przewodników gramatycznych, `content/grammar-quiz-01.json` | `.venv\Scripts\python -X utf8 -m factory grammar-quiz` |
 | Szkic rozkazów, których nie uczymy, i raport o objaśnieniach form nieregularnych w `out/missing_builds_report.md` | `.venv\Scripts\python -X utf8 -m factory gaps` |
 | Batche form do zdań: `s` 400, `m` 2338, `l` 4676 zdań | `.venv\Scripts\python -X utf8 -m factory export-example-batches --tier m --out out/examples/batches` |

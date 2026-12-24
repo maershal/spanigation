@@ -15,7 +15,8 @@ from .lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH
 CONTENT = TOOL.parents[1] / "content"
 STARTS = ("presente", "indefinido", "imperfecto", "perfecto")
 # The order in which the app stores them: the starter deck, then APPROVED_LIBRARY from BundledLibrary.kt. The packs
-# zdania-01 and zdania-02 have no forms, and grammar-quiz-01 has only five, in tenses without cards yet.
+# zdania-01 and zdania-02 have no forms. Tenses added later (czasowniki-1-400-pluscuamperfecto, -condicional, -zakazy and
+# -subjuntivo-presente, with five of their forms in grammar-quiz-01) get no example sentences yet.
 APPROVED = (
     "talia-startowa-01", "miejsca-w-rankingu-1-35",
     *(f"czasowniki-{part}-{name}" for part in ("25", "26-35", "36-105", "106-400") for name in STARTS),

@@ -12,8 +12,8 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * The packs that come with the starter deck in a new installation, in the order they are stored. They were imported
- * and approved on the owner's phone, at the owner's word, on 2026-12-23. The last one, with explanations only, has a
- * report and the owner's word from 2026-12-24. As with [APPROVED_STARTER_DECK], never copy a new hash here just to
+ * and approved on the owner's phone, at the owner's word, on 2026-12-23. Those of 2026-12-24 have a
+ * report and the owner's word from that day. As with [APPROVED_STARTER_DECK], never copy a new hash here just to
  * make a test pass: a changed or a new pack needs a report and the owner's consent first.
  */
 val APPROVED_LIBRARY = listOf(
@@ -43,6 +43,11 @@ val APPROVED_LIBRARY = listOf(
     // Approved in the project thread on 2026-12-24, with five forms of the subjunctive and of prohibitions.
     PackRelease("grammar-quiz-01", "1384c20838f7fe137775b540fc5fa96684824177cf4b5fe75deb78d6fbe0aeb9"),
     PackRelease("objasnienia-form-nieregularnych", "17db9abaa4ebb07a99c02e16999134014ba15feb6258de0a751f7ba26ed1816d"),
+    // Four more tenses for 400 verbs, chosen by the owner on 2026-12-24 as the first of three waves.
+    PackRelease("czasowniki-1-400-pluscuamperfecto", "f56351189b4e0e0888dcc0b1d3acd7c783b568642ee892cea40da587236c7099"),
+    PackRelease("czasowniki-1-400-condicional", "a7029a688e2022f4b71438fd052d3084f904ff80319cfff8fa18d0b6169aea14"),
+    PackRelease("czasowniki-1-400-zakazy", "9a3cea2a1d78e6e1ec683429e2cb97117cd168e162b1700adf451f6aeaa34472"),
+    PackRelease("czasowniki-1-400-subjuntivo-presente", "b7e444929ea36de7360da408e7cef1ddf219e7b8f6faf7dc933059eedb57fa97"),
 )
 
 /** Approved packs that come with the app but are not in the library, e.g. because it is older than they are. */
