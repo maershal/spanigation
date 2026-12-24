@@ -44,6 +44,7 @@ import io.github.maershal.spanigation.data.content.AndroidPackFiles
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.data.library.StarterDeckLoader
+import io.github.maershal.spanigation.db.EXAMPLES_PACK
 import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.AppInfo
@@ -367,6 +368,31 @@ class ImportFlowTest {
             scrollTo(hasText(text))
             compose.onNodeWithText(text).assertExists()
         }
+    }
+
+    @Test
+    fun examplesArePreviewedAndNamedWhenTheirAnswerLeaves() {
+        open()
+        paste(EXAMPLES_PACK)
+        waitFor("Podgląd paczki")
+        for (text in listOf(
+            "Zdanie: Ayer salí del trabajo a las seis.", "Tłumaczenie: Wczoraj wyszedłem z pracy o szóstej.",
+            "Odpowiedź: salí", "Forma: salir.pret.1sg", "Styl: potocznie",
+        )) {
+            scrollTo(hasText(text))
+            compose.onNodeWithText(text).assertExists()
+        }
+        runBlocking { db.import(EXAMPLES_PACK) }
+        restart()
+        paste(
+            """
+            {"schemaVersion": 1, "packId": "fix-01", "titlePl": "Poprawka", "locale": "es-ES", "source": "test", "verbs": [], "exercises": [],
+             "forms": [{"id": "salir.pret.1sg", "verbId": "salir", "category": "ind.pret", "person": "1sg", "answers": ["salí yo"]}]}
+            """.trimIndent(),
+        )
+        waitFor("Podgląd paczki")
+        scrollTo(hasText("Przykłady, które przestaną pasować i zostaną wycofane"))
+        compose.onNodeWithText("ex-01.3: Ayer salí del trabajo a las seis.").assertExists()
     }
 
     private fun tapInDialog(text: String) = compose.onNode(hasText(text) and hasAnyAncestor(isDialog())).performClick()

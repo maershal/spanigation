@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 import kotlinx.coroutines.flow.Flow
 
@@ -65,6 +66,7 @@ class PackJoiner {
     private val notes = HashMap<String, CategoryNote>()
     private val builds = HashMap<String, FormBuild>()
     private val gaps = HashMap<String, NotApplicable>()
+    private val examples = HashMap<String, VerbExample>()
 
     /** What a later pack may refer to. It grows with every [add]. */
     val known = KnownContent(verbs, forms)
@@ -90,6 +92,7 @@ class PackJoiner {
             notes = pack.notes.filter { notes.isNew(it.category.code, it) },
             builds = pack.builds.filter { builds.isNew("${it.formId} ${it.answer}", it) },
             notApplicable = pack.notApplicable.filter { gaps.isNew(it.slot.formId, it) },
+            examples = pack.examples.filter { examples.isNew(it.id, it) },
         )
         return Addition(content, ranks)
     }

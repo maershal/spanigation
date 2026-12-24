@@ -59,6 +59,7 @@ class ContentInserter(private val database: SpanigationDatabase) {
         dao.insertNoteExamples(content.notes.flatMap { it.toExampleEntities() })
         dao.insertBuilds(content.builds.map { it.toEntity(meta) })
         dao.insertBuildBlocks(content.builds.flatMap { it.toBlockEntities() })
+        dao.insertVerbExamples(content.examples.map { it.toEntity(meta) })
         batchId
     }
 }

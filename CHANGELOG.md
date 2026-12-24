@@ -110,3 +110,7 @@
 - „Gramatyka” w Bibliotece: pięć przewodników z tabelami, pułapkami i przykładami: *ser* i *estar*, *por* i *para*, *subjuntivo*, *indefinido* i *imperfecto*, rozkazy z zaimkami.
 - „Powiązana gramatyka” przy czasowniku, w przewodniku po czasie, w notce i w książce. Przewodnik prowadzi z powrotem do czasowników i czasów. Otwarty z rundy wraca do tej samej karty i nie liczy się jako pomoc.
 - Krótki quiz na końcu każdego przewodnika, z 25 nowych zdań wbudowanych w aplikację.
+- Paczka może mieć przykłady zdań do form czasowników (`examples`), także same przykłady do haseł, które już są w bibliotece. Import pokazuje je w podglądzie, a cofnięcie zmiany usuwa tylko je.
+- „Przykłady (N)” przy czasowniku pokazują zdania ze wszystkich czasów, z filtrem czasu, a przy długiej liście z „Pokaż więcej”.
+- Karta ćwiczenia po odkryciu lub sprawdzeniu pokazuje zdanie z wyróżnioną formą, przekładem i odsłuchem. „Kolejny przykład” zmienia zdanie.
+- Baza przechodzi z wersji 5 do 6 bez utraty danych. Starsza wersja aplikacji nie otworzy już takiej bazy.

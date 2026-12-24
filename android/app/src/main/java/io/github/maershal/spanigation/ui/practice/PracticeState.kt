@@ -12,6 +12,7 @@ import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.library.FormTitle
+import io.github.maershal.spanigation.domain.library.ShownExample
 import io.github.maershal.spanigation.domain.library.VerbMarks
 import io.github.maershal.spanigation.domain.library.isMixed
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
@@ -82,7 +83,14 @@ sealed interface PracticeStep {
         /** The method of the round. This card is shown in another way when it has a [fallback]. */
         val chosenMethod: AnswerMethod = stage.method,
         val fallback: Fallback? = null,
+        /** Sentences with the form asked about. Empty until the answer is visible. */
+        val examples: List<ShownExample> = emptyList(),
+        /** Which one of [examples] is on the screen. */
+        val exampleIndex: Int = 0,
     ) : PracticeStep {
+        /** The sentence gives the solution away, so it is there only together with it. */
+        val example: ShownExample? get() = if (stage.isAnswered) examples.getOrNull(exampleIndex) else null
+
         /** What the switch of methods should show as selected. */
         val method: AnswerMethod get() = if (fallback == null) stage.method else chosenMethod
 
@@ -110,7 +118,7 @@ sealed interface PracticeStep {
                 is CardStage.Checked -> stage.answers.first()
             }
 
-        override val audible get() = setOf(spoken)
+        override val audible get() = setOfNotNull(spoken, example?.es)
     }
 
     /** The book opened from the question [key]. [openForms] are unfolded, [questionForm] is what it asks for. */
@@ -293,5 +301,8 @@ interface PracticeActions : OptionActions, BookActions, SummaryActions, TypingAc
     fun dontKnow(question: OccurrenceKey)
     fun openBook(question: OccurrenceKey)
     fun next(question: OccurrenceKey)
+
+    /** Shows another sentence with the same form, after the last one the first again. */
+    fun nextExample(question: OccurrenceKey)
     fun retryDraft(question: OccurrenceKey)
 }

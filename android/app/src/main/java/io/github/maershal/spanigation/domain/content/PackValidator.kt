@@ -7,9 +7,11 @@ import io.github.maershal.spanigation.domain.content.IssueCode.DUPLICATE_ID
 import io.github.maershal.spanigation.domain.content.IssueCode.DUPLICATE_ITEM
 import io.github.maershal.spanigation.domain.content.IssueCode.FORM_AND_EXCEPTION
 import io.github.maershal.spanigation.domain.content.IssueCode.ID_MISMATCH
+import io.github.maershal.spanigation.domain.content.IssueCode.INVALID_TARGET_SPAN
 import io.github.maershal.spanigation.domain.content.IssueCode.MISSING_REFERENCE
 import io.github.maershal.spanigation.domain.content.IssueCode.MIXED_TARGETS
 import io.github.maershal.spanigation.domain.content.IssueCode.UNKNOWN_BUILD_ANSWER
+import io.github.maershal.spanigation.domain.content.IssueCode.UNKNOWN_EXAMPLE_ANSWER
 
 /** Verbs and forms already active in the library, by ID. Entries in the pack take precedence. */
 data class KnownContent(
@@ -32,10 +34,10 @@ data class PackReferences(val verbIds: Set<String>, val formIds: Set<String>)
 object PackValidator {
     fun missingFrom(parsed: ParsedPack): PackReferences {
         val pack = parsed.content
-        val formIds = (pack.exercises.flatMap { it.formIds } + pack.builds.map { it.formId }).toSet() -
-            pack.forms.map { it.id }.toSet()
+        val formIds = (pack.exercises.flatMap { it.formIds } + pack.builds.map { it.formId } + pack.examples.map { it.formId })
+            .toSet() - pack.forms.map { it.id }.toSet()
         val verbIds = pack.forms.map { it.slot.verbId } + pack.notApplicable.map { it.slot.verbId } +
-            pack.builds.mapNotNull { FormSlot.parse(it.formId)?.verbId }
+            pack.builds.mapNotNull { FormSlot.parse(it.formId)?.verbId } + pack.examples.map { it.verbId }
         return PackReferences(verbIds.toSet() - pack.verbs.map { it.id }.toSet(), formIds)
     }
 
@@ -62,6 +64,7 @@ object PackValidator {
             unique("builds", pack.builds, "answer", DUPLICATE_ID, recordId = { it.formId }) {
                 "${it.formId} · ${answerKey(it.answer)}"
             }
+            unique("examples", pack.examples, "id", DUPLICATE_ID) { it.id }
             pack.forms.forEachIndexed(::checkForm)
             pack.exercises.forEachIndexed(::checkExercise)
             pack.notes.forEachIndexed { i, note ->
@@ -69,6 +72,7 @@ object PackValidator {
             }
             pack.builds.forEachIndexed(::checkBuild)
             pack.notApplicable.forEachIndexed(::checkException)
+            pack.examples.forEachIndexed(::checkExample)
         }
 
         private fun checkForm(index: Int, form: VerbForm) {
@@ -136,6 +140,36 @@ object PackValidator {
                 issues.add(
                     FORM_AND_EXCEPTION, path, formId,
                     "Ta sama pozycja ma w paczce formę i wyłączenie. Zostaw jedno z nich.",
+                )
+            }
+        }
+
+        private fun checkExample(index: Int, example: VerbExample) {
+            val path = "examples[$index]"
+            val form = formOf(example.formId)
+            val verbId = FormSlot.parse(example.formId)?.verbId
+            if (example.verbId != verbId) {
+                issues.add(
+                    ID_MISMATCH, "$path.verbId", example.id,
+                    "${example.formId} nie jest formą hasła ${example.verbId}. Oczekiwano $verbId.",
+                )
+            } else if (form != null && example.formId !in packForms) {
+                // A form of the pack without its verb is already reported, and so is a missing form below.
+                requireVerb("$path.verbId", example.id, example.verbId)
+            }
+            if (form == null) {
+                missing("$path.formId", example.id, example.formId)
+            } else if (example.answer !in form.answers) {
+                issues.add(
+                    UNKNOWN_EXAMPLE_ANSWER, "$path.answer", example.id,
+                    "„${example.answer}” nie należy do odpowiedzi formy ${example.formId}: ${form.answers.joinToString()}.",
+                )
+            }
+            if (example.target == null) {
+                issues.add(
+                    INVALID_TARGET_SPAN, "$path.targetStart", example.id,
+                    "Znaki od ${example.targetStart} do ${example.targetEnd} w zdaniu to nie „${example.answer}”. " +
+                        "Licz znaki od zera, a koniec podaj tuż za formą.",
                 )
             }
         }

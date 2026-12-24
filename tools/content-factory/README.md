@@ -44,7 +44,7 @@ Odmiana, eksport, porównanie i plan potrzebują tylko biblioteki standardowej P
 - [spelling.py](factory/spelling.py): sylaby i akcent po dołączeniu zaimka.
 - [notes.py](factory/notes.py): wspólne notki „O czasie”.
 - [export.py](factory/export.py): zapis paczki v1, zawsze identyczny co do bajtu.
-- [check.py](factory/check.py): schemat, powiązania, bloki i luki. Nie zastępuje kontroli językowej.
+- [check.py](factory/check.py): schemat, powiązania, bloki, luki i miejsce formy w przykładach `examples`. Nie zastępuje kontroli językowej.
 - [sources.py](factory/sources.py): do czego wolno użyć źródła. [compare.py](factory/compare.py): porównanie z Wikisłownikiem.
 - [ranking.py](factory/ranking.py): zliczanie i kolejność według rozdziału F. [lemmas.py](factory/lemmas.py): naprawa bezokoliczników wymyślonych przez tager.
 - [corpus/](corpus/): przygotowanie korpusów, opisane niżej. [ranking/](ranking/): wynik.

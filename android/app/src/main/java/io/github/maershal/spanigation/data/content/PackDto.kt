@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.data.content
 import io.github.maershal.spanigation.domain.content.BuildBlock
 import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.ContentPack
+import io.github.maershal.spanigation.domain.content.ExampleRegister
 import io.github.maershal.spanigation.domain.content.Exercise
 import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.FormSlot
@@ -13,6 +14,7 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.content.normalizeNfc
 import kotlinx.serialization.Serializable
@@ -34,6 +36,7 @@ internal data class PackDto(
     val notes: List<NoteDto> = emptyList(),
     val builds: List<BuildDto> = emptyList(),
     val notApplicable: List<ExceptionDto> = emptyList(),
+    val examples: List<VerbExampleDto> = emptyList(),
 ) {
     fun toDomain() = ContentPack(
         id = packId,
@@ -45,6 +48,7 @@ internal data class PackDto(
         notes = notes.map { it.toDomain() },
         builds = builds.map { it.toDomain() },
         notApplicable = notApplicable.map { it.toDomain() },
+        examples = examples.map { it.toDomain() },
     )
 }
 
@@ -156,6 +160,33 @@ internal data class ExceptionDto(
     val reasonPl: String,
 ) {
     fun toDomain() = NotApplicable(slotOf(verbId, category, person), normalizeNfc(reasonPl))
+}
+
+@Serializable
+internal data class VerbExampleDto(
+    val id: String,
+    val verbId: String,
+    val formId: String,
+    val answer: String,
+    val es: String,
+    val pl: String,
+    val targetStart: Double,
+    val targetEnd: Double,
+    val register: String? = null,
+    val whyPl: String? = null,
+) {
+    fun toDomain() = VerbExample(
+        id = id,
+        verbId = verbId,
+        formId = formId,
+        answer = normalizeNfc(answer),
+        es = normalizeNfc(es),
+        pl = normalizeNfc(pl),
+        targetStart = targetStart.toInt(),
+        targetEnd = targetEnd.toInt(),
+        register = register?.let(ExampleRegister::fromCode),
+        whyPl = whyPl?.let(::normalizeNfc),
+    )
 }
 
 private fun slotOf(verbId: String, category: String, person: String) = FormSlot(

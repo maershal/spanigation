@@ -1,6 +1,7 @@
 """Sources, counting, file checks, comparison and drafts. All data here is made up or typed by hand."""
 
 import json
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -174,6 +175,44 @@ def broken(change):
 def test_each_mistake_is_found(change, expected):
     found = broken(change)
     assert found == [] if expected is None else any(expected in f for f in found), found
+
+
+def with_example(**fields):
+    example = {"id": "x.ex1", "verbId": "poder", "formId": "poder.pres.2pl", "answer": "podéis",
+               "es": "😀 ¿Podéis venir?", "pl": "Możecie przyjść?", "targetStart": 3, "targetEnd": 9}
+    return broken(lambda p: p.update(examples=[example | fields]))
+
+
+@pytest.mark.parametrize("fields, expected", [
+    ({}, None),
+    ({"register": "colloquial", "whyPl": "Vosotros."}, None),
+    ({"es": unicodedata.normalize("NFD", "😀 ¿Podéis venir?")}, None),
+    ({"es": "¿___ venir?"}, "schemat"),
+    ({"register": "slang"}, "schemat"),
+    ({"targetStart": -1}, "schemat"),
+    ({"formId": "poder.pret.2pl"}, "nieznana forma"),
+    ({"verbId": "ir"}, "nie jest formą hasła ir"),
+    ({"answer": "podemos"}, "nie należy do odpowiedzi"),
+    ({"es": "😀 ¿Podeis venir?"}, "to nie podéis"),
+    ({"targetStart": 4, "targetEnd": 10}, "to nie podéis"),
+    ({"targetStart": 9, "targetEnd": 3}, "to nie podéis"),
+    ({"targetEnd": 99}, "to nie podéis"),
+])
+def test_examples_show_their_form(fields, expected):
+    found = with_example(**fields)
+    assert found == [] if expected is None else any(expected in f for f in found), found
+
+
+def test_example_needs_its_own_id():
+    library = json.loads(pack_bytes(PACK))
+    example = {"id": "x.ex1", "verbId": "poder", "formId": "poder.pres.2pl", "answer": "podéis", "es": "Podéis.",
+               "pl": "Możecie.", "targetStart": 0, "targetEnd": 6}
+    pack = library | {"packId": "x", "verbs": [], "forms": [], "builds": [], "exercises": [], "examples": [example]}
+    assert problems(json.dumps(pack).encode(), (library,)) == []
+    pack["examples"] *= 2
+    assert problems(json.dumps(pack).encode(), (library,)) != []
+    pack["examples"] = [example, example | {"pl": "Możecie!"}]
+    assert problems(json.dumps(pack).encode(), (library,)) == ["przykłady: powtórzone x.ex1"]
 
 
 def test_damaged_files_are_refused():

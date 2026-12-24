@@ -56,6 +56,12 @@ interface ExcerptDao {
 
     @Query("SELECT * FROM build_blocks WHERE formId IN (:formIds) ORDER BY position")
     suspend fun buildBlocks(formIds: List<String>): List<BuildBlockEntity>
+
+    @Query("SELECT * FROM verb_examples WHERE id IN (:ids)")
+    suspend fun verbExamples(ids: List<String>): List<VerbExampleEntity>
+
+    @Query("SELECT * FROM verb_examples WHERE active AND formId IN (:formIds)")
+    suspend fun activeVerbExamplesOf(formIds: List<String>): List<VerbExampleEntity>
 }
 
 data class BatchSourceRow(val id: Long, val titlePl: String, val source: String, val origin: BatchOrigin)

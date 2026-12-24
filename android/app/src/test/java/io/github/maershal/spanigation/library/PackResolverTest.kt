@@ -37,6 +37,7 @@ class PackResolverTest {
         notes = stored.notes.associate { it.category to StoredRecord(it) },
         builds = stored.builds.associate { BuildKey(it.formId, it.answer) to StoredRecord(it) },
         notApplicable = stored.notApplicable.associate { it.slot.formId to StoredRecord(it) },
+        examples = stored.examples.associate { it.id to StoredRecord(it) },
     )
     private val nothing = ContentPack("fix-01", "Poprawka", "test")
     private val perfect = stored.forms.first()
@@ -91,14 +92,43 @@ class PackResolverTest {
         val form = perfect.copy(answers = listOf("vuelto habéis"))
         val old = plan(resolve(nothing.copy(forms = listOf(form))) { Decision.REPLACE })
         assertEquals(listOf("volver.perf.2pl · habéis vuelto" to false), old.builds.map { it.key to it.isActive })
+        assertEquals(listOf("full-01.ex1" to false), old.examples.map { it.key to it.isActive })
 
         val build = FormBuild(form.id, "vuelto habéis", "Nowa", listOf(BuildBlock.Replace("volver", "vuelto habéis")))
         val pack = nothing.copy(forms = listOf(form), builds = listOf(build))
         val both = plan(resolve(pack) { Decision.REPLACE })
         assertEquals(mapOf("vuelto habéis" to true, "habéis vuelto" to false), both.builds.associate { it.value.answer to it.isActive })
-        assertEquals(1, both.withdrawn)
+        assertEquals("The explanation and the example of the old answer", 2, both.withdrawn)
         // The answer stays local, so the new explanation explains nothing.
         assertEquals(listOf(IssueCode.UNKNOWN_BUILD_ANSWER), codes(resolve(pack) { Decision.KEEP }))
+    }
+
+    @Test
+    fun exampleOfTheNewAnswerReplacesTheOldOne() {
+        val form = perfect.copy(answers = listOf("vuelto habéis"))
+        val example = stored.examples.first().copy(answer = "vuelto habéis", es = "Ya vuelto habéis.", targetStart = 3, targetEnd = 16)
+        val pack = nothing.copy(forms = listOf(form), examples = listOf(example))
+        val plan = plan(resolve(pack) { Decision.REPLACE })
+        assertEquals(listOf(example to true), plan.examples.map { it.value to it.isActive })
+        assertEquals(listOf(IssueCode.UNKNOWN_EXAMPLE_ANSWER), codes(resolve(pack) { Decision.KEEP }))
+    }
+
+    @Test
+    fun packOfExamplesPlansNothingElse() {
+        val example = stored.examples.last()
+        val plan = plan(resolve(nothing.copy(examples = listOf(example, example.copy(id = "fix-01.ex1")))))
+        assertEquals(listOf("fix-01.ex1"), plan.examples.map { it.key })
+        assertEquals(1 to 0, plan.added to plan.changed)
+    }
+
+    /** Unlike a sentence of a quiz, an example does not stop its form from leaving. */
+    @Test
+    fun exceptionWithdrawsTheExamplesOfItsForm() {
+        val unused = library.copy(exercises = emptyMap())
+        val pack = nothing.copy(notApplicable = listOf(exception.copy(slot = stored.forms[1].slot)))
+        val plan = plan(resolve(pack, unused) { Decision.REPLACE })
+        assertEquals(listOf("volver.pret.2pl" to false), plan.forms.map { it.key to it.isActive })
+        assertEquals(listOf("full-01.ex2" to false), plan.examples.map { it.key to it.isActive })
     }
 
     @Test

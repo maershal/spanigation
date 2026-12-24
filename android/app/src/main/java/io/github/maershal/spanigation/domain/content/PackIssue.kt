@@ -54,6 +54,8 @@ enum class IssueCode {
     UNKNOWN_BUILD_ANSWER,
     BUILD_INPUT_MISMATCH,
     BUILD_OUTPUT_MISMATCH,
+    UNKNOWN_EXAMPLE_ANSWER,
+    INVALID_TARGET_SPAN,
 }
 
 /** The step that refused the pack. Later steps are not run. */

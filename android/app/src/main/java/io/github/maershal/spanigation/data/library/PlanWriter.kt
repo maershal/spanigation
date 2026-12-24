@@ -34,7 +34,8 @@ internal class PlanWriter(database: SpanigationDatabase) {
             log(batchId, RecordType.VERB, plan.verbs) + log(batchId, RecordType.FORM, plan.forms) +
                 log(batchId, RecordType.EXERCISE, plan.exercises) + log(batchId, RecordType.NOTE, plan.notes) +
                 log(batchId, RecordType.BUILD, plan.builds) +
-                log(batchId, RecordType.NOT_APPLICABLE, plan.notApplicable) + log(batchId, decisions),
+                log(batchId, RecordType.NOT_APPLICABLE, plan.notApplicable) +
+                log(batchId, RecordType.EXAMPLE, plan.examples) + log(batchId, decisions),
         )
     }
 
@@ -63,6 +64,7 @@ internal class PlanWriter(database: SpanigationDatabase) {
         plan.builds.store(inserts::insertBuilds, updates::updateBuilds) { it.value.toEntity(it.meta(batchId)) }
         for (build in plan.builds.stored()) updates.deleteBuildBlocks(build.formId, build.answer)
         inserts.insertBuildBlocks(plan.builds.flatMap { it.value.toBlockEntities() })
+        plan.examples.store(inserts::insertVerbExamples, updates::updateVerbExamples) { it.value.toEntity(it.meta(batchId)) }
     }
 
     private fun RecordChange<*>.meta(batchId: Long) =

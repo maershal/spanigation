@@ -94,6 +94,10 @@ internal fun AffectedRecords(affected: Affected) {
         Text(stringResource(R.string.import_affected_builds), fontWeight = FontWeight.Bold)
         for (build in affected.builds) Labelled(build.formId, spanishLines(listOf(build.answer)))
     }
+    if (affected.examples.isNotEmpty()) {
+        Text(stringResource(R.string.import_affected_examples), fontWeight = FontWeight.Bold)
+        for (example in affected.examples) Labelled(example.id, spanishLines(listOf(example.es)))
+    }
 }
 
 @Composable

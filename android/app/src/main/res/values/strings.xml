@@ -299,7 +299,13 @@
     <string name="switch_on_all_confirm">Włącz</string>
     <string name="switch_on_all_question">Włączyć wszystko?</string>
     <string name="switch_on_all_about">Do ćwiczeń wrócą wszystkie wyłączone czasowniki i formy. Oceny i terminy powtórek zostaną bez zmian.</string>
-    <string name="examples_count">Zdania: %1$d</string>
+    <string name="examples_title">Przykłady (%1$d)</string>
+    <string name="examples_all_tenses">Wszystkie czasy</string>
+    <string name="examples_more">Pokaż więcej (%1$d)</string>
+    <string name="example_next">Kolejny przykład</string>
+    <string name="register_neutral">neutralnie</string>
+    <string name="register_colloquial">potocznie</string>
+    <string name="register_formal">oficjalnie</string>
 
     <string name="result_right">Dobrze!</string>
     <string name="result_helped">Poprawnie z pomocą. Wróci do powtórki.</string>
@@ -442,6 +448,7 @@
     <string name="summary_finish">Zakończ</string>
 
     <string name="library_updates_offered">Aplikacja ma zatwierdzone paczki, których nie ma w Twojej bibliotece. Obejrzysz je w „Importuj paczkę”.</string>
+    <string name="library_examples">Przykłady zdań: %1$d</string>
     <string name="library_import">Importuj paczkę</string>
     <string name="import_title">Import paczki</string>
     <string name="import_back">Wróć</string>
@@ -523,6 +530,7 @@
     <string name="import_no_sentence">brak</string>
     <string name="import_affected_exercises">Zależne zdania</string>
     <string name="import_affected_builds">Objaśnienia, które przestaną pasować i zostaną wycofane</string>
+    <string name="import_affected_examples">Przykłady, które przestaną pasować i zostaną wycofane</string>
 
     <string name="library_undo">Cofnij zmianę treści</string>
     <string name="undo_title">Cofanie zmian</string>
@@ -569,6 +577,11 @@
     <string name="records_notes">Notki</string>
     <string name="records_builds">Objaśnienia form</string>
     <string name="records_not_applicable">Wyłączenia</string>
+    <string name="records_examples">Przykłady</string>
+    <string name="record_example">Przykład</string>
+    <string name="field_answer">Odpowiedź</string>
+    <string name="field_example_form">Forma</string>
+    <string name="field_register">Styl</string>
     <string name="record_verb">Hasło</string>
     <string name="record_form">Forma</string>
     <string name="record_exercise">Zdanie z luką</string>

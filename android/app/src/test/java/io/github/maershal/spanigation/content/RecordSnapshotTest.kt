@@ -22,7 +22,7 @@ class RecordSnapshotTest {
             val pack = parsed(text).content
             val fields = Json.parseToJsonElement(text).jsonObject + mapOf(
                 "verbs" to pack.verbs, "forms" to pack.forms, "exercises" to pack.exercises, "notes" to pack.notes,
-                "builds" to pack.builds, "notApplicable" to pack.notApplicable,
+                "builds" to pack.builds, "notApplicable" to pack.notApplicable, "examples" to pack.examples,
             ).mapValues { (_, records) -> kotlinx.serialization.json.JsonArray(records.map(::record)) }
             assertEquals(pack, parsed(JsonObject(fields).toString()).content)
         }
@@ -36,6 +36,7 @@ class RecordSnapshotTest {
             val records = mapOf(
                 RecordType.VERB to pack.verbs, RecordType.FORM to pack.forms, RecordType.EXERCISE to pack.exercises,
                 RecordType.NOTE to pack.notes, RecordType.BUILD to pack.builds, RecordType.NOT_APPLICABLE to pack.notApplicable,
+                RecordType.EXAMPLE to pack.examples,
             )
             for ((type, values) in records) for (value in values) {
                 val read = readSnapshot(type, recordSnapshot(value, 3, isActive = false, batchId = 7)) {

@@ -42,6 +42,7 @@ class UndoPlannerTest {
         notes = pack.notes.associate { it.category to stored(it) },
         builds = pack.builds.associate { BuildKey(it.formId, it.answer) to stored(it) },
         notApplicable = pack.notApplicable.associate { it.slot.formId to stored(it) },
+        examples = pack.examples.associate { it.id to stored(it) },
     )
     private val verb = pack.verbs.single()
     private val perfect = pack.forms[0]
@@ -101,6 +102,7 @@ class UndoPlannerTest {
             listOf(
                 UndoBlocker.StillNeeds(RecordType.EXERCISE, "full-01.01", perfect.id, base),
                 UndoBlocker.StillNeeds(RecordType.BUILD, "volver.perf.2pl · habéis vuelto", perfect.id, base),
+                UndoBlocker.StillNeeds(RecordType.EXAMPLE, "full-01.ex1", perfect.id, base),
             ),
             blockers,
         )
@@ -120,15 +122,17 @@ class UndoPlannerTest {
             exercises = library.exercises.mapValues { it.value.copy(source = changed) },
             builds = library.builds.mapValues { it.value.copy(source = changed) },
             notApplicable = library.notApplicable.mapValues { it.value.copy(source = changed) },
+            examples = library.examples.mapValues { it.value.copy(source = changed) },
         )
         val log = all.verbs.map { LoggedRecord(RecordType.VERB, it.key, null, it.value) } +
             all.forms.map { LoggedRecord(RecordType.FORM, it.key, null, it.value) } +
             all.exercises.map { LoggedRecord(RecordType.EXERCISE, it.key, null, it.value) } +
             all.builds.map { LoggedRecord(RecordType.BUILD, it.key.text, null, it.value) } +
-            all.notApplicable.map { LoggedRecord(RecordType.NOT_APPLICABLE, it.key, null, it.value) }
+            all.notApplicable.map { LoggedRecord(RecordType.NOT_APPLICABLE, it.key, null, it.value) } +
+            all.examples.map { LoggedRecord(RecordType.EXAMPLE, it.key, null, it.value) }
         val preview = preview(all, *log.toTypedArray())
         assertTrue(preview.blockers.toString(), preview.isAllowed)
-        assertEquals(UndoCounts(withdrawn = 7), preview.counts)
+        assertEquals(UndoCounts(withdrawn = 9), preview.counts)
     }
 
     @Test
@@ -137,11 +141,16 @@ class UndoPlannerTest {
         val build = pack.builds.single()
         val new = stored(perfect.copy(answers = listOf("vuelto habéis")), 2, changed)
         val withdrawn = stored(build, 2, changed, isActive = false)
-        val present = library.withForm(new).copy(builds = mapOf(key to withdrawn))
+        val example = pack.examples.first()
+        val hidden = stored(example, 2, changed, isActive = false)
+        val present = library.withForm(new).copy(builds = mapOf(key to withdrawn), examples = mapOf(example.id to hidden))
         val form = LoggedRecord(RecordType.FORM, perfect.id, stored(perfect), new)
-        val preview = preview(present, form, LoggedRecord(RecordType.BUILD, key.text, stored(build), withdrawn))
+        val preview = preview(
+            present, form, LoggedRecord(RecordType.BUILD, key.text, stored(build), withdrawn),
+            LoggedRecord(RecordType.EXAMPLE, example.id, stored(example), hidden),
+        )
         assertTrue(preview.isAllowed)
-        assertEquals(UndoCounts(restored = 1, changed = 1), preview.counts)
+        assertEquals(UndoCounts(restored = 2, changed = 1), preview.counts)
         assertEquals(
             listOf(
                 AffectedExercise(
@@ -156,6 +165,17 @@ class UndoPlannerTest {
         val other = build.copy(answer = "vuelto habéis")
         val blocked = preview(present.copy(builds = mapOf(key to withdrawn, BuildKey(perfect.id, other.answer) to stored(other, source = byHand))), form)
         assertEquals(listOf("volver.perf.2pl · vuelto habéis" to byHand), blocked.blockers.map { it.key to it.source })
+    }
+
+    @Test
+    fun addedExamplesAreWithdrawnAlone() {
+        val example = stored(pack.examples.last().copy(id = "fix-01.ex1"), source = changed)
+        val present = library.copy(examples = library.examples + (example.value.id to example))
+        val preview = preview(present, LoggedRecord(RecordType.EXAMPLE, example.value.id, null, example))
+        assertTrue(preview.isAllowed)
+        assertEquals(UndoCounts(withdrawn = 1), preview.counts)
+        assertEquals(listOf(example.value to false), preview.plan.examples.map { it.value to it.isActive })
+        assertEquals(emptyList<Any>(), preview.plan.verbs + preview.plan.forms)
     }
 
     @Test

@@ -16,7 +16,8 @@
     "exercises": {"type": "array", "items": {"$ref": "#/$defs/exercise"}},
     "notes": {"type": "array", "items": {"$ref": "#/$defs/note"}},
     "builds": {"type": "array", "items": {"$ref": "#/$defs/build"}},
-    "notApplicable": {"type": "array", "items": {"$ref": "#/$defs/exception"}}
+    "notApplicable": {"type": "array", "items": {"$ref": "#/$defs/exception"}},
+    "examples": {"type": "array", "items": {"$ref": "#/$defs/verbExample"}}
   },
   "anyOf": [
     {"required": ["verbs"], "properties": {"verbs": {"minItems": 1}}},
@@ -24,7 +25,8 @@
     {"required": ["exercises"], "properties": {"exercises": {"minItems": 1}}},
     {"required": ["notes"], "properties": {"notes": {"minItems": 1}}},
     {"required": ["builds"], "properties": {"builds": {"minItems": 1}}},
-    {"required": ["notApplicable"], "properties": {"notApplicable": {"minItems": 1}}}
+    {"required": ["notApplicable"], "properties": {"notApplicable": {"minItems": 1}}},
+    {"required": ["examples"], "properties": {"examples": {"minItems": 1}}}
   ],
   "$defs": {
     "text": {"type": "string", "minLength": 1, "maxLength": 4000, "pattern": "\\S"},
@@ -131,6 +133,30 @@
       "properties": {
         "es": {"type": "string", "maxLength": 4000, "pattern": "\\S", "not": {"pattern": "_"}},
         "pl": {"$ref": "#/$defs/text"},
+        "whyPl": {"$ref": "#/$defs/text"}
+      }
+    },
+    "verbExample": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Pełne zdanie z formą formId. Zgodność verbId z formId, odpowiedź formy i zakres wyróżnienia sprawdza importer.",
+      "required": ["id", "verbId", "formId", "answer", "es", "pl", "targetStart", "targetEnd"],
+      "properties": {
+        "id": {"$ref": "#/$defs/exerciseId"},
+        "verbId": {"$ref": "#/$defs/shortId"},
+        "formId": {"$ref": "#/$defs/formId"},
+        "answer": {"$ref": "#/$defs/answer"},
+        "es": {"type": "string", "maxLength": 4000, "pattern": "\\S", "not": {"pattern": "_"}},
+        "pl": {"$ref": "#/$defs/text"},
+        "targetStart": {
+          "type": "integer", "minimum": 0, "maximum": 4000,
+          "description": "Początek formy w es: numer punktu kodowego Unicode w tekście NFC, licząc od 0."
+        },
+        "targetEnd": {
+          "type": "integer", "minimum": 1, "maximum": 4000,
+          "description": "Pierwszy punkt kodowy za formą. Fragment [targetStart, targetEnd) to answer, najwyżej z inną wielkością liter."
+        },
+        "register": {"enum": ["neutral", "colloquial", "formal"]},
         "whyPl": {"$ref": "#/$defs/text"}
       }
     },

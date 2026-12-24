@@ -53,4 +53,7 @@ interface ContentInsertDao {
 
     @Insert
     suspend fun insertBuildBlocks(rows: List<BuildBlockEntity>)
+
+    @Insert
+    suspend fun insertVerbExamples(rows: List<VerbExampleEntity>)
 }

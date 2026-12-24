@@ -28,6 +28,7 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Card
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -59,8 +60,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -68,7 +67,6 @@ import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.VerbCategory
-import io.github.maershal.spanigation.domain.library.VerbExample
 import io.github.maershal.spanigation.domain.library.VerbPractice
 import io.github.maershal.spanigation.ui.BackButton
 import io.github.maershal.spanigation.ui.FoldArrow
@@ -82,13 +80,13 @@ import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.grammar.RelatedGuides
 import io.github.maershal.spanigation.ui.practice.BookRows
-import io.github.maershal.spanigation.ui.practice.Example
+import io.github.maershal.spanigation.ui.practice.ChoiceButton
+import io.github.maershal.spanigation.ui.practice.ExampleSentence
 import io.github.maershal.spanigation.ui.practice.Note
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.practice.SwitchRow
 import io.github.maershal.spanigation.ui.practice.VerbHeader
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
-import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.tenses.Formation
 
@@ -174,10 +172,8 @@ fun VerbScreen(
                         }
                     }
                     item(key = "examples") {
-                        val examples = content.examples(state.place.tab)
-                        if (examples.isNotEmpty()) {
-                            ExamplesCard(examples, state.place.areExamplesOpen, actions::setExamplesUnfolded, listen)
-                        }
+                        val tenses = content.exampleTenses
+                        if (tenses.isNotEmpty()) ExamplesCard(state, tenses, actions, listen)
                     }
                     item(key = "grammar") {
                         val related = guides.links.of(content.entry.verb.id)
@@ -353,41 +349,41 @@ private fun TenseCard(
     }
 }
 
-/** The form is marked by its weight and colour, and named above the sentence, because the tense is not obvious. */
+/** Sentences of every tense, whichever tab is open. The filter is there only if it has something to choose from. */
 @Composable
-private fun ExamplesCard(
-    examples: List<VerbExample>,
-    isOpen: Boolean,
-    setUnfolded: (Boolean) -> Unit,
-    listen: ((String) -> Unit)?,
-) {
-    val marked = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+private fun ExamplesCard(state: VerbState, tenses: List<VerbCategory>, actions: VerbActions, listen: ((String) -> Unit)?) {
+    val isOpen = state.place.areExamplesOpen
+    val chosen = state.chosenExamples
     Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             FoldHeader(
-                title = AnnotatedString(stringResource(R.string.note_examples)),
-                detail = stringResource(R.string.examples_count, examples.size),
+                title = AnnotatedString(stringResource(R.string.examples_title, chosen.size)),
+                detail = null,
                 isOpen = isOpen,
                 modifier = Modifier.fillMaxWidth(),
-            ) { setUnfolded(!isOpen) }
-            if (isOpen) {
-                for (example in examples) {
-                    Example(example.sentence.text, example.pl, example.whyPl, listen) {
-                        Text(
-                            text = spanish(slotLabel(example.slot)),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Text(
-                            buildAnnotatedString {
-                                append(spanish(example.sentence.text))
-                                val start = example.sentence.before.length
-                                addStyle(marked, start, start + example.sentence.answer.length)
-                            },
+            ) { actions.setExamplesUnfolded(!isOpen) }
+            if (!isOpen) return@Column
+            if (tenses.size > 1) {
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth().selectableGroup(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    for (tense in listOf(null) + tenses) {
+                        ChoiceButton(
+                            label = tense?.let { spanish(it.nameEs) } ?: AnnotatedString(stringResource(R.string.examples_all_tenses)),
+                            isSelected = tense == state.exampleTense,
+                            onSelect = { actions.chooseExamples(tense) },
                         )
                     }
                 }
             }
+            for (example in chosen.take(state.place.exampleLimit)) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                ExampleSentence(example, listen, isBrief = false)
+            }
+            val hidden = chosen.size - state.place.exampleLimit
+            if (hidden > 0) SideButton(stringResource(R.string.examples_more, hidden), actions::showMoreExamples)
         }
     }
 }

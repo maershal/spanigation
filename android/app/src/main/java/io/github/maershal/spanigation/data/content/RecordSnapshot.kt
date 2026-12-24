@@ -7,6 +7,7 @@ import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.library.RecordSource
 import io.github.maershal.spanigation.domain.library.RecordType
@@ -52,6 +53,7 @@ internal fun readSnapshot(type: RecordType, text: String, sourceOf: (Long) -> Re
             RecordType.NOTE -> Json.decodeFromJsonElement<NoteDto>(record).toDomain()
             RecordType.BUILD -> Json.decodeFromJsonElement<BuildDto>(record).toDomain()
             RecordType.NOT_APPLICABLE -> Json.decodeFromJsonElement<ExceptionDto>(record).toDomain()
+            RecordType.EXAMPLE -> Json.decodeFromJsonElement<VerbExampleDto>(record).toDomain()
         },
         isActive = snapshot.getValue("active").jsonPrimitive.boolean,
         revision = number("revision").toInt(),
@@ -108,6 +110,18 @@ private fun recordJson(record: Any): JsonObject = buildJsonObject {
         is NotApplicable -> {
             putSlot(record.slot)
             put("reasonPl", record.reasonPl)
+        }
+        is VerbExample -> {
+            put("id", record.id)
+            put("verbId", record.verbId)
+            put("formId", record.formId)
+            put("answer", record.answer)
+            put("es", record.es)
+            put("pl", record.pl)
+            put("targetStart", record.targetStart)
+            put("targetEnd", record.targetEnd)
+            record.register?.let { put("register", it.code) }
+            record.whyPl?.let { put("whyPl", it) }
         }
         else -> error("Unknown record")
     }

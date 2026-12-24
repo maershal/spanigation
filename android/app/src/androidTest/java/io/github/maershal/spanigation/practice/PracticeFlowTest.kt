@@ -88,6 +88,7 @@ import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.data.library.RoomChangeHistory
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.db.CountingLibrary
+import io.github.maershal.spanigation.db.EXAMPLES_PACK
 import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
@@ -1351,6 +1352,97 @@ class PracticeFlowTest {
         waitFor("Karta 3 z 10")
     }
 
+    private fun openRoundWithExamples(method: AnswerMethod = AnswerMethod.IN_MIND) {
+        runBlocking {
+            db.loadStarterDeck()
+            db.import(EXAMPLES_PACK)
+        }
+        openRound(method)
+    }
+
+    /** With seed 7 the first card begins with the second of two sentences. */
+    @Test
+    fun exampleStandsNextToTheSolutionAndNeverBefore() {
+        openRoundWithExamples()
+        assertFalse(allTexts().any { "conseguí" in it.lowercase() })
+        assertEquals(setOf("conseguir"), model.state.value.step.audible)
+        compose.runOnUiThread { model.listen(TICKETS) }
+        assertEquals("Not even by its text", emptyList<String>(), speaker.heard)
+        compose.runOnUiThread { model.nextExample(question().key) }
+
+        tap(REVEAL)
+        waitFor("Posłuchaj: $TICKETS")
+        waitFor("Zdobyłem dwa bilety.")
+        assertEquals(setOf("conseguí", TICKETS), model.state.value.step.audible)
+        tap("Posłuchaj: $TICKETS")
+        assertEquals(TICKETS, speaker.reading)
+        tap("Kolejny przykład")
+        waitFor("Posłuchaj: $TABLE")
+        assertNull("Another sentence is silent", speaker.reading)
+        assertEquals(setOf("conseguí", TABLE), model.state.value.step.audible)
+        assertListeningChangedNothing()
+        tap("Kolejny przykład")
+        waitFor("Posłuchaj: $TICKETS")
+
+        restart()
+        display(home = false)
+        waitFor("Posłuchaj: $TICKETS")
+        tap("Umiem")
+        waitFor("Karta 2 z 10")
+        assertEquals("Nothing is left of the card before", 1, model.state.value.step.audible.size)
+        tap(REVEAL)
+        waitFor("Umiem")
+        compose.onNodeWithText("Kolejny przykład").assertDoesNotExist()
+        assertEquals(1, attempts())
+    }
+
+    @Test
+    fun typedCardShowsItsExampleOnlyWhenChecked() {
+        openRoundWithExamples(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        type("consegui")
+        assertFalse(allTexts().any { "conseguí" in it.lowercase() })
+        assertEquals(setOf("conseguir"), model.state.value.step.audible)
+        tap("Sprawdź")
+        waitFor("Posłuchaj: $TICKETS")
+        assertEquals(setOf("conseguí", TICKETS), model.state.value.step.audible)
+        tap("Dalej")
+        waitFor("Karta 2 z 10")
+    }
+
+    /** The same place as on a card without any example, so the thumb finds them without looking. */
+    @Test
+    fun exampleDoesNotMoveTheRatingButtons() {
+        forcedSize = DpSize(411.dp, 860.dp)
+        fontScale = 1f
+        openRoundWithExamples()
+        tap(REVEAL)
+        waitFor("Posłuchaj: $TICKETS")
+        pause()
+        val place = top("Umiem")
+        assertTrue(isShownWhole("Umiem"))
+        tap("Kolejny przykład")
+        waitFor("Posłuchaj: $TABLE")
+        assertEquals(place, top("Umiem"), 1f)
+        tap("Umiem")
+        waitFor("Karta 2 z 10")
+        tap(REVEAL)
+        waitFor("Umiem")
+        pause()
+        assertEquals(place, top("Umiem"), 1f)
+    }
+
+    @Test
+    fun exampleIsReachableOnSmallScreenWithLargeText() {
+        forcedSize = DpSize(320.dp, 560.dp)
+        openRoundWithExamples()
+        tap(REVEAL)
+        for (text in listOf("Posłuchaj: $TICKETS", "Kolejny przykład", "Umiem")) {
+            waitFor(text)
+            compose.onNodeWithText(text).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
+    }
+
     @Test
     fun typedCardReadsTheInfinitiveAndThenTheModelAnswer() {
         val filter = SessionFilter(FormFilter(persons = setOf(Person.THIRD_SINGULAR)))
@@ -2558,6 +2650,8 @@ class PracticeFlowTest {
 
     private companion object {
         const val TIMEOUT = 10_000L
+        const val TICKETS = "Conseguí dos entradas."
+        const val TABLE = "Por fin conseguí una mesa."
         const val REVEAL = "Stuknij, aby pokazać odpowiedź"
         const val NO_VOICE = "Brak głosu hiszpańskiego (es-ES), który działa bez internetu. Przeczytaj bezokolicznik i odpowiedz w myślach."
         const val NO_OPTIONS = "W bibliotece jest za mało podobnych form, żeby ułożyć opcje. Odpowiedz w myślach."

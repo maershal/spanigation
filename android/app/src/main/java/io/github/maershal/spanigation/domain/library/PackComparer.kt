@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.content.PackValidator
 import io.github.maershal.spanigation.domain.content.ParsedPack
 import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.content.answerKey
 
@@ -25,6 +26,8 @@ object PackComparer {
         // The library as it would be with every proposal accepted.
         private val exercises = library.exercises.active() + pack.exercises.associateBy { it.id }
         private val builds = library.builds.active() + pack.builds.associateBy { BuildKey(it.formId, it.answer) }
+        private val examplesByForm =
+            (library.examples.active() + pack.examples.associateBy { it.id }).values.groupBy { it.formId }
         private val exercisesByForm = exercises.values
             .flatMap { exercise -> exercise.formIds.map { it to exercise } }
             .groupBy({ it.first }, { it.second })
@@ -56,6 +59,7 @@ object PackComparer {
                     affected = if (form == null) Affected() else affectedByForm(formId),
                 )
             }.sortedBy { it.key },
+            examples = pack.examples.map(::example).sortedBy { it.key },
         )
 
         private fun verb(proposed: Verb): ComparedRecord<Verb> {
@@ -122,6 +126,15 @@ object PackComparer {
             )
         }
 
+        private fun example(proposed: VerbExample): ComparedRecord<VerbExample> {
+            val stored = library.examples[proposed.id]
+            val after = proposed.copy(
+                register = proposed.register ?: stored?.value?.register,
+                whyPl = proposed.whyPl ?: stored?.value?.whyPl,
+            )
+            return record(after.id, stored, after)
+        }
+
         private fun affectedByForm(formId: String): Affected {
             val answers = remainingForm(formId)?.answers.orEmpty()
             return Affected(
@@ -133,6 +146,7 @@ object PackComparer {
                     )
                 },
                 builds = buildsByForm[formId].orEmpty().filter { it.answer !in answers }.sortedBy { it.answer },
+                examples = examplesByForm[formId].orEmpty().filter { it.answer !in answers }.sortedBy { it.id },
             )
         }
 

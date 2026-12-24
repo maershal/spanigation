@@ -38,6 +38,7 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -278,11 +279,13 @@ private fun ColumnScope.Question(
                     RevealPrompt(Modifier.alpha(0f).clearAndSetSemantics {})
                     OtherVariants(stage.answers)
                 }
+                ExampleBlock(card, state.canListen, actions)
             }
             is CardStage.Checked -> {
                 Solution(stage.answers, Modifier.focusRequester(answerFocus))
                 OtherVariants(stage.answers)
                 FeedbackText(stage.feedback, isTyped = stage.choice == null)
+                ExampleBlock(card, state.canListen, actions)
             }
         }
     }
@@ -430,7 +433,7 @@ private fun MethodSwitch(selected: AnswerMethod, hasAudio: Boolean, enabled: Boo
     ) {
         for (method in methods) {
             ChoiceButton(
-                label = stringResource(method.label),
+                label = AnnotatedString(stringResource(method.label)),
                 isSelected = method == selected,
                 onSelect = { onSelect(method) },
                 enabled = enabled,
@@ -509,7 +512,7 @@ private fun FallbackNotice(fallback: Fallback, onOptions: () -> Unit) {
 /** One of several choices next to each other. The group around it needs [selectableGroup]. */
 @Composable
 internal fun ChoiceButton(
-    label: String,
+    label: AnnotatedString,
     isSelected: Boolean,
     onSelect: () -> Unit,
     modifier: Modifier = Modifier,
@@ -787,6 +790,17 @@ private fun Solution(answers: List<String>, modifier: Modifier = Modifier) {
 internal fun OtherVariants(answers: List<String>) {
     if (answers.size > 1) {
         SpanishInPolish(R.string.practice_also_correct, answers.drop(1).joinToString(", "))
+    }
+}
+
+/** Stands at the end of the card, so that it moves neither the answer nor the verdict. */
+@Composable
+private fun ExampleBlock(card: PracticeStep.Card, canListen: Boolean, actions: PracticeActions) {
+    val example = card.example ?: return
+    Column {
+        HorizontalDivider(Modifier.padding(bottom = 8.dp), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+        ExampleSentence(example, if (canListen) actions::listen else null, isBrief = true)
+        if (card.examples.size > 1) QuietButton(R.string.example_next, { actions.nextExample(card.key) })
     }
 }
 
