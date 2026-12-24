@@ -9,6 +9,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby lub pojedyncze zaimki, miejsca w rankingu, regularność, końcówkę bezokolicznika, czasowniki zwrotne i ulubione. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
 - „Wybieram” daje najwyżej cztery opcje, a „Ze słuchu” czyta bezokolicznik zamiast go pokazywać. Gdy opcji lub głosu es-ES brakuje, karta jest zadana w myślach i mówi o tym. Z klawiaturą sprzętową działają skróty.
+- „Mówię” rozpoznaje odpowiedź na głos, tylko na telefonie i bez zapisywania nagrania. Zalicza poprawną formę, a po każdym innym wyniku można mówić ponownie albo odkryć odpowiedź i ocenić się samemu. Gdy telefon nie rozpoznaje hiszpańskiego bez internetu, tego sposobu nie ma, a opcje ćwiczeń mówią dlaczego.
 - „Cofnij ocenę” cofa ostatnią ocenę: samoocenę z następnej karty lub podsumowania, wpisaną odpowiedź przed „Dalej”. Termin wraca do poprzedniego, a cofnięta ocena zostaje w historii.
 - „Podpowiedź” najpierw podaje typ zmiany i grupę czasownika, a za drugim razem początek odpowiedzi. Tylko drugi krok jest pomocą.
 - Ikona nad kartą otwiera opcje: ukryte znaczenie, zasada dla samego akcentu, tempo i samoczynne czytanie odpowiedzi, długość rundy. Bez głosu es-ES jest tam tylko rada, jak go zainstalować.
@@ -138,6 +139,18 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Odpowiadanie głosem
+
+2026-12-24 ([decyzje](DECISIONS.md) 247–255). Baza zostaje w wersji 7, `content/` i biblioteki bez zmian. Nowe uprawnienie `RECORD_AUDIO`, nadal bez `INTERNET`. W `docs/01-Wymagania.md` trzy zmiany za zgodą właściciela.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne i lint | Bez błędów, w tym nowe `SpokenAnswerTest` i `OnDeviceSpeechInputTest` |
+| `PracticeFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest` w Robolectric | 141 ze 147 po poprawce testu i powtórzeniu nieudanych. Sześć pozostałych nie przechodzi tam także bez tej zmiany |
+| Testy na emulatorze, commit 52656d3: `PracticeFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, `StatsDaoTest` | 156 z 156, bez pominiętych |
+
+Niewykonane: telefon właściciela, prawdziwe rozpoznawanie mowy i jego skuteczność, okno zgody na mikrofon, TalkBack. Rozpoznawanie w testach to atrapa.
 
 ## Narzędzia do przykładów zdań (E02)
 

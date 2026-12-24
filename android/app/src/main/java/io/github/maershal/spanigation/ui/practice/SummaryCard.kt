@@ -94,6 +94,7 @@ internal val AnswerSource.label: Int
     get() = when (this) {
         AnswerSource.SELF_ASSESSED -> R.string.summary_self_assessed
         AnswerSource.AUDIO_ONLY -> R.string.summary_audio
+        AnswerSource.SPOKEN -> R.string.summary_spoken
         AnswerSource.TYPED -> R.string.summary_typed
         AnswerSource.MULTIPLE_CHOICE -> R.string.summary_choice
         AnswerSource.QUIZ -> R.string.summary_quiz

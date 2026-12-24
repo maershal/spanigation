@@ -314,3 +314,10 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Testy na emulatorze (2026-12-24).
 - [ ] Na telefonie: pomylić formę w trybie „Wpisuję”, otworzyć Postępy → Macierz pomyłek, przejść rundę i sprawdzić, że „Wstecz” wraca do macierzy.
 - [ ] TalkBack: czy pary „oczekiwano → podano” są zrozumiałe, a hiszpańskie nazwy czyta głos hiszpański.
+
+## Po odpowiadaniu głosem
+- [x] Testy na emulatorze (2026-12-24).
+- [ ] Na telefonie właściciela: czy „Mówię” jest na liście, czy pobranie hiszpańskiego działa i czy rozpoznawanie działa w trybie samolotowym.
+- [ ] Na telefonie: czy usługa rozpoznaje pojedyncze formy, zwłaszcza pary *hablo* i *habló*. Skuteczności nie zmierzono.
+- [ ] Na telefonie: odmowa i cofnięcie zgody na mikrofon, TalkBack w czasie mówienia.
+- [ ] Specyfikacja nadal opisuje przełącznik jako „W myślach / Wpisuję”, choć sposobów jest pięć.

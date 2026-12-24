@@ -67,7 +67,7 @@ internal class Shortcuts {
             Key.B -> return { actions.openBook(question) }
         }
         return when (val stage = card.stage) {
-            CardStage.InMind, CardStage.AudioOnly -> if (key.isActivation) ({ actions.reveal(question) }) else null
+            CardStage.InMind, CardStage.AudioOnly, CardStage.Speaking -> if (key.isActivation) ({ actions.reveal(question) }) else null
             is CardStage.Choosing -> DIGITS.indexOfFirst { key in it }.let(stage.options::getOrNull)
                 ?.let { option -> { actions.choose(question, option) } }
             is CardStage.Typing -> null

@@ -9,6 +9,13 @@
         </intent>
     </queries>
 
+    <!-- For answers said aloud. Asked for with the first one, and used only through the on-device recognition service. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
     <application
         android:name=".SpanigationApplication"
         android:allowBackup="false"
