@@ -244,3 +244,11 @@
 | 214 | 2026-12-24 | Karta ćwiczenia pokazuje tylko przykłady z `examples`, nigdy zdań z quizów, i tylko z odpowiedzią zapisaną w tej rundzie | Zdanie z quizu zdradzałoby odpowiedź przed quizem. Odpowiedź rundy nie może przeczyć przykładowi |
 | 215 | 2026-12-24 | Pierwszy przykład na karcie wynika z ziarna rundy i numeru karty. Wybór „Kolejny przykład” nie jest zapisywany w bazie | Wznowiona karta pokazuje to samo zdanie, a następna runda może pokazać inne. Oglądanie niczego nie zmienia w nauce |
 | 216 | 2026-12-24 | Na karcie nie ma rejestru ani „Dlaczego?”; są przy czasowniku i w podglądzie importu | Karta ma zostać krótka, a przyciski oceny w tym samym miejscu |
+| 220 | 2026-12-24 | Wygląd „Kobalt i szafran”: chłodne tło, jedno kobaltowe pole na ekranie i szafranowa akcja główna | Wybór właściciela na karcie decyzji. Obejmuje zgodę na zmianę tej części specyfikacji |
+| 221 | 2026-12-24 | Kroje Bricolage Grotesque i Figtree są w aplikacji, z tekstem licencji OFL w `licenses/` | Aplikacja nie ma dostępu do sieci, a pobieranie krojów z usług Google by go wymagało |
+| 222 | 2026-12-24 | Motyw, zawartość biblioteki, import, cofanie i wersja przechodzą z „Dzisiaj” do „Ustawień” | Ekran główny ma prowadzić do nauki. Specyfikacja przewidywała Ustawienia na Dzisiaj |
+| 223 | 2026-12-24 | Runda z jednego czasownika używa zwykłych filtrów rundy z polem `verbId` i zachowuje wybrane czasy oraz osoby | Filtry rundy są zapisane jako JSON, więc baza nie wymaga migracji |
+| 224 | 2026-12-24 | Otwartą rundę kończy „Ćwicz tylko…” dopiero po pytaniu. Wyjście z takiej rundy wraca do czasownika | Nikt nie traci rundy przypadkiem, a strzałka i systemowe „Wstecz” prowadzą w to samo miejsce |
+| 225 | 2026-12-24 | Mapa opanowania: forma bez odpowiedzi jest nowa, od kroku 4 powtórek pewna, pozostałe są w nauce | Krok 4 oznacza kilka udanych odpowiedzi rozłożonych w czasie. Kształt pola różni stany także bez koloru |
+| 226 | 2026-12-24 | Wyjaśnienie stoi na karcie w miejscu zarezerwowanym już przy pytaniu. Obok przykładu zostaje sama budowa formy, a na małym ekranie wyjaśnienie jest na końcu | Przyciski oceny muszą zostać tam, gdzie palec ich szuka |
+| 227 | 2026-12-24 | Przewodniki i import otwiera w Bibliotece jeden przycisk, a filtry stoją w jednym przewijanym rzędzie | Lista czasowników ma zaczynać się wyżej |

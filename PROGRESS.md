@@ -5,9 +5,9 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
 - Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 606 form, 14 533 objaśnienia, 6 notek i 83 zdania. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
-- Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
+- Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Na górze ma cel dnia ułożony z płytek, a pod nim zestaw, skróty i najtrudniejszą formę. Motyw, zawartość biblioteki, import, cofanie zmian i szczegóły wersji są w „Ustawieniach” pod kołem zębatym. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby lub pojedyncze zaimki, miejsca w rankingu, regularność, końcówkę bezokolicznika, czasowniki zwrotne i ulubione. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
-- Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
+- Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
 - „Wybieram” daje najwyżej cztery opcje, a „Ze słuchu” czyta bezokolicznik zamiast go pokazywać. Gdy opcji lub głosu es-ES brakuje, karta jest zadana w myślach i mówi o tym. Z klawiaturą sprzętową działają skróty.
 - „Cofnij ocenę” cofa ostatnią ocenę: samoocenę z następnej karty lub podsumowania, wpisaną odpowiedź przed „Dalej”. Termin wraca do poprzedniego, a cofnięta ocena zostaje w historii.
 - „Podpowiedź” najpierw podaje typ zmiany i grupę czasownika, a za drugim razem początek odpowiedzi. Tylko drugi krok jest pomocą.
@@ -17,9 +17,9 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Każda odpowiedź i wpisywany tekst są na bieżąco zapisywane w bazie, więc przerwana runda wraca w to samo miejsce. Tekst znika z bazy, gdy przestaje być potrzebny; nieudany zapis widać na karcie i można go ponowić.
 - Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Zgoda dotyczy tylko tego wydania; nowsze zatwierdzone aplikacja proponuje w imporcie, a sama niczego nie podmienia. Walencja i Madryt nie są wczytywane.
 - Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 30 pytań, zapisać ją i wznowić.
-- „Importuj paczkę” na karcie Biblioteka przyjmuje JSON ze schowka lub z pliku i pokazuje różnice albo usterki. Poprawną paczkę można zapisać jako szkic, wznowić po restarcie i odrzucić. Szkic nie zmienia biblioteki ani nauki.
+- „Importuj paczkę” w „Ustawieniach” i w menu „Przewodniki i import” Biblioteki przyjmuje JSON ze schowka lub z pliku i pokazuje różnice albo usterki. Poprawną paczkę można zapisać jako szkic, wznowić po restarcie i odrzucić. Szkic nie zmienia biblioteki ani nauki.
 - Szkic można zatwierdzić na końcu podglądu, po decyzji przy każdym konflikcie i potwierdzeniu. Nowe karty odmiany wchodzą wtedy do nauki; zdania trafiają do quizów.
-- „Cofnij zmianę treści” na karcie Biblioteka pojawia się, gdy jest co cofnąć. Pokazuje skutki i po potwierdzeniu cofa tylko najnowszą zmianę. Przy starszej podaje, co ją blokuje i w jakiej kolejności cofać. Oceny, terminy i dziennik zmian zostają.
+- „Cofnij zmianę treści” w „Ustawieniach” pojawia się, gdy jest co cofnąć. Pokazuje skutki i po potwierdzeniu cofa tylko najnowszą zmianę. Przy starszej podaje, co ją blokuje i w jakiej kolejności cofać. Oceny, terminy i dziennik zmian zostają.
 
 - „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, także w środku słowa, a przy trafieniu przez odmianę podaje znalezioną formę i otwiera hasło na jej czasie. Listę można zamienić na siatkę, a „Przejdź do…” prowadzi do litery. Stąd też otwiera się import.
 - Stuknięcie hasła otwiera jego tabele czasów w zakładkach „Oznajmujący”, „Łączący” i „Inne”. Można rozwinąć kilka czasów i osób naraz. Czasy bez danych są wymienione z nazwy, a „? O czasie” przy każdym czasie pokazuje tabelę końcówek i notkę, jeśli jest w bibliotece. Rzadsze czasy odsłania „Pokaż czasy zaawansowane”. Powrót z notki, obrót i ponowne uruchomienie wracają w to samo miejsce.
@@ -33,7 +33,9 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - Na ekranie czasownika i w książce przełącznik „W ćwiczeniach” wyłącza całe hasło albo jedną formę, a gwiazdka dodaje hasło do ulubionych. Lista ma filtry „Wszystkie”, „W ćwiczeniach”, „Wyłączone” i „Ulubione” oraz „Włącz wszystko”. Wyłączone hasło zostaje na liście i w wyszukiwarce. Gdy z powodu wyłączeń nie ma czego ćwiczyć, „Dzisiaj” mówi o tym i prowadzi do ich listy.
 
-- „Postępy” na dolnym pasku pokazują cel dzienny, serię dni, mapę ostatnich 12 tygodni, samodzielne odpowiedzi według sposobu i czasu dla wybranego okresu, trudne formy oraz to, ile form stoi na każdym kroku powtórek. Trudna forma otwiera się od razu w swojej odmianie. „Dzisiaj” ma pasek celu i liczby „Do poprawy”, „Zaległe” i „Nowe”.
+- „Postępy” na dolnym pasku pokazują cel dzienny, serię dni, mapę ostatnich 12 tygodni, samodzielne odpowiedzi według sposobu i czasu dla wybranego okresu, trudne formy oraz to, ile form stoi na każdym kroku powtórek. Trudna forma otwiera się od razu w swojej odmianie. „Dzisiaj” ma cel ułożony z 20 płytek i liczby w skrótach.
+
+- „Ćwicz tylko *hacer*” na ekranie czasownika rozpoczyna rundę z jednego czasownika, a „Mapa opanowania” pokazuje dla każdego czasu i osoby, czy forma jest nowa, w nauce czy pewna.
 
 - „Przewodnik po czasach” w Bibliotece opisuje 20 czasów: regułę, końcówki, nieregularności, częste określenia i zdanie z *hablar*. Przykład prowadzi do odmiany czasownika, gdy hasło jest w bibliotece. Czas bez danych mówi, że notki i form jeszcze nie zaimportowano.
 
@@ -920,3 +922,13 @@ Emulator API 37, tryb samolotowy, wersja próbna.
 Po kilku godzinach testów emulator potrafi zgubić usługi systemu (`Can't find service: activity`), a testy zaczynają wtedy przypadkowo nie przechodzić. Pomaga `adb emu kill` i ponowne uruchomienie.
 
 Emulator na tym komputerze startuje powoli (pierwszy raz ok. 6 minut) i bywa, że pokazuje „System UI isn't responding". To okno systemu emulatora: wybierz „Wait".
+
+## Nowy wygląd „Kobalt i szafran” (U01, 2026-12-24)
+
+Właściciel wybrał wygląd na karcie decyzji. Zmieniły się kolory, kroje pisma, pasek sekcji, „Dzisiaj”, Biblioteka i karta ćwiczenia. Doszły „Ustawienia”, wyjaśnienie na karcie, runda z jednego czasownika i mapa opanowania ([decyzje](DECISIONS.md) 220–227). Baza zostaje w wersji 6.
+
+Wykonane: testy jednostkowe, w tym kontrast palety, kafelki celu i progi mapy, lint oraz kompilacja testów ekranowych. Testy ekranów i bazy uruchomiono także bez emulatora, w Robolectric. Ekrany obejrzano na zrzutach w obu motywach oraz na 320 dp z tekstem 200%.
+
+Kilkanaście testów ekranowych nie działa w Robolectric (klawiatura, obrót, migracje). Te same nie przechodzą tam na gałęzi sprzed zmiany, więc rozstrzygnie je dopiero emulator.
+
+Niewykonane: testy na emulatorze. Wymagające właściciela: ocena wyglądu na telefonie, także w słońcu, oraz TalkBack na „Dzisiaj” i mapie opanowania.
