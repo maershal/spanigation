@@ -75,7 +75,6 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -138,8 +137,13 @@ private const val NO_SUGGESTIONS = InputType.TYPE_CLASS_TEXT or
 /** Above this text scale, pairs of buttons are stacked instead of squeezed. */
 internal const val STACKING_SCALE = 1.3f
 
-/** A screen at least this high has room for the explanation on the card without moving what is below it. */
-private val TALL_SCREEN = 860.dp
+/** The least height of a screen whose card has room for an explanation, and the room itself: a rule of three lines. */
+private val EXPLANATION_SCREEN = 780.dp
+private val EXPLANATION_HEIGHT = 120.dp
+
+/** The same for an example with the build of the form above it. */
+private val EXAMPLE_SCREEN = 860.dp
+private val EXAMPLE_HEIGHT = 164.dp
 
 private val KEYBOARD_SETTLED = 100.milliseconds
 
@@ -169,31 +173,45 @@ fun PracticeScreen(
     }
     // A new question and the book start at the top of the page.
     key((step as? PracticeStep.Card)?.key, (step as? PracticeStep.Book)?.key) {
-        // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
-        ScreenColumn(
-            modifier = modifier.shortcuts(shortcuts, state, actions),
-            spacing = 8.dp,
-            fillsHeight = (step as? PracticeStep.Card)?.stage?.isRoomy == true,
-        ) {
-            if (step !is PracticeStep.Book) {
-                ScreenHeader(stringResource(R.string.practice_title), backLabel, onBack) {
-                    IconButton({ showsOptions = true }, Modifier.size(48.dp)) {
-                        Icon(painterResource(R.drawable.ic_tune), stringResource(R.string.options_open))
+        val explanation = ((step as? PracticeStep.Card)?.stage as? CardStage.Revealed)?.explanation
+        BoxWithConstraints(modifier) {
+            val detailsHeight = detailsHeight(maxHeight)
+            // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
+            ScreenColumn(
+                modifier = Modifier.shortcuts(shortcuts, state, actions),
+                spacing = 8.dp,
+                fillsHeight = (step as? PracticeStep.Card)?.stage?.isRoomy == true,
+                below = explanation?.takeIf { detailsHeight == 0.dp }?.let { { AnswerExplanation(it) } },
+            ) {
+                if (step !is PracticeStep.Book) {
+                    ScreenHeader(stringResource(R.string.practice_title), backLabel, onBack) {
+                        IconButton({ showsOptions = true }, Modifier.size(48.dp)) {
+                            Icon(painterResource(R.drawable.ic_tune), stringResource(R.string.options_open))
+                        }
                     }
                 }
-            }
-            when (step) {
-                PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
-                is PracticeStep.Card -> Question(step, state, actions, returning, shortcuts, onOptions = { showsOptions = true })
-                is PracticeStep.Book -> BookContent(step, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
-                is PracticeStep.Finished -> {
-                    SummaryCard(step, actions)
-                    if (state.failed) FailureNotice(actions::retry)
+                when (step) {
+                    PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
+                    is PracticeStep.Card -> Question(step, state, actions, returning, shortcuts, detailsHeight, onOptions = { showsOptions = true })
+                    is PracticeStep.Book -> BookContent(step, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
+                    is PracticeStep.Finished -> {
+                        SummaryCard(step, actions)
+                        if (state.failed) FailureNotice(actions::retry)
+                    }
                 }
             }
         }
     }
     if (showsOptions) OptionsSheet(state, actions, onClose = { showsOptions = false })
+}
+
+/** The room that the card keeps for what stands below the solution, or none on a screen too small for it. */
+@Composable
+private fun detailsHeight(screen: Dp): Dp = when {
+    LocalDensity.current.fontScale > STACKING_SCALE -> 0.dp
+    screen >= EXAMPLE_SCREEN -> EXAMPLE_HEIGHT
+    screen >= EXPLANATION_SCREEN -> EXPLANATION_HEIGHT
+    else -> 0.dp
 }
 
 /** Looks for the voice on every return, because it can be installed or removed at any time. Silent in the background. */
@@ -216,6 +234,7 @@ private fun ColumnScope.Question(
     actions: PracticeActions,
     returning: MutableState<Boolean>,
     shortcuts: Shortcuts,
+    detailsHeight: Dp,
     onOptions: () -> Unit,
 ) {
     val stage = card.stage
@@ -256,9 +275,6 @@ private fun ColumnScope.Question(
         )
     }
     val reveal = { actions.reveal(card.key) }
-    // An example takes the room of the explanation, which then stands below the rating buttons, so that they never move.
-    val explainsOnCard = card.example == null &&
-        LocalWindowInfo.current.containerDpSize.height >= TALL_SCREEN && LocalDensity.current.fontScale <= STACKING_SCALE
     CardWithBadge(
         badge = spanish(badgeLabel(card.title.slot.category)),
         onClick = reveal.takeIf { stage == CardStage.InMind || stage == CardStage.AudioOnly },
@@ -271,7 +287,7 @@ private fun ColumnScope.Question(
         when (stage) {
             CardStage.InMind, CardStage.AudioOnly -> {
                 AnswerLine { Gap() }
-                RevealPrompt()
+                AnswerDetails(detailsHeight) { RevealPrompt() }
             }
             is CardStage.Choosing -> AnswerLine { Gap() }
             is CardStage.Typing -> CardPanel {
@@ -289,13 +305,24 @@ private fun ColumnScope.Question(
             }
             is CardStage.Revealed -> {
                 AnswerLine { Solution(stage.answers, Modifier.focusRequester(answerFocus)) }
-                // Keeps the place of the prompt, so that the card does not change its height.
-                Box(contentAlignment = Alignment.Center) {
-                    RevealPrompt(Modifier.alpha(0f).clearAndSetSemantics {})
-                    OtherVariants(stage.answers)
+                AnswerDetails(detailsHeight) {
+                    if (detailsHeight > 0.dp) {
+                        OtherVariants(stage.answers)
+                    } else {
+                        // Keeps the place of the prompt, so that the card does not change its height.
+                        Box(contentAlignment = Alignment.Center) {
+                            RevealPrompt(Modifier.alpha(0f).clearAndSetSemantics {})
+                            OtherVariants(stage.answers)
+                        }
+                    }
+                    val explanation = stage.explanation.takeIf { detailsHeight > 0.dp }
+                    if (card.example != null) {
+                        // The rule itself is then left to the book.
+                        ExampleBlock(card, state.canListen, actions, explanation?.change)
+                    } else if (explanation != null) {
+                        AnswerExplanation(explanation)
+                    }
                 }
-                ExampleBlock(card, state.canListen, actions)
-                if (explainsOnCard) stage.explanation?.let { AnswerExplanation(it) }
             }
             is CardStage.Checked -> {
                 Solution(stage.answers, Modifier.focusRequester(answerFocus))
@@ -325,10 +352,7 @@ private fun ColumnScope.Question(
                 Text(stringResource(R.string.practice_dont_know), textDecoration = TextDecoration.Underline)
             }
         }
-        is CardStage.Revealed -> {
-            SelfAssessment(onRate = { actions.rate(card.key, it) })
-            if (!explainsOnCard) stage.explanation?.let { AnswerExplanation(it) }
-        }
+        is CardStage.Revealed -> SelfAssessment(onRate = { actions.rate(card.key, it) })
         is CardStage.Checked -> {
             stage.choice?.let { Options(it.options, OptionsResult(right = stage.answers.first(), picked = it.picked)) }
             val isLast = card.key.position == card.marks.lastIndex
@@ -793,6 +817,20 @@ internal fun CardPanel(content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
+/**
+ * What stands below the solution. It takes at least [height], already under the question, so that neither the question
+ * nor the rating buttons move when the solution appears.
+ */
+@Composable
+private fun AnswerDetails(height: Dp, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth().heightIn(min = height),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+        content = content,
+    )
+}
+
 /** How the solution is built, so that the book is needed only for more than that. */
 @Composable
 private fun AnswerExplanation(answer: ExplainedAnswer) = CardPanel {
@@ -846,9 +884,10 @@ internal fun OtherVariants(answers: List<String>) {
 
 /** Stands at the end of the card, so that it moves neither the answer nor the verdict. */
 @Composable
-private fun ExampleBlock(card: PracticeStep.Card, canListen: Boolean, actions: PracticeActions) {
+private fun ExampleBlock(card: PracticeStep.Card, canListen: Boolean, actions: PracticeActions, change: FormChange? = null) {
     val example = card.example ?: return
     CardPanel {
+        change?.let { Equation(it) }
         ExampleSentence(example, if (canListen) actions::listen else null, isBrief = true)
         if (card.examples.size > 1) QuietButton(R.string.example_next, { actions.nextExample(card.key) })
     }

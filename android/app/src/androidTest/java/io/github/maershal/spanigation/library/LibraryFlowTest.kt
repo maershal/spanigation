@@ -495,7 +495,7 @@ class LibraryFlowTest {
         open(width = 320, height = 300, fontScale = 2f)
         // The title and the field fill the screen, so the number of verbs is still below it.
         compose.waitUntil(TIMEOUT) { runCatching { scrollTo(hasText("6 haseł")) }.isSuccess }
-        scrollTo(hasText("Importuj paczkę"))
+        scrollTo(hasContentDescription(MENU))
         type("zurc")
         waitFor("1 hasło")
         waitFor("zurcir")

@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -78,12 +79,14 @@ fun spanish(text: String) = AnnotatedString(text, SpanStyle(localeList = Spanish
  * One scrolling column, centred on wide screens and kept clear of system bars and the keyboard.
  * [spacing] separates the elements and the content from the top and bottom edges.
  * With [fillsHeight] an element with a weight takes the height left on the screen, but never less than it needs.
+ * [below] follows without taking any of that height.
  */
 @Composable
 fun ScreenColumn(
     modifier: Modifier = Modifier,
     spacing: Dp = 16.dp,
     fillsHeight: Boolean = false,
+    below: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -95,16 +98,31 @@ fun ScreenColumn(
             // Passes on the height of the screen as the least height of the column.
             propagateMinConstraints = true,
         ) {
-            Column(
-                modifier = Modifier
-                    .wrapContentWidth()
-                    .widthIn(max = 560.dp)
-                    .fillMaxWidth()
-                    .then(if (fillsHeight) Modifier.height(IntrinsicSize.Min) else Modifier)
-                    .padding(horizontal = 16.dp, vertical = spacing),
-                verticalArrangement = Arrangement.spacedBy(spacing),
-                content = content,
-            )
+            val width = Modifier.wrapContentWidth().widthIn(max = 560.dp).fillMaxWidth()
+            val main = @Composable {
+                Column(
+                    modifier = width
+                        .then(if (fillsHeight) Modifier.height(IntrinsicSize.Min) else Modifier)
+                        .padding(horizontal = 16.dp, vertical = spacing),
+                    verticalArrangement = Arrangement.spacedBy(spacing),
+                    content = content,
+                )
+            }
+            Layout(
+                content = {
+                    main()
+                    if (below != null) Box(width.padding(start = 16.dp, end = 16.dp, bottom = spacing)) { below() }
+                },
+            ) { parts, constraints ->
+                val placed = parts.mapIndexed { i, part -> part.measure(if (i == 0) constraints else constraints.copy(minHeight = 0)) }
+                layout(placed.maxOf { it.width }, placed.sumOf { it.height }) {
+                    var y = 0
+                    for (part in placed) {
+                        part.place(0, y)
+                        y += part.height
+                    }
+                }
+            }
         }
     }
 }
