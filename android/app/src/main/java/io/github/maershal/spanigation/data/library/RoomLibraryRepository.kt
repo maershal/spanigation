@@ -243,6 +243,7 @@ class RoomLibraryRepository(
             anyEnding = filter.endings.isEmpty(),
             endings = filter.endings.toList(),
             favoritesOnly = filter.favoritesOnly,
+            verbId = filter.verbId,
         ).map { FormCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
             .filter { filter.allowedPronouns(it.slot) != null && exclusions.allows(it.slot) }
 
@@ -265,6 +266,7 @@ class RoomLibraryRepository(
             anyEnding = filter.endings.isEmpty(),
             endings = filter.endings.toList(),
             favoritesOnly = filter.favoritesOnly,
+            verbId = filter.verbId,
             ignoresExclusions = ignoresExclusions,
         )
     }
@@ -289,6 +291,7 @@ class RoomLibraryRepository(
             anyEnding = filter.endings.isEmpty(),
             endings = filter.endings.toList(),
             favoritesOnly = filter.favoritesOnly,
+            verbId = filter.verbId,
             anyLevel = levels.isEmpty(),
             levels = levels.map { it.name },
             anyTopic = topics.isEmpty(),

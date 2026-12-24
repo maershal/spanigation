@@ -32,6 +32,7 @@ internal data class FilterSnapshot(
     val withAdvanced: Boolean = false,
     val exerciseIds: List<String> = emptyList(),
     val verbChoice: List<String> = emptyList(),
+    val verbId: String? = null,
 ) {
     fun toDomain() = SessionFilter(
         forms = FormFilter(
@@ -45,6 +46,7 @@ internal data class FilterSnapshot(
             endings = endings.mapTo(mutableSetOf()) { ending -> known(ending, ending.takeIf { it in INFINITIVE_ENDINGS }) },
             favoritesOnly = favoritesOnly,
             withAdvanced = withAdvanced,
+            verbId = verbId,
         ),
         levels = levels.mapTo(mutableSetOf()) { Level.valueOf(it) },
         topics = topics.toSet(),
@@ -75,6 +77,7 @@ internal data class FilterSnapshot(
                 withAdvanced = filter.forms.withAdvanced,
                 exerciseIds = filter.exerciseIds.toList(),
                 verbChoice = filter.verbChoice.toList(),
+                verbId = filter.forms.verbId,
             ),
         )
 

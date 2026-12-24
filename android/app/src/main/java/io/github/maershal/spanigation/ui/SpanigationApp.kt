@@ -34,8 +34,11 @@ import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
 import io.github.maershal.spanigation.ui.importing.ImportScreen
 import io.github.maershal.spanigation.ui.importing.ImportViewModel
+import io.github.maershal.spanigation.ui.library.FocusStart
 import io.github.maershal.spanigation.ui.library.LibraryScreen
 import io.github.maershal.spanigation.ui.library.LibraryViewModel
+import io.github.maershal.spanigation.ui.library.VerbFocus
+import io.github.maershal.spanigation.ui.library.VerbFocusViewModel
 import io.github.maershal.spanigation.ui.library.VerbScreen
 import io.github.maershal.spanigation.ui.library.VerbViewModel
 import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
@@ -196,7 +199,7 @@ fun SpanigationApp(container: AppContainer) {
                 )
             }
             composable(HOME_VERB_ROUTE, listOf(optional(TENSE), optional(FORM))) { entry ->
-                VerbDestination(container, entry, R.string.practice_back, guidesIn(HOME_ROUTE)) {
+                VerbDestination(container, entry, R.string.practice_back, guidesIn(HOME_ROUTE), openPractice) {
                     navigation.popBackStack(HOME_VERB_ROUTE, inclusive = true)
                 }
             }
@@ -271,7 +274,7 @@ fun SpanigationApp(container: AppContainer) {
                 )
             }
             composable(QUIZ_VERB_ROUTE) { entry ->
-                VerbDestination(container, entry, R.string.tenses_back_to_book, guidesIn(ROUND)) {
+                VerbDestination(container, entry, R.string.tenses_back_to_book, guidesIn(ROUND), null) {
                     navigation.popBackStack(QUIZ_VERB_ROUTE, inclusive = true)
                 }
             }
@@ -301,7 +304,7 @@ fun SpanigationApp(container: AppContainer) {
             }
             composable(LIBRARY_VERB_ROUTE, listOf(optional(TENSE), optional(FORM))) { entry ->
                 val isFromGuide = remember { navigation.previousBackStackEntry?.destination?.route == TENSE_GUIDE_ROUTE }
-                VerbDestination(container, entry, if (isFromGuide) R.string.guide_back else R.string.tenses_back_to_list, guidesIn(Section.LIBRARY.route)) {
+                VerbDestination(container, entry, if (isFromGuide) R.string.guide_back else R.string.tenses_back_to_list, guidesIn(Section.LIBRARY.route), openPractice) {
                     navigation.popBackStack(LIBRARY_VERB_ROUTE, inclusive = true)
                 }
             }
@@ -361,7 +364,7 @@ fun SpanigationApp(container: AppContainer) {
                 )
             }
             composable(GRAMMAR_VERB_ROUTE, listOf(optional(TENSE))) { entry ->
-                VerbDestination(container, entry, R.string.guide_back, guidesIn(entry.base)) {
+                VerbDestination(container, entry, R.string.guide_back, guidesIn(entry.base), openPractice.takeIf { entry.base != ROUND }) {
                     navigation.popBackStack(GRAMMAR_VERB_ROUTE, inclusive = true)
                 }
             }
@@ -404,7 +407,7 @@ fun SpanigationApp(container: AppContainer) {
                 )
             }
             composable(PROGRESS_VERB_ROUTE, listOf(optional(TENSE), optional(FORM))) { entry ->
-                VerbDestination(container, entry, R.string.progress_back, guidesIn(Section.PROGRESS.route)) {
+                VerbDestination(container, entry, R.string.progress_back, guidesIn(Section.PROGRESS.route), openPractice) {
                     navigation.popBackStack(PROGRESS_VERB_ROUTE, inclusive = true)
                 }
             }
@@ -417,15 +420,20 @@ fun SpanigationApp(container: AppContainer) {
                 }
                 ListeningWhileResumed(container.speaker)
                 val state by viewModel.state.collectAsStateWithLifecycle()
+                // A round with one verb returns to that verb, every other one to "Dzisiaj".
+                val isFromVerb = remember { navigation.previousBackStackEntry?.arguments?.getString(VERB_ID) != null }
                 // Names the target, so a double tap cannot leave the app without any screen.
-                val goHome: () -> Unit = { navigation.popBackStack(HOME_ROUTE, inclusive = false) }
+                val leave: () -> Unit = {
+                    if (isFromVerb) navigation.popBackStack(PRACTICE_ROUTE, inclusive = true) else navigation.popBackStack(HOME_ROUTE, inclusive = false)
+                }
                 LaunchedEffect(state.step == PracticeStep.Closed) {
-                    if (state.step == PracticeStep.Closed) goHome()
+                    if (state.step == PracticeStep.Closed) leave()
                 }
                 PracticeScreen(
                     state = state,
                     actions = viewModel,
-                    onBack = goHome,
+                    onBack = leave,
+                    backLabel = if (isFromVerb) R.string.focus_back else R.string.practice_back,
                     onAllTenses = { verbId, tense ->
                         navigation.navigate("$PRACTICE_ROUTE/$verbId/${tense.code}") { launchSingleTop = true }
                     },
@@ -433,7 +441,7 @@ fun SpanigationApp(container: AppContainer) {
                 )
             }
             composable(PRACTICE_VERB_ROUTE) { entry ->
-                VerbDestination(container, entry, R.string.tenses_back_to_book, guidesIn(ROUND)) {
+                VerbDestination(container, entry, R.string.tenses_back_to_book, guidesIn(ROUND), null) {
                     navigation.popBackStack(PRACTICE_VERB_ROUTE, inclusive = true)
                 }
             }
@@ -494,6 +502,8 @@ private fun VerbDestination(
     entry: NavBackStackEntry,
     @StringRes backLabel: Int,
     guides: GuideLinks,
+    /** Null inside a round, which another one would have to replace. */
+    onPractise: (() -> Unit)?,
     onBack: () -> Unit,
 ) {
     val verbId = checkNotNull(entry.arguments?.getString(VERB_ID))
@@ -504,7 +514,19 @@ private fun VerbDestination(
     }
     ListeningWhileResumed(container.speaker)
     val state by viewModel.state.collectAsStateWithLifecycle()
-    VerbScreen(state, viewModel, backLabel, onBack, guides = guides)
+    val focusModel = viewModel { VerbFocusViewModel(verbId, container.progress, container.sessions, container.settings) }
+    val focus by focusModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(focus.start) {
+        if (focus.start == FocusStart.Opened) {
+            focusModel.settle()
+            onPractise?.invoke()
+        }
+    }
+    VerbScreen(
+        state, viewModel, backLabel, onBack,
+        guides = guides,
+        focus = VerbFocus(focus, onPractise?.let { focusModel::practise }, focusModel::settle),
+    )
 }
 
 @Composable

@@ -9,4 +9,7 @@ interface ProgressRepository {
 
     /** Only the number of answers graded today, for the daily goal. */
     val answersToday: Flow<Int>
+
+    /** Forms of one verb by their ID, without the ones never answered. Emits again after every change of grades. */
+    fun mastery(verbId: String): Flow<Map<String, Mastery>>
 }

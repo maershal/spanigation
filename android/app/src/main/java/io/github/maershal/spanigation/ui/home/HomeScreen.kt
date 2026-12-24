@@ -239,7 +239,8 @@ private fun SetCard(practice: PracticeInfo.Ready, onChange: () -> Unit) {
                 kindsOf(practice.set)?.let { SecondaryText(it) }
                 val open = overview.open
                 if (open != null && open.filter.forms != practice.set) {
-                    SecondaryText(AnnotatedString(stringResource(R.string.today_set_later)))
+                    val note = if (open.filter.forms.verbId == null) R.string.today_set_later else R.string.today_one_verb
+                    SecondaryText(AnnotatedString(stringResource(note)))
                 }
             }
         }

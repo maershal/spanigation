@@ -237,7 +237,10 @@ fun CardIconButton(@DrawableRes icon: Int, label: String, onClick: () -> Unit) {
 }
 
 @Composable
-fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = MainButton(AnnotatedString(text), onClick, modifier)
+
+@Composable
+fun MainButton(text: AnnotatedString, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Button(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = 56.dp),

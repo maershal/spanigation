@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.data.db.slotOf
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.ActivityMap
 import io.github.maershal.spanigation.domain.learning.HardForm
+import io.github.maershal.spanigation.domain.learning.Mastery
 import io.github.maershal.spanigation.domain.learning.PeriodResults
 import io.github.maershal.spanigation.domain.learning.ProgressPeriod
 import io.github.maershal.spanigation.domain.learning.ProgressRepository
@@ -39,6 +40,10 @@ class RoomProgressRepository(
     override fun progress(period: ProgressPeriod): Flow<ProgressStats> = updates(
         "attempts", "sessions", "review_states", "forms", "verbs", "exercises", "exercise_forms", "practice_exclusions",
     ).map { database.withTransaction { read(period, today()) } }.distinctUntilChanged()
+
+    override fun mastery(verbId: String): Flow<Map<String, Mastery>> =
+        database.invalidationTracker.createFlow("review_states", "forms")
+            .map { dao.stepsOf(verbId).associate { it.id to Mastery.of(it.step) } }.distinctUntilChanged()
 
     private fun updates(vararg tables: String): Flow<Unit> =
         combine(database.invalidationTracker.createFlow(*tables), timeSignals.onStart { emit(Unit) }) { _, _ -> }

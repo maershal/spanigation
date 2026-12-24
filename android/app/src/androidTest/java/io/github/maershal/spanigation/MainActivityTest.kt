@@ -344,6 +344,55 @@ class MainActivityTest {
         assertEquals(before, storedAttempts())
     }
 
+    /** A round with one verb, begun on its screen. Another open round is ended only after a question. */
+    @Test
+    fun oneVerbCanBePractisedFromItsScreen() {
+        startRound()
+        knowIt(1)
+        waitFor("Karta 2 z 10")
+        back()
+        waitFor("Wznów · karta 2/10")
+        val before = storedAttempts()
+
+        openVerb("hacer")
+        waitFor("Mapa opanowania")
+        tap("Ćwicz tylko hacer")
+        waitFor("Zakończyć otwartą rundę?")
+        composeRule.onNodeWithText("Anuluj").performClick()
+        composeRule.waitUntilDoesNotExist(hasText("Zakończyć otwartą rundę?"), TIMEOUT)
+        tap("Ćwicz tylko hacer")
+        waitFor("Zakończ i ćwicz")
+        composeRule.onNodeWithText("Zakończ i ćwicz").performClick()
+        waitFor("Karta 1 z 10")
+        assertEquals("Only this verb", 0L, read("$OPEN_QUESTIONS AND itemId NOT LIKE 'hacer.%'") { it.getLong(0) })
+        assertEquals("Grades of the ended round stay", before, storedAttempts())
+
+        composeRule.onNodeWithContentDescription("Wróć do czasownika").performScrollTo().performClick()
+        waitFor("Mapa opanowania")
+        openSection("Dzisiaj")
+        waitFor("Wznów · karta 1/10")
+        waitFor("Otwarta runda dotyczy jednego czasownika. Zestaw wróci w następnej.")
+        // The same verb resumes its round without a question.
+        openSection("Biblioteka")
+        tap("Ćwicz tylko hacer")
+        waitFor("Karta 1 z 10")
+        back()
+        waitFor("Mapa opanowania")
+        openSection("Dzisiaj")
+        tap("Zakończ rundę")
+        waitFor("Ćwicz")
+    }
+
+    private fun openVerb(lemma: String) {
+        openSection("Biblioteka")
+        waitFor("430 haseł")
+        composeRule.onNode(hasSetTextAction()).performTextInput(lemma)
+        val row = hasText(lemma) and hasClickAction() and hasSetTextAction().not()
+        composeRule.waitUntilExactlyOneExists(row, TIMEOUT)
+        composeRule.onNode(row).performClick()
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do listy"), TIMEOUT)
+    }
+
     /** Sideways the sections stand in a column at the left, and turning the phone loses nothing. */
     @Test
     fun turnedPhoneKeepsTheQueryAndTheSections() {
@@ -523,6 +572,7 @@ class MainActivityTest {
 
     private companion object {
         const val TIMEOUT = 30_000L
+        const val OPEN_QUESTIONS = "SELECT COUNT(*) FROM session_occurrences WHERE sessionId IN (SELECT id FROM sessions WHERE openKind = 'PRACTICE')"
         const val PRETERITE = "Pretérito perfecto simple (indefinido)"
     }
 }

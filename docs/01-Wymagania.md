@@ -117,48 +117,59 @@ Ekran powitalny pokazuje jedną przykładową kartę i opis „Odpowiedz w myśl
 Po teście użytkownik widzi konkretne zalecenie, np. „Zacznij od presente i indefinido. W quizach pokażemy nazwę czasu", oraz uzasadnienie z odpowiedzi. „Zastosuj" prowadzi do Dzisiaj, „Zmień" otwiera ręczny wybór poziomu. To propozycja ustawień, nie ocena CEFR. Ustawienia pozwalają powtórzyć test, zmienić poziom, sposób odpowiadania i motyw oraz zarządzać kopiami.
 
 ```text
-Dzisiaj                                  [Ustawienia]
+Dzisiaj                                          [⚙]
+czwartek, 24 grudnia
 
-Ostatni zestaw                          [Zmień zestaw]
-Pretérito indefinido · 10 kart
-Różne czasowniki i osoby
+┌───────────────────────────────────────────────┐
+│ ▣ ▣ ▣ ▣ ▣      12                             │
+│ ▣ ▣ ▣ ▣ ▣      z 20 na dziś                   │
+│ ▣ ▣ □ □ □      Seria: 3 dni                   │
+│ □ □ □ □ □                                     │
+│ [                  Ćwicz                    ] │
+│        10 kart · Różne czasowniki i osoby     │
+└───────────────────────────────────────────────┘
+Zestaw                                [Zmień zestaw]
+Presente, Pretérito imperfecto · wszystkie osoby
 
-[                    Ćwicz                    ]
-[         Powtórz błędy · 3 formy         ]
+[ Powtórz błędy · 3 formy ]   [ Zdania z luką ]
 
-Biblioteka · 12 haseł · 72 formy
-Wersja próbna                    [> Szczegóły]
+Najtrudniejsza forma ostatnio
+hacer · él/ella/usted · Pretérito imperfecto     [>]
 
-✓ Dzisiaj    Quizy    Biblioteka    Postępy
+(Dzisiaj)    Quizy    Biblioteka    Postępy
 ```
 
 „Wstecz" z karty wstrzymuje rundę bez oceny. Na ekranie Dzisiaj główny przycisk brzmi wtedy „Wznów · karta 4/10". Analogicznie „Wznów quiz" czeka w Quizach. Gdy nie ma błędów, zamiast nieaktywnego przycisku pojawia się „Brak błędów do powtórki". Jeśli na dziś wyczerpano materiał, pokaż najbliższy termin i „Zmień zestaw". Bez odliczania, serii dni i ekranów gratulacyjnych pomiędzy kartami.
 
-Najwyżej na ekranie stoi „Ćwicz" lub „Wznów", pod nim liczby Biblioteki. Szczegóły wersji są niżej, zwinięte; napis „Wersja próbna" pozostaje widoczny bez rozwijania. Do czasu ekranu Ustawień jest tam też zwinięty wybór motywu, a przycisku „Ustawienia" nie ma. Runda liczy najwyżej 10 kart. Cel dzienny i historia kart nie należą do tej wersji i wymagają osobnej decyzji.
+Najwyżej na ekranie stoi kobaltowe pole z celem dnia i przyciskiem „Ćwicz" lub „Wznów". Cel pokazuje ściana 20 płytek: pierwsza odpowiedź układa pierwszą, ostatnia czeka na cały cel. Czytnik ekranu słyszy w tym miejscu jedno zdanie z liczbami. Najtrudniejsza forma jest tylko nazwana, bez rozwiązania. Motyw, liczby Biblioteki, import, cofanie zmian i szczegóły wersji są w Ustawieniach, pod kołem zębatym; napis „Wersja próbna" jest tam widoczny bez rozwijania.
 
 ### Język wizualny
 
-Zatwierdzony prototyp wyznacza styl: lekko zielone tło, spokojna karta z zaokrągleniami, ciemny atrament i morski przycisk. Kolory nie zależą od tapety. Motyw domyślnie podąża za systemem; można wymusić jasny lub ciemny.
+Styl „Kobalt i szafran" (wybór właściciela z 2026-12-24) zastępuje morską zieleń prototypu: chłodne tło, spokojne karty z dużymi zaokrągleniami, jedno kobaltowe pole na ekranie i szafranowy przycisk główny. Motyw płytek azulejo pojawia się tylko przy celu dnia. Kolory nie zależą od tapety. Motyw domyślnie podąża za systemem; można wymusić jasny lub ciemny.
 
 | Rola | Jasny | Ciemny |
 |---|---|---|
-| Tło ekranu | `#F2F5F4` | `#131C1C` |
-| Karta, powierzchnia pola | `#FFFFFF` | `#1F2A2A` |
-| Tekst główny | `#172D2C` | `#EDF6F5` |
-| Dopiski, ramki pól | `#475E5B` | `#BCCEC9` |
-| Akcja główna, fokus | `#006B60` | `#8DE3CE` |
-| Napis na akcji głównej | `#FFFFFF` | `#0A3029` |
-| Tło zaznaczenia | `#DDF2EF` | `#284541` |
-| Sukces, dodanie końcówki | `#00724F` | `#8DE3AD` |
-| Błąd, usunięcie | `#AF3E2A` | `#FFB298` |
-| Pomoc, zamiana | `#8A5100` | `#FFCE8A` |
+| Tło ekranu | `#EEF1FB` | `#0D1230` |
+| Karta, powierzchnia pola | `#FFFFFF` | `#1A2150` |
+| Tekst główny | `#10163A` | `#F2F4FF` |
+| Dopiski, ramki pól | `#4A5380` | `#B6BEE8` |
+| Linki, ikony, fokus | `#2340D9` | `#AFBBFF` |
+| Tło zaznaczenia | `#DDE3FF` | `#2B3780` |
+| Pole główne (cel dnia, karta rundy, otwarta sekcja) | `#2340D9` | `#2540DC` |
+| Tekst na polu głównym | `#FFFFFF` | `#FFFFFF` |
+| Spokojna część pola głównego | `#1B2FA8` | `#1B2FA8` |
+| Akcja główna, rozwiązanie na polu głównym | `#FFC53D` | `#FFC53D` |
+| Napis na akcji głównej | `#131A3D` | `#131A3D` |
+| Sukces, dodanie końcówki | `#00694A` | `#86E3BD` |
+| Błąd, usunięcie | `#A8371F` | `#FFA28C` |
+| Pomoc, zamiana | `#7D4A00` | `#FFCE8A` |
 
-Na karcie kontrast tekstu głównego wynosi około **14,5:1** w motywie jasnym i **13,4:1** w ciemnym. Napis na głównym przycisku osiąga odpowiednio **6,4:1** i **9,5:1**. Wymagamy minimum 4,5:1 dla tekstu i 3:1 dla istotnych obrysów, ikon oraz znacznika fokusu względem sąsiedniej powierzchni. Na tle zaznaczenia używamy głównego tekstu, zaznaczenie potwierdza też znacznik wyboru. Kolory wyników dotyczą ikon i napisów na karcie; kolor nigdy nie jest jedyną informacją.
+Na karcie kontrast tekstu głównego wynosi około **17,5:1** w motywie jasnym i **13,9:1** w ciemnym. Wymagamy minimum 4,5:1 dla tekstu i 3:1 dla istotnych obrysów, ikon oraz znacznika fokusu względem sąsiedniej powierzchni. Na tle zaznaczenia używamy głównego tekstu, zaznaczenie potwierdza też znacznik wyboru albo grubszy napis na wypełnionym kształcie. Kolory wyników dotyczą ikon i napisów na karcie; kolor nigdy nie jest jedyną informacją.
 
 #### Typografia, siatka i dotyk
 
-- Systemowy krój bezszeryfowy z polskimi i hiszpańskimi znakami. Rozmiar / wysokość wiersza w sp: bezokolicznik na karcie i w książce **36/44**, w nagłówku tabel czasów **24/32**, osoba i wynik **30/38**, tytuł ekranu **24/32**, kategoria **20/28**, tekst i przyciski **16/24**, etykiety **14/20**. Słowa kluczowe pogrubione. Bez wersalików w długich nazwach czasów.
-- Rytm 4 dp. Marginesy boczne 16 dp, wnętrze karty 20 dp, odstępy 8 dp w grupie i 16–24 dp między grupami. Narożniki karty 24 dp, przycisków 16 dp. Jedna kolumna do 560 dp szerokości, wyśrodkowana także w poziomie. Treść nie wchodzi pod paski systemowe.
+- Nagłówki i bezokoliczniki: **Bricolage Grotesque**, reszta: **Figtree**. Oba kroje są na licencji OFL i w aplikacji, z polskimi i hiszpańskimi znakami. Rozmiar / wysokość wiersza w sp: bezokolicznik na karcie i w książce **44/52**, osoba, wynik i tytuł sekcji **34/42**, tytuł pozostałych ekranów i nagłówek tabel czasów **28/34**, kategoria **20/28**, tekst i przyciski **16/24**, etykiety **14/20**. Słowa kluczowe pogrubione. Bez wersalików w długich nazwach czasów.
+- Rytm 4 dp. Marginesy boczne 16 dp, wnętrze karty 20 dp, odstępy 8 dp w grupie i 16–24 dp między grupami. Narożniki pola głównego 32 dp, karty 24 dp, przycisków 18 dp. Jedna kolumna do 560 dp szerokości, wyśrodkowana także w poziomie. Treść nie wchodzi pod paski systemowe.
 - Każdy cel dotyku ma co najmniej 48 × 48 dp. Główna akcja zajmuje całą szerokość, minimum 56 dp wysokości. Pomocnicze akcje mają obrys lub postać linku tekstowego. Naciśnięcie daje krótką reakcję wizualną; bez obracania karty, przymusowego gestu i oczekiwania na animację. Dwa przyciski oceny są równorzędne.
 
 ### Ćwicz — od pytania do oceny
@@ -746,7 +757,7 @@ Z01–Z05 to wzorce właściciela, a W1–W6 uzgodnione zmiany; powiązania opis
 | H04 | Z01 · W1 | Wpis: identyczny; inny poprawny wariant; „comi" zamiast *trabajé* | „Sprawdź" | Identyczny widać raz. W pozostałych przypadkach widać wpis i wzorzec; „comi" daje „Do powtórki", nie błąd akcentu |
 | H04 | Z01 · W1 | 320 dp, tekst 200%, oba motywy, tryb „Wpisuję" | Otwórz klawiaturę i przewiń | Pole, znaki i „Sprawdź" osiągalne, teksty czytelne |
 | H04 | Z01 · W1 | TalkBack, karta nieodkryta | Przejdź po elementach i odkryj kartę | Jeden przycisk odkrycia, formy nie słychać przed odkryciem, potem fokus na odpowiedzi |
-| H04 | Z01 · W2 | Runda przerwana na karcie 3 | Dzisiaj → „Wznów" | Ta sama karta. Na Dzisiaj „Wersja próbna" widoczna, motyw i szczegóły dostępne po rozwinięciu |
+| H04 | Z01 · W2 | Runda przerwana na karcie 3 | Dzisiaj → „Wznów" | Ta sama karta. Na Dzisiaj „Wersja próbna" i motyw widoczne w Ustawieniach, szczegóły wersji po rozwinięciu |
 | H05 | Z02 · W3 | Książka otwarta z karty | Rozwiń drugą osobę, zakończ proces, wznów; powtórz po zwinięciu wszystkich | Wraca ten sam zbiór, także pusty; ✓ zostaje przy osobie z karty |
 | H05 | Z02 · W3 | Wpis z kursorem w środku | Książka → kilka osób → powrót | Ta sama karta, faza, wpis i kursor; fokus na „Książka". Pomoc tylko przy otwarciu przed odpowiedzią |
 | H05 | Z02 · W3 | Baza w starej wersji z otwartą książką | Uruchom nową wersję | Książka otwarta na tej samej osobie, oceny i terminy bez zmian |

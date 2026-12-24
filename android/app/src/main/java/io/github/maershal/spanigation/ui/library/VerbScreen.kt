@@ -104,6 +104,7 @@ fun VerbScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     guides: GuideLinks = GuideLinks(),
+    focus: VerbFocus = VerbFocus(),
 ) {
     val listState = rememberLazyListState()
     var isStarted by rememberSaveable { mutableStateOf(false) }
@@ -151,6 +152,16 @@ fun VerbScreen(
                     // Empty rather than absent, so that a saved position means the same after a rotation.
                     item(key = "verb") { if (!isTopFixed) top() }
                     item(key = "tabs") { if (!isTopFixed) tabs() }
+                    item(key = "focus") {
+                        if (content.practice.forms > 0) FocusStartRow(content.entry.verb.lemma, focus)
+                    }
+                    item(key = "mastery") {
+                        val mastery = focus.state.mastery
+                        val tenses = state.listed(coverage).map { it.tense }
+                        if (mastery != null && content.entry.forms.any { it.slot.category in tenses }) {
+                            Column(Modifier.padding(bottom = 8.dp)) { MasteryCard(content.entry, tenses, mastery) }
+                        }
+                    }
                     item(key = "practice") {
                         PracticeSwitch(content.practice, state.saveFailed, actions::setVerbInPractice, actions::switchEverythingOn)
                     }

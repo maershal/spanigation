@@ -23,6 +23,7 @@ import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
+import io.github.maershal.spanigation.domain.library.ExplainedAnswer
 import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.library.LibraryRepository
@@ -415,10 +416,13 @@ class PracticeViewModel(
     private suspend fun hint(question: SessionQuestion, title: FormTitle): FormHint? {
         val asked = hinted?.takeIf { it.question == question.key && question.phase != OccurrencePhase.CHECKED } ?: return null
         val answer = question.answers.first()
-        // From the page of the book, which leaves out explanations that do not lead to the answer.
+        return FormHint.of(title.verb.lemma, answer, explanation(title, answer)?.change, asked.withOpening)
+    }
+
+    /** From the page of the book, which leaves out explanations that do not lead to the answer. */
+    private suspend fun explanation(title: FormTitle, answer: String): ExplainedAnswer? {
         val row = readBook(title.verb.id, title.slot.category).page.rows.find { it.slot == title.slot }
-        val change = (row as? BookRow.Form)?.answers?.find { it.answer == answer }?.change
-        return FormHint.of(title.verb.lemma, answer, change, asked.withOpening)
+        return (row as? BookRow.Form)?.answers?.find { it.answer == answer }?.takeIf { it.build != null }
     }
 
     private suspend fun readBook(verbId: String, tense: VerbCategory): LoadedBook {
@@ -447,12 +451,15 @@ class PracticeViewModel(
                 // [PracticeStep.Card.withVoice] has the last word.
                 AnswerMethod.AUDIO_ONLY -> CardStage.AudioOnly
             }
-            OccurrencePhase.REVEALED -> CardStage.Revealed(question.answers, question.answerMethod)
+            OccurrencePhase.REVEALED -> CardStage.Revealed(
+                question.answers, question.answerMethod, explanation(title, question.answers.first()),
+            )
             OccurrencePhase.CHECKED -> CardStage.Checked(
                 answers = question.answers,
                 feedback = library.feedback(question, attempts.single { it.occurrence == question.key }, title.slot),
                 choice = question.draft.text.takeIf { question.answerMethod == AnswerMethod.MULTIPLE_CHOICE }
                     ?.let { picked -> choice(options.orEmpty(), picked, question.answers) },
+                explanation = explanation(title, question.answers.first()),
             )
             OccurrencePhase.DONE, OccurrencePhase.SKIPPED -> error("The round stands at a finished question")
         }

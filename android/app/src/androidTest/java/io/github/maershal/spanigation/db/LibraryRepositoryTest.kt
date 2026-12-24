@@ -327,6 +327,7 @@ class LibraryRepositoryTest {
             listOf("levantarse.pres.2pl", "oir.nf.ger.none", "ser.pret.1sg", "ser.subj.impf.1sg"),
             ids(FormFilter(maxRank = 10, includeUnranked = true)),
         )
+        assertEquals(listOf("ir.impf.1sg", "ir.pret.1sg"), ids(FormFilter(verbId = "ir")))
     }
 
     @Test
@@ -359,6 +360,7 @@ class LibraryRepositoryTest {
             FormFilter(endings = setOf("ar", "er"), regularities = setOf(Regularity.REGULAR)),
             FormFilter(favoritesOnly = true),
             FormFilter(withAdvanced = true),
+            FormFilter(verbId = "ser"),
         )
         db.repository.setFavorite("oir", true)
         suspend fun assertSame() {
