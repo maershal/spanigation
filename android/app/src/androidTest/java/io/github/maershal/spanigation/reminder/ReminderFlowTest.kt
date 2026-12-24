@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DeviceConfigurationOverride
@@ -30,6 +31,10 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.then
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -44,6 +49,7 @@ import io.github.maershal.spanigation.domain.reminder.Reminder
 import io.github.maershal.spanigation.ui.settings.SettingsActions
 import io.github.maershal.spanigation.ui.settings.SettingsScreen
 import io.github.maershal.spanigation.ui.settings.SettingsViewModel
+import io.github.maershal.spanigation.ui.settings.rememberNotificationAccess
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import java.time.Clock
 import java.time.LocalTime
@@ -121,6 +127,26 @@ class ReminderFlowTest {
     }
 
     @Test
+    fun everyReturnToTheScreenAsksTheSystemAgain() {
+        settings.settings.update { it.copy(reminder = Reminder(isOn = true)) }
+        canNotify = false
+        val phone = object : LifecycleOwner {
+            override val lifecycle = LifecycleRegistry(this)
+        }
+        compose.runOnUiThread { phone.lifecycle.currentState = Lifecycle.State.RESUMED }
+        show(owner = phone)
+        for (isAllowed in listOf(true, false, true)) {
+            waitFor("Pora: 19:00")
+            compose.runOnUiThread { phone.lifecycle.currentState = Lifecycle.State.CREATED }
+            canNotify = isAllowed
+            compose.runOnUiThread { phone.lifecycle.currentState = Lifecycle.State.RESUMED }
+            compose.waitUntil(TIMEOUT) {
+                compose.onAllNodes(hasText("Otwórz ustawienia powiadomień")).fetchSemanticsNodes().isEmpty() == isAllowed
+            }
+        }
+    }
+
+    @Test
     fun failedSaveIsSaidAndTheSwitchStaysOff() {
         settings.failWrites = true
         show()
@@ -173,17 +199,20 @@ class ReminderFlowTest {
         assertNull(shownNotification())
     }
 
-    private fun show(configuration: DeviceConfigurationOverride? = null) = compose.setContent {
-        val model = viewModel {
-            SettingsViewModel(
-                AppInfo("test", isTrialBuild = true), db.repository, MutableStateFlow(StarterDeckState.Ready(loadedNow = false)),
-                flowOf(emptyList()), settings,
-            ) { canNotify }
-        }
-        val state by model.state.collectAsStateWithLifecycle()
-        val actions = SettingsActions(onReminderChange = model::setReminder, onNotificationSettings = { visitsToSystem++ })
-        DeviceConfigurationOverride(configuration ?: DeviceConfigurationOverride.FontScale(1f)) {
-            SpanigationTheme(darkTheme = false) { SettingsScreen(state, actions, onBack = {}) }
+    private fun show(configuration: DeviceConfigurationOverride? = null, owner: LifecycleOwner? = null) = compose.setContent {
+        CompositionLocalProvider(LocalLifecycleOwner provides (owner ?: LocalLifecycleOwner.current)) {
+            val model = viewModel {
+                SettingsViewModel(
+                    AppInfo("test", isTrialBuild = true), db.repository, MutableStateFlow(StarterDeckState.Ready(loadedNow = false)),
+                    flowOf(emptyList()), settings,
+                ) { canNotify }
+            }
+            rememberNotificationAccess(model::checkNotifications)
+            val state by model.state.collectAsStateWithLifecycle()
+            val actions = SettingsActions(onReminderChange = model::setReminder, onNotificationSettings = { visitsToSystem++ })
+            DeviceConfigurationOverride(configuration ?: DeviceConfigurationOverride.FontScale(1f)) {
+                SpanigationTheme(darkTheme = false) { SettingsScreen(state, actions, onBack = {}) }
+            }
         }
     }
 

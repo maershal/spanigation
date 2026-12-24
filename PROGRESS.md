@@ -999,4 +999,6 @@ Wykonane w chmurze:
 
 Na emulatorze, na `02db316`: 28 z 29 testów z `ReminderFlowTest`, `SettingsRepositoryTest` i `MainActivityTest` przeszło od razu. `tenseGuidesBelongToTheLibrary` raz nie doczekał się pierwszego wczytania biblioteki, a w obu powtórkach przeszedł.
 
-Niewykonane: testy na telefonie, prawdziwy alarm o wybranej porze, restart urządzenia, TalkBack.
+Ręcznie na emulatorze, na `a74a965`: odmowa zgody i włączenie jej w ustawieniach systemu, powiadomienia o 20:15 (przyszło 20:17) i 20:20 (przyszło 20:21), powrót do otwartej aplikacji, alarm i powiadomienie po restarcie bez otwierania aplikacji, brak alarmu po wyłączeniu. Raz, w trakcie pierwszego wczytywania biblioteki, komunikat o blokadzie był jeszcze widoczny tuż po powrocie z ustawień. Kod sprawdza zgodę przy każdym powrocie; pilnuje tego nowy test `everyReturnToTheScreenAsksTheSystemAgain`, na razie uruchomiony tylko w Robolectric.
+
+Niewykonane: testy na telefonie, TalkBack.
