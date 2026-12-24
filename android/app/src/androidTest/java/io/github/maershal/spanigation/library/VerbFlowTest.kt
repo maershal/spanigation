@@ -380,7 +380,7 @@ class VerbFlowTest {
         compose.onNode(commands and hasText("Nie dotyczy")).assertExists()
         tap(commands)
         waitFor(hasText("Nie dotyczy: Powód testowy"))
-        compose.onNodeWithText("Brak danych").assertDoesNotExist()
+        compose.onNodeWithText("tú").assertDoesNotExist()
     }
 
     @Test

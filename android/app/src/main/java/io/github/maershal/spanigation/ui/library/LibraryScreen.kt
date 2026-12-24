@@ -182,11 +182,8 @@ fun LibraryScreen(
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
             val width = minOf(maxWidth, if (isGrid) GRID_WIDTH else LIST_WIDTH)
             LazyVerticalGrid(
-                columns = when {
-                    !isGrid -> GridCells.Fixed(1)
-                    width < COLUMN_WIDTH * 2 -> GridCells.Fixed(2)
-                    else -> GridCells.Adaptive(COLUMN_WIDTH)
-                },
+                // Adaptive cells would leave one column where rounding to pixels takes a hair off the second.
+                columns = GridCells.Fixed(if (isGrid) maxOf(2, (width / COLUMN_WIDTH).toInt()) else 1),
                 modifier = Modifier.width(width).fillMaxHeight(),
                 state = gridState,
                 contentPadding = PaddingValues(bottom = 16.dp),

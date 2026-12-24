@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.library
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -14,6 +15,7 @@ import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -26,6 +28,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.then
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -240,7 +243,8 @@ class LibraryFlowTest {
         val present = hasText("Presente", substring = true) and hasClickAction()
         compose.onNode(present).assertHeightIsAtLeast(48.dp).performClick()
         compose.onNode(hasText("Indefinido", substring = true, ignoreCase = true) and hasClickAction()).performClick()
-        compose.onNode(hasText("salir") and hasText("wychodzić")).performClick()
+        // Above the forms, which are buttons of their own.
+        compose.onNode(hasText("salir") and hasText("wychodzić")).performTouchInput { click(Offset(centerX, top + 1f)) }
         assertEquals(listOf("salir PRESENT salir.pres.1pl", "salir PRETERITE salir.pret.1pl", "salir"), opened)
     }
 

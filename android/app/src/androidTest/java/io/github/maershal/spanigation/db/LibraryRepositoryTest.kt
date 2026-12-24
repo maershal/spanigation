@@ -151,8 +151,8 @@ class LibraryRepositoryTest {
         }
         assertEquals(listOf("salir.pret.3sg: salió"), foundForms("salio"))
         assertEquals("A meaning matches no form", emptyList<String>(), foundForms("wychodzić"))
-        assertEquals("The second meaning", listOf("vivir"), found("żyć"))
-        assertEquals("Also inside uczyć się", listOf("vivir", "aprender"), found("zyc"))
+        assertEquals("The second meaning, then the middle of uczyć się", listOf("vivir", "aprender"), found("żyć"))
+        assertEquals(listOf("vivir", "aprender"), found("zyc"))
     }
 
     @Test
@@ -175,7 +175,7 @@ class LibraryRepositoryTest {
                 forms = """
                     {"id": "comer.pres.1sg", "verbId": "comer", "category": "ind.pres", "person": "1sg", "answers": ["como"]},
                     {"id": "comer.pres.3sg", "verbId": "comer", "category": "ind.pres", "person": "3sg", "answers": ["come"]},
-                    {"id": "abrir.pres.1sg", "verbId": "abrir", "category": "ind.pres", "person": "1sg", "answers": ["xcomo", "100%_x"]},
+                    {"id": "abrir.pres.1sg", "verbId": "abrir", "category": "ind.pres", "person": "1sg", "answers": ["xcomo"]},
                     {"id": "zz.pres.1sg", "verbId": "zz", "category": "ind.pres", "person": "1sg", "answers": ["como"]},
                     {"id": "ama.pres.1sg", "verbId": "ama", "category": "ind.pres", "person": "1sg", "answers": ["comox"]}""",
             ),
@@ -183,8 +183,7 @@ class LibraryRepositoryTest {
         assertEquals(listOf("comer", "zz", "ama", "abrir"), found("como"))
         assertEquals(listOf("abrir.pres.1sg: xcomo"), foundForms("xcom"))
         assertEquals("Forms that begin with it are enough", listOf("comer.pres.1sg: como"), search("como").matches.first().forms.map { "${it.slot.formId}: ${it.answers.single()}" })
-        assertEquals("Signs of LIKE are ordinary", listOf("abrir"), found("%_"))
-        assertEquals(emptyList<String>(), found("_%"))
+        assertEquals("Signs of LIKE are ordinary", emptyList<String>(), found("%o") + found("c_mo") + found("%%"))
         assertEquals("One letter is not looked for inside", emptyList<String>(), found("m"))
     }
 

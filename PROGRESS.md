@@ -134,12 +134,15 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 
 | Próba | Wynik |
 |---|---|
-| Logika `domain`, wyszukiwarka i budowa form, uruchomione poza Androidem | 138 z 138 testów |
+| Kompilacja wersji próbnej i lint, w chmurze | Bez błędów; lint zgłasza tylko nowsze wersje bibliotek |
+| Testy lokalne | 260 z 260 |
+| Testy ekranów i bazy na symulowanym Androidzie (Robolectric, kopia robocza poza repozytorium) | Testy biblioteki, wyszukiwarki, hasła i książki przechodzą, poza 10 przypadkami, które tak samo nie przechodzą bez tych zmian. Migracji i obrotu telefonu nie da się tam sprawdzić. To nie zastępuje emulatora |
+| Zrzuty listy, siatki, skoku do litery i trafienia przez formę | Obejrzane w jasnym motywie; lista także w ciemnym na 320 dp z tekstem 200% |
 | Narzędzie treści, `pytest` | 704 testy bez błędów, uruchomione w częściach |
 | `factory check` na obu szkicach | Bez błędów |
 | `spanish-checker`, dwa szkice, raport i 10 tekstów interfejsu | Wszystkie formy poprawne; cztery uwagi do objaśnień i powodów poprawione |
 
-Niewykonane jeszcze: kompilacja aplikacji, lint, pełne testy lokalne, testy na emulatorze, oglądanie ekranów, TalkBack i telefon właściciela.
+Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
 
 ## Filtry, wyłączenia i ulubione (P05, 11b)
 

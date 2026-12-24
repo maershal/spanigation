@@ -1380,6 +1380,8 @@ class PracticeFlowTest {
         compose.runOnUiThread { model.listen("conseguiste, conseguisteis") }
         assertNull("Only what a button offers", speaker.reading)
         tapRow("conseguisteis")
+        // The folded row has a button of the same name.
+        waitForRow("conseguisteis", isOpen = true)
         tap("Posłuchaj: conseguisteis, vosotros/as")
         assertEquals(listOf("conseguir", "consiguió", "conseguisteis"), speaker.heard)
         tapRow("conseguimos")
