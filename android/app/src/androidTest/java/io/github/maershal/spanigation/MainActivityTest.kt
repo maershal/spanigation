@@ -148,6 +148,12 @@ class MainActivityTest {
         for (number in 4..10) knowIt(number)
         waitFor("Samodzielnie poprawne: 9 z 10")
 
+        val toRepeat = hasText(" · ", substring = true) and hasClickAction() and !hasText("Powtórz błędy", substring = true)
+        composeRule.onNode(toRepeat).performScrollTo().performClick()
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do podsumowania"), TIMEOUT)
+        composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        waitFor("Samodzielnie poprawne: 9 z 10")
+
         composeRule.onNode(hasText("Powtórz błędy", substring = true)).performScrollTo()
         Thread.sleep(350)
         composeRule.onNode(hasText("Powtórz błędy", substring = true)).performClick()

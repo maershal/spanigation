@@ -233,6 +233,8 @@ class PracticeFlowTest {
     /** Takes the place of the plain repository under the practice screen. */
     private var library: LibraryRepository? = null
 
+    private fun progress() = RoomProgressRepository(db.database, time, { time.zone }, timeSignals)
+
     private fun newDraftKeeper() = DraftKeeper(
         store = { question, draft ->
             beforeDraftWrite()
@@ -2008,6 +2010,58 @@ class PracticeFlowTest {
         compose.onNodeWithText("Ciemny").assertIsSelected()
     }
 
+    @Test
+    fun summaryShowsTheWallTheTensesAndOpensForms() {
+        settings.settings.update { it.copy(dailyGoal = 10) }
+        runBlocking {
+            db.loadStarterDeck()
+            answerRound(wrong = 1)
+        }
+        display(home = false)
+        waitFor("Samodzielnie poprawne: 9 z 10")
+        compose.waitUntilExactlyOneExists(hasContentDescription("Cel dzienny osiągnięty: 10 z 10 odpowiedzi. Seria: 1 dzień"), TIMEOUT)
+        waitFor("Każda płytka pokazuje, jaki czas ćwiczysz.")
+        val tense = VerbCategory.PRETERITE.nameEs
+        compose.waitUntilExactlyOneExists(hasText(tense) and hasText("9 z 10"), TIMEOUT)
+        waitFor("Z pomocą")
+        waitFor("Błędy akcentu")
+
+        val missed = hasText(" · $tense", substring = true) and hasClickAction()
+        compose.onNode(missed).performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        compose.waitUntil(TIMEOUT) { shownTense?.second == VerbCategory.PRETERITE }
+        compose.waitUntilExactlyOneExists(hasContentDescription("Wróć do książki"), TIMEOUT)
+        compose.onNodeWithContentDescription("Wróć do książki").performClick()
+        waitFor("Samodzielnie poprawne: 9 z 10")
+        compose.onNode(missed).assertIsDisplayed()
+    }
+
+    @Test
+    fun endOfTheRoundAndTheGoalFitASmallScreenWithLargeText() {
+        settings.settings.update { it.copy(dailyGoal = 10) }
+        forcedSize = DpSize(320.dp, 640.dp)
+        fontScale = 2f
+        runBlocking {
+            db.loadStarterDeck()
+            answerRound(wrong = 1)
+        }
+        for (isDark in listOf(false, true)) {
+            darkTheme = isDark
+            display(home = false)
+            for (text in listOf("Każda płytka pokazuje, jaki czas ćwiczysz.", "Koniec sesji", "Samodzielnie poprawne: 9 z 10", "Do powtórki z tej rundy")) {
+                waitFor(text)
+                compose.onNodeWithText(text).performScrollTo().assertIsDisplayed()
+            }
+            for (text in listOf(" · ${VerbCategory.PRETERITE.nameEs}", "Powtórz błędy", "Zakończ")) {
+                compose.onNode(hasText(text, substring = true) and hasClickAction()).performScrollTo()
+                    .assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
+            }
+            showHome()
+            val wall = hasContentDescription("Cel dzienny osiągnięty: 10 z 10", substring = true)
+            compose.waitUntilExactlyOneExists(wall, TIMEOUT)
+            compose.onNode(wall).performScrollTo().assertIsDisplayed()
+        }
+    }
+
     /** The set may change on "Dzisiaj" while a round is open. */
     @Test
     fun afterTheRoundANewOneTakesTheNewSetAndMistakesStay() {
@@ -2582,9 +2636,8 @@ class PracticeFlowTest {
         if (isHome) {
             val model = viewModel {
                 val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = false))
-                val progress = RoomProgressRepository(db.database, time, { time.zone }, timeSignals)
                 HomeViewModel(
-                    db.repository, deck, flowOf(emptyList()), sessions, settings, progress,
+                    db.repository, deck, flowOf(emptyList()), sessions, settings, progress(),
                 )
             }
             val state by model.state.collectAsStateWithLifecycle()
@@ -2596,7 +2649,11 @@ class PracticeFlowTest {
                 ),
             )
         } else {
-            val model = viewModel { PracticeViewModel(sessions, reviews, library ?: db.repository, settings, drafts, speaker, speech, clock) }
+            val model = viewModel { 
+                PracticeViewModel(
+                    sessions, reviews, library ?: db.repository, settings, progress(), drafts, speaker, speech, clock,
+                )
+            }
             this.model = model
             // Keeps the state of a covered screen, as the navigation of the app does.
             val screens = rememberSaveableStateHolder()
@@ -2614,6 +2671,7 @@ class PracticeFlowTest {
                     SpeakingWhileResumed(speech, onPause = model::stopMicrophone)
                     PracticeScreen(
                         state, model, onBack = {}, onAllTenses = { verb, tense -> shownTense = verb to tense },
+                        onOpenForm = { shownTense = it.verbId to it.category },
                         withMicrophone = { onRefused, onAllowed -> if (isMicrophoneAllowed) onAllowed() else onRefused() },
                     )
                 }

@@ -2,6 +2,7 @@ package io.github.maershal.spanigation
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import io.github.maershal.spanigation.ui.confusion.cellColors
 import io.github.maershal.spanigation.ui.theme.DarkPalette
 import io.github.maershal.spanigation.ui.theme.LightPalette
 import org.junit.Assert.assertEquals
@@ -37,6 +38,18 @@ class PaletteContrastTest {
             for ((pair, colors) in pairs) {
                 val ratio = contrast(colors.first, colors.second)
                 assertTrue("$name: $pair is $ratio:1", ratio >= 4.5f)
+            }
+        }
+    }
+
+    @Test
+    fun numbersInTheGridOfConfusionsAreReadable() {
+        for ((name, palette) in mapOf("light" to LightPalette, "dark" to DarkPalette)) {
+            val steps = (1..100).map { cellColors(it.toDouble(), 100.0, palette) }
+            assertEquals("$name: steps", 3, steps.distinct().size)
+            for (colors in steps.distinct()) {
+                val ratio = contrast(colors.digit, colors.fill)
+                assertTrue("$name: number on ${colors.fill} is $ratio:1", ratio >= 4.5f && colors.fill.alpha == 1f)
             }
         }
     }

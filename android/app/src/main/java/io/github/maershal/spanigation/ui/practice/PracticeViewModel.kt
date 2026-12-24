@@ -13,6 +13,7 @@ import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.OccurrencePhase
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
+import io.github.maershal.spanigation.domain.learning.ProgressRepository
 import io.github.maershal.spanigation.domain.learning.RefusalReason
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
 import io.github.maershal.spanigation.domain.learning.RoundSummary
@@ -37,6 +38,7 @@ import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.speech.Heard
 import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.domain.speech.SpeechInput
+import io.github.maershal.spanigation.ui.progress.todayProgress
 import java.io.IOException
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
@@ -74,6 +76,7 @@ class PracticeViewModel(
     private val reviews: ReviewRepository,
     private val library: LibraryRepository,
     private val settings: SettingsRepository,
+    private val progress: ProgressRepository,
     private val drafts: DraftKeeper,
     private val speaker: Speaker,
     private val speech: SpeechInput,
@@ -570,8 +573,8 @@ class PracticeViewModel(
         titles: Map<String, FormTitle>,
         undoable: OccurrenceKey?,
     ): PracticeStep.Finished {
-        val summary = RoundSummary.of(attempts)
         val questions = session.questions.associateBy { it.key }
+        val summary = RoundSummary.of(attempts) { titles.getValue(questions.getValue(it).item.id).slot.category }
         return PracticeStep.Finished(
             summary = summary,
             toRepeat = summary.toRepeat.map { key ->
@@ -582,16 +585,17 @@ class PracticeViewModel(
             overview = overviewAfter(session.filter).first(),
             filter = session.filter,
             undoable = undoable,
+            today = todayProgress(progress, settings).first(),
         )
     }
 
     /** A summary stays on screen for a long time, and what can be practised next may change under it. */
     private fun withCurrentOverview(state: PracticeState): Flow<PracticeState> {
         val step = state.step as? PracticeStep.Finished ?: return flowOf(state)
-        return overviewAfter(step.filter)
-            .map { state.copy(step = step.copy(overview = it)) }
-            // The numbers read with the results stay.
-            .catch { emit(state) }
+        // Numbers that cannot be read again stay as they were read with the results.
+        return combine(overviewAfter(step.filter).catch { emit(step.overview) }, todayProgress(progress, settings)) { overview, today ->
+            state.copy(step = step.copy(overview = overview, today = today))
+        }
     }
 
     /** What [startAnother] can offer after a round with the [finished] filter. */

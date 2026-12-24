@@ -40,6 +40,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.FilledSentence
+import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.HintPermission
 import io.github.maershal.spanigation.ui.FoldedCard
@@ -86,6 +87,8 @@ fun QuizPlayScreen(
     modifier: Modifier = Modifier,
     @StringRes backLabel: Int = R.string.quiz_back,
     guides: GuideLinks = GuideLinks(),
+    /** Opens a verb at a form from the summary, which stays below it. */
+    onOpenForm: (FormSlot) -> Unit = {},
 ) {
     val step = state.step
     // Consumed by the question that appears once the book is closed.
@@ -108,7 +111,7 @@ fun QuizPlayScreen(
                     is QuizStep.Book -> BookContent(step.book, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
                     is QuizStep.Finished -> {
                         val overview = step.result.overview
-                        SummaryCard(step.result, actions, repeatSentencesText(overview.toFix, overview.roundSize))
+                        SummaryCard(step.result, actions, onOpenForm, repeatSentencesText(overview.toFix, overview.roundSize))
                         if (state.failed) FailureNotice(actions::retry)
                     }
                 }

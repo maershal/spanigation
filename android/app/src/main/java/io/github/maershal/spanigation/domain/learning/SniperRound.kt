@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.domain.learning
 
 import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.content.VerbCategory
 
 /** Chooses forms for a round that sets mistaken forms against each other. */
 object SniperRound {
@@ -25,6 +26,20 @@ object SniperRound {
         }
         return chosen.toList()
     }
+
+    /**
+     * As [choose], for forms of the tense [expected] answered with the tense [typed]. A form of another tense that is
+     * only spelled like the answer stays out, because the round would ask about a tense that was not chosen.
+     */
+    fun ofTenses(
+        matrix: ConfusionMatrix,
+        expected: VerbCategory,
+        typed: VerbCategory,
+        canAsk: (FormSlot) -> Boolean,
+    ): List<String> = choose(
+        matrix.formsOf(expected, typed).map { form -> form.copy(typed = form.typed.filter { it.category == typed }) },
+        canAsk = canAsk,
+    )
 
     /**
      * The expected form and one typed instead, or null when they cannot both be asked. Of several forms spelled alike

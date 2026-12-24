@@ -48,6 +48,19 @@ interface StatsDao {
     )
     suspend fun resultsByTense(from: Long, to: Long): List<TenseResultRow>
 
+    /** Tenses of the answers of one day, from the first one. An exercise counts as in [resultsByTense]. */
+    @Query(
+        """
+        SELECT f.category
+        FROM attempts a JOIN sessions s ON s.id = a.sessionId
+            LEFT JOIN exercise_forms ef ON a.kind = 'EXERCISE' AND ef.exerciseId = a.itemId AND ef.position = 0
+            JOIN forms f ON f.id = CASE a.kind WHEN 'FORM' THEN a.itemId ELSE ef.formId END
+        WHERE $COUNTED AND a.localDay = :day
+        ORDER BY a.seq
+        """,
+    )
+    suspend fun tensesOn(day: Long): List<String>
+
     /**
      * Forms with the most answers that were wrong or given with help, then with the lowest share of the others. A form
      * answered only once is not called hard unless it still waits for correction.

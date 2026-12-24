@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.ui.confusion
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -11,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -32,8 +34,11 @@ import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.WithTenseTile
+import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.practice.Choices
+import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
 import io.github.maershal.spanigation.ui.progress.BarRow
 import io.github.maershal.spanigation.ui.progress.Secondary
@@ -57,12 +62,29 @@ class ConfusionActions(
 )
 
 /** The longest list of one kind. Rarer confusions say little and would only make the screen longer. */
-private const val SHOWN = 10
+internal const val SHOWN = 10
+
+/** A narrower screen lists the pairs of tenses, as with enlarged text, because the grid would hardly fit. */
+private val GRID_SCREEN = 340.dp
 
 /** "Macierz pomyłek": which tenses, persons and forms are typed instead of others. */
 @Composable
-fun ConfusionScreen(state: ConfusionState, actions: ConfusionActions, modifier: Modifier = Modifier) {
-    ScreenColumn(modifier) {
+fun ConfusionScreen(
+    state: ConfusionState,
+    actions: ConfusionActions,
+    modifier: Modifier = Modifier,
+    guides: GuideLinks = GuideLinks(),
+) {
+    BoxWithConstraints(modifier) {
+        val hasGrid = maxWidth >= GRID_SCREEN && LocalDensity.current.fontScale <= STACKING_SCALE
+        Content(state, actions, guides, hasGrid)
+    }
+    StartNotice(state.start, actions)
+}
+
+@Composable
+private fun Content(state: ConfusionState, actions: ConfusionActions, guides: GuideLinks, hasGrid: Boolean) {
+    ScreenColumn {
         ScreenHeader(stringResource(R.string.confusion_title), R.string.progress_back, actions.onBack)
         when (val content = state.content) {
             ConfusionContent.Loading -> Unit
@@ -77,15 +99,14 @@ fun ConfusionScreen(state: ConfusionState, actions: ConfusionActions, modifier: 
                 Choices(ConfusionState.PERIODS, state.period, actions.onPeriod) {
                     stringResource(if (it == ProgressPeriod.ALL) R.string.confusion_all else R.string.confusion_month)
                 }
-                Confusions(content, actions)
+                Confusions(content, actions, guides, hasGrid)
             }
         }
     }
-    StartNotice(state.start, actions)
 }
 
 @Composable
-private fun Confusions(content: ConfusionContent.Ready, actions: ConfusionActions) {
+private fun Confusions(content: ConfusionContent.Ready, actions: ConfusionActions, guides: GuideLinks, hasGrid: Boolean) {
     val matrix = content.matrix
     if (matrix.isEmpty) {
         Text(stringResource(R.string.confusion_none_in_period))
@@ -100,20 +121,22 @@ private fun Confusions(content: ConfusionContent.Ready, actions: ConfusionAction
         Secondary(stringResource(R.string.sniper_switched_off))
     }
     if (matrix.tenses.isNotEmpty()) {
-        PairsCard(R.string.set_tenses, matrix.tenses) { spanish(it.nameEs) }
+        TenseConfusions(content, hasGrid, actions.onPractise, guides)
     }
     if (matrix.persons.isNotEmpty()) {
-        PairsCard(R.string.set_persons, matrix.persons) {
-            if (it == Person.NONE) AnnotatedString(stringResource(R.string.confusion_no_person)) else spanish(pronounsLabel(it.pronouns))
-        }
+        PersonsCard(matrix.persons)
     }
     if (matrix.forms.isNotEmpty()) FormsCard(content, actions.onPractise)
     if (matrix.legacyForms.isNotEmpty()) LegacyCard(content)
 }
 
 @Composable
-private fun <T> PairsCard(title: Int, pairs: List<Confusion<T>>, name: @Composable (T) -> AnnotatedString) {
-    InfoCard(title = stringResource(title)) {
+private fun PersonsCard(pairs: List<Confusion<Person>>) {
+    @Composable
+    fun name(person: Person) =
+        if (person == Person.NONE) AnnotatedString(stringResource(R.string.confusion_no_person)) else spanish(pronounsLabel(person.pronouns))
+
+    InfoCard(title = stringResource(R.string.set_persons)) {
         Secondary(stringResource(R.string.confusion_direction))
         val most = pairs.first().count
         for (pair in pairs.take(SHOWN)) {
@@ -126,14 +149,20 @@ private fun <T> PairsCard(title: Int, pairs: List<Confusion<T>>, name: @Composab
             }
             BarRow(label, stringResource(R.string.confusion_count, countText(pair.count)), hundredths(pair.count), hundredths(most))
         }
-        if (pairs.any { hundredths(it.count) % 100 != 0 }) Secondary(stringResource(R.string.confusion_shared))
+        SharedNotice(pairs)
     }
 }
 
-private fun hundredths(count: Double) = (count * 100).roundToInt()
+/** Says where parts of mistakes come from, if there are any. */
+@Composable
+internal fun SharedNotice(pairs: List<Confusion<*>>) {
+    if (pairs.any { hundredths(it.count) % 100 != 0 }) Secondary(stringResource(R.string.confusion_shared))
+}
+
+internal fun hundredths(count: Double) = (count * 100).roundToInt()
 
 /** A whole number, or one decimal place with a comma. */
-private fun countText(count: Double): String =
+internal fun countText(count: Double): String =
     String.format(Locale.forLanguageTag("pl-PL"), "%.1f", count).removeSuffix(",0")
 
 @Composable
@@ -147,14 +176,18 @@ private fun FormsCard(content: ConfusionContent.Ready, onPractise: (List<String>
                     text = spanish(expected?.lemma ?: confusion.expected.verbId),
                     style = MaterialTheme.typography.titleMedium,
                 )
-                Text(spanishInPolish(R.string.confusion_expected, expected.text(), slotLabel(confusion.expected)))
+                WithTenseTile(confusion.expected.category, 28.dp) {
+                    Text(spanishInPolish(R.string.confusion_expected, expected.text(), slotLabel(confusion.expected)))
+                }
                 val typed = confusion.typed
                 val text = content.forms.commonText(typed)
                 if (typed.size == 1) {
-                    Text(spanishInPolish(R.string.confusion_typed, text, slotLabel(typed.single())))
+                    WithTenseTile(typed.single().category, 28.dp) {
+                        Text(spanishInPolish(R.string.confusion_typed, text, slotLabel(typed.single())))
+                    }
                 } else {
                     Text(spanishInPolish(R.string.confusion_typed_many, text, typed.size.toString()))
-                    for (slot in typed) Text(spanish(slotLabel(slot)), Modifier.padding(start = 16.dp))
+                    for (slot in typed) WithTenseTile(slot.category, 28.dp) { Text(spanish(slotLabel(slot))) }
                 }
                 Text(stringResource(R.string.confusion_count, confusion.count.toString()), fontWeight = FontWeight.Bold)
             }
@@ -165,10 +198,10 @@ private fun FormsCard(content: ConfusionContent.Ready, onPractise: (List<String>
     }
 }
 
-private fun MistakenForm?.text(): String = this?.answers.orEmpty().joinToString(" / ")
+internal fun MistakenForm?.text(): String = this?.answers.orEmpty().joinToString(" / ")
 
 /** The spelling that all [slots] have in common. The answer itself is never stored. */
-private fun Map<String, MistakenForm>.commonText(slots: List<FormSlot>): String {
+internal fun Map<String, MistakenForm>.commonText(slots: List<FormSlot>): String {
     val answers = slots.map { this[it.formId]?.answers.orEmpty() }
     // The library may have changed since the answer.
     val common = answers.reduce { all, next -> all.filter { it in next } }.ifEmpty { answers.flatten().distinct() }

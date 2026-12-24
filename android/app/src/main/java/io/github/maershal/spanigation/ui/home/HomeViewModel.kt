@@ -17,7 +17,8 @@ import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.PackRelease
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
-import io.github.maershal.spanigation.ui.progress.DailyGoal
+import io.github.maershal.spanigation.ui.progress.GoalWall
+import io.github.maershal.spanigation.ui.progress.goalWall
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -42,7 +43,7 @@ data class HomeState(
     val practice: PracticeInfo = PracticeInfo.Loading,
     val command: CommandState = CommandState(),
     /** Null until today's answers have been counted, or when they cannot be. */
-    val goal: DailyGoal? = null,
+    val wall: GoalWall? = null,
     /** Null until they have been counted, which takes longer than the rest, or when they cannot be. */
     val recent: Recent? = null,
 )
@@ -104,9 +105,9 @@ class HomeViewModel(
     private val command = MutableStateFlow(CommandState())
     private var busy = false
 
-    private val goal: Flow<DailyGoal?> =
-        combine(progress.answersToday, settings.settings) { answers, settings -> DailyGoal(answers, settings.dailyGoal) }
-            .map<DailyGoal, DailyGoal?> { it }
+    private val wall: Flow<GoalWall?> =
+        goalWall(progress, settings)
+            .map<GoalWall, GoalWall?> { it }
             .onStart { emit(null) }
             .catch { emit(null) }
 
@@ -117,8 +118,8 @@ class HomeViewModel(
             .catch { emit(null) }
 
     val state: StateFlow<HomeState> =
-        combine(deck, practice, command, goal, recent) { deck, practice, command, goal, recent ->
-            HomeState(deck.first, deck.second, practice, command, goal, recent)
+        combine(deck, practice, command, wall, recent) { deck, practice, command, wall, recent ->
+            HomeState(deck.first, deck.second, practice, command, wall, recent)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
 
     /** Opens the stored round; a second tap finds the round planned by the first one. */

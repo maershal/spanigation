@@ -1,30 +1,52 @@
 package io.github.maershal.spanigation.ui.practice
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.learning.AnswerSource
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.WithTenseTile
+import io.github.maershal.spanigation.ui.home.GoalMosaic
 import io.github.maershal.spanigation.ui.polishDay
+import io.github.maershal.spanigation.ui.progress.BarRow
+import io.github.maershal.spanigation.ui.progress.GoalWall
 import io.github.maershal.spanigation.ui.repeatMistakesText
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
+import io.github.maershal.spanigation.ui.theme.LocalPalette
 
 /**
  * Every number comes from stored grades. Rows may overlap, so they are never added up.
@@ -34,39 +56,13 @@ import io.github.maershal.spanigation.ui.spanish
 fun SummaryCard(
     step: PracticeStep.Finished,
     actions: SummaryActions,
+    onOpenForm: (FormSlot) -> Unit = {},
     repeatText: String = repeatMistakesText(step.overview.toFix, step.overview.roundSize),
 ) {
-    val summary = step.summary
     val focus = remember { FocusRequester() }
-    InfoCard(title = stringResource(R.string.summary_title)) {
-        Text(
-            text = if (summary.overall.total == 0) {
-                stringResource(R.string.summary_no_answers)
-            } else {
-                stringResource(R.string.summary_score, summary.overall.independent, summary.overall.total)
-            },
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.focusRequester(focus).focusable(),
-        )
-        if (summary.overall.total > 0) {
-            for ((source, score) in summary.bySource) {
-                ResultRow(stringResource(source.label), stringResource(R.string.summary_ratio, score.independent, score.total))
-            }
-            ResultRow(stringResource(R.string.summary_helped), summary.helped.toString())
-            ResultRow(stringResource(R.string.summary_accents), summary.accentMistakes.toString())
-        }
-        if (step.skipped > 0) ResultRow(stringResource(R.string.summary_skipped), step.skipped.toString())
-        if (step.toRepeat.isNotEmpty()) {
-            Text(
-                text = stringResource(R.string.summary_to_repeat),
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.semantics { heading() },
-            )
-            for (name in step.toRepeat) {
-                Text(spanish("${name.title.verb.lemma} · ${slotLabel(name.title.slot, name.pronoun)}"))
-            }
-        }
-    }
+    step.today.wall?.let { Wall(it, step.today.streak) }
+    Results(step, Modifier.focusRequester(focus).focusable())
+    if (step.toRepeat.isNotEmpty()) ToRepeat(step.toRepeat, onOpenForm)
     step.undoable?.let { last -> UndoButton(onClick = { actions.undo(last) }, Modifier.fillMaxWidth()) }
     val overview = step.overview
     if (overview.toFix > 0) {
@@ -81,13 +77,96 @@ fun SummaryCard(
     }
     val nextDueDay = overview.nextDueDay
     if (overview.available > 0) {
-        SideButton(stringResource(R.string.summary_new_round), onClick = { actions.startAnother(correctionsOnly = false) })
-    } else if (nextDueDay != null) {
-        Text(stringResource(R.string.today_all_done, polishDay(nextDueDay)))
+        SideBySide { itemModifier ->
+            SideButton(stringResource(R.string.summary_new_round), onClick = { actions.startAnother(correctionsOnly = false) }, itemModifier)
+            SideButton(stringResource(R.string.summary_finish), actions::finish, itemModifier)
+        }
+    } else {
+        if (nextDueDay != null) Text(stringResource(R.string.today_all_done, polishDay(nextDueDay)))
+        SideButton(stringResource(R.string.summary_finish), actions::finish)
     }
-    SideButton(stringResource(R.string.summary_finish), actions::finish)
 
-    LaunchedEffect(Unit) { focus.requestFocus() }
+    // Only once: coming back from a form must not lose the place in the list.
+    var isStarted by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!isStarted) focus.requestFocus()
+        isStarted = true
+    }
+}
+
+@Composable
+private fun Wall(wall: GoalWall, streak: Int?) {
+    val palette = LocalPalette.current
+    Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, palette.hero, palette.onHero) {
+        Column(Modifier.padding(18.dp), Arrangement.spacedBy(12.dp)) {
+            GoalMosaic(wall.goal, streak, wall.tileTenses)
+            if (wall.tileTenses.any { it != null }) {
+                Text(stringResource(R.string.goal_tiles_about), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Results(step: PracticeStep.Finished, scoreModifier: Modifier) {
+    val summary = step.summary
+    InfoCard(title = stringResource(R.string.summary_title)) {
+        Text(
+            text = if (summary.overall.total == 0) {
+                stringResource(R.string.summary_no_answers)
+            } else {
+                stringResource(R.string.summary_score, summary.overall.independent, summary.overall.total)
+            },
+            fontWeight = FontWeight.Bold,
+            modifier = scoreModifier,
+        )
+        for ((tense, score) in summary.byTense) {
+            WithTenseTile(tense, 36.dp) {
+                BarRow(
+                    spanish(tense.nameEs), stringResource(R.string.summary_ratio, score.independent, score.total),
+                    score.independent, score.total,
+                )
+            }
+        }
+        if (summary.overall.total > 0) {
+            for ((source, score) in summary.bySource) {
+                ResultRow(stringResource(source.label), stringResource(R.string.summary_ratio, score.independent, score.total))
+            }
+            ResultRow(stringResource(R.string.summary_helped), summary.helped.toString())
+            ResultRow(stringResource(R.string.summary_accents), summary.accentMistakes.toString())
+        }
+        if (step.skipped > 0) ResultRow(stringResource(R.string.summary_skipped), step.skipped.toString())
+    }
+}
+
+@Composable
+private fun ToRepeat(names: List<CardName>, onOpenForm: (FormSlot) -> Unit) {
+    InfoCard(title = stringResource(R.string.summary_to_repeat)) {
+        names.forEachIndexed { index, name ->
+            if (index > 0) HorizontalDivider()
+            val slot = name.title.slot
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(role = Role.Button) { onOpenForm(slot) }
+                    .heightIn(min = 48.dp)
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                WithTenseTile(slot.category, 32.dp, Modifier.weight(1f)) {
+                    Text(spanish("${name.title.verb.lemma} · ${slotLabel(slot, name.pronoun)}"))
+                }
+                // With large text the long names of tenses need this width, or they break in the middle of a word.
+                if (LocalDensity.current.fontScale <= STACKING_SCALE) {
+                    Icon(
+                        painterResource(R.drawable.ic_chevron_right), contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
 }
 
 internal val AnswerSource.label: Int

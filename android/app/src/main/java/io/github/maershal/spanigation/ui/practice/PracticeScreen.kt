@@ -110,6 +110,7 @@ import io.github.maershal.spanigation.domain.content.BuildBlock
 import io.github.maershal.spanigation.domain.content.MAX_ANSWER_LENGTH
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
@@ -178,6 +179,8 @@ fun PracticeScreen(
     onAllTenses: (verbId: String, tense: VerbCategory) -> Unit,
     modifier: Modifier = Modifier,
     guides: GuideLinks = GuideLinks(),
+    /** Opens a verb at a form from the summary, which stays below it. */
+    onOpenForm: (FormSlot) -> Unit = {},
     @StringRes backLabel: Int = R.string.practice_back,
     /** Runs its argument once the user has allowed the microphone, or else reports the refusal. */
     withMicrophone: (onRefused: () -> Unit, onAllowed: () -> Unit) -> Unit = { _, onAllowed -> onAllowed() },
@@ -218,7 +221,7 @@ fun PracticeScreen(
                     )
                     is PracticeStep.Book -> BookContent(step, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
                     is PracticeStep.Finished -> {
-                        SummaryCard(step, actions)
+                        SummaryCard(step, actions, onOpenForm)
                         if (state.failed) FailureNotice(actions::retry)
                     }
                 }
