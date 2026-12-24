@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.WindowInsets
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
@@ -25,6 +27,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.then
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
@@ -37,14 +40,18 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.MemorySettings
+import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
+import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionQuestion
+import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.HintPermission
 import io.github.maershal.spanigation.domain.library.StarterDeckState
@@ -102,6 +109,11 @@ class QuizFlowTest {
     private var owner by mutableStateOf<Owner?>(null)
     private var isPlaying by mutableStateOf(false)
     private var imports = 0
+    private var grammar = GrammarRepository { emptyList() }
+    private val realGuides = AssetGrammarRepository(
+        list = { db.context.assets.list(AssetGrammarRepository.FOLDER).orEmpty().toList() },
+        open = { db.appAsset("${AssetGrammarRepository.FOLDER}/$it") },
+    )
 
     /** An ordinary phone without system bars, instead of the device. */
     private var size: DpSize? = null
@@ -323,6 +335,112 @@ class QuizFlowTest {
         compose.onNodeWithText("Rozpocznij quiz", substring = true).assertDoesNotExist()
     }
 
+    @Test
+    fun serAndEstarAreAChoiceInEveryQuiz() {
+        startContrast("Ser vs estar")
+        assertHint(shown = "ser / estar · ellos / ellas / ustedes", hidden = "ser · ")
+        type("están")
+        tap("Sprawdź")
+        waitFor("Do powtórki")
+        waitFor("ser · ellos / ellas / ustedes")
+        tap("Podsumowanie")
+        tap("Powtórz błędy · 1 zdanie")
+        waitFor("Zdanie 1 z 1")
+        waitFor("Powtórka trudnych zdań")
+        assertHint(shown = "ser / estar · ellos / ellas / ustedes", hidden = "ser · ")
+    }
+
+    @Test
+    fun contrastOfTensesHidesTheRightOneWithoutPermission() {
+        startContrast("Indefinido vs imperfecto")
+        assertHint(shown = "Indefinido / Imperfecto", hidden = "Pretérito")
+        type("veía")
+        tap("Sprawdź")
+        waitFor("Indicativo · Pretérito indefinido")
+        assertFalse("Indefinido / Imperfecto" in allTexts())
+        // The tense is always hidden here, so only the person can be decided on.
+        tap("Podpowiedzi w tym zdaniu")
+        waitFor("Można ukryć osobę")
+        compose.onNodeWithText("Można ukryć czas").assertDoesNotExist()
+    }
+
+    @Test
+    fun contrastOfMoodsAnsweredInMindShowsTheTenseOnlyOnceRevealed() {
+        startContrast("Subjuntivo vs indicativo", prepare = { tap("W myślach") })
+        waitFor("Stuknij, aby pokazać odpowiedź")
+        assertHint(shown = "Indicativo / Subjuntivo", hidden = "resente")
+        tap("Stuknij, aby pokazać odpowiedź")
+        waitFor("No creo que la farmacia esté abierta.")
+        waitFor("Presente de subjuntivo")
+        assertFalse("Indicativo / Subjuntivo" in allTexts())
+    }
+
+    @Test
+    fun otherSentencesOfGuidesKeepTheirHints() {
+        startContrast("Por vs para")
+        waitFor("Indicativo · Presente")
+        waitFor("pasar · yo")
+    }
+
+    @Test
+    fun brokenGuidesDoNotStopTheQuiz() {
+        startContrast("Ser vs estar", guides = { error("Broken guides") })
+        waitFor("ser · ellos / ellas / ustedes")
+        waitFor("Indicativo · Presente")
+    }
+
+    @Test
+    fun choiceOfTensesFitsWithLargeTextInTheLightTheme() = choiceFits("grammar-quiz-01.17", "Indefinido / Imperfecto", isDark = false)
+
+    @Test
+    fun choiceOfTensesFitsWithLargeTextInTheDarkTheme() = choiceFits("grammar-quiz-01.17", "Indefinido / Imperfecto", isDark = true)
+
+    @Test
+    fun choiceOfMoodsFitsWithLargeTextInTheLightTheme() = choiceFits("grammar-quiz-01.14", "Indicativo / Subjuntivo", isDark = false)
+
+    @Test
+    fun choiceOfMoodsFitsWithLargeTextInTheDarkTheme() = choiceFits("grammar-quiz-01.14", "Indicativo / Subjuntivo", isDark = true)
+
+    /** 320 dp with text at 200%. */
+    private fun choiceFits(exerciseId: String, label: String, isDark: Boolean) {
+        grammar = realGuides
+        runBlocking {
+            db.import(CONTRAST_PACK)
+            sessions.start(SessionRequest(ItemKind.EXERCISE, SessionFilter(exerciseIds = setOf(exerciseId))))
+        }
+        isPlaying = true
+        val device = DeviceConfigurationOverride.ForcedSize(DpSize(320.dp, 640.dp)) then DeviceConfigurationOverride.FontScale(2f)
+        show(isDark, device)
+        waitFor(label)
+        val badge = compose.onNodeWithText(label).performScrollTo().assertIsDisplayed().fetchSemanticsNode()
+        val layouts = mutableListOf<TextLayoutResult>()
+        badge.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        val text = layouts.single()
+        assertFalse("Cut off", text.hasVisualOverflow)
+        // A line may end only after a space, never inside a word.
+        for (line in 0 until text.lineCount - 1) assertEquals(' ', label[text.getLineEnd(line) - 1])
+    }
+
+    /** Before the answer. No text for the eye or for a screen reader may give away the [hidden] hint. */
+    private fun assertHint(shown: String, hidden: String) {
+        waitFor(shown)
+        assertFalse(allTexts().any { hidden in it })
+    }
+
+    /** One sentence of a topic, chosen on the first screen of quizzes, so nothing in the round says where it comes from. */
+    private fun startContrast(topic: String, guides: GrammarRepository = realGuides, prepare: () -> Unit = {}) {
+        grammar = guides
+        runBlocking { db.import(CONTRAST_PACK) }
+        show()
+        tap(topic)
+        waitFor("Dostępne zdania: 1")
+        prepare()
+        tap("Rozpocznij quiz · 1 zdanie")
+        waitFor("Zdanie 1 z 1")
+        val filter = checkNotNull(runBlocking { sessions.resume(ItemKind.EXERCISE) }).filter
+        assertTrue(filter.verbChoice.isEmpty() && !filter.hideCategory && filter.exerciseIds.isEmpty())
+    }
+
     private fun import(sample: String) = runBlocking<Unit> { db.import(TestDatabase.sample(sample)) }
 
     /** A quiz of one sentence, *Ayer ___ a Toledo.*, which has two forms. */
@@ -338,22 +456,24 @@ class QuizFlowTest {
         waitFor("Zdanie 1 z 1")
     }
 
-    private fun show() {
+    private fun show(isDark: Boolean = false, device: DeviceConfigurationOverride? = null) {
         owner = Owner()
         compose.setContent {
             val current = owner ?: return@setContent
             CompositionLocalProvider(LocalViewModelStoreOwner provides current) {
                 // The keyboard of the device opens after a random delay and moves buttons away from taps.
                 InterceptPlatformTextInput(interceptor = { _, _ -> awaitCancellation() }) {
-                    val screen = @Composable { SpanigationTheme(darkTheme = false) { if (isPlaying) Play() else Home() } }
-                    val forced = size
-                    if (forced == null) {
+                    val screen = @Composable { SpanigationTheme(isDark) { if (isPlaying) Play() else Home() } }
+                    val phone = size
+                    if (device != null) {
+                        DeviceConfigurationOverride(device, screen)
+                    } else if (phone == null) {
                         screen()
                     } else {
                         val height = with(LocalDensity.current) { keyboard.roundToPx() }
                         val insets = WindowInsetsCompat.Builder().setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, height)).build()
                         val configuration = DeviceConfigurationOverride.WindowInsets(insets) then
-                            DeviceConfigurationOverride.ForcedSize(forced) then DeviceConfigurationOverride.FontScale(1f)
+                            DeviceConfigurationOverride.ForcedSize(phone) then DeviceConfigurationOverride.FontScale(1f)
                         DeviceConfigurationOverride(configuration) { screen() }
                     }
                 }
@@ -388,7 +508,7 @@ class QuizFlowTest {
 
     @Composable
     private fun Play() {
-        val model = viewModel { QuizPlayViewModel(sessions, reviews, db.repository, settings, drafts, speaker) }
+        val model = viewModel { QuizPlayViewModel(sessions, reviews, db.repository, settings, grammar, drafts, speaker) }
         val state by model.state.collectAsStateWithLifecycle()
         QuizPlayScreen(state, model, onBack = { isPlaying = false }, onAllTenses = { _, _ -> })
     }
@@ -430,13 +550,33 @@ class QuizFlowTest {
     /** Every text that an accessibility service could read, from the unmerged tree. */
     private fun allTexts(): List<String> {
         fun collect(node: SemanticsNode): List<String> =
-            node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + node.children.flatMap { collect(it) }
+            node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } +
+                node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() + node.children.flatMap { collect(it) }
         return collect(compose.onNode(isRoot(), useUnmergedTree = true).fetchSemanticsNode())
     }
 
     private companion object {
         const val TIMEOUT = 10_000L
         val LONG_WHY = "To jedna, zakończona podróż w określonym momencie przeszłości. ".repeat(4).trim()
+
+        /** Sentences with the IDs of those in the guides, and nothing else about the guides. */
+        const val CONTRAST_PACK = """{"schemaVersion": 1, "packId": "contrast-test", "titlePl": "Test", "locale": "es-ES", "source": "test",
+            "verbs": [{"id": "ser", "lemma": "ser", "pl": "być"}, {"id": "estar", "lemma": "estar", "pl": "być"},
+              {"id": "ver", "lemma": "ver", "pl": "widzieć"}, {"id": "pasar", "lemma": "pasar", "pl": "przechodzić"}],
+            "forms": [{"id": "ser.pres.3pl", "verbId": "ser", "category": "ind.pres", "person": "3pl", "answers": ["son"]},
+              {"id": "estar.subj.pres.3sg", "verbId": "estar", "category": "subj.pres", "person": "3sg", "answers": ["esté"]},
+              {"id": "ver.pret.1sg", "verbId": "ver", "category": "ind.pret", "person": "1sg", "answers": ["vi"]},
+              {"id": "pasar.pres.1sg", "verbId": "pasar", "category": "ind.pres", "person": "1sg", "answers": ["paso"]}],
+            "exercises": [
+              {"id": "grammar-quiz-01.01", "level": "A2", "topic": "Ser vs estar", "formIds": ["ser.pres.3pl"],
+                "es": "Mis padres ___ de Sevilla.", "pl": "Moi rodzice są z Sewilli.", "whyPl": "Pochodzenie."},
+              {"id": "grammar-quiz-01.06", "level": "B1", "topic": "Por vs para", "formIds": ["pasar.pres.1sg"],
+                "es": "Todas las mañanas ___ por el parque.", "pl": "Codziennie rano przechodzę przez park.", "whyPl": "Trasa."},
+              {"id": "grammar-quiz-01.14", "level": "B1", "topic": "Subjuntivo vs indicativo", "formIds": ["estar.subj.pres.3sg"],
+                "es": "No creo que la farmacia ___ abierta.", "pl": "Nie sądzę, żeby apteka była otwarta.", "whyPl": "Zaprzeczona opinia."},
+              {"id": "grammar-quiz-01.17", "level": "A2", "topic": "Indefinido vs imperfecto", "formIds": ["ver.pret.1sg"],
+                "es": "Ayer ___ a Marta.", "pl": "Wczoraj widziałem Martę.", "whyPl": "Jedno wydarzenie."}],
+            "notes": [], "builds": [], "notApplicable": []}"""
 
         /** From madryt-demo.json: the sentence and its explanation. */
         val HOTEL = mapOf(

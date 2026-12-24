@@ -248,6 +248,11 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Znaleźć osobę biegłą w hiszpańskim z Hiszpanii do oceny próbki zdań, najpóźniej przy progu 100.
 - [ ] Przed progiem 500: gdzie trzymać objaśnienia form. Przy 2000 czasowników wszystkie zajęłyby ok. 70 MiB (szacunek ze średniej z talii).
 
+## Po podpowiedziach w quizach kontrastowych
+- [x] Testy na emulatorze: `QuizFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest` (30 z 30).
+- [ ] Na telefonie: tematy „Ser vs estar”, „Indefinido vs imperfecto” i „Subjuntivo vs indicativo” z zakładki Quizy; czy TalkBack czyta wybór hiszpańskim głosem.
+- [ ] Przy najbliższej zmianie tekstów przewodników: przenieść wybór czasu z `GrammarQuizCues.kt` do bloku quizu w `grammar-v1`.
+
 ## Po przewodnikach i szkicach 14 czasów (P09)
 - [x] Testy na emulatorze: siedem klas dotkniętych tą zmianą przeszło we wspólnym przebiegu z kolejnymi PR (2026-12-24).
 - [x] Fala A (*pluscuamperfecto*, *condicional*, zakazy, *subjuntivo presente*) w aplikacji za zgodą właściciela, po kontroli każdej paczki (decyzja 256).
@@ -321,6 +326,10 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po odpowiadaniu głosem
 - [x] Testy na emulatorze (2026-12-24).
 - [x] Na telefonie właściciela (Pixel 8 Pro): „Mówię” działa, według właściciela „jest okej” (2026-12-24).
+- [x] Po poprawce „Mówię” (decyzja 260): `ReviewRepositoryTest`, `PracticeFlowTest` i `MainActivityTest` na emulatorze (2026-12-25).
+- [ ] `PracticeFlowTest` czasem zgłasza na emulatorze „Activity never becomes requested state [DESTROYED]” (dotąd w dwóch różnych testach). Ustalić przyczynę.
+- [ ] Na telefonie właściciela (Pixel 8 Pro): czy po otwarciu pierwszej rundy „Mówię” widać od razu, bez skoku przycisków.
+- [ ] Na telefonie właściciela: jak często pierwsza propozycja telefonu wymaga powtórzenia odpowiedzi.
 - [ ] Na telefonie: czy rozpoznawanie działa w trybie samolotowym.
 - [ ] Na telefonie: czy usługa rozpoznaje pojedyncze formy, zwłaszcza pary *hablo* i *habló*. Skuteczności nie zmierzono.
 - [ ] Na telefonie: odmowa i cofnięcie zgody na mikrofon, TalkBack w czasie mówienia.

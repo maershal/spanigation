@@ -137,7 +137,7 @@ class RoomReviewRepository(
         // Every option is spelled for the user, so there is no accent to forgive.
         is Answer.Chosen -> compare(question, answer.text, AccentPolicy.STRICT)
         is Answer.Spoken -> {
-            val isHit = SpokenAnswer.isHit(answer.heard, question.frozenAnswers(), otherForms(question))
+            val isHit = SpokenAnswer.isHit(answer.heard, question.frozenAnswers())
             AnswerCheck.Graded(if (isHit) Grade.Hit else Grade.Miss(Mistake.OTHER))
         }
     }

@@ -202,6 +202,7 @@ class PracticeFlowTest {
         var onEnd: ((Heard) -> Unit)? = null
         var downloads = 0
         var releases = 0
+        override fun warmUp() = Unit
         override fun prepare() = Unit
         override fun download() { downloads++ }
         override fun listen(onEnd: (Heard) -> Unit) { this.onEnd = onEnd }

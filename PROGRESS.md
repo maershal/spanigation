@@ -173,6 +173,17 @@ Telefon właściciela (Pixel 8 Pro, Android 17), 2026-12-24: aktualizacja do `19
 
 Niewykonane: tryb samolotowy, pomiar skuteczności (np. *hablo* i *habló*), odmowa zgody na mikrofon, TalkBack. Rozpoznawanie w testach to atrapa.
 
+### Poprawka: pierwsza propozycja i wcześniejsze sprawdzenie
+
+2026-12-24 ([decyzja](DECISIONS.md) 260). O trafieniu decyduje tylko pierwszy tekst z telefonu. Rozpoznawanie jest sprawdzane przy pierwszym wejściu aplikacji na pierwszy plan, bez mikrofonu, a połączenie zamyka się po odpowiedzi. Wyjście z ekranu nie kasuje znanego wyniku. Bez zmian w układzie ćwiczeń, uprawnieniach, bazie i specyfikacji.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne, lint, `assembleDebug`, kompilacja testów na emulator | 350 testów, wszystkie przeszły; lint bez błędów |
+| `ReviewRepositoryTest`, `PracticeFlowTest`, `MainActivityTest` na emulatorze, commit ac12846 | 129 ze 130 od razu, bez pominiętych. `tenMixedCardsGiveExactlyTenAttempts` nie zdążył zamknąć ekranu, a w dwóch powtórkach przeszedł. Ten sam komunikat dał wcześniej inny test tej klasy przy PR 73; przyczyny nie ustalono. W logu bez awarii aplikacji |
+
+Dla właściciela na Pixelu 8 Pro: czy „Mówię” widać od razu na pierwszej karcie i jak często trzeba powtarzać odpowiedź.
+
 ## Przykłady zdań dla 400 czasowników
 
 2026-12-24 ([decyzje](DECISIONS.md) 258 i 259). Pięć paczek `content/przyklady-*.json`: 2338 zdań, po jednym na każdy z sześciu czasów, które czasownik ma. Kod aplikacji i schemat bez zmian.
@@ -239,6 +250,20 @@ Emulator, 2026-12-24, we wspólnym przebiegu na gałęzi PR 63: `GrammarFlowTest
 Niewykonane: próba na telefonie, TalkBack.
 
 Właściciel przyjął treść pięciu przewodników i 25 zdań 2026-12-24, więc „Szkic do sprawdzenia” zniknął. Tego samego dnia zgodził się wbudować zdania razem z 5 formami z niezatwierdzonych paczek P09.
+
+## Podpowiedzi w quizach kontrastowych (2026-12-24)
+
+[Decyzja](DECISIONS.md) 261. Baza zostaje w wersji 7. `docs/01-Wymagania.md`, `content/` i `APPROVED_GUIDES` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Zdania quizów „Ser czy estar?”, „Indefinido czy imperfecto?” i „Który tryb?” pokazują przed odpowiedzią wybór zamiast właściwego bezokolicznika lub czasu, niezależnie od tego, skąd zaczęto quiz. Pozostałe zdania mają podpowiedzi jak dotąd. Gdy przewodników nie da się odczytać, quiz działa ze zwykłymi podpowiedziami.
+
+Wykonane:
+- 350 testów lokalnych, w tym 4 nowe w `GrammarQuizCuesTest`, lint i kompilacja, także testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `QuizFlowTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 30 z 30. Nowe plakietki obejrzano na zrzutach na 320 dp z tekstem 200% w obu motywach: mieszczą się w dwóch wierszach.
+
+Na emulatorze, na `b97a022`: te same trzy klasy, 30 z 30 bez powtórek. Obejrzano tam też pierwszą kartę quizu „Indefinido czy imperfecto?”.
+
+Wymagające właściciela: przejście trzech quizów na telefonie, także z TalkBackiem.
 
 ## Przewodniki i szkice 14 czasów (P09)
 
