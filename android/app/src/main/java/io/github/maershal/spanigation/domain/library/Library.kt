@@ -28,7 +28,9 @@ interface LibraryRepository {
     val changes: Flow<Unit>
 
     /**
-     * Verbs whose infinitive, any answer or any Polish meaning starts with [query], e.g. both *ir* and *ser* for *fui*.
+     * Verbs whose infinitive, any answer or Polish meaning has [query] in it, e.g. both *ir* and *ser* for *fui*. The
+     * best matches come first: a whole word, then the beginning of one, then any part of it. A single letter is looked
+     * for only at the beginning.
      * Case and marks do not matter. A blank query gives the whole list. Equal places in [order] follow the Spanish
      * alphabet, then the ID.
      * Every change of the content gives a new page, also after an import or undoing it.
@@ -66,8 +68,8 @@ interface LibraryRepository {
 
     suspend fun builds(formId: String): List<FormBuild>
 
-    /** [verbId] must be known. Once withdrawn, it gives a page without any forms. */
-    suspend fun bookPage(verbId: String, category: VerbCategory): BookPage
+    /** Null for a verb that the library has never had. Once withdrawn, a verb gives a page without any forms. */
+    suspend fun bookPage(verbId: String, category: VerbCategory): BookPage?
 
     /** Names of forms by form ID, without their answers. Withdrawn ones too, because past grades refer to them. */
     suspend fun formTitles(formIds: Collection<String>): Map<String, FormTitle>

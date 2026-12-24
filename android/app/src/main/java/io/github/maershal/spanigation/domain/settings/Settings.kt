@@ -20,6 +20,7 @@ data class Settings(
     val autoPlayTts: Boolean = false,
     /** One of [ROUND_SIZES]. */
     val roundSize: Int = SessionPlanner.MAX_QUESTIONS,
+    val verbLayout: VerbLayout = VerbLayout.LIST,
 ) {
     companion object {
         val SPEECH_RATES = listOf(0.75f, 1f, 1.25f)
@@ -28,6 +29,9 @@ data class Settings(
 }
 
 enum class ThemeChoice { SYSTEM, LIGHT, DARK }
+
+/** How the library shows its verbs: one below another, or in columns. */
+enum class VerbLayout { LIST, GRID }
 
 /** The names are stored with rounds, grades and settings, so they must never change. */
 enum class AnswerMethod {
@@ -69,6 +73,8 @@ interface SettingsRepository {
     suspend fun setPracticeSet(set: FormFilter)
 
     suspend fun setVerbOrder(order: VerbOrder)
+
+    suspend fun setVerbLayout(layout: VerbLayout)
 
     suspend fun setHideTranslation(isHidden: Boolean)
 

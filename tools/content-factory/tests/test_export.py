@@ -5,16 +5,18 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 
-from factory.export import RELEASES, build_pack, write_pack
-from factory.lexicon import NO_COMMANDS
+from factory.check import problems
+from factory.export import COMMANDS_IN_USE, RELEASES, build_pack, pack_bytes, write_pack
+from factory.lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH
 from factory.ranking import TABLE
 
 ROOT = Path(__file__).resolve().parents[3]
 SCHEMA = ROOT / "docs" / "paczka-v1.schema.json"
+WHOLE_TABLES = [r for r in RELEASES.values() if not (r.only_gaps or r.only_unexplained)]
 BATCH = [r for r in RELEASES.values() if r.folder.name == "content"]
 
 
-@pytest.mark.parametrize("release", RELEASES.values(), ids=lambda r: r.id)
+@pytest.mark.parametrize("release", WHOLE_TABLES, ids=lambda r: r.id)
 def test_pack_matches_schema_v1_and_covers_every_cell(release):
     persons = sum(5 if c.startswith("imp.") else 1 if c.startswith("nf.") else 6 for c in release.categories)
     cells = len(release.verbs) * persons - len(release.no_commands) * 5
@@ -86,3 +88,60 @@ def test_commands_leave_out_only_the_listed_verbs():
     commands = {v["lemma"] for v in build_pack(RELEASES["czasowniki-1-400-rozkazy"])["verbs"]}
     everything = {v["lemma"] for v in build_pack(RELEASES["czasowniki-1-400-futuro"])["verbs"]}
     assert everything - commands == NO_COMMANDS
+
+
+def approved() -> list[dict]:
+    left_out = {"walencja-01", "talia-12"}
+    packs = [json.loads(path.read_text("utf-8")) for path in sorted((ROOT / "content").glob("*.json"))]
+    return [pack for pack in packs if pack["packId"] not in left_out]
+
+
+def test_draft_explanations_fill_every_gap_of_the_approved_library_and_nothing_else():
+    packs = approved()
+    forms = {f["id"]: f for p in packs for f in p["forms"]}
+    explained = {(b["formId"], b["answer"]) for p in packs for b in p.get("builds", [])}
+    missing = {(f["id"], a) for f in forms.values() for a in f["answers"]} - explained
+    draft = build_pack(RELEASES["szkic-brakujace-objasnienia"])
+    assert {(b["formId"], b["answer"]) for b in draft["builds"]} == missing and len(missing) == 88
+    # Repeated records are the same, so importing the draft can only add explanations.
+    assert all(forms[f["id"]] == f for f in draft["forms"])
+    places = {v["id"]: v for p in packs for v in p["verbs"] if "rank" in v}
+    assert all(places[v["id"]] == v for v in draft["verbs"])
+
+
+def test_draft_commands_do_not_overlap_with_any_form():
+    draft = build_pack(RELEASES["szkic-rozkazy-nie-dotyczy"])
+    assert {g["verbId"] for g in draft["notApplicable"]} == (NO_COMMANDS | NO_COMMANDS_FIFTH) - COMMANDS_IN_USE
+    assert len(draft["notApplicable"]) == 58 * 5 and not draft["forms"]
+    taken = {f["verbId"] for p in approved() for f in p["forms"] if f["category"] == "imp.aff"}
+    assert not taken & {g["verbId"] for g in draft["notApplicable"]}
+
+
+@pytest.mark.parametrize("name", ["szkic-brakujace-objasnienia", "szkic-rozkazy-nie-dotyczy"])
+def test_drafts_pass_the_check_alone_and_with_the_library(name):
+    data = pack_bytes(RELEASES[name])
+    assert problems(data) == [] == problems(data, tuple(approved()))
+    assert RELEASES[name].folder.name == "out"
+
+
+def test_a_replacement_covers_the_whole_infinitive():
+    """Only a stem that the infinitive really has may be split off: soy is not s + oy, but estoy is est + oy."""
+    builds = {(b["formId"], b["answer"]): b["blocks"] for b in build_pack(RELEASES["szkic-brakujace-objasnienia"])["builds"]}
+    assert builds["ser.pres.1sg", "soy"] == [{"op": "replace", "from": "ser", "to": "soy"}]
+    assert [b.get("text") for b in builds["estar.pres.1sg", "estoy"]] == ["est", "ar", "oy"]
+    for (form, answer), blocks in builds.items():
+        swaps = [b for b in blocks if b["op"] == "replace"]
+        if answer == "iros":
+            assert swaps == [{"op": "replace", "from": "se", "to": "os"}]
+        elif swaps:
+            assert [b["from"] for b in swaps] == [form.split(".")[0].removesuffix("se")]
+            assert not any(b["op"] == "keep" for b in blocks)
+        else:
+            assert blocks[0]["op"] == "keep"
+    assert sum(any(b["op"] == "replace" for b in blocks) for blocks in builds.values()) == 77
+
+
+def test_only_the_command_says_that_it_sounds_like_the_present():
+    rules = {(b["formId"], b["answer"]): b["rulePl"] for b in build_pack(RELEASES["szkic-brakujace-objasnienia"])["builds"]}
+    assert "Rozkaz" not in rules["ir.pres.1pl", "vamos"] and "presente" in rules["ir.imp.aff.1pl", "vamos"]
+    assert "Częściej mówi się vámonos." in rules["irse.imp.aff.1pl", "vayámonos"]

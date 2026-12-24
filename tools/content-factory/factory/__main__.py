@@ -6,8 +6,9 @@ from .check import problems
 from .compare import compare
 from .drafts import DRAFTS, plan, save, state
 from .engine import conjugate
-from .export import RELEASES, write_pack
+from .export import COMMANDS_IN_USE, NOT_TAUGHT, RELEASES, TOOL, build_pack, unexplained, write_pack
 from .lexicon import VERBS
+from .whole import report
 
 
 def main() -> None:
@@ -29,6 +30,7 @@ def main() -> None:
     order.add_argument("--sentences", type=int, default=0, help="sentences for each verb")
     draft = commands.add_parser("draft", help="save one checked, unapproved draft")
     draft.add_argument("pack", choices=RELEASES)
+    commands.add_parser("gaps", help="write both draft packs about gaps and their report to out/")
     commands.add_parser("status", help="list saved drafts")
     args = parser.parse_args()
     if args.command == "show":
@@ -55,6 +57,14 @@ def main() -> None:
     elif args.command == "draft":
         folder = save(RELEASES[args.pack])
         print(folder, state(folder), sep="\n")
+    elif args.command == "gaps":
+        silent, missing = RELEASES["szkic-rozkazy-nie-dotyczy"], RELEASES["szkic-brakujace-objasnienia"]
+        for release in (silent, missing):
+            path, counts = write_pack(release)
+            print(path, counts)
+        path = TOOL / "out" / "missing_builds_report.md"
+        path.write_text(report(unexplained(missing), build_pack(silent)["notApplicable"], NOT_TAUGHT, COMMANDS_IN_USE), "utf-8", newline="\n")
+        print(path)
     elif args.command == "status":
         for folder in sorted(DRAFTS.glob("[!.]*")):
             print(folder.name, state(folder), sep="\t")

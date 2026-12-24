@@ -1156,7 +1156,7 @@ class PracticeFlowTest {
         assertOnlyTargetIsMarked()
 
         tapRow("conseguí")
-        waitUntilGone("Posłuchaj: conseguí, yo")
+        waitForRow("conseguí", isOpen = false)
         assertRows("conseguí" to false, "consiguieron" to true)
         assertOnlyTargetIsMarked()
         restart()
@@ -1167,13 +1167,14 @@ class PracticeFlowTest {
         tapRow("consiguieron")
         waitUntilGone(rule)
         compose.onNodeWithText("Budowa formy").assertExists()
-        tap("← Wróć do karty")
+        compose.onNodeWithText("←", substring = true).assertDoesNotExist()
+        compose.onNodeWithContentDescription("Wróć do karty").performScrollTo().performClick()
         waitFor(HELPED)
         waitFor(REVEAL)
         compose.onNodeWithText("Książka").assertIsFocused()
 
         tap("Książka")
-        waitFor("Posłuchaj: conseguí, yo")
+        waitForRow("conseguí", isOpen = true)
         assertRows("conseguí" to true, "consiguieron" to false)
     }
 
@@ -1185,9 +1186,9 @@ class PracticeFlowTest {
         tap("Książka")
         waitFor("Budowa formy")
         tapRow("consiguieron")
-        compose.waitUntilAtLeastOneExists(hasText("Posłuchaj: consiguieron", substring = true), TIMEOUT)
+        waitForRow("consiguieron", isOpen = true)
         tapRow("conseguí")
-        waitUntilGone("Posłuchaj: conseguí, yo")
+        waitForRow("conseguí", isOpen = false)
         assertRows("conseguí" to false, "consiguieron" to true)
         assertEquals(listOf(VerbCategory.PRETERITE), counting.pages)
         assertEquals(setOf("conseguir.pret.3pl"), question().openBookForms)
@@ -1233,9 +1234,9 @@ class PracticeFlowTest {
     fun bookWithEveryPersonFoldedStaysOpen() {
         openRound()
         tap("Książka")
-        waitFor("Posłuchaj: conseguí, yo")
+        waitForRow("conseguí", isOpen = true)
         tapRow("conseguí")
-        waitUntilGone("Posłuchaj: conseguí, yo")
+        waitForRow("conseguí", isOpen = false)
         assertRows("conseguí" to false, "consiguió" to false)
 
         restart()
@@ -1245,7 +1246,7 @@ class PracticeFlowTest {
         tap("Wróć do karty")
         waitFor(HELPED)
         tap("Książka")
-        waitFor("Posłuchaj: conseguí, yo")
+        waitForRow("conseguí", isOpen = true)
     }
 
     @Test
@@ -1256,7 +1257,7 @@ class PracticeFlowTest {
         tap("Książka")
         tapRow("consiguieron")
         // Until this is stored, the screen takes no other command.
-        waitFor("Posłuchaj: consiguieron, ellos / ellas / ustedes")
+        waitForRow("consiguieron", isOpen = true)
         Espresso.pressBack()
         waitFor("Umiem")
         compose.onNodeWithText(HELPED).assertDoesNotExist()
@@ -1376,13 +1377,15 @@ class PracticeFlowTest {
         tap("Książka")
         waitFor("Budowa formy")
         assertNull("The book is silent", speaker.reading)
-        compose.runOnUiThread { model.listen("conseguisteis") }
-        assertNull("That row is still folded", speaker.reading)
+        compose.runOnUiThread { model.listen("conseguiste, conseguisteis") }
+        assertNull("Only what a button offers", speaker.reading)
         tapRow("conseguisteis")
+        // The folded row has a button of the same name.
+        waitForRow("conseguisteis", isOpen = true)
         tap("Posłuchaj: conseguisteis, vosotros/as")
         assertEquals(listOf("conseguir", "consiguió", "conseguisteis"), speaker.heard)
         tapRow("conseguimos")
-        waitFor("Posłuchaj: conseguimos, nosotros/as")
+        waitForRow("conseguimos", isOpen = true)
         assertNull("Another person is silent", speaker.reading)
         assertEquals(1, attempts())
         assertEquals(stored, db.long("SELECT dueDay FROM review_states"))
@@ -1420,11 +1423,11 @@ class PracticeFlowTest {
     fun listeningButtonsInTheBookHaveDifferentNames() {
         openRound()
         tap("Książka")
-        waitFor("Posłuchaj: conseguí, yo")
+        waitForRow("conseguí", isOpen = true)
         tapRow("consiguió")
-        waitFor("Posłuchaj: consiguió, él / ella / usted")
+        waitForRow("consiguió", isOpen = true)
         val names = allTexts().filter { it.startsWith("Posłuchaj") }
-        assertEquals("The infinitive, two open forms and four examples", 7, names.size)
+        assertEquals("The infinitive, six forms and four examples", 11, names.size)
         assertEquals(names.size, names.toSet().size)
         tap("Posłuchaj: consiguió, él / ella / usted")
         tap("Posłuchaj: Ayer comí pizza.")
@@ -1655,7 +1658,7 @@ class PracticeFlowTest {
         tap("Książka")
         tapRow("consiguió")
         val name = "Posłuchaj: consiguió, él / ella / usted"
-        waitFor(name)
+        waitForRow("consiguió", isOpen = true)
         compose.onNodeWithText("· e → i", useUnmergedTree = true).performScrollTo()
         compose.waitForIdle()
         val button = compose.onNodeWithText(name).assertIsDisplayed()
@@ -1703,14 +1706,14 @@ class PracticeFlowTest {
         }
         tap("Książka")
         tapRow("consiguieron")
-        waitFor("Posłuchaj: consiguieron, ellos / ellas / ustedes")
+        waitForRow("consiguieron", isOpen = true)
         assertRows("conseguí" to true, "consiguieron" to true)
         for (text in listOf("conseguir", "conseguí, yo", "consiguieron, ellos / ellas / ustedes", "Viví tres años en Madrid.")) {
             compose.onNodeWithText("Posłuchaj: $text").performScrollTo().assertIsDisplayed()
                 .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
         }
-        for (text in listOf("← Wróć do karty", "Wróć do karty")) {
-            compose.onNodeWithText(text).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        for (back in listOf(hasContentDescription("Wróć do karty"), hasText("Wróć do karty"))) {
+            compose.onNode(back).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         }
     }
 
@@ -2484,6 +2487,10 @@ class PracticeFlowTest {
             compose.onNode(rowOf(answer)).assert(hasStateDescription(if (isOpen) "rozwinięta" else "zwinięta"))
         }
     }
+
+    private fun waitForRow(answer: String, isOpen: Boolean) = compose.waitUntilExactlyOneExists(
+        rowOf(answer) and hasStateDescription(if (isOpen) "rozwinięta" else "zwinięta"), TIMEOUT,
+    )
 
     private fun tapRow(answer: String) {
         compose.waitUntilExactlyOneExists(rowOf(answer), TIMEOUT)

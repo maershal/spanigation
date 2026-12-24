@@ -58,8 +58,9 @@ data class FormChange(val kind: ChangeKind, val parts: List<BuildBlock>, val cha
         private val STEM_ADDITIONS = setOf("g", "ig", "y", "e")
 
         fun of(slot: FormSlot, build: FormBuild): FormChange {
-            val parts = build.blocks.flatMap(::narrowed)
             val hasEnclitic = slot.category == VerbCategory.COMMAND && build.input.endsWith("se")
+            // *Soy* is not *s* and *oy*: letters shared by chance say nothing about a form that is another word.
+            val parts = if (isAnotherWord(slot, build, hasEnclitic)) build.blocks else build.blocks.flatMap(::narrowed)
             // Everything added after the last letter that comes from the infinitive.
             val endingStart = parts.indexOfLast { it !is BuildBlock.Add } + 1
             val changes = buildMap {
@@ -86,6 +87,15 @@ data class FormChange(val kind: ChangeKind, val parts: List<BuildBlock>, val cha
             val ending = endingKind(slot, build.input, parts.take(endingStart), parts.drop(endingStart), hasEnclitic)
             val endingParts = if (ending == ChangeKind.REGULAR) emptySet() else (endingStart..<parts.size).toSet()
             return FormChange((changes.values + ending).max(), parts, changes.keys + endingParts)
+        }
+
+        /** The whole infinitive is replaced and at most a pronoun is added: *ser → soy*, *me + ir → voy − se*. */
+        private fun isAnotherWord(slot: FormSlot, build: FormBuild, hasEnclitic: Boolean): Boolean {
+            // Participles keep showing what they share with the infinitive: *h · acer → echo*.
+            if (slot.category.usesHaber || slot.category == VerbCategory.PARTICIPLE) return false
+            val enclitic = if (hasEnclitic) enclitic(slot.person) else null
+            val rest = build.blocks.filterNot { it is BuildBlock.Remove || it.isSeparateWord || (it is BuildBlock.Add && it.text == enclitic) }
+            return (rest.singleOrNull() as? BuildBlock.Replace)?.from == build.input.removeSuffix("se")
         }
 
         /** Nothing is cut when one side would be left empty: *e → ie* says more than an added *i*. */

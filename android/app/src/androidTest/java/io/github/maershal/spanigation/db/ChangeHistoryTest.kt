@@ -372,7 +372,7 @@ class ChangeHistoryTest {
         assertEquals("zzzz" to first.answers, current.draft.text to current.answers)
         assertEquals(setOf(first.item.id), current.openBookForms)
         val title = db.repository.formTitles(listOf(first.item.id)).getValue(first.item.id)
-        val page = db.repository.bookPage(title.verb.id, title.slot.category)
+        val page = checkNotNull(db.repository.bookPage(title.verb.id, title.slot.category))
         assertTrue(page.rows.size == 6 && page.rows.all { it is BookRow.NoData })
         assertTrue(sessions.closeBook(first.key))
         assertTrue(sessions.advance(first.key))

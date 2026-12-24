@@ -27,6 +27,7 @@ Uruchamiaj je w katalogu `tools/content-factory`.
 | Porównanie z zapisanym Wikisłownikiem | `.venv\Scripts\python -X utf8 -m factory compare ..\..\private-data\wiktionary` |
 | Plan kolejnej partii, bez zapisu | `.venv\Scripts\python -X utf8 -m factory plan --verbs 50 --sentences 10` |
 | Szkic jednej paczki w `out/drafts/` | `.venv\Scripts\python -X utf8 -m factory draft czasowniki-26-35-presente` |
+| Szkice: brakujące objaśnienia i rozkazy, których nie uczymy, z raportem w `out/missing_builds_report.md` | `.venv\Scripts\python -X utf8 -m factory gaps` |
 | Stan szkiców | `.venv\Scripts\python -X utf8 -m factory status` |
 | Pełny zestaw testowy w `out/` (20 kategorii) | `.venv\Scripts\python -X utf8 -m factory export zestaw-wzorcowy-25` |
 | Testy | `.venv\Scripts\python -m pytest -q` |
@@ -37,6 +38,7 @@ Odmiana, eksport, porównanie i plan potrzebują tylko biblioteki standardowej P
 
 - [lexicon.py](factory/lexicon.py): ręcznie wpisane cechy czasowników. `CORE` to zestaw 25, `SECOND` druga partia, `THIRD` reszta pierwszej setki, `FOURTH` czasowniki 106–400, `FIFTH` czasowniki 401–430. `NO_COMMANDS` i `NO_COMMANDS_FIFTH` to czasowniki bez kart z rozkazem. `PROBES` tylko sprawdza reguły i nie trafia do paczek.
 - [engine.py](factory/engine.py): reguły odmiany, bloki i objaśnienia.
+- [whole.py](factory/whole.py): szkice objaśnień dla form, które silnik zostawia bez bloków (*soy*, *voy*), i raport o nich.
 - [spelling.py](factory/spelling.py): sylaby i akcent po dołączeniu zaimka.
 - [notes.py](factory/notes.py): wspólne notki „O czasie”.
 - [export.py](factory/export.py): zapis paczki v1, zawsze identyczny co do bajtu.

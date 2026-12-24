@@ -41,14 +41,24 @@ interface LibraryDao {
     )
     fun summary(): Flow<SummaryRow>
 
-    // The range works like a prefix match, but unlike LIKE it uses the index and needs no escaping.
-    /** Every active verb. An empty [from] matches no form, so that the whole list does not read all answers. */
+    // The range works like a prefix match, but unlike LIKE it uses the index and needs no escaping. Neither does INSTR.
+    /**
+     * Every active verb. An empty [from] matches no form, so that the whole list does not read all answers.
+     * Only [looksInside] reads all their keys, once: the CASE keeps the subquery from running without it.
+     */
     @Query(
         """
         SELECT v.id, v.lemma, v.searchKey, v.pl, v.rank, (:from <> '' AND v.id IN (
             SELECT f.verbId FROM answers a JOIN forms f ON f.id = a.formId
             WHERE f.active AND a.searchKey BETWEEN :from AND :to
         )) AS hasMatchingForm,
+            (:from <> '' AND v.id IN (
+                SELECT f.verbId FROM answers a JOIN forms f ON f.id = a.formId WHERE f.active AND a.searchKey = :from
+            )) AS hasExactForm,
+            CASE WHEN :looksInside THEN v.id IN (
+                SELECT f.verbId FROM answers a JOIN forms f ON f.id = a.formId
+                WHERE f.active AND INSTR(a.searchKey, :from) > 0
+            ) ELSE 0 END AS hasFormWithin,
             v.id NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'VERB') AS isOn,
             COALESCE(c.formsOn, 0) AS formsOn, COALESCE(c.forms, 0) AS forms,
             v.id IN (SELECT verbId FROM favorites) AS isFavorite
@@ -60,17 +70,23 @@ interface LibraryDao {
         WHERE v.active
         """,
     )
-    suspend fun searchEntries(from: String, to: String): List<VerbSearchEntry>
+    suspend fun searchEntries(from: String, to: String, looksInside: Boolean): List<VerbSearchEntry>
 
     @Query(
         """
-        SELECT f.verbId, f.category, f.person, a.text AS answer
-        FROM answers a JOIN forms f ON f.id = a.formId
-        WHERE f.active AND f.verbId IN (:verbIds) AND a.searchKey BETWEEN :from AND :to
+        SELECT f.verbId, f.category, f.person, a.text AS answer, a.searchKey BETWEEN :from AND :to AS isStart
+        FROM forms f JOIN answers a ON a.formId = f.id
+        WHERE f.active AND f.verbId IN (:verbIds)
+            AND (a.searchKey BETWEEN :from AND :to OR (:looksInside AND INSTR(a.searchKey, :from) > 0))
         ORDER BY f.id, a.position
         """,
     )
-    suspend fun matchingAnswers(verbIds: Collection<String>, from: String, to: String): List<AnswerMatchRow>
+    suspend fun matchingAnswers(
+        verbIds: Collection<String>,
+        from: String,
+        to: String,
+        looksInside: Boolean,
+    ): List<AnswerMatchRow>
 
     @Query("SELECT * FROM verbs WHERE active AND id IN (:ids)")
     suspend fun verbsById(ids: Collection<String>): List<VerbEntity>
@@ -329,6 +345,8 @@ data class AnswerMatchRow(
     val category: String,
     val person: String,
     val answer: String,
+    /** The answer begins with the query. */
+    val isStart: Boolean,
 )
 
 data class ExampleRow(

@@ -151,8 +151,8 @@ class LibraryRepositoryTest {
         }
         assertEquals(listOf("salir.pret.3sg: salió"), foundForms("salio"))
         assertEquals("A meaning matches no form", emptyList<String>(), foundForms("wychodzić"))
-        assertEquals("The second meaning", listOf("vivir"), found("żyć"))
-        assertEquals(listOf("vivir"), found("zyc"))
+        assertEquals("The second meaning, then the middle of uczyć się", listOf("vivir", "aprender"), found("żyć"))
+        assertEquals(listOf("vivir", "aprender"), found("zyc"))
     }
 
     @Test
@@ -164,6 +164,27 @@ class LibraryRepositoryTest {
         assertEquals(listOf("ser.subj.impf.1sg: fuese"), foundForms("fues"))
         assertEquals(listOf("levantarse.pres.2pl: os levantáis"), foundForms("os levantais"))
         assertEquals("Polish ł", listOf("oir"), found("slysz"))
+    }
+
+    @Test
+    fun wholeFormsComeFirstAndTheMiddleOfAFormLast() = runBlocking {
+        db.import(
+            pack(
+                verbs = """{"id": "comer", "lemma": "comer", "pl": "jeść"}, {"id": "abrir", "lemma": "abrir", "pl": "x"},
+                    {"id": "zz", "lemma": "zz", "pl": "x"}, {"id": "ama", "lemma": "ama", "pl": "x"}""",
+                forms = """
+                    {"id": "comer.pres.1sg", "verbId": "comer", "category": "ind.pres", "person": "1sg", "answers": ["como"]},
+                    {"id": "comer.pres.3sg", "verbId": "comer", "category": "ind.pres", "person": "3sg", "answers": ["come"]},
+                    {"id": "abrir.pres.1sg", "verbId": "abrir", "category": "ind.pres", "person": "1sg", "answers": ["xcomo"]},
+                    {"id": "zz.pres.1sg", "verbId": "zz", "category": "ind.pres", "person": "1sg", "answers": ["como"]},
+                    {"id": "ama.pres.1sg", "verbId": "ama", "category": "ind.pres", "person": "1sg", "answers": ["comox"]}""",
+            ),
+        )
+        assertEquals(listOf("comer", "zz", "ama", "abrir"), found("como"))
+        assertEquals(listOf("abrir.pres.1sg: xcomo"), foundForms("xcom"))
+        assertEquals("Forms that begin with it are enough", listOf("comer.pres.1sg: como"), search("como").matches.first().forms.map { "${it.slot.formId}: ${it.answers.single()}" })
+        assertEquals("Signs of LIKE are ordinary", emptyList<String>(), found("%o") + found("c_mo") + found("%%"))
+        assertEquals("One letter is not looked for inside", emptyList<String>(), found("m"))
     }
 
     @Test
@@ -576,7 +597,7 @@ class LibraryRepositoryTest {
         db.execute("UPDATE forms SET active = 0 WHERE id = 'ser.pret.1sg'")
 
         assertNull(db.repository.verbEntry("ir"))
-        assertEquals("Neither the infinitive nor the meaning", emptyList<String>(), found("ir") + found("iść"))
+        assertEquals("Neither the infinitive nor the meaning", listOf("oir"), found("ir") + found("iść"))
         assertEquals("Only the form is withdrawn", listOf("ser"), found("być"))
         assertEquals(emptyList<String>(), found("fui"))
         assertEquals(
@@ -594,7 +615,7 @@ class LibraryRepositoryTest {
     fun bookPagesComeFromStoredContent() = runBlocking {
         db.loadStarterDeck()
         db.reopen()
-        val pages = found().map { db.repository.bookPage(it, VerbCategory.PRETERITE) }
+        val pages = found().map { checkNotNull(db.repository.bookPage(it, VerbCategory.PRETERITE)) }
         val builds = pages.flatMap { page ->
             page.rows.flatMap { (it as BookRow.Form).answers }.map { answer ->
                 val build = checkNotNull(answer.build)
@@ -606,8 +627,9 @@ class LibraryRepositoryTest {
         assertTrue(pages.all { it.note?.examples?.size == 4 })
 
         db.execute("UPDATE verbs SET active = 0 WHERE id = 'hacer'")
-        val withdrawn = db.repository.bookPage("hacer", VerbCategory.PRETERITE)
+        val withdrawn = checkNotNull(db.repository.bookPage("hacer", VerbCategory.PRETERITE))
         assertTrue(withdrawn.rows.size == 6 && withdrawn.rows.all { it is BookRow.NoData })
+        assertNull("A verb that was never there", db.repository.bookPage("nikt", VerbCategory.PRETERITE))
     }
 
     @Test
@@ -615,7 +637,7 @@ class LibraryRepositoryTest {
         db.import(TestDatabase.sample("czasowniki-25-presente.json"))
         db.import(TestDatabase.sample("czasowniki-36-105-presente.json"))
         suspend fun yo(verbId: String): ExplainedAnswer {
-            val page = db.repository.bookPage(verbId, VerbCategory.PRESENT)
+            val page = checkNotNull(db.repository.bookPage(verbId, VerbCategory.PRESENT))
             return (page.rows.first() as BookRow.Form).answers.single()
         }
         val tengo = yo("tener")

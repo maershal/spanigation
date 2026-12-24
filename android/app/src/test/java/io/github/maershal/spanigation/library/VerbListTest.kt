@@ -32,6 +32,7 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Test
 
@@ -124,6 +125,14 @@ class VerbListTest {
         assertSame("Exactly one page", request, request.withNextPage(VerbResults.Ready("s", 50, verbs(50))))
     }
 
+    @Test
+    fun jumpLoadsTheVerbAndWhatFollowsIt() {
+        assertEquals(100, VerbRequest().reaching(0).limit)
+        assertEquals(100, VerbRequest().reaching(49).limit)
+        assertEquals(450, VerbRequest().reaching(399).limit)
+        assertEquals("Nothing is unloaded", 450, VerbRequest().reaching(399).reaching(3).limit)
+    }
+
     private fun form(person: Person, vararg answers: String, category: VerbCategory = VerbCategory.PRETERITE) =
         MatchedForm(FormSlot("x", category, person), answers.toList())
 
@@ -133,8 +142,8 @@ class VerbListTest {
     fun wholeFormHidesLongerOnes() {
         val fui = form(Person.FIRST_SINGULAR, "fui")
         val ir = match("ir", fui, form(Person.SECOND_SINGULAR, "fuiste"), form(Person.FIRST_PLURAL, "fuimos"))
-        assertEquals(FoundForms(listOf(fui), 2), foundForms(ir, " FUI "))
-        assertEquals("Only a beginning", FoundForms(listOf(fui), 2), foundForms(ir, "fu"))
+        assertEquals(FoundForms(listOf(fui), 2, VerbCategory.PRETERITE), foundForms(ir, " FUI "))
+        assertEquals("Only a beginning", FoundForms(listOf(fui), 2, VerbCategory.PRETERITE), foundForms(ir, "fu"))
     }
 
     @Test
@@ -149,8 +158,36 @@ class VerbListTest {
         val sali = form(Person.FIRST_SINGULAR, "salí")
         val salir = match("salir", sali, form(Person.THIRD_SINGULAR, "salió"))
         assertEquals(FoundForms(emptyList(), 0), foundForms(salir, "sal"))
-        assertEquals("A whole form is shown anyway", FoundForms(listOf(sali), 1), foundForms(salir, "sali"))
+        assertEquals("A whole form is shown anyway", FoundForms(listOf(sali), 1, VerbCategory.PRETERITE), foundForms(salir, "sali"))
         assertEquals(FoundForms(emptyList(), 0), foundForms(match("salir"), "wychodzić"))
+    }
+
+    @Test
+    fun middleOfAFormIsShownOnlyWhenNothingElseExplainsTheResult() {
+        val puedo = form(Person.FIRST_SINGULAR, "puedo", category = VerbCategory.PRESENT)
+        assertEquals(FoundForms(listOf(puedo), 0, VerbCategory.PRESENT), foundForms(match("poder", puedo), "ued"))
+        val como = form(Person.FIRST_SINGULAR, "como", category = VerbCategory.PRESENT)
+        assertEquals(FoundForms(emptyList(), 0), foundForms(match("comer", como), "om"))
+    }
+
+    @Test
+    fun formOpensOnlyWhenThereIsNoDoubtWhichOne() {
+        val now = form(Person.FIRST_SINGULAR, "hablo", category = VerbCategory.PRESENT)
+        val then = form(Person.THIRD_SINGULAR, "habló")
+        with(foundForms(match("hablar", now), "hablo")) {
+            assertEquals(VerbCategory.PRESENT, tense)
+            assertEquals(now, form)
+        }
+        with(foundForms(match("hablar", now, then), "hablo")) {
+            assertNull("Two tenses", tense)
+            assertNull(form)
+        }
+        val first = form(Person.FIRST_SINGULAR, "hable", category = VerbCategory.SUBJUNCTIVE_PRESENT)
+        val third = form(Person.THIRD_SINGULAR, "hable", category = VerbCategory.SUBJUNCTIVE_PRESENT)
+        with(foundForms(match("hablar", first, third), "hable")) {
+            assertEquals(VerbCategory.SUBJUNCTIVE_PRESENT, tense)
+            assertNull("Two persons", form)
+        }
     }
 
     @Test

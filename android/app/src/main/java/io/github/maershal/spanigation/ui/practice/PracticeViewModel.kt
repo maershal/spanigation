@@ -424,7 +424,8 @@ class PracticeViewModel(
     private suspend fun readBook(verbId: String, tense: VerbCategory): LoadedBook {
         loadedBook?.takeIf { it.verbId == verbId && it.page.category == tense }?.let { return it }
         val version = libraryVersion
-        val page = library.bookPage(verbId, tense)
+        // The verb of a question stays in the library, at least as withdrawn.
+        val page = checkNotNull(library.bookPage(verbId, tense))
         val tenses = library.verbEntry(verbId)?.tensesWithForms.orEmpty()
         return LoadedBook(verbId, page, hasOtherTenses = tenses.size > 1).also {
             // Something may have changed while it was being read.

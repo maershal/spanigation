@@ -93,7 +93,7 @@ class VerbTensesTest {
             place = VerbPlace(TenseTab.INDICATIVE, tenses, setOf("salir.pret.1sg", "salir.nf.ger.none", "salir.pres.1pl")),
             content = VerbContent.Ready(entry, tenses.associate(::page), mapOf(VerbCategory.PRETERITE to note)),
         )
-        assertEquals(setOf("salir", "salí"), state.audible)
+        assertEquals("Folded forms have a button too, forms of folded tenses do not", setOf("salir", "salí", "salimos"), state.audible)
         assertEquals(setOf("salir", "saliendo"), state.copy(place = state.place.copy(tab = TenseTab.OTHER)).audible)
         assertEquals(setOf("Ayer salí."), state.copy(place = state.place.copy(note = VerbCategory.PRETERITE)).audible)
         assertNull("No note, so the table stays", state.copy(place = state.place.copy(note = VerbCategory.GERUND)).openNote)

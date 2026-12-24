@@ -118,7 +118,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] 09b: lista i pasek w obu motywach, na 320 dp z tekstem 200%, z klawiaturą i z TalkBackiem.
 - [ ] 09b, na telefonie z TalkBackiem: posłuchać, czy hasła czyta głos hiszpański, a znaczenia polski, i czy słychać liczbę wyników.
 - [x] 09b: właściciel przyjął listę (2026-12-22).
-- [ ] 09b, decyzja właściciela: zakresy wyników przy długiej liście. Propozycja: od 200 wyników przycisk „Przejdź do…” z listą istniejących liter, np. „A (143)”, zamiast setek i bocznego paska.
+- [x] 09b, zakresy wyników przy długiej liście (P06, decyzja 182): od 200 wyników przycisk „Przejdź do…” z listą istniejących liter, np. „A (143)”, zamiast setek i bocznego paska.
 - [x] Ekran hasła: wiersz listy jest przyciskiem (10).
 - [x] 09a: wszystkie testy na jednorazowym emulatorze, w tym nowe w `LibraryRepositoryTest` (2026-12-22).
 - [ ] 09a: zmierzyć na telefonie p95 wyszukiwania przy 2000 haseł (G02, cel 300 ms). Każde zapytanie czyta klucze wszystkich aktywnych haseł; gdyby było za wolno, zaproponować kolumnę ze znormalizowanym znaczeniem i migrację.
@@ -184,6 +184,14 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: gwiazdka, przełącznik hasła i formy, filtry listy.
 - [ ] Gdy na ekranie czasownika jest rozwinięta forma, wyłączenie całego czasownika zsuwa przełącznik z objaśnieniem pod dolną krawędź. Przewinąć wtedy samą listę.
 - [ ] Quiz bez pasujących zdań i „Zmień zestaw” nie mówią jeszcze, że powodem mogą być wyłączenia; mówi to tylko „Dzisiaj”. Karta „Zestaw” nie wymienia wtedy czasów.
+
+## Po wyszukiwaniu i bibliotece (P06)
+- [ ] Właściciel: przejrzeć `tools/content-factory/out/missing_builds_report.md` (tworzy go `python -m factory gaps`), uruchomić `spanish-checker` na ostatecznej wersji i zatwierdzić szkice, zanim trafią do `content/` i `APPROVED_LIBRARY`.
+- [ ] Decyzja właściciela: czy „Nie dotyczy” ma obejmować rozkazy rzadkie, ale istniejące, np. *sepa usted*. Specyfikacja mówi o potwierdzonych wyjątkach.
+- [ ] Dodać karty z rozkazem dla *estar*, *importar*, *perderse* i *querer* albo zostawić „Brak danych”.
+- [ ] Obejrzeć siatkę, odznaki i „Przejdź do…” w obu motywach, na 320 dp z tekstem 200% i z TalkBackiem.
+- [ ] Zmierzyć na telefonie szukanie w środku słów.
+- [ ] *Leyó*, *oíste* i *ten* nie mają podobnych form, bo `changedForms` pomija zmiany samej końcówki.
 
 ## Przed quizami (etap 09)
 - [x] Pole luki używa `fitsAnswer` i `keepWithinLimit` (decyzja 79), bez własnego limitu (P04).

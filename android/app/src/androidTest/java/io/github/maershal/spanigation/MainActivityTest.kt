@@ -284,8 +284,7 @@ class MainActivityTest {
         val row = hasText("salir") and hasClickAction()
         composeRule.onNode(row).performClick()
         composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do listy"), TIMEOUT)
-        waitFor(PRETERITE)
-        composeRule.onNodeWithText(PRETERITE).performClick()
+        // The tense of the form that was found is already unfolded.
         waitFor("salieron")
         composeRule.onNodeWithText("O czasie: $PRETERITE").performClick()
         waitFor("Wskazówki")
