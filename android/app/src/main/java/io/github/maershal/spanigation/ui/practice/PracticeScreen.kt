@@ -400,6 +400,7 @@ private fun ColumnScope.Question(
     val variety = card.variety
     val caption = when {
         card.correctionsOnly -> AnnotatedString(stringResource(R.string.practice_corrections))
+        card.isSniper -> AnnotatedString(stringResource(R.string.practice_sniper))
         variety is Variety.OnePerson -> spanishInPolish(R.string.practice_one_person, pronounsLabel(variety.pronouns))
         variety == Variety.Mixed -> AnnotatedString(stringResource(R.string.practice_mixed))
         else -> null

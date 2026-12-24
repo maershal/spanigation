@@ -74,6 +74,8 @@ sealed interface PracticeStep {
         val graded: Int,
         val correctionsOnly: Boolean,
         val stage: CardStage,
+        /** A round of forms mistaken for each other. Repeating its mistakes is an ordinary repetition. */
+        val isSniper: Boolean = false,
         /** The book or a part of the solution was seen before answering, so even a correct answer comes back. */
         val helped: Boolean,
         val variety: Variety = Variety.Mixed,

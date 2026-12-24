@@ -12,6 +12,7 @@ import io.github.maershal.spanigation.data.db.ReviewStateEntity
 import io.github.maershal.spanigation.data.db.SessionKind
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.learning.FilterSnapshot
+import io.github.maershal.spanigation.data.learning.RoomProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.data.library.RoomLibraryRepository
@@ -244,6 +245,43 @@ class MigrationTest {
             assertEquals(true, index(db.database).endsWith("WHERE `voidedAt` IS NULL"))
         } finally {
             migrated.close()
+            db.context.deleteDatabase(name)
+        }
+    }
+
+    /** Older grades keep everything and stay without the typed form, and a second valid grade is still impossible. */
+    @Test
+    fun gradesOfVersion6HaveNoTypedForm() {
+        val name = "migration-confusions.db"
+        db.context.deleteDatabase(name)
+        val columns = "seq, sessionId, position, kind, itemId, result, helped, answerMethod, gradedAt, zoneId, localDay, " +
+            "gradingVersion, scheduleVersion, previousStep, previousDueDay, previousSeq, voidedAt"
+        fun SupportSQLiteDatabase.grades() = query("SELECT $columns FROM attempts ORDER BY seq").use { rows ->
+            buildList { while (rows.moveToNext()) add(List(rows.columnCount) { rows.getString(it) }) }
+        }
+        val before = helper.createDatabase(name, 6).use {
+            fillWithRounds(it, 6)
+            // The helper creates the full index of the schema file, while the app has had the partial one since version 4.
+            it.execSQL("DROP INDEX index_attempts_sessionId_position")
+            it.execSQL("CREATE UNIQUE INDEX index_attempts_sessionId_position ON attempts (sessionId, position) WHERE voidedAt IS NULL")
+            it.execSQL("UPDATE attempts SET result = 'OTHER_FORM'")
+            it.grades()
+        }
+        helper.runMigrationsAndValidate(name, 7, true, *SpanigationDatabase.MIGRATIONS).use {
+            assertEquals(before, it.grades())
+            val copy = "INSERT INTO attempts($columns) SELECT ${columns.replace("seq,", "9,")} FROM attempts"
+            assertThrows(SQLiteConstraintException::class.java) { it.execSQL(copy) }
+        }
+        val opened = SpanigationDatabase.open(db.context, name)
+        try {
+            runBlocking {
+                assertEquals(null, opened.learningDao().attempt("old", 0)?.matchedFormIds)
+                val history = RoomProgressRepository(opened, TestDatabase.clock, { ZoneOffset.UTC }).confusions.first()
+                assertEquals("hacer.pret.2sg" to null, history.mistakes.single().let { it.expected.formId to it.typed })
+                assertEquals(listOf("hiciste"), history.forms.getValue("hacer.pret.2sg").answers)
+            }
+        } finally {
+            opened.close()
             db.context.deleteDatabase(name)
         }
     }

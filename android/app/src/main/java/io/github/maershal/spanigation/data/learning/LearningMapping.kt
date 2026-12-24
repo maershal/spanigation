@@ -3,10 +3,12 @@ package io.github.maershal.spanigation.data.learning
 import io.github.maershal.spanigation.data.db.AttemptEntity
 import io.github.maershal.spanigation.data.db.AttemptResult
 import io.github.maershal.spanigation.data.db.EventRow
+import io.github.maershal.spanigation.data.db.FormMistakeRow
 import io.github.maershal.spanigation.data.db.OccurrenceEntity
 import io.github.maershal.spanigation.data.db.ReviewStateEntity
 import io.github.maershal.spanigation.data.db.SessionEntity
 import io.github.maershal.spanigation.data.db.SessionKind
+import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.learning.AnswerSource
 import io.github.maershal.spanigation.domain.learning.Attempt
 import io.github.maershal.spanigation.domain.learning.Draft
@@ -80,6 +82,14 @@ internal fun ReviewState.toEntity(item: ItemKey) =
 internal fun OccurrenceEntity.frozenAnswers(): List<String> = Json.decodeFromString(answerSnapshot)
 
 internal fun OccurrenceEntity.unfoldedForms(): Set<String>? = openBookForms?.let { Json.decodeFromString(it) }
+
+/** Null when there are none. */
+internal fun matchedFormIds(ids: List<String>): String? = ids.sorted().ifEmpty { null }?.let { Json.encodeToString(it) }
+
+/** Null when the grade is older than the column, or names only tenses that this version does not know. */
+internal fun FormMistakeRow.typedForms(): List<FormSlot>? = matchedFormIds
+    ?.let { Json.decodeFromString<List<String>>(it) }
+    ?.mapNotNull(FormSlot::parse)?.ifEmpty { null }
 
 internal fun SessionEntity.toDomain(questions: List<OccurrenceEntity>, position: Int) = Session(
     id = id,

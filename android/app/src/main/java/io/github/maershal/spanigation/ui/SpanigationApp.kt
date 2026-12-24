@@ -24,6 +24,10 @@ import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
 import io.github.maershal.spanigation.domain.grammar.GrammarLinks
 import io.github.maershal.spanigation.domain.library.VerbFilter
+import io.github.maershal.spanigation.ui.confusion.ConfusionActions
+import io.github.maershal.spanigation.ui.confusion.ConfusionScreen
+import io.github.maershal.spanigation.ui.confusion.ConfusionViewModel
+import io.github.maershal.spanigation.ui.confusion.SniperStart
 import io.github.maershal.spanigation.ui.grammar.GrammarGuideScreen
 import io.github.maershal.spanigation.ui.grammar.GrammarIndexScreen
 import io.github.maershal.spanigation.ui.grammar.GrammarNavigation
@@ -100,6 +104,7 @@ private const val SETTINGS_ROUTE = "settings"
 private const val IMPORT_ROUTE = "import"
 private const val UNDO_ROUTE = "undo"
 private const val SET_ROUTE = "set"
+private const val CONFUSION_ROUTE = "confusion"
 
 /** Which verbs the list shows when it opens. */
 private const val LIBRARY_FILTER = "startFilter"
@@ -404,6 +409,7 @@ fun SpanigationApp(container: AppContainer) {
                             ) { launchSingleTop = true }
                         },
                         onToday = { openSection(Section.TODAY) },
+                        onConfusions = { navigation.navigate(CONFUSION_ROUTE) { launchSingleTop = true } },
                     ),
                 )
             }
@@ -411,6 +417,26 @@ fun SpanigationApp(container: AppContainer) {
                 VerbDestination(container, entry, R.string.progress_back, guidesIn(Section.PROGRESS.route), openPractice) {
                     navigation.popBackStack(PROGRESS_VERB_ROUTE, inclusive = true)
                 }
+            }
+            composable(CONFUSION_ROUTE) {
+                val viewModel = viewModel { ConfusionViewModel(container.progress, container.sessions, createSavedStateHandle()) }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                LaunchedEffect(state.start) {
+                    if (state.start == SniperStart.OPENED) {
+                        viewModel.settle()
+                        openPractice()
+                    }
+                }
+                ConfusionScreen(
+                    state = state,
+                    actions = ConfusionActions(
+                        onPeriod = viewModel::choosePeriod,
+                        onPractise = viewModel::practise,
+                        onResume = openPractice,
+                        onSettled = viewModel::settle,
+                        onBack = { navigation.popBackStack(CONFUSION_ROUTE, inclusive = true) },
+                    ),
+                )
             }
             composable(PRACTICE_ROUTE) {
                 val viewModel = viewModel {
@@ -421,11 +447,16 @@ fun SpanigationApp(container: AppContainer) {
                 }
                 ListeningWhileResumed(container.speaker)
                 val state by viewModel.state.collectAsStateWithLifecycle()
-                // A round with one verb returns to that verb, every other one to "Dzisiaj".
+                // A round with one verb returns to that verb and one with confusions to them, every other one to "Dzisiaj".
                 val isFromVerb = remember { navigation.previousBackStackEntry?.arguments?.getString(VERB_ID) != null }
+                val isFromConfusions = remember { navigation.previousBackStackEntry?.destination?.route == CONFUSION_ROUTE }
                 // Names the target, so a double tap cannot leave the app without any screen.
                 val leave: () -> Unit = {
-                    if (isFromVerb) navigation.popBackStack(PRACTICE_ROUTE, inclusive = true) else navigation.popBackStack(HOME_ROUTE, inclusive = false)
+                    if (isFromVerb || isFromConfusions) {
+                        navigation.popBackStack(PRACTICE_ROUTE, inclusive = true)
+                    } else {
+                        navigation.popBackStack(HOME_ROUTE, inclusive = false)
+                    }
                 }
                 LaunchedEffect(state.step == PracticeStep.Closed) {
                     if (state.step == PracticeStep.Closed) leave()
@@ -434,7 +465,11 @@ fun SpanigationApp(container: AppContainer) {
                     state = state,
                     actions = viewModel,
                     onBack = leave,
-                    backLabel = if (isFromVerb) R.string.focus_back else R.string.practice_back,
+                    backLabel = when {
+                        isFromVerb -> R.string.focus_back
+                        isFromConfusions -> R.string.confusion_back
+                        else -> R.string.practice_back
+                    },
                     onAllTenses = { verbId, tense ->
                         navigation.navigate("$PRACTICE_ROUTE/$verbId/${tense.code}") { launchSingleTop = true }
                     },
@@ -486,7 +521,7 @@ private fun sectionOf(entry: NavBackStackEntry?): Section? = when (val route = e
     LIBRARY_VERB_ROUTE, TENSES_ROUTE, TENSE_GUIDE_ROUTE, GRAMMAR_ROUTE -> Section.LIBRARY
     in GRAMMAR_ROUTES -> Section.entries.find { it.route == entry?.base }
     HOME_VERB_ROUTE -> Section.TODAY
-    PROGRESS_VERB_ROUTE -> Section.PROGRESS
+    PROGRESS_VERB_ROUTE, CONFUSION_ROUTE -> Section.PROGRESS
     else -> Section.entries.find { it.route == route }
 }
 

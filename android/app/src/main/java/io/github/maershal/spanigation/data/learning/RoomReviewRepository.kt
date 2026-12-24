@@ -53,15 +53,16 @@ class RoomReviewRepository(
         if (session.openKind == null) return@withTransaction refused(RefusalReason.SESSION_CLOSED)
         if (session.currentPosition != position) return@withTransaction refused(RefusalReason.NOT_CURRENT)
         if (!question.accepts(answer)) return@withTransaction refused(RefusalReason.WRONG_PHASE)
-        val grade = when (val check = check(question, answer, accents)) {
+        val check = when (val check = check(question, answer, accents)) {
             AnswerCheck.Blank -> return@withTransaction refused(RefusalReason.BLANK_ANSWER)
             AnswerCheck.AccentRetry -> return@withTransaction GradingResult.AccentRetry
-            is AnswerCheck.Graded -> check.grade
+            is AnswerCheck.Graded -> check
         }
+        val grade = check.grade
 
         val item = ItemKey(question.kind, question.itemId)
         val previous = dao.state(item.kind, item.id)?.toDomain()
-        val attempt = insertAttempt(question, grade, previous)
+        val attempt = insertAttempt(question, check, previous)
         val state = if (affectsSchedule) {
             val event = ReviewEvent(attempt.seq, attempt.day, isHit = grade == Grade.Hit, attempt.helped)
             ReviewSchedule.next(previous, event).also { dao.putState(it.toEntity(item)) }
@@ -141,7 +142,7 @@ class RoomReviewRepository(
         )
     }
 
-    private suspend fun insertAttempt(question: OccurrenceEntity, grade: Grade, previous: ReviewState?): Attempt {
+    private suspend fun insertAttempt(question: OccurrenceEntity, check: AnswerCheck.Graded, previous: ReviewState?): Attempt {
         val now = clock.instant()
         val currentZone = zone()
         val row = AttemptEntity(
@@ -149,7 +150,7 @@ class RoomReviewRepository(
             position = question.position,
             kind = question.kind,
             itemId = question.itemId,
-            result = grade.toResult(),
+            result = check.grade.toResult(),
             helped = question.helped,
             answerMethod = question.answerMethod,
             gradedAt = now.toEpochMilli(),
@@ -161,6 +162,7 @@ class RoomReviewRepository(
             previousDueDay = previous?.dueDay?.toEpochDay(),
             previousSeq = previous?.lastSeq,
             voidedAt = null,
+            matchedFormIds = matchedFormIds(check.matchedForms.map { it.id }),
         )
         return row.copy(seq = dao.insertAttempt(row)).toDomain()
     }

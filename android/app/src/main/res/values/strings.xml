@@ -94,6 +94,7 @@
     <string name="today_save_failed">Nie udało się zapisać. Spróbuj ponownie.</string>
     <string name="today_switching">Przygotowuję zestaw…</string>
     <string name="today_one_verb">Otwarta runda dotyczy jednego czasownika. Zestaw wróci w następnej.</string>
+    <string name="today_sniper">Otwarta runda ćwiczy mylone formy. Zestaw wróci w następnej.</string>
     <string name="focus_back">Wróć do czasownika</string>
     <string name="focus_start">Ćwicz tylko %1$s</string>
     <string name="focus_nothing">W Twoim zestawie czasów i osób nie ma form tego czasownika. Możesz zmienić zestaw na ekranie Dzisiaj.</string>
@@ -198,6 +199,7 @@
     <string name="practice_one_person">Tylko %1$s</string>
     <string name="practice_mixed">Mieszane czasowniki i osoby</string>
     <string name="practice_corrections">Powtórka trudnych form</string>
+    <string name="practice_sniper">Runda snajperska</string>
     <string name="practice_failed">Nie udało się zapisać lub wczytać danych. Ponowienie nie naliczy oceny drugi raz.</string>
     <string name="practice_draft_failed">Nie udało się zapisać wpisanego tekstu. Nadal jest w polu, a ponowienie niczego nie ocenia.</string>
     <string name="practice_retry">Spróbuj ponownie</string>
@@ -447,6 +449,36 @@
     <string name="queue_note">Liczba dni to przerwa przed następną powtórką. Bez form wyłączonych z ćwiczeń.</string>
     <string name="queue_sentences">Zdania z quizów do poprawy</string>
     <string name="queue_outside_set">Błędy do poprawy są poza zestawem wybranym na ekranie „Dzisiaj”.</string>
+
+    <string name="confusion_title">Macierz pomyłek</string>
+    <string name="confusion_about">Zobacz, które czasy, osoby i formy mylisz ze sobą, i poćwicz je parami.</string>
+    <string name="confusion_open">Otwórz macierz pomyłek</string>
+    <string name="confusion_back">Wróć do macierzy pomyłek</string>
+    <string name="confusion_month">Ostatnie 30 dni</string>
+    <string name="confusion_all">Wszystkie</string>
+    <string name="confusion_none">Brak pomyłek między formami</string>
+    <string name="confusion_none_about">Gdy zamiast właściwej formy podasz inną formę tego samego czasownika, zobaczysz tu tę parę. Najwięcej pokaże ćwiczenie w trybie „Wpisuję”.</string>
+    <string name="confusion_none_in_period">W ciągu ostatnich 30 dni żadna forma nie została pomylona z inną.</string>
+    <string name="confusion_direction">Oczekiwano → podano</string>
+    <string name="confusion_count">Pomyłki: %1$s</string>
+    <string name="confusion_shared">Gdy podana forma pasuje do kilku miejsc w odmianie, pomyłka dzieli się między nie po równo. Stąd ułamki.</string>
+    <string name="confusion_no_person">bez osoby</string>
+    <string name="confusion_forms">Konkretne pary form</string>
+    <string name="confusion_expected">Oczekiwano: %1$s (%2$s)</string>
+    <string name="confusion_typed">Podano: %1$s (%2$s)</string>
+    <string name="confusion_typed_many">Podano: %1$s (pasujące formy: %2$s)</string>
+    <string name="confusion_practise">Ćwicz tę parę</string>
+    <string name="confusion_legacy">Najczęściej mylone formy (historia)</string>
+    <string name="confusion_legacy_about">Starsze pomyłki: %1$d. Wiadomo, o którą formę było pytanie, ale nie, jaką podano. Pary „oczekiwano → podano” zapisują się od tej wersji aplikacji.</string>
+    <string name="sniper_start">Runda snajperska · %1$s</string>
+    <string name="sniper_about">Najczęściej mylone pary z wybranego okresu, z wpisywaniem odpowiedzi. Bez form wyłączonych z ćwiczeń.</string>
+    <string name="sniper_switched_off">Mylone pary są wyłączone z ćwiczeń albo wycofane z biblioteki, więc nie ma z nich rundy.</string>
+    <string name="sniper_blocked">Masz otwartą rundę</string>
+    <string name="sniper_blocked_about">Dokończ ją albo zakończ na ekranie „Dzisiaj”. Potem zaczniesz rundę z mylonych form.</string>
+    <string name="sniper_resume">Wznów otwartą rundę</string>
+    <string name="sniper_not_started">Runda się nie zaczęła</string>
+    <string name="sniper_nothing">Tych form nie ma już w bibliotece.</string>
+    <string name="sniper_close">Zamknij</string>
 
     <string name="summary_title">Koniec sesji</string>
     <string name="summary_score">Samodzielnie poprawne: %1$d z %2$d</string>

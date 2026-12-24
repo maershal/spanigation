@@ -53,6 +53,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         AutoMigration(from = 4, to = 5),
         // Only adds the empty table of example sentences.
         AutoMigration(from = 5, to = 6),
+        // Only adds an empty column to grades. The table is not rebuilt, so the partial index stays.
+        AutoMigration(from = 6, to = 7),
     ],
 )
 abstract class SpanigationDatabase : RoomDatabase() {
@@ -73,7 +75,7 @@ abstract class SpanigationDatabase : RoomDatabase() {
     abstract fun statsDao(): StatsDao
 
     companion object {
-        const val VERSION = 6
+        const val VERSION = 7
         const val FILE_NAME = "spanigation.db"
 
         /** A voided grade no longer takes the place of a new one. No row changes. */

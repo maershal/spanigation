@@ -42,6 +42,7 @@ import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
+import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.practice.Choices
 import io.github.maershal.spanigation.ui.practice.ResultRow
@@ -61,6 +62,7 @@ class ProgressActions(
     val onResume: () -> Unit = {},
     val onOpenForm: (FormSlot) -> Unit = {},
     val onToday: () -> Unit = {},
+    val onConfusions: () -> Unit = {},
 )
 
 /** "Postępy". Every number comes from stored grades and follows G01a. */
@@ -101,6 +103,10 @@ fun ProgressScreen(state: ProgressState, actions: ProgressActions, modifier: Mod
                 ResultsCard(stats.results)
                 if (stats.results.byTense.isNotEmpty()) TensesCard(stats.results.byTense)
                 if (stats.results.hardForms.isNotEmpty()) HardFormsCard(stats.results.hardForms, actions.onOpenForm)
+                InfoCard(title = stringResource(R.string.confusion_title)) {
+                    Text(stringResource(R.string.confusion_about))
+                    SideButton(stringResource(R.string.confusion_open), actions.onConfusions)
+                }
                 QueueCard(stats.queue, content.practice, actions)
             }
         }

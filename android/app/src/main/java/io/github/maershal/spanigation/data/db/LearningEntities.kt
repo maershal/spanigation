@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.data.db
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -118,4 +119,9 @@ data class AttemptEntity(
     val previousDueDay: Long?,
     val previousSeq: Long?,
     val voidedAt: Long?,
+    /**
+     * For [AttemptResult.OTHER_FORM] the IDs of all forms spelled like the answer, as a JSON list, never the answer itself.
+     * Null for every other result and for grades given before version 7.
+     */
+    @ColumnInfo(defaultValue = "NULL") val matchedFormIds: String? = null,
 )

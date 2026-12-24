@@ -12,4 +12,7 @@ interface ProgressRepository {
 
     /** Forms of one verb by their ID, without the ones never answered. Emits again after every change of grades. */
     fun mastery(verbId: String): Flow<Map<String, Mastery>>
+
+    /** Emits again after every change of grades, content, exclusions from practice or the local date. */
+    val confusions: Flow<ConfusionHistory>
 }

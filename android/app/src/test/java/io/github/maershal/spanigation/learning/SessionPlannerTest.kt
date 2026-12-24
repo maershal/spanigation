@@ -69,6 +69,25 @@ class SessionPlannerTest {
         }
     }
 
+    // Named forms
+
+    /** Forms learned long ago and due next month are asked too, each once and always in the same order for a seed. */
+    @Test
+    fun namedFormsAreAllAskedWithPersonsApart() {
+        val state = ReviewState(step = 5, today.plusDays(30), lastSeq = 1)
+        val cards = List(5) { "verb$it" }.flatMap { verb ->
+            listOf(Person.FIRST_SINGULAR, Person.THIRD_SINGULAR).map { card(verb, it).copy(state = state) }
+        }
+        for (seed in 0L until SEEDS) {
+            val plan = SessionPlanner.planAll(cards, seed)
+            assertEquals("seed $seed", cards.map { it.item }.toSet(), plan.map { it.item }.toSet())
+            assertEquals("seed $seed", cards.size, plan.size)
+            assertEquals("seed $seed", 0, plan.samePersonPairs())
+            assertEquals("seed $seed", plan, SessionPlanner.planAll(cards.shuffled(Random(seed)), seed))
+        }
+        assertEquals(emptyList<PlannedQuestion>(), SessionPlanner.planAll(emptyList(), seed = 1))
+    }
+
     // Other lengths
 
     /** Every length the options offer, and the longest one with an exact order. */

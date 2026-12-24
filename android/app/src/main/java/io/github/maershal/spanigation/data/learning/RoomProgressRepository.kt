@@ -3,10 +3,14 @@ package io.github.maershal.spanigation.data.learning
 import androidx.room.withTransaction
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.db.slotOf
+import io.github.maershal.spanigation.data.library.MAX_VARIABLES
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.ActivityMap
+import io.github.maershal.spanigation.domain.learning.ConfusionHistory
+import io.github.maershal.spanigation.domain.learning.FormMistake
 import io.github.maershal.spanigation.domain.learning.HardForm
 import io.github.maershal.spanigation.domain.learning.Mastery
+import io.github.maershal.spanigation.domain.learning.MistakenForm
 import io.github.maershal.spanigation.domain.learning.PeriodResults
 import io.github.maershal.spanigation.domain.learning.ProgressPeriod
 import io.github.maershal.spanigation.domain.learning.ProgressRepository
@@ -44,6 +48,25 @@ class RoomProgressRepository(
     override fun mastery(verbId: String): Flow<Map<String, Mastery>> =
         database.invalidationTracker.createFlow("review_states", "forms")
             .map { dao.stepsOf(verbId).associate { it.id to Mastery.of(it.step) } }.distinctUntilChanged()
+
+    override val confusions: Flow<ConfusionHistory> = updates(
+        "attempts", "sessions", "forms", "verbs", "answers", "exercise_forms", "practice_exclusions",
+    ).map { database.withTransaction { readConfusions(today()) } }.distinctUntilChanged()
+
+    private suspend fun readConfusions(today: LocalDate): ConfusionHistory {
+        val learning = database.learningDao()
+        val mistakes = learning.formMistakes().map {
+            FormMistake(slotOf(it.verbId, it.category, it.person), it.typedForms(), LocalDate.ofEpochDay(it.localDay))
+        }
+        val slots = mistakes.flatMap { it.typed.orEmpty() + it.expected }.associateBy { it.formId }
+        val forms = slots.keys.chunked(MAX_VARIABLES).flatMap { ids ->
+            val answers = learning.answersOf(ids).groupBy({ it.formId }, { it.text })
+            learning.mistakenForms(ids).map {
+                MistakenForm(slots.getValue(it.id), it.lemma, answers[it.id].orEmpty(), it.isActive, it.isSwitchedOn)
+            }
+        }
+        return ConfusionHistory(today, mistakes, forms.associateBy { it.slot.formId })
+    }
 
     private fun updates(vararg tables: String): Flow<Unit> =
         combine(database.invalidationTracker.createFlow(*tables), timeSignals.onStart { emit(Unit) }) { _, _ -> }
