@@ -26,6 +26,7 @@ import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
@@ -67,6 +68,8 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.Insets
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -2236,6 +2239,22 @@ class PracticeFlowTest {
         for (method in methods) compose.onNodeWithText(method).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
     }
 
+    /** What was once found only after scrolling by hand: the field and "Sprawdź" of a new card above the keyboard. */
+    @Test
+    fun newCardScrollsToTheFieldAboveTheKeyboardWithLargeText() {
+        forcedSize = DpSize(320.dp, 760.dp)
+        shownKeyboard = 300.dp
+        openRound(AnswerMethod.TYPED)
+        waitFor("Sprawdź")
+        val edge = with(compose.density) { (forcedSize!!.height - shownKeyboard).toPx() }
+        for (node in listOf(field(), compose.onNodeWithText("Sprawdź"))) {
+            compose.waitUntil(TIMEOUT) {
+                val bounds = node.fetchSemanticsNode().boundsInRoot
+                bounds.top > 0 && bounds.bottom <= edge + 1 && bounds.height > 0
+            }
+        }
+    }
+
     /** The menu says how the card is really asked, and choosing it there makes it permanent. */
     @Test
     fun menuOfMethodsWithoutVoiceShowsTheReplacement() {
@@ -2372,6 +2391,9 @@ class PracticeFlowTest {
     private var shownTense by mutableStateOf<Pair<String, VerbCategory>?>(null)
     private var forcedSize by mutableStateOf<DpSize?>(null)
     private var fontScale by mutableStateOf(2f)
+
+    /** The height of a keyboard that is only pretended, so that it is the same on every device. */
+    private var shownKeyboard = 0.dp
     private var darkTheme by mutableStateOf(false)
     private var clock: TimeSource = TimeSource.Monotonic
     private lateinit var model: PracticeViewModel
@@ -2413,9 +2435,16 @@ class PracticeFlowTest {
                         },
                     ) { Screen() }
                 } else {
-                    DeviceConfigurationOverride(
-                        DeviceConfigurationOverride.ForcedSize(size) then DeviceConfigurationOverride.FontScale(fontScale),
-                    ) { Screen() }
+                    val configuration = DeviceConfigurationOverride.ForcedSize(size) then DeviceConfigurationOverride.FontScale(fontScale)
+                    if (shownKeyboard == 0.dp) {
+                        DeviceConfigurationOverride(configuration) { Screen() }
+                    } else {
+                        val height = with(LocalDensity.current) { shownKeyboard.roundToPx() }
+                        val insets = WindowInsetsCompat.Builder().setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, height)).build()
+                        InterceptPlatformTextInput(interceptor = { _, _ -> awaitCancellation() }) {
+                            DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets) then configuration) { Screen() }
+                        }
+                    }
                 }
             }
         }

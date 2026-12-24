@@ -295,6 +295,7 @@
     <string name="guide_irregular">Typowe nieregularności</string>
     <string name="guide_open_verb">Otwórz odmianę: %1$s, %2$s</string>
     <string name="guide_cues">Częste określenia</string>
+    <string name="guide_table_wider">Przesuń tabelę w bok, żeby zobaczyć resztę.</string>
     <string name="guide_cues_hint">To tylko podpowiedzi. Żadne z tych słów samo nie przesądza o czasie, decyduje sens całego zdania.</string>
     <string name="guide_note">Kiedy używać</string>
     <string name="guide_nothing_imported">Notka i formy tego czasu nie są jeszcze zaimportowane. Dlatego na razie nie ma go w ćwiczeniach.</string>

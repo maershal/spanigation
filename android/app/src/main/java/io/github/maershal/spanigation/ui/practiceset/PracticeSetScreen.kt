@@ -21,6 +21,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
@@ -34,6 +35,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -43,6 +45,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
@@ -65,6 +68,7 @@ import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.moodLabel
 import io.github.maershal.spanigation.ui.polishPlural
+import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.practice.SwitchRow
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
 import io.github.maershal.spanigation.ui.pronounsLabel
@@ -358,7 +362,12 @@ private fun ChoiceRow(
     ) {
         control()
         Column {
-            Text(label, fontWeight = if (isStrong) FontWeight.Bold else FontWeight.Normal)
+            // Enlarged, one word can be longer than the line.
+            Text(
+                text = label,
+                fontWeight = if (isStrong) FontWeight.Bold else FontWeight.Normal,
+                style = LocalTextStyle.current.copy(hyphens = Hyphens.Auto),
+            )
             if (detail != null) Secondary(detail)
         }
     }
@@ -367,6 +376,7 @@ private fun ChoiceRow(
 /** Always visible, so that the effect of every choice can be seen at once. */
 @Composable
 private fun ApplyBar(state: PracticeSetState, draft: PracticeSetDraft, onApply: () -> Unit) {
+    val isEnlarged = LocalDensity.current.fontScale > STACKING_SCALE
     Surface(color = MaterialTheme.colorScheme.surface) {
         Column(
             modifier = Modifier
@@ -375,8 +385,8 @@ private fun ApplyBar(state: PracticeSetState, draft: PracticeSetDraft, onApply: 
                 .wrapContentWidth()
                 .widthIn(max = 560.dp)
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(horizontal = 16.dp, vertical = if (isEnlarged) 4.dp else 12.dp),
+            verticalArrangement = Arrangement.spacedBy(if (isEnlarged) 4.dp else 8.dp),
         ) {
             val size = state.size
             val missing = draft.missing
@@ -387,6 +397,7 @@ private fun ApplyBar(state: PracticeSetState, draft: PracticeSetDraft, onApply: 
                     size.cards == 0 -> stringResource(R.string.set_empty)
                     else -> sizeText(size)
                 },
+                style = if (isEnlarged) MaterialTheme.typography.bodyMedium else LocalTextStyle.current,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
             if (state.saveFailed) {

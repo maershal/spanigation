@@ -122,3 +122,4 @@
 - Biblioteka z filtrami w jednym rzędzie i menu „Przewodniki i import”.
 - „Macierz pomyłek” w „Postępach”: mylone czasy, osoby i pary form z ostatnich 30 dni albo z całej historii, z „Rundą snajperską” i „Ćwicz tę parę”.
 - Baza przechodzi z wersji 6 do 7 bez utraty danych. Przy pomyłce zapisuje identyfikator podanej formy, nigdy wpisany tekst.
+- Na małym ekranie z dużym tekstem nowa karta „Wpisuję” sama pokazuje pole i „Sprawdź” nad klawiaturą, tabela końcówek mówi, że da się ją przesunąć, a długie nazwy czasów są dzielone poprawnie.

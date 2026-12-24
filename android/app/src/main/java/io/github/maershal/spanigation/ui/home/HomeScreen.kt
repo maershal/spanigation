@@ -31,10 +31,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -92,7 +94,7 @@ class HomeActions(
 /** "Dzisiaj": the goal of the day with the main action, the set, and short ways to what is worth repeating. */
 @Composable
 fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modifier) {
-    ScreenColumn(modifier) {
+    ScreenColumn(modifier, spacing = 12.dp) {
         TitleRow(actions.onSettings)
         when (val practice = state.practice) {
             PracticeInfo.Loading -> if (state.goal != null) Hero(state) {}
@@ -289,7 +291,12 @@ private fun Shortcut(@DrawableRes icon: Int, tint: Color, text: String, modifier
     Surface(onClick, modifier.semantics { role = Role.Button }, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
         Column(Modifier.padding(16.dp), Arrangement.spacedBy(8.dp)) {
             Icon(painterResource(icon), contentDescription = null, tint = tint)
-            Text(text, style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading))
+            // The number of forms stands in a line of its own, but is read together with the name.
+            val lines = text.split(" · ")
+            Column(Modifier.clearAndSetSemantics { this.text = AnnotatedString(text) }) {
+                Text(lines.first(), style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading))
+                lines.drop(1).forEach { SecondaryText(AnnotatedString(it)) }
+            }
         }
     }
 }
