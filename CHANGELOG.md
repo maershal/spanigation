@@ -93,6 +93,14 @@
 - Gdy z powodu wyłączeń nie ma czego ćwiczyć, „Dzisiaj” mówi o tym i prowadzi do ich listy.
 - Ulubione czasowniki oznaczane gwiazdką.
 - Baza przechodzi z wersji 4 do 5 i pamięta ulubione. Oceny, terminy i wyłączenia zostają bez zmian. Starsza wersja aplikacji nie otworzy już takiej bazy.
+- Wyszukiwarka znajduje też środek słowa i układa wyniki od najlepszych: całe hasło, cała forma, początki, na końcu fragmenty.
+- Hasło znalezione przez formę otwiera się od razu na jej czasie. Gdy forma pasuje do kilku czasów, można wybrać właściwy.
+- Bibliotekę można oglądać jako listę albo siatkę. Wybór jest zapamiętany.
+- „Przejdź do…” prowadzi w długiej liście A–Z od razu do wybranej litery.
+- Odznaki „Regularny”, „Nieregularny” i „Zwrotny” na liście i przy haśle.
+- „Posłuchaj” także przy zwiniętych formach.
+- Czas, którego czasownik nie ma, jest podpisany „Nie dotyczy”, a wspólny powód widać raz.
+- Gdy kolejności lub układu listy nie uda się zapisać, lista się nie zmienia, a aplikacja o tym mówi.
 
 ### Uzgodnione wymagania, jeszcze nie w aplikacji
 

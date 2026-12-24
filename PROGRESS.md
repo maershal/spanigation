@@ -21,7 +21,7 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Szkic można zatwierdzić na końcu podglądu, po decyzji przy każdym konflikcie i potwierdzeniu. Nowe karty odmiany wchodzą wtedy do nauki; zdania trafiają do quizów.
 - „Cofnij zmianę treści” na karcie Biblioteka pojawia się, gdy jest co cofnąć. Pokazuje skutki i po potwierdzeniu cofa tylko najnowszą zmianę. Przy starszej podaje, co ją blokuje i w jakiej kolejności cofać. Oceny, terminy i dziennik zmian zostają.
 
-- „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, a przy trafieniu przez odmianę podaje znalezioną formę. Stąd też otwiera się import.
+- „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, także w środku słowa, a przy trafieniu przez odmianę podaje znalezioną formę i otwiera hasło na jej czasie. Listę można zamienić na siatkę, a „Przejdź do…” prowadzi do litery. Stąd też otwiera się import.
 - Stuknięcie hasła otwiera jego tabele czasów w zakładkach „Oznajmujący”, „Łączący” i „Inne”. Można rozwinąć kilka czasów i osób naraz. Czasy bez danych są wymienione z nazwy, a „? O czasie” jest tylko przy czasie z notką. Powrót z notki, obrót i ponowne uruchomienie wracają w to samo miejsce.
 - Pod czasami hasła jest karta „Przykłady”, gdy biblioteka ma zdania do form z otwartej zakładki. Zdanie ma wstawioną i wyróżnioną formę, osobę i czas, przekład, „Dlaczego?” i „Posłuchaj”.
 - Strzałki, powrót, „Posłuchaj” i sekcje wyglądają tak samo na wszystkich ekranach. W telefonie trzymanym poziomo sekcje stoją w kolumnie z lewej strony.
@@ -127,6 +127,19 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Wyszukiwanie i biblioteka (P06)
+
+2026-12-24 ([decyzje](DECISIONS.md) 179–185). Baza bez migracji. `docs/`, `content/`, `APPROVED_STARTER_DECK`, `APPROVED_LIBRARY` i biblioteki bez zmian.
+
+| Próba | Wynik |
+|---|---|
+| Logika `domain`, wyszukiwarka i budowa form, uruchomione poza Androidem | 138 z 138 testów |
+| Narzędzie treści, `pytest` | 704 testy bez błędów, uruchomione w częściach |
+| `factory check` na obu szkicach | Bez błędów |
+| `spanish-checker`, dwa szkice, raport i 10 tekstów interfejsu | Wszystkie formy poprawne; cztery uwagi do objaśnień i powodów poprawione |
+
+Niewykonane jeszcze: kompilacja aplikacji, lint, pełne testy lokalne, testy na emulatorze, oglądanie ekranów, TalkBack i telefon właściciela.
 
 ## Filtry, wyłączenia i ulubione (P05, 11b)
 
