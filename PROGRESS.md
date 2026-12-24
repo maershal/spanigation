@@ -165,7 +165,7 @@ Niewykonane:
 
 ## Postępy (P07)
 
-2026-12-24 ([decyzje](DECISIONS.md) 186–192). Baza zostaje w wersji 5, bez migracji. `docs/`, `content/` i biblioteki bez zmian. Nowe teksty nie zawierają hiszpańskiego, więc `spanish-checker` nie był potrzebny.
+2026-12-24 ([decyzje](DECISIONS.md) 186–192). Baza zostaje w wersji 5, bez migracji. W `docs/` zniknęło tylko, za zgodą właściciela, zdanie o celu dziennym poza tą wersją. `content/` i biblioteki bez zmian. Nowe teksty nie zawierają hiszpańskiego, więc `spanish-checker` nie był potrzebny.
 
 | Próba | Wynik |
 |---|---|
@@ -200,11 +200,16 @@ Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
 
 | Próba | Wynik |
 |---|---|
-| Logika `domain`, filtr rundy, lista i wyszukiwarka, uruchomione poza Androidem | 91 z 91 testów |
+| Kompilacja, testy lokalne, lint, `INTERNET` | 249 z 249; lint bez błędów, 5 ostrzeżeń o nowszych wersjach bibliotek; uprawnienia brak |
+| Schemat bazy | `5.json` różni się od `4.json` tylko tabelą `favorites`, wersją i skrótem |
 | Liczenie puli na SQLite ze schematem bazy i wbudowanymi paczkami | Pierwsze 400 czasowników: 346 bez zwrotnych, 54 zwrotne, 256/73/71 na `-ar/-er/-ir`. Cała biblioteka (430): 376, 54, 275/81/74 |
 | `spanish-checker`, nowe teksty | Bez błędów; trzy drobne uwagi do polskich zdań poprawione |
+| Testy na emulatorze (API 37), commit 42a497b | 335: 334 przeszły, 1 pominięty (głos es-ES). Pełny przebieg przerwała awaria systemu emulatora; klasy, których nie ukończył, powtórzono w całości na świeżym |
+| Obejrzane ekrany: zestaw, biblioteka, czasownik, książka, „Dzisiaj” | Jasny i ciemny motyw oraz tekst 200% (w ciemnym) bez ucięć. Znaleziona usterka: z listy otwartej przez „Pokaż wyłączone” nie dało się wrócić na „Dzisiaj”. Poprawiona, z testem |
+| Po poprawkach, commit ed15968: `MainActivityTest`, `VerbFlowTest`, `LibraryFlowTest`, `QuizFlowTest` | 54 z 54. Dwa testy tuż po instalacji na świeżym emulatorze przekroczyły najpierw 30 s oczekiwania na bibliotekę; powtórzona cała klasa przeszła |
+| Ręcznie: powrót z „Pokaż wyłączone” zakładką, przyciskiem wstecz i przez „Quizy”; pojedyncze zaimki, także z tekstem 200% | Działa, nic się nie ucina |
 
-Niewykonane jeszcze: kompilacja aplikacji, lint, pełne testy lokalne, testy na emulatorze (w tym migracja 4 → 5), oglądanie ekranów, TalkBack i telefon właściciela.
+Niewykonane: prawdziwy głos es-ES, TalkBack i telefon właściciela.
 
 ## Quizy z luką (P04)
 
@@ -216,8 +221,12 @@ Niewykonane jeszcze: kompilacja aplikacji, lint, pełne testy lokalne, testy na 
 | Testy lokalne | 243 z 243, w tym zapis ukrytych wskazówek w filtrze rundy |
 | Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach bibliotek; uprawnienia brak |
 | Zapytania o formy alternatywne, zgody i wybór zdań na bazie SQLite ze schematu wersji 4 | Forma wycofana pominięta, zgoda dla starszej wersji zdania nie działa |
+| Testy na emulatorze (API 37, 2026-12-24) | 320 testów: 319 udanych, 0 błędów, pominięty `InstalledVoiceTest`. Nowe i zmienione klasy: 91 z 91 |
+| Ekrany quizu, jasny i ciemny motyw | Przy tekście 100% nic się nie ucina, pole i „Sprawdź” mieszczą się nad klawiaturą. Przy 200% trzy sekcje paska stoją w jednym rzędzie |
 
-Niewykonane jeszcze: testy na emulatorze (nowe `QuizFlowTest` oraz rozszerzone `SectionBarTest`, `SessionRepositoryTest`, `LibraryRepositoryTest`, `MainActivityTest`), oglądanie ekranów, prawdziwy głos es-ES, TalkBack i telefon właściciela.
+Znane ograniczenie: przy tekście 200% i długim zdaniu klawiatura zasłania dół pola odpowiedzi, a pasek liter i „Sprawdź” są pod nią.
+
+Niewykonane: odsłuch zdania prawdziwym głosem es-ES (na emulatorze przycisku nie było), TalkBack, telefon właściciela.
 
 ## Sprawdzone przy nowych sposobach odpowiadania (P03)
 
