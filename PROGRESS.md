@@ -223,6 +223,7 @@ Wykonane:
 - `spanish-checker` przeczytał każdą paczkę osobno: wszystkie formy poprawne. Poprawiono notkę o *subjuntivo* i objaśnienie *friais*, *riais*, a poprawki sprawdził ponownie. Część ocen to osąd modelu, bo wiele stron się nie otworzyło.
 - Testy narzędzia, testy lokalne aplikacji, lint i kompilacja bez błędów.
 - Paczki zajmują w APK 0,35 MiB (4,79 MiB przed spakowaniem).
+- Pomiar na emulatorze, wersja próbna, czysta instalacja, po trzy przebiegi bez fali A i z nią (a8b7717, db315d7). Baza bez pliku `-wal` rośnie z 12,1 do 19,9 MB (ok. 65%). Najwyższa zauważona pamięć to 122–130 i 131–134 MB; krótszy szczyt mógł umknąć. Zapis całej biblioteki w teście trwał 8,7–24,2 s i 13,4–21,2 s. Czasy tej samej wersji różnią się prawie trzykrotnie, więc nie wiadomo, czy wczytywanie, start rundy i „Zmień zestaw” zwolniły.
 
 Niewykonane: `factory compare`, ocena osoby biegłej w hiszpańskim, telefon właściciela.
 
