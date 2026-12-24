@@ -82,6 +82,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.MemorySettings
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
+import io.github.maershal.spanigation.data.learning.RoomProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.data.library.RoomChangeHistory
@@ -2330,7 +2331,10 @@ class PracticeFlowTest {
         if (isHome) {
             val model = viewModel {
                 val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = false))
-                HomeViewModel(AppInfo("test", isTrialBuild = true), db.repository, deck, flowOf(emptyList()), sessions, settings)
+                val progress = RoomProgressRepository(db.database, time, { time.zone }, timeSignals)
+                HomeViewModel(
+                    AppInfo("test", isTrialBuild = true), db.repository, deck, flowOf(emptyList()), sessions, settings, progress,
+                )
             }
             val state by model.state.collectAsStateWithLifecycle()
             HomeScreen(

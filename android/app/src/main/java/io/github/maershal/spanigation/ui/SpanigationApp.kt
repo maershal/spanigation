@@ -35,6 +35,9 @@ import io.github.maershal.spanigation.ui.practice.PracticeStep
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
 import io.github.maershal.spanigation.ui.practiceset.PracticeSetScreen
 import io.github.maershal.spanigation.ui.practiceset.PracticeSetViewModel
+import io.github.maershal.spanigation.ui.progress.ProgressActions
+import io.github.maershal.spanigation.ui.progress.ProgressScreen
+import io.github.maershal.spanigation.ui.progress.ProgressViewModel
 import io.github.maershal.spanigation.ui.quiz.QuizHomeActions
 import io.github.maershal.spanigation.ui.quiz.QuizHomeScreen
 import io.github.maershal.spanigation.ui.quiz.QuizHomeViewModel
@@ -55,6 +58,7 @@ private val LIBRARY_VERB_ROUTE = "${Section.LIBRARY.route}/{$VERB_ID}?$TENSE={$T
 private const val PRACTICE_VERB_ROUTE = "$PRACTICE_ROUTE/{$VERB_ID}/{$TENSE}"
 private const val QUIZ_ROUTE = "quiz/play"
 private const val QUIZ_VERB_ROUTE = "$QUIZ_ROUTE/{$VERB_ID}/{$TENSE}"
+private val PROGRESS_VERB_ROUTE = "${Section.PROGRESS.route}/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FORM}"
 private const val IMPORT_ROUTE = "import"
 private const val UNDO_ROUTE = "undo"
 private const val SET_ROUTE = "set"
@@ -67,12 +71,12 @@ private const val LIBRARY_FILTER = "startFilter"
 fun SpanigationApp(container: AppContainer) {
     val navigation = rememberNavController()
     val route = navigation.currentBackStackEntryAsState().value?.destination?.route
-    val section = if (route == LIBRARY_VERB_ROUTE) Section.LIBRARY else Section.entries.find { it.route == route }
+    val section = sectionOf(route)
     // The pattern of the navigation library for sections: each one keeps its state while another is open.
     val openSection: (Section) -> Unit = { target ->
         // Asked for only now: captured, it would make NavHost build its graph again after every navigation.
         val current = navigation.currentDestination?.route
-        if (target == Section.LIBRARY && current == LIBRARY_VERB_ROUTE) {
+        if (target.route != current && target == sectionOf(current)) {
             navigation.popBackStack(target.route, inclusive = false)
         } else if (target.route != current) {
             navigation.navigate(target.route) {
@@ -107,7 +111,7 @@ fun SpanigationApp(container: AppContainer) {
                     HomeViewModel(
                         container.appInfo, container.library, container.starterDeck,
                         container.bundledPacks.availableUpdates,
-                        container.sessions, container.settings,
+                        container.sessions, container.settings, container.progress,
                     )
                 }
                 val state by viewModel.state.collectAsStateWithLifecycle()
@@ -212,6 +216,40 @@ fun SpanigationApp(container: AppContainer) {
                     navigation.popBackStack(LIBRARY_VERB_ROUTE, inclusive = true)
                 }
             }
+            composable(Section.PROGRESS.route) {
+                val viewModel = viewModel {
+                    ProgressViewModel(container.progress, container.sessions, container.settings, createSavedStateHandle())
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                // Plain "back" would forget the period and the place on the screen.
+                BackHandler { openSection(Section.TODAY) }
+                LaunchedEffect(state.opensPractice) {
+                    if (state.opensPractice) {
+                        viewModel.practiceOpened()
+                        openPractice()
+                    }
+                }
+                ProgressScreen(
+                    state = state,
+                    actions = ProgressActions(
+                        onPeriod = viewModel::choosePeriod,
+                        onGoal = viewModel::setGoal,
+                        onRepeat = viewModel::repeatMistakes,
+                        onResume = openPractice,
+                        onOpenForm = { slot ->
+                            navigation.navigate(
+                                "${Section.PROGRESS.route}/${slot.verbId}?$TENSE=${slot.category.code}&$FORM=${slot.formId}",
+                            ) { launchSingleTop = true }
+                        },
+                        onToday = { openSection(Section.TODAY) },
+                    ),
+                )
+            }
+            composable(PROGRESS_VERB_ROUTE, listOf(optional(TENSE), optional(FORM))) { entry ->
+                VerbDestination(container, entry, R.string.progress_back) {
+                    navigation.popBackStack(PROGRESS_VERB_ROUTE, inclusive = true)
+                }
+            }
             composable(PRACTICE_ROUTE) {
                 val viewModel = viewModel {
                     PracticeViewModel(
@@ -265,6 +303,13 @@ fun SpanigationApp(container: AppContainer) {
             }
         }
     }
+}
+
+/** A verb opened inside a section still belongs to it. */
+private fun sectionOf(route: String?): Section? = when (route) {
+    LIBRARY_VERB_ROUTE -> Section.LIBRARY
+    PROGRESS_VERB_ROUTE -> Section.PROGRESS
+    else -> Section.entries.find { it.route == route }
 }
 
 private fun optional(name: String) = navArgument(name) {

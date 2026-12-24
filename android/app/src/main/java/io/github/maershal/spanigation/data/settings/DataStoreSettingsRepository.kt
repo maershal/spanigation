@@ -44,6 +44,7 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
                 autoPlayTts = stored[AUTO_PLAY_TTS] ?: defaults.autoPlayTts,
                 verbLayout = VerbLayout.entries.find { it.name == stored[VERB_LAYOUT] } ?: defaults.verbLayout,
                 roundSize = stored[ROUND_SIZE]?.takeIf { it in Settings.ROUND_SIZES } ?: defaults.roundSize,
+                dailyGoal = stored[DAILY_GOAL]?.takeIf { it in Settings.DAILY_GOALS } ?: defaults.dailyGoal,
             )
         }
 
@@ -87,6 +88,10 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         store.edit { it[ROUND_SIZE] = size }
     }
 
+    override suspend fun setDailyGoal(goal: Int) {
+        store.edit { it[DAILY_GOAL] = goal }
+    }
+
     companion object {
         private val THEME = stringPreferencesKey("theme")
         private val ANSWER_METHOD = stringPreferencesKey("answer_method")
@@ -98,6 +103,7 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         private val SPEECH_RATE = floatPreferencesKey("speech_rate")
         private val AUTO_PLAY_TTS = booleanPreferencesKey("auto_play_tts")
         private val ROUND_SIZE = intPreferencesKey("round_size")
+        private val DAILY_GOAL = intPreferencesKey("daily_goal")
 
         /** Create one store per file; DataStore refuses to open the same file twice. */
         fun createStore(scope: CoroutineScope, file: () -> File): DataStore<Preferences> =

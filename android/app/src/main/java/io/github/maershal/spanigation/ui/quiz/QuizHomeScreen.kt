@@ -185,7 +185,7 @@ private fun Secondary(text: String) =
 @Composable
 private fun QuizHomeScreenPreview() {
     val overview = PracticeOverview(
-        open = null, toFix = 3, available = 72, nextDueDay = null, categories = emptyList(), nextRoundIsMixed = true,
+        open = null, toFix = 3, due = 5, newCount = 64, nextDueDay = null, categories = emptyList(), nextRoundIsMixed = true,
     )
     val choices = ExerciseChoices(
         listOf(Level.A1, Level.A2), listOf("Codzienne sytuacje", "Podróże"), sentences = 72, canHideCategory = true,

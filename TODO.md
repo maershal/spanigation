@@ -135,8 +135,17 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: głośnik ma się nazywać „Posłuchaj: …” z czytanym tekstem, a słowo „strzałka” nie może paść w tabelach, książce, notce ani na liście.
 - [ ] Zrzuty 02, 03, 05 i 06 pokazują jeszcze stary znak ✓ i przyciski bez ikon. Odświeżyć przy następnej zmianie karty.
 
+## Po Postępach (P07)
+- [x] Testy na emulatorze, razem z nowymi `StatsDaoTest` i `ProgressFlowTest` (2026-12-24).
+- [x] `docs/01-Wymagania.md`, rozdział C: usunięte zdanie, że cel dzienny nie należy do tej wersji (zgoda właściciela 2026-12-24).
+- [ ] Właściciel ocenia na telefonie, czy cel domyślny 20 i układ ekranu są wygodne.
+- [ ] Na telefonie z TalkBackiem: czy podsumowanie mapy aktywności wystarcza bez oglądania siatki.
+- [ ] Zmierzyć otwieranie „Postępów” na telefonie po dłuższej nauce.
+- [ ] Kopia prywatna (P08) ma objąć też cel dzienny z ustawień.
+
 ## Odłożone do osobnej decyzji
-- [ ] Cel dzienny i historia kart (W2).
+- [x] Cel dzienny (P07, decyzja 186).
+- [ ] Historia kart (W2).
 - [ ] Kiedyś: usunąć rząd cyfr z klawiatury przy wpisywaniu (skutek decyzji 61). Najpierw wypróbować inny typ pola, np. adres strony lub e-mail, i sprawdzić, czy Gboard nadal nie podpowiada „comí”.
 
 ## Prompty

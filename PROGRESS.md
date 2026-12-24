@@ -32,6 +32,8 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - Na ekranie czasownika i w książce przełącznik „W ćwiczeniach” wyłącza całe hasło albo jedną formę, a gwiazdka dodaje hasło do ulubionych. Lista ma filtry „Wszystkie”, „W ćwiczeniach”, „Wyłączone” i „Ulubione” oraz „Włącz wszystko”. Wyłączone hasło zostaje na liście i w wyszukiwarce. Gdy z powodu wyłączeń nie ma czego ćwiczyć, „Dzisiaj” mówi o tym i prowadzi do ich listy.
 
+- „Postępy” na dolnym pasku pokazują cel dzienny, serię dni, mapę ostatnich 12 tygodni, samodzielne odpowiedzi według sposobu i czasu dla wybranego okresu, trudne formy oraz to, ile form stoi na każdym kroku powtórek. Trudna forma otwiera się od razu w swojej odmianie. „Dzisiaj” ma pasek celu i liczby „Do poprawy”, „Zaległe” i „Nowe”.
+
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
 ## Przygotowanie treści
@@ -127,6 +129,22 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Postępy (P07)
+
+2026-12-24 ([decyzje](DECISIONS.md) 186–192). Baza zostaje w wersji 5, bez migracji. W `docs/` zniknęło tylko, za zgodą właściciela, zdanie o celu dziennym poza tą wersją. `content/` i biblioteki bez zmian. Nowe teksty nie zawierają hiszpańskiego, więc `spanish-checker` nie był potrzebny.
+
+| Próba | Wynik |
+|---|---|
+| Kompilacja aplikacji i testów na emulator, lint, w chmurze | Bez błędów; lint zgłasza tylko nowsze wersje |
+| Testy lokalne | 269 z 269, w tym seria, okresy, procenty i mapa |
+| Nowe testy na symulowanym Androidzie (Robolectric, kopia poza repozytorium) | `StatsDaoTest` i `ProgressFlowTest` przechodzą, `SectionBarTest` i `SettingsRepositoryTest` też |
+| Starsze testy tamże: rundy, powtórki, quizy, biblioteka, cała aplikacja | Przebiegi objęły `PracticeFlowTest`, `MainActivityTest`, `LibraryFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, `PracticeStorageTest` i `QuizFlowTest`. Nie przeszło 8 testów. Sześć tak samo nie przechodzi bez tych zmian, `accentCanBeCorrectedOnce` bez nich też zawodzi co kilka prób (2 z 8), a `bookOpenedBeforeAnsweringCountsAsHelp` ma znany błąd testu (PR 59). To nie zastępuje emulatora |
+| Zapytania statystyk przy 100 000 odpowiedzi i 15 480 formach, SQLite na komputerze | Najwolniejsze („Trudne formy”) 0,26 s, wszystkie razem ok. 0,5 s. Na telefonie nie mierzono |
+| Zrzuty ekranu „Postępy” | Obejrzane w obu motywach, na 320 dp z tekstem 200% oraz z paskiem czterech sekcji w dwóch rzędach |
+| Testy na emulatorze, wspólny przebieg dla całego stosu zmian (PR 58, 60–63 i 65, `b2dc8b3`) | 413: 408 przeszło, 1 pominięty (głos es-ES), 4 błędy układu z PR 65. Po ich poprawce `ProgressFlowTest`, `MainActivityTest` i `PracticeFlowTest` przeszły na `159964a`. Samej wersji z PR 60 osobno nie uruchamiano |
+
+Niewykonane jeszcze: TalkBack i telefon właściciela.
 
 ## Wyszukiwanie i biblioteka (P06)
 

@@ -48,15 +48,14 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Four sections are the plan. Until the last one works, two of the others are shown twice. */
 @RunWith(AndroidJUnit4::class)
 class SectionBarTest {
     @get:Rule
     val compose = createComposeRule()
 
     private val two = listOf(Section.TODAY, Section.LIBRARY)
-    private val three = Section.entries.toList()
-    private val four = two + two
+    private val three = listOf(Section.TODAY, Section.QUIZZES, Section.LIBRARY)
+    private val four = Section.entries.toList()
     private val isTab = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
 
     private fun show(size: DpSize, fontScale: Float, content: @Composable () -> Unit) = compose.setContent {
@@ -88,7 +87,7 @@ class SectionBarTest {
         return results.single().lineCount
     }
 
-    private val hasAnyLabel = hasText("Dzisiaj") or hasText("Quizy") or hasText("Biblioteka")
+    private val hasAnyLabel = hasText("Dzisiaj") or hasText("Quizy") or hasText("Biblioteka") or hasText("Postępy")
 
     @Test
     fun twoSectionsStayInOneRowWithLargeText() {
@@ -147,13 +146,13 @@ class SectionBarTest {
         var density by mutableFloatStateOf(1f)
         compose.setContent {
             CompositionLocalProvider(LocalDensity provides Density(density, fontScale = 2f)) {
-                SpanigationTheme(darkTheme = false) { SectionColumn(Section.LIBRARY, three, onSelect = {}) }
+                SpanigationTheme(darkTheme = false) { SectionColumn(Section.LIBRARY, four, onSelect = {}) }
             }
         }
         for (tested in listOf(1.5f, 1.875f, 2.125f, 2.625f, 2.8125f, 3.375f)) {
             density = tested
-            val labels = compose.onAllNodes(hasAnyAncestor(isTab) and hasAnyLabel, useUnmergedTree = true).assertCountEquals(3)
-            for (index in 0 until 3) assertEquals("$tested", 1, lines(labels[index]))
+            val labels = compose.onAllNodes(hasAnyAncestor(isTab) and hasAnyLabel, useUnmergedTree = true).assertCountEquals(4)
+            for (index in 0 until 4) assertEquals("$tested", 1, lines(labels[index]))
         }
     }
 

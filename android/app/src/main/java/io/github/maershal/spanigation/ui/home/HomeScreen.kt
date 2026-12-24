@@ -42,6 +42,8 @@ import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.polishPlural
+import io.github.maershal.spanigation.ui.progress.DailyGoal
+import io.github.maershal.spanigation.ui.progress.GoalStrip
 import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.repeatMistakesText
 import io.github.maershal.spanigation.ui.spanish
@@ -68,6 +70,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading() },
         )
+        state.goal?.let { GoalStrip(it) }
         when (val practice = state.practice) {
             PracticeInfo.Loading -> Unit
             PracticeInfo.Failed -> Text(
@@ -136,6 +139,7 @@ private fun NewRound(practice: PracticeInfo.Ready, actions: HomeActions) {
             SecondaryText(
                 if (overview.nextRoundIsMixed) "$count · ${stringResource(R.string.today_mixed)}" else count,
             )
+            SecondaryText(stringResource(R.string.today_breakdown, overview.toFix, overview.due, overview.newCount))
             MainButton(
                 text = if (size == overview.roundSize) {
                     stringResource(R.string.today_start)
@@ -314,10 +318,11 @@ private val PreviewState = HomeState(
     summary = LibrarySummary(verbs = 12, forms = 72, builds = 72, notes = 1, exercises = 0, hasExamples = true),
     practice = PracticeInfo.Ready(
         PracticeOverview(
-            open = null, toFix = 3, available = 72, nextDueDay = null, categories = listOf(VerbCategory.PRETERITE),
+            open = null, toFix = 3, due = 5, newCount = 64, nextDueDay = null, categories = listOf(VerbCategory.PRETERITE),
             nextRoundIsMixed = true,
         ),
     ),
+    goal = DailyGoal(answers = 12, goal = 20),
 )
 
 @Preview(locale = "pl")

@@ -1,7 +1,23 @@
 package io.github.maershal.spanigation.domain.learning
 
+import kotlin.math.roundToInt
+
 /** [independent] counts right answers given without help; [total] is every graded answer. */
-data class Score(val independent: Int, val total: Int)
+data class Score(val independent: Int, val total: Int) {
+    /**
+     * Whole percents, or null without any answer, which is not the same as 0%. Rounding never claims a perfect or a
+     * hopeless result that is not one.
+     */
+    val percent: Int?
+        get() = when {
+            total == 0 -> null
+            independent == 0 -> 0
+            independent == total -> 100
+            else -> (100.0 * independent / total).roundToInt().coerceIn(1, 99)
+        }
+
+    operator fun plus(other: Score) = Score(independent + other.independent, total + other.total)
+}
 
 /**
  * Results of graded answers following G01a. Help and an accent mistake are marks on an answer, not
