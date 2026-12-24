@@ -26,6 +26,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -43,6 +44,7 @@ import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.settings.VerbLayout
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.library.LibraryScreen
@@ -75,7 +77,7 @@ class LibraryFlowTest {
     private var imports = 0
     private val opened = mutableListOf<String>()
 
-    private fun open(width: Int? = null, fontScale: Float = 1f, darkTheme: Boolean = false) {
+    private fun open(width: Int? = null, height: Int = 640, fontScale: Float = 1f, darkTheme: Boolean = false) {
         viewModel = LibraryViewModel(db.repository, settings, deck, saved)
         restoration.setContent {
             val content = @Composable {
@@ -90,7 +92,7 @@ class LibraryFlowTest {
                 content()
             } else {
                 DeviceConfigurationOverride(
-                    DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, 640.dp)) then
+                    DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, height.dp)) then
                         DeviceConfigurationOverride.FontScale(fontScale),
                 ) { content() }
             }
@@ -471,6 +473,25 @@ class LibraryFlowTest {
         db.execute("ALTER TABLE hidden RENAME TO verbs")
         compose.onNodeWithText("Spróbuj ponownie").assertHeightIsAtLeast(48.dp).performClick()
         waitFor("12 haseł")
+    }
+
+    /** What a keyboard leaves of a small phone with text at 200%. */
+    @Test
+    fun resultIsVisibleAboveTheKeyboard() {
+        importRanked()
+        open(width = 320, height = 300, fontScale = 2f)
+        waitFor("6 haseł")
+        type("zurc")
+        waitFor("1 hasło")
+        waitFor("zurcir")
+        compose.onNodeWithText("zurcir").assertIsDisplayed()
+        compose.onNodeWithText("Ulubione").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        waitFor("W tej grupie nic nie pasuje do „zurc”.")
+        compose.onNodeWithText("Częstość użycia").performScrollTo().performClick()
+        compose.waitUntil(TIMEOUT) { viewModel.state.value.order == VerbOrder.FREQUENCY }
+        type("")
+        compose.waitUntil(TIMEOUT) { runCatching { scrollTo(hasText("Wszystkie")) }.isSuccess }
+        compose.onNodeWithText("Wszystkie").assertIsNotSelected()
     }
 
     @Test
