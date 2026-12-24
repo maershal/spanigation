@@ -140,8 +140,10 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 | `spanish-checker`, nowe teksty | Bez błędów; trzy drobne uwagi do polskich zdań poprawione |
 | Testy na emulatorze (API 37), commit 42a497b | 335: 334 przeszły, 1 pominięty (głos es-ES). Pełny przebieg przerwała awaria systemu emulatora; klasy, których nie ukończył, powtórzono w całości na świeżym |
 | Obejrzane ekrany: zestaw, biblioteka, czasownik, książka, „Dzisiaj” | Jasny i ciemny motyw oraz tekst 200% (w ciemnym) bez ucięć. Znaleziona usterka: z listy otwartej przez „Pokaż wyłączone” nie dało się wrócić na „Dzisiaj”. Poprawiona, z testem |
+| Po poprawkach, commit ed15968: `MainActivityTest`, `VerbFlowTest`, `LibraryFlowTest`, `QuizFlowTest` | 54 z 54. Dwa testy tuż po instalacji na świeżym emulatorze przekroczyły najpierw 30 s oczekiwania na bibliotekę; powtórzona cała klasa przeszła |
+| Ręcznie: powrót z „Pokaż wyłączone” zakładką, przyciskiem wstecz i przez „Quizy”; pojedyncze zaimki, także z tekstem 200% | Działa, nic się nie ucina |
 
-Niewykonane: rozwinięta lista pojedynczych zaimków na zrzutach, prawdziwy głos es-ES, TalkBack i telefon właściciela.
+Niewykonane: prawdziwy głos es-ES, TalkBack i telefon właściciela.
 
 ## Quizy z luką (P04)
 
