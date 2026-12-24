@@ -278,7 +278,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Po przykładach zdań (E01)
 - [x] Testy na emulatorze: cały zestaw, razem z PR 58, 60–62, 65 i 66 (wyniki w [PROGRESS.md](PROGRESS.md)).
-- [ ] Treść: żadna paczka nie ma jeszcze `examples`, więc karta ćwiczenia nic nowego nie pokazuje. Narzędzie do tworzenia paczek (E02) jest gotowe, zdania ma napisać zewnętrzny model; każda paczka wymaga `spanish-checker` i zgody właściciela.
+- [x] Zdania dla 400 czasowników: 2338 w pięciu paczkach `content/przyklady-*.json` (2026-12-24).
+- [ ] Zdania dla 30 haseł z paczki `czasowniki-401-430`.
 - [x] Pole `examples` opisane w `docs/01-Wymagania.md` (format v1), za zgodą właściciela z 2026-12-24.
 - [ ] Na telefonie: rozwinąć „Przykłady”, przefiltrować czas, posłuchać zdania na karcie i przejść oba miejsca z TalkBackiem.
 
