@@ -7,6 +7,9 @@ interface Speaker {
     /** True only with an installed es-ES voice that works offline. Without it no listening button may be shown. */
     val isAvailable: StateFlow<Boolean>
 
+    /** Until this is false, a missing voice may still be found. True from the start, before the first [prepare]. */
+    val isSearching: StateFlow<Boolean>
+
     /** Looks for a voice again, because the user can install one at any time. */
     fun prepare()
 

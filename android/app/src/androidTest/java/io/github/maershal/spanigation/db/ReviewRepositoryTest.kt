@@ -260,6 +260,25 @@ class ReviewRepositoryTest {
     }
 
     @Test
+    fun chosenOptionIsGradedStrictlyAndLeavesNoTextWhenUndone() = runBlocking {
+        val question = question(typed = true)
+        db.execute("UPDATE session_occurrences SET answerMethod = 'MULTIPLE_CHOICE' WHERE sessionId = '${question.sessionId}'")
+        assertEquals(
+            "Only an option may be chosen",
+            GradingResult.Refused(RefusalReason.WRONG_PHASE), reviews.grade(question, Answer.Typed("fui")),
+        )
+        val wrong = reviews.grade(question, Answer.Chosen("fuí"), AccentPolicy.LENIENT) as GradingResult.Recorded
+        assertEquals("No accent is forgiven", Grade.Miss(Mistake.ACCENT), wrong.attempt.grade)
+        assertEquals(AnswerSource.MULTIPLE_CHOICE, wrong.attempt.source)
+        assertEquals(1, db.long("SELECT COUNT(*) FROM session_occurrences WHERE phase = 'CHECKED' AND draftText = 'fuí'"))
+
+        assertTrue(reviews.undoLast(question))
+        assertEquals(0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE draftText <> ''"))
+        val right = reviews.grade(question, Answer.Chosen("fui")) as GradingResult.Recorded
+        assertEquals(Grade.Hit, right.attempt.grade)
+    }
+
+    @Test
     fun onlyTheLastGradeOfAnOpenRoundCanBeUndone() = runBlocking {
         suspend fun refused(question: OccurrenceKey) {
             val before = db.dump()

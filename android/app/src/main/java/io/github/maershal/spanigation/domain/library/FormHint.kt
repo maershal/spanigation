@@ -1,7 +1,5 @@
 package io.github.maershal.spanigation.domain.library
 
-import io.github.maershal.spanigation.domain.content.searchKey
-
 /**
  * What a card may say before the answer, in two steps. Never holds the answer itself, so no screen can show it early.
  * The first step says only how the form is built. The second one has an [opening], which gives a part of it away.
@@ -21,7 +19,7 @@ data class FormHint(
 
     companion object {
         fun of(infinitive: String, answer: String, change: FormChange?, withOpening: Boolean) = FormHint(
-            infinitiveEnding = searchKey(infinitive).removeSuffix("se").takeLast(2).takeIf { it in setOf("ar", "er", "ir") },
+            infinitiveEnding = infinitiveEnding(infinitive),
             kind = change?.kind,
             opening = if (withOpening) Opening(maskOf(answer), isLastWord = ' ' in answer, change?.withoutResult()) else null,
         )

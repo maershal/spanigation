@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 4) pamięta wyłączenia z ćwiczeń, a nowe rundy je pomijają (11a); przełączników na ekranie jeszcze nie ma. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela. „Zmień zestaw” wybiera czasy, osoby i częstość czasowników; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 4) pamięta wyłączenia z ćwiczeń, a nowe rundy je pomijają (11a); przełączników na ekranie jeszcze nie ma. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03). „Zmień zestaw” wybiera czasy, osoby i częstość czasowników; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
@@ -8,6 +8,7 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby i miejsca w rankingu. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
+- „Wybieram” daje najwyżej cztery opcje, a „Ze słuchu” czyta bezokolicznik zamiast go pokazywać. Gdy opcji lub głosu es-ES brakuje, karta jest zadana w myślach i mówi o tym. Z klawiaturą sprzętową działają skróty.
 - „Cofnij ocenę” cofa ostatnią ocenę: samoocenę z następnej karty lub podsumowania, wpisaną odpowiedź przed „Dalej”. Termin wraca do poprzedniego, a cofnięta ocena zostaje w historii.
 - „Podpowiedź” najpierw podaje typ zmiany i grupę czasownika, a za drugim razem początek odpowiedzi. Tylko drugi krok jest pomocą.
 - Ikona nad kartą otwiera opcje: ukryte znaczenie, zasada dla samego akcentu, tempo i samoczynne czytanie odpowiedzi, długość rundy. Bez głosu es-ES jest tam tylko rada, jak go zainstalować.
@@ -123,6 +124,19 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sprawdzone przy nowych sposobach odpowiadania (P03)
+
+2026-12-23 ([decyzje](DECISIONS.md) 162–167). Baza zostaje w wersji 4. `docs/`, `content/` i biblioteki bez zmian.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne | 242 z 242, w tym dobór opcji: powtarzalność, brak powtórzeń, wykluczenie wszystkich poprawnych wariantów, mała pula |
+| Kompilacja aplikacji i testów na emulator, lint | Bez błędów |
+| Testy na emulatorze, API 37, jeden pełny przebieg | 300: 299 przeszło, 1 pominięty (głos es-ES, którego emulator nie ma) |
+| Obejrzane ekrany | „Wybieram” przed odpowiedzią i po błędnej, w obu motywach; karta bez głosu; menu przy tekście 200%. Dwie usterki menu poprawione: nazwa niedostępnego sposobu na przycisku i nierówne napisy |
+
+Niewykonane: karta „Ze słuchu” z prawdziwym głosem es-ES, prawdziwa klawiatura, TalkBack, telefon właściciela.
 
 ## Sprawdzone przy wygodzie rundy (P02)
 

@@ -71,6 +71,12 @@ interface LibraryRepository {
         topics: Set<String> = emptySet(),
     ): List<ExerciseCandidate>
 
+    /**
+     * Forms of other verbs in the tense and person of [slot], those most like its verb first, see [VerbLikeness].
+     * At most [limit].
+     */
+    suspend fun formsLike(slot: FormSlot, limit: Int): List<VerbForm>
+
     /** What a practice set can be chosen from. Content switched off in practice counts too. */
     suspend fun practiceChoices(): PracticeChoices
 

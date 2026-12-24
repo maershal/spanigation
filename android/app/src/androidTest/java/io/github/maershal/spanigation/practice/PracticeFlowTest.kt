@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.PlatformTextInputMethodRequest
@@ -36,12 +37,14 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.doubleClick
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -49,13 +52,16 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.then
+import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.DpSize
@@ -159,6 +165,7 @@ class PracticeFlowTest {
     /** Follows the contract of [Speaker] without any sound. Nothing it reads ever ends by itself. */
     private class FakeSpeaker : Speaker {
         override val isAvailable = MutableStateFlow(true)
+        override val isSearching = MutableStateFlow(false)
         val heard = mutableListOf<String>()
         var reading: String? = null
         var searches = 0
@@ -1870,7 +1877,246 @@ class PracticeFlowTest {
         assertEquals("Grades are kept", 1, attempts())
     }
 
+    // Multiple choice
+
+    @Test
+    fun chosenOptionIsGradedAndMarkedNotOnlyByColour() {
+        openRound(AnswerMethod.MULTIPLE_CHOICE)
+        waitFor("conseguí")
+        val options = options()
+        assertEquals("Without repetitions", 4, options.toSet().size)
+        compose.onNodeWithText("Wybieram").assertIsSelected()
+        restart()
+        waitFor("conseguí")
+        assertEquals("The same after a restart", options, options())
+
+        val wrong = options.first { it != "conseguí" }
+        tap(wrong)
+        waitFor("Dalej")
+        assertEquals(1, attempts())
+        compose.onNode(hasStateDescription("poprawna odpowiedź")).assert(hasText("conseguí"))
+        compose.onNode(hasStateDescription("Twój wybór, błędny")).assert(hasText(wrong))
+        restart()
+        waitFor("Dalej")
+        assertEquals("The options keep their places", options, options().filter { it in options }.takeLast(4))
+
+        tap(UNDO)
+        waitUntilGone("Dalej")
+        assertEquals(options, options())
+        tap("conseguí")
+        waitFor("Dalej")
+        compose.onNode(hasStateDescription("Twój wybór, poprawny")).assert(hasText("conseguí"))
+        assertEquals("One of them was taken back", 1, db.long("SELECT COUNT(*) FROM attempts WHERE voidedAt IS NULL"))
+        tap("Dalej")
+        waitFor("Karta 2 z 10")
+    }
+
+    @Test
+    fun tooSmallLibraryAsksInMind() {
+        runBlocking { db.import(GAPS_PACK) }
+        show(AnswerMethod.MULTIPLE_CHOICE)
+        waitFor("Karta 1 z 4")
+        waitFor(NO_OPTIONS)
+        tap(REVEAL)
+        tap("Umiem")
+        waitFor("Karta 2 z 4")
+        waitFor(NO_OPTIONS)
+        assertEquals("Reported as what it was", 1, db.long("SELECT COUNT(*) FROM attempts WHERE answerMethod = 'IN_MIND'"))
+        assertEquals("The choice of the user stays", AnswerMethod.MULTIPLE_CHOICE, question().answerMethod)
+    }
+
+    // Audio only
+
+    @Test
+    fun audioCardIsHeardAndKeepsItsText() {
+        openRound(AnswerMethod.AUDIO_ONLY)
+        waitFor("Posłuchaj ponownie")
+        compose.waitUntil(TIMEOUT) { speaker.heard.isNotEmpty() }
+        settle()
+        assertEquals("Once", listOf("conseguir"), speaker.heard)
+        assertFalse("The infinitive is the question", allTexts().any { "conseguir" in it || "zdobyć" in it })
+        tap(SHOW_MEANING)
+        waitUntilGone(SHOW_MEANING)
+        assertFalse(allTexts().any { "conseguir" in it })
+        tap("Pokaż tekst bezokolicznika")
+        waitFor("conseguir")
+        assertFalse("It is no help", question().helped)
+
+        tap("Książka")
+        tap("Wróć do karty")
+        waitFor("Posłuchaj ponownie")
+        settle()
+        assertEquals("Coming back does not repeat it", listOf("conseguir"), speaker.heard)
+
+        tap(REVEAL)
+        waitFor("Umiem")
+        waitFor("conseguí")
+        assertEquals("Although reading at once is off", listOf("conseguir", "conseguí"), speaker.heard)
+        tap("Umiem")
+        waitFor("Karta 2 z 10")
+        compose.waitUntil(TIMEOUT) { speaker.heard.size == 3 }
+        assertEquals("aprender", speaker.heard.last())
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE answerMethod = 'AUDIO_ONLY'"))
+    }
+
+    @Test
+    fun audioCardWithoutVoiceIsAskedInMind() {
+        speaker.isAvailable.value = false
+        openRound(AnswerMethod.AUDIO_ONLY)
+        waitFor(NO_VOICE)
+        waitFor("conseguir")
+        compose.onNodeWithText("Ze słuchu").assertDoesNotExist()
+        tap(REVEAL)
+        tap("Umiem")
+        waitFor("Karta 2 z 10")
+        assertEquals("Reported as what it was", 1, db.long("SELECT COUNT(*) FROM attempts WHERE answerMethod = 'IN_MIND'"))
+        assertEquals(emptyList<String>(), speaker.heard)
+
+        // Installed in the meantime.
+        speaker.isAvailable.value = true
+        waitUntilGone(NO_VOICE)
+        waitFor("Posłuchaj ponownie")
+        compose.waitUntil(TIMEOUT) { speaker.heard == listOf("aprender") }
+        compose.onNodeWithText("Ze słuchu").assertIsSelected()
+
+        speaker.isAvailable.value = false
+        waitFor(NO_VOICE)
+        tap("Jak zainstalować głos")
+        waitFor("Długość rundy")
+    }
+
+    @Test
+    fun lookingForVoiceDoesNotGiveTheInfinitiveAway() {
+        speaker.isSearching.value = true
+        speaker.isAvailable.value = false
+        openRound(AnswerMethod.AUDIO_ONLY)
+        waitFor("Szukam głosu hiszpańskiego…")
+        assertFalse(allTexts().any { "conseguir" in it })
+        compose.onNodeWithText(NO_VOICE).assertDoesNotExist()
+        speaker.isSearching.value = false
+        waitFor(NO_VOICE)
+    }
+
+    // Hardware keyboard
+
+    @Test
+    fun keysRevealRateAndTakeBack() {
+        openRound()
+        waitFor(REVEAL)
+        press(Key.Two)
+        assertEquals("Not a key of this stage", "QUESTION", question().phase.name)
+        press(Key.Spacebar)
+        waitFor("Umiem")
+        press(Key.Two)
+        waitFor("Karta 2 z 10")
+        press(Key.Enter)
+        waitFor("Umiem")
+        press(Key.DirectionLeft)
+        waitFor("Karta 3 z 10")
+        assertEquals(2, attempts())
+
+        press(Key.U)
+        waitFor("Karta 2 z 10")
+        waitFor("Umiem")
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE voidedAt IS NOT NULL"))
+        press(Key.DirectionRight)
+        waitFor("Karta 3 z 10")
+
+        press(Key.B)
+        waitFor("Budowa formy")
+        press(Key.B)
+        waitFor(REVEAL)
+        press(Key.R)
+        assertEquals(listOf("hacer"), speaker.heard)
+        press(Key.Spacebar)
+        waitFor("Umiem")
+    }
+
+    @Test
+    fun heldAndModifiedKeysDoNothingMore() {
+        openRound()
+        waitFor(REVEAL)
+        pause()
+        compose.onNode(isRoot()).performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.R) } }
+        settle()
+        assertEquals(emptyList<String>(), speaker.heard)
+
+        compose.onNode(isRoot()).performKeyInput { keyDown(Key.Spacebar) }
+        settle()
+        assertEquals("Only when it is released", "QUESTION", question().phase.name)
+        compose.onNode(isRoot()).performKeyInput {
+            advanceEventTime(2_000)
+            keyUp(Key.Spacebar)
+        }
+        waitFor("Umiem")
+        settle()
+        assertEquals(0, attempts())
+    }
+
+    @Test
+    fun digitsChooseOptions() {
+        openRound(AnswerMethod.MULTIPLE_CHOICE)
+        waitFor("conseguí")
+        press(listOf(Key.One, Key.Two, Key.Three, Key.Four)[options().indexOf("conseguí")])
+        waitFor("Dalej")
+        waitFor("Oceniono: 1")
+        press(Key.Enter)
+        waitFor("Karta 2 z 10")
+    }
+
+    @Test
+    fun fieldTakesEveryKeyWhileTyping() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz formę bez yo")
+        compose.waitUntil(TIMEOUT) { keyboardRequest != null }
+        for (key in listOf(Key.R, Key.B, Key.U, Key.One)) press(key)
+        waitForField("rbu1")
+        assertEquals(emptyList<String>(), speaker.heard)
+        press(Key.Enter)
+        waitFor("Dalej")
+        settle()
+        assertEquals("The same press does not leave the result", 0, question().key.position)
+        press(Key.Enter)
+        waitFor("Karta 2 z 10")
+    }
+
     // Layout
+
+    @Test
+    fun fourMethodsStandInOneRowOnAnOrdinaryPhone() {
+        fontScale = 1f
+        forcedSize = DpSize(411.dp, 800.dp)
+        openRound()
+        val methods = listOf("W myślach", "Wpisuję", "Wybieram", "Ze słuchu")
+        assertEquals(1, methods.map { top(it) }.toSet().size)
+        for (method in methods) compose.onNodeWithText(method).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+    }
+
+    /** The menu says how the card is really asked, and choosing it there makes it permanent. */
+    @Test
+    fun menuOfMethodsWithoutVoiceShowsTheReplacement() {
+        speaker.isAvailable.value = false
+        forcedSize = DpSize(320.dp, 560.dp)
+        openRound(AnswerMethod.AUDIO_ONLY)
+        waitFor(NO_VOICE)
+        compose.onNodeWithText("Ze słuchu").assertDoesNotExist()
+        tap("W myślach")
+        waitFor("Wybieram")
+        pause()
+        compose.onNode(hasText("W myślach") and hasAnyAncestor(isPopup())).performClick()
+        waitUntilGone(NO_VOICE)
+        assertEquals(AnswerMethod.IN_MIND, settings.settings.value.answerMethod)
+    }
+
+    @Test
+    fun optionsAreReachableOnSmallScreenWithLargeText() {
+        forcedSize = DpSize(320.dp, 560.dp)
+        openRound(AnswerMethod.MULTIPLE_CHOICE)
+        waitFor("conseguí")
+        for (option in options()) {
+            compose.onNodeWithText(option).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
+    }
 
     /** The keyboard of the device opens as well and takes its part of this height. */
     @Test
@@ -1884,9 +2130,11 @@ class PracticeFlowTest {
             compose.onNodeWithText("$key").performScrollTo().assertIsDisplayed()
                 .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
         }
-        for (button in listOf("Sprawdź", "Nie wiem", "W myślach")) {
+        for (button in listOf("Sprawdź", "Nie wiem", "Wpisuję")) {
             compose.onNodeWithText(button).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         }
+        // With large text the methods are in a menu.
+        tap("Wpisuję")
         tap("W myślach")
         tap(REVEAL)
         waitFor("Umiem")
@@ -2122,6 +2370,16 @@ class PracticeFlowTest {
         return questions.map { it.item.id }
     }
 
+    /** The options of the first card, in their order on the screen. */
+    private fun options() = allTexts().filter { it in CONSEGUIR_FORMS }
+
+    /** Like [tap], for a key of a hardware keyboard. */
+    private fun press(key: Key) {
+        pause()
+        compose.onNode(isRoot()).performKeyInput { pressKey(key) }
+        compose.waitForIdle()
+    }
+
     private fun question(): SessionQuestion =
         checkNotNull(runBlocking { sessions.resume(ItemKind.FORM) }?.current)
 
@@ -2236,6 +2494,9 @@ class PracticeFlowTest {
     private companion object {
         const val TIMEOUT = 10_000L
         const val REVEAL = "Stuknij, aby pokazać odpowiedź"
+        const val NO_VOICE = "Brak głosu hiszpańskiego (es-ES), który działa bez internetu. Przeczytaj bezokolicznik i odpowiedz w myślach."
+        const val NO_OPTIONS = "W bibliotece jest za mało podobnych form, żeby ułożyć opcje. Odpowiedz w myślach."
+        val CONSEGUIR_FORMS = setOf("conseguí", "conseguiste", "consiguió", "conseguimos", "conseguisteis", "consiguieron")
         const val BLANK = "Wpisz formę albo wybierz „Nie wiem”."
         const val TOO_LONG = "Tekst bez zmian. Limit: 120 znaków."
         const val HELPED = "Z pomocą · wróci do powtórki"

@@ -13,10 +13,12 @@ import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,6 +36,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -58,6 +62,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
@@ -71,9 +76,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -82,6 +90,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.maershal.spanigation.R
@@ -94,12 +103,14 @@ import io.github.maershal.spanigation.domain.library.FormChange
 import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.ui.FoldArrow
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.badgeLabel
+import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
@@ -118,6 +129,10 @@ internal const val STACKING_SCALE = 1.3f
 
 private val KEYBOARD_SETTLED = 100.milliseconds
 
+private val OPTION_GAP = 8.dp
+private val OPTION_PADDING = 8.dp
+private val OPTION_ICON = 24.dp
+
 /** [onAllTenses] opens the table of all tenses of a verb at the given one. The book stays open below it. */
 @Composable
 fun PracticeScreen(
@@ -131,6 +146,7 @@ fun PracticeScreen(
     // Consumed by the card that appears once the book is closed.
     val returning = remember { mutableStateOf(false) }
     var showsOptions by rememberSaveable { mutableStateOf(false) }
+    val shortcuts = remember { Shortcuts() }
     if (step is PracticeStep.Book) {
         BackHandler { actions.closeBook(step.key) }
         LaunchedEffect(step.key) { returning.value = true }
@@ -138,7 +154,11 @@ fun PracticeScreen(
     // A new question and the book start at the top of the page.
     key((step as? PracticeStep.Card)?.key, (step as? PracticeStep.Book)?.key) {
         // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
-        ScreenColumn(modifier, spacing = 8.dp, fillsHeight = (step as? PracticeStep.Card)?.stage?.isRoomy == true) {
+        ScreenColumn(
+            modifier = modifier.shortcuts(shortcuts, state, actions),
+            spacing = 8.dp,
+            fillsHeight = (step as? PracticeStep.Card)?.stage?.isRoomy == true,
+        ) {
             if (step !is PracticeStep.Book) {
                 ScreenHeader(stringResource(R.string.practice_title), R.string.practice_back, onBack) {
                     IconButton({ showsOptions = true }, Modifier.size(48.dp)) {
@@ -148,7 +168,7 @@ fun PracticeScreen(
             }
             when (step) {
                 PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
-                is PracticeStep.Card -> Question(step, state, actions, returning)
+                is PracticeStep.Card -> Question(step, state, actions, returning, shortcuts, onOptions = { showsOptions = true })
                 is PracticeStep.Book -> BookContent(step, state, actions, onAllTenses)
                 is PracticeStep.Finished -> {
                     SummaryCard(step, actions)
@@ -170,7 +190,7 @@ fun ListeningWhileResumed(speaker: Speaker) {
 }
 
 /** The keyboard is closed, so the card may take all the height left. Typing needs a compact one. */
-private val CardStage.isRoomy get() = this == CardStage.InMind || this is CardStage.Revealed
+private val CardStage.isRoomy get() = this == CardStage.InMind || this == CardStage.AudioOnly || this is CardStage.Revealed
 
 /** [returning] says that the book has just been closed; the focus then goes back to its button. */
 @Composable
@@ -179,6 +199,8 @@ private fun ColumnScope.Question(
     state: PracticeState,
     actions: PracticeActions,
     returning: MutableState<Boolean>,
+    shortcuts: Shortcuts,
+    onOptions: () -> Unit,
 ) {
     val stage = card.stage
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -194,7 +216,9 @@ private fun ColumnScope.Question(
             )
         }
         ProgressBar(card.marks, card.key.position)
-        MethodSwitch(stage.method, enabled = !stage.isAnswered, actions::setMethod)
+        val hasAudio = state.canListen || stage == CardStage.AudioOnly
+        MethodSwitch(card.method, hasAudio, enabled = !stage.isAnswered, actions::setMethod)
+        card.fallback?.let { FallbackNotice(it, onOptions) }
     }
 
     val questionFocus = remember { FocusRequester() }
@@ -202,19 +226,23 @@ private fun ColumnScope.Question(
     val bookFocus = remember { FocusRequester() }
     val hidesMeaning = state.options.hideTranslation
     val showMeaning = { actions.showMeaning(card.key) }
-    VerbHeading(
-        verb = card.title.verb,
-        keepsPlaceOfButton = hidesMeaning,
-        onShowMeaning = showMeaning.takeIf { hidesMeaning && !stage.isAnswered && state.meaningShown != card.key },
-        modifier = Modifier
-            .focusRequester(questionFocus)
-            .focusable()
-            .padding(vertical = if (stage.isRoomy) 16.dp else 0.dp),
-    )
+    if (stage == CardStage.AudioOnly) {
+        AudioHeading(card, state, actions, questionFocus)
+    } else {
+        VerbHeading(
+            verb = card.title.verb,
+            keepsPlaceOfButton = hidesMeaning,
+            onShowMeaning = showMeaning.takeIf { hidesMeaning && !stage.isAnswered && state.meaningShown != card.key },
+            modifier = Modifier
+                .focusRequester(questionFocus)
+                .focusable()
+                .padding(vertical = if (stage.isRoomy) 16.dp else 0.dp),
+        )
+    }
     val reveal = { actions.reveal(card.key) }
     CardWithBadge(
         category = card.title.slot.category,
-        onClick = reveal.takeIf { stage == CardStage.InMind },
+        onClick = reveal.takeIf { stage == CardStage.InMind || stage == CardStage.AudioOnly },
         modifier = if (stage.isRoomy) Modifier.weight(1f) else Modifier,
         arrangement = if (stage.isRoomy) Arrangement.SpaceEvenly else Arrangement.spacedBy(8.dp),
     ) {
@@ -222,11 +250,15 @@ private fun ColumnScope.Question(
             Text(spanish(card.pronoun), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         }
         when (stage) {
-            CardStage.InMind -> {
+            CardStage.InMind, CardStage.AudioOnly -> {
                 AnswerLine { Gap() }
                 RevealPrompt()
             }
-            is CardStage.Typing -> AnswerField(card, stage.field, state.problem, state.problemCount, answerFocus, actions)
+            is CardStage.Choosing -> AnswerLine { Gap() }
+            is CardStage.Typing -> {
+                val field = Modifier.focusRequester(answerFocus).onFocusChanged { shortcuts.isFieldFocused = it.isFocused }
+                AnswerField(card, stage.field, state.problem, state.problemCount, field, actions)
+            }
             is CardStage.Revealed -> {
                 AnswerLine { Solution(stage.answers, Modifier.focusRequester(answerFocus)) }
                 // Keeps the place of the prompt, so that the card does not change its height.
@@ -238,16 +270,17 @@ private fun ColumnScope.Question(
             is CardStage.Checked -> {
                 Solution(stage.answers, Modifier.focusRequester(answerFocus))
                 OtherVariants(stage.answers)
-                FeedbackText(stage.feedback)
+                FeedbackText(stage.feedback, isTyped = stage.choice == null)
             }
         }
     }
     when (stage) {
         // The rating buttons will need this place, so nothing moves when they appear.
-        CardStage.InMind -> Box {
+        CardStage.InMind, CardStage.AudioOnly -> Box {
             SelfAssessment(Modifier.reserved(), enabled = false, onRate = {})
             Hint(stringResource(R.string.practice_reveal_hint), Modifier.fillMaxWidth())
         }
+        is CardStage.Choosing -> Options(stage.options, onChoose = { actions.choose(card.key, it) })
         is CardStage.Typing -> {
             SpanishKeys(actions::insert)
             AboveKeyboard(state.problemCount) {
@@ -262,6 +295,7 @@ private fun ColumnScope.Question(
         }
         is CardStage.Revealed -> SelfAssessment(onRate = { actions.rate(card.key, it) })
         is CardStage.Checked -> {
+            stage.choice?.let { Options(it.options, OptionsResult(right = stage.answers.first(), picked = it.picked)) }
             val isLast = card.key.position == card.marks.lastIndex
             MainButton(
                 text = stringResource(if (isLast) R.string.practice_to_summary else R.string.practice_next),
@@ -293,7 +327,8 @@ private fun ColumnScope.Question(
             modifier = itemModifier.focusRequester(bookFocus).focusProperties { canFocus = true },
             icon = R.drawable.ic_book,
         )
-        if (state.canListen) {
+        // An audio card has a button of its own, which does not name the word.
+        if (state.canListen && stage != CardStage.AudioOnly) {
             SideButton(
                 text = stringResource(R.string.listen),
                 onClick = { actions.listen(card.spoken) },
@@ -316,11 +351,14 @@ private fun ColumnScope.Question(
     LaunchedEffect(card.key, stage::class) {
         if (returning.value) {
             returning.value = false
-            bookFocus.requestFocus()
-            return@LaunchedEffect
+            if (!shortcuts.hasClosedBook) {
+                bookFocus.requestFocus()
+                return@LaunchedEffect
+            }
+            shortcuts.hasClosedBook = false
         }
         // A screen reader has to read the new question first. Everyone else can start typing at once.
-        val readQuestion = stage == CardStage.InMind ||
+        val readQuestion = stage == CardStage.InMind || stage == CardStage.AudioOnly || stage is CardStage.Choosing ||
             stage is CardStage.Typing && accessibility?.isTouchExplorationEnabled == true
         (if (readQuestion) questionFocus else answerFocus).requestFocus()
     }
@@ -353,18 +391,106 @@ private fun ProgressBar(marks: List<Mark>, position: Int) {
     }
 }
 
+private val AnswerMethod.label: Int
+    get() = when (this) {
+        AnswerMethod.IN_MIND -> R.string.practice_in_mind
+        AnswerMethod.TYPED -> R.string.practice_typed
+        AnswerMethod.MULTIPLE_CHOICE -> R.string.practice_choose
+        AnswerMethod.AUDIO_ONLY -> R.string.practice_audio
+    }
+
+/**
+ * All methods in as few rows as they need, or a menu when the text is enlarged. Without a voice [hasAudio] leaves one
+ * of them out, and then nothing may be selected.
+ */
 @Composable
-private fun MethodSwitch(selected: AnswerMethod, enabled: Boolean, onSelect: (AnswerMethod) -> Unit) {
-    SideBySide(Modifier.selectableGroup().alpha(if (enabled) 1f else 0.5f)) { itemModifier ->
-        for (method in AnswerMethod.entries) {
-            val label = stringResource(
-                when (method) {
-                    AnswerMethod.IN_MIND -> R.string.practice_in_mind
-                    AnswerMethod.TYPED -> R.string.practice_typed
-                },
+private fun MethodSwitch(selected: AnswerMethod, hasAudio: Boolean, enabled: Boolean, onSelect: (AnswerMethod) -> Unit) {
+    val methods = AnswerMethod.entries.filter { it != AnswerMethod.AUDIO_ONLY || hasAudio }
+    val look = Modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.5f)
+    if (LocalDensity.current.fontScale > STACKING_SCALE) {
+        MethodMenu(methods, selected, enabled, onSelect, look)
+        return
+    }
+    FlowRow(
+        modifier = look.selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        for (method in methods) {
+            ChoiceButton(
+                label = stringResource(method.label),
+                isSelected = method == selected,
+                onSelect = { onSelect(method) },
+                enabled = enabled,
+                // Lets four of them stand in one row on an ordinary phone.
+                padding = 8.dp,
             )
-            ChoiceButton(label, isSelected = method == selected, onSelect = { onSelect(method) }, itemModifier, enabled)
         }
+    }
+}
+
+@Composable
+private fun MethodMenu(
+    methods: List<AnswerMethod>,
+    selected: AnswerMethod,
+    enabled: Boolean,
+    onSelect: (AnswerMethod) -> Unit,
+    modifier: Modifier,
+) {
+    var isOpen by remember { mutableStateOf(false) }
+    val shape = MaterialTheme.shapes.small
+    Box(modifier) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .clip(shape)
+                .border(1.dp, MaterialTheme.colorScheme.outline, shape)
+                .clickable(enabled, stringResource(R.string.practice_change_method), Role.DropdownList) { isOpen = true }
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // A chosen method that is not offered now is replaced by a card asked in mind.
+            val shown = if (selected in methods) selected else AnswerMethod.IN_MIND
+            Text(stringResource(shown.label), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+            FoldArrow(isOpen)
+        }
+        DropdownMenu(isOpen, onDismissRequest = { isOpen = false }) {
+            for (method in methods) {
+                val isSelected = method == selected
+                DropdownMenuItem(
+                    text = { Text(stringResource(method.label)) },
+                    onClick = {
+                        isOpen = false
+                        if (!isSelected) onSelect(method)
+                    },
+                    modifier = Modifier.semantics { this.selected = isSelected },
+                    // The empty place keeps all names in one line.
+                    leadingIcon = {
+                        if (isSelected) {
+                            Icon(painterResource(R.drawable.ic_check), contentDescription = null)
+                        } else {
+                            Spacer(Modifier.size(24.dp))
+                        }
+                    },
+                )
+            }
+        }
+    }
+}
+
+/** Says why the card is asked in another way than the user has chosen. */
+@Composable
+private fun FallbackNotice(fallback: Fallback, onOptions: () -> Unit) {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        val text = when (fallback) {
+            Fallback.NO_VOICE -> R.string.fallback_no_voice
+            Fallback.NO_OPTIONS -> R.string.fallback_no_options
+        }
+        Hint(stringResource(text), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        // The options hold the whole instruction, which is too long to be read with every card.
+        if (fallback == Fallback.NO_VOICE) QuietButton(R.string.fallback_install_voice, onOptions)
     }
 }
 
@@ -376,6 +502,7 @@ internal fun ChoiceButton(
     onSelect: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    padding: Dp = 12.dp,
 ) {
     val shape = MaterialTheme.shapes.small
     val background = if (isSelected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent
@@ -386,7 +513,7 @@ internal fun ChoiceButton(
             .background(background)
             .border(1.dp, MaterialTheme.colorScheme.outline, shape)
             .selectable(isSelected, enabled, Role.RadioButton) { if (!isSelected) onSelect() }
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = padding, vertical = 8.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -399,11 +526,11 @@ internal fun ChoiceButton(
 
 /** Two equal elements in a row, or one under another when the text is enlarged. */
 @Composable
-private fun SideBySide(modifier: Modifier = Modifier, content: @Composable (itemModifier: Modifier) -> Unit) {
+private fun SideBySide(content: @Composable (itemModifier: Modifier) -> Unit) {
     if (LocalDensity.current.fontScale > STACKING_SCALE) {
-        Column(modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { content(Modifier.fillMaxWidth()) }
+        Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { content(Modifier.fillMaxWidth()) }
     } else {
-        Row(modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { content(Modifier.weight(1f)) }
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { content(Modifier.weight(1f)) }
     }
 }
 
@@ -434,6 +561,114 @@ internal fun VerbHeading(
             style = MaterialTheme.typography.headlineLarge,
             textAlign = TextAlign.Center,
         )
+    }
+}
+
+/** The question of an audio card. Neither the infinitive nor its meaning is on the screen until asked for. */
+@Composable
+private fun AudioHeading(
+    card: PracticeStep.Card,
+    state: PracticeState,
+    actions: PracticeActions,
+    focus: FocusRequester,
+) {
+    val verb = card.title.verb
+    val showsInfinitive = state.infinitiveShown == card.key
+    val showsMeaning = state.meaningShown == card.key
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            text = stringResource(if (state.canListen) R.string.practice_audio_prompt else R.string.practice_audio_searching),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.focusRequester(focus).focusable(),
+        )
+        if (state.canListen) {
+            SideButton(
+                text = stringResource(R.string.listen_again),
+                onClick = { actions.listen(card.spoken) },
+                modifier = Modifier.padding(vertical = 8.dp),
+                icon = R.drawable.ic_volume,
+            )
+        }
+        if (showsMeaning) Text(verb.pl, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        if (showsInfinitive) {
+            Text(spanish(verb.lemma), style = MaterialTheme.typography.headlineLarge, textAlign = TextAlign.Center)
+        }
+        FlowRow(horizontalArrangement = Arrangement.Center) {
+            if (!showsInfinitive) QuietButton(R.string.practice_show_infinitive, { actions.showInfinitive(card.key) })
+            if (!showsMeaning) QuietButton(R.string.practice_show_meaning, { actions.showMeaning(card.key) })
+        }
+    }
+}
+
+private data class OptionsResult(val right: String, val picked: String)
+
+/**
+ * In two columns when every option fits in one line there, otherwise one under another. With a [result] the options
+ * stay in their places and only show which was right and which was picked.
+ */
+@Composable
+private fun Options(options: List<String>, result: OptionsResult? = null, onChoose: (String) -> Unit = {}) {
+    val style = MaterialTheme.typography.titleMedium
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val half = (maxWidth - OPTION_GAP) / 2
+        val fitsInHalf = options.all { fitInOneRow(listOf(it), style, half, gap = 0.dp, padding = OPTION_PADDING + OPTION_ICON) }
+        val columns = if (fitsInHalf) 2 else 1
+        Column(verticalArrangement = Arrangement.spacedBy(OPTION_GAP)) {
+            for (row in options.chunked(columns)) {
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(OPTION_GAP)) {
+                    for (option in row) Option(option, style, result, { onChoose(option) }, Modifier.weight(1f))
+                    // Three options leave one place empty.
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+/** The result is told by an icon and by words for a screen reader, not only by a colour. */
+@Composable
+private fun Option(text: String, style: TextStyle, result: OptionsResult?, onChoose: () -> Unit, modifier: Modifier) {
+    val palette = LocalPalette.current
+    val shape = MaterialTheme.shapes.small
+    val isRight = text == result?.right
+    val isPicked = text == result?.picked
+    val color = when {
+        isRight -> palette.success
+        isPicked -> palette.error
+        else -> MaterialTheme.colorScheme.onSurface
+    }
+    val state = when {
+        isRight && isPicked -> stringResource(R.string.option_picked_right)
+        isRight -> stringResource(R.string.option_right)
+        isPicked -> stringResource(R.string.option_picked_wrong)
+        else -> null
+    }
+    Box(
+        modifier = modifier
+            .heightIn(min = 52.dp)
+            .clip(shape)
+            .border(if (state == null) 1.dp else 2.dp, if (state == null) MaterialTheme.colorScheme.outline else color, shape)
+            .then(
+                if (result == null) {
+                    Modifier.clickable(role = Role.Button, onClick = onChoose)
+                } else {
+                    Modifier.semantics(mergeDescendants = true) { if (state != null) stateDescription = state }
+                },
+            )
+            .padding(horizontal = OPTION_PADDING, vertical = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (state != null) {
+            Icon(
+                painter = painterResource(if (isRight) R.drawable.ic_check else R.drawable.ic_clear),
+                contentDescription = null,
+                modifier = Modifier.align(Alignment.CenterStart).size(20.dp),
+                tint = color,
+            )
+        }
+        // The place of the icon is kept on both sides, so that the text does not move.
+        Text(spanish(text), Modifier.padding(horizontal = OPTION_ICON), color, style = style, textAlign = TextAlign.Center)
     }
 }
 
@@ -652,7 +887,7 @@ private fun ColumnScope.AnswerField(
     field: TextFieldState,
     problem: TypingProblem?,
     problemCount: Int,
-    focus: FocusRequester,
+    modifier: Modifier,
     actions: PracticeActions,
 ) {
     val message = when (problem) {
@@ -668,9 +903,8 @@ private fun ColumnScope.AnswerField(
     WithoutSuggestions {
         OutlinedTextField(
             state = field,
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxWidth()
-                .focusRequester(focus)
                 .semantics { if (message != null && isError) error(message) },
             textStyle = MaterialTheme.typography.titleLarge.copy(localeList = SpanishLocale),
             labelPosition = TextFieldLabelPosition.Above(),
@@ -773,8 +1007,9 @@ private fun SpanishKeys(onInsert: (Char) -> Unit) {
     }
 }
 
+/** What was picked is marked among the options, so only a typed answer is repeated here. */
 @Composable
-private fun FeedbackText(feedback: Feedback) {
+private fun FeedbackText(feedback: Feedback, isTyped: Boolean) {
     val palette = LocalPalette.current
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -797,12 +1032,12 @@ private fun FeedbackText(feedback: Feedback) {
             }
             is Feedback.OtherForm -> {
                 Verdict(R.string.result_other_form, palette.error)
-                SpanishInPolish(R.string.result_typed, feedback.typed)
+                if (isTyped) SpanishInPolish(R.string.result_typed, feedback.typed)
                 for (slot in feedback.matches) SpanishInPolish(R.string.result_matched, feedback.typed, slotLabel(slot))
             }
             is Feedback.Wrong -> {
                 Verdict(R.string.result_wrong, palette.error)
-                SpanishInPolish(R.string.result_typed, feedback.typed)
+                if (isTyped) SpanishInPolish(R.string.result_typed, feedback.typed)
                 feedback.difference?.let { DifferenceText(it) }
             }
             Feedback.DontKnow -> Verdict(R.string.result_wrong, palette.error)

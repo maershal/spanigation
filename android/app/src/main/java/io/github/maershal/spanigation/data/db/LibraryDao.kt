@@ -123,6 +123,15 @@ interface LibraryDao {
     )
     suspend fun changedForms(category: String, persons: Collection<String>, verbId: String): List<ChangedFormRow>
 
+    /** One row for every verb that has a form in this tense and person. */
+    @Query(
+        """
+        SELECT f.id, f.verbId, v.lemma, v.rank FROM forms f JOIN verbs v ON v.id = f.verbId
+        WHERE f.active AND v.active AND f.category = :category AND f.person = :person
+        """,
+    )
+    suspend fun formsAt(category: String, person: String): List<VerbFormRow>
+
     /** Lists are ignored when their `any` flag is set. Unknown regularity is `''`, unknown pronominal is -1. */
     @Query(
         """
@@ -251,6 +260,8 @@ data class ExampleRow(
 )
 
 data class ChangedFormRow(val verbId: String, val person: String, @Embedded val block: BuildBlockEntity)
+
+data class VerbFormRow(val id: String, val verbId: String, val lemma: String, val rank: Int?)
 
 data class CandidateRow(
     val id: String,

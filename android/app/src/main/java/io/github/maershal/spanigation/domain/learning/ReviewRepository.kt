@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.domain.learning
 
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -14,7 +15,8 @@ data class ItemKey(val kind: ItemKind, val id: String)
 /** One question of one round. It has at most one valid grade. */
 data class OccurrenceKey(val sessionId: String, val position: Int)
 
-enum class AnswerSource { SELF_ASSESSED, TYPED, QUIZ }
+/** Groups of answers that G01a reports separately, because they are not equally hard. */
+enum class AnswerSource { SELF_ASSESSED, AUDIO_ONLY, TYPED, MULTIPLE_CHOICE, QUIZ }
 
 /** A stored grade. Voided attempts stay in history but count neither for the schedule nor for statistics. */
 data class Attempt(
@@ -35,6 +37,9 @@ sealed interface Answer {
     data class SelfAssessed(val knewIt: Boolean) : Answer
 
     data class Typed(val text: String) : Answer
+
+    /** The option picked in [AnswerMethod.MULTIPLE_CHOICE]. */
+    data class Chosen(val text: String) : Answer
 
     data object DontKnow : Answer
 }
@@ -81,7 +86,7 @@ interface ReviewRepository {
 
     /**
      * Takes back the grade of [question] and returns to it: to the revealed solution in self-assessment, to the typed
-     * text otherwise. Help stays recorded. Returns false and changes nothing unless [Session.undoable] names it.
+     * text or the options otherwise. Help stays recorded. Returns false and changes nothing unless [Session.undoable] names it.
      */
     suspend fun undoLast(question: OccurrenceKey): Boolean
 

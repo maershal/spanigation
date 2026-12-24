@@ -80,6 +80,7 @@ class VerbFlowTest {
 
     private class FakeSpeaker : Speaker {
         override val isAvailable = MutableStateFlow(true)
+        override val isSearching = MutableStateFlow(false)
         val heard = mutableListOf<String>()
         override fun prepare() = Unit
         override fun setRate(rate: Float) = Unit

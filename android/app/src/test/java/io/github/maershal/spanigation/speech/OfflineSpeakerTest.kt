@@ -170,6 +170,7 @@ class OfflineSpeakerTest {
         broken.stop()
         settle()
         assertFalse(broken.isAvailable.value)
+        assertFalse(broken.isSearching.value)
     }
 
     @Test
@@ -228,6 +229,38 @@ class OfflineSpeakerTest {
         connect()
         assertEquals(2, engines.size)
         assertTrue("Installed in the meantime", isAvailable)
+    }
+
+    /** An audio card waits for the end of the search before it says that there is no voice. */
+    @Test
+    fun searchEndsWithAVoiceOrWithoutOne() {
+        fun state() = speaker.isSearching.value to isAvailable
+        assertEquals("Nobody has looked yet", true to false, state())
+        voices = { emptyList() }
+        speaker.prepare()
+        settle()
+        assertEquals(true to false, state())
+        engines.last().events.connected(true)
+        settle()
+        assertEquals("No voice", false to false, state())
+
+        voices = { listOf(voice("es-ES")) }
+        connect()
+        assertEquals(false to true, state())
+        speaker.prepare()
+        assertEquals("Confirmed again after a return", true to false, state())
+        settle()
+        assertEquals(false to true, state())
+
+        // The engine has died in the background, so another one is asked before giving up.
+        engines.last().voices = { emptyList() }
+        voices = { emptyList() }
+        speaker.prepare()
+        settle()
+        assertEquals(true to false, state())
+        engines.last().events.connected(false)
+        settle()
+        assertEquals(false to false, state())
     }
 
     @Test
