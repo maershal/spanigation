@@ -4,7 +4,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
-- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 611 form, 14 537 objaśnień, 6 notek i 108 zdań. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
+- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 611 form, 14 625 objaśnień, 6 notek i 108 zdań. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Na górze ma cel dnia ułożony z płytek, a pod nim zestaw, skróty i najtrudniejszą formę. Motyw, zawartość biblioteki, import, cofanie zmian i szczegóły wersji są w „Ustawieniach” pod kołem zębatym. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby lub pojedyncze zaimki, miejsca w rankingu, regularność, końcówkę bezokolicznika, czasowniki zwrotne i ulubione. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
@@ -211,7 +211,18 @@ Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
 | `factory check` na obu szkicach | Bez błędów |
 | `spanish-checker`, dwa szkice, raport i 10 tekstów interfejsu | Wszystkie formy poprawne; cztery uwagi do objaśnień i powodów poprawione |
 
-Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
+Emulator (API 37), 2026-12-24:
+
+| Próba | Wynik |
+|---|---|
+| Wszystkie klasy na `292bf63`, w dwóch częściach, bo za pierwszym razem przerwał je błąd sterownika grafiki emulatora | 348 testów: 345 przeszło (3 dopiero przy powtórce), 2 niestabilne, 1 pominięty z braku głosu es-ES |
+| Oba niestabilne: tekst 200% na 320 dp, klawiatura wysuwa się po wpisaniu | Prawdziwa usterka: tytuł zostawał i spychał wynik pod klawiaturę. Poprawione, z osobnym testem |
+| `LibraryFlowTest` po poprawce, scalony z następnymi zmianami | Trzy razy 21 z 21 |
+| Ekrany: lista, siatka, skok do litery, odznaki, „ued”, „salio”, „salimos”, książka ze strzałką, tekst 200% z klawiaturą | Działają. Przy „salimos” w siatce druga forma chowa się pod klawiaturą; na liście widać obie |
+
+Paczka `content/objasnienia-form-nieregularnych.json` (88 objaśnień, [decyzja](DECISIONS.md) 237), 2026-12-24: `factory check` razem z biblioteką bez błędów, 705 testów narzędzia, a typ zmiany każdej formy zgadza się z jej regułą w testach lokalnych. Za osobną zgodą właściciela jest wbudowana w aplikację: razem 25 paczek i 14 625 objaśnień. Testy lokalne i lint bez błędów.
+
+Niesprawdzone: brzmienie „Posłuchaj” (emulator nie ma głosu es-ES), okno liter i książka w ciemnym motywie i przy 200%, TalkBack, telefon właściciela.
 
 ## Filtry, wyłączenia i ulubione (P05, 11b)
 

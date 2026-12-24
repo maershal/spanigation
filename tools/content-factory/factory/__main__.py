@@ -32,7 +32,7 @@ def main() -> None:
     order.add_argument("--sentences", type=int, default=0, help="sentences for each verb")
     draft = commands.add_parser("draft", help="save one checked, unapproved draft")
     draft.add_argument("pack", choices=RELEASES)
-    commands.add_parser("gaps", help="write both draft packs about gaps and their report to out/")
+    commands.add_parser("gaps", help="write the draft about missing commands and the report on explanations to out/")
     commands.add_parser("grammar-quiz", help="write the sentences for the grammar guides to content/")
     commands.add_parser("status", help="list saved drafts")
     args = parser.parse_args()
@@ -61,10 +61,9 @@ def main() -> None:
         folder = save(RELEASES[args.pack])
         print(folder, state(folder), sep="\n")
     elif args.command == "gaps":
-        silent, missing = RELEASES["szkic-rozkazy-nie-dotyczy"], RELEASES["szkic-brakujace-objasnienia"]
-        for release in (silent, missing):
-            path, counts = write_pack(release)
-            print(path, counts)
+        silent, missing = RELEASES["szkic-rozkazy-nie-dotyczy"], RELEASES["objasnienia-form-nieregularnych"]
+        path, counts = write_pack(silent)
+        print(path, counts)
         path = TOOL / "out" / "missing_builds_report.md"
         path.write_text(report(unexplained(missing), build_pack(silent)["notApplicable"], NOT_TAUGHT, COMMANDS_IN_USE), "utf-8", newline="\n")
         print(path)
