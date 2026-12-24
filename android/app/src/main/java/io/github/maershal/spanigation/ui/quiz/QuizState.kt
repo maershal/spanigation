@@ -62,6 +62,8 @@ sealed interface QuizStep {
         val undoable: OccurrenceKey? = null,
         /** What later quizzes may hide in this sentence. */
         val permission: HintPermission = HintPermission(),
+        /** Choosing the tense is the point of the sentence, so it is hidden before the answer whatever [permission] says. */
+        val asksForTense: Boolean = false,
     ) : QuizStep {
         override val audible: Set<String> get() = setOfNotNull((stage as? QuizStage.Answered)?.sentence?.text)
     }
@@ -79,6 +81,9 @@ sealed interface Hint<out T> {
     data class Shown<T>(val value: T) : Hint<T>
 
     data object Hidden : Hint<Nothing>
+
+    /** Spanish names to choose from, always in the same order, so they do not say which one is right. */
+    data class Choice(val label: String) : Hint<Nothing>
 }
 
 /** Only the stage after answering carries the solution, so no screen can show it or read it out too early. */

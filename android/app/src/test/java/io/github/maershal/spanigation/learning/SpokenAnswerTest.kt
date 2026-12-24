@@ -1,17 +1,12 @@
 package io.github.maershal.spanigation.learning
 
-import io.github.maershal.spanigation.domain.content.FormSlot
-import io.github.maershal.spanigation.domain.content.Person
-import io.github.maershal.spanigation.domain.content.VerbCategory
-import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.learning.SpokenAnswer
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SpokenAnswerTest {
-    private fun hit(accepted: String, vararg heard: String, others: List<VerbForm> = emptyList()) =
-        SpokenAnswer.isHit(heard.toList(), listOf(accepted), others)
+    private fun hit(accepted: String, vararg heard: String) = SpokenAnswer.isHit(heard.toList(), listOf(accepted))
 
     @Test
     fun wordsAroundTheFormDoNotMatter() {
@@ -46,13 +41,21 @@ class SpokenAnswerTest {
     }
 
     @Test
-    fun likelierFormOfTheVerbDecides() {
-        val others = listOf(form("hablo"))
-        assertFalse(hit("habló", "hablo", "habló", others = others))
-        assertTrue(hit("habló", "habló", "hablo", others = others))
-        assertTrue("Words that are no form of the verb decide nothing", hit("habló", "ablación", "habló", others = others))
+    fun onlyFirstHeardCandidateDecides() {
+        val misses = listOf(
+            "habló" to listOf("ablación", "habló"),
+            "habló" to listOf("hablo", "habló"),
+            "habló" to listOf("hablo ya", "habló"),
+            "hablará" to listOf("hablara", "hablará"),
+            "hablad" to listOf("hablar", "hablad"),
+            "durmió" to listOf("dormió", "durmió"),
+            "hizo" to listOf("hació", "hizo"),
+            "hizo" to listOf("hizó", "hizo"),
+            "sé" to listOf("sabo", "sé"),
+            "habló" to emptyList(),
+        )
+        for ((form, heard) in misses) assertFalse("$form / $heard", hit(form, *heard.toTypedArray()))
+        assertTrue(hit("habló", "habló", "hablo"))
+        assertTrue(hit("habló", "él habló", "hablo"))
     }
-
-    private fun form(answer: String) =
-        FormSlot("hablar", VerbCategory.PRESENT, Person.FIRST_SINGULAR).let { VerbForm(it.formId, it, listOf(answer)) }
 }

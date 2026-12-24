@@ -151,7 +151,9 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 
 | Próba | Wynik |
 |---|---|
-@@RESULTS@@
+| Testy lokalne (366), lint i kompilacja, także testów na emulator | Bez błędów, w tym nowy `TenseSignsTest`: 20 czasów na mapie i formy zgodne z tabelami oraz wbudowanymi paczkami. Lint ma jedno nowe ostrzeżenie: `modifier` stoi w `TenseTile` na końcu, jak w opisie etapu |
+| Testy ekranów na symulowanym Androidzie (Robolectric), poza repozytorium, 183 testy | Nowe przechodzą: mapa i lista, 320 dp z tekstem 200% w obu motywach, zaznaczenie zestawu, brak znaku przy ukrytym czasie, `MasteryCardTest`. Siedem starszych nie przechodzi tam także bez tej zmiany. `permissionGivenAfterAnsweringUnlocksTheSwitch` raz przekroczył czas i dwa razy przeszedł po powtórzeniu |
+| Zrzuty: mapa w obu motywach i przy 320 dp z tekstem 200%, karta, quiz, „Postępy”, „Mapa opanowania” | Obejrzane, nic nie jest ucięte |
 
 - Na ekranie węższym niż 360 dp i przy tekście powyżej 130% karta nie ma znaku ani siatki, bo zasłoniłyby zaimek. Mapa ma wtedy jedną kolumnę.
 - `spanish-checker` potwierdził 20 form z mapy i ich miejsca. Zgłosił nagłówek „Gdyby…” nad *condicional* (po *si* stoi *subjuntivo*) i niepełną notkę o *hablara*. Oba teksty podał właściciel, więc czekają na jego decyzję.
@@ -189,6 +191,17 @@ Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przy
 Telefon właściciela (Pixel 8 Pro, Android 17), 2026-12-24: aktualizacja do `19db996` zachowała postępy (baza 5 → 7, porównane wiersze). Właściciel sprawdził „Mówię” i ocenił, że jest okej. Mowę rozpoznaje tam `com.google.android.as`, pakiet bez uprawnienia `INTERNET`; współpracuje z `com.google.android.as.oss`, który je ma.
 
 Niewykonane: tryb samolotowy, pomiar skuteczności (np. *hablo* i *habló*), odmowa zgody na mikrofon, TalkBack. Rozpoznawanie w testach to atrapa.
+
+### Poprawka: pierwsza propozycja i wcześniejsze sprawdzenie
+
+2026-12-24 ([decyzja](DECISIONS.md) 260). O trafieniu decyduje tylko pierwszy tekst z telefonu. Rozpoznawanie jest sprawdzane przy pierwszym wejściu aplikacji na pierwszy plan, bez mikrofonu, a połączenie zamyka się po odpowiedzi. Wyjście z ekranu nie kasuje znanego wyniku. Bez zmian w układzie ćwiczeń, uprawnieniach, bazie i specyfikacji.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne, lint, `assembleDebug`, kompilacja testów na emulator | 350 testów, wszystkie przeszły; lint bez błędów |
+| `ReviewRepositoryTest`, `PracticeFlowTest`, `MainActivityTest` na emulatorze, commit ac12846 | 129 ze 130 od razu, bez pominiętych. `tenMixedCardsGiveExactlyTenAttempts` nie zdążył zamknąć ekranu, a w dwóch powtórkach przeszedł. Ten sam komunikat dał wcześniej inny test tej klasy przy PR 73; przyczyny nie ustalono. W logu bez awarii aplikacji |
+
+Dla właściciela na Pixelu 8 Pro: czy „Mówię” widać od razu na pierwszej karcie i jak często trzeba powtarzać odpowiedź.
 
 ## Przykłady zdań dla 400 czasowników
 
@@ -256,6 +269,20 @@ Emulator, 2026-12-24, we wspólnym przebiegu na gałęzi PR 63: `GrammarFlowTest
 Niewykonane: próba na telefonie, TalkBack.
 
 Właściciel przyjął treść pięciu przewodników i 25 zdań 2026-12-24, więc „Szkic do sprawdzenia” zniknął. Tego samego dnia zgodził się wbudować zdania razem z 5 formami z niezatwierdzonych paczek P09.
+
+## Podpowiedzi w quizach kontrastowych (2026-12-24)
+
+[Decyzja](DECISIONS.md) 261. Baza zostaje w wersji 7. `docs/01-Wymagania.md`, `content/` i `APPROVED_GUIDES` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Zdania quizów „Ser czy estar?”, „Indefinido czy imperfecto?” i „Który tryb?” pokazują przed odpowiedzią wybór zamiast właściwego bezokolicznika lub czasu, niezależnie od tego, skąd zaczęto quiz. Pozostałe zdania mają podpowiedzi jak dotąd. Gdy przewodników nie da się odczytać, quiz działa ze zwykłymi podpowiedziami.
+
+Wykonane:
+- 350 testów lokalnych, w tym 4 nowe w `GrammarQuizCuesTest`, lint i kompilacja, także testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `QuizFlowTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 30 z 30. Nowe plakietki obejrzano na zrzutach na 320 dp z tekstem 200% w obu motywach: mieszczą się w dwóch wierszach.
+
+Na emulatorze, na `b97a022`: te same trzy klasy, 30 z 30 bez powtórek. Obejrzano tam też pierwszą kartę quizu „Indefinido czy imperfecto?”.
+
+Wymagające właściciela: przejście trzech quizów na telefonie, także z TalkBackiem.
 
 ## Przewodniki i szkice 14 czasów (P09)
 

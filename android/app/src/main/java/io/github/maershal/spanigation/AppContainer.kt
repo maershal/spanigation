@@ -127,10 +127,14 @@ class AppContainer(context: Context) {
         isInFront = true
         reminderAlarm.hide()
         resumes.tryEmit(Unit)
+        // Here and not in init, which also runs when a reminder wakes the process in the background.
+        speechInput.warmUp()
     }
 
     fun onPause() {
         isInFront = false
+        // Also ends a check that has not been answered yet. Known support stays.
+        speechInput.release()
     }
 
     init {
