@@ -54,8 +54,7 @@ class GrammarNavigationTest {
         openLinkedGuide()
         waitForTitle("Ser vs estar")
         compose.onNodeWithText("Szkic do sprawdzenia").assertDoesNotExist()
-        waitFor("Zdań do tego tematu nie ma jeszcze w bibliotece. Quiz pojawi się po zaimportowaniu paczki.")
-        compose.onNode(hasText("Sprawdź się ·", substring = true)).assertDoesNotExist()
+        waitFor("Sprawdź się · 5 zdań")
 
         // Round and round: the guide is one screen, however often it is opened from a verb.
         for (verb in listOf("estar", "ser", "estar")) {
@@ -69,6 +68,27 @@ class GrammarNavigationTest {
         waitForVerb("ser")
         back()
         compose.waitUntilExactlyOneExists(hasSetTextAction() and hasText("ser"), TIMEOUT)
+    }
+
+    /** The sentences come with the app. The infinitive would give the answer away, so both verbs are shown. */
+    @Test
+    fun quizOpensFromItsGuideAndReturnsThere() {
+        waitFor("Zestaw")
+        closeQuiz()
+        openLibrary()
+        compose.onNodeWithContentDescription("Przewodniki i import").performClick()
+        tap("Gramatyka")
+        waitForTitle("Gramatyka")
+        compose.onNode(hasText("Ser vs estar", substring = true) and hasClickAction()).performScrollTo().performClick()
+        waitForTitle("Ser vs estar")
+        tap("Sprawdź się · 5 zdań")
+        waitFor("Zdanie 1 z 5")
+        waitFor("ser / estar", substring = true)
+        back()
+        waitForTitle("Ser vs estar")
+        waitFor("Wznów quiz · zdanie 1 z 5")
+        closeQuiz()
+        waitFor("Sprawdź się · 5 zdań")
     }
 
     @Test
@@ -124,6 +144,11 @@ class GrammarNavigationTest {
         waitFor("Karta 2 z 2")
         assertEquals("$question 0", read("SELECT itemId || ' ' || helped FROM attempts ORDER BY seq DESC LIMIT 1"))
         runBlocking { sessions.resume(ItemKind.FORM)?.let { sessions.close(it.id) } }
+    }
+
+    private fun closeQuiz() = runBlocking {
+        val sessions = (compose.activity.application as SpanigationApplication).container.sessions
+        sessions.resume(ItemKind.EXERCISE)?.let { sessions.close(it.id) }
     }
 
     private fun openLibrary() {

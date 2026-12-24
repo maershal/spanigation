@@ -1,16 +1,15 @@
-"""Draft sentences for the quizzes in content/grammar/. Every guide names its five by ID, so never renumber them.
+"""Sentences for the quizzes in content/grammar/. Every guide names its five by ID, so never renumber them.
 
-The packs of the subjunctive and of prohibitions still wait for the owner. The few forms needed from them come with the
-sentences, exactly as those packs have them, so the draft can be imported before or after them.
+The packs of the subjunctive and of prohibitions still wait for the owner, who has approved the few forms needed from
+them together with the sentences. They are exactly as in those packs, so either can be imported first.
 """
 
 from .engine import conjugate
 from .export import _build, _form
 
 ID = "grammar-quiz-01"
-SOURCE = ("Zdania i objaśnienia napisane przez AI do przewodników gramatycznych. Formy z własnego silnika odmiany. "
-          "Szkic, niezatwierdzony do nauki.")
-UNAPPROVED = ("subj.pres", "imp.neg")
+SOURCE = "Zdania napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-24."
+BORROWED = ("subj.pres", "imp.neg")
 
 # Topic, level, then the target form, the sentence, its meaning and the reason.
 QUIZZES = (
@@ -107,7 +106,7 @@ def build() -> dict:
             exercises.append({"id": f"{ID}.{len(exercises) + 1:02d}", "level": level, "topic": topic, "formIds": [target],
                               "es": es, "pl": pl, "whyPl": why})
             form = next(f for f in conjugate(target.split(".")[0])[0] if f.id == target)
-            if form.category in UNAPPROVED:
+            if form.category in BORROWED:
                 forms.append(form)
     for form in forms:
         builds += [_build(form, a.text, a.rule, a.blocks) for a in form.answers if a.blocks]
