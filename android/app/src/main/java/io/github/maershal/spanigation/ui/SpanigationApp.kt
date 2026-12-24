@@ -286,8 +286,8 @@ fun SpanigationApp(container: AppContainer) {
             composable(QUIZ_ROUTE) {
                 val viewModel = viewModel {
                     QuizPlayViewModel(
-                        container.sessions, container.reviews, container.library, container.settings, container.quizDrafts,
-                        container.speaker,
+                        container.sessions, container.reviews, container.library, container.settings, container.grammar,
+                        container.quizDrafts, container.speaker,
                     )
                 }
                 ListeningWhileResumed(container.speaker)

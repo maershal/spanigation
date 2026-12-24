@@ -163,7 +163,7 @@ class GrammarViewModel(
 
 /**
  * The practice set does not count here: whoever reads about a tense wants its sentences. A tense is hidden only in
- * sentences for which the owner has allowed it, as in any quiz.
+ * sentences for which the owner has allowed it, as in any quiz, and always where choosing it is the point: see QuizCue.
  */
 private val GrammarBlock.InlineQuizRef.filter
     get() = SessionFilter(
