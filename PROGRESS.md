@@ -170,6 +170,17 @@ Telefon właściciela (Pixel 8 Pro, Android 17), 2026-12-24: aktualizacja do `19
 
 Niewykonane: tryb samolotowy, pomiar skuteczności (np. *hablo* i *habló*), odmowa zgody na mikrofon, TalkBack. Rozpoznawanie w testach to atrapa.
 
+### Poprawka: pierwsza propozycja i wcześniejsze sprawdzenie
+
+2026-12-24 ([decyzja](DECISIONS.md) 260). O trafieniu decyduje tylko pierwszy tekst z telefonu. Rozpoznawanie jest sprawdzane przy pierwszym wejściu aplikacji na pierwszy plan, bez mikrofonu, a połączenie zamyka się po odpowiedzi. Wyjście z ekranu nie kasuje znanego wyniku. Bez zmian w układzie ćwiczeń, uprawnieniach, bazie i specyfikacji.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne, lint, `assembleDebug`, kompilacja testów na emulator | 350 testów, wszystkie przeszły; lint bez błędów |
+| `ReviewRepositoryTest`, `PracticeFlowTest`, `MainActivityTest` na emulatorze, commit ac12846 | 129 ze 130 od razu, bez pominiętych. `tenMixedCardsGiveExactlyTenAttempts` nie zdążył zamknąć ekranu, a w dwóch powtórkach przeszedł. Ten sam komunikat dał wcześniej inny test tej klasy przy PR 73; przyczyny nie ustalono. W logu bez awarii aplikacji |
+
+Dla właściciela na Pixelu 8 Pro: czy „Mówię” widać od razu na pierwszej karcie i jak często trzeba powtarzać odpowiedź.
+
 ## Przykłady zdań dla 400 czasowników
 
 2026-12-24 ([decyzje](DECISIONS.md) 258 i 259). Pięć paczek `content/przyklady-*.json`: 2338 zdań, po jednym na każdy z sześciu czasów, które czasownik ma. Kod aplikacji i schemat bez zmian.
