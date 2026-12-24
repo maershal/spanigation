@@ -25,9 +25,9 @@ class FormChangeTest {
         val change = FormChange.of(slot, build)
     }
 
-    /** All explanations of the 400 verbs. */
+    /** All explanations of the 430 verbs. */
     private val library: List<Explained> by lazy {
-        val packs = with(Packs) { verbTenses + moreVerbTenses + rankedVerbTenses + everydayVerbTenses + future + commands + moreEverydayVerbs }
+        val packs = with(Packs) { verbTenses + moreVerbTenses + rankedVerbTenses + everydayVerbTenses + future + commands + moreEverydayVerbs + irregularForms }
         packs.map { parsed(it).content }.flatMap { pack ->
             val slots = pack.forms.associate { it.id to it.slot }
             pack.builds.map { Explained(slots.getValue(it.formId), it) }
@@ -60,11 +60,11 @@ class FormChangeTest {
     @Test
     fun kindAgreesWithTheRuleOfEveryForm() {
         assertTrue(library.size > 13_000)
-        val saysRegular = Regex("(?<!nie)regularna")
+        val saysRegular = Regex("(?<![Nn]ie)regularna")
         val wrong = library.filter { (slot, build) ->
             val kind = FormChange.of(slot, build).kind
             (saysRegular in build.rulePl && kind != ChangeKind.REGULAR) ||
-                ("nieregularn" in build.rulePl && kind < ChangeKind.STEM)
+                (build.rulePl.contains("nieregularn", ignoreCase = true) && kind < ChangeKind.STEM)
         }
         assertEquals(emptyList<String>(), wrong.map { "${it.build.answer}: ${it.change.kind}, ${it.build.rulePl}" })
     }
@@ -135,6 +135,15 @@ class FormChangeTest {
             assertEquals(change.toString(), setOf(replaced), change.changed)
         }
         assertEquals(listOf(Replace("ser", "soy")), whole.first().parts)
+    }
+
+    @Test
+    fun explanationsWrittenByHandAreAllReadCorrectly() {
+        val byHand = parsed(Packs.irregularForms).content
+        assertEquals(88, byHand.builds.size)
+        assertKind(ChangeKind.REGULAR, "estamos", "estáis", "habéis", "demos", "den")
+        assertKind(ChangeKind.ACCENT, "estás", "está", "están", "dé")
+        assertKind(ChangeKind.IRREGULAR, "soy", "voy", "me voy", "fui", "era", "iba", "he", "ha", "estoy", "doy", "váyase", "vámonos")
     }
 
     @Test

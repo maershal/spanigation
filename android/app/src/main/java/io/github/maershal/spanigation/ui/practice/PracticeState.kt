@@ -19,6 +19,7 @@ import io.github.maershal.spanigation.domain.library.isMixed
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
+import io.github.maershal.spanigation.domain.speech.SpeechSupport
 
 data class PracticeState(
     val step: PracticeStep = PracticeStep.Loading,
@@ -34,6 +35,7 @@ data class PracticeState(
     val canListen: Boolean = false,
     /** Nobody knows yet whether the phone has a suitable voice. */
     val isSearchingVoice: Boolean = false,
+    val speech: SpeechState = SpeechState(),
     val options: Settings = Settings(),
     /** The last change of [options] could not be stored, so they are as they were. */
     val optionFailed: Boolean = false,
@@ -44,6 +46,22 @@ data class PracticeState(
     /** Switches of practice and stars, for the book. Null until they have been read. */
     val marks: VerbMarks? = null,
 )
+
+/** Speaking an answer. Everything except [support] is about the question on the screen. */
+data class SpeechState(
+    val support: SpeechSupport = SpeechSupport.UNAVAILABLE,
+    /** The microphone is on. */
+    val isListening: Boolean = false,
+    /** Why the last attempt has given no grade. */
+    val problem: SpeechProblem? = null,
+    /** What the phone has heard instead of a right answer. Lives only here and is never stored. */
+    val heard: String? = null,
+) {
+    /** While the system is still being asked, the way of answering must not change for a moment. */
+    val mayWork: Boolean get() = support == SpeechSupport.READY || support == SpeechSupport.CHECKING
+}
+
+enum class SpeechProblem { NOT_HEARD, SILENCE, NO_PERMISSION, FAILED }
 
 enum class TypingProblem {
     /** "Sprawdź" was used with nothing typed. */
@@ -112,10 +130,24 @@ sealed interface PracticeStep {
             else -> this
         }
 
+        /** The same for a card that waits for a spoken answer. */
+        fun withSpeech(canSpeak: Boolean): Card = when {
+            chosenMethod != AnswerMethod.SPOKEN -> this
+            stage == CardStage.InMind || stage == CardStage.Speaking ->
+                if (canSpeak) {
+                    copy(stage = CardStage.Speaking, fallback = null)
+                } else {
+                    copy(stage = CardStage.InMind, fallback = Fallback.NO_SPEECH)
+                }
+            stage is CardStage.Revealed && stage.method == AnswerMethod.IN_MIND ->
+                copy(fallback = Fallback.NO_SPEECH.takeUnless { canSpeak })
+            else -> this
+        }
+
         /** What may be read aloud now: the solution only once it is visible. */
         val spoken: String
             get() = when (stage) {
-                CardStage.InMind, CardStage.AudioOnly -> title.verb.lemma
+                CardStage.InMind, CardStage.AudioOnly, CardStage.Speaking -> title.verb.lemma
                 is CardStage.Typing, is CardStage.Choosing -> title.verb.lemma
                 is CardStage.Revealed -> stage.answers.first()
                 is CardStage.Checked -> stage.answers.first()
@@ -186,6 +218,9 @@ enum class Fallback {
     /** The phone has no Spanish voice that works offline. */
     NO_VOICE,
 
+    /** The phone cannot recognise Spanish speech without a network. */
+    NO_SPEECH,
+
     /** The library has too few forms to make wrong options from. */
     NO_OPTIONS,
 }
@@ -211,6 +246,11 @@ sealed interface CardStage {
         override val method get() = AnswerMethod.AUDIO_ONLY
     }
 
+    /** Waits for a spoken answer. The card can still be revealed, as in mind. */
+    data object Speaking : CardStage {
+        override val method get() = AnswerMethod.SPOKEN
+    }
+
     data class Choosing(val options: List<String>) : CardStage {
         override val method get() = AnswerMethod.MULTIPLE_CHOICE
     }
@@ -226,15 +266,14 @@ sealed interface CardStage {
         val explanation: ExplainedAnswer? = null,
     ) : CardStage
 
-    /** Graded already; the only way out is the next card. [choice] is null when the answer was typed. */
+    /** Graded already; the only way out is the next card. [choice] is null unless an option was picked. */
     data class Checked(
         val answers: List<String>,
         val feedback: Feedback,
         val choice: Choice? = null,
         val explanation: ExplainedAnswer? = null,
-    ) : CardStage {
-        override val method get() = if (choice == null) AnswerMethod.TYPED else AnswerMethod.MULTIPLE_CHOICE
-    }
+        override val method: AnswerMethod = if (choice == null) AnswerMethod.TYPED else AnswerMethod.MULTIPLE_CHOICE,
+    ) : CardStage
 }
 
 /** The [options] of a question together with the one that was [picked]. */
@@ -264,6 +303,9 @@ interface OptionActions {
     fun setSpeechRate(rate: Float)
     fun setAutoPlayTts(isOn: Boolean)
     fun setRoundSize(size: Int)
+
+    /** Asks the system to fetch Spanish for the recognition of speech. */
+    fun downloadSpeech()
 }
 
 /** What the book opened from a question can do. */
@@ -310,6 +352,12 @@ interface PracticeActions : OptionActions, BookActions, SummaryActions, TypingAc
 
     /** Answers a multiple choice question with one of its options. */
     fun choose(question: OccurrenceKey, option: String)
+
+    /** Turns the microphone on for one answer, or ends that answer when it is on already. Needs the permission. */
+    fun speak(question: OccurrenceKey)
+
+    /** The user has not allowed the microphone. */
+    fun refuseMicrophone(question: OccurrenceKey)
     fun dontKnow(question: OccurrenceKey)
     fun openBook(question: OccurrenceKey)
     fun next(question: OccurrenceKey)

@@ -49,6 +49,8 @@ import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
 import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeStep
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
+import io.github.maershal.spanigation.ui.practice.SpeakingWhileResumed
+import io.github.maershal.spanigation.ui.practice.rememberMicrophonePermission
 import io.github.maershal.spanigation.ui.practiceset.PracticeSetScreen
 import io.github.maershal.spanigation.ui.practiceset.PracticeSetViewModel
 import io.github.maershal.spanigation.ui.progress.ProgressActions
@@ -449,10 +451,11 @@ fun SpanigationApp(container: AppContainer) {
                 val viewModel = viewModel {
                     PracticeViewModel(
                         container.sessions, container.reviews, container.library, container.settings, container.drafts,
-                        container.speaker,
+                        container.speaker, container.speechInput,
                     )
                 }
                 ListeningWhileResumed(container.speaker)
+                SpeakingWhileResumed(container.speechInput, onPause = viewModel::stopMicrophone)
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 // A round with one verb returns to that verb and one with confusions to them, every other one to "Dzisiaj".
                 val isFromVerb = remember { navigation.previousBackStackEntry?.arguments?.getString(VERB_ID) != null }
@@ -481,6 +484,7 @@ fun SpanigationApp(container: AppContainer) {
                         navigation.navigate("$PRACTICE_ROUTE/$verbId/${tense.code}") { launchSingleTop = true }
                     },
                     guides = guidesIn(ROUND),
+                    withMicrophone = rememberMicrophonePermission(),
                 )
             }
             composable(PRACTICE_VERB_ROUTE) { entry ->

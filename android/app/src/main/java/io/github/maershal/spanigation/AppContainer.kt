@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation
 
 import android.content.Context
+import android.os.Build
 import androidx.datastore.preferences.preferencesDataStoreFile
 import io.github.maershal.spanigation.data.content.AndroidPackFiles
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
@@ -16,8 +17,10 @@ import io.github.maershal.spanigation.data.library.StarterDeckLoader
 import io.github.maershal.spanigation.data.readBuildAppInfo
 import io.github.maershal.spanigation.data.reminder.AndroidReminderAlarm
 import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
+import io.github.maershal.spanigation.data.speech.AndroidRecognitionEngine
 import io.github.maershal.spanigation.data.speech.AndroidSpeechEngine
 import io.github.maershal.spanigation.data.speech.OfflineSpeaker
+import io.github.maershal.spanigation.data.speech.OnDeviceSpeechInput
 import io.github.maershal.spanigation.data.timeChanges
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.ContentPackReader
@@ -37,7 +40,9 @@ import io.github.maershal.spanigation.domain.library.starterDeckTrust
 import io.github.maershal.spanigation.domain.reminder.DailyReminder
 import io.github.maershal.spanigation.domain.reminder.ReminderAlarm
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import io.github.maershal.spanigation.domain.speech.NoSpeechInput
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.domain.speech.SpeechInput
 import java.time.Clock
 import java.time.ZoneId
 import kotlin.random.Random
@@ -100,6 +105,11 @@ class AppContainer(context: Context) {
         background = Dispatchers.IO.limitedParallelism(1),
         connect = { events -> AndroidSpeechEngine(appContext, events) },
     )
+    val speechInput: SpeechInput = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        OnDeviceSpeechInput { events -> AndroidRecognitionEngine.connect(appContext, events) }
+    } else {
+        NoSpeechInput
+    }
     private val starterDeckLoader = StarterDeckLoader(
         database, packReader, Clock.systemUTC(),
         trustOf = { starterDeckTrust(it, appInfo.isTrialBuild) },
