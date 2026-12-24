@@ -13,6 +13,7 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.VerbOrder
+import io.github.maershal.spanigation.domain.reminder.Reminder
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
@@ -20,6 +21,7 @@ import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import io.github.maershal.spanigation.domain.settings.VerbLayout
 import java.io.File
+import java.time.LocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -100,6 +102,15 @@ class SettingsRepositoryTest {
             }
         }
         withRepository { assertEquals(Settings(hideTranslation = true, autoPlayTts = true), it.settings.first()) }
+    }
+
+    @Test
+    fun reminderSurvivesAndAnImpossibleTimeMeansTheUsualOne() {
+        val reminder = Reminder(isOn = true, time = LocalTime.of(7, 5))
+        withRepository { it.setReminder(reminder) }
+        withRepository { assertEquals(Settings(reminder = reminder), it.settings.first()) }
+        withStore { store -> store.edit { it[intPreferencesKey("reminder_minute")] = 24 * 60 } }
+        withRepository { assertEquals(Reminder(isOn = true), it.settings.first().reminder) }
     }
 
     @Test

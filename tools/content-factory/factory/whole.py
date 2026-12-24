@@ -88,7 +88,7 @@ def _why(form: Form, text: str) -> str:
 
 REPORT = """# Brakujące objaśnienia form i rozkazy, których nie uczymy
 
-Przygotowane przez narzędzie. Objaśnienia są w `content/objasnienia-form-nieregularnych.json` i w aplikacji. Wpisy „Nie dotyczy” są tylko szkicem.
+Przygotowane przez narzędzie. Objaśnienia (`objasnienia-form-nieregularnych`) i wpisy „Nie dotyczy” (`rozkazy-nie-dotyczy`) są w `content/` i w aplikacji.
 
 ## Skąd braki
 
@@ -107,21 +107,17 @@ Różnica wobec zlecenia: *habéis*, *dé*, *demos* i *den* mają rdzeń i końc
 
 ## Rozkazy, których nie uczymy
 
-Paczka `szkic-rozkazy-nie-dotyczy` ma {gaps} wpisów „Nie dotyczy” dla {silent} czasowników, po jednym na osobę. {own} wpisów ma własny, wcześniejszy powód (np. *llover*, *soler*); pozostałe dostają: „{reason}”
+Paczka `rozkazy-nie-dotyczy` ma {gaps} wpisów „Nie dotyczy” dla {silent} czasowników, po jednym na osobę. {own} wpisów ma własny, wcześniejszy powód (np. *llover*, *soler*); pozostałe dostają: „{reason}”
 
-Różnica wobec zlecenia: z listy 62 czasowników bez kart z rozkazem szkic pomija {in_use}. Ich polecenia są w zwykłym użyciu: *¡Estate quieto!*, *Importa el archivo*, *¡Piérdete!*, *Quiéreme*. „Nie dotyczy” byłoby tu nieprawdą, więc zostaje „Brak danych” do czasu dodania form.
+Różnica wobec zlecenia: z listy 62 czasowników bez kart z rozkazem paczka pomija {in_use}. Ich polecenia są w zwykłym użyciu: *¡Estate quieto!*, *Importa el archivo*, *¡Piérdete!*, *Quiéreme*. „Nie dotyczy” byłoby tu nieprawdą, więc zostaje „Brak danych” do czasu dodania form.
 
-Do decyzji: „Nie dotyczy” znaczy w aplikacji, że formy nie ma. Przy większości tych czasowników polecenie twierdzące istnieje, tylko jest rzadkie albo książkowe, np. *Sepa usted que…*. Dlatego powód mówi „rzadkie lub nienaturalne”, a nie „nie istnieje”. Do rozstrzygnięcia, czy to wystarcza na wpis „Nie dotyczy”, zwłaszcza przy *saber*. Późniejsze dodanie takiej formy wymaga najpierw wycofania wpisu „Nie dotyczy”.
+Zakres przyjął właściciel (2026-12-24). „Nie dotyczy” znaczy w aplikacji, że formy nie ma. Przy większości tych czasowników polecenie twierdzące istnieje, tylko jest rzadkie albo książkowe, np. *Sepa usted que…*. Dlatego powód mówi „rzadkie lub nienaturalne”, a nie „nie istnieje”. Późniejsze dodanie takiej formy wymaga najpierw wycofania wpisu „Nie dotyczy”.
 
 Czasowniki: {silent_verbs}.
 
 ## Osobna uwaga: „Podobnie”
 
-*Leyó*, *oíste* i *ten* nadal nie mają w aplikacji podobnych form, bo zapytanie `changedForms` pomija zmiany samej końcówki. Ten szkic tego nie zmienia.
-
-## Co dalej
-
-Właściciel rozstrzyga zakres wpisów „Nie dotyczy”. Do tego czasu zostają w `out/`.
+*Leyó*, *oíste* i *ten* nadal nie mają w aplikacji podobnych form, bo zapytanie `changedForms` pomija zmiany samej końcówki. Te paczki tego nie zmieniają.
 """
 
 

@@ -94,9 +94,9 @@ def test_commands_leave_out_only_the_listed_verbs():
 
 @cache
 def approved() -> tuple[dict, ...]:
-    """Without the pack that fills the gaps of the others."""
+    """Without the packs that fill the gaps of the others."""
     # The sentences for the grammar guides borrow five forms of the drafts, see test_grammar_quiz.
-    left_out = {"walencja-01", "talia-12", "grammar-quiz-01", "objasnienia-form-nieregularnych"}
+    left_out = {"walencja-01", "talia-12", "grammar-quiz-01", "objasnienia-form-nieregularnych", "rozkazy-nie-dotyczy"}
     packs = [json.loads(path.read_text("utf-8")) for path in sorted((ROOT / "content").glob("*.json"))]
     return tuple(pack for pack in packs if pack["packId"] not in left_out)
 
@@ -114,15 +114,15 @@ def test_explanations_fill_every_gap_of_the_approved_library_and_nothing_else():
     assert all(places[v["id"]] == v for v in draft["verbs"])
 
 
-def test_draft_commands_do_not_overlap_with_any_form():
-    draft = build_pack(RELEASES["szkic-rozkazy-nie-dotyczy"])
+def test_commands_that_are_not_taught_do_not_overlap_with_any_form():
+    draft = build_pack(RELEASES["rozkazy-nie-dotyczy"])
     assert {g["verbId"] for g in draft["notApplicable"]} == (NO_COMMANDS | NO_COMMANDS_FIFTH) - COMMANDS_IN_USE
     assert len(draft["notApplicable"]) == 58 * 5 and not draft["forms"]
     taken = {f["verbId"] for p in approved() for f in p["forms"] if f["category"] == "imp.aff"}
     assert not taken & {g["verbId"] for g in draft["notApplicable"]}
 
 
-@pytest.mark.parametrize("name", ["objasnienia-form-nieregularnych", "szkic-rozkazy-nie-dotyczy"])
+@pytest.mark.parametrize("name", ["objasnienia-form-nieregularnych", "rozkazy-nie-dotyczy"])
 def test_packs_about_gaps_pass_the_check_alone_and_with_the_library(name):
     data = pack_bytes(RELEASES[name])
     assert problems(data) == [] == problems(data, approved())

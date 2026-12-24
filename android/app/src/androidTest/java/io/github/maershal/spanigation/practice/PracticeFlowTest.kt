@@ -117,7 +117,10 @@ import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import io.github.maershal.spanigation.domain.speech.Heard
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.domain.speech.SpeechInput
+import io.github.maershal.spanigation.domain.speech.SpeechSupport
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.home.HomeActions
 import io.github.maershal.spanigation.ui.home.HomeScreen
@@ -127,6 +130,7 @@ import io.github.maershal.spanigation.ui.library.VerbViewModel
 import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
 import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
+import io.github.maershal.spanigation.ui.practice.SpeakingWhileResumed
 import io.github.maershal.spanigation.ui.settings.SettingsActions
 import io.github.maershal.spanigation.ui.settings.SettingsScreen
 import io.github.maershal.spanigation.ui.settings.SettingsViewModel
@@ -190,11 +194,28 @@ class PracticeFlowTest {
         override fun stop() { reading = null }
     }
 
+    /** Follows the contract of [SpeechInput] without a microphone. The test says what has been heard. */
+    private class FakeSpeechInput : SpeechInput {
+        override val support = MutableStateFlow(SpeechSupport.UNAVAILABLE)
+        var onEnd: ((Heard) -> Unit)? = null
+        var downloads = 0
+        var releases = 0
+        override fun prepare() = Unit
+        override fun download() { downloads++ }
+        override fun listen(onEnd: (Heard) -> Unit) { this.onEnd = onEnd }
+        override fun finish() = end(Heard.Nothing)
+        override fun cancel() { onEnd = null }
+        override fun release() { onEnd = null; releases++ }
+        fun end(heard: Heard) { onEnd.also { onEnd = null }?.invoke(heard) }
+    }
+
     private class ScreenLifecycle : LifecycleOwner {
         override val lifecycle = LifecycleRegistry.createUnsafe(this).apply { currentState = Lifecycle.State.RESUMED }
     }
 
     private val speaker = FakeSpeaker()
+    private val speech = FakeSpeechInput()
+    private var isMicrophoneAllowed = true
     private val lifecycle = ScreenLifecycle()
     private val settings = MemorySettings()
     private val storage = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -2144,6 +2165,110 @@ class PracticeFlowTest {
         waitFor(NO_VOICE)
     }
 
+    // Spoken answers
+
+    private fun hear(vararg words: String) {
+        compose.waitUntil(TIMEOUT) { speech.onEnd != null }
+        compose.runOnUiThread { speech.end(Heard.Words(words.toList())) }
+    }
+
+    @Test
+    fun spokenAnswerIsGradedOnlyWhenItIsRight() {
+        speech.support.value = SpeechSupport.READY
+        openRound(AnswerMethod.SPOKEN)
+        waitFor(SPEAK)
+        assertNull("The microphone waits for a tap", speech.onEnd)
+        assertFalse(allTexts().any { "conseguí" in it })
+        tap("Posłuchaj: conseguir")
+        assertEquals("conseguir", speaker.reading)
+        tap(SPEAK)
+        waitFor("Słucham…")
+        assertNull("The phone must not hear itself", speaker.reading)
+
+        hear("consigue")
+        waitFor("Telefon usłyszał: consigue. To nie ta forma albo telefon się pomylił. Powiedz jeszcze raz lub odkryj odpowiedź.")
+        assertEquals("It may be a mistake of the phone", 0, attempts())
+        tap(SPEAK)
+        tap("Zakończ mówienie")
+        waitFor("Telefon nic nie usłyszał. Powiedz jeszcze raz lub odkryj odpowiedź.")
+
+        tap(SPEAK)
+        hear("yo conseguí")
+        waitFor("Dalej")
+        waitFor("Oceniono: 1")
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE answerMethod = 'SPOKEN' AND result = 'CORRECT'"))
+        assertEquals("Nothing heard is kept", 0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE draftText <> ''"))
+        tap("Dalej")
+        waitFor("Karta 2 z 10")
+        waitFor(SPEAK)
+        assertFalse("A new question starts afresh", allTexts().any { "usłyszał" in it })
+    }
+
+    @Test
+    fun spokenCardCanBeRevealedAndJudged() {
+        speech.support.value = SpeechSupport.READY
+        openRound(AnswerMethod.SPOKEN)
+        tap(SPEAK)
+        waitFor("Słucham…")
+        val book = top("Książka")
+        tap(REVEAL)
+        waitFor("Umiem")
+        assertNull("The microphone is off", speech.onEnd)
+        assertEquals("Nothing below the card has moved", book, top("Książka"), 0.5f)
+        tap("Powtórz")
+        waitFor("Karta 2 z 10")
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE answerMethod = 'SPOKEN' AND result = 'WRONG'"))
+    }
+
+    @Test
+    fun microphoneIsOffInTheBackgroundAndWithoutConsent() {
+        speech.support.value = SpeechSupport.READY
+        isMicrophoneAllowed = false
+        openRound(AnswerMethod.SPOKEN)
+        tap(SPEAK)
+        waitFor("Otwórz ustawienia aplikacji")
+        assertNull(speech.onEnd)
+
+        isMicrophoneAllowed = true
+        tap(SPEAK)
+        waitFor("Słucham…")
+        waitUntilGone("Otwórz ustawienia aplikacji")
+        compose.runOnUiThread { lifecycle.lifecycle.currentState = Lifecycle.State.STARTED }
+        waitUntilGone("Słucham…")
+        assertNull(speech.onEnd)
+        assertEquals(1, speech.releases)
+        compose.runOnUiThread { lifecycle.lifecycle.currentState = Lifecycle.State.RESUMED }
+        waitFor(SPEAK)
+    }
+
+    @Test
+    fun phoneWithoutRecognitionAsksInMindAndOffersTheLanguage() {
+        openRound(AnswerMethod.SPOKEN)
+        waitFor(NO_SPEECH)
+        compose.onNodeWithText("Mówię").assertDoesNotExist()
+        speech.support.value = SpeechSupport.LANGUAGE_MISSING
+        tap("Co można zrobić")
+        waitFor("Długość rundy")
+        pause()
+        tapOption("Pobierz hiszpański")
+        assertEquals(1, speech.downloads)
+
+        speech.support.value = SpeechSupport.READY
+        waitUntilGone(NO_SPEECH)
+        waitFor(SPEAK)
+        compose.onNodeWithText("Mówię").assertIsSelected()
+    }
+
+    @Test
+    fun speakingIsReachableOnSmallScreenWithLargeText() {
+        speech.support.value = SpeechSupport.READY
+        forcedSize = DpSize(320.dp, 560.dp)
+        openRound(AnswerMethod.SPOKEN)
+        waitFor(SPEAK)
+        compose.onNodeWithText(SPEAK).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithText("Książka").performScrollTo().assertIsDisplayed()
+    }
+
     // Hardware keyboard
 
     @Test
@@ -2471,7 +2596,7 @@ class PracticeFlowTest {
                 ),
             )
         } else {
-            val model = viewModel { PracticeViewModel(sessions, reviews, library ?: db.repository, settings, drafts, speaker, clock) }
+            val model = viewModel { PracticeViewModel(sessions, reviews, library ?: db.repository, settings, drafts, speaker, speech, clock) }
             this.model = model
             // Keeps the state of a covered screen, as the navigation of the app does.
             val screens = rememberSaveableStateHolder()
@@ -2486,7 +2611,11 @@ class PracticeFlowTest {
                 screens.SaveableStateProvider("practice") {
                     val state by model.state.collectAsStateWithLifecycle()
                     ListeningWhileResumed(speaker)
-                    PracticeScreen(state, model, onBack = {}, onAllTenses = { verb, tense -> shownTense = verb to tense })
+                    SpeakingWhileResumed(speech, onPause = model::stopMicrophone)
+                    PracticeScreen(
+                        state, model, onBack = {}, onAllTenses = { verb, tense -> shownTense = verb to tense },
+                        withMicrophone = { onRefused, onAllowed -> if (isMicrophoneAllowed) onAllowed() else onRefused() },
+                    )
                 }
             }
         }
@@ -2511,7 +2640,7 @@ class PracticeFlowTest {
 
     private fun showSettings() {
         val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = false))
-        val model = SettingsViewModel(AppInfo("test", isTrialBuild = true), db.repository, deck, flowOf(emptyList()), settings)
+        val model = SettingsViewModel(AppInfo("test", isTrialBuild = true), db.repository, deck, flowOf(emptyList()), settings) { true }
         compose.setContent {
             val state by model.state.collectAsStateWithLifecycle()
             SettingsScreen(state, SettingsActions(onThemeChange = model::setTheme), onBack = {})
@@ -2689,6 +2818,8 @@ class PracticeFlowTest {
         const val TICKETS = "Conseguí dos entradas."
         const val TABLE = "Por fin conseguí una mesa."
         const val REVEAL = "Stuknij, aby pokazać odpowiedź"
+        const val SPEAK = "Odpowiedz głosem"
+        const val NO_SPEECH = "Telefon nie rozpoznaje teraz hiszpańskiego bez internetu. Odpowiedz w myślach."
         const val NO_VOICE = "Brak głosu hiszpańskiego (es-ES), który działa bez internetu. Przeczytaj bezokolicznik i odpowiedz w myślach."
         const val NO_OPTIONS = "W bibliotece jest za mało podobnych form, żeby ułożyć opcje. Odpowiedz w myślach."
         val CONSEGUIR_FORMS = setOf("conseguí", "conseguiste", "consiguió", "conseguimos", "conseguisteis", "consiguieron")

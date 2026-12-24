@@ -55,6 +55,7 @@ internal fun sourceOf(kind: ItemKind, method: AnswerMethod): AnswerSource = when
         AnswerMethod.TYPED -> AnswerSource.TYPED
         AnswerMethod.MULTIPLE_CHOICE -> AnswerSource.MULTIPLE_CHOICE
         AnswerMethod.AUDIO_ONLY -> AnswerSource.AUDIO_ONLY
+        AnswerMethod.SPOKEN -> AnswerSource.SPOKEN
     }
 }
 
