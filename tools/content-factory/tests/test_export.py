@@ -94,7 +94,8 @@ def test_commands_leave_out_only_the_listed_verbs():
 
 @cache
 def approved() -> tuple[dict, ...]:
-    left_out = {"walencja-01", "talia-12"}
+    # The sentences for the grammar guides borrow five forms of the drafts, see test_grammar_quiz.
+    left_out = {"walencja-01", "talia-12", "grammar-quiz-01"}
     packs = [json.loads(path.read_text("utf-8")) for path in sorted((ROOT / "content").glob("*.json"))]
     return tuple(pack for pack in packs if pack["packId"] not in left_out)
 

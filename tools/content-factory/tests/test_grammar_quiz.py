@@ -1,21 +1,25 @@
-"""The draft sentences for the guides in content/grammar/."""
+"""The sentences for the guides in content/grammar/."""
 
 import json
 from pathlib import Path
 
 from factory.check import problems
 from factory.export import RELEASES, build_pack
-from factory.grammar_quiz import UNAPPROVED, build
+from factory.grammar_quiz import BORROWED, ID, build
 
 CONTENT = Path(__file__).resolve().parents[3] / "content"
 
 
 def library():
-    left_out = {"walencja-01.json", "talia-12.json"}
+    left_out = {"walencja-01.json", "talia-12.json", f"{ID}.json"}
     return tuple(json.loads(p.read_text("utf-8")) for p in sorted(CONTENT.glob("*.json")) if p.name not in left_out)
 
 
-def test_the_draft_fits_the_approved_packs():
+def test_the_stored_pack_is_the_generated_one():
+    assert json.loads((CONTENT / f"{ID}.json").read_text("utf-8")) == build()
+
+
+def test_the_pack_fits_the_approved_packs():
     assert problems(json.dumps(build(), ensure_ascii=False).encode(), library()) == []
 
 
@@ -35,6 +39,6 @@ def test_borrowed_forms_are_the_same_as_in_the_waiting_packs():
     waiting = [build_pack(RELEASES[f"czasowniki-1-400-{name}"]) for name in ("subjuntivo-presente", "zakazy")]
     forms = [f for p in waiting for f in p["forms"]]
     builds = [b for p in waiting for b in p["builds"]]
-    assert {f["category"] for f in pack["forms"]} == set(UNAPPROVED)
+    assert {f["category"] for f in pack["forms"]} == set(BORROWED)
     assert all(f in forms for f in pack["forms"])
     assert all(b in builds for b in pack["builds"])

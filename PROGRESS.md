@@ -4,7 +4,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
-- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 606 form, 14 533 objaśnienia, 6 notek i 83 zdania. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
+- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 611 form, 14 537 objaśnień, 6 notek i 108 zdań. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Niżej pokazuje zawartość biblioteki oraz zwinięty motyw i szczegóły wersji. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby lub pojedyncze zaimki, miejsca w rankingu, regularność, końcówkę bezokolicznika, czasowniki zwrotne i ulubione. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną 👍/👎 albo z wpisywaniem i sprawdzeniem. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
@@ -36,7 +36,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Przewodnik po czasach” w Bibliotece opisuje 20 czasów: regułę, końcówki, nieregularności, częste określenia i zdanie z *hablar*. Przykład prowadzi do odmiany czasownika, gdy hasło jest w bibliotece. Czas bez danych mówi, że notki i form jeszcze nie zaimportowano.
 
-- „Gramatyka” w Bibliotece ma pięć przewodników z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Quiz na końcu pojawia się po zaimportowaniu paczki `grammar-quiz-01`.
+- „Gramatyka” w Bibliotece ma pięć przewodników z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
@@ -136,18 +136,18 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 
 ## Przewodniki gramatyczne (P10)
 
-2026-12-24 ([decyzje](DECISIONS.md) 200–205). Baza bez migracji. `docs/`, schemat paczki, `APPROVED_LIBRARY` i uprawnienia bez zmian. Tekst przewodników i 25 zdań napisano od zera.
+2026-12-24 ([decyzje](DECISIONS.md) 200–205). Baza bez migracji. `docs/`, schemat paczki i uprawnienia bez zmian. Biblioteka dostała 24. paczkę, `grammar-quiz-01`. Tekst przewodników i 25 zdań napisano od zera.
 
 Wykonane w chmurze:
 - Testy lokalne (293), lint i kompilacja, także testów na emulator, bez błędów; lint zgłasza tylko nowsze wersje bibliotek.
-- Testy narzędzia (740) i `factory check` paczki `grammar-quiz-01` razem z zatwierdzonymi paczkami, bez błędów.
+- Testy narzędzia (741) i `factory check` paczki `grammar-quiz-01` razem z zatwierdzonymi paczkami, bez błędów.
 - `spanish-checker` trzy razy: formy bez błędów, uwagi naniesione, ostatnia kontrola poprawek bez błędów. *Vestíos*, *digámoselo*, *acérquese* i *supe* nie mają potwierdzenia w dle.rae.es.
-- Na symulowanym Androidzie (Robolectric), poza repozytorium: 11 z 11 nowych testów w `GrammarFlowTest` i `GrammarNavigationTest`, w tym tabele i pułapki na 320 dp z tekstem 200% w obu motywach oraz powrót z przewodnika do tej samej karty. Starsze testy ekranów, których dotyczy zmiana: z 185 nie przeszło 11. Trzy to znane ograniczenia symulacji, sześć tak samo zawodzi bez tych zmian, a `accentCanBeCorrectedOnce` i `quickBackAfterUnfoldingLosesNothing` przeszły po powtórzeniu.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: 12 z 12 nowych testów w `GrammarFlowTest` i `GrammarNavigationTest`, w tym tabele i pułapki na 320 dp z tekstem 200% w obu motywach oraz powrót z przewodnika do tej samej karty. Starsze testy ekranów, których dotyczy zmiana: z 185 nie przeszło 11. Trzy to znane ograniczenia symulacji, sześć tak samo zawodzi bez tych zmian, a `accentCanBeCorrectedOnce` i `quickBackAfterUnfoldingLosesNothing` przeszły po powtórzeniu.
 - Zrzuty obejrzane w obu motywach i przy tekście 200%.
 
 Niewykonane: testy na emulatorze i telefonie, TalkBack.
 
-Właściciel przyjął treść pięciu przewodników i 25 zdań 2026-12-24, więc „Szkic do sprawdzenia” zniknął. Wymaga właściciela: czy wbudować paczkę zdań razem z jej 5 formami z niezatwierdzonych paczek P09.
+Właściciel przyjął treść pięciu przewodników i 25 zdań 2026-12-24, więc „Szkic do sprawdzenia” zniknął. Tego samego dnia zgodził się wbudować zdania razem z 5 formami z niezatwierdzonych paczek P09.
 
 ## Przewodniki i szkice 14 czasów (P09)
 

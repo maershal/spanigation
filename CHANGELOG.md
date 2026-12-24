@@ -109,4 +109,4 @@
 - Po wybraniu osób można dołączyć formy nieosobowe: *gerundio* i *participio*.
 - „Gramatyka” w Bibliotece: pięć przewodników z tabelami, pułapkami i przykładami: *ser* i *estar*, *por* i *para*, *subjuntivo*, *indefinido* i *imperfecto*, rozkazy z zaimkami.
 - „Powiązana gramatyka” przy czasowniku, w przewodniku po czasie, w notce i w książce. Przewodnik prowadzi z powrotem do czasowników i czasów. Otwarty z rundy wraca do tej samej karty i nie liczy się jako pomoc.
-- Krótki quiz na końcu przewodnika, gdy jego zdania są w bibliotece.
+- Krótki quiz na końcu każdego przewodnika, z 25 nowych zdań wbudowanych w aplikację.
