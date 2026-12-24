@@ -136,7 +136,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Zrzuty 02, 03, 05 i 06 pokazują jeszcze stary znak ✓ i przyciski bez ikon. Odświeżyć przy następnej zmianie karty.
 
 ## Po Postępach (P07)
-- [ ] Testy na emulatorze, razem z nowymi `StatsDaoTest` i `ProgressFlowTest`.
+- [x] Testy na emulatorze, razem z nowymi `StatsDaoTest` i `ProgressFlowTest` (2026-12-24).
 - [x] `docs/01-Wymagania.md`, rozdział C: usunięte zdanie, że cel dzienny nie należy do tej wersji (zgoda właściciela 2026-12-24).
 - [ ] Właściciel ocenia na telefonie, czy cel domyślny 20 i układ ekranu są wygodne.
 - [ ] Na telefonie z TalkBackiem: czy podsumowanie mapy aktywności wystarcza bez oglądania siatki.
@@ -247,7 +247,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Przed progiem 500: gdzie trzymać objaśnienia form. Przy 2000 czasowników wszystkie zajęłyby ok. 70 MiB (szacunek ze średniej z talii).
 
 ## Po przewodnikach i szkicach 14 czasów (P09)
-- [ ] Testy na emulatorze. W chmurze przeszły tylko na symulowanym Androidzie.
+- [x] Testy na emulatorze: siedem klas dotkniętych tą zmianą przeszło we wspólnym przebiegu z kolejnymi PR (2026-12-24).
 - [ ] Właściciel: uruchomić `spanish-checker` na każdej paczce, zanim ją zatwierdzi, i przeczytać raport. Dopiero po zgodzie plik trafia z `out/` do `content/`, a jego skrót do `APPROVED_LIBRARY` (osobny PR).
 - [ ] Uruchomić `factory compare` na komputerze z `private-data/wiktionary`. W chmurze tych plików nie ma. Czasów złożonych i konstrukcji to porównanie nie obejmuje.
 - [x] Decyzja właściciela: osobna, krótsza lista pominięć dla zakazów (decyzja 199).
@@ -266,15 +266,15 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Właściciel przyjął treść pięciu przewodników i 25 zdań (2026-12-24).
 - [x] Paczka `grammar-quiz-01` wbudowana w aplikację na polecenie właściciela, razem z 5 formami z paczek P09 (2026-12-24). *Esté* nie ma objaśnienia budowy, tak jak w szkicu P09.
 - [ ] Telefon właściciela: starsza instalacja dostanie paczkę jako propozycję w „Importuj paczkę”.
-- [ ] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` i cały zestaw. W chmurze przeszły tylko na symulowanym Androidzie.
+- [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` i `LibraryFlowTest` (2026-12-24).
 - [ ] Sprawdzić w dle.rae.es *vestíos*, *digámoselo*, *acérquese* i *supe*.
 - [ ] Na telefonie z TalkBackiem: czy wiersz tabeli jest jednym przystankiem, a hiszpańskie fragmenty czyta głos hiszpański.
 - [ ] *Por* i *para* ćwiczy się dziś tylko w całym zdaniu. Luka w miejscu przyimka wymaga zmiany schematu paczki.
 
 ## Po przykładach zdań (E01)
-- [ ] Testy na emulatorze: cały zestaw. W chmurze testy ekranów i bazy działały tylko na symulowanym Androidzie.
-- [ ] Treść: żadna paczka nie ma jeszcze `examples`, więc karta ćwiczenia nic nowego nie pokazuje. Tworzenie paczek to E02; każda wymaga `spanish-checker` i zgody właściciela.
-- [ ] Zgoda na uzupełnienie `docs/01-Wymagania.md`, format v1. Propozycja wiersza tabeli: „`examples` | Opcjonalna lista przykładów: `id`, `verbId`, `formId`, `answer`, `es`, `pl`, `targetStart`, `targetEnd` oraz opcjonalne `register` i `whyPl`. Miejsce formy liczy się w znakach Unicode po NFC, od zera, z końcem tuż za formą”. Pod tabelą „jedna z sześciu list” zmienia się na „jedna z siedmiu list”.
+- [x] Testy na emulatorze: cały zestaw, razem z PR 58, 60–62, 65 i 66 (wyniki w [PROGRESS.md](PROGRESS.md)).
+- [ ] Treść: żadna paczka nie ma jeszcze `examples`, więc karta ćwiczenia nic nowego nie pokazuje. Narzędzie do tworzenia paczek (E02) jest gotowe, zdania ma napisać zewnętrzny model; każda paczka wymaga `spanish-checker` i zgody właściciela.
+- [x] Pole `examples` opisane w `docs/01-Wymagania.md` (format v1), za zgodą właściciela z 2026-12-24.
 - [ ] Na telefonie: rozwinąć „Przykłady”, przefiltrować czas, posłuchać zdania na karcie i przejść oba miejsca z TalkBackiem.
 
 ## Przed etapem 14
@@ -302,14 +302,13 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - Lint proponuje nowszy Compose i Kotlin. Wersje są celowe, patrz [DECISIONS.md](DECISIONS.md) 5 i 6.
 
 ## Po nowym wyglądzie (U01)
-- [ ] Testy ekranowe na emulatorze, po wcześniejszych gałęziach w kolejce.
+- [x] Testy ekranowe na emulatorze (2026-12-24).
 - [ ] Właściciel ocenia na telefonie wygląd w obu motywach, płytki celu i mapę opanowania.
 - [ ] TalkBack: jedno zdanie o celu na „Dzisiaj”, stany pól na mapie opanowania.
 - [ ] Nowe zrzuty w `docs/Screenshots/` i nagranie; obecne pokazują poprzedni wygląd.
-- [x] Decyzja właściciela: przypomnienia o nauce i odpowiadanie głosem. Właściciel chce obu (2026-12-24).
 
 ## Po macierzy pomyłek (C03)
-- [ ] Testy na emulatorze: `ConfusionFlowTest`, `MigrationTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, potem cały zestaw.
+- [x] Testy na emulatorze (2026-12-24).
 - [ ] Na telefonie: pomylić formę w trybie „Wpisuję”, otworzyć Postępy → Macierz pomyłek, przejść rundę i sprawdzić, że „Wstecz” wraca do macierzy.
 - [ ] TalkBack: czy pary „oczekiwano → podano” są zrozumiałe, a hiszpańskie nazwy czyta głos hiszpański.
 

@@ -141,6 +141,18 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
 
+## Narzędzia do przykładów zdań (E02)
+
+2026-12-24 ([decyzje](DECISIONS.md) 217–219, [opis](tools/content-factory/README.md#przykłady-zdań)). Trzy nowe polecenia w `tools/content-factory`: eksport form, kontrola odpowiedzi modelu z kolejką poprawek i składanie paczek `examples`. Aplikacja, `content/` i schemat bez zmian.
+
+Wykonane w chmurze:
+- Testy narzędzia (873, w tym 118 nowych), bez błędów.
+- Eksport: 400, 2338 i 4676 zdań dla 400 czasowników, 2514 z czasownikami 401–430.
+- Cała droga na sztucznych odpowiedziach: sześć batchy, poprawki, wznowienie i dwie paczki, które przeszły `factory check`.
+- 75 polskich przekładów z `zdania-01` i `zdania-02` przechodzi regułę „wygląda na polski”.
+
+Niewykonane: próba z prawdziwym modelem i import takiej paczki w telefonie. `spanish-checker` nie był potrzebny: nie doszła żadna treść dla ucznia.
+
 ## Przykłady zdań (E01)
 
 2026-12-24 ([decyzje](DECISIONS.md) 206–216). Schemat paczki ma za zgodą właściciela pole `examples`. Baza ma wersję 6. Paczki w `content/`, ich skróty i uprawnienia bez zmian.
@@ -151,9 +163,11 @@ Wykonane w chmurze:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium, cały zestaw 696 testów. Przeszły wszystkie nowe: migracja 5 → 6 z zachowaniem wierszy, import i cofnięcie samych przykładów bez zmiany haseł i form, lista z filtrem, karta z przykładem dopiero po odpowiedzi, przyciski oceny w tym samym miejscu, 320 dp z tekstem 200%. Dziesięć starszych nie przeszło: dwa przeszły po powtórzeniu, a osiem tak samo zawodzi tam na kodzie sprzed tych zmian. `InstalledVoiceTest` przerwano, bo wymaga prawdziwego głosu.
 - Zrzuty karty i ekranu czasownika obejrzane w obu motywach i przy tekście 200%.
 
-Niewykonane: testy na emulatorze i telefonie, TalkBack, odsłuch prawdziwym głosem. `spanish-checker` nie był potrzebny: nie doszła żadna treść dla ucznia, zdania są tylko w testach.
+Na emulatorze (API 37), na gałęzi łączącej tę zmianę z PR 58, 60–62, 65 i 66: na `b2dc8b3` 408 z 413 testów przeszło, 1 pominięty (głos es-ES), 4 błędy układu dotyczyły nowego wyglądu z PR 65. Po ich poprawce, na `159964a`, siedem klas od nowa: 165 z 165. Pozostałych klas nie powtarzano, a samej wersji z PR 63 osobno nie uruchamiano.
 
-Wymagają właściciela: zgoda na dopisanie pola do `docs/01-Wymagania.md` ([TODO](TODO.md)).
+Niewykonane: testy na telefonie, TalkBack, odsłuch prawdziwym głosem. `spanish-checker` nie był potrzebny: nie doszła żadna treść dla ucznia, zdania są tylko w testach.
+
+Pole `examples` jest też opisane w `docs/01-Wymagania.md`, za zgodą właściciela z 2026-12-24.
 
 ## Przewodniki gramatyczne (P10)
 
@@ -166,7 +180,9 @@ Wykonane w chmurze:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: 12 z 12 nowych testów w `GrammarFlowTest` i `GrammarNavigationTest`, w tym tabele i pułapki na 320 dp z tekstem 200% w obu motywach oraz powrót z przewodnika do tej samej karty. Starsze testy ekranów, których dotyczy zmiana: z 185 nie przeszło 11. Trzy to znane ograniczenia symulacji, sześć tak samo zawodzi bez tych zmian, a `accentCanBeCorrectedOnce` i `quickBackAfterUnfoldingLosesNothing` przeszły po powtórzeniu.
 - Zrzuty obejrzane w obu motywach i przy tekście 200%.
 
-Niewykonane: testy na emulatorze i telefonie, TalkBack.
+Emulator, 2026-12-24, we wspólnym przebiegu na gałęzi PR 63: `GrammarFlowTest`, `GrammarNavigationTest` i `LibraryFlowTest` przeszły.
+
+Niewykonane: próba na telefonie, TalkBack.
 
 Właściciel przyjął treść pięciu przewodników i 25 zdań 2026-12-24, więc „Szkic do sprawdzenia” zniknął. Tego samego dnia zgodził się wbudować zdania razem z 5 formami z niezatwierdzonych paczek P09.
 
@@ -181,7 +197,7 @@ Wykonane:
 - Testy ekranów, których dotyczy zmiana, na symulowanym Androidzie (Robolectric), poza repozytorium. Nowe przechodzą. Z 11 starszych, które zawiodły, 3 to znane ograniczenia symulacji, 6 nie przechodzi też bez tych zmian, 1 zawodzi losowo także bez nich, a `quickBackAfterUnfoldingLosesNothing` przeszedł po powtórzeniu.
 
 Niewykonane:
-- Testy na emulatorze i telefonie.
+- Testy na telefonie. Na emulatorze (API 37, 2026-12-24), na gałęzi łączącej tę zmianę z kolejnymi PR, przeszły w całości `TenseGuideFlowTest`, `VerbFlowTest`, `PracticeFlowTest`, `LibraryFlowTest` i `MainActivityTest` (159964a) oraz `PracticeSetFlowTest` i `LibraryRepositoryTest` (b2dc8b3).
 - `factory compare`: w chmurze nie ma `private-data/wiktionary`.
 
 ## Postępy (P07)
@@ -196,8 +212,9 @@ Niewykonane:
 | Starsze testy tamże: rundy, powtórki, quizy, biblioteka, cała aplikacja | Przebiegi objęły `PracticeFlowTest`, `MainActivityTest`, `LibraryFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, `PracticeStorageTest` i `QuizFlowTest`. Nie przeszło 8 testów. Sześć tak samo nie przechodzi bez tych zmian, `accentCanBeCorrectedOnce` bez nich też zawodzi co kilka prób (2 z 8), a `bookOpenedBeforeAnsweringCountsAsHelp` ma znany błąd testu (PR 59). To nie zastępuje emulatora |
 | Zapytania statystyk przy 100 000 odpowiedzi i 15 480 formach, SQLite na komputerze | Najwolniejsze („Trudne formy”) 0,26 s, wszystkie razem ok. 0,5 s. Na telefonie nie mierzono |
 | Zrzuty ekranu „Postępy” | Obejrzane w obu motywach, na 320 dp z tekstem 200% oraz z paskiem czterech sekcji w dwóch rzędach |
+| Testy na emulatorze, wspólny przebieg dla całego stosu zmian (PR 58, 60–63 i 65, `b2dc8b3`) | 413: 408 przeszło, 1 pominięty (głos es-ES), 4 błędy układu z PR 65. Po ich poprawce `ProgressFlowTest`, `MainActivityTest` i `PracticeFlowTest` przeszły na `159964a`. Samej wersji z PR 60 osobno nie uruchamiano |
 
-Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
+Niewykonane jeszcze: TalkBack i telefon właściciela.
 
 ## Wyszukiwanie i biblioteka (P06)
 
@@ -213,7 +230,16 @@ Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
 | `factory check` na obu szkicach | Bez błędów |
 | `spanish-checker`, dwa szkice, raport i 10 tekstów interfejsu | Wszystkie formy poprawne; cztery uwagi do objaśnień i powodów poprawione |
 
-Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
+Emulator (API 37), 2026-12-24:
+
+| Próba | Wynik |
+|---|---|
+| Wszystkie klasy na `292bf63`, w dwóch częściach, bo za pierwszym razem przerwał je błąd sterownika grafiki emulatora | 348 testów: 345 przeszło (3 dopiero przy powtórce), 2 niestabilne, 1 pominięty z braku głosu es-ES |
+| Oba niestabilne: tekst 200% na 320 dp, klawiatura wysuwa się po wpisaniu | Prawdziwa usterka: tytuł zostawał i spychał wynik pod klawiaturę. Poprawione, z osobnym testem |
+| `LibraryFlowTest` po poprawce, scalony z następnymi zmianami | Trzy razy 21 z 21 |
+| Ekrany: lista, siatka, skok do litery, odznaki, „ued”, „salio”, „salimos”, książka ze strzałką, tekst 200% z klawiaturą | Działają. Przy „salimos” w siatce druga forma chowa się pod klawiaturą; na liście widać obie |
+
+Niesprawdzone: brzmienie „Posłuchaj” (emulator nie ma głosu es-ES), okno liter i książka w ciemnym motywie i przy 200%, TalkBack, telefon właściciela.
 
 ## Filtry, wyłączenia i ulubione (P05, 11b)
 
@@ -933,16 +959,18 @@ Właściciel wybrał wygląd na karcie decyzji. Zmieniły się kolory, kroje pis
 
 Wykonane: testy jednostkowe, w tym kontrast palety, kafelki celu i progi mapy, lint oraz kompilacja testów ekranowych. Testy ekranów i bazy uruchomiono także bez emulatora, w Robolectric. Ekrany obejrzano na zrzutach w obu motywach oraz na 320 dp z tekstem 200%.
 
-Kilkanaście testów ekranowych nie działa w Robolectric (klawiatura, obrót, migracje). Te same nie przechodzą tam na gałęzi sprzed zmiany, więc rozstrzygnie je dopiero emulator.
+Na emulatorze (411 × 914 dp), razem z następnym etapem C03: pierwszy przebieg dał 408 z 413. Cztery błędy układu wywołane nowym krojem poprawiono, a powtórka siedmiu klas przeszła 165 z 165. Mapa opanowania i „Ćwicz tylko…” stoją od tego czasu pod czasami, żeby otwarty czas mieścił się na ekranie.
 
-Niewykonane: testy na emulatorze. Wymagające właściciela: ocena wyglądu na telefonie, także w słońcu, oraz TalkBack na „Dzisiaj” i mapie opanowania.
+Wymagające właściciela: ocena wyglądu na telefonie, także w słońcu, oraz TalkBack na „Dzisiaj” i mapie opanowania.
 
 ## Macierz pomyłek i Runda snajperska (C03, 2026-12-24)
 Wykonane: 324 testy jednostkowe, lint, kompilacja aplikacji i testów ekranowych, kontrola `spanish-checker` bez błędów. Nowe testy macierzy, zapisu dopasowanych form, rundy i migracji 6 → 7 przeszły bez emulatora, w Robolectric. Ekran obejrzano na zrzutach w obu motywach oraz na 320 dp z tekstem 200%.
 
 W Robolectric nie przeszło 7 testów znanych z wcześniejszych gałęzi (`turnedPhone…` i sześć `PracticeFlowTest`). Trzy testy `PracticeFlowTest`, w tym jeden z tych siedmiu, nie przeszły tylko w długim przebiegu; powtórzone osobno przeszły dwa razy.
 
-Niewykonane: testy na emulatorze. Wymagające właściciela: ocena ekranu na telefonie i TalkBack.
+Na emulatorze cały zestaw na `b2dc8b3` dał 408 z 413: cztery błędy układu z nowego wyglądu i jeden test pominięty (`InstalledVoiceTest`). Po poprawce, na `159964a`, siedem klas uruchomiono od nowa, w tym te z błędami i `ConfusionFlowTest`: 165 z 165. Pozostałych 20 klas na `159964a` nie powtórzono.
+
+Wymagające właściciela: ocena ekranu na telefonie i TalkBack.
 
 ## Przypomnienia o nauce (N01, 2026-12-24)
 
