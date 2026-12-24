@@ -43,7 +43,20 @@ class OnDeviceSpeechInput(private val connect: (RecognitionEvents) -> Recognitio
     private var session: Session? = null
     private var onEnd: ((Heard) -> Unit)? = null
 
+    /** A screen needs the service, so it stays connected after a check. */
+    private var keepOpen = false
+
+    override fun warmUp() {
+        if (support.value == SpeechSupport.CHECKING && session == null) check()
+    }
+
     override fun prepare() {
+        val isWarmingUp = !keepOpen && session?.isChecking == true
+        keepOpen = true
+        if (!isWarmingUp) check()
+    }
+
+    private fun check() {
         val current = session ?: open() ?: return
         current.isChecking = true
         if (!attempt { current.engine?.checkLanguages() }) giveUp()
@@ -75,6 +88,7 @@ class OnDeviceSpeechInput(private val connect: (RecognitionEvents) -> Recognitio
 
     override fun release() {
         onEnd = null
+        keepOpen = false
         close()
     }
 
@@ -121,10 +135,11 @@ class OnDeviceSpeechInput(private val connect: (RecognitionEvents) -> Recognitio
             if (session !== this) return
             isChecking = false
             mutableSupport.value = supportOf(languages)
+            if (!keepOpen) close()
         }
 
         override fun downloadChanged() {
-            if (session === this) prepare()
+            if (session === this) check()
         }
 
         override fun ended(heard: Heard) {
@@ -134,7 +149,7 @@ class OnDeviceSpeechInput(private val connect: (RecognitionEvents) -> Recognitio
             if (heard == Heard.Failed && onEnd != null) {
                 // The service may have died or lost its language, so the next answer gets a new connection.
                 reopen()
-                prepare()
+                check()
             }
             end(heard)
         }
