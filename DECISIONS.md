@@ -226,3 +226,4 @@
 | 196 | 2026-12-24 | „? O czasie” jest przy każdym czasie hasła. Bez notki strona pokazuje tabelę i mówi, że notki brak | Zmienia decyzję, że przycisk jest tylko przy czasie z notką: tabela jest zawsze |
 | 197 | 2026-12-24 | „Dołącz formy nieosobowe” pojawia się tylko przy wybranych osobach i czasie bez osób. Odznaczenie kolejnej osoby nie cofa tego wyboru | Wcześniej zawężenie osób po cichu pomijało *gerundio* i *participio* |
 | 198 | 2026-12-24 | Szkice *estar* + *gerundio* i *acabar de* pomijają czasowniki, które brzmią w nich nienaturalnie, bez wpisu „Nie dotyczy” | Forma istnieje, tylko nie warto jej ćwiczyć. *Haber* nie ma tych konstrukcji wcale |
+| 199 | 2026-12-24 | Zakazy mają własną, krótszą listę pominięć niż rozkazy: 42 czasowniki zamiast 58 | Decyzja właściciela. *No te enfades* czy *no tardes* słychać na co dzień, choć takich rozkazów twierdzących się nie używa |

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .engine import CATEGORIES, FIVE, conjugate, is_regular
-from .lexicon import CORE, FIFTH, FOURTH, NO_COMMANDS, NO_COMMANDS_FIFTH, NO_JUST_DONE, NO_PROGRESSIVE, SECOND, THIRD, Verb
+from .lexicon import CORE, FIFTH, FOURTH, NO_COMMANDS, NO_COMMANDS_FIFTH, NO_JUST_DONE, NO_PROGRESSIVE, NO_PROHIBITIONS, SECOND, THIRD, Verb
 from .notes import NOTES
 from .ranking import ranks
 from .whole import explain
@@ -28,7 +28,7 @@ DRAFT = "Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka nap
 WAVES = (
     ("A", "pluscuamperfecto", "ind.plup", frozenset()),
     ("A", "condicional", "ind.cond", frozenset()),
-    ("A", "zakazy", "imp.neg", NO_COMMANDS),
+    ("A", "zakazy", "imp.neg", NO_PROHIBITIONS),
     ("A", "subjuntivo-presente", "subj.pres", frozenset()),
     ("B", "gerundio", "nf.ger", frozenset()),
     ("B", "participio", "nf.part", frozenset()),

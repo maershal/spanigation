@@ -37,7 +37,7 @@ Odmiana, eksport, porównanie i plan potrzebują tylko biblioteki standardowej P
 
 ## Budowa
 
-- [lexicon.py](factory/lexicon.py): ręcznie wpisane cechy czasowników. `CORE` to zestaw 25, `SECOND` druga partia, `THIRD` reszta pierwszej setki, `FOURTH` czasowniki 106–400, `FIFTH` czasowniki 401–430. `NO_COMMANDS` i `NO_COMMANDS_FIFTH` to czasowniki bez kart z rozkazem, a `NO_PROGRESSIVE` i `NO_JUST_DONE` bez kart z *estar* + *gerundio* i *acabar de*. `PROBES` tylko sprawdza reguły i nie trafia do paczek.
+- [lexicon.py](factory/lexicon.py): ręcznie wpisane cechy czasowników. `CORE` to zestaw 25, `SECOND` druga partia, `THIRD` reszta pierwszej setki, `FOURTH` czasowniki 106–400, `FIFTH` czasowniki 401–430. `NO_COMMANDS` i `NO_COMMANDS_FIFTH` to czasowniki bez kart z rozkazem, `NO_PROHIBITIONS` bez kart z zakazem, a `NO_PROGRESSIVE` i `NO_JUST_DONE` bez kart z *estar* + *gerundio* i *acabar de*. `PROBES` tylko sprawdza reguły i nie trafia do paczek.
 - [engine.py](factory/engine.py): reguły odmiany, bloki i objaśnienia.
 - [whole.py](factory/whole.py): szkice objaśnień dla form, które silnik zostawia bez bloków (*soy*, *voy*), i raport o nich.
 - [spelling.py](factory/spelling.py): sylaby i akcent po dołączeniu zaimka.
