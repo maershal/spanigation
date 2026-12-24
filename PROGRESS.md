@@ -142,8 +142,9 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 | Starsze testy tamże: rundy, powtórki, quizy, biblioteka, cała aplikacja | Przebiegi objęły `PracticeFlowTest`, `MainActivityTest`, `LibraryFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, `PracticeStorageTest` i `QuizFlowTest`. Nie przeszło 8 testów. Sześć tak samo nie przechodzi bez tych zmian, `accentCanBeCorrectedOnce` bez nich też zawodzi co kilka prób (2 z 8), a `bookOpenedBeforeAnsweringCountsAsHelp` ma znany błąd testu (PR 59). To nie zastępuje emulatora |
 | Zapytania statystyk przy 100 000 odpowiedzi i 15 480 formach, SQLite na komputerze | Najwolniejsze („Trudne formy”) 0,26 s, wszystkie razem ok. 0,5 s. Na telefonie nie mierzono |
 | Zrzuty ekranu „Postępy” | Obejrzane w obu motywach, na 320 dp z tekstem 200% oraz z paskiem czterech sekcji w dwóch rzędach |
+| Testy na emulatorze, wspólny przebieg dla całego stosu zmian (PR 58, 60–63 i 65, `b2dc8b3`) | 413: 408 przeszło, 1 pominięty (głos es-ES), 4 błędy układu z PR 65. Po ich poprawce `ProgressFlowTest`, `MainActivityTest` i `PracticeFlowTest` przeszły na `159964a`. Samej wersji z PR 60 osobno nie uruchamiano |
 
-Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
+Niewykonane jeszcze: TalkBack i telefon właściciela.
 
 ## Wyszukiwanie i biblioteka (P06)
 
