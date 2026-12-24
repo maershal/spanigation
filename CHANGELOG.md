@@ -128,4 +128,5 @@
 - Przy rozkazach 58 czasowników, np. *gustar* i *llover*, widać teraz „Nie dotyczy” z powodem zamiast „Brak danych”.
 - Sposób „Mówię”: odpowiedź na głos rozpoznaje telefon, bez internetu i bez zapisywania nagrania. Nierozpoznana odpowiedź nie jest błędem. Wymaga Androida 13, hiszpańskiego (es-ES) w telefonie i zgody na mikrofon.
 - Na małym ekranie z dużym tekstem nowa karta „Wpisuję” sama pokazuje pole i „Sprawdź” nad klawiaturą, tabela końcówek mówi, że da się ją przesunąć, a długie nazwy czasów są dzielone poprawnie.
-- 2338 przykładów zdań: po jednym do każdego czasu 400 czasowników. Widać je na karcie po odpowiedzi i w „Przykładach” przy czasowniku. Nowa instalacja ma je od razu, a istniejąca może je zatwierdzić w imporcie.
+- Cztery nowe czasy dla 400 czasowników: *pluscuamperfecto*, *condicional*, zakazy i *subjuntivo presente*, z objaśnieniami i notkami. Nowa instalacja ma je od razu, a istniejąca może je zatwierdzić w imporcie.
+- 2338 przykładów zdań: po jednym do *presente*, *indefinido*, *imperfecto*, *perfecto*, *futuro* i rozkazów 400 czasowników. Widać je na karcie po odpowiedzi i w „Przykładach” przy czasowniku. Nowa instalacja ma je od razu, a istniejąca może je zatwierdzić w imporcie.

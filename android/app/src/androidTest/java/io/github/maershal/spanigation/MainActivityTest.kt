@@ -40,6 +40,7 @@ import io.github.maershal.spanigation.domain.library.PracticeTarget
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -49,6 +50,9 @@ import org.junit.runner.RunWith
 class MainActivityTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Before
+    fun waitForTheLibrary() = composeRule.activity.waitForFirstLoad()
 
     @Test
     fun startScreenShowsPracticeAndTrialBuild() {
@@ -63,7 +67,7 @@ class MainActivityTest {
 
     @Test
     fun newInstallationHasTheWholeApprovedLibrary() {
-        val counts = composeRule.activity.getString(R.string.library_counts, 430, 14611, 14625, 6, 108)
+        val counts = composeRule.activity.getString(R.string.library_counts, 430, 23512, 23478, 10, 108)
         openSettings()
         waitFor(counts)
         composeRule.onNodeWithText(counts).performScrollTo().assertIsDisplayed()
@@ -167,12 +171,12 @@ class MainActivityTest {
     @Test
     fun setChosenOnItsScreenIsUsedAndSurvivesRecreation() {
         tap("Zmień zestaw")
-        waitFor("W zestawie: 14611 kart · 430 czasowników")
+        waitFor("W zestawie: 23512 kart · 430 czasowników")
         tap("Wszystkie osoby")
         tap("tú")
-        waitFor("W zestawie: 2492 karty · 425 czasowników")
+        waitFor("W zestawie: 4029 kart · 425 czasowników")
         composeRule.activityRule.scenario.recreate()
-        waitFor("W zestawie: 2492 karty · 425 czasowników")
+        waitFor("W zestawie: 4029 kart · 425 czasowników")
         composeRule.onNodeWithText("Zastosuj").performClick()
         waitForTitle("Dzisiaj")
         // Earlier tests may have graded some of these cards, and a button for fewer than ten says how many.
@@ -189,7 +193,7 @@ class MainActivityTest {
         tap("Zakończ rundę")
         tap("Zmień zestaw")
         tap("Wyczyść ograniczenia")
-        waitFor("W zestawie: 14611 kart · 430 czasowników")
+        waitFor("W zestawie: 23512 kart · 430 czasowników")
         composeRule.onNodeWithText("Zastosuj").performClick()
         waitFor("Wszystkie osoby")
     }

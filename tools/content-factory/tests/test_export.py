@@ -7,7 +7,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from factory.check import problems
-from factory.export import COMMANDS_IN_USE, LEARNT, RELEASES, WAVES, build_pack, pack_bytes, write_pack
+from factory.export import COMMANDS_IN_USE, LEARNT, PUBLISHED_WAVES, RELEASES, WAVES, build_pack, pack_bytes, write_pack
 from factory.engine import COMPOUND, PERIPHRASES, conjugate
 from factory.lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH, NO_PROHIBITIONS, PROHIBITIONS_IN_USE
 from factory.ranking import TABLE
@@ -94,9 +94,10 @@ def test_commands_leave_out_only_the_listed_verbs():
 
 @cache
 def approved() -> tuple[dict, ...]:
-    """Without the packs that fill the gaps of the others."""
+    """The six tenses that came first, without the packs that fill their gaps."""
     # The sentences for the grammar guides borrow five forms of the drafts, see test_grammar_quiz.
     left_out = {"walencja-01", "talia-12", "grammar-quiz-01", "objasnienia-form-nieregularnych", "rozkazy-nie-dotyczy"}
+    left_out |= {f"czasowniki-1-400-{name}" for _, name, _, _ in WAVES}
     packs = [json.loads(path.read_text("utf-8")) for path in sorted((ROOT / "content").glob("*.json"))]
     return tuple(pack for pack in packs if pack["packId"] not in left_out)
 
@@ -160,13 +161,17 @@ def answers(category: str) -> dict[tuple[str, str], list[str]]:
     return {(f["verbId"], f["person"]): f["answers"] for f in NEW[category]["forms"]}
 
 
-def test_drafts_cover_every_missing_category_once_with_its_note():
+def test_waves_cover_every_missing_category_once_with_its_note():
     learnt = {f["category"] for p in approved() for f in p["forms"]}
     assert len(NEW) == len(WAVES) == 14 and len(learnt) == 6 and not learnt & NEW.keys()
     for category, pack in NEW.items():
         assert {f["category"] for f in pack["forms"]} == {category}
         assert [n["category"] for n in pack["notes"]] == [category] and len(pack["notes"][0]["examples"]) >= 3
-        assert RELEASES[pack["packId"]].folder.name == "out"
+
+
+def test_only_accepted_waves_are_published():
+    folders = {wave: {RELEASES[f"czasowniki-1-400-{name}"].folder.name for w, name, _, _ in WAVES if w == wave} for wave in "ABC"}
+    assert PUBLISHED_WAVES == {"A"} and folders == {"A": {"content"}, "B": {"out"}, "C": {"out"}}
 
 
 @pytest.mark.parametrize("name", [name for _, name, _, _ in WAVES])

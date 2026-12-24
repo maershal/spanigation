@@ -12,10 +12,9 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * The packs that come with the starter deck in a new installation, in the order they are stored. They were imported
- * and approved on the owner's phone, at the owner's word, on 2026-12-23. The explanations, the commands that are not
- * taught and the example sentences have a report and the owner's word from 2026-12-24. As with
- * [APPROVED_STARTER_DECK], never copy a new hash here just to make a test pass: a changed or a new pack needs a report
- * and the owner's consent first.
+ * and approved on the owner's phone, at the owner's word, on 2026-12-23. Those of 2026-12-24 have a
+ * report and the owner's word from that day. As with [APPROVED_STARTER_DECK], never copy a new hash here just to
+ * make a test pass: a changed or a new pack needs a report and the owner's consent first.
  */
 val APPROVED_LIBRARY = listOf(
     PackRelease("miejsca-w-rankingu-1-35", "08b6860120aacd70fece39f5e49b1756b13919ce397fdd056ffc87747a2dfd0b"),
@@ -45,7 +44,12 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("grammar-quiz-01", "1384c20838f7fe137775b540fc5fa96684824177cf4b5fe75deb78d6fbe0aeb9"),
     PackRelease("objasnienia-form-nieregularnych", "17db9abaa4ebb07a99c02e16999134014ba15feb6258de0a751f7ba26ed1816d"),
     PackRelease("rozkazy-nie-dotyczy", "36a35b2e726b3ac02126871ef9369997bd4428840e4c44aedd74f9dd9a8e2560"),
-    // Example sentences: one for every tense of a verb. The owner read the first pack and let the rest in without reading them.
+    // Four more tenses for 400 verbs, chosen by the owner on 2026-12-24 as the first of three waves.
+    PackRelease("czasowniki-1-400-pluscuamperfecto", "f56351189b4e0e0888dcc0b1d3acd7c783b568642ee892cea40da587236c7099"),
+    PackRelease("czasowniki-1-400-condicional", "a7029a688e2022f4b71438fd052d3084f904ff80319cfff8fa18d0b6169aea14"),
+    PackRelease("czasowniki-1-400-zakazy", "9a3cea2a1d78e6e1ec683429e2cb97117cd168e162b1700adf451f6aeaa34472"),
+    PackRelease("czasowniki-1-400-subjuntivo-presente", "b7e444929ea36de7360da408e7cef1ddf219e7b8f6faf7dc933059eedb57fa97"),
+    // Example sentences: one for each of the first six tenses of a verb. The owner read the first pack and let the rest in without reading them.
     PackRelease("przyklady-1-25", "bd840a42df5567a67061c2dd9e89b29a13ecc86e62b1fdb81ebd3ffa5448bde8"),
     PackRelease("przyklady-26-100", "b1bbaf6a56b86825458c092b0bbb3c5016ea535cecf40875aaac3f2c2e275697"),
     PackRelease("przyklady-101-200", "651a9b6d95b44fd84c8e11599478f022f062f9df9d1abd1aecb543051b4f35f0"),
