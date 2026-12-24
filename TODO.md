@@ -182,7 +182,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po filtrach, wyłączeniach i ulubionych (P05)
 - [ ] Właściciel: wypróbować na telefonie nowe filtry, przełączniki „W ćwiczeniach” i gwiazdkę. Aktualizacja przenosi bazę do wersji 5 i starsza wersja aplikacji już jej nie otworzy.
 - [ ] Na telefonie z TalkBackiem: gwiazdka, przełącznik hasła i formy, filtry listy.
-- [ ] Quiz bez pasujących zdań nie mówi jeszcze, że powodem mogą być wyłączenia; mówi to tylko „Dzisiaj”.
+- [ ] Gdy na ekranie czasownika jest rozwinięta forma, wyłączenie całego czasownika zsuwa przełącznik z objaśnieniem pod dolną krawędź. Przewinąć wtedy samą listę.
+- [ ] Quiz bez pasujących zdań i „Zmień zestaw” nie mówią jeszcze, że powodem mogą być wyłączenia; mówi to tylko „Dzisiaj”. Karta „Zestaw” nie wymienia wtedy czasów.
 
 ## Po wyszukiwaniu i bibliotece (P06)
 - [ ] Właściciel: przejrzeć `tools/content-factory/out/missing_builds_report.md` (tworzy go `python -m factory gaps`), uruchomić `spanish-checker` na ostatecznej wersji i zatwierdzić szkice, zanim trafią do `content/` i `APPROVED_LIBRARY`.
