@@ -55,7 +55,7 @@ class Release:
     ranked: bool = False
     no_commands: frozenset[str] = frozenset()  # verbs of this pack that get no cards with commands
     only_gaps: bool = False  # instead of forms, says why verbs in no_commands have no commands
-    only_unexplained: bool = False  # only forms that the engine leaves without blocks, with draft explanations
+    only_unexplained: bool = False  # only forms that the engine leaves without blocks, with explanations written by hand
 
 
 RELEASES = {release.id: release for release in (
@@ -97,15 +97,16 @@ RELEASES = {release.id: release for release in (
     *(Release(f"czasowniki-1-400-{name}", f"400 czasowników – {name.replace('-', ' ')}", DRAFT + FREQUENCY, TOOL / "out",
               (category,), tuple(v for v in LEARNT if v.lemma not in left_out), notes=True, ranked=True)
       for _, name, category, left_out in WAVES),
-    # Drafts that wait for spanish-checker and the owner. They only add records to verbs of the approved packs.
+    # The packs above leave these forms without blocks. The forms are repeated only because explanations need them.
+    Release("objasnienia-form-nieregularnych", "Objaśnienia form nieregularnych",
+            "Bloki i objaśnienia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-24. " + FREQUENCY,
+            TOOL.parents[1] / "content", tuple(c for _, c in START) + ("ind.fut", "imp.aff"), LEARNT + FIFTH, ranked=True,
+            no_commands=NO_COMMANDS | NO_COMMANDS_FIFTH, only_unexplained=True),
+    # A draft that waits for the owner.
     Release("szkic-rozkazy-nie-dotyczy", "Szkic – rozkazy, których nie uczymy",
             "Uzasadnienia napisane przez AI. Szkic do sprawdzenia, niezatwierdzony do nauki.", TOOL / "out", ("imp.aff",),
             tuple(v for v in LEARNT + FIFTH if v.lemma in (NO_COMMANDS | NO_COMMANDS_FIFTH) - COMMANDS_IN_USE), ranked=True,
             no_commands=NO_COMMANDS | NO_COMMANDS_FIFTH, only_gaps=True),
-    Release("szkic-brakujace-objasnienia", "Szkic – objaśnienia form nieregularnych",
-            "Bloki i objaśnienia napisane przez AI. Szkic do sprawdzenia, niezatwierdzony do nauki.", TOOL / "out",
-            tuple(c for _, c in START) + ("ind.fut", "imp.aff"), LEARNT + FIFTH, ranked=True,
-            no_commands=NO_COMMANDS | NO_COMMANDS_FIFTH, only_unexplained=True),
 )}
 
 
