@@ -9,8 +9,8 @@ import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.PracticeTarget
+import io.github.maershal.spanigation.domain.library.ShownExample
 import io.github.maershal.spanigation.domain.library.VerbEntry
-import io.github.maershal.spanigation.domain.library.VerbExample
 import io.github.maershal.spanigation.domain.library.VerbMarks
 import io.github.maershal.spanigation.domain.library.VerbPractice
 import io.github.maershal.spanigation.domain.library.verbMarks
@@ -37,10 +37,19 @@ data class VerbPlace(
     val openTenses: Set<VerbCategory> = emptySet(),
     val openForms: Set<String> = emptySet(),
     val areExamplesOpen: Boolean = false,
+    /** Null shows sentences of every tense. */
+    val exampleTense: VerbCategory? = null,
+    /** How many sentences at most are on the screen. */
+    val exampleLimit: Int = EXAMPLES_AT_ONCE,
     /** The tense whose page "O czasie" covers the table. */
     val note: VerbCategory? = null,
     val showsAdvanced: Boolean = false,
-)
+) {
+    companion object {
+        /** A verb may have hundreds of sentences, far more than anyone reads at once. */
+        const val EXAMPLES_AT_ONCE = 20
+    }
+}
 
 data class VerbState(
     val place: VerbPlace = VerbPlace(),
@@ -58,6 +67,17 @@ data class VerbState(
     fun listed(coverage: List<TenseCoverage>): List<TenseCoverage> =
         coverage.filter { place.showsAdvanced || !it.tense.isAdvanced }
 
+    /** The tense chosen among the examples. Null also when its last sentence has left the library since. */
+    val exampleTense: VerbCategory?
+        get() = place.exampleTense?.takeIf { content is VerbContent.Ready && it in content.exampleTenses }
+
+    /** Sentences of the chosen tense, also those that still wait for "Pokaż więcej". */
+    val chosenExamples: List<ShownExample>
+        get() {
+            val all = (content as? VerbContent.Ready)?.examples.orEmpty()
+            return exampleTense?.let { tense -> all.filter { it.slot.category == tense } } ?: all
+        }
+
     /** The only texts that may be read aloud now. All of them are on the screen. */
     val audible: Set<String>
         get() {
@@ -70,7 +90,7 @@ data class VerbState(
                         if (row is BookRow.Form) addAll(row.spoken(isOpen = row.slot.formId in place.openForms))
                     }
                 }
-                if (place.areExamplesOpen) addAll(content.examples(place.tab).map { it.sentence.text })
+                if (place.areExamplesOpen) addAll(chosenExamples.take(place.exampleLimit).map { it.es })
             }
         }
 }
@@ -88,14 +108,14 @@ sealed interface VerbContent {
         val entry: VerbEntry,
         val pages: Map<VerbCategory, BookPage>,
         val notes: Map<VerbCategory, CategoryNote>,
-        val examples: List<VerbExample> = emptyList(),
+        val examples: List<ShownExample> = emptyList(),
         val marks: VerbMarks = VerbMarks(),
     ) : VerbContent {
         val practice: VerbPractice get() = marks.practiceOf(entry)
         val isFavorite: Boolean get() = entry.verb.id in marks.favorites
 
-        /** Sentences stand next to the tenses that they teach. */
-        fun examples(tab: TenseTab): List<VerbExample> = examples.filter { TenseTab.of(it.slot.category) == tab }
+        /** Tenses that have a sentence, in display order. */
+        val exampleTenses: List<VerbCategory> get() = examples.map { it.slot.category }.distinct().sorted()
     }
 }
 
@@ -132,6 +152,11 @@ interface VerbActions {
     fun setUnfolded(formId: String, isUnfolded: Boolean)
 
     fun setExamplesUnfolded(isUnfolded: Boolean)
+
+    /** Null chooses every tense. */
+    fun chooseExamples(tense: VerbCategory?)
+
+    fun showMoreExamples()
 
     fun setAdvancedShown(isShown: Boolean)
 
@@ -198,6 +223,11 @@ class VerbViewModel(
 
     override fun setExamplesUnfolded(isUnfolded: Boolean) = move { it.copy(areExamplesOpen = isUnfolded) }
 
+    override fun chooseExamples(tense: VerbCategory?) =
+        move { it.copy(exampleTense = tense, exampleLimit = VerbPlace.EXAMPLES_AT_ONCE) }
+
+    override fun showMoreExamples() = move { it.copy(exampleLimit = it.exampleLimit + VerbPlace.EXAMPLES_AT_ONCE) }
+
     override fun setAdvancedShown(isShown: Boolean) = move { it.copy(showsAdvanced = isShown) }
 
     override fun openNote(tense: VerbCategory) = move { it.copy(note = tense) }
@@ -247,6 +277,8 @@ class VerbViewModel(
         saved[TENSES] = ArrayList(next.openTenses.map { it.code })
         saved[FORMS] = ArrayList(next.openForms)
         saved[EXAMPLES] = next.areExamplesOpen
+        saved[EXAMPLE_TENSE] = next.exampleTense?.code
+        saved[EXAMPLE_LIMIT] = next.exampleLimit
         saved[NOTE] = next.note?.code
         saved[ADVANCED] = next.showsAdvanced
         place.value = next
@@ -259,6 +291,8 @@ class VerbViewModel(
             openTenses = saved.get<List<String>>(TENSES).orEmpty().mapNotNull(VerbCategory::fromCode).toSet(),
             openForms = saved.get<List<String>>(FORMS).orEmpty().toSet(),
             areExamplesOpen = saved[EXAMPLES] ?: false,
+            exampleTense = saved.get<String>(EXAMPLE_TENSE)?.let(VerbCategory::fromCode),
+            exampleLimit = saved[EXAMPLE_LIMIT] ?: VerbPlace.EXAMPLES_AT_ONCE,
             note = saved.get<String>(NOTE)?.let(VerbCategory::fromCode),
             showsAdvanced = saved[ADVANCED] ?: false,
         )
@@ -269,6 +303,8 @@ class VerbViewModel(
         const val TENSES = "openTenses"
         const val FORMS = "openForms"
         const val EXAMPLES = "openExamples"
+        const val EXAMPLE_TENSE = "exampleTense"
+        const val EXAMPLE_LIMIT = "exampleLimit"
         const val NOTE = "note"
         const val ADVANCED = "showsAdvanced"
     }

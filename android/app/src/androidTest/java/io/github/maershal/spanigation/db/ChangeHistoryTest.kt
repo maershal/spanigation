@@ -275,6 +275,37 @@ class ChangeHistoryTest {
         assertCounts(15, 79, 10)
     }
 
+    /** Examples come with one pack, are withdrawn by a corrected answer and return with the old one. */
+    @Test
+    fun examplesFollowTheAnswerOfTheirFormAndLeaveAlone() = runBlocking {
+        db.loadStarterDeck()
+        val content = setOf("verbs", "forms", "answers", "builds", "build_blocks")
+        fun content() = db.dump().filterKeys { it in content }
+        val before = content()
+        assertEquals(ApprovalResult.Approved(added = 3, changed = 0), approve(EXAMPLES_PACK))
+        val change = pack(
+            "answer-01",
+            """"verbs": [], "exercises": [],
+               "forms": [{"id": "conseguir.pret.1sg", "verbId": "conseguir", "category": "ind.pret", "person": "1sg", "answers": ["conseguí yo"]}]""",
+        )
+        assertEquals("With the explanation and both examples", ApprovalResult.Approved(added = 0, changed = 4), approve(change))
+        assertEquals(emptyList<Any>(), db.repository.examplesForForm("conseguir.pret.1sg"))
+        assertEquals("Another form keeps its own", 1, db.repository.summary.first().examples)
+        assertFalse("The later change goes first", preview(2).isAllowed)
+
+        assertEquals(UndoResult.Undone(UndoCounts(restored = 3, changed = 1)), history.undo(preview(3)))
+        db.reopen()
+        assertEquals(listOf("ex-01.1", "ex-01.2"), db.repository.examplesForForm("conseguir.pret.1sg").map { it.id })
+        val restored = content()
+        assertEquals(UndoResult.Undone(UndoCounts(withdrawn = 3)), history.undo(preview(2)))
+        assertEquals("Only examples are left out", restored, content())
+        assertEquals(before.keys, restored.keys)
+        assertEquals(before.getValue("verbs"), restored.getValue("verbs"))
+        assertEquals(before.getValue("answers").toSet(), restored.getValue("answers").toSet())
+        assertEquals(0, db.repository.summary.first().examples)
+        assertEquals("Withdrawn, not erased", 3L, db.long("SELECT COUNT(*) FROM verb_examples WHERE NOT active"))
+    }
+
     @Test
     fun failureHalfWayLeavesNoTrace() = runBlocking {
         prepareReference()

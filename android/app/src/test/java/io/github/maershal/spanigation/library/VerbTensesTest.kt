@@ -11,8 +11,8 @@ import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.library.BookPage
+import io.github.maershal.spanigation.domain.library.ShownExample
 import io.github.maershal.spanigation.domain.library.VerbEntry
-import io.github.maershal.spanigation.domain.library.VerbExample
 import io.github.maershal.spanigation.ui.library.TenseCoverage
 import io.github.maershal.spanigation.ui.library.TenseTab
 import io.github.maershal.spanigation.ui.library.VerbContent
@@ -121,9 +121,9 @@ class VerbTensesTest {
     }
 
     @Test
-    fun examplesStandWithTheirTensesAndAreReadOnlyWhenUnfolded() {
+    fun examplesOfAllTensesAreFilteredAndReadOnlyWhenOnTheScreen() {
         fun example(tense: VerbCategory, person: Person, sentence: String, answer: String) =
-            VerbExample(sentence, FormSlot("salir", tense, person), FilledSentence.of(sentence, answer), "Test", "Test")
+            ShownExample.of(sentence, FormSlot("salir", tense, person), FilledSentence.of(sentence, answer), "Test", "Test")
         val content = VerbContent.Ready(
             entry, emptyMap(), emptyMap(),
             listOf(
@@ -131,12 +131,17 @@ class VerbTensesTest {
                 example(VerbCategory.COMMAND, Person.SECOND_SINGULAR, "___ de ahí.", "sal"),
             ),
         )
+        assertEquals(listOf(VerbCategory.PRETERITE, VerbCategory.COMMAND), content.exampleTenses)
         val folded = VerbState(content = content)
         assertEquals(setOf("salir"), folded.audible)
         val unfolded = folded.copy(place = VerbPlace(areExamplesOpen = true))
-        assertEquals(setOf("salir", "Ayer salí tarde."), unfolded.audible)
-        val other = unfolded.copy(place = unfolded.place.copy(tab = TenseTab.OTHER))
+        assertEquals(setOf("salir", "Ayer salí tarde.", "Sal de ahí."), unfolded.audible)
+        val other = unfolded.copy(place = unfolded.place.copy(exampleTense = VerbCategory.COMMAND))
         assertEquals(setOf("salir", "Sal de ahí."), other.audible)
-        assertEquals(emptyList<VerbExample>(), content.examples(TenseTab.SUBJUNCTIVE))
+        val gone = unfolded.copy(place = unfolded.place.copy(exampleTense = VerbCategory.FUTURE))
+        assertNull("The last sentence of the tense has left", gone.exampleTense)
+        assertEquals(2, gone.chosenExamples.size)
+        val short = unfolded.copy(place = unfolded.place.copy(exampleLimit = 1))
+        assertEquals("The rest waits for its button", setOf("salir", "Ayer salí tarde."), short.audible)
     }
 }

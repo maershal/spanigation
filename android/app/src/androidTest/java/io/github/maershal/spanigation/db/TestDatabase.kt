@@ -174,3 +174,20 @@ val MIXED_PACK = """
       "notApplicable": [{"verbId": "oir", "category": "imp.aff", "person": "1pl", "reasonPl": "Przykład"}]
     }
 """.trimIndent()
+
+/** Example sentences for two forms of the starter deck and nothing else. */
+val EXAMPLES_PACK = """
+    {
+      "schemaVersion": 1, "packId": "examples-01", "titlePl": "Same przykłady", "locale": "es-ES", "source": "test",
+      "verbs": [], "forms": [], "exercises": [],
+      "examples": [
+        {"id": "ex-01.1", "verbId": "conseguir", "formId": "conseguir.pret.1sg", "answer": "conseguí",
+         "es": "Por fin conseguí una mesa.", "pl": "W końcu udało mi się zdobyć stolik.", "targetStart": 8, "targetEnd": 16},
+        {"id": "ex-01.2", "verbId": "conseguir", "formId": "conseguir.pret.1sg", "answer": "conseguí",
+         "es": "Conseguí dos entradas.", "pl": "Zdobyłem dwa bilety.", "targetStart": 0, "targetEnd": 8},
+        {"id": "ex-01.3", "verbId": "salir", "formId": "salir.pret.1sg", "answer": "salí",
+         "es": "Ayer salí del trabajo a las seis.", "pl": "Wczoraj wyszedłem z pracy o szóstej.",
+         "targetStart": 5, "targetEnd": 9, "register": "colloquial", "whyPl": "Skończona czynność."}
+      ]
+    }
+""".trimIndent()

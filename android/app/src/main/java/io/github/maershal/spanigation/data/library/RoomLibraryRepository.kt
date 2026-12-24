@@ -19,6 +19,7 @@ import io.github.maershal.spanigation.domain.content.PackReferences
 import io.github.maershal.spanigation.domain.content.PackValidator
 import io.github.maershal.spanigation.domain.content.ParsedPack
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.content.searchKey
 import io.github.maershal.spanigation.domain.library.BookPage
@@ -41,9 +42,9 @@ import io.github.maershal.spanigation.domain.library.PoolSize
 import io.github.maershal.spanigation.domain.library.PracticeChoices
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
+import io.github.maershal.spanigation.domain.library.ShownExample
 import io.github.maershal.spanigation.domain.library.SwitchedOff
 import io.github.maershal.spanigation.domain.library.VerbEntry
-import io.github.maershal.spanigation.domain.library.VerbExample
 import io.github.maershal.spanigation.domain.library.VerbFilter
 import io.github.maershal.spanigation.domain.library.VerbLikeness
 import io.github.maershal.spanigation.domain.library.VerbMatch
@@ -62,12 +63,12 @@ class RoomLibraryRepository(
     private val dao = database.libraryDao()
 
     override val summary: Flow<LibrarySummary> = dao.summary().map {
-        LibrarySummary(it.verbs, it.forms, it.builds, it.notes, it.exercises, it.hasExamples, it.canUndo)
+        LibrarySummary(it.verbs, it.forms, it.builds, it.notes, it.exercises, it.hasExamples, it.canUndo, it.examples)
     }
 
     override val changes: Flow<Unit> = database.invalidationTracker.createFlow(
         "verbs", "forms", "answers", "not_applicable", "builds", "build_blocks", "notes", "note_examples",
-        "exercises", "exercise_forms", "hint_permissions", "practice_exclusions", "favorites",
+        "exercises", "exercise_forms", "hint_permissions", "practice_exclusions", "favorites", "verb_examples",
     ).map { }
 
     override fun search(query: String, page: Page, order: VerbOrder, filter: VerbFilter): Flow<VerbSearchPage> =
@@ -129,15 +130,19 @@ class RoomLibraryRepository(
         }
     }
 
-    override suspend fun examples(verbId: String): List<VerbExample> = dao.examples(verbId).map {
-        VerbExample(
-            exerciseId = it.id,
-            slot = slotOf(verbId, it.category, it.person),
-            sentence = FilledSentence.of(it.sentenceEs, it.answer),
-            pl = it.pl,
-            whyPl = it.whyPl,
-        )
-    }.sortedWith(compareBy({ it.slot.category }, { it.slot.person }, { it.exerciseId }))
+    override suspend fun examples(verbId: String): List<ShownExample> = database.withTransaction {
+        val examples = dao.examplesOfVerb(verbId).map { ShownExample.of(it.toDomain()) }
+        val sentences = dao.exerciseSentences(verbId).map {
+            val slot = slotOf(verbId, it.category, it.person)
+            ShownExample.of(it.id, slot, FilledSentence.of(it.sentenceEs, it.answer), it.pl, it.whyPl)
+        }
+        // Sorting keeps the order of equal elements, so examples come before sentences of quizzes about the same form.
+        (examples.sortedBy { it.id } + sentences.sortedBy { it.id }).distinctBy { it.slot to it.es }
+            .sortedWith(compareBy({ it.slot.category }, { it.slot.person }))
+    }
+
+    override suspend fun examplesForForm(formId: String): List<VerbExample> =
+        dao.examplesOfForm(formId).map { it.toDomain() }
 
     override suspend fun exercise(id: String): LibraryExercise? = dao.exercise(id)?.toLibrary()
 

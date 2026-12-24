@@ -260,6 +260,7 @@ private fun LibraryCard(
                     summary.exercises,
                 ),
             )
+            if (summary.examples > 0) Text(stringResource(R.string.library_examples, summary.examples))
         }
         if (areUpdatesOffered) Text(stringResource(R.string.library_updates_offered))
         SideButton(stringResource(R.string.library_import), actions.onImport)

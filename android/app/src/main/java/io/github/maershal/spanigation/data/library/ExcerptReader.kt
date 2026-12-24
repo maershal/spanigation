@@ -11,6 +11,7 @@ import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.library.BuildKey
 import io.github.maershal.spanigation.domain.library.LibraryExcerpt
@@ -65,6 +66,7 @@ internal class ExcerptReader(private val dao: ExcerptDao, private val draftBase:
                 .associate { row -> row.toDomain().let { it.category to stored(it, row.note.meta) } },
             builds = builds,
             notApplicable = notApplicable,
+            examples = examples(pack.examples.map { it.id }, touchedForms),
         )
     }
 
@@ -87,12 +89,15 @@ internal class ExcerptReader(private val dao: ExcerptDao, private val draftBase:
             inChunks(loggedVerbs, dao::formIdsOfVerbs)).distinct()
         val builds = builds(buildForms)
 
+        val loggedExamples = values.filterIsInstance<VerbExample>()
+        val examples = examples(loggedExamples.map { it.id }, loggedForms.map { it.id })
+
         val notApplicable = inChunks(
             loggedVerbs + loggedForms.map { it.slot.verbId } + exceptions.map { it.slot.verbId }, dao::notApplicable,
         ).associate { row -> row.toDomain().let { it.slot.formId to stored(it, row.meta) } }
         val forms = forms(
-            (buildForms + notApplicable.keys + (loggedExercises + exercises.values.map { it.value }).flatMap { it.formIds })
-                .distinct(),
+            (buildForms + notApplicable.keys + (loggedExercises + exercises.values.map { it.value }).flatMap { it.formIds } +
+                (loggedExamples + examples.values.map { it.value }).map { it.formId }).distinct(),
         )
         val verbIds = loggedVerbs + forms.values.map { it.value.slot.verbId } + notApplicable.values.map { it.value.slot.verbId }
         return LibraryExcerpt(
@@ -105,8 +110,14 @@ internal class ExcerptReader(private val dao: ExcerptDao, private val draftBase:
                 .associate { row -> row.toDomain().let { it.category to stored(it, row.note.meta) } },
             builds = builds,
             notApplicable = notApplicable,
+            examples = examples,
         )
     }
+
+    /** Those with the given IDs, and those in use that show one of the forms. */
+    private suspend fun examples(ids: List<String>, formIds: List<String>): Map<String, StoredRecord<VerbExample>> =
+        (inChunks(ids, dao::verbExamples) + inChunks(formIds, dao::activeVerbExamplesOf))
+            .associate { it.id to stored(it.toDomain(), it.meta) }
 
     private suspend fun builds(formIds: Collection<String>): Map<BuildKey, StoredRecord<FormBuild>> {
         val blocks = inChunks(formIds, dao::buildBlocks).groupBy { BuildKey(it.formId, it.answer) }

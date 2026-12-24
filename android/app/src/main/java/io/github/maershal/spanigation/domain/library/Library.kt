@@ -2,7 +2,6 @@ package io.github.maershal.spanigation.domain.library
 
 import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.Exercise
-import io.github.maershal.spanigation.domain.content.FilledSentence
 import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.KnownContent
@@ -14,6 +13,7 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 import kotlinx.coroutines.flow.Flow
 
@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.Flow
 interface LibraryRepository {
     val summary: Flow<LibrarySummary>
 
-    /** Emits at once and then after every change of verbs, forms, explanations, sentences, their hints, switches of practice or favourites. */
+    /** Emits at once and then after every change of verbs, forms, explanations, notes, sentences, their hints, switches of practice or favourites. */
     val changes: Flow<Unit>
 
     /**
@@ -47,8 +47,14 @@ interface LibraryRepository {
 
     suspend fun verbEntry(verbId: String): VerbEntry?
 
-    /** Sentences whose target is a form of this verb, in the order of tenses and persons. */
-    suspend fun examples(verbId: String): List<VerbExample>
+    /**
+     * Example sentences and sentences of quizzes whose target is a form of this verb, in the order of tenses and
+     * persons. A sentence that is both comes once.
+     */
+    suspend fun examples(verbId: String): List<ShownExample>
+
+    /** Example sentences alone, in the order of their IDs. Quizzes ask about the other ones, so they are left out. */
+    suspend fun examplesForForm(formId: String): List<VerbExample>
 
     suspend fun exercise(id: String): LibraryExercise?
 
@@ -144,6 +150,8 @@ data class LibrarySummary(
     val exercises: Int,
     val hasExamples: Boolean,
     val canUndo: Boolean = false,
+    /** Example sentences, which are not questions. */
+    val examples: Int = 0,
 )
 
 data class Page(val limit: Int = 50, val offset: Int = 0)
@@ -152,15 +160,6 @@ data class VerbEntry(val verb: Verb, val forms: List<VerbForm>, val notApplicabl
     /** In display order. A tense known only from its confirmed gaps does not count. */
     val tensesWithForms: List<VerbCategory> get() = forms.map { it.slot.category }.distinct().sorted()
 }
-
-/** A sentence of the library shown with its answer. [slot] is the form that it teaches. */
-data class VerbExample(
-    val exerciseId: String,
-    val slot: FormSlot,
-    val sentence: FilledSentence,
-    val pl: String,
-    val whyPl: String,
-)
 
 data class LibraryExercise(val exercise: Exercise, val revision: Int)
 

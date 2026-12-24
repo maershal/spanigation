@@ -8,16 +8,20 @@ import androidx.compose.ui.text.buildAnnotatedString
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.BuildBlock
 import io.github.maershal.spanigation.domain.content.CategoryNote
+import io.github.maershal.spanigation.domain.content.ExampleRegister
 import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.library.Conflict
 import io.github.maershal.spanigation.domain.library.Decision
+import io.github.maershal.spanigation.domain.library.ExampleHighlight
 import io.github.maershal.spanigation.domain.library.FilledExercise
 import io.github.maershal.spanigation.domain.library.RecordStatus
 import io.github.maershal.spanigation.domain.library.RecordType
+import io.github.maershal.spanigation.ui.practice.markedSentence
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 
@@ -95,6 +99,26 @@ fun fieldsOf(record: Any): List<RecordField> = when (record) {
         RecordField(R.string.field_slot, spanish(slotLabel(record.slot))),
         RecordField(R.string.field_reason, polish(record.reasonPl)),
     )
+    is VerbExample -> listOf(
+        RecordField(R.string.field_sentence, markedSentence(record.es, ExampleHighlight.of(record))),
+        RecordField(R.string.field_translation, polish(record.pl)),
+        RecordField(R.string.field_answer, spanish(record.answer)),
+        RecordField(R.string.field_example_form, polish(record.formId)),
+        RecordField(
+            R.string.field_register,
+            polish(
+                stringResource(
+                    when (record.register) {
+                        ExampleRegister.NEUTRAL -> R.string.register_neutral
+                        ExampleRegister.COLLOQUIAL -> R.string.register_colloquial
+                        ExampleRegister.FORMAL -> R.string.register_formal
+                        null -> R.string.field_no_data
+                    },
+                ),
+            ),
+        ),
+        RecordField(R.string.field_why, polish(record.whyPl ?: stringResource(R.string.field_no_data))),
+    )
     else -> error("Unknown record")
 }
 
@@ -158,6 +182,7 @@ val RecordType.plural: Int
         RecordType.NOTE -> R.string.records_notes
         RecordType.BUILD -> R.string.records_builds
         RecordType.NOT_APPLICABLE -> R.string.records_not_applicable
+        RecordType.EXAMPLE -> R.string.records_examples
     }
 
 @get:StringRes
@@ -169,6 +194,7 @@ val RecordType.singular: Int
         RecordType.NOTE -> R.string.record_note
         RecordType.BUILD -> R.string.record_build
         RecordType.NOT_APPLICABLE -> R.string.record_not_applicable
+        RecordType.EXAMPLE -> R.string.record_example
     }
 
 @get:StringRes

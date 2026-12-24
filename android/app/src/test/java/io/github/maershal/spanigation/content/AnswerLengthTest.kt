@@ -10,7 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AnswerLengthTest {
-    private fun pack(answer: String) = Packs.complete.edit("\"answers\": [\"volvisteis\"]", "\"answers\": [\"$answer\"]")
+    private fun pack(answer: String) = Packs.withoutExamples.edit("\"answers\": [\"volvisteis\"]", "\"answers\": [\"$answer\"]")
 
     /** Both sides have to agree, or a card could ask for an answer that cannot be typed. */
     @Test

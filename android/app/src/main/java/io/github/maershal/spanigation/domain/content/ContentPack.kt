@@ -11,6 +11,7 @@ data class ContentPack(
     val notes: List<CategoryNote> = emptyList(),
     val builds: List<FormBuild> = emptyList(),
     val notApplicable: List<NotApplicable> = emptyList(),
+    val examples: List<VerbExample> = emptyList(),
 )
 
 /** A null [rank], [regularity] or [pronominal] means "not stated", never a default value. */
@@ -113,6 +114,41 @@ sealed interface BuildBlock {
         override val input get() = from
         override val output get() = to
     }
+}
+
+enum class ExampleRegister(val code: String) {
+    NEUTRAL("neutral"),
+    COLLOQUIAL("colloquial"),
+    FORMAL("formal");
+
+    companion object {
+        fun fromCode(code: String): ExampleRegister? = entries.find { it.code == code }
+    }
+}
+
+/**
+ * A complete sentence with one [answer] of a form. It is shown and read aloud, but never asked about or graded.
+ * The form stands in [es] from [targetStart] up to [targetEnd], counted in code points and not in UTF-16 units.
+ */
+data class VerbExample(
+    val id: String,
+    val verbId: String,
+    val formId: String,
+    val answer: String,
+    val es: String,
+    val pl: String,
+    val targetStart: Int,
+    val targetEnd: Int,
+    val register: ExampleRegister? = null,
+    val whyPl: String? = null,
+) {
+    /** The place of the form in UTF-16 units, or null when it is not there. Only case and spaces may differ. */
+    val target: IntRange?
+        get() {
+            if (targetStart < 0 || targetStart >= targetEnd || targetEnd > es.codePointCount(0, es.length)) return null
+            val range = es.offsetByCodePoints(0, targetStart) until es.offsetByCodePoints(0, targetEnd)
+            return range.takeIf { answerKey(es.substring(it)) == answerKey(answer) }
+        }
 }
 
 /** A confirmed gap in the conjugation table, not merely a missing answer. */

@@ -6,6 +6,7 @@ import androidx.room.testing.MigrationTestHelper
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.AttemptResult
 import io.github.maershal.spanigation.data.db.ReviewStateEntity
 import io.github.maershal.spanigation.data.db.SessionKind
@@ -14,11 +15,13 @@ import io.github.maershal.spanigation.data.learning.FilterSnapshot
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.data.library.RoomLibraryRepository
+import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.domain.learning.Draft
 import io.github.maershal.spanigation.domain.learning.ItemKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.ReviewState
 import io.github.maershal.spanigation.domain.learning.SessionFilter
+import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.StarterDeckState
@@ -241,6 +244,49 @@ class MigrationTest {
             assertEquals(true, index(db.database).endsWith("WHERE `voidedAt` IS NULL"))
         } finally {
             migrated.close()
+            db.context.deleteDatabase(name)
+        }
+    }
+
+    /** Version 6 only adds a table, which can be filled at once. */
+    @Test
+    fun examplesJoinTheRowsOfVersion5() {
+        val name = "migration-examples.db"
+        db.context.deleteDatabase(name)
+        fun SupportSQLiteDatabase.rows() = listOf(
+            "import_batches", "categories", "verbs", "forms", "answers", "sessions", "session_occurrences", "attempts",
+            "review_states",
+        ).associateWith { table ->
+            query("SELECT * FROM $table ORDER BY rowid").use { rows ->
+                buildList { while (rows.moveToNext()) add(List(rows.columnCount) { rows.getString(it) }) }
+            }
+        }
+        val before = helper.createDatabase(name, 5).use {
+            fillWithRounds(it, 5)
+            it.rows()
+        }
+        assertEquals(emptyList<String>(), before.filterValues { it.isEmpty() }.keys.toList())
+        helper.runMigrationsAndValidate(name, 6, true, *SpanigationDatabase.MIGRATIONS).use { assertEquals(before, it.rows()) }
+
+        val opened = SpanigationDatabase.open(db.context, name)
+        try {
+            runBlocking {
+                val library = RoomLibraryRepository(opened)
+                assertEquals(0, library.summary.first().examples)
+                val imports = RoomPackImport(opened, library, JsonContentPackReader(), TestDatabase.clock)
+                val checked = TestDatabase.accepted(
+                    imports.check(
+                        """{"schemaVersion": 1, "packId": "ex-01", "titlePl": "P", "locale": "es-ES", "source": "test",
+                            "verbs": [], "forms": [], "exercises": [],
+                            "examples": [{"id": "ex-01.1", "verbId": "hacer", "formId": "hacer.pret.1sg", "answer": "hice",
+                              "es": "Hice la cena.", "pl": "Zrobiłem kolację.", "targetStart": 0, "targetEnd": 4}]}""",
+                    ),
+                )
+                assertEquals(ApprovalResult.Approved(added = 1, changed = 0), imports.approve(imports.save(checked).id, checked, emptyMap()))
+                assertEquals(listOf("Hice la cena."), library.examplesForForm("hacer.pret.1sg").map { it.es })
+            }
+        } finally {
+            opened.close()
             db.context.deleteDatabase(name)
         }
     }

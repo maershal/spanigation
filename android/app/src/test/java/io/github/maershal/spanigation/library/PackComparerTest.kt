@@ -41,6 +41,7 @@ class PackComparerTest {
         notes = packs.flatMap { it.notes }.associate { it.category to StoredRecord(it) },
         builds = packs.flatMap { it.builds }.associate { BuildKey(it.formId, it.answer) to StoredRecord(it) },
         notApplicable = packs.flatMap { it.notApplicable }.associate { it.slot.formId to StoredRecord(it) },
+        examples = packs.flatMap { it.examples }.associate { it.id to StoredRecord(it) },
     )
 
     private fun compare(pack: ContentPack, library: LibraryExcerpt = this.library): PackComparison =
@@ -87,7 +88,7 @@ class PackComparerTest {
 
     @Test
     fun orderOfRecordsDoesNotMatterButOrderInsideThemDoes() {
-        assertEquals(mapOf(RecordStatus.IDENTICAL to 8), compare(stored).statuses())
+        assertEquals(mapOf(RecordStatus.IDENTICAL to 10), compare(stored).statuses())
         val madrid = parsed(Packs.madrid).content
         val turned = madrid.copy(
             verbs = madrid.verbs.reversed(), forms = madrid.forms.reversed(), exercises = madrid.exercises.reversed(),
@@ -141,11 +142,12 @@ class PackComparerTest {
             compared.affected.exercises,
         )
         assertEquals(stored.builds, compared.affected.builds)
+        assertEquals(listOf("full-01.ex1"), compared.affected.examples.map { it.id })
 
         // An added variant leaves the explanation in place. The order alone is a difference as well.
         val two = form.copy(answers = listOf("habéis vuelto", "volvisteis"))
         val added = compare(nothing.copy(forms = listOf(two))).forms.single()
-        assertEquals(RecordStatus.CONFLICT to emptyList<Any>(), added.status to added.affected.builds)
+        assertEquals(RecordStatus.CONFLICT to emptyList<Any>(), added.status to added.affected.run { builds + examples })
         val turned = nothing.copy(forms = listOf(two.copy(answers = two.answers.reversed())))
         val withTwo = library.copy(forms = library.forms + (two.id to StoredRecord(two)))
         assertEquals(RecordStatus.CONFLICT, compare(turned, withTwo).forms.single().status)
@@ -194,6 +196,34 @@ class PackComparerTest {
             listOf(listOf("fix-01.02"), listOf("fix-01.01")),
             compare(nothing.copy(exercises = twins)).exercises.map { (it.conflicts.single() as Conflict.PossibleCopy).exerciseIds },
         )
+    }
+
+    /** A pack with nothing but example sentences leaves verbs and forms alone. */
+    @Test
+    fun exampleSentencesAreComparedByTheirIds() {
+        val (first, second) = stored.examples
+        val added = second.copy(id = "fix-01.ex1")
+        val corrected = first.copy(pl = "Już wróciliście do domu?")
+        val result = compare(nothing.copy(examples = listOf(second, added, corrected)))
+        assertEquals(
+            mapOf("fix-01.ex1" to RecordStatus.NEW, first.id to RecordStatus.CHANGED, second.id to RecordStatus.IDENTICAL),
+            result.examples.associate { it.key to it.status },
+        )
+        assertEquals("Nothing else is touched", 3, result.statuses().values.sum())
+        assertEquals(first to corrected, result.examples.single { it.key == first.id }.run { before to after })
+        val withdrawn = library.copy(examples = mapOf(first.id to StoredRecord(first, isActive = false)))
+        val back = compare(nothing.copy(examples = listOf(first)), withdrawn).examples.single()
+        assertEquals(RecordStatus.CHANGED to true, back.status to back.restores)
+        // Withdrawn ones are not affected by anything any more.
+        val form = stored.forms.first().copy(answers = listOf("vuelto habéis"))
+        assertEquals(emptyList<Any>(), compare(nothing.copy(forms = listOf(form)), withdrawn).forms.single().affected.examples)
+    }
+
+    @Test
+    fun exceptionNamesTheExamplesOfItsForm() {
+        val exception = stored.notApplicable.single().copy(slot = stored.forms[1].slot)
+        val compared = compare(nothing.copy(notApplicable = listOf(exception))).notApplicable.single()
+        assertEquals(listOf("full-01.ex2"), compared.affected.examples.map { it.id })
     }
 
     @Test

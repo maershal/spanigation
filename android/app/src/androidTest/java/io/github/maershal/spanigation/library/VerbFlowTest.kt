@@ -26,6 +26,7 @@ import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -46,6 +47,7 @@ import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.db.CountingLibrary
+import io.github.maershal.spanigation.db.EXAMPLES_PACK
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
@@ -150,6 +152,9 @@ class VerbFlowTest {
     private fun reach(matcher: SemanticsMatcher) = compose.waitUntil(TIMEOUT) { runCatching { scrollTo(matcher) }.isSuccess }
 
     private fun header(tense: String) = hasText(tense) and isHeading() and hasClickAction()
+
+    /** One of the tenses above the examples. */
+    private fun choice(label: String) = hasText(label) and isSelectable()
 
     private fun tap(matcher: SemanticsMatcher) {
         scrollTo(matcher)
@@ -322,27 +327,68 @@ class VerbFlowTest {
     }
 
     @Test
-    fun examplesUnfoldNextToTheirTensesAndCanBeHeard() {
+    fun examplesOfAllTensesUnfoldAndCanBeFilteredAndHeard() {
         open()
-        compose.onNode(header("Przykłady")).assertDoesNotExist()
+        compose.onNode(hasText("Przykłady", substring = true)).assertDoesNotExist()
         runBlocking { db.import(SENTENCES_PACK) }
-        assertHeader("Przykłady", isOpen = false)
-        compose.onNode(header("Przykłady") and hasText("Zdania: 2")).assertExists()
-        tap(header("Przykłady"))
+        assertHeader("Przykłady (3)", isOpen = false)
+        runBlocking { db.import(EXAMPLES_PACK) }
+        assertHeader("Przykłady (4)", isOpen = false)
+        tap(header("Przykłady (4)"))
         val sentence = hasText("Ayer salí tarde.")
         scrollTo(sentence)
         compose.onNode(sentence and hasText("yo · $PRETERITE") and hasText("Dlaczego? Powód 2")).assertExists()
+        val example = hasText("Ayer salí del trabajo a las seis.")
+        compose.onNode(
+            example and hasText("yo · $PRETERITE · potocznie") and hasText("Wczoraj wyszedłem z pracy o szóstej.") and
+                hasText("Dlaczego? Skończona czynność."),
+        ).assertExists()
         assertTrue("Tenses in their order", top(hasText("Salgo a las ocho.")) < top(sentence))
-        tap(hasText("Posłuchaj: Ayer salí tarde."))
-        assertEquals(listOf("Ayer salí tarde."), speaker.heard)
+        tap(hasText("Posłuchaj: Ayer salí del trabajo a las seis."))
+        assertEquals(listOf("Ayer salí del trabajo a las seis."), speaker.heard)
 
-        restart()
-        assertHeader("Przykłady", isOpen = true)
+        // The sentences do not follow the tabs of the table, but a filter of their own.
         tap(hasText("Inne"))
+        scrollTo(sentence)
+        scrollTo(choice("Wszystkie czasy"))
+        compose.onNode(choice("Wszystkie czasy")).assertIsSelected()
+        for (tense in listOf("Presente", PRETERITE, "Imperativo afirmativo")) compose.onNode(choice(tense)).assertExists()
+        compose.onNode(choice("Gerundio")).assertDoesNotExist()
+        tap(choice("Imperativo afirmativo"))
+        assertHeader("Przykłady (1)", isOpen = true)
         scrollTo(hasText("¡Sal de ahí!"))
-        compose.onNodeWithText("Ayer salí tarde.").assertDoesNotExist()
-        tap(hasText("Łączący"))
-        compose.onNode(header("Przykłady")).assertDoesNotExist()
+        compose.onNode(sentence).assertDoesNotExist()
+        compose.runOnUiThread { viewModel.listen("Ayer salí tarde.") }
+        assertEquals("Only what is on the screen", 1, speaker.heard.size)
+        restart()
+        assertHeader("Przykłady (1)", isOpen = true)
+        tap(choice("Wszystkie czasy"))
+        assertHeader("Przykłady (4)", isOpen = true)
+    }
+
+    @Test
+    fun manyExamplesAreShownInParts() {
+        open()
+        val list = (1..45).joinToString {
+            """{"id": "m.${it + 100}", "verbId": "salir", "formId": "salir.pret.1sg", "answer": "salí", "es": "Salí $it.",
+                "pl": "Test", "targetStart": 0, "targetEnd": 4}"""
+        }
+        runBlocking {
+            db.import(
+                """{"schemaVersion": 1, "packId": "many-01", "titlePl": "Dużo", "locale": "es-ES", "source": "test",
+                    "verbs": [], "forms": [], "exercises": [], "examples": [$list]}""",
+            )
+        }
+        reach(header("Przykłady (45)"))
+        tap(header("Przykłady (45)"))
+        compose.onNode(choice("Wszystkie czasy")).assertDoesNotExist()
+        scrollTo(hasText("Salí 20."))
+        compose.onNodeWithText("Salí 21.").assertDoesNotExist()
+        tap(hasText("Pokaż więcej (25)"))
+        scrollTo(hasText("Salí 40."))
+        tap(hasText("Pokaż więcej (5)"))
+        scrollTo(hasText("Salí 45."))
+        compose.onNodeWithText("Pokaż więcej", substring = true).assertDoesNotExist()
     }
 
     @Test
@@ -621,7 +667,11 @@ class VerbFlowTest {
             scrollTo(button)
             compose.onNode(button).assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
         }
-        tap(header("Przykłady"))
+        tap(header("Przykłady (3)"))
+        for (label in listOf("Wszystkie czasy", PRETERITE)) {
+            scrollTo(choice(label))
+            compose.onNode(choice(label)).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
         val sentence = hasText("Posłuchaj: Ayer salí tarde.")
         scrollTo(sentence)
         compose.onNode(sentence).assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
