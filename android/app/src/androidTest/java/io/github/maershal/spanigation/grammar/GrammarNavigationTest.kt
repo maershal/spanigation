@@ -76,6 +76,7 @@ class GrammarNavigationTest {
         waitFor("Zestaw")
         closeQuiz()
         openLibrary()
+        compose.onNodeWithContentDescription("Przewodniki i import").performClick()
         tap("Gramatyka")
         waitForTitle("Gramatyka")
         compose.onNode(hasText("Ser vs estar", substring = true) and hasClickAction()).performScrollTo().performClick()
