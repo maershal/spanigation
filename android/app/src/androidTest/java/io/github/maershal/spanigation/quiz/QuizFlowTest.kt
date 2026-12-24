@@ -207,6 +207,8 @@ class QuizFlowTest {
         waitFor("Zdanie 1 z 1")
         type("fui")
         tap("Sprawdź")
+        // The notice about help is there before the grade, so only this button says that it has been stored.
+        waitFor("Podsumowanie")
         waitFor("Z pomocą · wróci do powtórki")
         assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE helped"))
     }

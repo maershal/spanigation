@@ -191,7 +191,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po filtrach, wyłączeniach i ulubionych (P05)
 - [ ] Właściciel: wypróbować na telefonie nowe filtry, przełączniki „W ćwiczeniach” i gwiazdkę. Aktualizacja przenosi bazę do wersji 5 i starsza wersja aplikacji już jej nie otworzy.
 - [ ] Na telefonie z TalkBackiem: gwiazdka, przełącznik hasła i formy, filtry listy.
-- [ ] Quiz bez pasujących zdań nie mówi jeszcze, że powodem mogą być wyłączenia; mówi to tylko „Dzisiaj”.
+- [ ] Gdy na ekranie czasownika jest rozwinięta forma, wyłączenie całego czasownika zsuwa przełącznik z objaśnieniem pod dolną krawędź. Przewinąć wtedy samą listę.
+- [ ] Quiz bez pasujących zdań i „Zmień zestaw” nie mówią jeszcze, że powodem mogą być wyłączenia; mówi to tylko „Dzisiaj”. Karta „Zestaw” nie wymienia wtedy czasów.
 
 ## Po wyszukiwaniu i bibliotece (P06)
 - [ ] Właściciel: przejrzeć `tools/content-factory/out/missing_builds_report.md` (tworzy go `python -m factory gaps`), uruchomić `spanish-checker` na ostatecznej wersji i zatwierdzić szkice, zanim trafią do `content/` i `APPROVED_LIBRARY`.
@@ -209,7 +210,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po quizach (P04)
 - [ ] Właściciel: wypróbować quiz na telefonie, także przerwanie w połowie, „Posłuchaj” i „Powtórz błędy”.
 - [ ] Zdecydować, czy quiz ma brać zdania z zestawu z „Dzisiaj” (decyzja 171), czy z całej biblioteki.
-- [ ] Obejrzeć ekrany quizu i trzy sekcje paska w obu motywach, na 320 dp z tekstem 200% i z TalkBackiem.
+- [x] Ekrany quizu i trzy sekcje paska obejrzane na emulatorze w obu motywach i z tekstem 200% (2026-12-24).
+- [ ] Przy tekście 200% i długim zdaniu klawiatura zasłania dół pola odpowiedzi. Przewijać tak, aby całe pole było nad nią.
+- [ ] Sprawdzić quiz z TalkBackiem i na ekranie 320 dp z tekstem 200%.
 - [ ] Zgodę na ukrywanie czasu i osoby można dać tylko po odpowiedzi wpisanej. W quizie w myślach ocena od razu otwiera następne zdanie.
 - [ ] Cofnięcie oceny po zmianie zgody może pominąć to zdanie bez oceny, gdy zmieniły się dopuszczone odpowiedzi.
 

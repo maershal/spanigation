@@ -33,6 +33,9 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.PracticeTarget
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -317,6 +320,39 @@ class MainActivityTest {
         composeRule.onNode(section("Biblioteka")).performClick()
         waitFor("1 hasło")
         assertEquals(before, storedAttempts())
+    }
+
+    /** The list opened from the notice on the start screen is a section like any other, so both ways back work. */
+    @Test
+    fun listOfWhatIsSwitchedOffLeadsBackToTheStartScreen() {
+        waitFor("Zestaw")
+        val container = (composeRule.activity.application as SpanigationApplication).container
+        runBlocking {
+            container.library.setFavorite("salir", true)
+            container.library.setInPractice(PracticeTarget.VERB, "salir", false)
+            container.settings.setPracticeSet(FormFilter(favoritesOnly = true))
+        }
+        try {
+            // First with nothing kept for the sections, then with a list left behind.
+            repeat(2) {
+                tap("Pokaż wyłączone")
+                composeRule.waitUntilExactlyOneExists(hasText("Wyłączone") and isSelected(), TIMEOUT)
+                waitFor("1 hasło")
+                if (it == 0) openSection("Dzisiaj") else back()
+                waitFor("Pokaż wyłączone")
+            }
+            openSection("Biblioteka")
+            composeRule.waitUntilExactlyOneExists(hasText("Wyłączone") and isSelected(), TIMEOUT)
+            openSection("Quizy")
+            openSection("Dzisiaj")
+            waitFor("Pokaż wyłączone")
+        } finally {
+            runBlocking {
+                container.settings.setPracticeSet(FormFilter())
+                container.library.setInPractice(PracticeTarget.VERB, "salir", true)
+                container.library.setFavorite("salir", false)
+            }
+        }
     }
 
     /** Sideways the sections stand in a column at the left, and turning the phone loses nothing. */
