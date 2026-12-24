@@ -163,7 +163,7 @@ Niewykonane: tryb samolotowy, pomiar skuteczności (np. *hablo* i *habló*), odm
 | Próba | Wynik |
 |---|---|
 | Testy lokalne, lint, `assembleDebug`, kompilacja testów na emulator | 350 testów, wszystkie przeszły; lint bez błędów |
-| `ReviewRepositoryTest`, `PracticeFlowTest`, `MainActivityTest` na emulatorze | Jeszcze niewykonane |
+| `ReviewRepositoryTest`, `PracticeFlowTest`, `MainActivityTest` na emulatorze, commit ac12846 | 129 ze 130 od razu, bez pominiętych. `tenMixedCardsGiveExactlyTenAttempts` nie zdążył zamknąć ekranu, a w dwóch powtórkach przeszedł. Ten sam komunikat dał wcześniej inny test tej klasy przy PR 73; przyczyny nie ustalono. W logu bez awarii aplikacji |
 
 Dla właściciela na Pixelu 8 Pro: czy „Mówię” widać od razu na pierwszej karcie i jak często trzeba powtarzać odpowiedź.
 
