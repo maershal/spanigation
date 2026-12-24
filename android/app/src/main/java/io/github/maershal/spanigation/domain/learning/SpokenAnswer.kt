@@ -1,6 +1,5 @@
 package io.github.maershal.spanigation.domain.learning
 
-import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.content.answerKey
 import java.text.Normalizer
 
@@ -10,18 +9,13 @@ import java.text.Normalizer
  */
 object SpokenAnswer {
     /**
-     * [heard] goes from the most to the least likely. The first text that is a form of the verb decides, so *habló*
-     * further down does not save an answer that sounded like *hablo*.
+     * [heard] goes from the most to the least likely, and only the first text decides. *Hablará* further down does not
+     * save an answer that sounded like *hablara*, whether or not the library knows *hablara*.
      */
-    fun isHit(heard: List<String>, accepted: List<String>, otherForms: List<VerbForm>): Boolean {
+    fun isHit(heard: List<String>, accepted: List<String>): Boolean {
+        val first = heard.firstOrNull() ?: return false
         val right = accepted.mapTo(mutableSetOf(), ::soundKey)
-        val others = otherForms.flatMapTo(mutableSetOf()) { form -> form.answers.map(::soundKey) }
-        for (text in heard) {
-            val readings = readings(text)
-            if (readings.any { it in right }) return true
-            if (readings.any { it in others }) return false
-        }
-        return false
+        return readings(first).any { it in right }
     }
 
     /** The whole text, and the text without words that people say around a form: *que*, *yo*, *(habla) tú*. */

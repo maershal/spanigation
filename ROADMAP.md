@@ -39,7 +39,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 17. **Przykłady zdań** (E01). Pole `examples` w paczce, import samych przykładów, lista przy czasowniku i zdanie na karcie po odpowiedzi ([decyzje](DECISIONS.md) 206–216) są w kodzie i czekają na odbiór właściciela. Narzędzie do tworzenia treści (E02, decyzje 217–219) jest gotowe, a 2338 zdań dla 400 czasowników jest w paczkach `przyklady-*` (decyzje 258 i 259).
 18. **Nowy wygląd** (U01). Kolory i kroje „Kobalt i szafran”, „Ustawienia”, wyjaśnienie na karcie, runda z jednego czasownika i mapa opanowania ([decyzje](DECISIONS.md) 220–227) są w kodzie i czekają na odbiór właściciela.
 19. **Macierz pomyłek** (C03). Zapis formy podanej zamiast właściwej, ekran pomyłek w „Postępach” i Runda snajperska ([decyzje](DECISIONS.md) 228–236) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
-20. **Odpowiadanie głosem.** Sposób „Mówię” z rozpoznawaniem mowy tylko na telefonie ([decyzje](DECISIONS.md) 247–255) jest w kodzie, po testach na emulatorze i próbie właściciela na jego telefonie (2026-12-24).
+20. **Odpowiadanie głosem.** Sposób „Mówię” z rozpoznawaniem mowy tylko na telefonie ([decyzje](DECISIONS.md) 247–255 i 260) jest w kodzie, po testach na emulatorze i próbie właściciela na jego telefonie (2026-12-24).
 21. **Przypomnienia o nauce** (N01). Jedno powiadomienie dziennie o wybranej porze ([decyzje](DECISIONS.md) 238–243) jest w kodzie, po testach na emulatorze, i czeka na odbiór właściciela.
 22. **Wygoda karty i akcent na samogłosce.** Sposób odpowiadania w nagłówku, stałe miejsce przycisków i akcent stawiany w wpisanym słowie ([decyzja](DECISIONS.md) 262) są w kodzie i czekają na testy na emulatorze oraz odbiór właściciela.
 
