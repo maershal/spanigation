@@ -10,6 +10,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
 - „Wybieram” daje najwyżej cztery opcje, a „Ze słuchu” czyta bezokolicznik zamiast go pokazywać. Gdy opcji lub głosu es-ES brakuje, karta jest zadana w myślach i mówi o tym. Z klawiaturą sprzętową działają skróty.
 - „Mówię” rozpoznaje odpowiedź na głos, tylko na telefonie i bez zapisywania nagrania. Zalicza poprawną formę, a po każdym innym wyniku można mówić ponownie albo odkryć odpowiedź i ocenić się samemu. Gdy telefon nie rozpoznaje hiszpańskiego bez internetu, tego sposobu nie ma, a opcje ćwiczeń mówią dlaczego.
+- Sposób odpowiadania wybiera się jednym przyciskiem w nagłówku. W „Wpisuję” stuknięcie samogłoski we wpisanym słowie stawia lub zdejmuje akcent, a *ñ* i *ü* mają osobne przyciski. Po wyborze opcji, trafieniu głosem i odpowiedzi w quizie przyciski nie zmieniają miejsca.
 - „Cofnij ocenę” cofa ostatnią ocenę: samoocenę z następnej karty lub podsumowania, wpisaną odpowiedź przed „Dalej”. Termin wraca do poprzedniego, a cofnięta ocena zostaje w historii.
 - „Podpowiedź” najpierw podaje typ zmiany i grupę czasownika, a za drugim razem początek odpowiedzi. Tylko drugi krok jest pomocą.
 - Ikona nad kartą otwiera opcje: ukryte znaczenie, zasada dla samego akcentu, tempo i samoczynne czytanie odpowiedzi, długość rundy. Bez głosu es-ES jest tam tylko rada, jak go zainstalować.
@@ -141,6 +142,22 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Wygoda karty i akcent na samogłosce (2026-12-24)
+
+[Decyzja](DECISIONS.md) 262. Baza zostaje w wersji 7, bez nowych uprawnień i bibliotek. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny. W `docs/01-Wymagania.md` tylko zmiany w brzmieniu właściciela.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne, lint i kompilacja, także testów na emulator | Bez błędów, w tym nowy `AccentToggleTest` i kontrast samogłosek w `PaletteContrastTest` |
+| `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`, `GrammarNavigationTest` na symulowanym Androidzie (Robolectric), poza repozytorium | Nowe testy przechodzą. Sześć starszych nie przechodzi tam także bez tej zmiany: trzy czekają na prawdziwą klawiaturę, jeden na obrót telefonu, dwa to `accentCanBeCorrectedOnce` i `bookSwitchesTheFormOffAndMarksTheVerb` |
+| Zrzuty: 320, 360, 411 i 448 dp, tekst 100–200%, oba motywy | Obejrzane, nic nie jest ucięte |
+
+Niewykonane: testy na emulatorze.
+
+Wymagające właściciela: Pixel 8 Pro z prawdziwym Gboardem w obu motywach, TalkBack na pasku akcentu.
+
+Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przykład po wyborze opcji stoją pod przyciskami, trzeba do nich przewinąć.
 
 ## Odpowiadanie głosem
 

@@ -5,8 +5,10 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -15,7 +17,6 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -51,6 +52,7 @@ import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.badgeLabel
 import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.practice.AboveKeyboard
+import io.github.maershal.spanigation.ui.practice.AccentBar
 import io.github.maershal.spanigation.ui.practice.AnswerField
 import io.github.maershal.spanigation.ui.practice.BookContent
 import io.github.maershal.spanigation.ui.practice.CORNER_TILE
@@ -63,11 +65,12 @@ import io.github.maershal.spanigation.ui.practice.ProgressBar
 import io.github.maershal.spanigation.ui.practice.RevealPrompt
 import io.github.maershal.spanigation.ui.practice.SelfAssessment
 import io.github.maershal.spanigation.ui.practice.SideBySide
-import io.github.maershal.spanigation.ui.practice.SpanishKeys
 import io.github.maershal.spanigation.ui.practice.SummaryCard
 import io.github.maershal.spanigation.ui.practice.SwitchRow
+import io.github.maershal.spanigation.ui.practice.TypingButtons
 import io.github.maershal.spanigation.ui.practice.UndoButton
 import io.github.maershal.spanigation.ui.practice.hasRoomForCorners
+import io.github.maershal.spanigation.ui.practice.reserved
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
 import io.github.maershal.spanigation.ui.practice.tenseCorner
 import io.github.maershal.spanigation.ui.pronounsLabel
@@ -99,11 +102,12 @@ fun QuizPlayScreen(
         LaunchedEffect(book.key) { returning.value = true }
     }
     // A new question and the book start at the top of the page.
-    key((step as? QuizStep.Question)?.key, book?.key) {
+    val question = step as? QuizStep.Question
+    key(question?.key, book?.key) {
         BoxWithConstraints(modifier) {
             val hasCorners = hasRoomForCorners(maxWidth)
             // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
-            ScreenColumn(spacing = 8.dp) {
+            ScreenColumn(spacing = 8.dp, fillsHeight = question?.stage?.isRoomy == true) {
                 if (step !is QuizStep.Book) ScreenHeader(stringResource(R.string.quiz_title), backLabel, onBack)
                 when (step) {
                     QuizStep.Loading, QuizStep.Closed -> if (state.failed) FailureNotice(actions::retry)
@@ -120,9 +124,12 @@ fun QuizPlayScreen(
     }
 }
 
+/** The keyboard is closed, so the card takes all the height left and the buttons below it have one place. */
+private val QuizStage.isRoomy get() = this !is QuizStage.Typing
+
 /** [returning] says that the book has just been closed; the focus then goes back to its button. */
 @Composable
-private fun Question(
+private fun ColumnScope.Question(
     question: QuizStep.Question,
     state: QuizPlayState,
     actions: QuizPlayActions,
@@ -145,8 +152,8 @@ private fun Question(
             is Hint.Shown -> spanish(badgeLabel(tense.value))
         },
         onClick = { actions.reveal(question.key) }.takeIf { stage == QuizStage.InMind },
-        modifier = Modifier,
-        arrangement = Arrangement.spacedBy(8.dp),
+        modifier = if (stage.isRoomy) Modifier.weight(1f) else Modifier,
+        arrangement = if (stage.isRoomy) Arrangement.SpaceEvenly else Arrangement.spacedBy(8.dp),
         leading = tenseCorner(shownTense.takeIf { hasCorners }),
     ) {
         Text(
@@ -190,7 +197,13 @@ private fun Question(
         }
     }
     Commands(question, stage, state.problemCount, fieldView, actions)
-    question.undoable?.let { last -> UndoButton({ actions.undo(last) }, Modifier.fillMaxWidth()) }
+    val undoable = question.undoable
+    if (undoable != null) {
+        UndoButton({ actions.undo(undoable) }, Modifier.fillMaxWidth())
+    } else if (stage.isRoomy) {
+        // The first question has nothing to take back, but its buttons stand where those of the others do.
+        UndoButton({}, Modifier.focusProperties { canFocus = false }.reserved())
+    }
     if (state.failed) {
         FailureNotice(actions::retry)
     } else if (state.unsavedDraft == question.key) {
@@ -339,23 +352,21 @@ private fun Commands(
     actions: QuizPlayActions,
 ) {
     when (stage) {
-        QuizStage.InMind -> Text(
-            text = stringResource(R.string.practice_reveal_hint),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
+        // The rating buttons will need this place, so nothing moves when they appear.
+        QuizStage.InMind -> Box {
+            SelfAssessment(Modifier.reserved(), enabled = false, onRate = {})
+            Text(
+                text = stringResource(R.string.practice_reveal_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         is QuizStage.Typing -> {
-            SpanishKeys(actions::insert)
+            AccentBar(stage.field.text.toString(), actions::toggleAccent, actions::insert)
             AboveKeyboard(problemCount, fieldView) {
-                MainButton(stringResource(R.string.practice_check), onClick = { actions.check(question.key) })
-            }
-            TextButton(
-                onClick = { actions.dontKnow(question.key) },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                Text(stringResource(R.string.practice_dont_know), textDecoration = TextDecoration.Underline)
+                TypingButtons(onDontKnow = { actions.dontKnow(question.key) }, onCheck = { actions.check(question.key) })
             }
         }
         is QuizStage.Answered -> if (stage.feedback == null) {

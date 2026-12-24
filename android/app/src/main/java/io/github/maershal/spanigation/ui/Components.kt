@@ -57,6 +57,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
@@ -178,6 +179,22 @@ fun fitInOneRow(labels: List<String>, style: TextStyle, width: Dp, gap: Dp, padd
     val widest = labels.maxOf { measurer.measure(it, style, softWrap = false).size.width }
     return with(LocalDensity.current) {
         widest <= ((width - gap * (labels.size - 1)) / labels.size - padding * 2 - 2.dp).toPx()
+    }
+}
+
+/** The width of [text] in one line. */
+@Composable
+fun textWidth(text: String, style: TextStyle): Dp {
+    val measurer = rememberTextMeasurer()
+    return with(LocalDensity.current) { measurer.measure(text, style, softWrap = false).size.width.toDp() }
+}
+
+/** The height of [text] broken into lines of [width]. */
+@Composable
+fun textHeight(text: String, style: TextStyle, width: Dp): Dp {
+    val measurer = rememberTextMeasurer()
+    return with(LocalDensity.current) {
+        measurer.measure(text, style, constraints = Constraints(maxWidth = width.roundToPx())).size.height.toDp()
     }
 }
 

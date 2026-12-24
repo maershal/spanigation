@@ -34,6 +34,8 @@ class PaletteContrastTest {
                 "text on the quiet part of hero" to (p.onHero to p.heroDeep),
                 "solution on the quiet part of hero" to (p.accent to p.heroDeep),
                 "label on the main button" to (p.onAccent to p.accent),
+                "vowel without an accent" to (p.vowel to p.background),
+                "vowel with an accent" to (p.vowel to p.selection),
             )
             for ((pair, colors) in pairs) {
                 val ratio = contrast(colors.first, colors.second)

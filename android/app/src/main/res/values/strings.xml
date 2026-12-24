@@ -223,6 +223,14 @@
     <string name="practice_too_long">Tekst bez zmian. Limit: %1$d znaków.</string>
     <string name="practice_check">Sprawdź</string>
     <string name="practice_dont_know">Nie wiem</string>
+    <string name="accent_bar_label">Akcent na:</string>
+    <string name="accent_bar_empty">Wpisz słowo, aby postawić akcent</string>
+    <string name="accent_put">%1$s, postaw akcent: %2$s</string>
+    <string name="accent_remove">%1$s, usuń akcent: %2$s</string>
+    <!-- Follows accent_put or accent_remove. -->
+    <string name="accent_place">, litera %1$d z %2$d</string>
+    <string name="accent_on">z akcentem</string>
+    <string name="accent_off">bez akcentu</string>
     <string name="practice_next">Dalej</string>
     <string name="practice_to_summary">Podsumowanie</string>
     <string name="practice_one_person">Tylko %1$s</string>
