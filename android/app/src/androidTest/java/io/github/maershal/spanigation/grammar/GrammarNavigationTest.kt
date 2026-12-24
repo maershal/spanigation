@@ -12,6 +12,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -74,6 +75,7 @@ class GrammarNavigationTest {
     fun listOfTopicsLeadsToATenseAndBack() {
         waitFor("Zestaw")
         openLibrary()
+        compose.onNodeWithContentDescription("Przewodniki i import").performClick()
         tap("Gramatyka")
         waitForTitle("Gramatyka")
         compose.onNode(hasText("Subjuntivo vs indicativo", substring = true) and hasClickAction()).performScrollTo().performClick()

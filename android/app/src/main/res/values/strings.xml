@@ -20,7 +20,7 @@
     <string name="verbs_open_form">Otwórz tę formę</string>
     <string name="verbs_show_grid">Pokaż siatkę</string>
     <string name="verbs_show_list">Pokaż listę</string>
-    <string name="verbs_jump">Przejdź do…</string>
+    <string name="verbs_more">Przewodniki i import</string>
     <string name="verbs_jump_title">Przejdź do litery</string>
     <string name="verbs_letter">%1$s (%2$d)</string>
     <string name="badge_regular">Regularny</string>
@@ -66,6 +66,11 @@
     <string name="unfolded">rozwinięta</string>
     <string name="folded">zwinięta</string>
 
+    <string name="settings_title">Ustawienia</string>
+    <string name="today_goal_of">z %1$d na dziś</string>
+    <string name="today_streak">Seria: %1$s</string>
+    <string name="today_more_tenses">\u0020i jeszcze %1$d</string>
+    <string name="today_hardest">Najtrudniejsza forma ostatnio</string>
     <string name="today_set_title">Zestaw</string>
     <string name="today_mixed">Różne czasowniki i osoby</string>
     <string name="today_breakdown">Do poprawy: %1$d · Zaległe: %2$d · Nowe: %3$d</string>

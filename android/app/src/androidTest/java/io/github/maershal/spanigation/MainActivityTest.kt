@@ -59,6 +59,7 @@ class MainActivityTest {
     @Test
     fun newInstallationHasTheWholeApprovedLibrary() {
         val counts = composeRule.activity.getString(R.string.library_counts, 430, 14606, 14533, 6, 83)
+        openSettings()
         waitFor(counts)
         composeRule.onNodeWithText(counts).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText(composeRule.activity.getString(R.string.library_example_notice)).assertDoesNotExist()
@@ -66,9 +67,7 @@ class MainActivityTest {
 
     @Test
     fun chosenThemeIsKept() {
-        waitFor("Motyw")
-        composeRule.onNodeWithText("Ciemny").assertDoesNotExist()
-        tap("Motyw")
+        openSettings()
         choose("Ciemny")
         composeRule.activityRule.scenario.recreate()
         waitFor("Ciemny")
@@ -103,8 +102,7 @@ class MainActivityTest {
         tap("Zakończ")
         waitForTitle("Dzisiaj")
         waitFor("Powtórz błędy · 1 forma")
-        // The theme card has stayed unfolded since card 4.
-        choose("Jak w systemie")
+        restoreTheme()
     }
 
     /** The acceptance path of stages 05 and 06: one mistake comes back alone and is then put right. */
@@ -130,8 +128,9 @@ class MainActivityTest {
         composeRule.waitForIdle()
         composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         waitFor("Wznów · karta 4/10")
-        tap("Motyw")
+        openSettings()
         choose("Ciemny")
+        back()
         tap("Wznów · karta 4/10")
         composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("ab"), TIMEOUT)
         tap("ñ")
@@ -156,8 +155,7 @@ class MainActivityTest {
             it.getLong(0)
         })
         tap("Zakończ")
-        // The section is still unfolded since the theme was changed at card 4.
-        choose("Jak w systemie")
+        restoreTheme()
     }
 
     /** Through the installed app: its settings, navigation and database. */
@@ -192,12 +190,16 @@ class MainActivityTest {
     }
 
     @Test
-    fun importOpensFromTheLibraryCardAndReturns() {
+    fun importOpensFromSettingsAndReturns() {
+        openSettings()
+        composeRule.onNode(section("Dzisiaj")).assertDoesNotExist()
         tap("Importuj paczkę")
         waitFor("Nowa paczka")
         composeRule.activityRule.scenario.recreate()
         waitFor("Nowa paczka")
-        composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        back()
+        waitForTitle("Ustawienia")
+        back()
         waitFor("Zestaw")
     }
 
@@ -228,8 +230,7 @@ class MainActivityTest {
         back()
         waitFor("Wznów · karta 2/10")
         openSection("Biblioteka")
-        waitFor("Importuj paczkę")
-        composeRule.onNodeWithText("Importuj paczkę").performClick()
+        openFromLibraryMenu("Importuj paczkę")
         waitFor("Nowa paczka")
         composeRule.onNode(section("Dzisiaj")).assertDoesNotExist()
         back()
@@ -274,7 +275,7 @@ class MainActivityTest {
     fun tenseGuidesBelongToTheLibrary() {
         openSection("Biblioteka")
         waitFor("430 haseł")
-        composeRule.onNodeWithText("Przewodnik po czasach").performClick()
+        openFromLibraryMenu("Przewodnik po czasach")
         composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do biblioteki"), TIMEOUT)
         composeRule.onNode(hasText("Presente") and hasClickAction()).performScrollTo().performClick()
         waitFor("Otwórz odmianę: tener, tengo")
@@ -376,6 +377,24 @@ class MainActivityTest {
         }
     }
 
+    private fun openSettings() {
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Ustawienia"), TIMEOUT)
+        composeRule.onNodeWithContentDescription("Ustawienia").performScrollTo().performClick()
+        waitForTitle("Ustawienia")
+    }
+
+    private fun restoreTheme() {
+        waitForTitle("Dzisiaj")
+        openSettings()
+        choose("Jak w systemie")
+    }
+
+    private fun openFromLibraryMenu(item: String) {
+        waitForTitle("Biblioteka")
+        composeRule.onNodeWithContentDescription("Przewodniki i import").performClick()
+        composeRule.onNodeWithText(item).performClick()
+    }
+
     private fun turn(request: Int, expected: Int) {
         composeRule.activityRule.scenario.onActivity { it.requestedOrientation = request }
         composeRule.waitUntil(TIMEOUT) {
@@ -438,8 +457,9 @@ class MainActivityTest {
         composeRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
 
         waitFor("Wznów · karta 4/10")
-        tap("Motyw")
+        openSettings()
         choose("Ciemny")
+        back()
         tap("Wznów · karta 4/10")
 
         waitFor("Karta 4 z 10")
@@ -489,10 +509,9 @@ class MainActivityTest {
     private fun assertStartScreen() {
         val versionText = composeRule.activity.getString(R.string.home_version, BuildConfig.VERSION_NAME)
         waitForTitle("Dzisiaj")
-        for (text in listOf("Zestaw", "Wersja próbna")) {
-            waitFor(text)
-            composeRule.onNodeWithText(text).performScrollTo().assertIsDisplayed()
-        }
+        waitFor("Zestaw")
+        composeRule.onNodeWithText("Zestaw").performScrollTo().assertIsDisplayed()
+        openSettings()
         composeRule.onNodeWithText(versionText).assertDoesNotExist()
         tap("Wersja próbna")
         waitFor(versionText)

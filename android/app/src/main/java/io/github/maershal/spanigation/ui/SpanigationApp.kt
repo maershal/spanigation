@@ -53,6 +53,9 @@ import io.github.maershal.spanigation.ui.quiz.QuizHomeViewModel
 import io.github.maershal.spanigation.ui.quiz.QuizPlayScreen
 import io.github.maershal.spanigation.ui.quiz.QuizPlayViewModel
 import io.github.maershal.spanigation.ui.quiz.QuizStep
+import io.github.maershal.spanigation.ui.settings.SettingsActions
+import io.github.maershal.spanigation.ui.settings.SettingsScreen
+import io.github.maershal.spanigation.ui.settings.SettingsViewModel
 import io.github.maershal.spanigation.ui.tenses.TenseGuideScreen
 import io.github.maershal.spanigation.ui.tenses.TenseGuideViewModel
 import io.github.maershal.spanigation.ui.tenses.TenseGuidesScreen
@@ -68,6 +71,7 @@ private const val FORM = "form"
 
 /** One verb opened from the list, within the section and maybe at a form that was found, and from the book, within the round. */
 private val LIBRARY_VERB_ROUTE = "${Section.LIBRARY.route}/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FORM}"
+private val HOME_VERB_ROUTE = "$HOME_ROUTE/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FORM}"
 private const val PRACTICE_VERB_ROUTE = "$PRACTICE_ROUTE/{$VERB_ID}/{$TENSE}"
 private const val QUIZ_ROUTE = "quiz/play"
 private const val QUIZ_VERB_ROUTE = "$QUIZ_ROUTE/{$VERB_ID}/{$TENSE}"
@@ -89,6 +93,7 @@ private const val GRAMMAR_GUIDE_ROUTE = "{$BASE}/grammar/{$GUIDE_ID}"
 private const val GRAMMAR_VERB_ROUTE = "{$BASE}/grammar/verb/{$VERB_ID}?$TENSE={$TENSE}"
 private const val GRAMMAR_TENSE_ROUTE = "{$BASE}/grammar/tense/{$TENSE}"
 private val GRAMMAR_ROUTES = setOf(GRAMMAR_GUIDE_ROUTE, GRAMMAR_VERB_ROUTE, GRAMMAR_TENSE_ROUTE)
+private const val SETTINGS_ROUTE = "settings"
 private const val IMPORT_ROUTE = "import"
 private const val UNDO_ROUTE = "undo"
 private const val SET_ROUTE = "set"
@@ -160,8 +165,7 @@ fun SpanigationApp(container: AppContainer) {
             composable(HOME_ROUTE) {
                 val viewModel = viewModel {
                     HomeViewModel(
-                        container.appInfo, container.library, container.starterDeck,
-                        container.bundledPacks.availableUpdates,
+                        container.library, container.starterDeck, container.bundledPacks.availableUpdates,
                         container.sessions, container.settings, container.progress,
                     )
                 }
@@ -178,12 +182,40 @@ fun SpanigationApp(container: AppContainer) {
                         onStart = viewModel::start,
                         onResume = openPractice,
                         onEndRound = viewModel::endRound,
+                        onSettings = { navigation.navigate(SETTINGS_ROUTE) { launchSingleTop = true } },
+                        onImport = openImport,
+                        onChangeSet = openSet,
+                        onQuizzes = { openSection(Section.QUIZZES) },
+                        onOpenForm = { slot ->
+                            navigation.navigate(
+                                "$HOME_ROUTE/${slot.verbId}?$TENSE=${slot.category.code}&$FORM=${slot.formId}",
+                            ) { launchSingleTop = true }
+                        },
+                        onShowSwitchedOff = openSwitchedOff,
+                    ),
+                )
+            }
+            composable(HOME_VERB_ROUTE, listOf(optional(TENSE), optional(FORM))) { entry ->
+                VerbDestination(container, entry, R.string.practice_back, guidesIn(HOME_ROUTE)) {
+                    navigation.popBackStack(HOME_VERB_ROUTE, inclusive = true)
+                }
+            }
+            composable(SETTINGS_ROUTE) {
+                val viewModel = viewModel {
+                    SettingsViewModel(
+                        container.appInfo, container.library, container.starterDeck, container.bundledPacks.availableUpdates,
+                        container.settings,
+                    )
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                SettingsScreen(
+                    state = state,
+                    actions = SettingsActions(
                         onThemeChange = viewModel::setTheme,
                         onImport = openImport,
                         onUndo = { navigation.navigate(UNDO_ROUTE) { launchSingleTop = true } },
-                        onChangeSet = openSet,
-                        onShowSwitchedOff = openSwitchedOff,
                     ),
+                    onBack = { navigation.popBackStack(SETTINGS_ROUTE, inclusive = true) },
                 )
             }
             composable(Section.QUIZZES.route) {
@@ -426,7 +458,7 @@ fun SpanigationApp(container: AppContainer) {
             composable(UNDO_ROUTE) {
                 val viewModel = viewModel { UndoViewModel(container.changeHistory) }
                 val state by viewModel.state.collectAsStateWithLifecycle()
-                UndoScreen(state, viewModel, onBack = { navigation.popBackStack(HOME_ROUTE, inclusive = false) })
+                UndoScreen(state, viewModel, onBack = { navigation.popBackStack(UNDO_ROUTE, inclusive = true) })
             }
         }
     }
@@ -444,6 +476,7 @@ private val NavBackStackEntry.base: String get() = checkNotNull(arguments?.getSt
 private fun sectionOf(entry: NavBackStackEntry?): Section? = when (val route = entry?.destination?.route) {
     LIBRARY_VERB_ROUTE, TENSES_ROUTE, TENSE_GUIDE_ROUTE, GRAMMAR_ROUTE -> Section.LIBRARY
     in GRAMMAR_ROUTES -> Section.entries.find { it.route == entry?.base }
+    HOME_VERB_ROUTE -> Section.TODAY
     PROGRESS_VERB_ROUTE -> Section.PROGRESS
     else -> Section.entries.find { it.route == route }
 }

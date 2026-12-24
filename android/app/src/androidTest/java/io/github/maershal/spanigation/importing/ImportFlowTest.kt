@@ -229,7 +229,7 @@ class ImportFlowTest {
 
     @Test
     fun todayMentionsPacksOfTheAppOnlyWhenTheyAreOffered() {
-        var state by mutableStateOf(HomeState(AppInfo("test", isTrialBuild = false), StarterDeckState.Ready(loadedNow = false)))
+        var state by mutableStateOf(HomeState(StarterDeckState.Ready(loadedNow = false)))
         compose.setContent { SpanigationTheme { HomeScreen(state, HomeActions()) } }
         val notice = "Aplikacja ma zatwierdzone paczki, których nie ma w Twojej bibliotece."
         compose.onNodeWithText(notice, substring = true).assertDoesNotExist()

@@ -1,0 +1,67 @@
+package io.github.maershal.spanigation.ui.settings
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import io.github.maershal.spanigation.domain.AppInfo
+import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.library.LibrarySummary
+import io.github.maershal.spanigation.domain.library.PackRelease
+import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import java.io.IOException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+/** [summary] is null until the library has been read, or when it cannot be read. */
+data class SettingsState(
+    val appInfo: AppInfo,
+    val deck: StarterDeckState = StarterDeckState.Preparing,
+    /** The importer offers approved packs of the app that the library lacks. */
+    val areUpdatesOffered: Boolean = false,
+    val summary: LibrarySummary? = null,
+    val theme: ThemeChoice = ThemeChoice.SYSTEM,
+    /** The last chosen theme that could not be stored; [theme] is still the stored one. */
+    val unsavedTheme: ThemeChoice? = null,
+)
+
+class SettingsViewModel(
+    appInfo: AppInfo,
+    library: LibraryRepository,
+    starterDeck: StateFlow<StarterDeckState>,
+    availableUpdates: Flow<List<PackRelease>>,
+    private val settings: SettingsRepository,
+) : ViewModel() {
+    // A database that cannot be opened is reported through starterDeck and must not crash the screen.
+    private val summary: Flow<LibrarySummary?> =
+        library.summary.map<LibrarySummary, LibrarySummary?> { it }.onStart { emit(null) }.catch { emit(null) }
+
+    private val updates = availableUpdates.onStart { emit(emptyList()) }.catch { emit(emptyList()) }
+
+    private val unsavedTheme = MutableStateFlow<ThemeChoice?>(null)
+
+    val state: StateFlow<SettingsState> =
+        combine(starterDeck, updates, summary, settings.settings, unsavedTheme) { deck, updates, summary, stored, unsaved ->
+            SettingsState(appInfo, deck, updates.isNotEmpty(), summary, stored.theme, unsaved)
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsState(appInfo))
+
+    /** Also retries a failed choice: storing the same theme again changes nothing. */
+    fun setTheme(theme: ThemeChoice) {
+        viewModelScope.launch {
+            unsavedTheme.value = try {
+                settings.setTheme(theme)
+                null
+            } catch (_: IOException) {
+                theme
+            }
+        }
+    }
+}

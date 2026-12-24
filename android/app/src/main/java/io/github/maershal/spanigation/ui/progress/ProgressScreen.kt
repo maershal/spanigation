@@ -69,7 +69,8 @@ fun ProgressScreen(state: ProgressState, actions: ProgressActions, modifier: Mod
     ScreenColumn(modifier) {
         Text(
             text = stringResource(R.string.progress_title),
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.semantics { heading() },
         )
         when (val content = state.content) {

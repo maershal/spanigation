@@ -25,8 +25,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -60,6 +62,7 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.CategoryGroup
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.ui.theme.LocalPalette
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -221,13 +224,26 @@ fun FoldedCard(
     }
 }
 
+/** A button beside the title of a section. */
+@Composable
+fun CardIconButton(@DrawableRes icon: Int, label: String, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    FilledIconButton(
+        onClick = onClick,
+        modifier = Modifier.size(48.dp),
+        shape = MaterialTheme.shapes.small,
+        colors = IconButtonDefaults.filledIconButtonColors(colors.surface, colors.onSurface),
+    ) { Icon(painterResource(icon), label) }
+}
+
 @Composable
 fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Button(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = 56.dp),
         shape = MaterialTheme.shapes.small,
-    ) { Text(text, textAlign = TextAlign.Center) }
+        colors = ButtonDefaults.buttonColors(LocalPalette.current.accent, LocalPalette.current.onAccent),
+    ) { Text(text, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center) }
 }
 
 /** A screen reader hears [name] instead of [text] if there is one. An [icon] only decorates the text. */
@@ -280,6 +296,11 @@ private val dayAndMonth = DateTimeFormatter.ofPattern("d MMMM", Locale.forLangua
 
 /** E.g. *21 grudnia*. */
 fun polishDay(day: LocalDate): String = dayAndMonth.format(day)
+
+private val weekday = DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.forLanguageTag("pl-PL"))
+
+/** E.g. *czwartek, 24 grudnia*. */
+fun polishWeekday(day: LocalDate): String = weekday.format(day)
 
 private val dayAndTime = DateTimeFormatter.ofPattern("d MMMM, HH:mm", Locale.forLanguageTag("pl-PL"))
 

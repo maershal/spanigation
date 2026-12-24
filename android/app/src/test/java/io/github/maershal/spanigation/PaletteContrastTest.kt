@@ -27,6 +27,12 @@ class PaletteContrastTest {
                 "success on block" to (p.success to p.background),
                 "error on block" to (p.error to p.background),
                 "help on block" to (p.help to p.background),
+                "primary on selection" to (p.primary to p.selection),
+                "text on hero" to (p.onHero to p.hero),
+                "solution on hero" to (p.accent to p.hero),
+                "text on the quiet part of hero" to (p.onHero to p.heroDeep),
+                "solution on the quiet part of hero" to (p.accent to p.heroDeep),
+                "label on the main button" to (p.onAccent to p.accent),
             )
             for ((pair, colors) in pairs) {
                 val ratio = contrast(colors.first, colors.second)
@@ -37,8 +43,8 @@ class PaletteContrastTest {
 
     @Test
     fun mainTextMatchesValuesFromSpecification() {
-        assertEquals(14.5f, contrast(LightPalette.text, LightPalette.card), 0.1f)
-        assertEquals(13.4f, contrast(DarkPalette.text, DarkPalette.card), 0.1f)
+        assertEquals(17.5f, contrast(LightPalette.text, LightPalette.card), 0.1f)
+        assertEquals(13.9f, contrast(DarkPalette.text, DarkPalette.card), 0.1f)
     }
 
     private fun contrast(a: Color, b: Color): Float {

@@ -26,6 +26,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -144,13 +145,13 @@ class LibraryFlowTest {
         }
         assertEquals(deck, opened)
         compose.onNodeWithText("Wczytuję kolejne…").assertDoesNotExist()
-        scrollTo(hasText("Importuj paczkę"))
-        compose.onNodeWithText("Importuj paczkę").performClick()
-        assertEquals(1, imports)
-        compose.onNodeWithText("Przewodnik po czasach").assertHeightIsAtLeast(48.dp).performClick()
-        assertEquals(1, guides)
-        compose.onNodeWithText("Gramatyka").assertHeightIsAtLeast(48.dp).performClick()
-        assertEquals(1, grammar)
+        scrollTo(hasContentDescription(MENU))
+        for (item in MENU_ITEMS) {
+            compose.onNodeWithText(item).assertDoesNotExist()
+            compose.onNodeWithContentDescription(MENU).performClick()
+            compose.onNodeWithText(item).assertHeightIsAtLeast(48.dp).performClick()
+        }
+        assertEquals(listOf(1, 1, 1), listOf(guides, grammar, imports))
     }
 
     private fun importRanked() = runBlocking {
@@ -315,7 +316,7 @@ class LibraryFlowTest {
         importSynthetic(230)
         open()
         waitFor("242 hasła")
-        compose.onNodeWithText("Przejdź do…").assertHeightIsAtLeast(48.dp).performClick()
+        compose.onNodeWithContentDescription("Przejdź do litery").assertHeightIsAtLeast(48.dp).performClick()
         waitFor("V (231)")
         compose.onNodeWithText("H (2)").assertHeightIsAtLeast(48.dp)
         compose.onNodeWithText("B (1)").assertExists()
@@ -328,7 +329,7 @@ class LibraryFlowTest {
 
         type("v0")
         waitFor("230 haseł")
-        compose.onNodeWithText("Przejdź do…").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Przejdź do litery").assertDoesNotExist()
     }
 
     @Test
@@ -494,9 +495,10 @@ class LibraryFlowTest {
         runBlocking { db.loadStarterDeck() }
         open(width = 320, fontScale = 2f, darkTheme = darkTheme)
         waitFor("12 haseł")
-        for (button in listOf("Przewodnik po czasach", "Gramatyka", "Importuj paczkę")) {
-            compose.onNodeWithText(button).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
-        }
+        compose.onNodeWithContentDescription(MENU).assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
+        for (item in MENU_ITEMS) compose.onNodeWithText(item).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithText(MENU_ITEMS.last()).performClick()
+        compose.onNodeWithText("Ulubione").performScrollTo().assertIsDisplayed()
         scrollTo(hasText("vivir"))
         compose.onNodeWithText("vivir").assertIsDisplayed()
         compose.onNode(hasSetTextAction()).assertIsDisplayed()
@@ -510,6 +512,8 @@ class LibraryFlowTest {
 
     private companion object {
         const val TIMEOUT = 15_000L
+        const val MENU = "Przewodniki i import"
+        val MENU_ITEMS = listOf("Przewodnik po czasach", "Gramatyka", "Importuj paczkę")
         const val NOT_SAVED = "Nie udało się zapisać. Spróbuj ponownie."
     }
 }

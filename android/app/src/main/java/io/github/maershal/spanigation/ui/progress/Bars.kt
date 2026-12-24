@@ -15,12 +15,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.ui.theme.LocalPalette
 
 private val BarShape = RoundedCornerShape(4.dp)
@@ -49,22 +47,5 @@ internal fun BarRow(label: AnnotatedString, value: String, part: Int, whole: Int
             Text(value, fontWeight = FontWeight.Bold)
         }
         ShareBar(part, whole)
-    }
-}
-
-/** The goal in one line for the screen "Dzisiaj". */
-@Composable
-fun GoalStrip(goal: DailyGoal) {
-    Column(
-        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        val label = if (goal.isReached) R.string.goal_strip_reached else R.string.goal_strip
-        Text(
-            text = stringResource(label, goal.answers, goal.goal),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        ShareBar(goal.answers, goal.goal)
     }
 }
