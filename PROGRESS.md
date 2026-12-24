@@ -940,4 +940,6 @@ Wykonane: 324 testy jednostkowe, lint, kompilacja aplikacji i testów ekranowych
 
 W Robolectric nie przeszło 7 testów znanych z wcześniejszych gałęzi (`turnedPhone…` i sześć `PracticeFlowTest`). Trzy testy `PracticeFlowTest`, w tym jeden z tych siedmiu, nie przeszły tylko w długim przebiegu; powtórzone osobno przeszły dwa razy.
 
-Niewykonane: testy na emulatorze. Wymagające właściciela: ocena ekranu na telefonie i TalkBack.
+Na emulatorze cały zestaw na `b2dc8b3` dał 408 z 413: cztery błędy układu z nowego wyglądu i jeden test pominięty (`InstalledVoiceTest`). Po poprawce, na `159964a`, siedem klas uruchomiono od nowa, w tym te z błędami i `ConfusionFlowTest`: 165 z 165. Pozostałych 20 klas na `159964a` nie powtórzono.
+
+Wymagające właściciela: ocena ekranu na telefonie i TalkBack.

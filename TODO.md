@@ -309,6 +309,6 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Decyzja właściciela: przypomnienia o nauce i odpowiadanie głosem. Oba wymagają nowych uprawnień.
 
 ## Po macierzy pomyłek (C03)
-- [ ] Testy na emulatorze: `ConfusionFlowTest`, `MigrationTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, potem cały zestaw.
+- [x] Testy na emulatorze (2026-12-24).
 - [ ] Na telefonie: pomylić formę w trybie „Wpisuję”, otworzyć Postępy → Macierz pomyłek, przejść rundę i sprawdzić, że „Wstecz” wraca do macierzy.
 - [ ] TalkBack: czy pary „oczekiwano → podano” są zrozumiałe, a hiszpańskie nazwy czyta głos hiszpański.
