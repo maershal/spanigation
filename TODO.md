@@ -247,7 +247,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Przed progiem 500: gdzie trzymać objaśnienia form. Przy 2000 czasowników wszystkie zajęłyby ok. 70 MiB (szacunek ze średniej z talii).
 
 ## Po przewodnikach i szkicach 14 czasów (P09)
-- [ ] Testy na emulatorze. W chmurze przeszły tylko na symulowanym Androidzie.
+- [x] Testy na emulatorze: siedem klas dotkniętych tą zmianą przeszło we wspólnym przebiegu z kolejnymi PR (2026-12-24).
 - [ ] Właściciel: uruchomić `spanish-checker` na każdej paczce, zanim ją zatwierdzi, i przeczytać raport. Dopiero po zgodzie plik trafia z `out/` do `content/`, a jego skrót do `APPROVED_LIBRARY` (osobny PR).
 - [ ] Uruchomić `factory compare` na komputerze z `private-data/wiktionary`. W chmurze tych plików nie ma. Czasów złożonych i konstrukcji to porównanie nie obejmuje.
 - [x] Decyzja właściciela: osobna, krótsza lista pominięć dla zakazów (decyzja 199).

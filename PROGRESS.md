@@ -143,7 +143,7 @@ Wykonane:
 - Testy ekranów, których dotyczy zmiana, na symulowanym Androidzie (Robolectric), poza repozytorium. Nowe przechodzą. Z 11 starszych, które zawiodły, 3 to znane ograniczenia symulacji, 6 nie przechodzi też bez tych zmian, 1 zawodzi losowo także bez nich, a `quickBackAfterUnfoldingLosesNothing` przeszedł po powtórzeniu.
 
 Niewykonane:
-- Testy na emulatorze i telefonie.
+- Testy na telefonie. Na emulatorze (API 37, 2026-12-24), na gałęzi łączącej tę zmianę z kolejnymi PR, przeszły w całości `TenseGuideFlowTest`, `VerbFlowTest`, `PracticeFlowTest`, `LibraryFlowTest` i `MainActivityTest` (159964a) oraz `PracticeSetFlowTest` i `LibraryRepositoryTest` (b2dc8b3).
 - `factory compare`: w chmurze nie ma `private-data/wiktionary`.
 
 ## Postępy (P07)
