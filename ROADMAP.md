@@ -38,6 +38,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 16. **Przewodniki gramatyczne** (P10). Pięć tematów z tabelami, pułapkami, linkami do czasowników i czasów oraz quizem ([decyzje](DECISIONS.md) 200–205) jest w kodzie, a treść przyjął właściciel.
 17. **Przykłady zdań** (E01). Pole `examples` w paczce, import samych przykładów, lista przy czasowniku i zdanie na karcie po odpowiedzi ([decyzje](DECISIONS.md) 206–216) są w kodzie i czekają na odbiór właściciela. Treści jeszcze nie ma. Narzędzie do jej tworzenia (E02, decyzje 217–219) jest gotowe.
 18. **Nowy wygląd** (U01). Kolory i kroje „Kobalt i szafran”, „Ustawienia”, wyjaśnienie na karcie, runda z jednego czasownika i mapa opanowania ([decyzje](DECISIONS.md) 220–227) są w kodzie i czekają na odbiór właściciela.
+19. **Macierz pomyłek** (C03). Zapis formy podanej zamiast właściwej, ekran pomyłek w „Postępach” i Runda snajperska ([decyzje](DECISIONS.md) 228–236) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 
 ## Przygotowanie treści
 

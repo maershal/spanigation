@@ -89,10 +89,17 @@ object SessionPlanner {
             val fresh = having(ReviewStatus.NEW).filter { it.item !in taken }
             chosen = chosen + pickNew(chosen.map { it.candidate.slot }, fresh, request.maxQuestions).map { Choice(it) }
         }
-        return arrange(chosen.shuffled(random)).map { (candidate, substituteFor) ->
+        return questions(chosen, random)
+    }
+
+    /** Asks about all [candidates], whether due or not. Only their order and the cues are drawn. */
+    fun planAll(candidates: List<PlanCandidate>, seed: Long): List<PlannedQuestion> =
+        questions(candidates.sortedBy { it.item.id }.map { Choice(it) }, Random(seed))
+
+    private fun questions(chosen: List<Choice>, random: Random): List<PlannedQuestion> =
+        arrange(chosen.shuffled(random)).map { (candidate, substituteFor) ->
             PlannedQuestion(candidate.item, candidate.slot, candidate.revision, pronounFor(candidate, random), substituteFor)
         }
-    }
 
     /**
      * Whether an ordinary round planned now can hold several verbs and several persons, found without planning it.

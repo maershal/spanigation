@@ -53,6 +53,15 @@ class FilterSnapshotTest {
     }
 
     @Test
+    fun formsOfASniperRoundAreKeptAndAnOldFilterHasNone() {
+        val filter = SessionFilter(FormFilter(withAdvanced = true), formIds = setOf("ser.impf.1sg", "ser.pret.1sg"))
+        val decoded = FilterSnapshot.decodeOrNull(FilterSnapshot.encode(filter))
+        assertEquals(filter, decoded)
+        assertEquals(true, decoded?.isSniper)
+        assertEquals(false, FilterSnapshot.decodeOrNull("""{"verbId":"hacer"}""")?.isSniper)
+    }
+
+    @Test
     fun unreadableFiltersAreNull() {
         assertEquals(SessionFilter(), FilterSnapshot.decodeOrNull("{}"))
         val unreadable = listOf(

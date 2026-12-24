@@ -156,6 +156,32 @@ class ReviewRepositoryTest {
     }
 
     @Test
+    fun onlyAnotherFormIsStoredAndNeverTheText() = runBlocking {
+        db.execute("INSERT INTO forms SELECT 'ser.subj.impf.3sg', verbId, category, '3sg', revision, active, batchId FROM forms WHERE id = 'ser.subj.impf.1sg'")
+        db.execute("INSERT INTO answers SELECT 'ser.subj.impf.3sg', position, text, answerKey, searchKey FROM answers WHERE formId = 'ser.subj.impf.1sg'")
+        suspend fun matched(answer: Answer, itemId: String = form.id, itemKind: String = "FORM"): String? {
+            val question = question(itemId = itemId, itemKind = itemKind, typed = answer !is Answer.SelfAssessed)
+            assertTrue(reviews.grade(question, answer) is GradingResult.Recorded)
+            db.reopen()
+            return db.database.learningDao().attempt(question.sessionId, 0)?.matchedFormIds
+        }
+        assertEquals("""["ser.subj.impf.1sg","ser.subj.impf.3sg"]""", matched(Answer.Typed(" FUESE ")))
+        assertEquals("""["ir.impf.1sg"]""", matched(Answer.Typed("iba"), "mixed-01.01", "EXERCISE"))
+        for (answer in listOf(Answer.Typed("fui"), Answer.Typed("fuí"), Answer.Typed("nada"), Answer.DontKnow, forgot)) {
+            assertNull("$answer", matched(answer))
+        }
+        assertEquals(0, db.long("SELECT COUNT(*) FROM attempts WHERE matchedFormIds LIKE '%fuese%' OR matchedFormIds LIKE '%FUESE%'"))
+    }
+
+    @Test
+    fun pickedOptionCountsAsAnotherForm() = runBlocking {
+        val question = question(typed = true)
+        db.execute("UPDATE session_occurrences SET answerMethod = 'MULTIPLE_CHOICE'")
+        reviews.grade(question, Answer.Chosen("fuera"))
+        assertEquals("""["ser.subj.impf.1sg"]""", db.database.learningDao().attempt(question.sessionId, 0)?.matchedFormIds)
+    }
+
+    @Test
     fun quizAndPracticeHaveSeparateSchedules() = runBlocking {
         val quiz = question(itemId = "mixed-01.01", itemKind = "EXERCISE", sessionKind = "QUIZ", typed = true)
         val result = reviews.grade(quiz, Answer.Typed("iba")) as GradingResult.Recorded

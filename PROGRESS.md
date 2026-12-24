@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 6) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 7) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
@@ -34,6 +34,8 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Na ekranie czasownika i w książce przełącznik „W ćwiczeniach” wyłącza całe hasło albo jedną formę, a gwiazdka dodaje hasło do ulubionych. Lista ma filtry „Wszystkie”, „W ćwiczeniach”, „Wyłączone” i „Ulubione” oraz „Włącz wszystko”. Wyłączone hasło zostaje na liście i w wyszukiwarce. Gdy z powodu wyłączeń nie ma czego ćwiczyć, „Dzisiaj” mówi o tym i prowadzi do ich listy.
 
 - „Postępy” na dolnym pasku pokazują cel dzienny, serię dni, mapę ostatnich 12 tygodni, samodzielne odpowiedzi według sposobu i czasu dla wybranego okresu, trudne formy oraz to, ile form stoi na każdym kroku powtórek. Trudna forma otwiera się od razu w swojej odmianie. „Dzisiaj” ma cel ułożony z 20 płytek i liczby w skrótach.
+
+- „Macierz pomyłek” w „Postępach” pokazuje, które czasy, osoby i konkretne formy są podawane zamiast innych, z ostatnich 30 dni albo z całej historii. „Runda snajperska” ćwiczy do 10 form z najczęściej mylonych par, a „Ćwicz tę parę” jedną parę. Pomyłki sprzed wersji 7 bazy są w osobnej sekcji.
 
 - „Ćwicz tylko *hacer*” na ekranie czasownika rozpoczyna rundę z jednego czasownika, a „Mapa opanowania” pokazuje dla każdego czasu i osoby, czy forma jest nowa, w nauce czy pewna.
 
@@ -958,3 +960,12 @@ Wykonane: testy jednostkowe, w tym kontrast palety, kafelki celu i progi mapy, l
 Na emulatorze (411 × 914 dp), razem z następnym etapem C03: pierwszy przebieg dał 408 z 413. Cztery błędy układu wywołane nowym krojem poprawiono, a powtórka siedmiu klas przeszła 165 z 165. Mapa opanowania i „Ćwicz tylko…” stoją od tego czasu pod czasami, żeby otwarty czas mieścił się na ekranie.
 
 Wymagające właściciela: ocena wyglądu na telefonie, także w słońcu, oraz TalkBack na „Dzisiaj” i mapie opanowania.
+
+## Macierz pomyłek i Runda snajperska (C03, 2026-12-24)
+Wykonane: 324 testy jednostkowe, lint, kompilacja aplikacji i testów ekranowych, kontrola `spanish-checker` bez błędów. Nowe testy macierzy, zapisu dopasowanych form, rundy i migracji 6 → 7 przeszły bez emulatora, w Robolectric. Ekran obejrzano na zrzutach w obu motywach oraz na 320 dp z tekstem 200%.
+
+W Robolectric nie przeszło 7 testów znanych z wcześniejszych gałęzi (`turnedPhone…` i sześć `PracticeFlowTest`). Trzy testy `PracticeFlowTest`, w tym jeden z tych siedmiu, nie przeszły tylko w długim przebiegu; powtórzone osobno przeszły dwa razy.
+
+Na emulatorze cały zestaw na `b2dc8b3` dał 408 z 413: cztery błędy układu z nowego wyglądu i jeden test pominięty (`InstalledVoiceTest`). Po poprawce, na `159964a`, siedem klas uruchomiono od nowa, w tym te z błędami i `ConfusionFlowTest`: 165 z 165. Pozostałych 20 klas na `159964a` nie powtórzono.
+
+Wymagające właściciela: ocena ekranu na telefonie i TalkBack.

@@ -244,6 +244,45 @@ interface LearningDao {
         """,
     )
     suspend fun allEvents(): List<EventRow>
+
+    /**
+     * Answers that were another form of the same verb, oldest first. A sentence counts for its target form. Voided
+     * grades and placement tests are left out, as in the statistics.
+     */
+    @Query(
+        """
+        SELECT f.verbId, f.category, f.person, a.matchedFormIds, a.localDay
+        FROM attempts a JOIN sessions s ON s.id = a.sessionId
+            LEFT JOIN exercise_forms ef ON a.kind = 'EXERCISE' AND ef.exerciseId = a.itemId AND ef.position = 0
+            JOIN forms f ON f.id = CASE a.kind WHEN 'FORM' THEN a.itemId ELSE ef.formId END
+        WHERE a.result = 'OTHER_FORM' AND a.voidedAt IS NULL AND s.kind <> 'PLACEMENT_TEST'
+        ORDER BY a.seq
+        """,
+    )
+    suspend fun formMistakes(): List<FormMistakeRow>
+
+    /** Names and switches of forms by ID, also of withdrawn ones. */
+    @Query(
+        """
+        SELECT f.id, v.lemma, f.active AND v.active AS isActive,
+            f.verbId NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'VERB')
+                AND f.id NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'FORM') AS isSwitchedOn
+        FROM forms f JOIN verbs v ON v.id = f.verbId WHERE f.id IN (:ids)
+        """,
+    )
+    suspend fun mistakenForms(ids: Collection<String>): List<MistakenFormRow>
+
+    @Query("SELECT * FROM answers WHERE formId IN (:ids) ORDER BY formId, position")
+    suspend fun answersOf(ids: Collection<String>): List<AnswerEntity>
+
+    /** Of [ids] only the forms that can still be asked, whether switched off in practice or not. */
+    @Query(
+        """
+        SELECT f.id, f.verbId, f.category, f.person, f.revision FROM forms f JOIN verbs v ON v.id = f.verbId
+        WHERE f.active AND v.active AND f.id IN (:ids) ORDER BY f.id
+        """,
+    )
+    suspend fun activeForms(ids: Collection<String>): List<CandidateRow>
 }
 
 data class PlanningStateRow(
@@ -257,6 +296,16 @@ data class PlanningStateRow(
 data class AlternativeRow(val category: String, val text: String)
 
 data class TargetSeqRow(val formId: String, val lastSeq: Long)
+
+data class FormMistakeRow(
+    val verbId: String,
+    val category: String,
+    val person: String,
+    val matchedFormIds: String?,
+    val localDay: Long,
+)
+
+data class MistakenFormRow(val id: String, val lemma: String, val isActive: Boolean, val isSwitchedOn: Boolean)
 
 data class EventRow(
     val kind: ItemKind,

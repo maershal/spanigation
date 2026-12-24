@@ -308,7 +308,9 @@ class PracticeViewModel(
         command {
             val chosen = settings.settings.first()
             val filter = if (correctionsOnly) finished.filter else SessionFilter(chosen.practiceSet)
-            sessions.start(SessionRequest(ItemKind.FORM, filter, correctionsOnly, finished.answerMethod, chosen.roundSize))
+            // A sniper round is typed whatever the user has chosen, so a new round goes back to that choice.
+            val method = if (finished.filter.isSniper && !correctionsOnly) chosen.answerMethod else finished.answerMethod
+            sessions.start(SessionRequest(ItemKind.FORM, filter, correctionsOnly, method, chosen.roundSize))
         }
     }
 
@@ -411,6 +413,7 @@ class PracticeViewModel(
             graded = attempts.size,
             correctionsOnly = session.correctionsOnly,
             stage = stage,
+            isSniper = session.filter.isSniper,
             helped = question.helped,
             variety = Variety.of(titles.values.map { it.slot }),
             hint = hint(question, title),

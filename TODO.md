@@ -306,3 +306,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Właściciel ocenia na telefonie wygląd w obu motywach, płytki celu i mapę opanowania.
 - [ ] TalkBack: jedno zdanie o celu na „Dzisiaj”, stany pól na mapie opanowania.
 - [ ] Nowe zrzuty w `docs/Screenshots/` i nagranie; obecne pokazują poprzedni wygląd.
+
+## Po macierzy pomyłek (C03)
+- [x] Testy na emulatorze (2026-12-24).
+- [ ] Na telefonie: pomylić formę w trybie „Wpisuję”, otworzyć Postępy → Macierz pomyłek, przejść rundę i sprawdzić, że „Wstecz” wraca do macierzy.
+- [ ] TalkBack: czy pary „oczekiwano → podano” są zrozumiałe, a hiszpańskie nazwy czyta głos hiszpański.

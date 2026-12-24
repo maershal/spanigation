@@ -6,6 +6,8 @@ import io.github.maershal.spanigation.data.db.PlanningStateRow
 import io.github.maershal.spanigation.data.db.SessionEntity
 import io.github.maershal.spanigation.data.db.SessionKind
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.data.db.slotOf
+import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.answerKey
 import io.github.maershal.spanigation.domain.learning.Attempt
 import io.github.maershal.spanigation.domain.learning.Draft
@@ -26,9 +28,11 @@ import io.github.maershal.spanigation.domain.learning.SessionPlanner
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
+import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.Clock
+import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.UUID
@@ -91,8 +95,39 @@ class RoomSessionRepository(
         )
         if (plan.isEmpty()) return@withTransaction StartResult.NothingToAsk(nextDueDay(candidates, today))
 
-        // Nothing is left to answer there, so a round whose summary was never dismissed must not block a new one.
-        open?.let { closeAndClear(it.id) }
+        store(request, plan, seed, now, open)
+    }
+
+    override suspend fun startSniper(formIds: List<String>, answerMethod: AnswerMethod): StartResult {
+        val ids = formIds.toSet()
+        require(ids.size in 1..SessionPlanner.MAX_QUESTIONS) { "A sniper round of ${ids.size} forms" }
+        return database.withTransaction {
+            val open = openSession(ItemKind.FORM)
+            if (open?.current != null) return@withTransaction StartResult.AlreadyOpen(open)
+
+            val states = dao.statesForPlanning(ItemKind.FORM).associateBy { it.itemId }
+            val candidates = dao.activeForms(ids).map {
+                candidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision, FormFilter(), states[it.id])
+            }
+            if (candidates.isEmpty()) return@withTransaction StartResult.NothingToAsk(null)
+            val seed = newSeed()
+            // Advanced tenses too, so that "Powtórz błędy" after the round finds every form of it.
+            val filter = SessionFilter(FormFilter(withAdvanced = true), formIds = ids)
+            val request = SessionRequest(ItemKind.FORM, filter, answerMethod = answerMethod)
+            store(request, SessionPlanner.planAll(candidates, seed), seed, clock.instant(), open)
+        }
+    }
+
+    /** Call it in a transaction. [finished] is an open round without any question left. */
+    private suspend fun store(
+        request: SessionRequest,
+        plan: List<PlannedQuestion>,
+        seed: Long,
+        now: Instant,
+        finished: Session?,
+    ): StartResult.Started {
+        // A round whose summary was never dismissed must not block a new one.
+        finished?.let { closeAndClear(it.id) }
         val row = SessionEntity(
             id = UUID.randomUUID().toString(),
             kind = request.kind.toSessionKind(),
@@ -108,7 +143,7 @@ class RoomSessionRepository(
         )
         dao.insertSession(row)
         dao.insertOccurrences(plan.mapIndexed { position, question -> question.toEntity(row, position, request.filter) })
-        StartResult.Started(checkNotNull(openSession(request.kind)))
+        return StartResult.Started(checkNotNull(openSession(request.kind)))
     }
 
     override suspend fun resume(kind: ItemKind): Session? = database.withTransaction { openSession(kind) }
@@ -220,17 +255,9 @@ class RoomSessionRepository(
     private suspend fun candidates(kind: ItemKind, filter: SessionFilter): List<PlanCandidate> {
         val states = dao.statesForPlanning(kind).associateBy { it.itemId }
         return when (kind) {
-            ItemKind.FORM -> library.formCandidates(filter.forms).map { form ->
-                val known = states[form.formId]
-                PlanCandidate(
-                    item = ItemKey(kind, form.formId),
-                    slot = form.slot,
-                    revision = form.revision,
-                    pronouns = filter.forms.allowedPronouns(form.slot).orEmpty(),
-                    state = known?.toState(),
-                    lastPronoun = known?.pronoun,
-                )
-            }
+            ItemKind.FORM -> library.formCandidates(filter.forms)
+                .filter { filter.formIds.isEmpty() || it.formId in filter.formIds }
+                .map { candidate(it.formId, it.slot, it.revision, filter.forms, states[it.formId]) }
             ItemKind.EXERCISE -> {
                 val latest = dao.latestByTarget().associate { it.formId to it.lastSeq }
                 library.exerciseCandidates(filter.forms, filter.levels, filter.topics)
@@ -248,6 +275,16 @@ class RoomSessionRepository(
             }
         }
     }
+
+    private fun candidate(formId: String, slot: FormSlot, revision: Int, filter: FormFilter, known: PlanningStateRow?) =
+        PlanCandidate(
+            item = ItemKey(ItemKind.FORM, formId),
+            slot = slot,
+            revision = revision,
+            pronouns = filter.allowedPronouns(slot).orEmpty(),
+            state = known?.toState(),
+            lastPronoun = known?.pronoun,
+        )
 
     private fun nextDueDay(candidates: List<PlanCandidate>, today: LocalDate): LocalDate? = candidates
         .mapNotNull { it.state }

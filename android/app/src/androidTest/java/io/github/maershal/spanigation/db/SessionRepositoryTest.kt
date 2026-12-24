@@ -69,6 +69,65 @@ class SessionRepositoryTest {
     private val practice = SessionRequest(ItemKind.FORM)
     private val quiz = SessionRequest(ItemKind.EXERCISE, answerMethod = AnswerMethod.TYPED)
 
+    // Mistaken forms
+
+    @Test
+    fun sniperRoundAsksForExactlyTheNamedForms() = runBlocking {
+        db.loadStarterDeck()
+        // Learned and not due, switched off, and withdrawn.
+        val first = started(practice)
+        gradeAll { true }
+        sessions.close(first.id)
+        val learned = first.questions.first().item.id
+        db.repository.setInPractice(PracticeTarget.FORM, "hablar.pret.3sg", false)
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'hablar.pret.2pl'")
+
+        val result = sessions.startSniper(listOf(learned, "hablar.pret.3sg", "hablar.pret.2pl"), AnswerMethod.TYPED)
+        val round = (result as StartResult.Started).session
+        assertEquals(setOf(learned, "hablar.pret.3sg"), round.questions.map { it.item.id }.toSet())
+        assertTrue(round.questions.all { it.answerMethod == AnswerMethod.TYPED && it.pronoun != null })
+        assertTrue(round.filter.isSniper)
+        assertFalse(round.correctionsOnly)
+        db.reopen()
+        assertEquals(round, sessions.resume(ItemKind.FORM))
+    }
+
+    @Test
+    fun sniperRoundDoesNotReplaceAnOpenOne() = runBlocking {
+        db.loadStarterDeck()
+        val open = started(practice)
+        val before = db.dump()
+        assertEquals(StartResult.AlreadyOpen(open), sessions.startSniper(listOf("hablar.pret.3sg"), AnswerMethod.TYPED))
+        assertEquals(before, db.dump())
+        sessions.close(open.id)
+        assertTrue(sessions.startSniper(listOf("hablar.pret.3sg"), AnswerMethod.TYPED) is StartResult.Started)
+    }
+
+    @Test
+    fun sniperRoundNeedsFromOneToTenKnownForms() = runBlocking {
+        db.loadStarterDeck()
+        val before = db.dump()
+        assertEquals(StartResult.NothingToAsk(null), sessions.startSniper(listOf("none.pret.3sg"), AnswerMethod.TYPED))
+        val eleven = db.repository.formCandidates().take(11).map { it.formId }
+        for (forms in listOf(emptyList(), eleven)) {
+            assertThrows(IllegalArgumentException::class.java) {
+                runBlocking { sessions.startSniper(forms, AnswerMethod.TYPED) }
+            }
+        }
+        assertEquals(before, db.dump())
+    }
+
+    @Test
+    fun mistakesOfASniperRoundCanBeRepeatedAlone() = runBlocking {
+        db.loadStarterDeck()
+        val forms = listOf("hablar.pret.3sg", "hablar.pret.1sg")
+        val round = (sessions.startSniper(forms, AnswerMethod.IN_MIND) as StartResult.Started).session
+        gradeAll { it != "hablar.pret.1sg" }
+        assertEquals(1, sessions.overview(ItemKind.FORM, round.filter).first().toFix)
+        val again = started(practice.copy(filter = round.filter, correctionsOnly = true))
+        assertEquals(listOf("hablar.pret.1sg"), again.questions.map { it.item.id })
+    }
+
     // Practice
 
     @Test

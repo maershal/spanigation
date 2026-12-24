@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * [levels] and [topics] matter only for exercises; an empty set means no restriction.
- * [exerciseIds] narrow exercises to the ones named.
+ * [exerciseIds] narrow exercises to the ones named, and [formIds] do the same with forms.
  * [verbChoice] are infinitives shown together until the answer, where the right one is among them.
  * [hideCategory] and [hidePerson] leave no sentence out. They hide a hint where the owner has allowed it for the sentence.
  */
@@ -21,7 +21,11 @@ data class SessionFilter(
     val hidePerson: Boolean = false,
     val exerciseIds: Set<String> = emptySet(),
     val verbChoice: Set<String> = emptySet(),
-)
+    val formIds: Set<String> = emptySet(),
+) {
+    /** The round trains named forms that are mistaken for each other. */
+    val isSniper: Boolean get() = formIds.isNotEmpty()
+}
 
 data class SessionRequest(
     val kind: ItemKind,
@@ -136,6 +140,13 @@ interface SessionRepository {
 
     /** Plans a round and stores it completely before returning it. */
     suspend fun start(request: SessionRequest): StartResult
+
+    /**
+     * Plans a round of exactly these forms, whatever their due days and switches of practice. Withdrawn ones are left
+     * out; without any other [StartResult.NothingToAsk] is returned.
+     * [formIds] must name from 1 to [SessionPlanner.MAX_QUESTIONS] different forms.
+     */
+    suspend fun startSniper(formIds: List<String>, answerMethod: AnswerMethod): StartResult
 
     /**
      * The open round of [kind], or null. Call it before showing any question: it first skips the current
