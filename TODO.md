@@ -327,3 +327,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Ręcznie na emulatorze: pytanie o zgodę, odmowa, powiadomienie o wybranej porze, powrót do otwartej aplikacji po stuknięciu, restart urządzenia (2026-12-24).
 - [ ] Na telefonie właściciela: czy powiadomienie przychodzi wieczorem, gdy telefon długo leżał nieużywany.
 - [ ] TalkBack: przełącznik, pora i okno z dwoma polami.
+
+## Po przeglądzie małych ekranów (PR 73), 320 dp z tekstem 200%
+- [ ] Szeroka tabela końcówek: przypiąć kolumnę osób, żeby po przesunięciu było widać, czyja jest końcówka.
+- [ ] „Wpisuję” z klawiaturą: w opisie pola podać też czas, bo polecenie jest wtedy przewinięte poza ekran.
+- [ ] „Zmień zestaw”: dolny panel nadal zajmuje około 1/4 ekranu.
+- [ ] Te same ekrany w ciemnym motywie; na emulatorze obejrzano tylko jasny.

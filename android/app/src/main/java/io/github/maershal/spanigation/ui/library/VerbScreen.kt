@@ -6,6 +6,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -25,6 +26,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Card
@@ -366,7 +368,7 @@ private fun ExamplesCard(state: VerbState, tenses: List<VerbCategory>, actions: 
     val isOpen = state.place.areExamplesOpen
     val chosen = state.chosenExamples
     Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(start = 16.dp, top = 4.dp, end = 16.dp, bottom = if (isOpen) 16.dp else 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             FoldHeader(
                 title = AnnotatedString(stringResource(R.string.examples_title, chosen.size)),
                 detail = null,
@@ -375,10 +377,10 @@ private fun ExamplesCard(state: VerbState, tenses: List<VerbCategory>, actions: 
             ) { actions.setExamplesUnfolded(!isOpen) }
             if (!isOpen) return@Column
             if (tenses.size > 1) {
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth().selectableGroup(),
+                // One row that scrolls: the names of tenses are too long to stand side by side.
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     for (tense in listOf(null) + tenses) {
                         ChoiceButton(
