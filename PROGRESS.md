@@ -151,7 +151,7 @@ Wymagają właściciela: zgoda na treść każdego przewodnika i na paczkę zda�
 
 ## Przewodniki i szkice 14 czasów (P09)
 
-2026-12-24. Szkice 14 paczek dla 400 czasowników powstają w `tools/content-factory/out/`: 28 231 form, 33 878 objaśnień i 14 notek, razem 17,6 MiB, największa 2,33 MiB. Nie ma ich w aplikacji ani w `content/`. `APPROVED_LIBRARY` i `copyBundledPacks` są bez zmian.
+2026-12-24. Szkice 14 paczek dla 400 czasowników powstają w `tools/content-factory/out/`: 28 311 form, 33 953 objaśnienia i 14 notek, razem 17,7 MiB, największa 2,33 MiB. Nie ma ich w aplikacji ani w `content/`. `APPROVED_LIBRARY` i `copyBundledPacks` są bez zmian.
 
 Wykonane:
 - Testy narzędzia (737), testy lokalne aplikacji (280), lint i kompilacja bez błędów. `BundledLibraryTest` przechodzi bez zmian.

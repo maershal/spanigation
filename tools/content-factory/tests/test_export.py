@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator
 from factory.check import problems
 from factory.export import COMMANDS_IN_USE, LEARNT, RELEASES, WAVES, build_pack, pack_bytes, write_pack
 from factory.engine import COMPOUND, PERIPHRASES, conjugate
-from factory.lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH
+from factory.lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH, NO_PROHIBITIONS, PROHIBITIONS_IN_USE
 from factory.ranking import TABLE
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -206,7 +206,8 @@ def test_both_past_subjunctives_are_answers_of_one_form():
 
 def test_unnatural_cards_are_left_out():
     verbs = {category: {verb for verb, _ in answers(category)} for category in NEW}
-    assert not verbs["imp.neg"] & NO_COMMANDS and len(verbs["imp.neg"]) == 342
+    assert PROHIBITIONS_IN_USE <= NO_COMMANDS and PROHIBITIONS_IN_USE <= verbs["imp.neg"]
+    assert not verbs["imp.neg"] & NO_PROHIBITIONS and len(verbs["imp.neg"]) == 358
     assert "saber" not in verbs["peri.estar_ger"] | verbs["peri.acabar_de"] and "saber" in verbs["peri.ir_a"]
     assert {c for c in NEW if "soler" in verbs[c]} == {"subj.pres"}
     assert set(PERIPHRASES) <= NEW.keys()

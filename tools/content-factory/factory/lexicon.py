@@ -545,6 +545,12 @@ NO_COMMANDS = frozenset("""
     perderse pertenecer poder preferir pretender querer referirse
     resfriarse resultar saber significar soler sonar suceder sufrir tardar valer
 """.split())
+# Many things that nobody orders are often forbidden: no te enfades, no tardes, no estés triste.
+PROHIBITIONS_IN_USE = frozenset("""
+    aburrirse caerse cansarse depender enfadarse equivocarse estar estropear fallar faltar molestar perderse
+    pretender resfriarse sufrir tardar
+""".split())
+NO_PROHIBITIONS = NO_COMMANDS - PROHIBITIONS_IN_USE
 # The same rule as for commands: a form that only a table knows would take the place of a useful card.
 # States are not going on right now: estoy sabiendo. Some of them do say it in the third person, e.g. me está gustando.
 NO_PROGRESSIVE = frozenset("""

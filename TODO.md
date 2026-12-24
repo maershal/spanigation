@@ -247,11 +247,11 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Testy na emulatorze. W chmurze przeszły tylko na symulowanym Androidzie.
 - [ ] Właściciel: uruchomić `spanish-checker` na każdej paczce, zanim ją zatwierdzi, i przeczytać raport. Dopiero po zgodzie plik trafia z `out/` do `content/`, a jego skrót do `APPROVED_LIBRARY` (osobny PR).
 - [ ] Uruchomić `factory compare` na komputerze z `private-data/wiktionary`. W chmurze tych plików nie ma. Czasów złożonych i konstrukcji to porównanie nie obejmuje.
-- [ ] Decyzja właściciela: osobna, krótsza lista pominięć dla zakazów. Dziś brakuje częstych *no te enfades, no te equivoques, no tardes*.
+- [x] Decyzja właściciela: osobna, krótsza lista pominięć dla zakazów (decyzja 199).
 - [ ] Sprawdzić w dle.rae.es *friais*, *riais* i *imprimido*.
 - [ ] Czasowniki 401–430 nie mają jeszcze tych 14 czasów.
 - [ ] Na telefonie z TalkBackiem: czy wiersz tabeli końcówek jest jednym przystankiem i czyta go głos hiszpański.
-- [ ] Budżet pamięci przed wbudowaniem 14 paczek (17,6 MiB JSON, ok. 0,9 MiB po spakowaniu, 28 231 form):
+- [ ] Budżet pamięci przed wbudowaniem 14 paczek (17,7 MiB JSON, ok. 0,9 MiB po spakowaniu, 28 311 form):
   - [ ] rozmiar APK przed i po,
   - [ ] rozmiar bazy na telefonie przed i po,
   - [ ] czas i szczyt pamięci pierwszego wczytania; paczki mają być czytane po jednej,
