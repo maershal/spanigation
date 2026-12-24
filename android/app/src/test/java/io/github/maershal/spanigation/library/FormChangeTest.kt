@@ -115,6 +115,43 @@ class FormChangeTest {
         assertEquals(List(regular.size) { ChangeKind.REGULAR }, regular.map { it.kind })
     }
 
+    /** Letters that *ser* and *soy* share by chance say nothing about the form. */
+    @Test
+    fun anotherWordStaysWhole() {
+        val present = VerbCategory.PRESENT
+        val past = VerbCategory.PRETERITE
+        val command = VerbCategory.COMMAND
+        val whole = listOf(
+            change(present, Person.FIRST_SINGULAR, "soy", Replace("ser", "soy")),
+            change(present, Person.SECOND_PLURAL, "sois", Replace("ser", "sois")),
+            change(past, Person.THIRD_SINGULAR, "fue", Replace("ir", "fue")),
+            change(present, Person.FIRST_SINGULAR, "sé", Replace("saber", "sé")),
+            change(present, Person.FIRST_SINGULAR, "me voy", Add("me "), Replace("ir", "voy"), Remove("se")),
+            change(command, Person.THIRD_SINGULAR, "váyase", Replace("ir", "váya"), Remove("se"), Add("se")),
+        )
+        for (change in whole) {
+            val replaced = change.parts.indexOfFirst { it is Replace }
+            assertEquals(change.toString(), ChangeKind.IRREGULAR, change.kind)
+            assertEquals(change.toString(), setOf(replaced), change.changed)
+        }
+        assertEquals(listOf(Replace("ser", "soy")), whole.first().parts)
+    }
+
+    @Test
+    fun estarKeepsItsStem() {
+        fun estar(person: Person, ending: String) =
+            change(VerbCategory.PRESENT, person, "est$ending", Keep("est"), Remove("ar"), Add(ending))
+        val expected = mapOf(
+            Person.FIRST_SINGULAR to ("oy" to ChangeKind.IRREGULAR),
+            Person.SECOND_SINGULAR to ("ás" to ChangeKind.ACCENT),
+            Person.THIRD_SINGULAR to ("á" to ChangeKind.ACCENT),
+            Person.FIRST_PLURAL to ("amos" to ChangeKind.REGULAR),
+            Person.SECOND_PLURAL to ("áis" to ChangeKind.REGULAR),
+            Person.THIRD_PLURAL to ("án" to ChangeKind.ACCENT),
+        )
+        assertEquals(expected.mapValues { it.value.second }, expected.mapValues { (person, form) -> estar(person, form.first).kind })
+    }
+
     @Test
     fun similarFormsAreBuiltInTheSameWay() {
         val others = library.map { OtherBuild(it.slot, it.build) }

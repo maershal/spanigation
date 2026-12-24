@@ -18,6 +18,7 @@ import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import io.github.maershal.spanigation.domain.settings.VerbLayout
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -51,9 +52,12 @@ class SettingsRepositoryTest {
             it.setTheme(ThemeChoice.DARK)
             it.setAnswerMethod(AnswerMethod.TYPED)
             it.setVerbOrder(VerbOrder.FREQUENCY)
+            it.setVerbLayout(VerbLayout.GRID)
         }
         withRepository {
-            val stored = Settings(ThemeChoice.DARK, AnswerMethod.TYPED, verbOrder = VerbOrder.FREQUENCY)
+            val stored = Settings(
+                ThemeChoice.DARK, AnswerMethod.TYPED, verbOrder = VerbOrder.FREQUENCY, verbLayout = VerbLayout.GRID,
+            )
             assertEquals(stored, it.settings.first())
         }
     }

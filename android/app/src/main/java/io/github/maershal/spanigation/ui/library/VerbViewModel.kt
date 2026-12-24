@@ -15,6 +15,7 @@ import io.github.maershal.spanigation.domain.library.VerbMarks
 import io.github.maershal.spanigation.domain.library.VerbPractice
 import io.github.maershal.spanigation.domain.library.verbMarks
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.ui.practice.spoken
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -59,7 +60,7 @@ data class VerbState(
                 add(content.entry.verb.lemma)
                 for (tense in place.openTenses.filter { TenseTab.of(it) == place.tab }) {
                     for (row in content.pages[tense]?.rows.orEmpty()) {
-                        if (row is BookRow.Form && row.slot.formId in place.openForms) addAll(row.answers.map { it.answer })
+                        if (row is BookRow.Form) addAll(row.spoken(isOpen = row.slot.formId in place.openForms))
                     }
                 }
                 if (place.areExamplesOpen) addAll(content.examples(place.tab).map { it.sentence.text })
@@ -104,7 +105,12 @@ suspend fun LibraryRepository.verbContent(
     val known = TenseTab.entries.flatMap { entry.coverage(it) }.map { it.tense }
     return VerbContent.Ready(
         entry = entry,
-        pages = known.filter { it in openTenses }.associateWith { loaded.getOrPut(it) { bookPage(verbId, it) } },
+        pages = buildMap {
+            for (tense in known.filter { it in openTenses }) {
+                val page = loaded[tense] ?: bookPage(verbId, tense)?.also { loaded[tense] = it } ?: continue
+                put(tense, page)
+            }
+        },
         notes = known.mapNotNull { note(it) }.associateBy { it.category },
         examples = examples(verbId),
         marks = verbMarks(),
@@ -140,7 +146,8 @@ interface VerbActions {
 }
 
 /**
- * All tenses of one verb. Starts at [startTense] when it was opened from the book. The place outlives the process.
+ * All tenses of one verb. Starts at [startTense], with [startForm] unfolded, when it was opened from the book or from a
+ * form that was found. The place outlives the process.
  * Knows nothing about rounds and grades, so nothing done here can change them. Switches only tell later rounds what to
  * leave out.
  */
@@ -151,9 +158,12 @@ class VerbViewModel(
     private val library: LibraryRepository,
     private val speaker: Speaker,
     private val saved: SavedStateHandle,
+    startForm: String? = null,
 ) : ViewModel(), VerbActions {
     private val place = MutableStateFlow(
-        restoredPlace() ?: startTense?.let { VerbPlace(TenseTab.of(it), setOf(it)) } ?: VerbPlace(),
+        restoredPlace()
+            ?: startTense?.let { VerbPlace(TenseTab.of(it), setOf(it), setOfNotNull(startForm)) }
+            ?: VerbPlace(),
     )
     private val attempt = MutableStateFlow(0)
     private val saveFailed = MutableStateFlow(false)

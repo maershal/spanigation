@@ -10,10 +10,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import io.github.maershal.spanigation.AppContainer
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.VerbCategory
@@ -46,9 +48,10 @@ private val HOME_ROUTE = Section.TODAY.route
 private const val PRACTICE_ROUTE = "practice"
 private const val VERB_ID = "verbId"
 private const val TENSE = "tense"
+private const val FORM = "form"
 
-/** One verb opened from the list, within the section, and from the book, within the round. */
-private val LIBRARY_VERB_ROUTE = "${Section.LIBRARY.route}/{$VERB_ID}"
+/** One verb opened from the list, within the section and maybe at a form that was found, and from the book, within the round. */
+private val LIBRARY_VERB_ROUTE = "${Section.LIBRARY.route}/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FORM}"
 private const val PRACTICE_VERB_ROUTE = "$PRACTICE_ROUTE/{$VERB_ID}/{$TENSE}"
 private const val QUIZ_ROUTE = "quiz/play"
 private const val QUIZ_VERB_ROUTE = "$QUIZ_ROUTE/{$VERB_ID}/{$TENSE}"
@@ -195,10 +198,15 @@ fun SpanigationApp(container: AppContainer) {
                     state = state,
                     actions = viewModel,
                     onImport = openImport,
-                    onOpenVerb = { navigation.navigate("${Section.LIBRARY.route}/$it") { launchSingleTop = true } },
+                    onOpenVerb = { verbId, tense, formId ->
+                        // An argument left out is null. IDs and codes hold only characters that need no escaping.
+                        val found = listOfNotNull(tense?.let { "$TENSE=${it.code}" }, formId?.let { "$FORM=$it" })
+                        val query = if (found.isEmpty()) "" else found.joinToString("&", prefix = "?")
+                        navigation.navigate("${Section.LIBRARY.route}/$verbId$query") { launchSingleTop = true }
+                    },
                 )
             }
-            composable(LIBRARY_VERB_ROUTE) { entry ->
+            composable(LIBRARY_VERB_ROUTE, listOf(optional(TENSE), optional(FORM))) { entry ->
                 VerbDestination(container, entry, R.string.tenses_back_to_list) {
                     navigation.popBackStack(LIBRARY_VERB_ROUTE, inclusive = true)
                 }
@@ -258,12 +266,21 @@ fun SpanigationApp(container: AppContainer) {
     }
 }
 
+private fun optional(name: String) = navArgument(name) {
+    type = NavType.StringType
+    nullable = true
+    defaultValue = null
+}
+
 /** It never touches a round, so nothing done here counts as help. */
 @Composable
 private fun VerbDestination(container: AppContainer, entry: NavBackStackEntry, @StringRes backLabel: Int, onBack: () -> Unit) {
     val verbId = checkNotNull(entry.arguments?.getString(VERB_ID))
     val tense = entry.arguments?.getString(TENSE)?.let(VerbCategory::fromCode)
-    val viewModel = viewModel { VerbViewModel(verbId, tense, container.library, container.speaker, createSavedStateHandle()) }
+    val formId = entry.arguments?.getString(FORM)
+    val viewModel = viewModel {
+        VerbViewModel(verbId, tense, container.library, container.speaker, createSavedStateHandle(), formId)
+    }
     ListeningWhileResumed(container.speaker)
     val state by viewModel.state.collectAsStateWithLifecycle()
     VerbScreen(state, viewModel, backLabel, onBack)

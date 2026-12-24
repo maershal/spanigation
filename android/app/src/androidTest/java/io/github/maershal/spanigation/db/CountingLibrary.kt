@@ -9,7 +9,7 @@ import java.util.concurrent.CopyOnWriteArrayList
 class CountingLibrary(private val library: LibraryRepository) : LibraryRepository by library {
     val pages = CopyOnWriteArrayList<VerbCategory>()
 
-    override suspend fun bookPage(verbId: String, category: VerbCategory): BookPage {
+    override suspend fun bookPage(verbId: String, category: VerbCategory): BookPage? {
         pages += category
         return library.bookPage(verbId, category)
     }

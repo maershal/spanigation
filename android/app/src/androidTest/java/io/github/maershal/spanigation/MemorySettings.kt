@@ -7,6 +7,7 @@ import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import io.github.maershal.spanigation.domain.settings.VerbLayout
 import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -25,6 +26,7 @@ class MemorySettings : SettingsRepository {
     override suspend fun setAnswerMethod(method: AnswerMethod) = change { it.copy(answerMethod = method) }
     override suspend fun setPracticeSet(set: FormFilter) = change { it.copy(practiceSet = set) }
     override suspend fun setVerbOrder(order: VerbOrder) = change { it.copy(verbOrder = order) }
+    override suspend fun setVerbLayout(layout: VerbLayout) = change { it.copy(verbLayout = layout) }
     override suspend fun setHideTranslation(isHidden: Boolean) = change { it.copy(hideTranslation = isHidden) }
     override suspend fun setAccentPolicy(policy: AccentPolicy) = change { it.copy(accentPolicy = policy) }
     override suspend fun setSpeechRate(rate: Float) = change { it.copy(speechRate = rate) }

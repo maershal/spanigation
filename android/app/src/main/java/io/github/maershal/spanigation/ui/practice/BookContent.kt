@@ -27,7 +27,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -63,6 +62,7 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.BuildBlock
 import io.github.maershal.spanigation.domain.content.CategoryNote
 import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.BookPage
@@ -86,8 +86,9 @@ import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.LocalPalette
 
 /**
+ * The whole tense of one verb with any number of persons unfolded, and below it the note about the tense.
  * [marks] are null until they have been read; their switches and the star appear with them.
- * The whole tense of one verb with any number of persons unfolded, and below it the note about the tense. */
+ */
 @Composable
 internal fun BookContent(
     book: PracticeStep.Book,
@@ -108,7 +109,7 @@ internal fun BookContent(
         horizontalArrangement = Arrangement.SpaceBetween,
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
-        TextButton(close, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.book_back_top)) }
+        BackButton(R.string.book_back, close)
         Row {
             val verb = book.page.verb
             if (marks != null) FavoriteButton(verb.id in marks.favorites) { actions.setFavorite(verb.id, it) }
@@ -170,6 +171,13 @@ internal fun BookRows(
     exclusions: PracticeExclusions? = null,
     onPractice: (formId: String, isIn: Boolean) -> Unit = { _, _ -> },
 ) {
+    val reasons = page.rows.map { (it as? BookRow.DoesNotExist)?.reasonPl }.distinct()
+    val reason = reasons.singleOrNull()
+    if (reason != null && page.rows.size > 1) {
+        // The whole tense is left out for one reason, which need not be repeated for every person.
+        Text(stringResource(R.string.book_not_applicable, reason), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        return
+    }
     Column {
         for (row in page.rows) {
             HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
@@ -209,31 +217,35 @@ private fun FormRow(
     val view = remember { BringIntoViewRequester() }
     val helpColor = LocalPalette.current.help
     Column(Modifier.bringIntoViewRequester(view)) {
-        FlowRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(role = Role.Button) { onToggle(!isOpen) }
-                .semantics { stateDescription = openState }
-                .heightIn(min = 48.dp)
-                .padding(vertical = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalArrangement = Arrangement.Center,
-            itemVerticalAlignment = Alignment.CenterVertically,
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                FoldArrow(isOpen)
-                PersonLabel(row.slot, isAsked)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable(role = Role.Button) { onToggle(!isOpen) }
+                    .semantics { stateDescription = openState }
+                    .heightIn(min = 48.dp)
+                    .padding(vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.Center,
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    FoldArrow(isOpen)
+                    PersonLabel(row.slot, isAsked)
+                }
+                Text(
+                    text = buildAnnotatedString {
+                        row.answers.forEachIndexed { index, answer ->
+                            if (index > 0) append(" / ")
+                            append(withChangesMarked(answer, helpColor))
+                        }
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = if (isAsked) FontWeight.Bold else FontWeight.Normal,
+                )
             }
-            Text(
-                text = buildAnnotatedString {
-                    row.answers.forEachIndexed { index, answer ->
-                        if (index > 0) append(" / ")
-                        append(withChangesMarked(answer, helpColor))
-                    }
-                },
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = if (isAsked) FontWeight.Bold else FontWeight.Normal,
-            )
+            // Unfolded, every answer has a button of its own below.
+            if (!isOpen) ListenButton(row.spoken(isOpen = false).single(), spokenName(row, namesTense), listen)
         }
         if (isOpen) {
             Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -272,9 +284,7 @@ private fun FormRow(
 /** Shows the stored switch of this form alone, whatever its verb says. A screen reader hears which form it is about. */
 @Composable
 private fun FormSwitch(row: BookRow.Form, isOn: Boolean, namesTense: Boolean, onChange: (Boolean) -> Unit) {
-    val tense = row.slot.category.nameEs.takeIf { namesTense }
-    val form = listOfNotNull(row.answers.joinToString("/") { it.answer }, personName(row.slot), tense).joinToString()
-    val name = spanishInPolish(R.string.switch_form_named, form)
+    val name = spanishInPolish(R.string.switch_form_named, spokenName(row, namesTense))
     Row(
         modifier = Modifier.toggleable(isOn, role = Role.Switch, onValueChange = onChange).heightIn(min = 48.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -313,6 +323,12 @@ private fun PersonLabel(slot: FormSlot, isAsked: Boolean) {
             fontWeight = if (isAsked) FontWeight.Bold else FontWeight.Normal,
         )
     }
+}
+
+/** The answers alone would not do: one form often serves several persons. */
+private fun spokenName(row: BookRow.Form, namesTense: Boolean): String {
+    val tense = row.slot.category.nameEs.takeIf { namesTense }
+    return listOfNotNull(row.answers.joinToString("/") { it.answer }, personName(row.slot), tense).joinToString()
 }
 
 /** Null for a form without a person. */
@@ -396,6 +412,34 @@ internal fun ChangeBadge(kind: ChangeKind) {
     ) {
         Icon(painterResource(icon), contentDescription = null, Modifier.padding(end = 6.dp).size(18.dp), tint = color)
         Text(stringResource(label), color = color, style = MaterialTheme.typography.labelLarge)
+    }
+}
+
+/** What kind of verb it is. Says nothing about a verb whose regularity the library does not know. */
+@Composable
+internal fun VerbBadges(verb: Verb) {
+    val palette = LocalPalette.current
+    val regularity = when (verb.regularity) {
+        Regularity.REGULAR -> Triple(R.string.badge_regular, R.drawable.ic_check, palette.success)
+        Regularity.IRREGULAR -> Triple(R.string.badge_irregular, R.drawable.ic_irregular, palette.error)
+        null -> null
+    }
+    val pronominal = Triple(R.string.badge_pronominal, null, MaterialTheme.colorScheme.onSurfaceVariant)
+        .takeIf { verb.pronominal == true }
+    val badges = listOfNotNull(regularity, pronominal)
+    if (badges.isEmpty()) return
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        for ((label, icon, color) in badges) {
+            Row(
+                modifier = Modifier.border(1.dp, color, RoundedCornerShape(8.dp)).padding(horizontal = 6.dp, vertical = 1.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (icon != null) {
+                    Icon(painterResource(icon), contentDescription = null, Modifier.padding(end = 4.dp).size(12.dp), tint = color)
+                }
+                Text(stringResource(label), color = color, style = MaterialTheme.typography.labelMedium)
+            }
+        }
     }
 }
 
@@ -530,7 +574,13 @@ internal fun VerbHeader(
     val name = @Composable { place: Modifier ->
         Column(place.then(modifier).semantics(mergeDescendants = true) {}) {
             Text(spanish(verb.lemma), style = MaterialTheme.typography.headlineSmall)
-            Text(verb.pl, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(verb.pl, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                VerbBadges(verb)
+            }
         }
     }
     val buttons = @Composable {

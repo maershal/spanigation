@@ -101,6 +101,7 @@ class VerbFlowTest {
         withManyTenses: Boolean = true,
         withSentences: Boolean = false,
         start: VerbCategory? = null,
+        startForm: String? = null,
         size: DpSize? = null,
         fontScale: Float = 1f,
         darkTheme: Boolean = false,
@@ -110,7 +111,7 @@ class VerbFlowTest {
             if (withManyTenses) db.import(TENSES_PACK)
             if (withSentences) db.import(SENTENCES_PACK)
         }
-        viewModel = VerbViewModel("salir", start, db.repository, speaker, saved)
+        viewModel = VerbViewModel("salir", start, db.repository, speaker, saved, startForm)
         restoration.setContent {
             val content = @Composable {
                 SpanigationTheme(darkTheme) {
@@ -325,6 +326,64 @@ class VerbFlowTest {
     }
 
     @Test
+    fun startsAtTheFormThatWasFound() {
+        open(start = VerbCategory.PRETERITE, startForm = "salir.pret.3sg")
+        waitFor(row("salió") and hasStateDescription("rozwinięta"))
+        compose.onNode(row("salí")).assert(hasStateDescription("zwinięta"))
+        tap(row("salió"))
+        restart()
+        waitFor(row("salió") and hasStateDescription("zwinięta"))
+    }
+
+    @Test
+    fun foldedFormsCanBeHeardWithoutUnfoldingThem() {
+        open(start = VerbCategory.SUBJUNCTIVE_IMPERFECT)
+        val both = hasText("Posłuchaj: saliera/saliese, yo, Imperfecto de subjuntivo")
+        reach(both)
+        compose.onNode(both).assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp).performClick()
+        assertEquals(listOf("saliera, saliese"), speaker.heard)
+        compose.onNode(row("saliera / saliese")).assert(hasStateDescription("zwinięta"))
+        tap(row("saliera / saliese"))
+        waitFor(hasText("Posłuchaj: saliera, yo, Imperfecto de subjuntivo"))
+        compose.onNode(both).assertDoesNotExist()
+    }
+
+    @Test
+    fun verbThatIsNotInTheLibraryIsAFailureAndNotACrash() {
+        runBlocking { db.loadStarterDeck() }
+        viewModel = VerbViewModel("nikt", VerbCategory.PRETERITE, db.repository, speaker, saved, "nikt.pret.1sg")
+        restoration.setContent {
+            SpanigationTheme {
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                VerbScreen(state, viewModel, R.string.tenses_back_to_list, onBack = { backs++ })
+            }
+        }
+        waitFor(hasText("Tego hasła nie ma już w bibliotece."))
+        compose.onNodeWithContentDescription("Wróć do listy").performClick()
+        assertEquals(1, backs)
+    }
+
+    @Test
+    fun tenseThatAVerbDoesNotHaveSaysSoOnce() {
+        val persons = listOf("2sg", "3sg", "1pl", "2pl", "3pl")
+        runBlocking {
+            db.loadStarterDeck()
+            db.import(
+                """{"schemaVersion": 1, "packId": "gaps", "titlePl": "Luki", "locale": "es-ES", "source": "test",
+                   "verbs": [], "forms": [], "exercises": [],
+                   "notApplicable": [${persons.joinToString { """{"verbId": "salir", "category": "imp.aff", "person": "$it", "reasonPl": "Powód testowy"}""" }}]}""",
+            )
+        }
+        open(withManyTenses = false)
+        tap(hasText("Inne"))
+        val commands = header("Imperativo afirmativo")
+        compose.onNode(commands and hasText("Nie dotyczy")).assertExists()
+        tap(commands)
+        waitFor(hasText("Nie dotyczy: Powód testowy"))
+        compose.onNodeWithText("Brak danych").assertDoesNotExist()
+    }
+
+    @Test
     fun onlyUnfoldedTensesAreReadAndContentStaysCurrent() {
         open(start = VerbCategory.PRETERITE)
         val content = runBlocking { db.repository.verbContent("salir", setOf(VerbCategory.PRESENT)) } as VerbContent.Ready
@@ -436,7 +495,7 @@ class VerbFlowTest {
         waitFor(row("salió"))
         val place = top(header(PRETERITE))
         compose.onNode(row("salió")).performClick()
-        waitFor(hasText("Posłuchaj: salió, él / ella / usted, $PRETERITE"))
+        waitFor(row("salió") and hasStateDescription("rozwinięta"))
         compose.waitForIdle()
         for (text in listOf(row("salieron"), hasText("Brak danych"))) {
             val node = compose.onNode(text).assertIsDisplayed().fetchSemanticsNode()

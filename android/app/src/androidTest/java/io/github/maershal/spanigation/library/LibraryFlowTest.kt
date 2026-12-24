@@ -10,9 +10,11 @@ import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -38,6 +40,7 @@ import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.settings.VerbLayout
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.library.LibraryScreen
 import io.github.maershal.spanigation.ui.library.LibraryViewModel
@@ -75,7 +78,9 @@ class LibraryFlowTest {
             val content = @Composable {
                 SpanigationTheme(darkTheme) {
                     val state by viewModel.state.collectAsStateWithLifecycle()
-                    LibraryScreen(state, viewModel, onImport = { imports++ }, onOpenVerb = { opened += it })
+                    LibraryScreen(state, viewModel, onImport = { imports++ }, onOpenVerb = { verbId, tense, formId ->
+                        opened += listOfNotNull(verbId, tense?.name, formId).joinToString(" ")
+                    })
                 }
             }
             if (width == null) {
@@ -170,7 +175,8 @@ class LibraryFlowTest {
         restart()
         waitFor("Miejsca 1–100")
         type("ser")
-        waitFor("1 hasło")
+        waitFor("2 hasła")
+        assertEquals("The whole word first", listOf("ser", "coser"), listed())
         compose.onNodeWithText("Miejsca 1–100").assertDoesNotExist()
         compose.onNodeWithText("A–Z").performClick()
         type("")
@@ -197,7 +203,7 @@ class LibraryFlowTest {
         open()
         waitFor("12 haseł")
         type("zyc")
-        waitFor("1 hasło")
+        waitFor("2 hasła")
         compose.onNode(hasText("vivir") and hasText("mieszkać, żyć")).assertIsDisplayed()
         compose.onNodeWithText("Forma:", substring = true).assertDoesNotExist()
 
@@ -206,6 +212,8 @@ class LibraryFlowTest {
         waitFor(form)
         compose.onNode(hasText("salir") and hasText("wychodzić") and hasText(form)).assertIsDisplayed()
         assertEquals("The verb and the form", 2, spanishSpans(hasText("salir")))
+        compose.onNodeWithText("salir").performClick()
+        assertEquals("Right at the only form", listOf("salir PRETERITE salir.pret.3sg"), opened)
 
         type("xyz")
         waitFor("Nic nie pasuje do „xyz”.")
@@ -218,6 +226,119 @@ class LibraryFlowTest {
     private fun spanishSpans(matcher: SemanticsMatcher): Int =
         compose.onNode(matcher).fetchSemanticsNode().config[SemanticsProperties.Text]
             .sumOf { text -> text.spanStyles.count { it.item.localeList == SpanishLocale } }
+
+    @Test
+    fun formOfSeveralTensesLetsChooseTheTense() {
+        runBlocking {
+            db.loadStarterDeck()
+            db.import(TENSES_PACK)
+        }
+        open()
+        waitFor("12 haseł")
+        type("salimos")
+        waitFor("Forma: salimos")
+        val present = hasText("Presente", substring = true) and hasClickAction()
+        compose.onNode(present).assertHeightIsAtLeast(48.dp).performClick()
+        compose.onNode(hasText("Indefinido", substring = true, ignoreCase = true) and hasClickAction()).performClick()
+        compose.onNode(hasText("salir") and hasText("wychodzić")).performClick()
+        assertEquals(listOf("salir PRESENT salir.pres.1pl", "salir PRETERITE salir.pret.1pl", "salir"), opened)
+    }
+
+    @Test
+    fun gridIsRememberedAndShowsTheSameVerbs() {
+        runBlocking { db.loadStarterDeck() }
+        open(width = 360)
+        waitFor("12 haseł")
+        compose.onNodeWithContentDescription("Pokaż siatkę")
+            .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp).performClick()
+        waitForDescription("Pokaż listę")
+        assertEquals(VerbLayout.GRID, settings.settings.value.verbLayout)
+        assertEquals("Side by side", top("aprender"), top("beber"), 0.5f)
+        restart()
+        waitForDescription("Pokaż listę")
+        scrollTo(hasText("vivir"))
+        compose.onNodeWithText("vivir").assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals(listOf("vivir"), opened)
+
+        scrollTo(hasContentDescription("Pokaż listę"))
+        compose.onNodeWithContentDescription("Pokaż listę").performClick()
+        waitForDescription("Pokaż siatkę")
+        assertTrue("One under another", top("aprender") < top("beber"))
+    }
+
+    @Test
+    fun largeTextHasOneColumnAndNoButtonWithoutAnEffect() {
+        runBlocking {
+            db.loadStarterDeck()
+            settings.setVerbLayout(VerbLayout.GRID)
+        }
+        open(width = 360, fontScale = 1.5f)
+        waitFor("12 haseł")
+        scrollTo(hasText("beber"))
+        assertTrue(top("aprender") < top("beber"))
+        for (name in listOf("Pokaż siatkę", "Pokaż listę")) compose.onNodeWithContentDescription(name).assertDoesNotExist()
+    }
+
+    @Test
+    fun choiceThatCannotBeSavedChangesNothingAndSaysSo() {
+        importRanked()
+        open()
+        waitFor("6 haseł")
+        settings.failWrites = true
+        compose.onNodeWithText("Częstość użycia").performClick()
+        waitFor(NOT_SAVED)
+        compose.onNodeWithText("A–Z").assertIsSelected()
+        assertEquals("abrir", listed().first())
+        settings.failWrites = false
+        compose.onNodeWithText("Częstość użycia").performClick()
+        waitFor("Miejsca 1–100")
+        compose.onNodeWithText(NOT_SAVED).assertDoesNotExist()
+    }
+
+    @Test
+    fun jumpLeadsToTheFirstVerbOfALetter() {
+        runBlocking { db.loadStarterDeck() }
+        importSynthetic(230)
+        open()
+        waitFor("242 hasła")
+        compose.onNodeWithText("Przejdź do…").assertHeightIsAtLeast(48.dp).performClick()
+        waitFor("V (231)")
+        compose.onNodeWithText("H (2)").assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithText("B (1)").assertExists()
+        compose.onNodeWithText("Z (", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("T (2)").performClick()
+        waitFor("tener")
+        compose.waitUntil(TIMEOUT) { runCatching { compose.onNodeWithText("tener").assertIsDisplayed() }.isSuccess }
+        compose.onNodeWithText("H (2)").assertDoesNotExist()
+        compose.onNodeWithText("aprender").assertIsNotDisplayed()
+
+        type("v0")
+        waitFor("230 haseł")
+        compose.onNodeWithText("Przejdź do…").assertDoesNotExist()
+    }
+
+    @Test
+    fun badgesSayWhatTheLibraryKnows() {
+        runBlocking {
+            db.import(
+                """{"schemaVersion": 1, "packId": "kinds", "titlePl": "Test", "locale": "es-ES", "source": "test",
+                   "verbs": [{"id": "hablar", "lemma": "hablar", "pl": "mówić", "regularity": "regular", "pronominal": false},
+                       {"id": "irse", "lemma": "irse", "pl": "odchodzić", "regularity": "irregular", "pronominal": true},
+                       {"id": "oir", "lemma": "oír", "pl": "słyszeć"}],
+                   "forms": [], "exercises": [], "notes": [], "builds": [], "notApplicable": []}""",
+            )
+        }
+        open()
+        waitFor("3 hasła")
+        compose.onNode(hasText("hablar") and hasText("Regularny")).assertIsDisplayed()
+        compose.onNode(hasText("irse") and hasText("Nieregularny") and hasText("Zwrotny")).assertIsDisplayed()
+        compose.onNode(hasText("oír") and !hasText("Regularny") and !hasText("Nieregularny") and !hasText("Zwrotny")).assertIsDisplayed()
+        compose.onNode(hasText("hablar") and hasText("Zwrotny")).assertDoesNotExist()
+    }
+
+    private fun waitForDescription(text: String) = compose.waitUntilExactlyOneExists(hasContentDescription(text), TIMEOUT)
+
+    private fun top(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().positionInRoot.y
 
     @Test
     fun onlyTheLastOfQuicklyTypedQueriesCounts() {
@@ -373,5 +494,6 @@ class LibraryFlowTest {
 
     private companion object {
         const val TIMEOUT = 15_000L
+        const val NOT_SAVED = "Nie udało się zapisać. Spróbuj ponownie."
     }
 }

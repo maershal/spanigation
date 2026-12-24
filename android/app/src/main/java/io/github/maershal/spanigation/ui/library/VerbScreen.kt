@@ -121,7 +121,7 @@ fun VerbScreen(
 
     val coverage = content.entry.coverage(state.place.tab)
     val missing = state.place.tab.tenses - coverage.map { it.tense }.toSet()
-    ReturnToTopOnChange(state.place.tab.name, listState)
+    ReturnToTopOnChange(state.place.tab.name, { listState.firstVisibleItemIndex }, { listState.scrollToItem(it) })
     val isEnlarged = LocalDensity.current.fontScale > STACKING_SCALE
     val top = @Composable {
         Top(content, listen, actions::setFavorite, backLabel, onBack, takesFocus = !isStarted, onFocused = { isStarted = true })
@@ -289,10 +289,10 @@ private fun TenseCard(
     val tense = coverage.tense
     val isOpen = tense in place.openTenses
     val title = spanish(tense.nameEs)
-    val detail = if (coverage.forms < coverage.possible) {
-        stringResource(R.string.tenses_coverage, coverage.forms, coverage.possible)
-    } else {
-        null
+    val detail = when {
+        coverage.possible == 0 -> stringResource(R.string.tenses_not_applicable)
+        coverage.forms < coverage.possible -> stringResource(R.string.tenses_coverage, coverage.forms, coverage.possible)
+        else -> null
     }
     val noteButton = @Composable {
         if (tense in content.notes) NoteButton(tense, { actions.openNote(tense) }, takesFocus, onFocused)

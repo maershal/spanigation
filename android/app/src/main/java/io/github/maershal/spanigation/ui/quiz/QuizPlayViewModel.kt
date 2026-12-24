@@ -340,7 +340,8 @@ class QuizPlayViewModel(
         val tenses = library.verbEntry(title.verb.id)?.tensesWithForms.orEmpty()
         return PracticeStep.Book(
             key = question,
-            page = library.bookPage(title.verb.id, title.slot.category),
+            // The verb of a question stays in the library, at least as withdrawn.
+            page = checkNotNull(library.bookPage(title.verb.id, title.slot.category)),
             questionForm = title.slot.formId,
             openForms = unfolded,
             hasOtherTenses = tenses.size > 1,
