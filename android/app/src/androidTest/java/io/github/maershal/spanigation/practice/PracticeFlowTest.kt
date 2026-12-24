@@ -38,12 +38,14 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.doubleClick
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -2132,6 +2134,22 @@ class PracticeFlowTest {
         val methods = listOf("W myślach", "Wpisuję", "Wybieram", "Ze słuchu")
         assertEquals(1, methods.map { top(it) }.toSet().size)
         for (method in methods) compose.onNodeWithText(method).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+    }
+
+    /** The menu says how the card is really asked, and choosing it there makes it permanent. */
+    @Test
+    fun menuOfMethodsWithoutVoiceShowsTheReplacement() {
+        speaker.isAvailable.value = false
+        forcedSize = DpSize(320.dp, 560.dp)
+        openRound(AnswerMethod.AUDIO_ONLY)
+        waitFor(NO_VOICE)
+        compose.onNodeWithText("Ze słuchu").assertDoesNotExist()
+        tap("W myślach")
+        waitFor("Wybieram")
+        pause()
+        compose.onNode(hasText("W myślach") and hasAnyAncestor(isPopup())).performClick()
+        waitUntilGone(NO_VOICE)
+        assertEquals(AnswerMethod.IN_MIND, settings.settings.value.answerMethod)
     }
 
     @Test

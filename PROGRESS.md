@@ -174,8 +174,10 @@ Niewykonane jeszcze: testy na emulatorze (nowe `QuizFlowTest` oraz rozszerzone `
 |---|---|
 | Testy lokalne | 242 z 242, w tym dobór opcji: powtarzalność, brak powtórzeń, wykluczenie wszystkich poprawnych wariantów, mała pula |
 | Kompilacja aplikacji i testów na emulator, lint | Bez błędów |
+| Testy na emulatorze, API 37, jeden pełny przebieg | 300: 299 przeszło, 1 pominięty (głos es-ES, którego emulator nie ma) |
+| Obejrzane ekrany | „Wybieram” przed odpowiedzią i po błędnej, w obu motywach; karta bez głosu; menu przy tekście 200%. Dwie usterki menu poprawione: nazwa niedostępnego sposobu na przycisku i nierówne napisy |
 
-Niewykonane: testy na emulatorze (nowe i dotychczasowe), oglądanie ekranów w obu motywach i na 320 dp z tekstem 200%, prawdziwy głos es-ES, prawdziwa klawiatura, TalkBack, telefon właściciela.
+Niewykonane: karta „Ze słuchu” z prawdziwym głosem es-ES, prawdziwa klawiatura, TalkBack, telefon właściciela.
 
 ## Sprawdzone przy wygodzie rundy (P02)
 
