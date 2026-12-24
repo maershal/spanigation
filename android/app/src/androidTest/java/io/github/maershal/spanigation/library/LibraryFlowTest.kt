@@ -2,6 +2,8 @@ package io.github.maershal.spanigation.library
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DeviceConfigurationOverride
@@ -80,10 +82,12 @@ class LibraryFlowTest {
     private var guides = 0
     private var grammar = 0
     private val opened = mutableListOf<String>()
+    private var windowHeight by mutableStateOf<Int?>(null)
 
     /** With a [height] of its own the screen ignores the real keyboard, which that height already leaves out. */
     private fun open(width: Int? = null, height: Int? = null, fontScale: Float = 1f, darkTheme: Boolean = false) {
         viewModel = LibraryViewModel(db.repository, settings, deck, saved)
+        windowHeight = height
         restoration.setContent {
             val content = @Composable {
                 SpanigationTheme(darkTheme) {
@@ -100,10 +104,10 @@ class LibraryFlowTest {
             if (width == null) {
                 content()
             } else {
-                val size = DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, (height ?: 640).dp)) then
+                val size = DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, (windowHeight ?: 640).dp)) then
                     DeviceConfigurationOverride.FontScale(fontScale)
                 val noInsets = DeviceConfigurationOverride.WindowInsets(WindowInsetsCompat.Builder().build())
-                DeviceConfigurationOverride(if (height == null) size else noInsets then size) { content() }
+                DeviceConfigurationOverride(if (windowHeight == null) size else noInsets then size) { content() }
             }
         }
     }
@@ -500,7 +504,9 @@ class LibraryFlowTest {
         waitFor("1 hasło")
         waitFor("zurcir")
         compose.onNodeWithText("zurcir").assertIsDisplayed()
-        compose.onNodeWithText("Ulubione").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        // The row may still be on its way to the place below the field.
+        compose.waitUntil(TIMEOUT) { runCatching { compose.onNodeWithText("Ulubione").performScrollTo() }.isSuccess }
+        compose.onNodeWithText("Ulubione").assertHeightIsAtLeast(48.dp).performClick()
         waitFor("W tej grupie nic nie pasuje do „zurc”.")
         compose.onNodeWithText("Częstość użycia").performScrollTo().performClick()
         compose.waitUntil(TIMEOUT) {
@@ -510,6 +516,23 @@ class LibraryFlowTest {
         type("")
         compose.waitUntil(TIMEOUT) { runCatching { scrollTo(hasText("Wszystkie")) }.isSuccess }
         compose.onNodeWithText("Wszystkie").assertIsNotSelected()
+    }
+
+    /** Everything fits at first, so the title is still there when the keyboard slides in after the first letters. */
+    @Test
+    fun keyboardThatComesLateDoesNotCoverTheResult() {
+        importRanked()
+        open(width = 320, height = 640, fontScale = 2f)
+        waitFor("6 haseł")
+        type("zurc")
+        waitFor("1 hasło")
+        compose.onNodeWithText("Biblioteka").assertIsDisplayed()
+        for (height in listOf(500, 400, 300)) {
+            compose.runOnIdle { windowHeight = height }
+            compose.waitForIdle()
+        }
+        compose.onNodeWithText("zurcir").assertIsDisplayed()
+        compose.onNodeWithText("Wszystkie").assertIsDisplayed()
     }
 
     @Test
