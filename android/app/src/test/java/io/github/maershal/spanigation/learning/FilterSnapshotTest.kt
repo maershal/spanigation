@@ -40,6 +40,13 @@ class FilterSnapshotTest {
     }
 
     @Test
+    fun singleVerbIsKeptAndAnOldFilterHasNone() {
+        val filter = SessionFilter(FormFilter(verbId = "hacer"))
+        assertEquals(filter, FilterSnapshot.decodeOrNull(FilterSnapshot.encode(filter)))
+        assertEquals(null, FilterSnapshot.decodeOrNull("""{"favoritesOnly":true}""")?.forms?.verbId)
+    }
+
+    @Test
     fun namedSentencesAndTheChoiceOfVerbsAreKept() {
         val filter = SessionFilter(exerciseIds = setOf("grammar-quiz-01.01"), verbChoice = setOf("ser", "estar"))
         assertEquals(filter, FilterSnapshot.decodeOrNull(FilterSnapshot.encode(filter)))

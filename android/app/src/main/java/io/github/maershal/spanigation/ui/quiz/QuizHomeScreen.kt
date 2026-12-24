@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
@@ -46,7 +47,8 @@ fun QuizHomeScreen(state: QuizHomeState, actions: QuizHomeActions, modifier: Mod
     ScreenColumn(modifier) {
         Text(
             text = stringResource(R.string.quiz_title),
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.semantics { heading() },
         )
         when (val content = state.content) {

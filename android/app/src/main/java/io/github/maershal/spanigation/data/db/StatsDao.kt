@@ -77,6 +77,10 @@ interface StatsDao {
     )
     suspend fun formsByStep(): List<StepRow>
 
+    /** Only forms that have been answered. */
+    @Query("SELECT f.id, r.step FROM review_states r JOIN forms f ON f.id = r.itemId WHERE r.kind = 'FORM' AND f.verbId = :verbId")
+    suspend fun stepsOf(verbId: String): List<FormStepRow>
+
     @Query(
         """
         SELECT COUNT(*) FROM review_states r JOIN exercises e ON e.id = r.itemId
@@ -122,3 +126,5 @@ data class HardFormRow(
 )
 
 data class StepRow(val step: Int?, val forms: Int)
+
+data class FormStepRow(val id: String, val step: Int)

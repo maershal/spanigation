@@ -30,6 +30,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -40,6 +41,8 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -62,6 +65,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -77,7 +81,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -95,8 +98,8 @@ import io.github.maershal.spanigation.domain.library.VerbMatch
 import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.VerbPractice
 import io.github.maershal.spanigation.domain.settings.VerbLayout
+import io.github.maershal.spanigation.ui.CardIconButton
 import io.github.maershal.spanigation.ui.SideButton
-import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.practice.VerbBadges
@@ -260,17 +263,17 @@ private fun headers(
         Header(":count") {
             CountRow(
                 results.total, state.isSearching,
-                showsOrder = !results.hasRanks,
+                order = state.order.takeIf { results.hasRanks && !isCompact },
+                isAlphabetical = !results.hasRanks,
+                letters = results.letters,
                 layout = state.layout.takeIf { showsLayout && results.total > 0 },
+                onSort = actions::sortBy,
+                onJump = onJump,
                 onArrange = actions::arrange,
             )
         },
     )
-    if (isCompact) {
-        add(Header(":choices") { ChoicesInALine(state, results.hasRanks, actions) })
-    } else if (results.hasRanks) {
-        add(Header(":order") { OrderChoice(state.order, actions::sortBy) })
-    }
+    if (isCompact) add(Header(":choices") { ChoicesInALine(state, results.hasRanks, actions) })
     if (state.choiceFailed) add(Header(":failed") { SaveFailed(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) })
     // An empty library has nothing to divide.
     if (!isCompact && (results.total > 0 || results.query.isNotBlank() || results.filter != VerbFilter.ALL)) {
@@ -279,7 +282,6 @@ private fun headers(
     if (results.filter == VerbFilter.SWITCHED_OFF && !results.switchedOff.isNothing) {
         add(Header(":off") { SwitchedOffRow(results.switchedOff, state.saveFailed, actions::switchEverythingOn) })
     }
-    if (results.letters.isNotEmpty()) add(Header(":letters") { JumpRow(results.letters, onJump) })
     if (results.total == 0) add(Header(":empty") { EmptyRow(results, state.deck) })
 }
 
@@ -313,10 +315,10 @@ private fun KeepTitleAwayWhenShrinking(gridState: LazyGridState) {
 
 /** Asks for a letter in a window of its own, so that nothing covers the list. */
 @Composable
-private fun JumpRow(letters: List<LetterStart>, onJump: (index: Int) -> Unit) {
+private fun JumpButton(letters: List<LetterStart>, onJump: (index: Int) -> Unit) {
     var isAsking by rememberSaveable { mutableStateOf(false) }
-    Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-        SideButton(stringResource(R.string.verbs_jump), onClick = { isAsking = true })
+    IconButton(onClick = { isAsking = true }, modifier = Modifier.size(48.dp)) {
+        Icon(painterResource(R.drawable.ic_jump), stringResource(R.string.verbs_jump_title))
     }
     if (!isAsking) return
     AlertDialog(
@@ -325,7 +327,7 @@ private fun JumpRow(letters: List<LetterStart>, onJump: (index: Int) -> Unit) {
         text = {
             FlowRow(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(ORDER_GAP),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 for (letter in letters) {
                     TextButton(
@@ -344,26 +346,38 @@ private fun JumpRow(letters: List<LetterStart>, onJump: (index: Int) -> Unit) {
     )
 }
 
+/** The guides and the import are needed less often than the list, so one button opens them. */
 @Composable
 private fun TitleRow(onImport: () -> Unit, onTenseGuides: () -> Unit, onGrammar: () -> Unit) {
-    FlowRow(
-        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        itemVerticalAlignment = Alignment.CenterVertically,
+    var isOpen by remember { mutableStateOf(false) }
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = stringResource(R.string.library_title),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(end = 16.dp).semantics { heading() },
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.ExtraBold,
+            modifier = Modifier.weight(1f).semantics { heading() },
         )
-        TextButton(onClick = onTenseGuides, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.guides_title))
-        }
-        TextButton(onClick = onGrammar, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.grammar_title))
-        }
-        TextButton(onClick = onImport, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.library_import))
+        Box {
+            CardIconButton(R.drawable.ic_book, stringResource(R.string.verbs_more), onClick = { isOpen = true })
+            DropdownMenu(isOpen, onDismissRequest = { isOpen = false }, shape = MaterialTheme.shapes.small) {
+                val items = listOf(
+                    R.string.guides_title to onTenseGuides,
+                    R.string.grammar_title to onGrammar,
+                    R.string.library_import to onImport,
+                )
+                for ((label, onOpen) in items) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(label), style = MaterialTheme.typography.bodyLarge) },
+                        onClick = {
+                            isOpen = false
+                            onOpen()
+                        },
+                    )
+                }
+            }
         }
     }
 }
@@ -399,12 +413,17 @@ private fun SearchField(field: TextFieldState) {
     }
 }
 
+/** How many verbs there are and how they stand. [order] is null when it cannot be chosen in this row. */
 @Composable
 private fun CountRow(
     total: Int,
     isSearching: Boolean,
-    showsOrder: Boolean,
+    order: VerbOrder?,
+    isAlphabetical: Boolean,
+    letters: List<LetterStart>,
     layout: VerbLayout?,
+    onSort: (VerbOrder) -> Unit,
+    onJump: (index: Int) -> Unit,
     onArrange: (VerbLayout) -> Unit,
 ) {
     // Most searches end before anyone could read this, so only a slow one is mentioned.
@@ -418,15 +437,18 @@ private fun CountRow(
     )
     Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         FlowRow(
-            modifier = Modifier.weight(1f).padding(end = 8.dp, top = 8.dp, bottom = 8.dp),
+            modifier = Modifier.weight(1f).padding(end = 4.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = if (isSlow) stringResource(R.string.verbs_searching) else count,
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(end = 16.dp).semantics { liveRegion = LiveRegionMode.Polite },
             )
-            if (showsOrder) {
+            if (order != null) {
+                OrderChoice(order, onSort)
+            } else if (isAlphabetical) {
                 Text(
                     text = stringResource(R.string.verbs_order),
                     style = MaterialTheme.typography.bodyMedium,
@@ -434,6 +456,7 @@ private fun CountRow(
                 )
             }
         }
+        if (letters.isNotEmpty()) JumpButton(letters, onJump)
         if (layout != null) {
             val isList = layout == VerbLayout.LIST
             IconButton(
@@ -449,28 +472,12 @@ private fun CountRow(
     }
 }
 
-/** Two halves of a row, or one below the other when enlarged text would break a word. */
 @Composable
 private fun OrderChoice(selected: VerbOrder, onSelect: (VerbOrder) -> Unit) {
     val name = stringResource(R.string.verbs_order_name)
-    val labels = VerbOrder.entries.associateWith { orderLabel(it) }
-    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-        val style = MaterialTheme.typography.labelLarge
-        val isInOneRow = fitInOneRow(labels.values.toList(), style, maxWidth, ORDER_GAP, ORDER_PADDING)
-        FlowRow(
-            modifier = Modifier.fillMaxWidth().selectableGroup().semantics { contentDescription = name },
-            horizontalArrangement = Arrangement.spacedBy(ORDER_GAP),
-            verticalArrangement = Arrangement.spacedBy(ORDER_GAP),
-        ) {
-            for ((order, label) in labels) {
-                Choice(
-                    label = label,
-                    isSelected = order == selected,
-                    onSelect = { onSelect(order) },
-                    modifier = if (isInOneRow) Modifier.weight(1f) else Modifier.fillMaxWidth(),
-                    padding = ORDER_PADDING,
-                )
-            }
+    FlowRow(Modifier.selectableGroup().semantics { contentDescription = name }) {
+        for (order in VerbOrder.entries) {
+            Choice(orderLabel(order), order == selected, onSelect = { onSelect(order) })
         }
     }
 }
@@ -479,42 +486,40 @@ private fun OrderChoice(selected: VerbOrder, onSelect: (VerbOrder) -> Unit) {
 private fun orderLabel(order: VerbOrder) =
     stringResource(if (order == VerbOrder.ALPHABET) R.string.verbs_order_alphabet else R.string.verbs_order_frequency)
 
-/** One of a few choices of which exactly one holds. */
+/** One of a few choices of which exactly one holds. The pill is lower than the area that takes the touch. */
 @Composable
-private fun Choice(label: String, isSelected: Boolean, onSelect: () -> Unit, modifier: Modifier, padding: Dp) {
+private fun Choice(label: String, isSelected: Boolean, onSelect: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    Row(
-        modifier = modifier
-            .clip(MaterialTheme.shapes.small)
-            .background(if (isSelected) colors.primaryContainer else colors.surface)
+    Box(
+        modifier = Modifier
+            .clip(CircleShape)
             .selectable(isSelected, role = Role.RadioButton) { if (!isSelected) onSelect() }
-            .heightIn(min = 48.dp)
-            .padding(horizontal = padding, vertical = 8.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
+            .heightIn(min = 48.dp),
+        contentAlignment = Alignment.Center,
     ) {
         Text(
             text = label,
+            modifier = Modifier
+                .background(if (isSelected) colors.primaryContainer else Color.Transparent, CircleShape)
+                .padding(horizontal = 12.dp, vertical = 8.dp),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-            color = if (isSelected) colors.primary else colors.onSurface,
-            textAlign = TextAlign.Center,
+            color = if (isSelected) colors.primary else colors.onSurfaceVariant,
         )
     }
 }
 
-/** Which verbs the list shows. All four stand in one line on an ordinary phone. */
+/** Which verbs the list shows: always one row, which can be scrolled when the text is enlarged. */
 @Composable
 private fun FilterChoice(selected: VerbFilter, onSelect: (VerbFilter) -> Unit) {
     val name = stringResource(R.string.verbs_filter_name)
-    FlowRow(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 8.dp)
             .selectableGroup()
             .semantics { contentDescription = name },
-        horizontalArrangement = Arrangement.spacedBy(ORDER_GAP),
-        verticalArrangement = Arrangement.spacedBy(ORDER_GAP),
     ) {
         FilterChoices(selected, onSelect)
     }
@@ -529,7 +534,7 @@ private fun FilterChoices(selected: VerbFilter, onSelect: (VerbFilter) -> Unit) 
             VerbFilter.SWITCHED_OFF -> R.string.verbs_filter_off
             VerbFilter.FAVORITES -> R.string.favorites
         }
-        Choice(stringResource(label), filter == selected, onSelect = { onSelect(filter) }, Modifier, FILTER_PADDING)
+        Choice(stringResource(label), filter == selected, onSelect = { onSelect(filter) })
     }
 }
 
@@ -539,20 +544,18 @@ private fun ChoicesInALine(state: LibraryState, showsOrder: Boolean, actions: Li
     val filters = stringResource(R.string.verbs_filter_name)
     val orders = stringResource(R.string.verbs_order_name)
     Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(
             modifier = Modifier.selectableGroup().semantics { contentDescription = filters },
-            horizontalArrangement = Arrangement.spacedBy(ORDER_GAP),
         ) { FilterChoices(state.filter, actions::filterBy) }
         if (showsOrder) {
             Row(
                 modifier = Modifier.selectableGroup().semantics { contentDescription = orders },
-                horizontalArrangement = Arrangement.spacedBy(ORDER_GAP),
             ) {
                 for (order in VerbOrder.entries) {
-                    Choice(orderLabel(order), order == state.order, { actions.sortBy(order) }, Modifier, FILTER_PADDING)
+                    Choice(orderLabel(order), order == state.order, onSelect = { actions.sortBy(order) })
                 }
             }
         }
@@ -602,10 +605,6 @@ private fun SaveFailed(modifier: Modifier = Modifier) {
         modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )
 }
-
-private val ORDER_GAP = 8.dp
-private val ORDER_PADDING = 12.dp
-private val FILTER_PADDING = 8.dp
 
 /** Places are shown a hundred at a time. Null for verbs without a place. */
 private const val RANKS_IN_PART = 100

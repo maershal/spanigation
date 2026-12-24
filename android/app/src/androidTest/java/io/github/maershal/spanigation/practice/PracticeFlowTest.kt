@@ -124,6 +124,9 @@ import io.github.maershal.spanigation.ui.library.VerbViewModel
 import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
 import io.github.maershal.spanigation.ui.practice.PracticeScreen
 import io.github.maershal.spanigation.ui.practice.PracticeViewModel
+import io.github.maershal.spanigation.ui.settings.SettingsActions
+import io.github.maershal.spanigation.ui.settings.SettingsScreen
+import io.github.maershal.spanigation.ui.settings.SettingsViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import java.time.ZoneId
 import kotlin.time.Duration.Companion.milliseconds
@@ -1740,7 +1743,7 @@ class PracticeFlowTest {
     @Test
     fun undoingIsOfferedOnlyWhenThereIsAChange() {
         runBlocking { db.loadStarterDeck() }
-        showHome()
+        showSettings()
         waitFor("Importuj paczkę")
         compose.onNodeWithText("Cofnij zmianę treści").assertDoesNotExist()
         approveGaps()
@@ -1968,21 +1971,16 @@ class PracticeFlowTest {
     fun themeThatCannotBeStoredKeepsTheOldOneAndCanBeRetried() {
         val message = "Nie udało się zapisać motywu. Został poprzedni."
         runBlocking { db.loadStarterDeck() }
-        showHome()
-        tap("Motyw")
+        showSettings()
+        waitFor("Ciemny")
         settings.failWrites = true
         tap("Ciemny")
         waitFor(message)
         compose.onNodeWithText("Jak w systemie").assertIsSelected()
-        compose.onNodeWithText("Ćwicz").assertIsEnabled()
-
-        tap("Motyw")
-        waitFor(message)
         settings.failWrites = false
         tap("Ponów zapis motywu")
         waitUntilGone(message)
         assertEquals(ThemeChoice.DARK, settings.settings.value.theme)
-        tap("Motyw")
         compose.onNodeWithText("Ciemny").assertIsSelected()
     }
 
@@ -2432,14 +2430,14 @@ class PracticeFlowTest {
                 val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = false))
                 val progress = RoomProgressRepository(db.database, time, { time.zone }, timeSignals)
                 HomeViewModel(
-                    AppInfo("test", isTrialBuild = true), db.repository, deck, flowOf(emptyList()), sessions, settings, progress,
+                    db.repository, deck, flowOf(emptyList()), sessions, settings, progress,
                 )
             }
             val state by model.state.collectAsStateWithLifecycle()
             HomeScreen(
                 state,
                 HomeActions(
-                    onStart = model::start, onEndRound = model::endRound, onThemeChange = model::setTheme,
+                    onStart = model::start, onEndRound = model::endRound,
                     onShowSwitchedOff = { switchedOffOpened++ },
                 ),
             )
@@ -2480,6 +2478,15 @@ class PracticeFlowTest {
         compose.waitForIdle()
         compose.runOnUiThread { old.viewModelStore.clear() }
         if (waitForWrites) runBlocking { storage.coroutineContext.job.children.forEach { it.join() } }
+    }
+
+    private fun showSettings() {
+        val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = false))
+        val model = SettingsViewModel(AppInfo("test", isTrialBuild = true), db.repository, deck, flowOf(emptyList()), settings)
+        compose.setContent {
+            val state by model.state.collectAsStateWithLifecycle()
+            SettingsScreen(state, SettingsActions(onThemeChange = model::setTheme), onBack = {})
+        }
     }
 
     private fun openOptions() {

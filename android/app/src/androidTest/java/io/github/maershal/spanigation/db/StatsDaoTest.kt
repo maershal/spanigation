@@ -5,6 +5,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.AnswerSource
+import io.github.maershal.spanigation.domain.learning.Mastery
 import io.github.maershal.spanigation.domain.learning.ProgressPeriod
 import io.github.maershal.spanigation.domain.learning.ReviewQueue
 import io.github.maershal.spanigation.domain.learning.Score
@@ -158,6 +159,16 @@ class StatsDaoTest {
         db.repository.setInPractice(PracticeTarget.VERB, "ir", false)
         db.execute("UPDATE verbs SET active = 0 WHERE id = 'oir'")
         assertEquals(ReviewQueue(newForms = 2, formsToFix = 0, formsBySteps = List(7) { 0 }, sentencesToFix = 0), stats().queue)
+    }
+
+    @Test
+    fun masteryNamesOnlyAnsweredFormsOfTheVerb() {
+        for ((id, step) in listOf("ir.impf.1sg" to 0, "ir.pret.1sg" to 4, "ser.pret.1sg" to 5)) {
+            attempt("CORRECT", id)
+            state(id, step)
+        }
+        val mastery = runBlocking { progress.mastery("ir").first() }
+        assertEquals(mapOf("ir.impf.1sg" to Mastery.LEARNING, "ir.pret.1sg" to Mastery.SURE), mastery)
     }
 
     @Test

@@ -48,6 +48,7 @@ import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.practice.AboveKeyboard
 import io.github.maershal.spanigation.ui.practice.AnswerField
 import io.github.maershal.spanigation.ui.practice.BookContent
+import io.github.maershal.spanigation.ui.practice.CardPanel
 import io.github.maershal.spanigation.ui.practice.CardWithBadge
 import io.github.maershal.spanigation.ui.practice.FailureNotice
 import io.github.maershal.spanigation.ui.practice.FeedbackText
@@ -131,7 +132,6 @@ private fun Question(
     ) {
         Text(
             text = question.pl,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.focusRequester(questionFocus).focusable(),
         )
@@ -143,20 +143,24 @@ private fun Question(
         Text(verbAndPerson(question), textAlign = TextAlign.Center)
         when (stage) {
             QuizStage.InMind -> RevealPrompt()
-            is QuizStage.Typing -> AnswerField(
-                question = question.key,
-                field = stage.field,
-                problem = state.problem,
-                problemCount = state.problemCount,
-                pronoun = null,
-                isPronominal = question.isPronominal,
-                actions = actions,
-                modifier = Modifier.focusRequester(answerFocus),
-            )
+            is QuizStage.Typing -> CardPanel {
+                AnswerField(
+                    question = question.key,
+                    field = stage.field,
+                    problem = state.problem,
+                    problemCount = state.problemCount,
+                    pronoun = null,
+                    isPronominal = question.isPronominal,
+                    actions = actions,
+                    modifier = Modifier.focusRequester(answerFocus),
+                )
+            }
             is QuizStage.Answered -> {
                 OtherVariants(stage.answers)
-                stage.feedback?.let { FeedbackText(it, isTyped = true) }
-                Text(stringResource(R.string.note_why, stage.whyPl), Modifier.fillMaxWidth())
+                CardPanel {
+                    stage.feedback?.let { FeedbackText(it, isTyped = true) }
+                    Text(stringResource(R.string.note_why, stage.whyPl), Modifier.fillMaxWidth())
+                }
             }
         }
     }
@@ -249,8 +253,8 @@ private fun SentenceWithGap(before: String, after: String, modifier: Modifier = 
         append(spanish(after))
     }
     val gap = SpanStyle(
-        background = MaterialTheme.colorScheme.primaryContainer,
-        color = MaterialTheme.colorScheme.primary,
+        background = LocalPalette.current.heroDeep,
+        color = LocalPalette.current.accent,
         textDecoration = TextDecoration.Underline,
     )
     Text(
@@ -268,7 +272,7 @@ private fun SentenceWithGap(before: String, after: String, modifier: Modifier = 
 @Composable
 private fun WholeSentence(sentence: FilledSentence, modifier: Modifier = Modifier) {
     val answer = SpanStyle(
-        color = MaterialTheme.colorScheme.primary,
+        color = LocalPalette.current.accent,
         fontWeight = FontWeight.Bold,
         textDecoration = TextDecoration.Underline,
     )

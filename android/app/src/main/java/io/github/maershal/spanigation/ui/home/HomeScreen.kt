@@ -1,145 +1,179 @@
 package io.github.maershal.spanigation.ui.home
 
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import io.github.maershal.spanigation.R
-import io.github.maershal.spanigation.domain.AppInfo
+import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.HardForm
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
+import io.github.maershal.spanigation.domain.learning.Score
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.INFINITIVE_ENDINGS
-import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.pronounsIn
-import io.github.maershal.spanigation.domain.settings.ThemeChoice
-import io.github.maershal.spanigation.ui.FoldedCard
+import io.github.maershal.spanigation.ui.CardIconButton
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
-import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.polishPlural
+import io.github.maershal.spanigation.ui.polishWeekday
+import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.progress.DailyGoal
-import io.github.maershal.spanigation.ui.progress.GoalStrip
 import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.repeatMistakesText
+import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
+import io.github.maershal.spanigation.ui.theme.LocalPalette
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
+import java.time.LocalDate
+
+/** A longer list of tenses would push everything else off the screen. */
+private const val NAMED_TENSES = 4
 
 class HomeActions(
     val onStart: (correctionsOnly: Boolean) -> Unit = {},
     val onResume: () -> Unit = {},
     val onEndRound: (sessionId: String) -> Unit = {},
-    val onThemeChange: (ThemeChoice) -> Unit = {},
+    val onSettings: () -> Unit = {},
     val onImport: () -> Unit = {},
-    val onUndo: () -> Unit = {},
     val onChangeSet: () -> Unit = {},
+    val onQuizzes: () -> Unit = {},
+    val onOpenForm: (FormSlot) -> Unit = {},
     /** Opens the library at what is switched off in practice. */
     val onShowSwitchedOff: () -> Unit = {},
 )
 
-/** "Dzisiaj". Links to other sections are added together with those sections. */
+/** "Dzisiaj": the goal of the day with the main action, the set, and short ways to what is worth repeating. */
 @Composable
 fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modifier) {
     ScreenColumn(modifier) {
-        Text(
-            text = stringResource(R.string.home_title),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() },
-        )
-        state.goal?.let { GoalStrip(it) }
+        TitleRow(actions.onSettings)
         when (val practice = state.practice) {
-            PracticeInfo.Loading -> Unit
+            PracticeInfo.Loading -> if (state.goal != null) Hero(state) {}
             PracticeInfo.Failed -> Text(
                 text = stringResource(R.string.today_read_failed),
                 color = MaterialTheme.colorScheme.error,
             )
-            // While the deck is being prepared, the library card below says so.
+            // While the deck is being prepared, the notice below says so.
             is PracticeInfo.Ready -> if (state.deck != StarterDeckState.Preparing) {
-                PracticeCard(practice, state.command.failed, actions)
+                Hero(state) { Practice(practice, actions) }
+                if (state.command.failed) {
+                    Text(
+                        text = stringResource(R.string.today_save_failed),
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                }
+                SetCard(practice, actions.onChangeSet)
+                Shortcuts(practice.overview, actions)
+                state.recent?.hardest?.let { HardestForm(it, actions.onOpenForm) }
             }
-            PracticeInfo.Switching -> InfoCard(title = stringResource(R.string.today_set_title)) {
-                Text(stringResource(R.string.today_switching))
+            PracticeInfo.Switching -> {
+                Hero(state) {}
+                InfoCard(title = stringResource(R.string.today_set_title)) {
+                    Text(stringResource(R.string.today_switching))
+                }
             }
         }
-        LibraryCard(state.deck, state.areUpdatesOffered, state.summary, actions)
-        ThemeCard(state.theme, state.unsavedTheme, actions.onThemeChange)
-        BuildStatusCard(state.appInfo)
+        DeckNotice(state.deck)
+        if (state.areUpdatesOffered) UpdatesNotice(actions.onImport)
     }
 }
 
 @Composable
-private fun PracticeCard(practice: PracticeInfo.Ready, failed: Boolean, actions: HomeActions) {
-    InfoCard(title = stringResource(R.string.today_set_title)) {
-        val overview = practice.overview
-        // A set may hold nothing at all, and then its own tenses still have to be named.
-        val tenses = practice.set.categories.sorted().ifEmpty { overview.categories }
-        if (tenses.isNotEmpty()) Text(spanish(tenses.joinToString(", ") { it.nameEs }))
-        SecondaryText(personsOf(practice.set, tenses))
-        practice.set.maxRank?.let { rank ->
-            val label = if (practice.set.includeUnranked) R.string.set_rank_and_unranked else R.string.set_rank
-            SecondaryText(AnnotatedString(stringResource(label, rank)))
-        }
-        kindsOf(practice.set)?.let { SecondaryText(it) }
-        val open = overview.open
-        if (open != null) {
-            MainButton(
-                text = stringResource(R.string.today_resume, open.position + 1, open.questions.size),
-                onClick = actions.onResume,
-            )
-            SideButton(stringResource(R.string.today_end_round), onClick = { actions.onEndRound(open.id) })
-            SecondaryText(stringResource(R.string.today_end_round_hint))
-            if (open.filter.forms != practice.set) SecondaryText(stringResource(R.string.today_set_later))
-        } else {
-            NewRound(practice, actions)
-        }
-        SideButton(stringResource(R.string.set_change), actions.onChangeSet)
-        if (failed) {
+private fun TitleRow(onSettings: () -> Unit) {
+    // The app may be resumed on another day.
+    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val today = remember(lifecycle) { LocalDate.now() }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
             Text(
-                text = stringResource(R.string.today_save_failed),
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                text = stringResource(R.string.home_title),
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier.semantics { heading() },
             )
+            SecondaryText(AnnotatedString(polishWeekday(today)))
         }
+        CardIconButton(R.drawable.ic_settings, stringResource(R.string.settings_title), onSettings)
     }
 }
 
 @Composable
-private fun NewRound(practice: PracticeInfo.Ready, actions: HomeActions) {
+private fun Hero(state: HomeState, content: @Composable ColumnScope.() -> Unit) {
+    val palette = LocalPalette.current
+    Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, palette.hero, palette.onHero) {
+        Column(Modifier.padding(18.dp), Arrangement.spacedBy(12.dp)) {
+            state.goal?.let { GoalMosaic(it, state.recent?.streak) }
+            content()
+        }
+    }
+}
+
+/** The main action, or why there is none. */
+@Composable
+private fun ColumnScope.Practice(practice: PracticeInfo.Ready, actions: HomeActions) {
     val overview = practice.overview
+    val open = overview.open
     val size = overview.nextRoundSize
     val nextDueDay = overview.nextDueDay
     when {
-        size > 0 -> {
-            val cards = polishPlural(size, R.string.cards_one, R.string.cards_few, R.string.cards_many)
-            val count = stringResource(cards, size)
-            SecondaryText(
-                if (overview.nextRoundIsMixed) "$count · ${stringResource(R.string.today_mixed)}" else count,
+        open != null -> {
+            MainButton(
+                text = stringResource(R.string.today_resume, open.position + 1, open.questions.size),
+                onClick = actions.onResume,
+                modifier = Modifier.padding(top = 4.dp),
             )
-            SecondaryText(stringResource(R.string.today_breakdown, overview.toFix, overview.due, overview.newCount))
+            HeroLink(stringResource(R.string.today_end_round), onClick = { actions.onEndRound(open.id) })
+            HeroText(stringResource(R.string.today_end_round_hint))
+        }
+        size > 0 -> {
             MainButton(
                 text = if (size == overview.roundSize) {
                     stringResource(R.string.today_start)
@@ -147,21 +181,156 @@ private fun NewRound(practice: PracticeInfo.Ready, actions: HomeActions) {
                     stringResource(R.string.today_start_short, size)
                 },
                 onClick = { actions.onStart(false) },
+                modifier = Modifier.padding(top = 4.dp),
             )
+            val count = stringResource(polishPlural(size, R.string.cards_one, R.string.cards_few, R.string.cards_many), size)
+            HeroText(if (overview.nextRoundIsMixed) "$count · ${stringResource(R.string.today_mixed)}" else count)
+            HeroText(stringResource(R.string.today_breakdown, overview.toFix, overview.due, overview.newCount))
         }
         nextDueDay != null -> Text(stringResource(R.string.today_all_done, polishDay(nextDueDay)))
         practice.isAllSwitchedOff -> {
             Text(stringResource(R.string.today_all_switched_off))
-            SideButton(stringResource(R.string.today_show_switched_off), actions.onShowSwitchedOff)
+            HeroLink(stringResource(R.string.today_show_switched_off), actions.onShowSwitchedOff)
         }
         else -> Text(stringResource(if (practice.set != FormFilter()) R.string.set_empty else R.string.today_nothing))
     }
-    when {
-        overview.toFix > 0 -> SideButton(
-            text = repeatMistakesText(overview.toFix, overview.roundSize),
-            onClick = { actions.onStart(true) },
+}
+
+@Composable
+private fun HeroText(text: String) {
+    Text(text, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+}
+
+@Composable
+private fun HeroLink(text: String, onClick: () -> Unit) {
+    TextButton(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        colors = ButtonDefaults.textButtonColors(contentColor = LocalPalette.current.onHero),
+    ) { Text(text, textAlign = TextAlign.Center) }
+}
+
+@Composable
+private fun SetCard(practice: PracticeInfo.Ready, onChange: () -> Unit) {
+    val overview = practice.overview
+    Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.medium, MaterialTheme.colorScheme.surface) {
+        Column(Modifier.padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 16.dp)) {
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.today_set_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.semantics { heading() },
+                )
+                TextButton(onChange, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.set_change)) }
+            }
+            Column(Modifier.padding(end = 12.dp), Arrangement.spacedBy(4.dp)) {
+                // A set may hold nothing at all, and then its own tenses still have to be named.
+                val tenses = practice.set.categories.sorted().ifEmpty { overview.categories }
+                if (tenses.isNotEmpty()) Text(namesOf(tenses), style = MaterialTheme.typography.titleMedium)
+                SecondaryText(personsOf(practice.set, tenses))
+                practice.set.maxRank?.let { rank ->
+                    val label = if (practice.set.includeUnranked) R.string.set_rank_and_unranked else R.string.set_rank
+                    SecondaryText(AnnotatedString(stringResource(label, rank)))
+                }
+                kindsOf(practice.set)?.let { SecondaryText(it) }
+                val open = overview.open
+                if (open != null && open.filter.forms != practice.set) {
+                    val note = if (open.filter.forms.verbId == null) R.string.today_set_later else R.string.today_one_verb
+                    SecondaryText(AnnotatedString(stringResource(note)))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun namesOf(tenses: List<VerbCategory>): AnnotatedString {
+    // One tense is never hidden behind "1 more": its name takes no more room than that.
+    val named = if (tenses.size > NAMED_TENSES + 1) tenses.take(NAMED_TENSES) else tenses
+    return buildAnnotatedString {
+        append(spanish(named.joinToString(", ") { it.nameEs }))
+        if (named.size < tenses.size) append(stringResource(R.string.today_more_tenses, tenses.size - named.size))
+    }
+}
+
+/** Repeating mistakes waits for the end of an open round, as every other new round does. */
+@Composable
+private fun Shortcuts(overview: PracticeOverview, actions: HomeActions) {
+    val repeat = overview.toFix.takeIf { it > 0 && overview.open == null }
+    val content = @Composable { modifier: Modifier ->
+        if (repeat != null) {
+            Shortcut(
+                R.drawable.ic_repeat, LocalPalette.current.error, repeatMistakesText(repeat, overview.roundSize), modifier,
+            ) { actions.onStart(true) }
+        }
+        Shortcut(
+            R.drawable.ic_quiz, MaterialTheme.colorScheme.primary, stringResource(R.string.quiz_card_title), modifier, actions.onQuizzes,
         )
-        size > 0 || nextDueDay != null -> SecondaryText(stringResource(R.string.no_mistakes))
+    }
+    if (repeat == null || LocalDensity.current.fontScale > STACKING_SCALE) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { content(Modifier.fillMaxWidth()) }
+    } else {
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
+            content(Modifier.weight(1f).fillMaxHeight())
+        }
+    }
+}
+
+@Composable
+private fun Shortcut(@DrawableRes icon: Int, tint: Color, text: String, modifier: Modifier, onClick: () -> Unit) {
+    Surface(onClick, modifier.semantics { role = Role.Button }, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
+        Column(Modifier.padding(16.dp), Arrangement.spacedBy(8.dp)) {
+            Icon(painterResource(icon), contentDescription = null, tint = tint)
+            Text(text, style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading))
+        }
+    }
+}
+
+/** Only names the form: showing it would spoil the next card that asks for it. */
+@Composable
+private fun HardestForm(form: HardForm, onOpen: (FormSlot) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.small)
+            .clickable(role = Role.Button) { onOpen(form.slot) }
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 4.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            SecondaryText(AnnotatedString(stringResource(R.string.today_hardest)))
+            Text(spanish("${form.lemma} · ${slotLabel(form.slot)}"), style = MaterialTheme.typography.titleMedium)
+        }
+        Icon(
+            painter = painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun DeckNotice(deck: StarterDeckState) {
+    val (text, color) = when (deck) {
+        StarterDeckState.Preparing -> R.string.library_preparing to MaterialTheme.colorScheme.onSurface
+        StarterDeckState.AwaitingApproval -> R.string.library_awaiting_approval to MaterialTheme.colorScheme.onSurface
+        is StarterDeckState.Failed -> R.string.library_failed to MaterialTheme.colorScheme.error
+        is StarterDeckState.Ready -> return
+    }
+    InfoCard(title = stringResource(R.string.library_title)) { Text(stringResource(text), color = color) }
+}
+
+@Composable
+private fun UpdatesNotice(onImport: () -> Unit) {
+    InfoCard(title = stringResource(R.string.library_title)) {
+        Text(stringResource(R.string.library_updates_offered))
+        TextButton(onImport, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.library_import)) }
     }
 }
 
@@ -208,9 +377,6 @@ private fun kindsOf(set: FormFilter): AnnotatedString? {
 }
 
 @Composable
-private fun SecondaryText(text: String) = SecondaryText(AnnotatedString(text))
-
-@Composable
 private fun SecondaryText(text: AnnotatedString) {
     Text(
         text = text,
@@ -219,111 +385,16 @@ private fun SecondaryText(text: AnnotatedString) {
     )
 }
 
-@Composable
-private fun BuildStatusCard(appInfo: AppInfo) {
-    FoldedCard(
-        title = stringResource(
-            if (appInfo.isTrialBuild) R.string.home_trial_title else R.string.home_build_title,
-        ),
-    ) {
-        Text(stringResource(R.string.home_status_body))
-        SecondaryText(stringResource(R.string.home_version, appInfo.versionName))
-    }
-}
-
-@Composable
-private fun LibraryCard(
-    deck: StarterDeckState,
-    areUpdatesOffered: Boolean,
-    summary: LibrarySummary?,
-    actions: HomeActions,
-) {
-    InfoCard(title = stringResource(R.string.library_title)) {
-        when (deck) {
-            StarterDeckState.Preparing -> Text(stringResource(R.string.library_preparing))
-            StarterDeckState.AwaitingApproval -> Text(stringResource(R.string.library_awaiting_approval))
-            is StarterDeckState.Failed -> Text(
-                text = stringResource(R.string.library_failed),
-                color = MaterialTheme.colorScheme.error,
-            )
-            is StarterDeckState.Ready -> Unit
-        }
-        if (summary != null && summary.verbs > 0) {
-            if (summary.hasExamples) Text(stringResource(R.string.library_example_notice))
-            Text(
-                stringResource(
-                    R.string.library_counts,
-                    summary.verbs,
-                    summary.forms,
-                    summary.builds,
-                    summary.notes,
-                    summary.exercises,
-                ),
-            )
-            if (summary.examples > 0) Text(stringResource(R.string.library_examples, summary.examples))
-        }
-        if (areUpdatesOffered) Text(stringResource(R.string.library_updates_offered))
-        SideButton(stringResource(R.string.library_import), actions.onImport)
-        if (summary?.canUndo == true) SideButton(stringResource(R.string.library_undo), actions.onUndo)
-    }
-}
-
-@Composable
-private fun ThemeCard(selected: ThemeChoice, unsaved: ThemeChoice?, onThemeChange: (ThemeChoice) -> Unit) {
-    FoldedCard(
-        title = stringResource(R.string.theme_title),
-        // Stays visible when the card is folded again before the write has failed.
-        notice = unsaved?.let { choice ->
-            {
-                Text(
-                    text = stringResource(R.string.theme_save_failed),
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                )
-                SideButton(stringResource(R.string.theme_retry), onClick = { onThemeChange(choice) })
-            }
-        },
-    ) {
-        Column(Modifier.selectableGroup()) {
-            for (choice in ThemeChoice.entries) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .selectable(
-                            selected = choice == selected,
-                            role = Role.RadioButton,
-                            onClick = { onThemeChange(choice) },
-                        ),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    RadioButton(selected = choice == selected, onClick = null)
-                    Text(stringResource(choice.label))
-                }
-            }
-        }
-    }
-}
-
-private val ThemeChoice.label: Int
-    get() = when (this) {
-        ThemeChoice.SYSTEM -> R.string.theme_system
-        ThemeChoice.LIGHT -> R.string.theme_light
-        ThemeChoice.DARK -> R.string.theme_dark
-    }
-
 private val PreviewState = HomeState(
-    appInfo = AppInfo(versionName = "0.1.0", isTrialBuild = true),
     deck = StarterDeckState.Ready(loadedNow = true),
-    summary = LibrarySummary(verbs = 12, forms = 72, builds = 72, notes = 1, exercises = 0, hasExamples = true),
     practice = PracticeInfo.Ready(
         PracticeOverview(
-            open = null, toFix = 3, due = 5, newCount = 64, nextDueDay = null, categories = listOf(VerbCategory.PRETERITE),
-            nextRoundIsMixed = true,
+            open = null, toFix = 4, due = 6, newCount = 64, nextDueDay = null,
+            categories = listOf(VerbCategory.PRESENT, VerbCategory.PRETERITE), nextRoundIsMixed = true,
         ),
     ),
     goal = DailyGoal(answers = 12, goal = 20),
+    recent = Recent(3, HardForm(FormSlot("hacer", VerbCategory.PRETERITE, Person.THIRD_SINGULAR), "hacer", Score(1, 5))),
 )
 
 @Preview(locale = "pl")

@@ -105,6 +105,7 @@ fun VerbScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     guides: GuideLinks = GuideLinks(),
+    focus: VerbFocus = VerbFocus(),
 ) {
     val listState = rememberLazyListState()
     var isStarted by rememberSaveable { mutableStateOf(false) }
@@ -171,6 +172,17 @@ fun VerbScreen(
                             SwitchRow(R.string.tenses_show_advanced, state.place.showsAdvanced, actions::setAdvancedShown)
                         }
                     }
+                    // Below the tenses, so that a whole one with a person unfolded still fits on an ordinary screen.
+                    item(key = "focus") {
+                        if (content.practice.forms > 0) FocusStartRow(content.entry.verb.lemma, focus)
+                    }
+                    item(key = "mastery") {
+                        val mastery = focus.state.mastery
+                        val tenses = state.listed(coverage).map { it.tense }
+                        if (mastery != null && content.entry.forms.any { it.slot.category in tenses }) {
+                            Column(Modifier.padding(bottom = 8.dp)) { MasteryCard(content.entry, tenses, mastery) }
+                        }
+                    }
                     item(key = "examples") {
                         val tenses = content.exampleTenses
                         if (tenses.isNotEmpty()) ExamplesCard(state, tenses, actions, listen)
@@ -187,7 +199,6 @@ fun VerbScreen(
                             missing.isNotEmpty() -> MissingTenses(missing)
                         }
                     }
-                    // Below the tenses, so that one of them still fits on an ordinary screen with a person unfolded.
                     item(key = "practice") {
                         PracticeSwitch(content.practice, actions::setVerbInPractice, actions::switchEverythingOn)
                     }
@@ -208,7 +219,7 @@ private fun Top(
     onFocused: () -> Unit,
 ) {
     val focus = remember { FocusRequester() }
-    Box(Modifier.padding(top = 8.dp)) {
+    Box(Modifier.padding(top = 4.dp)) {
         VerbHeader(
             content.entry.verb, backLabel, onBack, listen, content.isFavorite, onFavorite,
             Modifier.focusRequester(focus).focusable(),
@@ -275,7 +286,7 @@ private fun tabsFitInRow(width: Dp): Boolean {
 private fun Tabs(selected: TenseTab, isStacked: Boolean, onSelect: (TenseTab) -> Unit) {
     val colors = MaterialTheme.colorScheme
     FlowRow(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).selectableGroup(),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(TAB_GAP),
         verticalArrangement = Arrangement.spacedBy(TAB_GAP),
     ) {
@@ -324,7 +335,7 @@ private fun TenseCard(
     }
     val noteButton = @Composable { NoteButton(tense, { actions.openNote(tense) }, takesFocus, onFocused) }
     Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (isEnlarged) {
                 FoldHeader(title, detail, isOpen, Modifier.fillMaxWidth()) { actions.setUnfolded(tense, !isOpen) }
                 noteButton()

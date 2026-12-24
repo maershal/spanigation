@@ -300,3 +300,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Znane ostrzeżenia
 - Lint proponuje nowszy Compose i Kotlin. Wersje są celowe, patrz [DECISIONS.md](DECISIONS.md) 5 i 6.
+
+## Po nowym wyglądzie (U01)
+- [x] Testy ekranowe na emulatorze (2026-12-24).
+- [ ] Właściciel ocenia na telefonie wygląd w obu motywach, płytki celu i mapę opanowania.
+- [ ] TalkBack: jedno zdanie o celu na „Dzisiaj”, stany pól na mapie opanowania.
+- [ ] Nowe zrzuty w `docs/Screenshots/` i nagranie; obecne pokazują poprzedni wygląd.

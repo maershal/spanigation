@@ -3,6 +3,8 @@ package io.github.maershal.spanigation.ui.practice
 import android.text.InputType
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.compose.BackHandler
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -20,12 +22,14 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -33,21 +37,24 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldLabelPosition
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
@@ -93,6 +100,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.BuildBlock
@@ -101,6 +109,7 @@ import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
+import io.github.maershal.spanigation.domain.library.ExplainedAnswer
 import io.github.maershal.spanigation.domain.library.FormChange
 import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
@@ -130,6 +139,21 @@ private const val NO_SUGGESTIONS = InputType.TYPE_CLASS_TEXT or
 /** Above this text scale, pairs of buttons are stacked instead of squeezed. */
 internal const val STACKING_SCALE = 1.3f
 
+/**
+ * The least height between the system bars on which the card has room for an explanation without scrolling, and the room
+ * itself: a rule of three lines.
+ */
+private val EXPLANATION_SCREEN = 788.dp
+private val EXPLANATION_HEIGHT = 128.dp
+
+/** The same for an example with the build of the form above it. */
+private val EXAMPLE_SCREEN = 824.dp
+private val EXAMPLE_HEIGHT = 164.dp
+
+/** On a narrower screen the methods take a second row, of this height with its gap. */
+private val ONE_ROW_WIDTH = 400.dp
+private val METHOD_ROW = 52.dp
+
 private val KEYBOARD_SETTLED = 100.milliseconds
 
 private val OPTION_GAP = 8.dp
@@ -145,6 +169,7 @@ fun PracticeScreen(
     onAllTenses: (verbId: String, tense: VerbCategory) -> Unit,
     modifier: Modifier = Modifier,
     guides: GuideLinks = GuideLinks(),
+    @StringRes backLabel: Int = R.string.practice_back,
 ) {
     val step = state.step
     // Consumed by the card that appears once the book is closed.
@@ -157,31 +182,49 @@ fun PracticeScreen(
     }
     // A new question and the book start at the top of the page.
     key((step as? PracticeStep.Card)?.key, (step as? PracticeStep.Book)?.key) {
-        // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
-        ScreenColumn(
-            modifier = modifier.shortcuts(shortcuts, state, actions),
-            spacing = 8.dp,
-            fillsHeight = (step as? PracticeStep.Card)?.stage?.isRoomy == true,
-        ) {
-            if (step !is PracticeStep.Book) {
-                ScreenHeader(stringResource(R.string.practice_title), R.string.practice_back, onBack) {
-                    IconButton({ showsOptions = true }, Modifier.size(48.dp)) {
-                        Icon(painterResource(R.drawable.ic_tune), stringResource(R.string.options_open))
+        val explanation = ((step as? PracticeStep.Card)?.stage as? CardStage.Revealed)?.explanation
+        BoxWithConstraints(modifier) {
+            val detailsHeight = detailsHeight(maxWidth, maxHeight)
+            // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
+            ScreenColumn(
+                modifier = Modifier.shortcuts(shortcuts, state, actions),
+                spacing = 8.dp,
+                fillsHeight = (step as? PracticeStep.Card)?.stage?.isRoomy == true,
+                below = explanation?.takeIf { detailsHeight == 0.dp }?.let { { AnswerExplanation(it) } },
+            ) {
+                if (step !is PracticeStep.Book) {
+                    ScreenHeader(stringResource(R.string.practice_title), backLabel, onBack) {
+                        IconButton({ showsOptions = true }, Modifier.size(48.dp)) {
+                            Icon(painterResource(R.drawable.ic_tune), stringResource(R.string.options_open))
+                        }
                     }
                 }
-            }
-            when (step) {
-                PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
-                is PracticeStep.Card -> Question(step, state, actions, returning, shortcuts, onOptions = { showsOptions = true })
-                is PracticeStep.Book -> BookContent(step, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
-                is PracticeStep.Finished -> {
-                    SummaryCard(step, actions)
-                    if (state.failed) FailureNotice(actions::retry)
+                when (step) {
+                    PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
+                    is PracticeStep.Card -> Question(step, state, actions, returning, shortcuts, detailsHeight, onOptions = { showsOptions = true })
+                    is PracticeStep.Book -> BookContent(step, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
+                    is PracticeStep.Finished -> {
+                        SummaryCard(step, actions)
+                        if (state.failed) FailureNotice(actions::retry)
+                    }
                 }
             }
         }
     }
     if (showsOptions) OptionsSheet(state, actions, onClose = { showsOptions = false })
+}
+
+/** The room that the card keeps for what stands below the solution, or none on a screen too small for it. */
+@Composable
+private fun detailsHeight(width: Dp, height: Dp): Dp {
+    val bars = WindowInsets.systemBars.asPaddingValues()
+    val free = height - bars.calculateTopPadding() - bars.calculateBottomPadding() - if (width < ONE_ROW_WIDTH) METHOD_ROW else 0.dp
+    return when {
+        LocalDensity.current.fontScale > STACKING_SCALE -> 0.dp
+        free >= EXAMPLE_SCREEN -> EXAMPLE_HEIGHT
+        free >= EXPLANATION_SCREEN -> EXPLANATION_HEIGHT
+        else -> 0.dp
+    }
 }
 
 /** Looks for the voice on every return, because it can be installed or removed at any time. Silent in the background. */
@@ -204,6 +247,7 @@ private fun ColumnScope.Question(
     actions: PracticeActions,
     returning: MutableState<Boolean>,
     shortcuts: Shortcuts,
+    detailsHeight: Dp,
     onOptions: () -> Unit,
 ) {
     val stage = card.stage
@@ -240,7 +284,7 @@ private fun ColumnScope.Question(
             modifier = Modifier
                 .focusRequester(questionFocus)
                 .focusable()
-                .padding(vertical = if (stage.isRoomy) 16.dp else 0.dp),
+                .padding(vertical = if (stage.isRoomy) 8.dp else 0.dp),
         )
     }
     val reveal = { actions.reveal(card.key) }
@@ -256,10 +300,10 @@ private fun ColumnScope.Question(
         when (stage) {
             CardStage.InMind, CardStage.AudioOnly -> {
                 AnswerLine { Gap() }
-                RevealPrompt()
+                AnswerDetails(detailsHeight) { RevealPrompt() }
             }
             is CardStage.Choosing -> AnswerLine { Gap() }
-            is CardStage.Typing -> {
+            is CardStage.Typing -> CardPanel {
                 val field = Modifier.focusRequester(answerFocus).onFocusChanged { shortcuts.isFieldFocused = it.isFocused }
                 AnswerField(
                     question = card.key,
@@ -274,17 +318,30 @@ private fun ColumnScope.Question(
             }
             is CardStage.Revealed -> {
                 AnswerLine { Solution(stage.answers, Modifier.focusRequester(answerFocus)) }
-                // Keeps the place of the prompt, so that the card does not change its height.
-                Box(contentAlignment = Alignment.Center) {
-                    RevealPrompt(Modifier.alpha(0f).clearAndSetSemantics {})
-                    OtherVariants(stage.answers)
+                AnswerDetails(detailsHeight) {
+                    if (detailsHeight > 0.dp) {
+                        OtherVariants(stage.answers)
+                    } else {
+                        // Keeps the place of the prompt, so that the card does not change its height.
+                        Box(contentAlignment = Alignment.Center) {
+                            RevealPrompt(Modifier.alpha(0f).clearAndSetSemantics {})
+                            OtherVariants(stage.answers)
+                        }
+                    }
+                    val explanation = stage.explanation.takeIf { detailsHeight > 0.dp }
+                    if (card.example != null) {
+                        // The rule itself is then left to the book.
+                        ExampleBlock(card, state.canListen, actions, explanation?.change.takeIf { detailsHeight >= EXAMPLE_HEIGHT })
+                    } else if (explanation != null) {
+                        AnswerExplanation(explanation)
+                    }
                 }
-                ExampleBlock(card, state.canListen, actions)
             }
             is CardStage.Checked -> {
                 Solution(stage.answers, Modifier.focusRequester(answerFocus))
                 OtherVariants(stage.answers)
-                FeedbackText(stage.feedback, isTyped = stage.choice == null)
+                CardPanel { FeedbackText(stage.feedback, isTyped = stage.choice == null) }
+                stage.explanation?.let { AnswerExplanation(it) }
                 ExampleBlock(card, state.canListen, actions)
             }
         }
@@ -438,7 +495,7 @@ private fun MethodSwitch(selected: AnswerMethod, hasAudio: Boolean, enabled: Boo
                 onSelect = { onSelect(method) },
                 enabled = enabled,
                 // Lets four of them stand in one row on an ordinary phone.
-                padding = 8.dp,
+                padding = 6.dp,
             )
         }
     }
@@ -571,12 +628,21 @@ internal fun VerbHeading(
                 QuietButton(R.string.practice_show_meaning, onShowMeaning)
             }
         }
-        Text(
-            text = spanish(verb.lemma),
-            style = MaterialTheme.typography.headlineLarge,
-            textAlign = TextAlign.Center,
-        )
+        Lemma(verb.lemma)
     }
+}
+
+/** Always one line: a long infinitive gets smaller, because a broken one would be hard to read. */
+@Composable
+private fun Lemma(lemma: String) {
+    val style = MaterialTheme.typography.headlineLarge
+    Text(
+        text = spanish(lemma),
+        autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+        style = style,
+        textAlign = TextAlign.Center,
+        maxLines = 1,
+    )
 }
 
 /** The question of an audio card. Neither the infinitive nor its meaning is on the screen until asked for. */
@@ -607,7 +673,7 @@ private fun AudioHeading(
         }
         if (showsMeaning) Text(verb.pl, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         if (showsInfinitive) {
-            Text(spanish(verb.lemma), style = MaterialTheme.typography.headlineLarge, textAlign = TextAlign.Center)
+            Lemma(verb.lemma)
         }
         FlowRow(horizontalArrangement = Arrangement.Center) {
             if (!showsInfinitive) QuietButton(R.string.practice_show_infinitive, { actions.showInfinitive(card.key) })
@@ -699,7 +765,7 @@ internal fun CardWithBadge(
     arrangement: Arrangement.Vertical,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val colors = MaterialTheme.colorScheme
+    val palette = LocalPalette.current
     val touches = remember { MutableInteractionSource() }
     Layout(
         // The reaction to a touch is drawn by the background, which has the shape of the card.
@@ -711,26 +777,29 @@ internal fun CardWithBadge(
         content = {
             Box(
                 Modifier
-                    .clip(MaterialTheme.shapes.medium)
-                    .background(colors.surface)
+                    .clip(MaterialTheme.shapes.large)
+                    .background(palette.hero)
                     .indication(touches, LocalIndication.current),
             )
             Text(
                 text = badge,
                 style = MaterialTheme.typography.labelLarge,
-                color = colors.onPrimaryContainer,
+                color = palette.hero,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .padding(horizontal = 20.dp)
-                    .background(colors.primaryContainer, MaterialTheme.shapes.small)
+                    .border(2.dp, palette.hero, MaterialTheme.shapes.small)
+                    .background(palette.onHero, MaterialTheme.shapes.small)
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             )
-            Column(
-                modifier = Modifier.padding(start = 20.dp, top = 8.dp, end = 20.dp, bottom = 16.dp).fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = arrangement,
-                content = content,
-            )
+            CompositionLocalProvider(LocalContentColor provides palette.onHero) {
+                Column(
+                    modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 16.dp).fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = arrangement,
+                    content = content,
+                )
+            }
         },
     ) { (background, label, body), constraints ->
         val width = constraints.maxWidth
@@ -748,6 +817,40 @@ internal fun CardWithBadge(
     }
 }
 
+/** A part of the card with ordinary colours, for fields and for results that need colours of their own. */
+@Composable
+internal fun CardPanel(content: @Composable ColumnScope.() -> Unit) {
+    Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.small, MaterialTheme.colorScheme.surface) {
+        Column(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            content = content,
+        )
+    }
+}
+
+/**
+ * What stands below the solution. It takes at least [height], already under the question, so that neither the question
+ * nor the rating buttons move when the solution appears.
+ */
+@Composable
+private fun AnswerDetails(height: Dp, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth().heightIn(min = height),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+        content = content,
+    )
+}
+
+/** How the solution is built, so that the book is needed only for more than that. */
+@Composable
+private fun AnswerExplanation(answer: ExplainedAnswer) = CardPanel {
+    answer.change?.let { Equation(it) }
+    answer.build?.let { Text(it.rulePl, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium) }
+}
+
 /** The gap and the solution take the same height, unless the solution needs more than one line. */
 @Composable
 private fun AnswerLine(content: @Composable () -> Unit) {
@@ -761,7 +864,6 @@ internal fun RevealPrompt(modifier: Modifier = Modifier) {
         text = stringResource(R.string.practice_reveal),
         modifier = modifier,
         style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
         textAlign = TextAlign.Center,
     )
 }
@@ -770,7 +872,7 @@ internal fun RevealPrompt(modifier: Modifier = Modifier) {
 @Composable
 private fun Gap() {
     Box(Modifier.height(48.dp).width(160.dp), contentAlignment = Alignment.BottomCenter) {
-        Box(Modifier.padding(bottom = 8.dp).fillMaxWidth().height(2.dp).background(MaterialTheme.colorScheme.onSurface))
+        Box(Modifier.padding(bottom = 8.dp).fillMaxWidth().height(2.dp).background(LocalContentColor.current))
     }
 }
 
@@ -779,7 +881,7 @@ private fun Solution(answers: List<String>, modifier: Modifier = Modifier) {
     Text(
         text = spanish(answers.first()),
         style = MaterialTheme.typography.headlineMedium,
-        color = MaterialTheme.colorScheme.primary,
+        color = LocalPalette.current.accent,
         textAlign = TextAlign.Center,
         textDecoration = TextDecoration.Underline,
         modifier = modifier.focusable(),
@@ -795,10 +897,10 @@ internal fun OtherVariants(answers: List<String>) {
 
 /** Stands at the end of the card, so that it moves neither the answer nor the verdict. */
 @Composable
-private fun ExampleBlock(card: PracticeStep.Card, canListen: Boolean, actions: PracticeActions) {
+private fun ExampleBlock(card: PracticeStep.Card, canListen: Boolean, actions: PracticeActions, change: FormChange? = null) {
     val example = card.example ?: return
-    Column {
-        HorizontalDivider(Modifier.padding(bottom = 8.dp), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+    CardPanel {
+        change?.let { Equation(it) }
         ExampleSentence(example, if (canListen) actions::listen else null, isBrief = true)
         if (card.examples.size > 1) QuietButton(R.string.example_next, { actions.nextExample(card.key) })
     }
@@ -810,8 +912,8 @@ internal fun SelfAssessment(modifier: Modifier = Modifier, enabled: Boolean = tr
     Column(modifier, Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.practice_judge), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
         SideBySide { itemModifier ->
-            RateButton("👎", stringResource(R.string.practice_again), palette.error, enabled, itemModifier) { onRate(false) }
-            RateButton("👍", stringResource(R.string.practice_knew), palette.success, enabled, itemModifier) { onRate(true) }
+            RateButton(R.drawable.ic_repeat, stringResource(R.string.practice_again), palette.error, enabled, itemModifier) { onRate(false) }
+            RateButton(R.drawable.ic_check, stringResource(R.string.practice_knew), palette.success, enabled, itemModifier) { onRate(true) }
         }
     }
 }
@@ -888,7 +990,7 @@ private fun Modifier.reserved() = clearAndSetSemantics {}.layout { measurable, c
 
 @Composable
 private fun RateButton(
-    icon: String,
+    @DrawableRes icon: Int,
     label: String,
     color: Color,
     enabled: Boolean,
@@ -902,7 +1004,7 @@ private fun RateButton(
         shape = MaterialTheme.shapes.small,
         border = BorderStroke(2.dp, color),
     ) {
-        Text(icon, Modifier.padding(end = 8.dp).clearAndSetSemantics {})
+        Icon(painterResource(icon), contentDescription = null, Modifier.padding(end = 8.dp).size(20.dp), tint = color)
         Text(label, color = color)
     }
 }

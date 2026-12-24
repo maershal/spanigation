@@ -205,6 +205,8 @@ data class FormFilter(
     val favoritesOnly: Boolean = false,
     /** Only matters while [categories] are empty: true means every tense, false every tense but [VerbCategory.isAdvanced]. */
     val withAdvanced: Boolean = false,
+    /** Only this verb. Rounds started from its screen use it; the set of the user never does. */
+    val verbId: String? = null,
 ) {
     /** Tenses to ask about. Empty when there is no restriction at all. */
     val askedCategories: Set<VerbCategory>

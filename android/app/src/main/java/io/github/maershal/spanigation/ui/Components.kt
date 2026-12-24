@@ -25,8 +25,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -40,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -60,6 +63,7 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.CategoryGroup
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.ui.theme.LocalPalette
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -75,12 +79,14 @@ fun spanish(text: String) = AnnotatedString(text, SpanStyle(localeList = Spanish
  * One scrolling column, centred on wide screens and kept clear of system bars and the keyboard.
  * [spacing] separates the elements and the content from the top and bottom edges.
  * With [fillsHeight] an element with a weight takes the height left on the screen, but never less than it needs.
+ * [below] follows without taking any of that height.
  */
 @Composable
 fun ScreenColumn(
     modifier: Modifier = Modifier,
     spacing: Dp = 16.dp,
     fillsHeight: Boolean = false,
+    below: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -92,16 +98,31 @@ fun ScreenColumn(
             // Passes on the height of the screen as the least height of the column.
             propagateMinConstraints = true,
         ) {
-            Column(
-                modifier = Modifier
-                    .wrapContentWidth()
-                    .widthIn(max = 560.dp)
-                    .fillMaxWidth()
-                    .then(if (fillsHeight) Modifier.height(IntrinsicSize.Min) else Modifier)
-                    .padding(horizontal = 16.dp, vertical = spacing),
-                verticalArrangement = Arrangement.spacedBy(spacing),
-                content = content,
-            )
+            val width = Modifier.wrapContentWidth().widthIn(max = 560.dp).fillMaxWidth()
+            val main = @Composable {
+                Column(
+                    modifier = width
+                        .then(if (fillsHeight) Modifier.height(IntrinsicSize.Min) else Modifier)
+                        .padding(horizontal = 16.dp, vertical = spacing),
+                    verticalArrangement = Arrangement.spacedBy(spacing),
+                    content = content,
+                )
+            }
+            Layout(
+                content = {
+                    main()
+                    if (below != null) Box(width.padding(start = 16.dp, end = 16.dp, bottom = spacing)) { below() }
+                },
+            ) { parts, constraints ->
+                val placed = parts.mapIndexed { i, part -> part.measure(if (i == 0) constraints else constraints.copy(minHeight = 0)) }
+                layout(placed.maxOf { it.width }, placed.sumOf { it.height }) {
+                    var y = 0
+                    for (part in placed) {
+                        part.place(0, y)
+                        y += part.height
+                    }
+                }
+            }
         }
     }
 }
@@ -221,13 +242,29 @@ fun FoldedCard(
     }
 }
 
+/** A button beside the title of a section. */
 @Composable
-fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun CardIconButton(@DrawableRes icon: Int, label: String, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    FilledIconButton(
+        onClick = onClick,
+        modifier = Modifier.size(48.dp),
+        shape = MaterialTheme.shapes.small,
+        colors = IconButtonDefaults.filledIconButtonColors(colors.surface, colors.onSurface),
+    ) { Icon(painterResource(icon), label) }
+}
+
+@Composable
+fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = MainButton(AnnotatedString(text), onClick, modifier)
+
+@Composable
+fun MainButton(text: AnnotatedString, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Button(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = 56.dp),
         shape = MaterialTheme.shapes.small,
-    ) { Text(text, textAlign = TextAlign.Center) }
+        colors = ButtonDefaults.buttonColors(LocalPalette.current.accent, LocalPalette.current.onAccent),
+    ) { Text(text, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center) }
 }
 
 /** A screen reader hears [name] instead of [text] if there is one. An [icon] only decorates the text. */
@@ -280,6 +317,11 @@ private val dayAndMonth = DateTimeFormatter.ofPattern("d MMMM", Locale.forLangua
 
 /** E.g. *21 grudnia*. */
 fun polishDay(day: LocalDate): String = dayAndMonth.format(day)
+
+private val weekday = DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.forLanguageTag("pl-PL"))
+
+/** E.g. *czwartek, 24 grudnia*. */
+fun polishWeekday(day: LocalDate): String = weekday.format(day)
 
 private val dayAndTime = DateTimeFormatter.ofPattern("d MMMM, HH:mm", Locale.forLanguageTag("pl-PL"))
 

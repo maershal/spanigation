@@ -17,10 +17,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
@@ -43,9 +41,11 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.ui.theme.LocalPalette
 
 /** Sections of the bar in display order. Add one only once its screen really works. */
 enum class Section(val route: String, @param:StringRes val label: Int, @param:DrawableRes val icon: Int) {
@@ -58,7 +58,7 @@ enum class Section(val route: String, @param:StringRes val label: Int, @param:Dr
 private val MAX_BAR_WIDTH = 560.dp
 private val COLUMN_WIDTH = 88.dp
 private val ITEM_PADDING = 4.dp
-private val TICK_SIZE = 16.dp
+private val ITEM_SIDE = 2.dp
 
 /**
  * The sections below the [screen], or on a phone held sideways to the left of it, where a bar would take too much of
@@ -92,14 +92,20 @@ private fun sectionInsets(sides: WindowInsetsSides) = WindowInsets.systemBars.un
 /** Unlike the bar of Material it grows with the text: into two rows once a label would not fit in one line. */
 @Composable
 fun SectionBar(selected: Section, sections: List<Section>, onSelect: (Section) -> Unit) {
-    Surface(color = MaterialTheme.colorScheme.surface) {
+    Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.Center) {
         BoxWithConstraints(
-            modifier = Modifier.fillMaxWidth().windowInsetsPadding(sectionInsets(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)),
+            modifier = Modifier
+                .windowInsetsPadding(sectionInsets(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+                .padding(8.dp)
+                .clip(MaterialTheme.shapes.large)
+                .background(MaterialTheme.colorScheme.surface)
+                .padding(2.dp),
             contentAlignment = Alignment.Center,
         ) {
             val labels = sections.map { stringResource(it.label) }
             val width = minOf(maxWidth, MAX_BAR_WIDTH)
-            val fitsInRow = fitInOneRow(labels, MaterialTheme.typography.labelMedium, width, gap = 0.dp, padding = ITEM_PADDING * 2)
+            val style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
+            val fitsInRow = fitInOneRow(labels, style, width, gap = 0.dp, padding = ITEM_SIDE * 2)
             Column(Modifier.widthIn(max = MAX_BAR_WIDTH).selectableGroup()) {
                 for (row in if (fitsInRow) listOf(sections) else sections.chunked(2)) {
                     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
@@ -133,30 +139,28 @@ fun SectionColumn(selected: Section, sections: List<Section>, onSelect: (Section
     }
 }
 
-/** A tick marks the selected section besides the colour. It has a place of its own, so the icon never moves. */
+/** The selected section is a filled shape with a bold label, so it stands out without its colour too. */
 @Composable
 private fun SectionItem(section: Section, isSelected: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
+    val palette = LocalPalette.current
+    val color = if (isSelected) palette.onHero else palette.secondaryText
     Column(
         modifier = modifier
             .heightIn(min = 64.dp)
-            .padding(ITEM_PADDING)
-            .clip(MaterialTheme.shapes.small)
-            .background(if (isSelected) colors.primaryContainer else colors.surface)
+            .padding(horizontal = ITEM_SIDE, vertical = ITEM_PADDING)
+            .clip(MaterialTheme.shapes.medium)
+            .background(if (isSelected) palette.hero else palette.card)
             .selectable(isSelected, role = Role.Tab, onClick = onClick)
-            .padding(ITEM_PADDING),
+            .padding(horizontal = ITEM_SIDE, vertical = ITEM_PADDING),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Box(contentAlignment = Alignment.CenterStart) {
-            if (isSelected) {
-                Icon(painterResource(R.drawable.ic_check), null, Modifier.offset(x = -(TICK_SIZE + 4.dp)).size(TICK_SIZE))
-            }
-            Icon(painterResource(section.icon), contentDescription = null)
-        }
+        Icon(painterResource(section.icon), contentDescription = null, tint = color)
         Text(
             text = stringResource(section.label),
             style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (isSelected) FontWeight.Bold else null,
+            color = color,
             textAlign = TextAlign.Center,
         )
     }

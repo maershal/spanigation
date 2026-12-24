@@ -10,6 +10,7 @@ import io.github.maershal.spanigation.domain.learning.RoundSummary
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.BookRow
+import io.github.maershal.spanigation.domain.library.ExplainedAnswer
 import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.library.ShownExample
@@ -216,11 +217,20 @@ sealed interface CardStage {
         override val method get() = AnswerMethod.TYPED
     }
 
-    /** Not graded yet. */
-    data class Revealed(val answers: List<String>, override val method: AnswerMethod = AnswerMethod.IN_MIND) : CardStage
+    /** Not graded yet. [explanation] is about the first of the [answers], null when nobody has written one. */
+    data class Revealed(
+        val answers: List<String>,
+        override val method: AnswerMethod = AnswerMethod.IN_MIND,
+        val explanation: ExplainedAnswer? = null,
+    ) : CardStage
 
     /** Graded already; the only way out is the next card. [choice] is null when the answer was typed. */
-    data class Checked(val answers: List<String>, val feedback: Feedback, val choice: Choice? = null) : CardStage {
+    data class Checked(
+        val answers: List<String>,
+        val feedback: Feedback,
+        val choice: Choice? = null,
+        val explanation: ExplainedAnswer? = null,
+    ) : CardStage {
         override val method get() = if (choice == null) AnswerMethod.TYPED else AnswerMethod.MULTIPLE_CHOICE
     }
 }

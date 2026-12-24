@@ -227,6 +227,7 @@ interface LibraryDao {
         anyEnding: Boolean,
         endings: List<String>,
         favoritesOnly: Boolean,
+        verbId: String?,
     ): List<CandidateRow>
 
     /** Counts what [formCandidates] would give, unless [ignoresExclusions] without everything switched off in practice. */
@@ -255,6 +256,7 @@ interface LibraryDao {
         anyEnding: Boolean,
         endings: List<String>,
         favoritesOnly: Boolean,
+        verbId: String?,
         ignoresExclusions: Boolean,
     ): PoolSize
 
@@ -284,6 +286,7 @@ interface LibraryDao {
         anyEnding: Boolean,
         endings: List<String>,
         favoritesOnly: Boolean,
+        verbId: String?,
         anyLevel: Boolean,
         levels: List<String>,
         anyTopic: Boolean,
@@ -347,7 +350,8 @@ private const val FORM_FILTER = """
             AND (:anyEnding OR substr(
                 CASE WHEN v.searchKey LIKE '%se' THEN substr(v.searchKey, 1, length(v.searchKey) - 2) ELSE v.searchKey END, -2
             ) IN (:endings))
-            AND (NOT :favoritesOnly OR v.id IN (SELECT verbId FROM favorites))"""
+            AND (NOT :favoritesOnly OR v.id IN (SELECT verbId FROM favorites))
+            AND (:verbId IS NULL OR v.id = :verbId)"""
 
 data class SummaryRow(
     val verbs: Int,
