@@ -6,19 +6,23 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
@@ -44,6 +48,7 @@ import io.github.maershal.spanigation.ui.quiz.QuizHomeScreen
 import io.github.maershal.spanigation.ui.quiz.QuizHomeViewModel
 import io.github.maershal.spanigation.ui.quiz.QuizPlayScreen
 import io.github.maershal.spanigation.ui.quiz.QuizPlayViewModel
+import io.github.maershal.spanigation.ui.theme.LightPalette
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import java.time.ZoneId
 import kotlinx.coroutines.CoroutineScope
@@ -56,6 +61,7 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -180,11 +186,34 @@ class QuizFlowTest {
         )
         waitFor("Czas ukryty")
         assertFalse(allTexts().any { "Pretérito" in it })
+        assertFalse("The sign would give the tense away", hasSign())
         type("iba")
         tap("Sprawdź")
         waitFor("Dobrze!")
         waitFor("Poprawne też: iba")
         waitFor("Indicativo · Pretérito indefinido")
+        assertTrue(hasSign())
+    }
+
+    @Test
+    fun shownTenseHasItsSign() {
+        startMixed()
+        waitFor("Indicativo · Pretérito indefinido")
+        assertTrue(hasSign())
+    }
+
+    /**
+     * The sign says nothing to a screen reader, so only its quieter blue in the corner tells of it. The gap has the same
+     * colour, but stands below the Polish sentence.
+     */
+    private fun hasSign(): Boolean {
+        compose.waitForIdle()
+        val sentence = compose.onNodeWithText("Wczoraj pojechałem do Toledo.").performScrollTo().fetchSemanticsNode().boundsInRoot
+        val pixels = compose.onRoot().captureToImage().toPixelMap()
+        val corner = with(compose.density) { 32.dp.roundToPx()..72.dp.roundToPx() }
+        val height = with(compose.density) { 32.dp.roundToPx() }
+        val top = sentence.top.toInt()
+        return (top..top + height).any { y -> corner.any { x -> pixels[x, y] == LightPalette.heroDeep } }
     }
 
     @Test
