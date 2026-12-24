@@ -138,4 +138,56 @@ class OnDeviceSpeechInputTest {
         engine.events.languages(castilian)
         assertEquals(SpeechSupport.READY, input.support.value)
     }
+
+    @Test
+    fun releaseKeepsWhatIsKnownAndPrepareChecksAgain() {
+        ready()
+        input.release()
+        assertEquals(SpeechSupport.READY, input.support.value)
+        input.warmUp()
+        assertEquals("Nothing to find out", 1, engines.size)
+
+        input.prepare()
+        assertEquals("No jump while the system is asked again", SpeechSupport.READY, input.support.value)
+        engines.last().events.languages(RecognitionLanguages(downloadable = listOf("es-ES")))
+        assertEquals("The language has been removed", SpeechSupport.LANGUAGE_MISSING, input.support.value)
+    }
+
+    @Test
+    fun warmUpLetsGoOfTheServiceAfterItsAnswer() {
+        input.warmUp()
+        input.warmUp()
+        val engine = engines.single()
+        assertEquals("No microphone", listOf("check"), engine.calls)
+        engine.events.languages(castilian)
+        assertEquals(SpeechSupport.READY, input.support.value)
+        assertEquals("destroy", engine.calls.last())
+        assertTrue("start" !in engine.calls)
+    }
+
+    @Test
+    fun screenTakesOverAWarmUpThatIsStillRunning() {
+        input.warmUp()
+        input.prepare()
+        val engine = engines.single()
+        engine.events.languages(castilian)
+        assertEquals(SpeechSupport.READY, input.support.value)
+        assertEquals("Checked once and still connected", listOf("check"), engine.calls)
+        input.listen { heard += it }
+        assertEquals("start", engines.single().calls.last())
+    }
+
+    @Test
+    fun warmUpWithoutAnAnswerStartsAgainAfterRelease() {
+        input.warmUp()
+        input.release()
+        assertEquals("destroy", engines.single().calls.last())
+        engines.single().events.languages(castilian)
+        assertEquals("Too late", SpeechSupport.CHECKING, input.support.value)
+        input.warmUp()
+        assertEquals(2, engines.size)
+        engines.last().events.ended(Heard.Failed)
+        assertEquals("The service cannot be reached", SpeechSupport.UNAVAILABLE, input.support.value)
+        assertEquals(2, engines.size)
+    }
 }
