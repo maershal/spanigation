@@ -4,7 +4,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
-- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 611 form, 14 625 objaśnień, 6 notek i 108 zdań. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
+- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 14 611 form, 14 625 objaśnień, 6 notek, 108 zdań z luką i 164 przykłady. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Na górze ma cel dnia ułożony z płytek, a pod nim zestaw, skróty i najtrudniejszą formę. Motyw, zawartość biblioteki, import, cofanie zmian i szczegóły wersji są w „Ustawieniach” pod kołem zębatym. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby lub pojedyncze zaimki, miejsca w rankingu, regularność, końcówkę bezokolicznika, czasowniki zwrotne i ulubione. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
@@ -25,7 +25,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, także w środku słowa, a przy trafieniu przez odmianę podaje znalezioną formę i otwiera hasło na jej czasie. Listę można zamienić na siatkę, a „Przejdź do…” prowadzi do litery. Stąd też otwiera się import.
 - Stuknięcie hasła otwiera jego tabele czasów w zakładkach „Oznajmujący”, „Łączący” i „Inne”. Można rozwinąć kilka czasów i osób naraz. Czasy bez danych są wymienione z nazwy, a „? O czasie” przy każdym czasie pokazuje tabelę końcówek i notkę, jeśli jest w bibliotece. Rzadsze czasy odsłania „Pokaż czasy zaawansowane”. Powrót z notki, obrót i ponowne uruchomienie wracają w to samo miejsce.
 - Pod czasami hasła jest karta „Przykłady (N)” ze zdaniami ze wszystkich czasów i filtrem czasu, gdy biblioteka jakieś ma. Zdanie ma wyróżnioną formę, osobę i czas, przekład, „Dlaczego?” i „Posłuchaj”.
-- Karta ćwiczenia pokazuje po odpowiedzi zdanie z formą, o którą pytała, gdy biblioteka ma do niej przykład. Na razie żadna paczka ich nie ma.
+- Karta ćwiczenia pokazuje po odpowiedzi zdanie z formą, o którą pytała, gdy biblioteka ma do niej przykład. Przykłady mają na razie czasowniki z miejsc 1–25, po jednym zdaniu na czas.
 - Strzałki, powrót, „Posłuchaj” i sekcje wyglądają tak samo na wszystkich ekranach. W telefonie trzymanym poziomo sekcje stoją w kolumnie z lewej strony.
 - Rozwinięta forma pokazuje znaczek typu zmiany, działanie od bezokolicznika do formy, regułę i do czterech podobnych form, np. przy *tengo*: *me pongo, vengo, salgo, valgo*. Tak samo w książce i w tabelach czasów.
 - Listę można ułożyć A–Z albo według częstości użycia, z numerem miejsca i nagłówkami co 100.
@@ -153,6 +153,16 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 | Testy na emulatorze, commit 52656d3: `PracticeFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, `StatsDaoTest` | 156 z 156, bez pominiętych |
 
 Niewykonane: telefon właściciela, prawdziwe rozpoznawanie mowy i jego skuteczność, okno zgody na mikrofon, TalkBack. Rozpoznawanie w testach to atrapa.
+
+## Pierwsze przykłady zdań (miejsca 1–25)
+
+2026-12-24 ([decyzja](DECISIONS.md) 258). `content/przyklady-1-25.json`: 164 zdania dla 29 haseł, po jednym na każdy z sześciu czasów, które czasownik ma. Kod aplikacji i schemat bez zmian.
+
+- Kontrola narzędzia: 163 z 164 zdań przyjęte od razu, jedno po zmianie przekładu. Reguła R14 odrzuciła poprawne „Dacie mi swój numer telefonu?”, bo nie ma w nim polskich liter ani słów z jej listy.
+- `spanish-checker` przeczytał wszystkie 164: bez błędów, 14 uwag. Wszystkie naniesiono, a druga kontrola zmienionych zdań jest bez błędów.
+- Testy w chmurze: 875 narzędzia, 346 lokalnych aplikacji, lint i kompilacja, także testów na emulator, bez błędów. Paczka jest w APK.
+
+Niewykonane: emulator, telefon właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## Narzędzia do przykładów zdań (E02)
 

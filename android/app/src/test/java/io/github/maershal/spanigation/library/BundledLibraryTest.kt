@@ -18,7 +18,7 @@ class BundledLibraryTest {
         for (release in APPROVED_LIBRARY) {
             assertEquals(release.packId, release.contentHash, contentHash(Packs.bundled(release.packId)))
         }
-        assertEquals(26, APPROVED_LIBRARY.map { it.packId }.distinct().size)
+        assertEquals(27, APPROVED_LIBRARY.map { it.packId }.distinct().size)
     }
 
     @Test
@@ -33,10 +33,10 @@ class BundledLibraryTest {
             assertEquals("Nothing twice", it.size, it.distinct().size)
         }.size
         assertEquals(
-            listOf(430, 14611, 14625, 6, 108, 424),
+            listOf(430, 14611, 14625, 6, 108, 424, 164),
             listOf(
                 total { it.verbs }, total { it.forms }, total { it.builds }, total { it.notes }, total { it.exercises },
-                total { it.notApplicable },
+                total { it.notApplicable }, total { it.examples },
             ),
         )
         val placedLater = additions.flatMap { it.ranks.keys }.toSet()
