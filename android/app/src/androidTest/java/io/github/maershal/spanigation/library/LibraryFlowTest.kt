@@ -9,6 +9,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
@@ -33,6 +34,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.then
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -77,7 +79,8 @@ class LibraryFlowTest {
     private var imports = 0
     private val opened = mutableListOf<String>()
 
-    private fun open(width: Int? = null, height: Int = 640, fontScale: Float = 1f, darkTheme: Boolean = false) {
+    /** With a [height] of its own the screen ignores the real keyboard, which that height already leaves out. */
+    private fun open(width: Int? = null, height: Int? = null, fontScale: Float = 1f, darkTheme: Boolean = false) {
         viewModel = LibraryViewModel(db.repository, settings, deck, saved)
         restoration.setContent {
             val content = @Composable {
@@ -91,10 +94,10 @@ class LibraryFlowTest {
             if (width == null) {
                 content()
             } else {
-                DeviceConfigurationOverride(
-                    DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, height.dp)) then
-                        DeviceConfigurationOverride.FontScale(fontScale),
-                ) { content() }
+                val size = DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, (height ?: 640).dp)) then
+                    DeviceConfigurationOverride.FontScale(fontScale)
+                val noInsets = DeviceConfigurationOverride.WindowInsets(WindowInsetsCompat.Builder().build())
+                DeviceConfigurationOverride(if (height == null) size else noInsets then size) { content() }
             }
         }
     }
@@ -480,7 +483,9 @@ class LibraryFlowTest {
     fun resultIsVisibleAboveTheKeyboard() {
         importRanked()
         open(width = 320, height = 300, fontScale = 2f)
-        waitFor("6 haseł")
+        // The title and the field fill the screen, so the number of verbs is still below it.
+        compose.waitUntil(TIMEOUT) { runCatching { scrollTo(hasText("6 haseł")) }.isSuccess }
+        scrollTo(hasText("Importuj paczkę"))
         type("zurc")
         waitFor("1 hasło")
         waitFor("zurcir")
@@ -488,7 +493,10 @@ class LibraryFlowTest {
         compose.onNodeWithText("Ulubione").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
         waitFor("W tej grupie nic nie pasuje do „zurc”.")
         compose.onNodeWithText("Częstość użycia").performScrollTo().performClick()
-        compose.waitUntil(TIMEOUT) { viewModel.state.value.order == VerbOrder.FREQUENCY }
+        compose.waitUntil(TIMEOUT) {
+            compose.waitForIdle()
+            viewModel.state.value.order == VerbOrder.FREQUENCY
+        }
         type("")
         compose.waitUntil(TIMEOUT) { runCatching { scrollTo(hasText("Wszystkie")) }.isSuccess }
         compose.onNodeWithText("Wszystkie").assertIsNotSelected()
