@@ -49,6 +49,12 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("czasowniki-1-400-condicional", "a7029a688e2022f4b71438fd052d3084f904ff80319cfff8fa18d0b6169aea14"),
     PackRelease("czasowniki-1-400-zakazy", "9a3cea2a1d78e6e1ec683429e2cb97117cd168e162b1700adf451f6aeaa34472"),
     PackRelease("czasowniki-1-400-subjuntivo-presente", "b7e444929ea36de7360da408e7cef1ddf219e7b8f6faf7dc933059eedb57fa97"),
+    // Example sentences: one for each of the first six tenses of a verb. The owner read the first pack and let the rest in without reading them.
+    PackRelease("przyklady-1-25", "bd840a42df5567a67061c2dd9e89b29a13ecc86e62b1fdb81ebd3ffa5448bde8"),
+    PackRelease("przyklady-26-100", "b1bbaf6a56b86825458c092b0bbb3c5016ea535cecf40875aaac3f2c2e275697"),
+    PackRelease("przyklady-101-200", "651a9b6d95b44fd84c8e11599478f022f062f9df9d1abd1aecb543051b4f35f0"),
+    PackRelease("przyklady-201-300", "745b230c0be53ae93e5efb050da9e46e7898d5e8a92a6f2432846bdb0a9134f0"),
+    PackRelease("przyklady-301-400", "668f264953366123c9f7d52e9784d6c0005b0df1747cfd0e81458dce41156e43"),
 )
 
 /** Approved packs that come with the app but are not in the library, e.g. because it is older than they are. */
