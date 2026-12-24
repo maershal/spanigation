@@ -134,7 +134,7 @@ Wersja próbna                    [> Szczegóły]
 
 „Wstecz" z karty wstrzymuje rundę bez oceny. Na ekranie Dzisiaj główny przycisk brzmi wtedy „Wznów · karta 4/10". Analogicznie „Wznów quiz" czeka w Quizach. Gdy nie ma błędów, zamiast nieaktywnego przycisku pojawia się „Brak błędów do powtórki". Jeśli na dziś wyczerpano materiał, pokaż najbliższy termin i „Zmień zestaw". Bez odliczania, serii dni i ekranów gratulacyjnych pomiędzy kartami.
 
-Najwyżej na ekranie stoi „Ćwicz" lub „Wznów", pod nim liczby Biblioteki. Szczegóły wersji są niżej, zwinięte; napis „Wersja próbna" pozostaje widoczny bez rozwijania. Do czasu ekranu Ustawień jest tam też zwinięty wybór motywu, a przycisku „Ustawienia" nie ma. Runda liczy najwyżej 10 kart. Cel dzienny i historia kart nie należą do tej wersji i wymagają osobnej decyzji.
+Najwyżej na ekranie stoi „Ćwicz" lub „Wznów", pod nim liczby Biblioteki. Szczegóły wersji są niżej, zwinięte; napis „Wersja próbna" pozostaje widoczny bez rozwijania. Do czasu ekranu Ustawień jest tam też zwinięty wybór motywu, a przycisku „Ustawienia" nie ma. Runda liczy najwyżej 10 kart. Historia kart nie należy do tej wersji i wymaga osobnej decyzji.
 
 ### Język wizualny
 

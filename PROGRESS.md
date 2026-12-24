@@ -165,7 +165,7 @@ Niewykonane:
 
 ## Postępy (P07)
 
-2026-12-24 ([decyzje](DECISIONS.md) 186–192). Baza zostaje w wersji 5, bez migracji. `docs/`, `content/` i biblioteki bez zmian. Nowe teksty nie zawierają hiszpańskiego, więc `spanish-checker` nie był potrzebny.
+2026-12-24 ([decyzje](DECISIONS.md) 186–192). Baza zostaje w wersji 5, bez migracji. W `docs/` zniknęło tylko, za zgodą właściciela, zdanie o celu dziennym poza tą wersją. `content/` i biblioteki bez zmian. Nowe teksty nie zawierają hiszpańskiego, więc `spanish-checker` nie był potrzebny.
 
 | Próba | Wynik |
 |---|---|
