@@ -179,9 +179,18 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Obejrzeć kartę „Paczki z aplikacji” na 320 dp z tekstem 200% i z TalkBackiem.
 
 ## Przed quizami (etap 09)
-- [ ] Pole luki ma użyć `fitsAnswer` i `keepWithinLimit` (decyzja 79), bez własnego limitu.
-- [ ] Zdanie nie mówi, którego zaimka dotyczy, np. *ellos* czy *ustedes*. Filtr samego *ustedes* pomija więc zdania w 3. osobie. Ustalić, jak to oznaczać.
-- [ ] Runda zamraża tylko odpowiedzi formy docelowej, czyli zakłada pytanie z podanym czasem. Przy ukrywaniu czasu dodać pozostałe dopuszczone formy.
+- [x] Pole luki używa `fitsAnswer` i `keepWithinLimit` (decyzja 79), bez własnego limitu (P04).
+- [ ] Zdanie nie mówi, którego zaimka dotyczy, np. *ellos* czy *ustedes*. Filtr samego *ustedes* pomija więc zdania w 3. osobie. Quiz mówi teraz, dlaczego nic nie pasuje (decyzja 171). Ustalić, jak to oznaczać.
+- [x] Przy ukrytym czasie runda zamraża także pozostałe dopuszczone formy zdania (decyzja 169).
+
+## Po quizach (P04)
+- [ ] Właściciel: wypróbować quiz na telefonie, także przerwanie w połowie, „Posłuchaj” i „Powtórz błędy”.
+- [ ] Zdecydować, czy quiz ma brać zdania z zestawu z „Dzisiaj” (decyzja 171), czy z całej biblioteki.
+- [x] Ekrany quizu i trzy sekcje paska obejrzane na emulatorze w obu motywach i z tekstem 200% (2026-12-24).
+- [ ] Przy tekście 200% i długim zdaniu klawiatura zasłania dół pola odpowiedzi. Przewijać tak, aby całe pole było nad nią.
+- [ ] Sprawdzić quiz z TalkBackiem i na ekranie 320 dp z tekstem 200%.
+- [ ] Zgodę na ukrywanie czasu i osoby można dać tylko po odpowiedzi wpisanej. W quizie w myślach ocena od razu otwiera następne zdanie.
+- [ ] Cofnięcie oceny po zmianie zgody może pominąć to zdanie bez oceny, gdy zmieniły się dopuszczone odpowiedzi.
 
 ## Przygotowanie treści (po R01)
 - [x] CF-1: silnik odmiany i zestaw 25 czasowników w `tools/content-factory/`.

@@ -9,6 +9,7 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.Answer
+import io.github.maershal.spanigation.domain.learning.Grade
 import io.github.maershal.spanigation.domain.learning.GradingResult
 import io.github.maershal.spanigation.domain.learning.ItemKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
@@ -20,6 +21,7 @@ import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.HintPermission
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.Clock
@@ -616,6 +618,56 @@ class SessionRepositoryTest {
         assertEquals("mixed-01.01", question.item.id)
         assertEquals(listOf("fui"), question.answers)
         db.execute("UPDATE exercises SET active = 0")
+        assertEquals(OccurrencePhase.SKIPPED, sessions.resume(ItemKind.EXERCISE)?.questions?.single()?.phase)
+    }
+
+    @Test
+    fun practiceAndQuizStayOpenSideBySide() = runBlocking {
+        db.import(MIXED_PACK)
+        val round = started(practice)
+        val sentence = started(quiz)
+        assertEquals(StartResult.AlreadyOpen(round), sessions.start(practice))
+        assertEquals(StartResult.AlreadyOpen(sentence), sessions.start(quiz))
+        reviews.grade(checkNotNull(sentence.current).key, Answer.Typed("fui"))
+        sessions.close(sentence.id)
+        db.reopen()
+        assertEquals("The quiz has changed nothing in practice", round, sessions.resume(ItemKind.FORM))
+        assertNull(sessions.resume(ItemKind.EXERCISE))
+    }
+
+    @Test
+    fun hiddenTenseLetsInTheOtherFormsBehindTheTarget() = runBlocking {
+        db.import(MIXED_PACK)
+        val hiding = quiz.copy(filter = SessionFilter(hideCategory = true))
+        suspend fun answers(request: SessionRequest): List<String> =
+            started(request).also { sessions.close(it.id) }.questions.single().answers
+        assertEquals("Nobody has allowed it", listOf("fui"), answers(hiding))
+
+        db.repository.setHintPermission("mixed-01.01", 1, HintPermission(canHideCategory = true))
+        assertEquals("The tense is shown", listOf("fui"), answers(quiz))
+        assertEquals(listOf("fui", "iba"), answers(hiding))
+
+        db.repository.setHintPermission("mixed-01.01", 1, HintPermission(canHidePerson = true))
+        assertEquals("The other form has another tense", listOf("fui"), answers(quiz.copy(filter = SessionFilter(hidePerson = true))))
+    }
+
+    @Test
+    fun openQuizKeepsTheAnswersOfAHiddenTense() = runBlocking {
+        db.import(MIXED_PACK)
+        db.repository.setHintPermission("mixed-01.01", 1, HintPermission(canHideCategory = true))
+        val open = started(quiz.copy(filter = SessionFilter(hideCategory = true)))
+        db.reopen()
+        assertEquals("Not skipped", open, sessions.resume(ItemKind.EXERCISE))
+        val result = reviews.grade(checkNotNull(open.current).key, Answer.Typed("iba"))
+        assertTrue("$result", (result as GradingResult.Recorded).attempt.grade == Grade.Hit)
+    }
+
+    @Test
+    fun withdrawnAlternativeSkipsAnOpenQuestion() = runBlocking {
+        db.import(MIXED_PACK)
+        db.repository.setHintPermission("mixed-01.01", 1, HintPermission(canHideCategory = true))
+        started(quiz.copy(filter = SessionFilter(hideCategory = true)))
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'ir.impf.1sg'")
         assertEquals(OccurrencePhase.SKIPPED, sessions.resume(ItemKind.EXERCISE)?.questions?.single()?.phase)
     }
 

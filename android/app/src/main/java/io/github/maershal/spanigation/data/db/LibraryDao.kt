@@ -7,12 +7,13 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Relation
 import androidx.room.Transaction
+import androidx.room.Upsert
 import io.github.maershal.spanigation.domain.library.PoolSize
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.VerbSearchEntry
 import kotlinx.coroutines.flow.Flow
 
-/** Read-only queries over active content, and the owner's exclusions from practice. */
+/** Read-only queries over active content, and the owner's decisions: exclusions from practice and hidden hints. */
 @Dao
 interface LibraryDao {
     @Query(
@@ -93,6 +94,34 @@ interface LibraryDao {
         """,
     )
     suspend fun examples(verbId: String): List<ExampleRow>
+
+    @Transaction
+    @Query("SELECT * FROM exercises WHERE active AND id = :id")
+    suspend fun exercise(id: String): ExerciseWithForms?
+
+    @Transaction
+    @Query("SELECT * FROM exercises WHERE id IN (:ids)")
+    suspend fun exercisesEvenWithdrawn(ids: Collection<String>): List<ExerciseWithForms>
+
+    /** Active sentences with an active target form, counted by level and topic. */
+    @Query(
+        """
+        SELECT e.level, e.topic, COUNT(*) AS sentences,
+            COALESCE(MAX(h.canHideCategory), 0) AS canHideCategory, COALESCE(MAX(h.canHidePerson), 0) AS canHidePerson
+        FROM exercises e JOIN exercise_forms ef ON ef.exerciseId = e.id AND ef.position = 0
+            JOIN forms f ON f.id = ef.formId JOIN verbs v ON v.id = f.verbId
+            LEFT JOIN hint_permissions h ON h.exerciseId = e.id AND h.exerciseRevision = e.revision
+        WHERE e.active AND f.active AND v.active
+        GROUP BY e.level, e.topic
+        """,
+    )
+    suspend fun exerciseGroups(): List<ExerciseGroupRow>
+
+    @Query("SELECT * FROM hint_permissions WHERE exerciseId = :exerciseId AND exerciseRevision = :revision")
+    suspend fun hintPermission(exerciseId: String, revision: Int): HintPermissionEntity?
+
+    @Upsert
+    suspend fun putHintPermission(row: HintPermissionEntity)
 
     @Transaction
     @Query("SELECT * FROM notes WHERE active AND category = :category")
@@ -257,6 +286,14 @@ data class ExampleRow(
     val answer: String,
     val pl: String,
     val whyPl: String,
+)
+
+data class ExerciseGroupRow(
+    val level: String,
+    val topic: String,
+    val sentences: Int,
+    val canHideCategory: Boolean,
+    val canHidePerson: Boolean,
 )
 
 data class ChangedFormRow(val verbId: String, val person: String, @Embedded val block: BuildBlockEntity)

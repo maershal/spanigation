@@ -80,6 +80,29 @@ interface LearningDao {
     )
     suspend fun activeAnswers(formId: String): List<String>
 
+    /** The other accepted forms of an exercise that can still be asked, in the order of the pack. */
+    @Query(
+        """
+        SELECT f.category, a.text FROM exercise_forms ef JOIN forms f ON f.id = ef.formId
+            JOIN verbs v ON v.id = f.verbId JOIN answers a ON a.formId = f.id
+        WHERE ef.exerciseId = :exerciseId AND ef.position > 0 AND f.active AND v.active
+        ORDER BY ef.position, a.position
+        """,
+    )
+    suspend fun activeAlternatives(exerciseId: String): List<AlternativeRow>
+
+    @Query("SELECT category FROM forms WHERE id = :formId")
+    suspend fun categoryOf(formId: String): String?
+
+    /** The decision about the present content of the exercise; one about an earlier revision does not count. */
+    @Query(
+        """
+        SELECT h.* FROM hint_permissions h JOIN exercises e ON e.id = h.exerciseId AND e.revision = h.exerciseRevision
+        WHERE e.id = :exerciseId
+        """,
+    )
+    suspend fun currentHintPermission(exerciseId: String): HintPermissionEntity?
+
     @Query("SELECT * FROM sessions WHERE id = :id")
     suspend fun session(id: String): SessionEntity?
 
@@ -230,6 +253,8 @@ data class PlanningStateRow(
     val lastSeq: Long,
     val pronoun: String?,
 )
+
+data class AlternativeRow(val category: String, val text: String)
 
 data class TargetSeqRow(val formId: String, val lastSeq: Long)
 

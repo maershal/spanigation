@@ -80,15 +80,16 @@ import io.github.maershal.spanigation.ui.theme.LocalPalette
 @Composable
 internal fun BookContent(
     book: PracticeStep.Book,
-    state: PracticeState,
-    actions: PracticeActions,
+    canListen: Boolean,
+    failed: Boolean,
+    actions: BookActions,
     onAllTenses: (verbId: String, tense: VerbCategory) -> Unit,
 ) {
     val close = { actions.closeBook(book.key) }
     val focus = remember { FocusRequester() }
     val tensesFocus = remember { FocusRequester() }
     var isLeftForTenses by rememberSaveable { mutableStateOf(false) }
-    val listen: ((String) -> Unit)? = if (state.canListen) actions::listen else null
+    val listen: ((String) -> Unit)? = if (canListen) actions::listen else null
 
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
@@ -99,7 +100,7 @@ internal fun BookContent(
         ListenButton(book.page.verb.lemma, book.page.verb.lemma, listen)
     }
     VerbHeading(book.page.verb, Modifier.focusRequester(focus).focusable())
-    if (state.failed) FailureNotice(actions::retry)
+    if (failed) FailureNotice(actions::retry)
     if (book.hasOtherTenses) {
         SideButton(
             text = stringResource(R.string.book_all_tenses),

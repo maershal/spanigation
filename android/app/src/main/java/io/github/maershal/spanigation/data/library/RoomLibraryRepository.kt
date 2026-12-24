@@ -1,6 +1,8 @@
 package io.github.maershal.spanigation.data.library
 
 import androidx.room.withTransaction
+import io.github.maershal.spanigation.data.db.ExerciseWithForms
+import io.github.maershal.spanigation.data.db.HintPermissionEntity
 import io.github.maershal.spanigation.data.db.PracticeExclusionEntity
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.db.VerbFormRow
@@ -21,11 +23,14 @@ import io.github.maershal.spanigation.domain.content.searchKey
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.ExerciseCandidate
+import io.github.maershal.spanigation.domain.library.ExerciseChoices
 import io.github.maershal.spanigation.domain.library.FormCandidate
 import io.github.maershal.spanigation.domain.library.FormChange
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.FormTitle
+import io.github.maershal.spanigation.domain.library.HintPermission
 import io.github.maershal.spanigation.domain.library.LibraryExcerpt
+import io.github.maershal.spanigation.domain.library.LibraryExercise
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.MatchedForm
@@ -42,11 +47,15 @@ import io.github.maershal.spanigation.domain.library.VerbMatch
 import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.VerbSearch
 import io.github.maershal.spanigation.domain.library.VerbSearchPage
+import java.time.Clock
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-class RoomLibraryRepository(private val database: SpanigationDatabase) : LibraryRepository {
+class RoomLibraryRepository(
+    private val database: SpanigationDatabase,
+    private val clock: Clock = Clock.systemUTC(),
+) : LibraryRepository {
     private val dao = database.libraryDao()
 
     override val summary: Flow<LibrarySummary> = dao.summary().map {
@@ -55,7 +64,7 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
 
     override val changes: Flow<Unit> = database.invalidationTracker.createFlow(
         "verbs", "forms", "answers", "not_applicable", "builds", "build_blocks", "notes", "note_examples",
-        "exercises", "exercise_forms", "practice_exclusions",
+        "exercises", "exercise_forms", "hint_permissions", "practice_exclusions",
     ).map { }
 
     override fun search(query: String, page: Page, order: VerbOrder): Flow<VerbSearchPage> =
@@ -103,6 +112,34 @@ class RoomLibraryRepository(private val database: SpanigationDatabase) : Library
             whyPl = it.whyPl,
         )
     }.sortedWith(compareBy({ it.slot.category }, { it.slot.person }, { it.exerciseId }))
+
+    override suspend fun exercise(id: String): LibraryExercise? = dao.exercise(id)?.toLibrary()
+
+    override suspend fun exercisesById(ids: Collection<String>): Map<String, LibraryExercise> = database.withTransaction {
+        ids.distinct().chunked(MAX_VARIABLES).flatMap { dao.exercisesEvenWithdrawn(it) }
+            .associate { it.exercise.id to it.toLibrary() }
+    }
+
+    private fun ExerciseWithForms.toLibrary() = LibraryExercise(toDomain(), exercise.meta.revision)
+
+    override suspend fun exerciseChoices(): ExerciseChoices {
+        val groups = dao.exerciseGroups()
+        return ExerciseChoices(
+            levels = groups.map { Level.valueOf(it.level) }.distinct().sorted(),
+            topics = groups.map { it.topic }.distinct().sorted(),
+            sentences = groups.sumOf { it.sentences },
+            canHideCategory = groups.any { it.canHideCategory },
+            canHidePerson = groups.any { it.canHidePerson },
+        )
+    }
+
+    override suspend fun hintPermission(exerciseId: String, revision: Int): HintPermission =
+        dao.hintPermission(exerciseId, revision)?.let { HintPermission(it.canHideCategory, it.canHidePerson) } ?: HintPermission()
+
+    override suspend fun setHintPermission(exerciseId: String, revision: Int, permission: HintPermission) =
+        dao.putHintPermission(
+            HintPermissionEntity(exerciseId, revision, permission.canHideCategory, permission.canHidePerson, clock.millis()),
+        )
 
     override suspend fun note(category: VerbCategory): CategoryNote? = dao.note(category.code)?.toDomain()
 

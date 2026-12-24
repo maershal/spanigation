@@ -1,0 +1,356 @@
+package io.github.maershal.spanigation.quiz
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.InterceptPlatformTextInput
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.MemorySettings
+import io.github.maershal.spanigation.data.learning.RoomReviewRepository
+import io.github.maershal.spanigation.data.learning.RoomSessionRepository
+import io.github.maershal.spanigation.db.MIXED_PACK
+import io.github.maershal.spanigation.db.MovableClock
+import io.github.maershal.spanigation.db.TestDatabase
+import io.github.maershal.spanigation.domain.learning.DraftKeeper
+import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.SessionQuestion
+import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.domain.library.HintPermission
+import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.ui.quiz.QuizHomeActions
+import io.github.maershal.spanigation.ui.quiz.QuizHomeScreen
+import io.github.maershal.spanigation.ui.quiz.QuizHomeViewModel
+import io.github.maershal.spanigation.ui.quiz.QuizPlayScreen
+import io.github.maershal.spanigation.ui.quiz.QuizPlayViewModel
+import io.github.maershal.spanigation.ui.theme.SpanigationTheme
+import java.time.ZoneId
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.job
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** The real screens, view models and repositories on a real database file. The topic "hotel" has two sentences. */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(AndroidJUnit4::class)
+class QuizFlowTest {
+    @get:Rule(order = 0)
+    val db = TestDatabase()
+
+    @get:Rule(order = 1)
+    val compose = createComposeRule()
+
+    private class Owner : ViewModelStoreOwner {
+        override val viewModelStore = ViewModelStore()
+    }
+
+    private class FakeSpeaker : Speaker {
+        override val isAvailable = MutableStateFlow(true)
+        override val isSearching = MutableStateFlow(false)
+        val heard = mutableListOf<String>()
+        override fun prepare() = Unit
+        override fun setRate(rate: Float) = Unit
+        override fun toggle(text: String) { heard += text }
+        override fun stop() = Unit
+    }
+
+    private val speaker = FakeSpeaker()
+    private val settings = MemorySettings()
+    private val storage = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var drafts = newDraftKeeper()
+    private var owner by mutableStateOf<Owner?>(null)
+    private var isPlaying by mutableStateOf(false)
+    private var imports = 0
+
+    private val time = MovableClock("2026-12-20T10:00", ZoneId.of("UTC"))
+    private val sessions get() = RoomSessionRepository(db.database, db.repository, time, { time.zone }) { 7 }
+    private val reviews get() = RoomReviewRepository(db.database, time) { time.zone }
+
+    private fun newDraftKeeper() = DraftKeeper({ question, draft -> sessions.saveDraft(question, draft) }, storage)
+
+    @Test
+    fun quizIsPlayedInterruptedResumedAndCorrected() {
+        import("madryt-demo.json")
+        show()
+        waitFor("Dostępne zdania: 10")
+        tap("hotel")
+        waitFor("Dostępne zdania: 2")
+        tap("Rozpocznij quiz · 2 zdania")
+        waitFor("Zdanie 1 z 2")
+
+        val first = question()
+        val (sentence, why) = HOTEL.getValue(first.item.id)
+        waitFor(sentence.replace("___", "luka"))
+        waitFor("Indicativo · Presente")
+        assertFalse("Neither the answer nor its explanation", allTexts().any { first.answers.single() in it })
+        compose.onNodeWithText("Posłuchaj").assertDoesNotExist()
+        type(first.answers.single())
+        tap("Sprawdź")
+        waitFor("Dobrze!")
+        waitFor("Dlaczego? $why")
+        val whole = sentence.replace("___", first.answers.single())
+        waitFor(whole)
+        compose.onNodeWithText("Posłuchaj: $whole").performScrollTo().performClick()
+        compose.waitUntil(TIMEOUT) { speaker.heard == listOf(whole) }
+
+        tap("Dalej")
+        waitFor("Zdanie 2 z 2")
+        val second = question().item.id
+        type("xx")
+        restart()
+        tap("Wznów quiz · zdanie 2 z 2")
+        compose.waitUntilExactlyOneExists(hasSetTextAction() and hasText("xx"), TIMEOUT)
+        tap("Sprawdź")
+        waitFor("Do powtórki")
+        waitFor("Twój wpis: xx")
+        tap("Podsumowanie")
+        waitFor("Samodzielnie poprawne: 1 z 2")
+        assertEquals(2, attempts())
+
+        tap("Powtórz błędy · 1 zdanie")
+        waitFor("Zdanie 1 z 1")
+        waitFor("Powtórka trudnych zdań")
+        assertEquals(second, question().item.id)
+    }
+
+    @Test
+    fun answerGivenInMindIsJudgedByTheUser() {
+        startMixed(prepare = { tap("W myślach") })
+        waitFor("Stuknij, aby pokazać odpowiedź")
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+        assertFalse(allTexts().any { "fui" in it })
+        tap("Stuknij, aby pokazać odpowiedź")
+        waitFor("Ayer fui a Toledo.")
+        waitFor("Dlaczego? Jednorazowa podróż.")
+        assertEquals("Revealing is not a grade", 0, attempts())
+        tap("Umiem")
+        waitFor("Samodzielnie poprawne: 1 z 1")
+        waitFor("Brak błędów do powtórki")
+    }
+
+    @Test
+    fun shownTenseRefusesTheOtherForm() {
+        startMixed()
+        waitFor("Indicativo · Pretérito indefinido")
+        type("iba")
+        tap("Sprawdź")
+        waitFor("Twój wpis: iba")
+        compose.onNodeWithText("Dobrze!").assertDoesNotExist()
+        assertEquals(1, attempts())
+    }
+
+    @Test
+    fun hiddenTenseAcceptsEveryFormOfTheSentence() {
+        startMixed(
+            before = { db.repository.setHintPermission("mixed-01.01", 1, HintPermission(canHideCategory = true)) },
+            prepare = {
+                compose.onNodeWithText("Ukryj osobę").assertDoesNotExist()
+                tap("Ukryj czas")
+            },
+        )
+        waitFor("Czas ukryty")
+        assertFalse(allTexts().any { "Pretérito" in it })
+        type("iba")
+        tap("Sprawdź")
+        waitFor("Dobrze!")
+        waitFor("Poprawne też: iba")
+        waitFor("Indicativo · Pretérito indefinido")
+    }
+
+    @Test
+    fun permissionGivenAfterAnsweringUnlocksTheSwitch() {
+        startMixed(prepare = { compose.onNodeWithText("Ukryj czas").assertDoesNotExist() })
+        type("fui")
+        tap("Sprawdź")
+        tap("Podpowiedzi w tym zdaniu")
+        tap("Można ukryć czas")
+        compose.waitUntil(TIMEOUT) { db.long("SELECT COUNT(*) FROM hint_permissions WHERE canHideCategory") == 1L }
+        isPlaying = false
+        waitFor("Ukryj czas")
+    }
+
+    @Test
+    fun bookOpenedBeforeAnsweringCountsAsHelp() {
+        startMixed()
+        tap("Książka")
+        tap("Wróć do karty")
+        waitFor("Zdanie 1 z 1")
+        type("fui")
+        tap("Sprawdź")
+        waitFor("Z pomocą · wróci do powtórki")
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE helped"))
+    }
+
+    @Test
+    fun fieldTakesNoMoreThanTheLimit() {
+        startMixed()
+        type("a".repeat(120))
+        type("b".repeat(121))
+        waitFor("Tekst bez zmian. Limit: 120 znaków.")
+        compose.onNodeWithText("ñ").performScrollTo().performClick()
+        compose.waitUntilExactlyOneExists(hasSetTextAction() and hasText("a".repeat(120)), TIMEOUT)
+        assertEquals(0, attempts())
+    }
+
+    @Test
+    fun emptyLibraryLeadsToTheImport() {
+        show()
+        waitFor("Brak zdań")
+        compose.onNodeWithText("Rozpocznij quiz", substring = true).assertDoesNotExist()
+        tap("Importuj paczkę")
+        assertEquals(1, imports)
+    }
+
+    @Test
+    fun setOfUstedesAloneExplainsWhyNothingIsLeft() {
+        import("madryt-demo.json")
+        settings.settings.update { it.copy(practiceSet = FormFilter(pronouns = setOf("ustedes"))) }
+        show()
+        compose.waitUntilExactlyOneExists(hasText("Zdania nie rozróżniają tych zaimków", substring = true), TIMEOUT)
+        waitFor("Zmień zestaw")
+        compose.onNodeWithText("Rozpocznij quiz", substring = true).assertDoesNotExist()
+    }
+
+    private fun import(sample: String) = runBlocking<Unit> { db.import(TestDatabase.sample(sample)) }
+
+    /** A quiz of one sentence, *Ayer ___ a Toledo.*, which has two forms. */
+    private fun startMixed(before: suspend () -> Unit = {}, prepare: () -> Unit = {}) {
+        runBlocking {
+            db.import(MIXED_PACK)
+            before()
+        }
+        show()
+        waitFor("Dostępne zdania: 1")
+        prepare()
+        tap("Rozpocznij quiz · 1 zdanie")
+        waitFor("Zdanie 1 z 1")
+    }
+
+    private fun show() {
+        owner = Owner()
+        compose.setContent {
+            val current = owner ?: return@setContent
+            CompositionLocalProvider(LocalViewModelStoreOwner provides current) {
+                // The keyboard of the device opens after a random delay and moves buttons away from taps.
+                InterceptPlatformTextInput(interceptor = { _, _ -> awaitCancellation() }) {
+                    SpanigationTheme(darkTheme = false) { if (isPlaying) Play() else Home() }
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun Home() {
+        val model = viewModel {
+            val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = false))
+            QuizHomeViewModel(db.repository, sessions, settings, deck, SavedStateHandle())
+        }
+        val state by model.state.collectAsStateWithLifecycle()
+        LaunchedEffect(state.opensQuiz) {
+            if (state.opensQuiz) {
+                model.quizOpened()
+                isPlaying = true
+            }
+        }
+        QuizHomeScreen(
+            state = state,
+            actions = QuizHomeActions(
+                onStart = model::start,
+                onResume = { isPlaying = true },
+                onEndRound = model::endRound,
+                onChoose = model::choose,
+                onImport = { imports++ },
+            ),
+        )
+    }
+
+    @Composable
+    private fun Play() {
+        val model = viewModel { QuizPlayViewModel(sessions, reviews, db.repository, settings, drafts, speaker) }
+        val state by model.state.collectAsStateWithLifecycle()
+        QuizPlayScreen(state, model, onBack = { isPlaying = false }, onAllTenses = { _, _ -> })
+    }
+
+    /** What is left after the process has been killed: only the database file. */
+    private fun restart() {
+        compose.waitForIdle()
+        val old = checkNotNull(owner)
+        owner = null
+        compose.waitForIdle()
+        compose.runOnUiThread { old.viewModelStore.clear() }
+        runBlocking { storage.coroutineContext.job.children.forEach { it.join() } }
+        db.reopen()
+        drafts = newDraftKeeper()
+        isPlaying = false
+        owner = Owner()
+    }
+
+    private fun question(): SessionQuestion = checkNotNull(runBlocking { sessions.resume(ItemKind.EXERCISE) }?.current)
+
+    private fun attempts(): Long = db.long("SELECT COUNT(*) FROM attempts")
+
+    private fun type(text: String) {
+        compose.waitUntilExactlyOneExists(hasSetTextAction(), TIMEOUT)
+        compose.onNode(hasSetTextAction()).performTextReplacement(text)
+        compose.waitForIdle()
+    }
+
+    private fun tap(text: String) {
+        waitFor(text)
+        // A person needs longer than a double tap to react to a new screen, and the app relies on it.
+        Thread.sleep(350)
+        compose.onNodeWithText(text).performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
+    private fun waitFor(text: String) = compose.waitUntilExactlyOneExists(hasText(text), TIMEOUT)
+
+    /** Every text that an accessibility service could read, from the unmerged tree. */
+    private fun allTexts(): List<String> {
+        fun collect(node: SemanticsNode): List<String> =
+            node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + node.children.flatMap { collect(it) }
+        return collect(compose.onNode(isRoot(), useUnmergedTree = true).fetchSemanticsNode())
+    }
+
+    private companion object {
+        const val TIMEOUT = 10_000L
+
+        /** From madryt-demo.json: the sentence and its explanation. */
+        val HOTEL = mapOf(
+            "madryt-demo-01.01" to ("¿Vosotros ___ la llave de la habitación?" to
+                "Pytasz grupę znajomych. Dla vosotros w czasie teraźniejszym użyj tenéis, z akcentem nad é."),
+            "madryt-demo-01.02" to ("¿Ustedes ___ una reserva a nombre de García?" to
+                "Ustedes oznacza tu grzecznościowe „państwo”, ale łączy się z trzecią osobą liczby mnogiej: tienen, nie tenéis."),
+        )
+    }
+}

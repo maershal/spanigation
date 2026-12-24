@@ -239,14 +239,36 @@ interface OptionActions {
     fun setRoundSize(size: Int)
 }
 
+/** What the book opened from a question can do. */
+interface BookActions {
+    fun setUnfolded(question: OccurrenceKey, formId: String, isUnfolded: Boolean)
+    fun closeBook(question: OccurrenceKey)
+    fun listen(text: String)
+    fun retry()
+}
+
+/** What the summary of a round can do. */
+interface SummaryActions {
+    /** Takes back the grade of [question] and returns to it. */
+    fun undo(question: OccurrenceKey)
+    fun startAnother(correctionsOnly: Boolean)
+    fun finish()
+}
+
+/** What can be done with the field for an answer. */
+interface TypingActions {
+    fun insert(char: Char)
+
+    /** The field has just refused a text over the limit. */
+    fun refuseTooLong()
+    fun check(question: OccurrenceKey)
+}
+
 /** Commands name the question they were meant for, so a late tap never reaches another one. */
-interface PracticeActions : OptionActions {
+interface PracticeActions : OptionActions, BookActions, SummaryActions, TypingActions {
     fun setMethod(method: AnswerMethod)
     fun reveal(question: OccurrenceKey)
     fun rate(question: OccurrenceKey, knewIt: Boolean)
-
-    /** Takes back the grade of [question] and returns to it. */
-    fun undo(question: OccurrenceKey)
 
     /** The next step of the hint. The second one counts as help. */
     fun hint(question: OccurrenceKey)
@@ -257,19 +279,8 @@ interface PracticeActions : OptionActions {
 
     /** Answers a multiple choice question with one of its options. */
     fun choose(question: OccurrenceKey, option: String)
-    fun insert(char: Char)
-
-    /** The field has just refused a text over the limit. */
-    fun refuseTooLong()
-    fun check(question: OccurrenceKey)
     fun dontKnow(question: OccurrenceKey)
     fun openBook(question: OccurrenceKey)
-    fun setUnfolded(question: OccurrenceKey, formId: String, isUnfolded: Boolean)
-    fun closeBook(question: OccurrenceKey)
-    fun listen(text: String)
     fun next(question: OccurrenceKey)
-    fun startAnother(correctionsOnly: Boolean)
-    fun finish()
-    fun retry()
     fun retryDraft(question: OccurrenceKey)
 }

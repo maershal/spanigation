@@ -1,24 +1,15 @@
 package io.github.maershal.spanigation.ui.practice
 
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.text.TextRange
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.content.VerbCategory
-import io.github.maershal.spanigation.domain.content.looksTheSame
 import io.github.maershal.spanigation.domain.learning.Answer
-import io.github.maershal.spanigation.domain.learning.AnswerCheck
-import io.github.maershal.spanigation.domain.learning.AnswerDifference
-import io.github.maershal.spanigation.domain.learning.AnswerGrader
 import io.github.maershal.spanigation.domain.learning.Attempt
 import io.github.maershal.spanigation.domain.learning.DistractorPicker
-import io.github.maershal.spanigation.domain.learning.Draft
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
-import io.github.maershal.spanigation.domain.learning.Grade
 import io.github.maershal.spanigation.domain.learning.GradingResult
 import io.github.maershal.spanigation.domain.learning.ItemKind
-import io.github.maershal.spanigation.domain.learning.Mistake
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.OccurrencePhase
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
@@ -88,7 +79,7 @@ class PracticeViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PracticeState())
 
     private var round: Session? = null
-    private var editor: Editor? = null
+    private val editor = AnswerEditor(drafts)
 
     private var busy = false
     private var failedCommand: suspend () -> Unit = {}
@@ -112,14 +103,6 @@ class PracticeViewModel(
     private var libraryVersion: Int? = null
 
     private class LoadedBook(val verbId: String, val page: BookPage, val hasOtherTenses: Boolean)
-
-    /** Kept while the same question is open, so switching to self-assessment and back loses nothing. */
-    private class Editor(val question: OccurrenceKey, draft: Draft) {
-        val field = TextFieldState(draft.text, TextRange(draft.cursor.coerceIn(0, draft.text.length)))
-
-        /** The newest version handed over to [drafts], which knows whether it has been stored. */
-        var edited = draft
-    }
 
     init {
         // Read before the first card, which must not show for a moment what the options hide.
@@ -234,15 +217,7 @@ class PracticeViewModel(
     }
 
     override fun insert(char: Char) {
-        val field = editor?.field ?: return
-        var fits = true
-        field.edit {
-            val start = selection.min
-            replace(start, selection.max, char.toString())
-            selection = TextRange(start + 1)
-            fits = keepWithinLimit()
-        }
-        if (!fits) refuseTooLong()
+        if (!editor.insert(char)) refuseTooLong()
     }
 
     override fun refuseTooLong() {
@@ -255,7 +230,7 @@ class PracticeViewModel(
         mutableState.update { it.copy(problem = problem, problemCount = it.problemCount + 1) }
 
     override fun check(question: OccurrenceKey) {
-        val field = editor?.takeIf { it.question == question }?.field ?: return
+        val field = editor.fieldOf(question) ?: return
         // Decided before the command, because a repeated one must not use up the chance by itself.
         val hadRetry = accentRetried == question
         command {
@@ -367,13 +342,7 @@ class PracticeViewModel(
 
     /** Hands over whatever has changed in the field since the last time. */
     private fun keepTyped() {
-        val editor = editor ?: return
-        val text = editor.field.text.toString()
-        val cursor = editor.field.selection.end
-        if (text == editor.edited.text && cursor == editor.edited.cursor) return
-        if (text != editor.edited.text) mutableState.update { it.copy(problem = null) }
-        editor.edited = Draft(text, cursor, editor.edited.version + 1)
-        drafts.edit(editor.question, editor.edited)
+        if (editor.keep()) mutableState.update { it.copy(problem = null) }
     }
 
     private suspend fun readStep(): PracticeStep {
@@ -383,8 +352,7 @@ class PracticeViewModel(
         val session = sessions.resume(ItemKind.FORM)
         round = session
         val typing = session?.current?.takeIf { it.phase == OccurrencePhase.QUESTION }?.key
-        if (editor?.question != typing) editor = null
-        drafts.forgetOthers(typing)
+        editor.forgetOthers(typing)
         if (session == null) return PracticeStep.Closed
         val attempts = sessions.attempts(session.id)
         val titles = library.formTitles(session.questions.map { it.item.id })
@@ -462,7 +430,7 @@ class PracticeViewModel(
         when (question.phase) {
             OccurrencePhase.QUESTION -> when (question.answerMethod) {
                 AnswerMethod.IN_MIND -> CardStage.InMind
-                AnswerMethod.TYPED -> CardStage.Typing(fieldFor(question))
+                AnswerMethod.TYPED -> CardStage.Typing(editor.fieldFor(question))
                 AnswerMethod.MULTIPLE_CHOICE -> if (options == null) CardStage.InMind else CardStage.Choosing(options)
                 // [PracticeStep.Card.withVoice] has the last word.
                 AnswerMethod.AUDIO_ONLY -> CardStage.AudioOnly
@@ -470,7 +438,7 @@ class PracticeViewModel(
             OccurrencePhase.REVEALED -> CardStage.Revealed(question.answers, question.answerMethod)
             OccurrencePhase.CHECKED -> CardStage.Checked(
                 answers = question.answers,
-                feedback = feedback(question, attempts.single { it.occurrence == question.key }, title),
+                feedback = library.feedback(question, attempts.single { it.occurrence == question.key }, title.slot),
                 choice = question.draft.text.takeIf { question.answerMethod == AnswerMethod.MULTIPLE_CHOICE }
                     ?.let { picked -> choice(options.orEmpty(), picked, question.answers) },
             )
@@ -482,53 +450,6 @@ class PracticeViewModel(
         val needed = listOf(answers.first(), picked).distinct()
         return Choice(if (options.containsAll(needed)) options else needed, picked)
     }
-
-    private fun fieldFor(question: SessionQuestion): TextFieldState {
-        val current = editor?.takeIf { it.question == question.key }
-            ?: Editor(question.key, unsavedDraft(question) ?: question.draft).also { editor = it }
-        return current.field
-    }
-
-    /** Left by an earlier screen that could not store it. */
-    private fun unsavedDraft(question: SessionQuestion): Draft? =
-        drafts.unsaved.value?.takeIf { it.question == question.key }?.draft
-
-    /** Built from what is stored, so it looks the same after a restart. The grade itself is never recomputed. */
-    private suspend fun feedback(question: SessionQuestion, attempt: Attempt, title: FormTitle): Feedback {
-        val typed = question.draft.text.trim()
-        val grade = attempt.grade as? Grade.Miss ?: return Feedback.Right(
-            helped = attempt.helped,
-            typedVariant = typed.takeIf { !looksTheSame(it, question.answers.first()) },
-            // The option may have changed since, but a hit that a strict comparison refuses can only come from it.
-            spelling = if (AnswerGrader.check(typed, question.answers, emptyList()) == ACCENT_ONLY) {
-                question.withProperAccent(typed)
-            } else {
-                null
-            },
-        )
-        val isTyped = question.answerMethod == AnswerMethod.TYPED
-        return when (grade.mistake) {
-            Mistake.DONT_KNOW -> Feedback.DontKnow
-            Mistake.ACCENT -> Feedback.Accent(
-                typed = typed,
-                expected = question.withProperAccent(typed),
-            )
-            Mistake.OTHER_FORM -> {
-                val others = library.verbEntry(title.verb.id)?.forms.orEmpty().filter { it.id != question.item.id }
-                val check = AnswerGrader.check(typed, question.answers, others) as? AnswerCheck.Graded
-                Feedback.OtherForm(typed, check?.matchedForms.orEmpty().map { it.slot })
-            }
-            Mistake.OTHER -> Feedback.Wrong(
-                typed = typed,
-                // Comparing letters explains a misspelled word, not a wrong choice.
-                difference = if (isTyped) question.answers.firstNotNullOfOrNull { AnswerDifference.between(typed, it) } else null,
-            )
-        }
-    }
-
-    /** The answer from which [typed] differs only by an accent. */
-    private fun SessionQuestion.withProperAccent(typed: String): String =
-        answers.find { AnswerGrader.check(typed, listOf(it), emptyList()) == ACCENT_ONLY } ?: answers.first()
 
     private suspend fun finished(
         session: Session,
@@ -577,7 +498,5 @@ class PracticeViewModel(
 
         /** The same limit Android uses to tell a double tap from two taps. */
         val DOUBLE_TAP = 300.milliseconds
-
-        val ACCENT_ONLY = AnswerCheck.Graded(Grade.Miss(Mistake.ACCENT))
     }
 }
