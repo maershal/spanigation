@@ -68,6 +68,10 @@ abstract class CopyPacksTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.NAME_ONLY)
     abstract val packs: ConfigurableFileCollection
 
+    /** The folder inside the assets. */
+    @get:Input
+    abstract val folder: Property<String>
+
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
 
@@ -78,7 +82,7 @@ abstract class CopyPacksTask : DefaultTask() {
     fun copy() {
         files.sync {
             from(packs)
-            into(outputDir.dir("packs"))
+            into(outputDir.dir(folder))
         }
     }
 }
@@ -86,6 +90,7 @@ abstract class CopyPacksTask : DefaultTask() {
 val repositoryDir: File = rootDir.parentFile
 // Only packs approved by the owner. APPROVED_LIBRARY names the same files and their exact texts.
 val copyBundledPacks = tasks.register<CopyPacksTask>("copyBundledPacks") {
+    folder = "packs"
     packs.from(
         fileTree(repositoryDir.resolve("content")) {
             include("talia-startowa-01.json", "miejsca-w-rankingu-1-35.json", "granada-01.json")
@@ -95,16 +100,23 @@ val copyBundledPacks = tasks.register<CopyPacksTask>("copyBundledPacks") {
     )
 }
 val copySamplePacks = tasks.register<CopyPacksTask>("copySamplePacks") {
+    folder = "packs"
     packs.from(
         repositoryDir.resolve("docs/madryt-demo.json"),
         repositoryDir.resolve("content/walencja-01.json"),
         fileTree(repositoryDir.resolve("content")) { include("czasowniki-*.json", "miejsca-w-rankingu-1-35.json", "granada-01.json", "zdania-*.json") },
     )
 }
+// All of them, because a guide that nobody has approved yet is shown as a draft. See APPROVED_GUIDES.
+val copyGrammarGuides = tasks.register<CopyPacksTask>("copyGrammarGuides") {
+    folder = "grammar"
+    packs.from(fileTree(repositoryDir.resolve("content/grammar")) { include("*.json") })
+}
 
 androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(copyBundledPacks, CopyPacksTask::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(copyGrammarGuides, CopyPacksTask::outputDir)
         // Madrid, Valencia and packs that wait for approval are for tests only and must not reach the app.
         variant.androidTest?.sources?.assets?.addGeneratedSourceDirectory(copySamplePacks, CopyPacksTask::outputDir)
     }

@@ -1,0 +1,111 @@
+package io.github.maershal.spanigation.domain.grammar
+
+import io.github.maershal.spanigation.domain.content.Level
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.ContentTrust
+
+/**
+ * One topic of grammar in Polish, e.g. *ser* and *estar*. It comes with the app and never changes on the phone.
+ * [relatedVerbs] are IDs, of which the library may lack some.
+ */
+data class GrammarGuide(
+    val id: String,
+    val titlePl: String,
+    val summaryPl: String,
+    val level: Level,
+    val relatedVerbs: List<String>,
+    val relatedCategories: List<VerbCategory>,
+    val sections: List<GrammarSection>,
+    val trust: ContentTrust,
+) {
+    init {
+        require(titlePl.isNotBlank() && summaryPl.isNotBlank()) { "$id has no title or summary" }
+        require(sections.isNotEmpty() && sections.map { it.id }.toSet().size == sections.size) { "$id has wrong sections" }
+        require(blocks.count { it is GrammarBlock.InlineQuizRef } <= 1) { "$id has more than one quiz" }
+    }
+
+    val blocks: List<GrammarBlock> get() = sections.flatMap { it.blocks }
+
+    val quiz: GrammarBlock.InlineQuizRef? get() = blocks.filterIsInstance<GrammarBlock.InlineQuizRef>().singleOrNull()
+
+    /** The only texts that may be read aloud. */
+    val audible: Set<String>
+        get() = blocks.filterIsInstance<GrammarBlock.ExampleList>().flatMapTo(mutableSetOf()) { list -> list.items.map { it.es } }
+}
+
+data class GrammarSection(val id: String, val titlePl: String, val blocks: List<GrammarBlock>) {
+    init {
+        require(titlePl.isNotBlank() && blocks.isNotEmpty()) { "Section $id is empty" }
+    }
+}
+
+/** A piece of a Polish text. Spanish pieces are marked, so that a screen reader changes its voice. */
+data class TextSpan(val text: String, val isSpanish: Boolean = false, val isBold: Boolean = false) {
+    init {
+        require(text.isNotEmpty()) { "An empty piece of text" }
+    }
+}
+
+sealed interface GrammarBlock {
+    data class Prose(val text: List<TextSpan>) : GrammarBlock {
+        init {
+            require(text.isNotEmpty()) { "An empty paragraph" }
+        }
+    }
+
+    /** Every row has a cell for each of the [headers]. */
+    data class ComparisonTable(val headers: List<List<TextSpan>>, val rows: List<List<List<TextSpan>>>) : GrammarBlock {
+        init {
+            require(headers.size >= 2 && rows.isNotEmpty()) { "A table with nothing to compare" }
+            require(rows.all { it.size == headers.size } && (rows + listOf(headers)).flatten().all { it.isNotEmpty() }) { "A table with a hole" }
+        }
+    }
+
+    data class Callout(val kind: CalloutKind, val titlePl: String, val body: List<TextSpan>) : GrammarBlock {
+        init {
+            require(titlePl.isNotBlank() && body.isNotEmpty()) { "An empty callout" }
+        }
+    }
+
+    data class ExampleList(val items: List<GrammarExample>) : GrammarBlock {
+        init {
+            require(items.isNotEmpty()) { "No examples" }
+        }
+    }
+
+    /**
+     * Sentences about the topic for a short quiz. The library has them only once their pack is imported.
+     * [verbChoice] are the infinitives shown together instead of the right one, when choosing the verb is the point.
+     */
+    data class InlineQuizRef(
+        val titlePl: String,
+        val topic: String,
+        val exerciseIds: List<String>,
+        val verbChoice: List<String> = emptyList(),
+    ) : GrammarBlock {
+        init {
+            require(titlePl.isNotBlank() && topic.isNotBlank() && exerciseIds.isNotEmpty()) { "An empty quiz" }
+        }
+    }
+
+    /** The way to another guide, after a sentence saying why. */
+    data class CrossLink(val guideId: String, val text: List<TextSpan>) : GrammarBlock
+}
+
+enum class CalloutKind { TRAP, TIP, CONTRAST }
+
+/** The phrase to notice in [es] stands at [highlightStart] until [highlightEnd], exclusive. */
+data class GrammarExample(val es: String, val highlightStart: Int, val highlightEnd: Int, val pl: String, val whyPl: String) {
+    init {
+        require(highlightStart in 0..<highlightEnd && highlightEnd <= es.length) { "Wrong highlight: $es" }
+        require(pl.isNotBlank() && whyPl.isNotBlank()) { "No meaning or reason: $es" }
+    }
+
+    val highlight: String get() = es.substring(highlightStart, highlightEnd)
+}
+
+/**
+ * Hashes of the exact texts of guides approved by the owner after a clean spanish-checker report, by guide ID. Any other
+ * text is shown as a draft. As with APPROVED_LIBRARY, never copy a hash here without the owner's consent to that text.
+ */
+val APPROVED_GUIDES: Map<String, String> = emptyMap()

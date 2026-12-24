@@ -44,6 +44,8 @@ import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.categoryLabel
+import io.github.maershal.spanigation.ui.grammar.GuideLinks
+import io.github.maershal.spanigation.ui.grammar.RelatedGuides
 import io.github.maershal.spanigation.ui.moodLabel
 import io.github.maershal.spanigation.ui.practice.Note
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
@@ -101,13 +103,15 @@ fun TenseGuideScreen(
     actions: TenseGuideActions,
     onOpenVerb: (verbId: String, tense: VerbCategory) -> Unit,
     onBack: () -> Unit,
+    @StringRes backLabel: Int = R.string.guides_back,
+    guides: GuideLinks = GuideLinks(),
 ) {
     val tense = state.tense
     val formation = tense.formation
     val listen: ((String) -> Unit)? = if (state.canListen) actions::listen else null
     val ready = state.content as? GuideContent.Ready
     ScreenColumn {
-        ScreenHeader(stringResource(R.string.book_note_title), R.string.guides_back, onBack)
+        ScreenHeader(stringResource(R.string.book_note_title), backLabel, onBack)
         InfoCard {
             Text(
                 text = spanish(categoryLabel(tense)),
@@ -149,6 +153,8 @@ fun TenseGuideScreen(
                 content.note?.let { Note(it, listen) }
             }
         }
+        val related = guides.links.of(tense)
+        if (related.isNotEmpty()) InfoCard { RelatedGuides(related, guides.onOpen) }
     }
 }
 

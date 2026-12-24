@@ -107,3 +107,6 @@
 - „O czasie” w książce i przy haśle zaczyna się od tabeli końcówek i jest dostępne przy każdym czasie.
 - „Zmień zestaw” pokazuje pod każdym czasem zdanie z wyróżnioną formą, a rzadsze czasy odsłania dopiero „Pokaż czasy zaawansowane”.
 - Po wybraniu osób można dołączyć formy nieosobowe: *gerundio* i *participio*.
+- „Gramatyka” w Bibliotece: pięć przewodników z tabelami, pułapkami i przykładami: *ser* i *estar*, *por* i *para*, *subjuntivo*, *indefinido* i *imperfecto*, rozkazy z zaimkami. Na razie z napisem „Szkic do sprawdzenia”.
+- „Powiązana gramatyka” przy czasowniku, w przewodniku po czasie, w notce i w książce. Przewodnik prowadzi z powrotem do czasowników i czasów. Otwarty z rundy wraca do tej samej karty i nie liczy się jako pomoc.
+- Krótki quiz na końcu przewodnika, gdy jego zdania są w bibliotece.

@@ -120,7 +120,7 @@ private val GRID_WIDTH = 840.dp
 
 /**
  * "Biblioteka": all verbs, from A to Z or by frequency, in a list or in columns. After a return from a verb the focus is
- * on it again. [onTenseGuides] opens the pages about the tenses themselves. [onOpenVerb] also gets the tense and the form that were found, when there is no doubt which ones.
+ * on it again. [onTenseGuides] opens the pages about the tenses themselves, [onGrammar] the guides to other topics. [onOpenVerb] also gets the tense and the form that were found, when there is no doubt which ones.
  */
 @Composable
 fun LibraryScreen(
@@ -128,6 +128,7 @@ fun LibraryScreen(
     actions: LibraryActions,
     onImport: () -> Unit,
     onTenseGuides: () -> Unit,
+    onGrammar: () -> Unit,
     onOpenVerb: (verbId: String, tense: VerbCategory?, formId: String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -189,7 +190,7 @@ fun LibraryScreen(
                 state = gridState,
                 contentPadding = PaddingValues(bottom = 16.dp),
             ) {
-                wide { TitleRow(onImport, onTenseGuides) }
+                wide { TitleRow(onImport, onTenseGuides, onGrammar) }
                 stickyHeader { SearchField(field) }
                 when (results) {
                     VerbResults.Loading -> wide { LoadingRow() }
@@ -318,7 +319,7 @@ private fun JumpRow(letters: List<LetterStart>, onJump: (index: Int) -> Unit) {
 }
 
 @Composable
-private fun TitleRow(onImport: () -> Unit, onTenseGuides: () -> Unit) {
+private fun TitleRow(onImport: () -> Unit, onTenseGuides: () -> Unit, onGrammar: () -> Unit) {
     FlowRow(
         modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -331,6 +332,9 @@ private fun TitleRow(onImport: () -> Unit, onTenseGuides: () -> Unit) {
         )
         TextButton(onClick = onTenseGuides, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(stringResource(R.string.guides_title))
+        }
+        TextButton(onClick = onGrammar, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.grammar_title))
         }
         TextButton(onClick = onImport, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(stringResource(R.string.library_import))
@@ -790,11 +794,11 @@ private val PreviewState = LibraryState(
 @Preview(locale = "pl")
 @Composable
 private fun LibraryScreenPreview() {
-    SpanigationTheme(darkTheme = false) { LibraryScreen(PreviewState, NoActions, onImport = {}, onTenseGuides = {}, onOpenVerb = { _, _, _ -> }) }
+    SpanigationTheme(darkTheme = false) { LibraryScreen(PreviewState, NoActions, onImport = {}, onTenseGuides = {}, onGrammar = {}, onOpenVerb = { _, _, _ -> }) }
 }
 
 @Preview(locale = "pl", widthDp = 320, fontScale = 2f)
 @Composable
 private fun LibraryScreenDarkLargeTextPreview() {
-    SpanigationTheme(darkTheme = true) { LibraryScreen(PreviewState, NoActions, onImport = {}, onTenseGuides = {}, onOpenVerb = { _, _, _ -> }) }
+    SpanigationTheme(darkTheme = true) { LibraryScreen(PreviewState, NoActions, onImport = {}, onTenseGuides = {}, onGrammar = {}, onOpenVerb = { _, _, _ -> }) }
 }

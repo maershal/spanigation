@@ -1,0 +1,738 @@
+{
+ "schemaVersion": 1,
+ "id": "por-vs-para",
+ "titlePl": "Por vs para",
+ "summaryPl": "Polskie „dla” i „na” nie wskazują jednego hiszpańskiego przyimka: czasem pasuje por, czasem para. O wyborze decyduje to, czy mówisz o powodzie, czy o celu.",
+ "level": "B1",
+ "relatedVerbs": [
+  "pasar",
+  "pagar",
+  "servir",
+  "salir"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "wybor",
+   "titlePl": "Powód albo cel",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Para",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " prowadzi do punktu, do którego coś zmierza: celu, odbiorcy, terminu, kierunku. "
+      },
+      {
+       "text": "Por",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " mówi, co za czymś stoi albo którędy coś przechodzi: przyczyna, trasa, wymiana, środek."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Znaczenie"
+       }
+      ],
+      [
+       {
+        "text": "Przyimek"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Przyczyna"
+        }
+       ],
+       [
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Cerraron la carretera ",
+         "es": true
+        },
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " la nieve.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Trasa"
+        }
+       ],
+       [
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Paseamos ",
+         "es": true
+        },
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " el río.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Wymiana, cena"
+        }
+       ],
+       [
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Pagué veinte euros ",
+         "es": true
+        },
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " la camiseta.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Pora dnia"
+        }
+       ],
+       [
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Estudio ",
+         "es": true
+        },
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " la mañana.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Środek kontaktu"
+        }
+       ],
+       [
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Te aviso ",
+         "es": true
+        },
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " teléfono.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Cel"
+        }
+       ],
+       [
+        {
+         "text": "para",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Ahorro ",
+         "es": true
+        },
+        {
+         "text": "para",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " comprar una bici.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Odbiorca"
+        }
+       ],
+       [
+        {
+         "text": "para",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Esta carta es ",
+         "es": true
+        },
+        {
+         "text": "para",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " ti.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Termin"
+        }
+       ],
+       [
+        {
+         "text": "para",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Lo necesito ",
+         "es": true
+        },
+        {
+         "text": "para",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " el viernes.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Kierunek"
+        }
+       ],
+       [
+        {
+         "text": "para",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Mañana salimos ",
+         "es": true
+        },
+        {
+         "text": "para",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " Bilbao.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pary",
+   "titlePl": "Jedno słowo zmienia sens",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Z "
+       },
+       {
+        "text": "por",
+        "es": true,
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Z "
+       },
+       {
+        "text": "para",
+        "es": true,
+        "bold": true
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Lo hago ",
+         "es": true
+        },
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " ti.",
+         "es": true
+        },
+        {
+         "text": " Robię to ze względu na ciebie albo zamiast ciebie."
+        }
+       ],
+       [
+        {
+         "text": "Lo hago ",
+         "es": true
+        },
+        {
+         "text": "para",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " ti.",
+         "es": true
+        },
+        {
+         "text": " Robię to dla ciebie, ty to dostaniesz."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Voy ",
+         "es": true
+        },
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " el parque.",
+         "es": true
+        },
+        {
+         "text": " Idę przez park."
+        }
+       ],
+       [
+        {
+         "text": "Voy ",
+         "es": true
+        },
+        {
+         "text": "para",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " el parque.",
+         "es": true
+        },
+        {
+         "text": " Idę w stronę parku."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Hoy trabajo ",
+         "es": true
+        },
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " mi hermano.",
+         "es": true
+        },
+        {
+         "text": " Dziś zastępuję brata w pracy."
+        }
+       ],
+       [
+        {
+         "text": "Trabajo ",
+         "es": true
+        },
+        {
+         "text": "para",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " mi hermano.",
+         "es": true
+        },
+        {
+         "text": " Pracuję u brata."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Por",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " qué lo compraste?",
+         "es": true
+        },
+        {
+         "text": " Z jakiego powodu?"
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Para",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " qué lo compraste?",
+         "es": true
+        },
+        {
+         "text": " W jakim celu?"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "przyklady",
+   "titlePl": "W zdaniach",
+   "blocks": [
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Gracias por ayudarme con la mudanza.",
+       "highlightStart": 8,
+       "highlightEnd": 20,
+       "pl": "Dziękuję, że pomogłeś/pomogłaś mi w przeprowadzce.",
+       "whyPl": "Pomoc jest powodem podziękowania, więc por. Po przyimku stoi bezokolicznik."
+      },
+      {
+       "es": "Este regalo es para mi madre.",
+       "highlightStart": 15,
+       "highlightEnd": 28,
+       "pl": "Ten prezent jest dla mojej mamy.",
+       "whyPl": "Mama jest odbiorcą, więc para."
+      },
+      {
+       "es": "Te cambio mi bocadillo por el tuyo.",
+       "highlightStart": 23,
+       "highlightEnd": 34,
+       "pl": "Zamienię moją kanapkę na twoją.",
+       "whyPl": "Wymiana jednej rzeczy na drugą, więc por."
+      },
+      {
+       "es": "El informe tiene que estar listo para el lunes.",
+       "highlightStart": 33,
+       "highlightEnd": 46,
+       "pl": "Raport musi być gotowy na poniedziałek.",
+       "whyPl": "Poniedziałek jest terminem, więc para."
+      },
+      {
+       "es": "Para ser tan joven, conduce muy bien.",
+       "highlightStart": 0,
+       "highlightEnd": 8,
+       "pl": "Jak na tak młody wiek prowadzi bardzo dobrze.",
+       "whyPl": "Porównujesz kogoś z tym, czego się zwykle oczekuje. Tu też stoi para."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "titlePl": "Na co uważać",
+   "blocks": [
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "„Dla” to nie zawsze para",
+     "body": [
+      {
+       "text": "„Dla pieniędzy” i „z miłości” podają powód: "
+      },
+      {
+       "text": "por",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " dinero",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "por",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " amor",
+       "es": true
+      },
+      {
+       "text": ". „Dla Ani” podaje odbiorcę: "
+      },
+      {
+       "text": "para",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " Ana",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "„Przez dwa lata” bez por",
+     "body": [
+      {
+       "text": "O czasie trwania powiesz najprościej "
+      },
+      {
+       "text": "Vivimos allí ",
+       "es": true
+      },
+      {
+       "text": "dos años",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " albo "
+      },
+      {
+       "text": "durante",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " dos años",
+       "es": true
+      },
+      {
+       "text": ". Polskie „przez” nie wymaga tu "
+      },
+      {
+       "text": "por",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Gotowe połączenia",
+     "body": [
+      {
+       "text": "Tych zwrotów ucz się w całości: "
+      },
+      {
+       "text": "por favor",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "por fin",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "por supuesto",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "por ejemplo",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "para siempre",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sprawdz",
+   "titlePl": "Sprawdź się",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Luka w quizie jest w miejscu czasownika, a "
+      },
+      {
+       "text": "por",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "para",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " widzisz w całym zdaniu. Po odpowiedzi przeczytasz, skąd wziął się przyimek."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "titlePl": "Zdania z por i para",
+     "topic": "Por vs para",
+     "exerciseIds": [
+      "grammar-quiz-01.06",
+      "grammar-quiz-01.07",
+      "grammar-quiz-01.08",
+      "grammar-quiz-01.09",
+      "grammar-quiz-01.10"
+     ]
+    }
+   ]
+  }
+ ]
+}

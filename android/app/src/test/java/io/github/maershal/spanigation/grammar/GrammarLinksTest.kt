@@ -1,0 +1,35 @@
+package io.github.maershal.spanigation.grammar
+
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.grammar.GrammarLinks
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class GrammarLinksTest {
+    private val links = GrammarLinks(Guides.all)
+
+    @Test
+    fun everyLinkOfAGuideLeadsBackToIt() {
+        for (guide in Guides.all) {
+            for (verb in guide.relatedVerbs) assertTrue("$verb → ${guide.id}", links.of(verb).any { it.id == guide.id })
+            for (tense in guide.relatedCategories) assertTrue("$tense → ${guide.id}", links.of(tense).any { it.id == guide.id })
+        }
+    }
+
+    @Test
+    fun verbsAndTensesKnowTheirGuides() {
+        assertEquals(listOf("ser-vs-estar"), links.of("ser").map { it.id })
+        assertEquals(listOf("Ser vs estar"), links.of("estar").map { it.titlePl })
+        assertEquals(listOf("subjuntivo"), links.of(VerbCategory.SUBJUNCTIVE_PRESENT).map { it.id })
+        assertEquals(listOf("imperativo-zaimki"), links.of(VerbCategory.PROHIBITION).map { it.id })
+        assertTrue(links.of("comer").isEmpty() && links.of(VerbCategory.GOING_TO).isEmpty())
+    }
+
+    @Test
+    fun guidesOfTheVerbComeFirstAndOnlyOnce() {
+        assertEquals(listOf("ser-vs-estar", "indefinido-vs-imperfecto"), links.of("ser", VerbCategory.IMPERFECT).map { it.id })
+        assertEquals(listOf("indefinido-vs-imperfecto", "ser-vs-estar"), links.of("saber", VerbCategory.IMPERFECT).map { it.id })
+        assertEquals(listOf("ser-vs-estar"), links.of("ser", VerbCategory.PRESENT).map { it.id })
+    }
+}

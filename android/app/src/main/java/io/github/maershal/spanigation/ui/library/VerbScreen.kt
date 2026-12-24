@@ -76,6 +76,8 @@ import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.categoryLabel
 import io.github.maershal.spanigation.ui.fitInOneRow
+import io.github.maershal.spanigation.ui.grammar.GuideLinks
+import io.github.maershal.spanigation.ui.grammar.RelatedGuides
 import io.github.maershal.spanigation.ui.practice.BookRows
 import io.github.maershal.spanigation.ui.practice.Example
 import io.github.maershal.spanigation.ui.practice.Note
@@ -101,6 +103,7 @@ fun VerbScreen(
     @StringRes backLabel: Int,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    guides: GuideLinks = GuideLinks(),
 ) {
     val listState = rememberLazyListState()
     var isStarted by rememberSaveable { mutableStateOf(false) }
@@ -112,7 +115,7 @@ fun VerbScreen(
     if (noteTense != null && content is VerbContent.Ready) {
         BackHandler(onBack = actions::closeNote)
         LaunchedEffect(noteTense) { cameFrom = noteTense }
-        key(noteTense) { NotePage(noteTense, content.notes[noteTense], listen, actions::closeNote, modifier) }
+        key(noteTense) { NotePage(noteTense, content.notes[noteTense], listen, actions::closeNote, guides, modifier) }
         return
     }
     if (content !is VerbContent.Ready) {
@@ -172,6 +175,12 @@ fun VerbScreen(
                         val examples = content.examples(state.place.tab)
                         if (examples.isNotEmpty()) {
                             ExamplesCard(examples, state.place.areExamplesOpen, actions::setExamplesUnfolded, listen)
+                        }
+                    }
+                    item(key = "grammar") {
+                        val related = guides.links.of(content.entry.verb.id)
+                        if (related.isNotEmpty()) {
+                            Column(Modifier.padding(bottom = 8.dp)) { InfoCard { RelatedGuides(related, guides.onOpen) } }
                         }
                     }
                     item(key = "missing") {
@@ -446,6 +455,7 @@ private fun NotePage(
     note: CategoryNote?,
     listen: ((String) -> Unit)?,
     onBack: () -> Unit,
+    guides: GuideLinks,
     modifier: Modifier,
 ) {
     val focus = remember { FocusRequester() }
@@ -459,6 +469,7 @@ private fun NotePage(
             )
             Formation(tense, listen)
             if (note == null) Text(stringResource(R.string.book_no_note)) else Note(note, listen)
+            RelatedGuides(guides.links.of(tense), guides.onOpen)
         }
         MainButton(stringResource(R.string.tenses_note_back), onBack)
     }

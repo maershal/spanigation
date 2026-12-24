@@ -112,6 +112,7 @@ import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.badgeLabel
 import io.github.maershal.spanigation.ui.fitInOneRow
+import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
@@ -142,6 +143,7 @@ fun PracticeScreen(
     onBack: () -> Unit,
     onAllTenses: (verbId: String, tense: VerbCategory) -> Unit,
     modifier: Modifier = Modifier,
+    guides: GuideLinks = GuideLinks(),
 ) {
     val step = state.step
     // Consumed by the card that appears once the book is closed.
@@ -170,7 +172,7 @@ fun PracticeScreen(
             when (step) {
                 PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
                 is PracticeStep.Card -> Question(step, state, actions, returning, shortcuts, onOptions = { showsOptions = true })
-                is PracticeStep.Book -> BookContent(step, state.marks, state.canListen, state.failed, actions, onAllTenses)
+                is PracticeStep.Book -> BookContent(step, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
                 is PracticeStep.Finished -> {
                     SummaryCard(step, actions)
                     if (state.failed) FailureNotice(actions::retry)

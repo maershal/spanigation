@@ -74,6 +74,7 @@ class LibraryFlowTest {
     private lateinit var viewModel: LibraryViewModel
     private var imports = 0
     private var guides = 0
+    private var grammar = 0
     private val opened = mutableListOf<String>()
 
     private fun open(width: Int? = null, fontScale: Float = 1f, darkTheme: Boolean = false) {
@@ -82,9 +83,13 @@ class LibraryFlowTest {
             val content = @Composable {
                 SpanigationTheme(darkTheme) {
                     val state by viewModel.state.collectAsStateWithLifecycle()
-                    LibraryScreen(state, viewModel, onImport = { imports++ }, onTenseGuides = { guides++ }, onOpenVerb = { verbId, tense, formId ->
-                        opened += listOfNotNull(verbId, tense?.name, formId).joinToString(" ")
-                    })
+                    LibraryScreen(
+                        state, viewModel,
+                        onImport = { imports++ },
+                        onTenseGuides = { guides++ },
+                        onGrammar = { grammar++ },
+                        onOpenVerb = { verbId, tense, formId -> opened += listOfNotNull(verbId, tense?.name, formId).joinToString(" ") },
+                    )
                 }
             }
             if (width == null) {
@@ -144,6 +149,8 @@ class LibraryFlowTest {
         assertEquals(1, imports)
         compose.onNodeWithText("Przewodnik po czasach").assertHeightIsAtLeast(48.dp).performClick()
         assertEquals(1, guides)
+        compose.onNodeWithText("Gramatyka").assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals(1, grammar)
     }
 
     private fun importRanked() = runBlocking {
@@ -487,7 +494,7 @@ class LibraryFlowTest {
         runBlocking { db.loadStarterDeck() }
         open(width = 320, fontScale = 2f, darkTheme = darkTheme)
         waitFor("12 haseł")
-        for (button in listOf("Przewodnik po czasach", "Importuj paczkę")) {
+        for (button in listOf("Przewodnik po czasach", "Gramatyka", "Importuj paczkę")) {
             compose.onNodeWithText(button).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         }
         scrollTo(hasText("vivir"))

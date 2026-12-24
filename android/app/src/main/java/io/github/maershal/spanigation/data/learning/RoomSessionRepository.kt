@@ -233,7 +233,8 @@ class RoomSessionRepository(
             }
             ItemKind.EXERCISE -> {
                 val latest = dao.latestByTarget().associate { it.formId to it.lastSeq }
-                library.exerciseCandidates(filter.forms, filter.levels, filter.topics).map { exercise ->
+                library.exerciseCandidates(filter.forms, filter.levels, filter.topics)
+                    .filter { filter.exerciseIds.isEmpty() || it.exerciseId in filter.exerciseIds }.map { exercise ->
                     PlanCandidate(
                         item = ItemKey(kind, exercise.exerciseId),
                         slot = exercise.target,

@@ -288,12 +288,13 @@ class QuizPlayViewModel(
         val hidesTense = session.filter.hideCategory && permission.canHideCategory && !isAnswered
         val hidesPerson = session.filter.hidePerson && permission.canHidePerson && !isAnswered
         val (before, after) = exercise.sentenceEs.split(Exercise.GAP, limit = 2)
+        val choice = session.filter.verbChoice.takeIf { title.verb.lemma in it && !isAnswered }
         return QuizStep.Question(
             key = question.key,
             pl = exercise.pl,
             before = before,
             after = after,
-            lemma = title.verb.lemma,
+            lemma = choice?.joinToString(" / ") ?: title.verb.lemma,
             isPronominal = title.verb.pronominal == true,
             tense = if (hidesTense) Hint.Hidden else Hint.Shown(title.slot.category),
             person = if (hidesPerson) Hint.Hidden else Hint.Shown(title.slot.category.pronouns(title.slot.person)),

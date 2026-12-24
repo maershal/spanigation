@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.ui.quiz
 
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -43,6 +44,7 @@ import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.badgeLabel
+import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.practice.AboveKeyboard
 import io.github.maershal.spanigation.ui.practice.AnswerField
 import io.github.maershal.spanigation.ui.practice.BookContent
@@ -74,6 +76,8 @@ fun QuizPlayScreen(
     onBack: () -> Unit,
     onAllTenses: (verbId: String, tense: VerbCategory) -> Unit,
     modifier: Modifier = Modifier,
+    @StringRes backLabel: Int = R.string.quiz_back,
+    guides: GuideLinks = GuideLinks(),
 ) {
     val step = state.step
     // Consumed by the question that appears once the book is closed.
@@ -87,11 +91,11 @@ fun QuizPlayScreen(
     key((step as? QuizStep.Question)?.key, book?.key) {
         // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
         ScreenColumn(modifier, spacing = 8.dp) {
-            if (step !is QuizStep.Book) ScreenHeader(stringResource(R.string.quiz_title), R.string.quiz_back, onBack)
+            if (step !is QuizStep.Book) ScreenHeader(stringResource(R.string.quiz_title), backLabel, onBack)
             when (step) {
                 QuizStep.Loading, QuizStep.Closed -> if (state.failed) FailureNotice(actions::retry)
                 is QuizStep.Question -> Question(step, state, actions, returning)
-                is QuizStep.Book -> BookContent(step.book, state.marks, state.canListen, state.failed, actions, onAllTenses)
+                is QuizStep.Book -> BookContent(step.book, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
                 is QuizStep.Finished -> {
                     val overview = step.result.overview
                     SummaryCard(step.result, actions, repeatSentencesText(overview.toFix, overview.roundSize))

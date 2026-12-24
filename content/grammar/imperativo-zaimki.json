@@ -1,0 +1,825 @@
+{
+ "schemaVersion": 1,
+ "id": "imperativo-zaimki",
+ "titlePl": "Rozkazy z zaimkami",
+ "summaryPl": "Gdzie stoi me, te, lo i se, kiedy prosisz albo zakazujesz, dlaczego znika -s i -d i skąd bierze się znak akcentu.",
+ "level": "B1",
+ "relatedVerbs": [
+  "sentarse",
+  "levantarse",
+  "irse",
+  "decir",
+  "ponerse"
+ ],
+ "relatedCategories": [
+  "imp.aff",
+  "imp.neg"
+ ],
+ "sections": [
+  {
+   "id": "miejsce",
+   "titlePl": "Gdzie stoi zaimek",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "W poleceniu dopisujesz zaimek na końcu i piszesz wszystko razem. W zakazie zaimek stoi osobno, między "
+      },
+      {
+       "text": "no",
+       "es": true
+      },
+      {
+       "text": " a czasownikiem."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Polecenie"
+       }
+      ],
+      [
+       {
+        "text": "Zakaz"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Siéntate",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        },
+        {
+         "text": " Usiądź."
+        }
+       ],
+       [
+        {
+         "text": "No ",
+         "es": true
+        },
+        {
+         "text": "te sientes",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        },
+        {
+         "text": " Nie siadaj."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Dime",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " la verdad.",
+         "es": true
+        },
+        {
+         "text": " Powiedz mi prawdę."
+        }
+       ],
+       [
+        {
+         "text": "No ",
+         "es": true
+        },
+        {
+         "text": "me digas",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " eso.",
+         "es": true
+        },
+        {
+         "text": " Nie mów mi tego."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Levantaos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        },
+        {
+         "text": " Wstańcie."
+        }
+       ],
+       [
+        {
+         "text": "No ",
+         "es": true
+        },
+        {
+         "text": "os levantéis",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        },
+        {
+         "text": " Nie wstawajcie."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Ponlo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " aquí.",
+         "es": true
+        },
+        {
+         "text": " Połóż to tutaj."
+        }
+       ],
+       [
+        {
+         "text": "No ",
+         "es": true
+        },
+        {
+         "text": "lo pongas",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " aquí.",
+         "es": true
+        },
+        {
+         "text": " Nie kładź tego tutaj."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "subjuntivo",
+     "text": [
+      {
+       "text": "Zakaz używa form "
+      },
+      {
+       "text": "presente de subjuntivo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", dlatego czasownik zmienia się razem z miejscem zaimka."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dwa-zaimki",
+   "titlePl": "Dwa zaimki naraz",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Najpierw stoi osoba, potem rzecz: "
+      },
+      {
+       "text": "Dámelo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", „daj mi to”. Przed "
+      },
+      {
+       "text": "lo",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "la",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "los",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "las",
+       "es": true
+      },
+      {
+       "text": " zaimki "
+      },
+      {
+       "text": "le",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "les",
+       "es": true
+      },
+      {
+       "text": " zmieniają się w "
+      },
+      {
+       "text": "se",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Díselo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", „powiedz mu to” albo „powiedz jej to”."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "akcent",
+   "titlePl": "Skąd bierze się znak akcentu",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Dołączony zaimek dodaje sylabę, ale w wymowie akcent zostaje na swoim miejscu. Gdy wypada wtedy na trzecią sylabę od końca albo wcześniejszą, piszesz znak akcentu."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Bez zaimka"
+       }
+      ],
+      [
+       {
+        "text": "Z zaimkiem"
+       }
+      ],
+      [
+       {
+        "text": "Dlaczego"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "sienta",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "siéntate",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "sién-ta-te: trzecia od końca, piszesz znak"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "levanta",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "levántate",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "le-ván-ta-te: trzecia od końca, piszesz znak"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "di",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "dime",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "di-me: druga od końca, bez znaku"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "da",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "dámelo",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "dá-me-lo: trzecia od końca, piszesz znak"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Jeden zaimek i dwa zaimki",
+     "body": [
+      {
+       "text": "Po rozkazie z jednej sylaby jeden zaimek nie daje znaku: "
+      },
+      {
+       "text": "dime",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "ponte",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "hazlo",
+       "es": true
+      },
+      {
+       "text": ". Dwa zaimki dają go zawsze: "
+      },
+      {
+       "text": "dímelo",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "póntelo",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "házmelo",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "litery",
+   "titlePl": "Znikające -s i -d",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Przed "
+      },
+      {
+       "text": "nos",
+       "es": true
+      },
+      {
+       "text": " oraz przed "
+      },
+      {
+       "text": "se",
+       "es": true
+      },
+      {
+       "text": " znika -s z formy "
+      },
+      {
+       "text": "nosotros",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". Przed "
+      },
+      {
+       "text": "os",
+       "es": true
+      },
+      {
+       "text": " znika -d z formy "
+      },
+      {
+       "text": "vosotros",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". W "
+      },
+      {
+       "text": "vestíos",
+       "es": true
+      },
+      {
+       "text": " piszesz í, bo í i o to osobne sylaby: ves-tí-os."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Osoba"
+       }
+      ],
+      [
+       {
+        "text": "Z czego"
+       }
+      ],
+      [
+       {
+        "text": "Wynik"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "nosotros",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "levantemos",
+         "es": true
+        },
+        {
+         "text": " + "
+        },
+        {
+         "text": "nos",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "levantémonos",
+         "es": true,
+         "bold": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "nosotros",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "digamos",
+         "es": true
+        },
+        {
+         "text": " + "
+        },
+        {
+         "text": "se",
+         "es": true
+        },
+        {
+         "text": " + "
+        },
+        {
+         "text": "lo",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "digámoselo",
+         "es": true,
+         "bold": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "vosotros",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "levantad",
+         "es": true
+        },
+        {
+         "text": " + "
+        },
+        {
+         "text": "os",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "levantaos",
+         "es": true,
+         "bold": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "vosotros",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "vestid",
+         "es": true
+        },
+        {
+         "text": " + "
+        },
+        {
+         "text": "os",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "vestíos",
+         "es": true,
+         "bold": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Sentaos aquí, por favor.",
+       "highlightStart": 0,
+       "highlightEnd": 7,
+       "pl": "Usiądźcie tutaj, proszę.",
+       "whyPl": "Sentad + os: -d znika."
+      },
+      {
+       "es": "¡Vámonos, que llegamos tarde!",
+       "highlightStart": 1,
+       "highlightEnd": 8,
+       "pl": "Chodźmy, bo się spóźnimy!",
+       "whyPl": "Vamos + nos: -s znika, a akcent zostaje na va, więc piszesz á."
+      },
+      {
+       "es": "Si ves a Marta, díselo.",
+       "highlightStart": 16,
+       "highlightEnd": 22,
+       "pl": "Jeśli zobaczysz Martę, powiedz jej to.",
+       "whyPl": "Di + le + lo: le zmienia się w se, a dwa zaimki wymagają znaku akcentu."
+      },
+      {
+       "es": "No te preocupes, no pasa nada.",
+       "highlightStart": 3,
+       "highlightEnd": 15,
+       "pl": "Nie martw się, nic się nie stało.",
+       "whyPl": "Zakaz: zaimek stoi osobno, przed czasownikiem."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "titlePl": "Na co uważać",
+   "blocks": [
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Levantaros zamiast levantaos",
+     "body": [
+      {
+       "text": "W rozmowie usłyszysz "
+      },
+      {
+       "text": "levantaros",
+       "es": true
+      },
+      {
+       "text": ", ale to bezokolicznik. Staranny rozkaz to "
+      },
+      {
+       "text": "levantaos",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". Wyjątkiem jest "
+      },
+      {
+       "text": "irse",
+       "es": true
+      },
+      {
+       "text": ": poprawne są "
+      },
+      {
+       "text": "idos",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " i potoczniejsze "
+      },
+      {
+       "text": "iros",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Rozkaz do usted i ustedes",
+     "body": [
+      {
+       "text": "Do "
+      },
+      {
+       "text": "usted",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "ustedes",
+       "es": true
+      },
+      {
+       "text": " mówisz "
+      },
+      {
+       "text": "siéntese",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "siéntense",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". Zaimek "
+      },
+      {
+       "text": "se",
+       "es": true
+      },
+      {
+       "text": " też dopisujesz na końcu, a w zakazie stawiasz przed czasownikiem: "
+      },
+      {
+       "text": "no ",
+       "es": true
+      },
+      {
+       "text": "se siente",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sprawdz",
+   "titlePl": "Sprawdź się",
+   "blocks": [
+    {
+     "type": "quiz",
+     "titlePl": "Rozkaz z zaimkiem",
+     "topic": "Rozkazy z zaimkami",
+     "exerciseIds": [
+      "grammar-quiz-01.21",
+      "grammar-quiz-01.22",
+      "grammar-quiz-01.23",
+      "grammar-quiz-01.24",
+      "grammar-quiz-01.25"
+     ]
+    }
+   ]
+  }
+ ]
+}

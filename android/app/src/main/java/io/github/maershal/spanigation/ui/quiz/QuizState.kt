@@ -45,6 +45,7 @@ sealed interface QuizStep {
         val pl: String,
         val before: String,
         val after: String,
+        /** The infinitive, or several to choose from until the sentence is answered. */
         val lemma: String,
         val isPronominal: Boolean,
         val tense: Hint<VerbCategory>,
