@@ -980,7 +980,7 @@ Wykonane: testy jednostkowe, w tym kontrast palety, kafelki celu i progi mapy, l
 
 Na emulatorze (411 × 914 dp), razem z następnym etapem C03: pierwszy przebieg dał 408 z 413. Cztery błędy układu wywołane nowym krojem poprawiono, a powtórka siedmiu klas przeszła 165 z 165. Mapa opanowania i „Ćwicz tylko…” stoją od tego czasu pod czasami, żeby otwarty czas mieścił się na ekranie.
 
-Poprawki po przeglądzie ekranów na emulatorze: przewijanie do pola nad klawiaturą, podpis przy szerokiej tabeli końcówek, dzielenie długich nazw, niższy panel w „Zmień zestaw”, ciaśniejsze „Dzisiaj” i filtry przykładów w jednym rzędzie. Sprawdzone testami lokalnymi, w Robolectric i na zrzutach.
+Poprawki po przeglądzie ekranów na emulatorze: przewijanie do pola nad klawiaturą, podpis przy szerokiej tabeli końcówek, dzielenie długich nazw, niższy panel w „Zmień zestaw”, ciaśniejsze „Dzisiaj” i filtry przykładów w jednym rzędzie. Na emulatorze 147 ze 148 testów przeszło od razu, a jeden (`quickReturnWaitsForTheTextOnItsWay`) dopiero w dwóch powtórkach. Po połączeniu z głosem i przypomnieniem sprawdzone testami lokalnymi i w Robolectric, bez emulatora.
 
 Wymagające właściciela: ocena wyglądu na telefonie, także w słońcu, oraz TalkBack na „Dzisiaj” i mapie opanowania.
 
