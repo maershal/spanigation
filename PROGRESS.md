@@ -237,7 +237,7 @@ Emulator (API 37), 2026-12-24:
 | `LibraryFlowTest` po poprawce, scalony z następnymi zmianami | Trzy razy 21 z 21 |
 | Ekrany: lista, siatka, skok do litery, odznaki, „ued”, „salio”, „salimos”, książka ze strzałką, tekst 200% z klawiaturą | Działają. Przy „salimos” w siatce druga forma chowa się pod klawiaturą; na liście widać obie |
 
-Paczka `content/objasnienia-form-nieregularnych.json` (88 objaśnień, [decyzja](DECISIONS.md) 237), 2026-12-24: `factory check` razem z biblioteką bez błędów, 874 testy narzędzia, a typ zmiany każdej formy zgadza się z jej regułą w testach lokalnych. Za osobną zgodą właściciela jest wbudowana w aplikację: razem 25 paczek i 14 625 objaśnień. Testy lokalne i lint bez błędów. Emulator (API 37), `StarterDeckTest` i `MainActivityTest` na `b42cf05`: 37 z 37. Telefon właściciela jeszcze jej nie ma.
+Paczka `content/objasnienia-form-nieregularnych.json` (88 objaśnień, [decyzja](DECISIONS.md) 258), 2026-12-24: `factory check` razem z biblioteką bez błędów, 874 testy narzędzia, a typ zmiany każdej formy zgadza się z jej regułą w testach lokalnych. Za osobną zgodą właściciela jest wbudowana w aplikację: razem 25 paczek i 14 625 objaśnień. Testy lokalne i lint bez błędów. Emulator (API 37), `StarterDeckTest` i `MainActivityTest` na `b42cf05`: 37 z 37. Telefon właściciela jeszcze jej nie ma.
 
 Paczka `content/rozkazy-nie-dotyczy.json` (290 wpisów „Nie dotyczy” dla 58 czasowników, [decyzja](DECISIONS.md) 257), 2026-12-24: treść taka sama jak w szkicu, który sprawdził `spanish-checker`; `factory check` razem z biblioteką bez błędów. Wbudowana w aplikację: razem 26 paczek.
 

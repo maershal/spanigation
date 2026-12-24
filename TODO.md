@@ -195,7 +195,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Quiz bez pasujących zdań i „Zmień zestaw” nie mówią jeszcze, że powodem mogą być wyłączenia; mówi to tylko „Dzisiaj”. Karta „Zestaw” nie wymienia wtedy czasów.
 
 ## Po wyszukiwaniu i bibliotece (P06)
-- [x] Objaśnienia 88 form sprawdzone przez `spanish-checker` i za zgodą właściciela przeniesione do `content/objasnienia-form-nieregularnych.json` (2026-12-24, decyzja 237).
+- [x] Objaśnienia 88 form sprawdzone przez `spanish-checker` i za zgodą właściciela przeniesione do `content/objasnienia-form-nieregularnych.json` (2026-12-24, decyzja 258).
 - [x] Paczka wbudowana w aplikację (`APPROVED_LIBRARY`) za zgodą właściciela (2026-12-24).
 - [ ] Na telefonie właściciela zatwierdzić obie paczki, `objasnienia-form-nieregularnych` i `rozkazy-nie-dotyczy`, z listy w imporcie: istniejąca biblioteka nie zmienia się sama.
 - [x] „Nie dotyczy” przy rozkazach 58 czasowników, także rzadkich, za zgodą właściciela w `content/rozkazy-nie-dotyczy.json` i w aplikacji (2026-12-24, decyzja 257).
