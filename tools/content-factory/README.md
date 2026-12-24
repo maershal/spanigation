@@ -30,11 +30,14 @@ Uruchamiaj je w katalogu `tools/content-factory`.
 | Szkic jednego z 14 dalszych czasów dla 400 czasowników (nazwy w `WAVES`) | `.venv\Scripts\python -X utf8 -m factory draft czasowniki-1-400-condicional` |
 | Szkice: brakujące objaśnienia i rozkazy, których nie uczymy, z raportem w `out/missing_builds_report.md` | `.venv\Scripts\python -X utf8 -m factory gaps` |
 | 25 zdań do przewodników gramatycznych, `content/grammar-quiz-01.json` | `.venv\Scripts\python -X utf8 -m factory grammar-quiz` |
+| Batche form do zdań: `s` 400, `m` 2338, `l` 4676 zdań | `.venv\Scripts\python -X utf8 -m factory export-example-batches --tier m --out out/examples/batches` |
+| Kontrola odpowiedzi modelu | `.venv\Scripts\python -X utf8 -m factory validate-example-batch --batch <batch> --response <odpowiedź> --accepted-out <przyjęte> --retry-out <poprawki>` |
+| Paczka z przyjętych zdań | `.venv\Scripts\python -X utf8 -m factory build-example-pack --accepted-dir out/examples/accepted --pack-id <id> --title-pl <tytuł> --source <źródło>` |
 | Stan szkiców | `.venv\Scripts\python -X utf8 -m factory status` |
 | Pełny zestaw testowy w `out/` (20 kategorii) | `.venv\Scripts\python -X utf8 -m factory export zestaw-wzorcowy-25` |
 | Testy | `.venv\Scripts\python -m pytest -q` |
 
-Odmiana, eksport, porównanie i plan potrzebują tylko biblioteki standardowej Pythona. `check` i `draft` używają `jsonschema`, a testy także `pytest`.
+Odmiana, eksport, porównanie i plan potrzebują tylko biblioteki standardowej Pythona. `check`, `draft` i `build-example-pack` używają `jsonschema`, a testy także `pytest`.
 
 ## Budowa
 
@@ -45,12 +48,48 @@ Odmiana, eksport, porównanie i plan potrzebują tylko biblioteki standardowej P
 - [notes.py](factory/notes.py): wspólne notki „O czasie”.
 - [export.py](factory/export.py): zapis paczki v1, zawsze identyczny co do bajtu.
 - [check.py](factory/check.py): schemat, powiązania, bloki, luki i miejsce formy w przykładach `examples`. Nie zastępuje kontroli językowej.
+- [examples_export.py](factory/examples_export.py), [examples_validate.py](factory/examples_validate.py), [examples_build.py](factory/examples_build.py): przykłady zdań, opisane niżej.
 - [sources.py](factory/sources.py): do czego wolno użyć źródła. [compare.py](factory/compare.py): porównanie z Wikisłownikiem.
 - [ranking.py](factory/ranking.py): zliczanie i kolejność według rozdziału F. [lemmas.py](factory/lemmas.py): naprawa bezokoliczników wymyślonych przez tager.
 - [corpus/](corpus/): przygotowanie korpusów, opisane niżej. [ranking/](ranking/): wynik.
 - [drafts.py](factory/drafts.py): plan i szkice. Folder szkicu ma w nazwie skrót treści, więc powtórka niczego nie nadpisuje.
 
 Hasło jest regularne, gdy zmienia się najwyżej pisownia (*busqué*). Zmiana i na y (*leyó*) i nieregularny imiesłów dają „nieregularny”.
+
+## Przykłady zdań
+
+Zdania pisze zewnętrzny model. Narzędzie niczego nie wysyła: daje mu pliki z formami i sprawdza to, co wróciło. Formy pochodzą wprost z zatwierdzonych paczek w `content/`.
+
+1. `export-example-batches` zapisuje `batch_001.json` i dalsze, od najczęstszych czasowników. `--tier s` to jedno zdanie w *presente* na czasownik, `m` jedno na każdy czas czasownika, `l` dwa. Osoby się zmieniają, także *vosotros*. `--include-401-430` dodaje czasowniki 401–430 i nie zmienia wyboru dla pozostałych.
+2. Model odpowiada obiektem `{"batchId": "batch_001", "items": [{"id", "formId", "answer", "es", "pl"}]}`; `register` (`neutral`, `colloquial`, `formal`) jest opcjonalne.
+3. `validate-example-batch` dzieli odpowiedź: przyjęte zdania dostają `targetStart` i `targetEnd`, a odrzucone i brakujące trafiają do kolejki poprawek z powodami. Plik poprawek podaje się w następnej próbie jako `--batch`, z nową nazwą `--accepted-out`.
+4. `build-example-pack` łączy przyjęte pliki, sprawdza paczkę razem z biblioteką i podaje pokrycie oraz SHA-256. Większą niż `--max-bytes` (domyślnie 1 MiB) dzieli na części, a z `--split-by-rank` także według miejsc w rankingu.
+
+```powershell
+$f = ".venv\Scripts\python"
+& $f -X utf8 -m factory validate-example-batch --batch out/examples/batches/batch_001.json --response out/examples/responses/batch_001.json --accepted-out out/examples/accepted/batch_001.json --retry-out out/examples/retry/retry_batch_001.json --seen-sentences out/examples/accepted
+& $f -X utf8 -m factory validate-example-batch --batch out/examples/retry/retry_batch_001.json --response out/examples/responses/batch_001-2.json --accepted-out out/examples/accepted/batch_001-2.json --retry-out out/examples/retry/retry_batch_001-2.json --seen-sentences out/examples/accepted
+```
+
+- `--seen-sentences` odrzuca zdania, które są już w podanym folderze. Bez niego powtórki między batchami wykryje dopiero `build-example-pack`.
+- `--resume-dir out/examples/accepted` eksportuje tylko brakujące zdania, z kolejnymi numerami batchy. Użyj wtedy nowego folderu `--out`.
+- Przyjętego pliku i innych batchy narzędzie nie zastąpi bez `--force`.
+- Odpowiedź w bloku ` ``` ` jest odrzucana, chyba że podasz `--strip-fences`.
+- Kod wyjścia 0 oznacza zapisany wynik, także gdy cała odpowiedź była zła. Kod 2 oznacza brak pliku, uszkodzony batch albo złe opcje.
+- `--with-library` tylko nazywa to, co `build-example-pack` robi zawsze: sprawdza powiązania z `content/`.
+
+| Reguły | Co sprawdzają |
+|---|---|
+| R01–R03 | Poprawny JSON bez powtórzonych kluczy, właściwe pola, każde `id` dokładnie raz |
+| R04–R05 | Forma i odpowiedź z biblioteki, bez form „nie dotyczy” i rozkazów, których nie uczymy |
+| R06 | Bez emoji, ukrytych znaków i nietypowych spacji; tekst w NFC |
+| R07–R08 | Forma w zdaniu dokładnie raz, jako osobne słowa, z tymi samymi akcentami |
+| R09–R11 | 5–18 słów po hiszpańsku i 3–22 po polsku, bez szablonów, znaczników i wielokropków, poprawne `¿?` i `¡!` |
+| R12 | Zaimek zwrotny obecny i niepowtórzony |
+| R13–R14 | Bez voseo i słów spoza Hiszpanii; przekład wygląda na polski |
+| R15 | Bez powtórzonych zdań |
+
+Reguły nie widzą sensu, naturalności ani zgodności przekładu. Paczka z `out/` jest szkicem: przed zatwierdzeniem potrzebuje raportu `spanish-checker` i zgody właściciela.
 
 ## Ranking
 

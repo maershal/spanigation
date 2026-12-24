@@ -137,6 +137,18 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
 
+## Narzędzia do przykładów zdań (E02)
+
+2026-12-24 ([decyzje](DECISIONS.md) 217–219, [opis](tools/content-factory/README.md#przykłady-zdań)). Trzy nowe polecenia w `tools/content-factory`: eksport form, kontrola odpowiedzi modelu z kolejką poprawek i składanie paczek `examples`. Aplikacja, `content/` i schemat bez zmian.
+
+Wykonane w chmurze:
+- Testy narzędzia (873, w tym 118 nowych), bez błędów.
+- Eksport: 400, 2338 i 4676 zdań dla 400 czasowników, 2514 z czasownikami 401–430.
+- Cała droga na sztucznych odpowiedziach: sześć batchy, poprawki, wznowienie i dwie paczki, które przeszły `factory check`.
+- 75 polskich przekładów z `zdania-01` i `zdania-02` przechodzi regułę „wygląda na polski”.
+
+Niewykonane: próba z prawdziwym modelem i import takiej paczki w telefonie. `spanish-checker` nie był potrzebny: nie doszła żadna treść dla ucznia.
+
 ## Przykłady zdań (E01)
 
 2026-12-24 ([decyzje](DECISIONS.md) 206–216). Schemat paczki ma za zgodą właściciela pole `examples`. Baza ma wersję 6. Paczki w `content/`, ich skróty i uprawnienia bez zmian.

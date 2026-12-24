@@ -114,6 +114,7 @@
 - „Przykłady (N)” przy czasowniku pokazują zdania ze wszystkich czasów, z filtrem czasu, a przy długiej liście z „Pokaż więcej”.
 - Karta ćwiczenia po odkryciu lub sprawdzeniu pokazuje zdanie z wyróżnioną formą, przekładem i odsłuchem. „Kolejny przykład” zmienia zdanie.
 - Baza przechodzi z wersji 5 do 6 bez utraty danych. Starsza wersja aplikacji nie otworzy już takiej bazy.
+- Narzędzie do treści przygotowuje formy do zdań przykładowych, sprawdza zdania napisane przez zewnętrzny model i składa z nich paczki `examples`. Aplikacja bez zmian.
 - Nowy wygląd „Kobalt i szafran” z własnymi krojami pisma i pływającym paskiem sekcji.
 - „Dzisiaj” z celem dnia ułożonym z płytek; motyw, import i wersja w „Ustawieniach”.
 - Karta od razu po odpowiedzi pokazuje budowę formy i regułę.
