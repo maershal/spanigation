@@ -2,6 +2,7 @@ package io.github.maershal.spanigation
 
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.VerbOrder
+import io.github.maershal.spanigation.domain.reminder.Reminder
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
@@ -33,4 +34,5 @@ class MemorySettings : SettingsRepository {
     override suspend fun setAutoPlayTts(isOn: Boolean) = change { it.copy(autoPlayTts = isOn) }
     override suspend fun setRoundSize(size: Int) = change { it.copy(roundSize = size) }
     override suspend fun setDailyGoal(goal: Int) = change { it.copy(dailyGoal = goal) }
+    override suspend fun setReminder(reminder: Reminder) = change { it.copy(reminder = reminder) }
 }

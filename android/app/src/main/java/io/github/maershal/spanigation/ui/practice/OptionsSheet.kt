@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.Settings
+import io.github.maershal.spanigation.domain.speech.SpeechSupport
+import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.polishPlural
 
 /** Preferences within reach of the card. Every change is stored at once, so there is nothing to confirm. */
@@ -68,6 +70,7 @@ private fun PracticeOptions(state: PracticeState, actions: OptionActions, modifi
         SwitchRow(R.string.options_hide_meaning, options.hideTranslation, actions::setHideTranslation)
         Accents(options.accentPolicy, actions::setAccentPolicy)
         Listening(options, state.canListen, actions)
+        Speaking(state.speech.support, actions::downloadSpeech)
         RoundSize(options.roundSize, actions::setRoundSize)
     }
 }
@@ -122,6 +125,25 @@ private fun Listening(options: Settings, canListen: Boolean, actions: OptionActi
                 },
             )
         }
+    }
+}
+
+/** Says what stands in the way of spoken answers, because without them their method is not on the list at all. */
+@Composable
+private fun Speaking(support: SpeechSupport, onDownload: () -> Unit) {
+    if (support == SpeechSupport.CHECKING) return
+    Section(R.string.options_speaking) {
+        Text(
+            stringResource(
+                when (support) {
+                    SpeechSupport.READY -> R.string.options_speech_ready
+                    SpeechSupport.LANGUAGE_MISSING -> R.string.options_speech_missing
+                    SpeechSupport.LANGUAGE_PENDING -> R.string.options_speech_pending
+                    SpeechSupport.UNAVAILABLE, SpeechSupport.CHECKING -> R.string.options_speech_unavailable
+                },
+            ),
+        )
+        if (support == SpeechSupport.LANGUAGE_MISSING) SideButton(stringResource(R.string.options_speech_download), onDownload)
     }
 }
 

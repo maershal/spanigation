@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.data.db.OccurrenceEntity
 import io.github.maershal.spanigation.data.db.SessionKind
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.db.toDomain
+import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.AnswerCheck
 import io.github.maershal.spanigation.domain.learning.AnswerGrader
@@ -22,6 +23,7 @@ import io.github.maershal.spanigation.domain.learning.ReviewEvent
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
 import io.github.maershal.spanigation.domain.learning.ReviewSchedule
 import io.github.maershal.spanigation.domain.learning.ReviewState
+import io.github.maershal.spanigation.domain.learning.SpokenAnswer
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.Clock
@@ -58,6 +60,7 @@ class RoomReviewRepository(
             AnswerCheck.AccentRetry -> return@withTransaction GradingResult.AccentRetry
             is AnswerCheck.Graded -> check
         }
+        if (answer is Answer.Spoken && check.grade != Grade.Hit) return@withTransaction GradingResult.NotHeard
         val grade = check.grade
 
         val item = ItemKey(question.kind, question.itemId)
@@ -77,7 +80,8 @@ class RoomReviewRepository(
             // The question stays on screen with its feedback until the user goes on.
             is Answer.Typed -> dao.setChecked(sessionId, position, answer.text, answer.text.length)
             is Answer.Chosen -> dao.setChecked(sessionId, position, answer.text, answer.text.length)
-            Answer.DontKnow -> dao.setPhase(sessionId, position, OccurrencePhase.CHECKED)
+            // Without the text: what was heard is right, and it is nobody's business afterwards.
+            is Answer.Spoken, Answer.DontKnow -> dao.setPhase(sessionId, position, OccurrencePhase.CHECKED)
         }
         GradingResult.Recorded(attempt, state)
     }
@@ -90,7 +94,8 @@ class RoomReviewRepository(
         if (session.undoable(attempts) != question) return@withTransaction false
         voidAttempt(attempts.last().seq)
         when (session.questions[position].answerMethod) {
-            AnswerMethod.IN_MIND, AnswerMethod.AUDIO_ONLY -> dao.returnToPhase(sessionId, position, OccurrencePhase.REVEALED)
+            AnswerMethod.IN_MIND, AnswerMethod.AUDIO_ONLY, AnswerMethod.SPOKEN ->
+                dao.returnToPhase(sessionId, position, OccurrencePhase.REVEALED)
             AnswerMethod.TYPED -> dao.returnToPhase(sessionId, position, OccurrencePhase.QUESTION)
             // The picked option is not a text to correct, so it must not wait in the field after a change of method.
             AnswerMethod.MULTIPLE_CHOICE -> dao.setPhase(sessionId, position, OccurrencePhase.QUESTION)
@@ -120,6 +125,7 @@ class RoomReviewRepository(
     private fun OccurrenceEntity.accepts(answer: Answer): Boolean = when (answer) {
         is Answer.SelfAssessed -> answerMethod.isSelfAssessed && phase == OccurrencePhase.REVEALED
         is Answer.Typed, Answer.DontKnow -> answerMethod == AnswerMethod.TYPED && phase == OccurrencePhase.QUESTION
+        is Answer.Spoken -> answerMethod == AnswerMethod.SPOKEN && phase == OccurrencePhase.QUESTION
         is Answer.Chosen -> answerMethod == AnswerMethod.MULTIPLE_CHOICE && phase == OccurrencePhase.QUESTION
     }
 
@@ -130,16 +136,24 @@ class RoomReviewRepository(
         is Answer.Typed -> compare(question, answer.text, accents)
         // Every option is spelled for the user, so there is no accent to forgive.
         is Answer.Chosen -> compare(question, answer.text, AccentPolicy.STRICT)
+        is Answer.Spoken -> {
+            val isHit = SpokenAnswer.isHit(answer.heard, question.frozenAnswers(), otherForms(question))
+            AnswerCheck.Graded(if (isHit) Grade.Hit else Grade.Miss(Mistake.OTHER))
+        }
     }
 
     private suspend fun compare(question: OccurrenceEntity, text: String, accents: AccentPolicy): AnswerCheck {
-        val target = if (question.kind == ItemKind.FORM) question.itemId else dao.targetForm(question.itemId)
         return AnswerGrader.check(
             typed = text,
             accepted = question.frozenAnswers(),
-            otherForms = target?.let { dao.otherFormsOfVerb(it) }.orEmpty().map { it.toDomain() },
+            otherForms = otherForms(question),
             accents = accents,
         )
+    }
+
+    private suspend fun otherForms(question: OccurrenceEntity): List<VerbForm> {
+        val target = if (question.kind == ItemKind.FORM) question.itemId else dao.targetForm(question.itemId)
+        return target?.let { dao.otherFormsOfVerb(it) }.orEmpty().map { it.toDomain() }
     }
 
     private suspend fun insertAttempt(question: OccurrenceEntity, check: AnswerCheck.Graded, previous: ReviewState?): Attempt {

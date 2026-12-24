@@ -20,6 +20,8 @@ private val ACCENT_ONLY = AnswerCheck.Graded(Grade.Miss(Mistake.ACCENT))
  */
 internal suspend fun LibraryRepository.feedback(question: SessionQuestion, attempt: Attempt, target: FormSlot): Feedback {
     val typed = question.draft.text.trim()
+    // Nothing that was heard is kept, and only a right answer gets here.
+    if (question.answerMethod == AnswerMethod.SPOKEN) return Feedback.Right(attempt.helped, typedVariant = null)
     val grade = attempt.grade as? Grade.Miss ?: return Feedback.Right(
         helped = attempt.helped,
         typedVariant = typed.takeIf { !looksTheSame(it, question.answers.first()) },

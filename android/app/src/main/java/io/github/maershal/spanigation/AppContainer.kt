@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation
 
 import android.content.Context
+import android.os.Build
 import androidx.datastore.preferences.preferencesDataStoreFile
 import io.github.maershal.spanigation.data.content.AndroidPackFiles
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
@@ -14,9 +15,12 @@ import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.data.library.StarterDeckLoader
 import io.github.maershal.spanigation.data.readBuildAppInfo
+import io.github.maershal.spanigation.data.reminder.AndroidReminderAlarm
 import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
+import io.github.maershal.spanigation.data.speech.AndroidRecognitionEngine
 import io.github.maershal.spanigation.data.speech.AndroidSpeechEngine
 import io.github.maershal.spanigation.data.speech.OfflineSpeaker
+import io.github.maershal.spanigation.data.speech.OnDeviceSpeechInput
 import io.github.maershal.spanigation.data.timeChanges
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.ContentPackReader
@@ -33,8 +37,12 @@ import io.github.maershal.spanigation.domain.library.PackFiles
 import io.github.maershal.spanigation.domain.library.PackImport
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.starterDeckTrust
+import io.github.maershal.spanigation.domain.reminder.DailyReminder
+import io.github.maershal.spanigation.domain.reminder.ReminderAlarm
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import io.github.maershal.spanigation.domain.speech.NoSpeechInput
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.domain.speech.SpeechInput
 import java.time.Clock
 import java.time.ZoneId
 import kotlin.random.Random
@@ -86,12 +94,22 @@ class AppContainer(context: Context) {
     val settings: SettingsRepository = DataStoreSettingsRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("settings") },
     )
+    val reminderAlarm: ReminderAlarm = AndroidReminderAlarm(appContext, Clock.systemUTC(), ZoneId::systemDefault)
+
+    @Volatile
+    private var isInFront = false
+    val reminder = DailyReminder(settings.settings, progress.answersToday, reminderAlarm, isInUse = { isInFront })
     private val mainScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     val speaker: Speaker = OfflineSpeaker(
         main = mainScope,
         background = Dispatchers.IO.limitedParallelism(1),
         connect = { events -> AndroidSpeechEngine(appContext, events) },
     )
+    val speechInput: SpeechInput = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        OnDeviceSpeechInput { events -> AndroidRecognitionEngine.connect(appContext, events) }
+    } else {
+        NoSpeechInput
+    }
     private val starterDeckLoader = StarterDeckLoader(
         database, packReader, Clock.systemUTC(),
         trustOf = { starterDeckTrust(it, appInfo.isTrialBuild) },
@@ -106,12 +124,19 @@ class AppContainer(context: Context) {
 
     /** Call it whenever the app returns to the front. */
     fun onResume() {
+        isInFront = true
+        reminderAlarm.hide()
         resumes.tryEmit(Unit)
+    }
+
+    fun onPause() {
+        isInFront = false
     }
 
     init {
         // For every screen that reads aloud, not only for the one where the speed is chosen.
         mainScope.launch { settings.settings.map { it.speechRate }.distinctUntilChanged().collect(speaker::setRate) }
+        storageScope.launch { reminder.keepPlanned() }
         storageScope.launch {
             starterDeckState.value = starterDeckLoader.load()
             starterDeckLoader.lookForUpdates()

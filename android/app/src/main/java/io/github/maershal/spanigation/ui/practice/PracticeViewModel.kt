@@ -34,7 +34,9 @@ import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import io.github.maershal.spanigation.domain.speech.Heard
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.domain.speech.SpeechInput
 import java.io.IOException
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
@@ -74,10 +76,15 @@ class PracticeViewModel(
     private val settings: SettingsRepository,
     private val drafts: DraftKeeper,
     private val speaker: Speaker,
+    private val speech: SpeechInput,
     private val time: TimeSource = TimeSource.Monotonic,
 ) : ViewModel(), PracticeActions {
     private val mutableState = MutableStateFlow(
-        PracticeState(canListen = speaker.isAvailable.value, isSearchingVoice = speaker.isSearching.value),
+        PracticeState(
+            canListen = speaker.isAvailable.value,
+            isSearchingVoice = speaker.isSearching.value,
+            speech = SpeechState(speech.support.value),
+        ),
     )
     val state: StateFlow<PracticeState> = mutableState.flatMapLatest(::withCurrentOverview)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PracticeState())
@@ -131,6 +138,11 @@ class PracticeViewModel(
             combine(speaker.isAvailable, speaker.isSearching) { _, _ -> }.collect { useVoice() }
         }
         viewModelScope.launch {
+            speech.support.collect { support ->
+                mutableState.update { it.copy(speech = it.speech.copy(support = support)).withVoiceOnCard() }
+            }
+        }
+        viewModelScope.launch {
             // Also after a visit to the table of tenses, which has the same switches.
             library.changes.map { library.verbMarks() }.catch { }.collect { marks -> mutableState.update { it.copy(marks = marks) } }
         }
@@ -161,6 +173,7 @@ class PracticeViewModel(
     }
 
     override fun reveal(question: OccurrenceKey) {
+        stopMicrophone()
         val shownAs = (mutableState.value.step as? PracticeStep.Card)?.stage?.method ?: return
         command { sessions.reveal(question, shownAs) }
     }
@@ -171,6 +184,45 @@ class PracticeViewModel(
     override fun choose(question: OccurrenceKey, option: String) = command { reviews.grade(question, Answer.Chosen(option)) }
 
     override fun undo(question: OccurrenceKey) = command { reviews.undoLast(question) }
+
+    override fun speak(question: OccurrenceKey) {
+        val card = mutableState.value.step as? PracticeStep.Card ?: return
+        if (card.key != question || card.stage != CardStage.Speaking || busy) return
+        if (mutableState.value.speech.isListening) return speech.finish()
+        // The phone must not hear itself.
+        speaker.stop()
+        showSpeech(isListening = true)
+        speech.listen { heard ->
+            when (heard) {
+                is Heard.Words -> {
+                    showSpeech()
+                    execute {
+                        if (reviews.grade(question, Answer.Spoken(heard.candidates)) == GradingResult.NotHeard) {
+                            showSpeech(SpeechProblem.NOT_HEARD, heard.candidates.first())
+                        }
+                    }
+                }
+                Heard.Nothing -> showSpeech(SpeechProblem.SILENCE)
+                Heard.NoPermission -> showSpeech(SpeechProblem.NO_PERMISSION)
+                Heard.Failed -> showSpeech(SpeechProblem.FAILED)
+            }
+        }
+    }
+
+    override fun refuseMicrophone(question: OccurrenceKey) {
+        if ((mutableState.value.step as? PracticeStep.Card)?.key == question) showSpeech(SpeechProblem.NO_PERMISSION)
+    }
+
+    /** Also when the app goes to the background. */
+    fun stopMicrophone() {
+        speech.cancel()
+        mutableState.update { it.copy(speech = it.speech.copy(isListening = false)) }
+    }
+
+    private fun showSpeech(problem: SpeechProblem? = null, heard: String? = null, isListening: Boolean = false) =
+        mutableState.update { it.copy(speech = SpeechState(it.speech.support, isListening, problem, heard)) }
+
+    override fun downloadSpeech() = speech.download()
 
     override fun hint(question: OccurrenceKey) {
         if (round?.current?.key != question) return
@@ -192,9 +244,9 @@ class PracticeViewModel(
         readQuestion()
     }
 
-    /** While a voice is still being looked for, an audio card must not give its text away. */
+    /** While a voice is still being looked for, an audio card must not give its text away. Speech follows the same rule. */
     private fun PracticeState.withVoiceOnCard(): PracticeState =
-        copy(step = (step as? PracticeStep.Card)?.withVoice(canListen || isSearchingVoice) ?: step)
+        copy(step = (step as? PracticeStep.Card)?.withVoice(canListen || isSearchingVoice)?.withSpeech(speech.mayWork) ?: step)
 
     /** Once for every audio question, as soon as there is a voice. Coming back from the book does not repeat it. */
     private fun readQuestion() {
@@ -282,12 +334,15 @@ class PracticeViewModel(
 
     /** A late tap may still carry a text of the screen before. */
     override fun listen(text: String) {
-        if (text in mutableState.value.step.audible) speaker.toggle(text)
+        if (text !in mutableState.value.step.audible) return
+        stopMicrophone()
+        speaker.toggle(text)
     }
 
     override fun onCleared() {
         keepTyped()
         speaker.stop()
+        speech.cancel()
     }
 
     override fun next(question: OccurrenceKey) = command { sessions.advance(question) }
@@ -354,6 +409,8 @@ class PracticeViewModel(
         val step = mutableState.value.copy(step = read).withVoiceOnCard().step
         if (step != previous) {
             speaker.stop()
+            stopMicrophone()
+            if (step.isAnotherQuestionThan(previous)) showSpeech()
             // Persons in the book may be compared as fast as the user likes.
             val isSameBook = step is PracticeStep.Book && previous is PracticeStep.Book && step.key == previous.key
             if (!isSameBook) shownAt = time.markNow()
@@ -366,6 +423,9 @@ class PracticeViewModel(
         }
         readQuestion()
     }
+
+    private fun PracticeStep.isAnotherQuestionThan(previous: PracticeStep): Boolean =
+        (this as? PracticeStep.Card)?.let { it.key to it.stage::class } != (previous as? PracticeStep.Card)?.let { it.key to it.stage::class }
 
     private fun PracticeStep.Card.isAnswerTo(previous: PracticeStep): Boolean =
         previous is PracticeStep.Card && previous.key == key && !previous.stage.isAnswered && stage.isAnswered
@@ -481,6 +541,8 @@ class PracticeViewModel(
                 AnswerMethod.MULTIPLE_CHOICE -> if (options == null) CardStage.InMind else CardStage.Choosing(options)
                 // [PracticeStep.Card.withVoice] has the last word.
                 AnswerMethod.AUDIO_ONLY -> CardStage.AudioOnly
+                // As above, [PracticeStep.Card.withSpeech].
+                AnswerMethod.SPOKEN -> CardStage.Speaking
             }
             OccurrencePhase.REVEALED -> CardStage.Revealed(
                 question.answers, question.answerMethod, explanation(title, question.answers.first()),
@@ -491,6 +553,7 @@ class PracticeViewModel(
                 choice = question.draft.text.takeIf { question.answerMethod == AnswerMethod.MULTIPLE_CHOICE }
                     ?.let { picked -> choice(options.orEmpty(), picked, question.answers) },
                 explanation = explanation(title, question.answers.first()),
+                method = question.answerMethod,
             )
             OccurrencePhase.DONE, OccurrencePhase.SKIPPED -> error("The round stands at a finished question")
         }
