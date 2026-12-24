@@ -27,7 +27,7 @@ Uruchamiaj je w katalogu `tools/content-factory`.
 | Porównanie z zapisanym Wikisłownikiem | `.venv\Scripts\python -X utf8 -m factory compare ..\..\private-data\wiktionary` |
 | Plan kolejnej partii, bez zapisu | `.venv\Scripts\python -X utf8 -m factory plan --verbs 50 --sentences 10` |
 | Szkic jednej paczki w `out/drafts/` | `.venv\Scripts\python -X utf8 -m factory draft czasowniki-26-35-presente` |
-| Szkice: brakujące objaśnienia i czasowniki bez rozkazów, z raportem w `out/missing_builds_report.md` | `.venv\Scripts\python -X utf8 -m factory gaps` |
+| Szkice: brakujące objaśnienia i rozkazy, których nie uczymy, z raportem w `out/missing_builds_report.md` | `.venv\Scripts\python -X utf8 -m factory gaps` |
 | Stan szkiców | `.venv\Scripts\python -X utf8 -m factory status` |
 | Pełny zestaw testowy w `out/` (20 kategorii) | `.venv\Scripts\python -X utf8 -m factory export zestaw-wzorcowy-25` |
 | Testy | `.venv\Scripts\python -m pytest -q` |

@@ -21,13 +21,14 @@ KEPT = {
     "estar.pres.2pl": ("áis", REGULAR_FORM),
     "estar.pres.3pl": ("án", _ESTAR.format("án")),
     "haber.pres.2pl": ("éis", REGULAR_FORM),
+    "dar.imp.aff.3sg": ("é", _FROM_SUBJUNCTIVE.format("usted") + " Znak akcentu odróżnia dé od przyimka de."),
     "dar.imp.aff.1pl": ("emos", _FROM_SUBJUNCTIVE.format("nosotros")),
     "dar.imp.aff.3pl": ("en", _FROM_SUBJUNCTIVE.format("ustedes")),
 }
-ACCENTS = {"sé": "Akcent odróżnia sé od zaimka se.", "dé": "Akcent odróżnia dé od przyimka de."}
+ACCENTS = {"sé": "Znak akcentu odróżnia sé od zaimka se."}
 # The only command with two answers. The common one comes first.
 LET_US_GO = {
-    "vamos": "Rozkaz dla nosotros od ir brzmi zwykle tak samo jak presente.",
+    "vamos": "W rozkazie dla nosotros ir ma zwykle tę samą formę co w presente.",
     "vayamos": f"{_FROM_SUBJUNCTIVE.format('nosotros')} Częściej mówi się {{}}.",
 }
 
@@ -79,13 +80,13 @@ def _why(form: Form, text: str) -> str:
     elif lemma in ("dar", "saber"):
         why = "Nieregularna forma yo."
     elif lemma == "haber":
-        why = "Haber ma w presente nieregularne formy, wszystkie poza habéis."
+        why = "W presente wszystkie formy haber poza habéis są nieregularne."
     else:
         why = f"{lemma.capitalize()} ma w {TENSES[form.category]} formy, których nie da się utworzyć z bezokolicznika."
     return f"{why} {ACCENTS[text]}" if text in ACCENTS else why
 
 
-REPORT = """# Brakujące objaśnienia form i czasowniki bez rozkazów
+REPORT = """# Brakujące objaśnienia form i rozkazy, których nie uczymy
 
 Szkic przygotowany przez narzędzie. Nic z niego nie jest w aplikacji ani w `content/`.
 
@@ -98,17 +99,19 @@ W zatwierdzonych paczkach {count} odpowiedzi nie ma objaśnienia budowy: {verbs}
 - **{whole} odpowiedzi: zamiana całego słowa.** Bezokolicznik nie daje tu rdzenia albo forma jest zbyt krótka na uczciwy podział. Zaimek przy irse jest osobnym blokiem.
 - **{stem} odpowiedzi: rdzeń i końcówka.** Bezokolicznik daje tu rdzeń: est-, hab-, d-, i-.
 
-Różnica wobec zlecenia: *habéis*, *demos* i *den* mają rdzeń i końcówkę, a nie zamianę całego słowa, bo są regularne (jak *coméis*, *hablemos*, *hablen*). Zamiana pokazałaby je w aplikacji jako „Silnie nieregularna”, a to nieprawda. *Doy* i *dé* zostały zgodnie ze zleceniem całą zamianą. Uczciwy byłby też podział d + oy, jak w *estoy*; wtedy aplikacja połączyłaby obie formy w „Podobnie”.
+Różnica wobec zlecenia: *habéis*, *dé*, *demos* i *den* mają rdzeń i końcówkę, a nie zamianę całego słowa, bo są zbudowane jak *coméis*, *hable*, *hablemos* i *hablen*; *dé* ma tylko dodatkowy znak akcentu. Zamiana pokazałaby je w aplikacji jako „Silnie nieregularna”, a to nieprawda. *Doy* zostało zgodnie ze zleceniem całą zamianą. Uczciwy byłby też podział d + oy, jak w *estoy*; wtedy aplikacja połączyłaby obie formy w „Podobnie”.
 
 | Forma | Odpowiedź | Sposób | Bloki | Objaśnienie |
 |---|---|---|---|---|
 {rows}
 
-## Czasowniki bez rozkazów
+## Rozkazy, których nie uczymy
 
-Paczka `szkic-rozkazy-nie-dotyczy` ma {gaps} wpisów „Nie dotyczy” dla {silent} czasowników, po jednym na osobę. {own} czasowników ma własny, wcześniejszy powód; pozostałe dostają: „{reason}”
+Paczka `szkic-rozkazy-nie-dotyczy` ma {gaps} wpisów „Nie dotyczy” dla {silent} czasowników, po jednym na osobę. {own} wpisów ma własny, wcześniejszy powód (np. *llover*, *soler*); pozostałe dostają: „{reason}”
 
-Do decyzji: „Nie dotyczy” znaczy w aplikacji, że formy nie ma. Przy części tych czasowników rozkaz istnieje i bywa używany, np. *¡Estate quieto!* albo *¡Piérdete!*. Dlatego powód mówi „rzadki lub nienaturalny”, a nie „nie istnieje”. Późniejsze dodanie takiej formy wymaga najpierw wycofania wpisu „Nie dotyczy”.
+Różnica wobec zlecenia: z listy 62 czasowników bez kart z rozkazem szkic pomija {in_use}. Ich polecenia są w zwykłym użyciu: *¡Estate quieto!*, *Importa el archivo*, *¡Piérdete!*, *Quiéreme*. „Nie dotyczy” byłoby tu nieprawdą, więc zostaje „Brak danych” do czasu dodania form.
+
+Do decyzji: „Nie dotyczy” znaczy w aplikacji, że formy nie ma. Przy większości tych czasowników polecenie twierdzące istnieje, tylko jest rzadkie albo książkowe, np. *Sepa usted que…*. Dlatego powód mówi „rzadkie lub nienaturalne”, a nie „nie istnieje”. Do rozstrzygnięcia, czy to wystarcza na wpis „Nie dotyczy”, zwłaszcza przy *saber*. Późniejsze dodanie takiej formy wymaga najpierw wycofania wpisu „Nie dotyczy”.
 
 Czasowniki: {silent_verbs}.
 
@@ -129,7 +132,7 @@ def shown(blocks) -> str:
     return " · ".join(signs[b[0]].format(*(t.strip() for t in b[1:])) for b in blocks)
 
 
-def report(forms: list[Form], gaps: list[dict], default: str) -> str:
+def report(forms: list[Form], gaps: list[dict], default: str, in_use: frozenset[str]) -> str:
     rows, ways, verbs = [], [], {}
     for form in forms:
         for answer in form.answers:
@@ -142,4 +145,4 @@ def report(forms: list[Form], gaps: list[dict], default: str) -> str:
     return REPORT.format(
         count=len(rows), verbs=", ".join(f"{v} {n}" for v, n in sorted(verbs.items(), key=lambda item: -item[1])),
         whole=ways.count(WHOLE), stem=ways.count(STEM), rows="\n".join(rows), gaps=len(gaps), silent=len(silent),
-        own=len({g["verbId"] for g in gaps if g["reasonPl"] != default}), reason=default, silent_verbs=", ".join(silent))
+        own=sum(g["reasonPl"] != default for g in gaps), in_use=", ".join(sorted(in_use)), reason=default, silent_verbs=", ".join(silent))

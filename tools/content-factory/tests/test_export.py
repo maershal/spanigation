@@ -6,7 +6,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from factory.check import problems
-from factory.export import RELEASES, build_pack, pack_bytes, write_pack
+from factory.export import COMMANDS_IN_USE, RELEASES, build_pack, pack_bytes, write_pack
 from factory.lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH
 from factory.ranking import TABLE
 
@@ -111,8 +111,8 @@ def test_draft_explanations_fill_every_gap_of_the_approved_library_and_nothing_e
 
 def test_draft_commands_do_not_overlap_with_any_form():
     draft = build_pack(RELEASES["szkic-rozkazy-nie-dotyczy"])
-    assert {g["verbId"] for g in draft["notApplicable"]} == NO_COMMANDS | NO_COMMANDS_FIFTH
-    assert len(draft["notApplicable"]) == 62 * 5 and not draft["forms"]
+    assert {g["verbId"] for g in draft["notApplicable"]} == (NO_COMMANDS | NO_COMMANDS_FIFTH) - COMMANDS_IN_USE
+    assert len(draft["notApplicable"]) == 58 * 5 and not draft["forms"]
     taken = {f["verbId"] for p in approved() for f in p["forms"] if f["category"] == "imp.aff"}
     assert not taken & {g["verbId"] for g in draft["notApplicable"]}
 
@@ -138,7 +138,7 @@ def test_a_replacement_covers_the_whole_infinitive():
             assert not any(b["op"] == "keep" for b in blocks)
         else:
             assert blocks[0]["op"] == "keep"
-    assert sum(any(b["op"] == "replace" for b in blocks) for blocks in builds.values()) == 78
+    assert sum(any(b["op"] == "replace" for b in blocks) for blocks in builds.values()) == 77
 
 
 def test_only_the_command_says_that_it_sounds_like_the_present():

@@ -17,7 +17,10 @@ FREQUENCY = ("Kolejność: częstość w wybranych źródłach, własne obliczen
 LEARNT = CORE + SECOND + THIRD + FOURTH
 CHECKED = ("Formy i objaśnienia z własnego silnika odmiany; proste formy porównane z angielskim Wikisłownikiem. "
            "{} napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-23. " + FREQUENCY)
-NOT_TAUGHT = "Rozkaz od tego czasownika jest w codziennym języku rzadki lub nienaturalny, dlatego go tu nie uczymy."
+NOT_TAUGHT = "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+# They have no cards with commands yet, but people do say *estate quieto* or *importa el archivo*, so it is a gap in the
+# library and not a form to rule out.
+COMMANDS_IN_USE = frozenset({"estar", "importar", "perderse", "querer"})
 START = (("presente", "ind.pres"), ("indefinido", "ind.pret"), ("imperfecto", "ind.impf"), ("perfecto", "ind.perf"))
 
 
@@ -72,9 +75,9 @@ RELEASES = {release.id: release for release in (
     Release("miejsca-w-rankingu-1-35", "Miejsca w rankingu – pierwsze 35 czasowników", FREQUENCY,
             TOOL.parents[1] / "content", (), CORE + SECOND, ranked=True),
     # Drafts that wait for spanish-checker and the owner. They only add records to verbs of the approved packs.
-    Release("szkic-rozkazy-nie-dotyczy", "Szkic – czasowniki bez rozkazów",
+    Release("szkic-rozkazy-nie-dotyczy", "Szkic – rozkazy, których nie uczymy",
             "Uzasadnienia napisane przez AI. Szkic do sprawdzenia, niezatwierdzony do nauki.", TOOL / "out", ("imp.aff",),
-            tuple(v for v in LEARNT + FIFTH if v.lemma in NO_COMMANDS | NO_COMMANDS_FIFTH), ranked=True,
+            tuple(v for v in LEARNT + FIFTH if v.lemma in (NO_COMMANDS | NO_COMMANDS_FIFTH) - COMMANDS_IN_USE), ranked=True,
             no_commands=NO_COMMANDS | NO_COMMANDS_FIFTH, only_gaps=True),
     Release("szkic-brakujace-objasnienia", "Szkic – objaśnienia form nieregularnych",
             "Bloki i objaśnienia napisane przez AI. Szkic do sprawdzenia, niezatwierdzony do nauki.", TOOL / "out",

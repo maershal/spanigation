@@ -6,7 +6,7 @@ from .check import problems
 from .compare import compare
 from .drafts import DRAFTS, plan, save, state
 from .engine import conjugate
-from .export import NOT_TAUGHT, RELEASES, TOOL, build_pack, unexplained, write_pack
+from .export import COMMANDS_IN_USE, NOT_TAUGHT, RELEASES, TOOL, build_pack, unexplained, write_pack
 from .lexicon import VERBS
 from .whole import report
 
@@ -63,7 +63,7 @@ def main() -> None:
             path, counts = write_pack(release)
             print(path, counts)
         path = TOOL / "out" / "missing_builds_report.md"
-        path.write_text(report(unexplained(missing), build_pack(silent)["notApplicable"], NOT_TAUGHT), "utf-8", newline="\n")
+        path.write_text(report(unexplained(missing), build_pack(silent)["notApplicable"], NOT_TAUGHT, COMMANDS_IN_USE), "utf-8", newline="\n")
         print(path)
     elif args.command == "status":
         for folder in sorted(DRAFTS.glob("[!.]*")):
