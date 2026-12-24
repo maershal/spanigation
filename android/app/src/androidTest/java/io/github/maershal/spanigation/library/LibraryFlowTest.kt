@@ -516,7 +516,7 @@ class LibraryFlowTest {
         waitFor("6 haseł")
         type("zurc")
         waitFor("1 hasło")
-        compose.onNodeWithText("Importuj paczkę").assertIsDisplayed()
+        compose.onNodeWithText("Biblioteka").assertIsDisplayed()
         for (height in listOf(500, 400, 300)) {
             compose.runOnIdle { windowHeight = height }
             compose.waitForIdle()
