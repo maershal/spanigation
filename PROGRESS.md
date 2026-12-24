@@ -233,7 +233,7 @@ Wykonane:
 - 350 testów lokalnych, w tym 4 nowe w `GrammarQuizCuesTest`, lint i kompilacja, także testów na emulator, bez błędów.
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `QuizFlowTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 30 z 30. Nowe plakietki obejrzano na zrzutach na 320 dp z tekstem 200% w obu motywach: mieszczą się w dwóch wierszach.
 
-Niewykonane: testy na emulatorze.
+Na emulatorze, na `b97a022`: te same trzy klasy, 30 z 30 bez powtórek. Obejrzano tam też pierwszą kartę quizu „Indefinido czy imperfecto?”.
 
 Wymagające właściciela: przejście trzech quizów na telefonie, także z TalkBackiem.
 

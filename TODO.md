@@ -249,7 +249,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Przed progiem 500: gdzie trzymać objaśnienia form. Przy 2000 czasowników wszystkie zajęłyby ok. 70 MiB (szacunek ze średniej z talii).
 
 ## Po podpowiedziach w quizach kontrastowych
-- [ ] Testy na emulatorze: `QuizFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`.
+- [x] Testy na emulatorze: `QuizFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest` (30 z 30).
 - [ ] Na telefonie: tematy „Ser vs estar”, „Indefinido vs imperfecto” i „Subjuntivo vs indicativo” z zakładki Quizy; czy TalkBack czyta wybór hiszpańskim głosem.
 - [ ] Przy najbliższej zmianie tekstów przewodników: przenieść wybór czasu z `GrammarQuizCues.kt` do bloku quizu w `grammar-v1`.
 
