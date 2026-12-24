@@ -259,9 +259,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
   - [ ] czas otwarcia czasownika ze wszystkimi 20 czasami.
 
 ## Po przewodnikach gramatycznych (P10)
-- [ ] Wszystkie pięć przewodników wymaga pełnego przejścia `spanish-checker` przed ostatecznym przyjęciem. Trzy kontrole szkicu są za nami, ale każda późniejsza zmiana tekstu wymaga następnej.
-- [ ] Właściciel: przeczytać przewodniki i zgodzić się na każdy z osobna. Dopiero wtedy jego skrót trafia do `APPROVED_GUIDES` i znika „Szkic do sprawdzenia”.
-- [ ] Właściciel: zgoda na paczkę `grammar-quiz-01` (25 zdań). Bez niej przewodnik zamiast quizu prowadzi do importu.
+- [x] Pełne przejście `spanish-checker` przez pięć przewodników przed przyjęciem (dwie pełne kontrole i kontrola poprawek). Każda późniejsza zmiana tekstu wymaga następnej.
+- [x] Właściciel przyjął treść pięciu przewodników i 25 zdań (2026-12-24).
+- [ ] Decyzja właściciela: czy wbudować paczkę `grammar-quiz-01` w aplikację. Zdania są przyjęte, ale paczka ma też 5 form z niezatwierdzonych paczek P09. Do tego czasu przewodnik prowadzi do importu.
 - [ ] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` i cały zestaw. W chmurze przeszły tylko na symulowanym Androidzie.
 - [ ] Sprawdzić w dle.rae.es *vestíos*, *digámoselo*, *acérquese* i *supe*.
 - [ ] Na telefonie z TalkBackiem: czy wiersz tabeli jest jednym przystankiem, a hiszpańskie fragmenty czyta głos hiszpański.

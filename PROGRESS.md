@@ -36,7 +36,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Przewodnik po czasach” w Bibliotece opisuje 20 czasów: regułę, końcówki, nieregularności, częste określenia i zdanie z *hablar*. Przykład prowadzi do odmiany czasownika, gdy hasło jest w bibliotece. Czas bez danych mówi, że notki i form jeszcze nie zaimportowano.
 
-- „Gramatyka” w Bibliotece ma pięć przewodników z tabelami, pułapkami i przykładami, oznaczonych „Szkic do sprawdzenia”. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Quiz na końcu pojawia się po zaimportowaniu paczki `grammar-quiz-01`.
+- „Gramatyka” w Bibliotece ma pięć przewodników z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Quiz na końcu pojawia się po zaimportowaniu paczki `grammar-quiz-01`.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
@@ -139,15 +139,15 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 2026-12-24 ([decyzje](DECISIONS.md) 200–205). Baza bez migracji. `docs/`, schemat paczki, `APPROVED_LIBRARY` i uprawnienia bez zmian. Tekst przewodników i 25 zdań napisano od zera.
 
 Wykonane w chmurze:
-- Testy lokalne (292), lint i kompilacja, także testów na emulator, bez błędów; lint zgłasza tylko nowsze wersje bibliotek.
+- Testy lokalne (293), lint i kompilacja, także testów na emulator, bez błędów; lint zgłasza tylko nowsze wersje bibliotek.
 - Testy narzędzia (740) i `factory check` paczki `grammar-quiz-01` razem z zatwierdzonymi paczkami, bez błędów.
 - `spanish-checker` trzy razy: formy bez błędów, uwagi naniesione, ostatnia kontrola poprawek bez błędów. *Vestíos*, *digámoselo*, *acérquese* i *supe* nie mają potwierdzenia w dle.rae.es.
-- Na symulowanym Androidzie (Robolectric), poza repozytorium: 10 z 10 nowych testów w `GrammarFlowTest` i `GrammarNavigationTest`, w tym tabele i pułapki na 320 dp z tekstem 200% w obu motywach oraz powrót z przewodnika do tej samej karty. Starsze testy ekranów, których dotyczy zmiana: z 185 nie przeszło 11. Trzy to znane ograniczenia symulacji, sześć tak samo zawodzi bez tych zmian, a `accentCanBeCorrectedOnce` i `quickBackAfterUnfoldingLosesNothing` przeszły po powtórzeniu.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: 11 z 11 nowych testów w `GrammarFlowTest` i `GrammarNavigationTest`, w tym tabele i pułapki na 320 dp z tekstem 200% w obu motywach oraz powrót z przewodnika do tej samej karty. Starsze testy ekranów, których dotyczy zmiana: z 185 nie przeszło 11. Trzy to znane ograniczenia symulacji, sześć tak samo zawodzi bez tych zmian, a `accentCanBeCorrectedOnce` i `quickBackAfterUnfoldingLosesNothing` przeszły po powtórzeniu.
 - Zrzuty obejrzane w obu motywach i przy tekście 200%.
 
 Niewykonane: testy na emulatorze i telefonie, TalkBack.
 
-Wymagają właściciela: zgoda na treść każdego przewodnika i na paczkę zdań.
+Właściciel przyjął treść pięciu przewodników i 25 zdań 2026-12-24, więc „Szkic do sprawdzenia” zniknął. Wymaga właściciela: czy wbudować paczkę zdań razem z jej 5 formami z niezatwierdzonych paczek P09.
 
 ## Przewodniki i szkice 14 czasów (P09)
 
