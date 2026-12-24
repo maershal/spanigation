@@ -1428,7 +1428,7 @@ class PracticeFlowTest {
         tapRow("consiguió")
         waitForRow("consiguió", isOpen = true)
         val names = allTexts().filter { it.startsWith("Posłuchaj") }
-        assertEquals("The infinitive, six forms and four examples", 11, names.size)
+        assertEquals("The infinitive, six forms, the sentence of the tense and its four examples", 12, names.size)
         assertEquals(names.size, names.toSet().size)
         tap("Posłuchaj: consiguió, él / ella / usted")
         tap("Posłuchaj: Ayer comí pizza.")
@@ -1444,15 +1444,20 @@ class PracticeFlowTest {
         waitFor("Przykłady")
         val note = checkNotNull(runBlocking { db.repository.note(VerbCategory.PRETERITE) })
         assertEquals(4, note.examples.size)
+        val table = allTexts().dropWhile { it != "O czasie" }.takeWhile { it != "Sens" }
+        assertEquals("Odrzuć -ar, -er albo -ir i dodaj końcówkę.", table[1])
+        assertEquals(listOf("Ayer hablé con mi hermana.", "Posłuchaj: Ayer hablé con mi hermana."), table.filter { "hermana" in it })
+        // Drawn in cells, but one sentence for a screen reader.
+        assertOnlyVisible("-aron")
+        compose.onNodeWithText("yo, -ar: -é, -er: -í, -ir: -í").assertExists()
         val expected = listOf(
-            "O czasie",
             "Sens", note.meaningPl,
             "Wskazówki", note.cuesPl,
             "Kontrast", note.contrastPl,
             "Pułapka", note.pitfallPl,
             "Przykłady",
         ) + note.examples.flatMap { listOf(it.es, it.pl, "Dlaczego? ${it.whyPl}", "Posłuchaj: ${it.es}") } + "Wróć do karty"
-        assertEquals(expected, allTexts().dropWhile { it != "O czasie" })
+        assertEquals(expected, allTexts().dropWhile { it != "Sens" })
         for (title in listOf("O czasie", "Sens", "Wskazówki", "Kontrast", "Pułapka", "Przykłady")) {
             compose.onNodeWithText(title).assert(isHeading())
         }
@@ -1513,7 +1518,9 @@ class PracticeFlowTest {
             when (item) {
                 "volver.perf.2pl" -> {
                     waitFor("Pomocnicze haber i nieregularny imiesłów.")
-                    assertOnlyVisible("habéis")
+                    // In the explanation and in the table of the tense.
+                    compose.onAllNodesWithText("habéis", useUnmergedTree = true).assertCountEquals(2)
+                    compose.onNodeWithText("habéis").assertDoesNotExist()
                     waitFor("Silnie nieregularna")
                     assertOnlyVisible("+ v")
                     assertOnlyVisible("· olver → uelto")

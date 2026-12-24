@@ -243,12 +243,11 @@ class VerbFlowTest {
     }
 
     @Test
-    fun noteOpensOnlyWhereItExistsAndReturnsToTheSamePlace() {
+    fun noteOpensAndReturnsToTheSamePlace() {
         open()
         val before = db.dump()
         tap(header("Presente"))
         tap(header(PRETERITE))
-        compose.onNodeWithText("O czasie: Presente").assertDoesNotExist()
         // The forms are read after the tap, and until then there is nothing to scroll.
         waitFor(hasText("salgo"))
         waitFor(hasText("salieron"))
@@ -262,6 +261,7 @@ class VerbFlowTest {
 
         compose.onNode(NOTE).assertHeightIsAtLeast(48.dp).performClick()
         waitFor(hasText("Wskazówki"))
+        waitFor(hasText("él / ella / usted, -ar: -ó, -er: -ió, -ir: -ió"))
         // Rotation and the end of the process.
         restart()
         waitFor(hasText("Wskazówki"))
@@ -281,6 +281,44 @@ class VerbFlowTest {
         assertEquals(position, top(NOTE), 1f)
         assertEquals(0, backs)
         assertEquals("Looking around writes nothing", before, db.dump())
+    }
+
+    @Test
+    fun aTenseWithoutANoteStillShowsHowItIsFormed() {
+        open()
+        tap(hasText("O czasie: Presente"))
+        waitFor(hasText("yo, -ar: -o, -er: -o, -ir: -o"))
+        waitFor(hasText("Brak notki o tym czasie."))
+        compose.onNodeWithText("Posłuchaj: Ellos hablan despacio en clase.").performScrollTo().performClick()
+        assertEquals(listOf("Ellos hablan despacio en clase."), speaker.heard)
+        restart()
+        waitFor(hasText("Brak notki o tym czasie."))
+        Espresso.pressBack()
+        waitFor(header("Presente"))
+        assertEquals(0, backs)
+    }
+
+    @Test
+    fun advancedTensesAreFoldedAwayUntilAskedFor() {
+        open()
+        compose.onNodeWithText("Pokaż czasy zaawansowane").assertDoesNotExist()
+        runBlocking { db.import(ADVANCED_PACK) }
+        val switch = hasText("Pokaż czasy zaawansowane")
+        reach(switch)
+        compose.onNode(header("Futuro compuesto")).assertDoesNotExist()
+        compose.onNode(switch).assertIsOff().assertHeightIsAtLeast(48.dp).performClick()
+        reach(header("Futuro compuesto"))
+        restart()
+        reach(header("Futuro compuesto"))
+        tap(switch)
+        compose.onNode(header("Futuro compuesto")).assertDoesNotExist()
+    }
+
+    @Test
+    fun startsAtAnAdvancedTenseThatIsShownAtOnce() {
+        open(start = VerbCategory.FUTURE_PERFECT)
+        runBlocking { db.import(ADVANCED_PACK) }
+        reach(hasText("habré salido"))
     }
 
     @Test
@@ -627,6 +665,14 @@ val TENSES_PACK = """
          "blocks": [{"op": "keep", "text": "sal"}, {"op": "remove", "text": "ir"}, {"op": "add", "text": "iera"}]}
       ],
       "notApplicable": [{"verbId": "salir", "category": "imp.aff", "person": "1pl", "reasonPl": "Przykład testowy"}]
+    }
+""".trimIndent()
+
+private val ADVANCED_PACK = """
+    {
+      "schemaVersion": 1, "packId": "advanced-01", "titlePl": "Rzadsze", "locale": "es-ES", "source": "test",
+      "verbs": [], "exercises": [],
+      "forms": [{"id": "salir.futperf.1sg", "verbId": "salir", "category": "ind.futperf", "person": "1sg", "answers": ["habré salido"]}]
     }
 """.trimIndent()
 

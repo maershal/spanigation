@@ -85,6 +85,7 @@ import io.github.maershal.spanigation.ui.practice.VerbHeader
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
+import io.github.maershal.spanigation.ui.tenses.Formation
 
 private val FIXED_TOP_HEIGHT = 560.dp
 private val MAX_WIDTH = 560.dp
@@ -92,7 +93,7 @@ private val MAX_WIDTH = 560.dp
 private val TAB_GAP = 8.dp
 private val TAB_PADDING = 4.dp
 
-/** One verb in all its tenses, or the note about one of them. Both backs lead from the note to the same table. */
+/** One verb in all its tenses, or the page about one of them. Both backs lead from the note to the same table. */
 @Composable
 fun VerbScreen(
     state: VerbState,
@@ -106,14 +107,14 @@ fun VerbScreen(
     // The tense whose note has just been read; the focus then goes back to its button.
     var cameFrom by rememberSaveable { mutableStateOf<VerbCategory?>(null) }
     val listen: ((String) -> Unit)? = if (state.canListen) actions::listen else null
-    val note = state.openNote
-    if (note != null) {
+    val content = state.content
+    val noteTense = state.openNote
+    if (noteTense != null && content is VerbContent.Ready) {
         BackHandler(onBack = actions::closeNote)
-        LaunchedEffect(note.category) { cameFrom = note.category }
-        key(note.category) { NotePage(note, listen, actions::closeNote, modifier) }
+        LaunchedEffect(noteTense) { cameFrom = noteTense }
+        key(noteTense) { NotePage(noteTense, content.notes[noteTense], listen, actions::closeNote, modifier) }
         return
     }
-    val content = state.content
     if (content !is VerbContent.Ready) {
         Unavailable(content, backLabel, onBack, actions::retry, modifier)
         return
@@ -150,7 +151,7 @@ fun VerbScreen(
                     item(key = "practice") {
                         PracticeSwitch(content.practice, state.saveFailed, actions::setVerbInPractice, actions::switchEverythingOn)
                     }
-                    items(coverage, key = { it.tense.code }) { tense ->
+                    items(state.listed(coverage), key = { it.tense.code }) { tense ->
                         TenseCard(
                             coverage = tense,
                             content = content,
@@ -161,6 +162,11 @@ fun VerbScreen(
                             takesFocus = tense.tense == cameFrom,
                             onFocused = { cameFrom = null },
                         )
+                    }
+                    item(key = "advanced") {
+                        if (coverage.any { it.tense.isAdvanced }) {
+                            SwitchRow(R.string.tenses_show_advanced, state.place.showsAdvanced, actions::setAdvancedShown)
+                        }
                     }
                     item(key = "examples") {
                         val examples = content.examples(state.place.tab)
@@ -294,9 +300,7 @@ private fun TenseCard(
         coverage.forms < coverage.possible -> stringResource(R.string.tenses_coverage, coverage.forms, coverage.possible)
         else -> null
     }
-    val noteButton = @Composable {
-        if (tense in content.notes) NoteButton(tense, { actions.openNote(tense) }, takesFocus, onFocused)
-    }
+    val noteButton = @Composable { NoteButton(tense, { actions.openNote(tense) }, takesFocus, onFocused) }
     Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (isEnlarged) {
@@ -437,17 +441,24 @@ private fun MissingTenses(tenses: List<VerbCategory>) {
 }
 
 @Composable
-private fun NotePage(note: CategoryNote, listen: ((String) -> Unit)?, onBack: () -> Unit, modifier: Modifier) {
+private fun NotePage(
+    tense: VerbCategory,
+    note: CategoryNote?,
+    listen: ((String) -> Unit)?,
+    onBack: () -> Unit,
+    modifier: Modifier,
+) {
     val focus = remember { FocusRequester() }
     ScreenColumn(modifier, spacing = 8.dp) {
         ScreenHeader(stringResource(R.string.book_note_title), R.string.tenses_note_back, onBack)
         InfoCard {
             Text(
-                text = spanish(categoryLabel(note.category)),
+                text = spanish(categoryLabel(tense)),
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.focusRequester(focus).focusable(),
             )
-            Note(note, listen)
+            Formation(tense, listen)
+            if (note == null) Text(stringResource(R.string.book_no_note)) else Note(note, listen)
         }
         MainButton(stringResource(R.string.tenses_note_back), onBack)
     }

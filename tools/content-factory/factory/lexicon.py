@@ -200,7 +200,7 @@ _ONLY_THIRD = "O pogodzie mówi się tylko w trzeciej osobie liczby pojedynczej,
 _WEATHER = dict.fromkeys((*_NOT_THIRD, "3pl", "imp.aff", "imp.neg"), _ONLY_THIRD)
 _SOLER = "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
 _NOT_SOLER = ("ind.pret", "ind.perf", "ind.plup", "ind.fut", "ind.futperf", "ind.cond", "ind.condperf", "imp.aff", "imp.neg",
-              "peri.ir_a", "peri.estar_ger", "peri.acabar_de")
+              "peri.ir_a", "peri.estar_ger", "peri.acabar_de", "subj.perf", "subj.impf", "subj.plup", "nf.ger", "nf.part")
 _IR = next(verb for verb in CORE if verb.lemma == "ir").full
 
 # Verbs up to A2 and early B1: the next families of the ranking and everyday words that rank low or not at all
@@ -545,6 +545,14 @@ NO_COMMANDS = frozenset("""
     perderse pertenecer poder preferir pretender querer referirse
     resfriarse resultar saber significar soler sonar suceder sufrir tardar valer
 """.split())
+# The same rule as for commands: a form that only a table knows would take the place of a useful card.
+# States are not going on right now: estoy sabiendo. Some of them do say it in the third person, e.g. me está gustando.
+NO_PROGRESSIVE = frozenset("""
+    apetecer caber consistir corresponder costar deber depender encantar existir faltar gustar importar interesar llamarse
+    merecer parecer parecerse pertenecer poder preferir querer saber significar valer
+""".split())
+# Nor have they just happened: acabo de costar. Acabo de saberlo is natural, but it means that somebody has found out.
+NO_JUST_DONE = NO_PROGRESSIVE | {"desear", "doler", "durar", "necesitar", "pretender", "tardar"}
 NO_COMMANDS_FIFTH = frozenset({"causar", "constituir", "poseer", "surgir"})
 
 # Verbs that only test the rules. They have no meanings and are never exported.

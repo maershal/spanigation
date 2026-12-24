@@ -83,6 +83,7 @@ import io.github.maershal.spanigation.ui.categoryLabel
 import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.spanish
+import io.github.maershal.spanigation.ui.tenses.Formation
 import io.github.maershal.spanigation.ui.theme.LocalPalette
 
 /**
@@ -143,6 +144,7 @@ internal fun BookContent(
         )
     }
     InfoCard(stringResource(R.string.book_note_title)) {
+        Formation(book.page.category, listen)
         val note = book.page.note
         if (note == null) Text(stringResource(R.string.book_no_note)) else Note(note, listen)
     }

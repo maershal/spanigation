@@ -73,6 +73,7 @@ class LibraryFlowTest {
     private val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = true))
     private lateinit var viewModel: LibraryViewModel
     private var imports = 0
+    private var guides = 0
     private val opened = mutableListOf<String>()
 
     private fun open(width: Int? = null, fontScale: Float = 1f, darkTheme: Boolean = false) {
@@ -81,7 +82,7 @@ class LibraryFlowTest {
             val content = @Composable {
                 SpanigationTheme(darkTheme) {
                     val state by viewModel.state.collectAsStateWithLifecycle()
-                    LibraryScreen(state, viewModel, onImport = { imports++ }, onOpenVerb = { verbId, tense, formId ->
+                    LibraryScreen(state, viewModel, onImport = { imports++ }, onTenseGuides = { guides++ }, onOpenVerb = { verbId, tense, formId ->
                         opened += listOfNotNull(verbId, tense?.name, formId).joinToString(" ")
                     })
                 }
@@ -141,6 +142,8 @@ class LibraryFlowTest {
         scrollTo(hasText("Importuj paczkę"))
         compose.onNodeWithText("Importuj paczkę").performClick()
         assertEquals(1, imports)
+        compose.onNodeWithText("Przewodnik po czasach").assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals(1, guides)
     }
 
     private fun importRanked() = runBlocking {
@@ -484,7 +487,9 @@ class LibraryFlowTest {
         runBlocking { db.loadStarterDeck() }
         open(width = 320, fontScale = 2f, darkTheme = darkTheme)
         waitFor("12 haseł")
-        compose.onNodeWithText("Importuj paczkę").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        for (button in listOf("Przewodnik po czasach", "Importuj paczkę")) {
+            compose.onNodeWithText(button).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
         scrollTo(hasText("vivir"))
         compose.onNodeWithText("vivir").assertIsDisplayed()
         compose.onNode(hasSetTextAction()).assertIsDisplayed()

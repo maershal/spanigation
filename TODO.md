@@ -155,7 +155,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Właściciel: wypróbować „Zmień zestaw” na telefonie z 400 czasownikami.
 - [x] Regularność, czasowniki zwrotne i ulubione w zestawie (P05).
 - [ ] Reszta zestawu ze specyfikacji: poziomy i „Zapisz zestaw”.
-- [ ] Zawężenie osób pomija gerundio i participio, bo nie mają osoby. Gdy trafią do biblioteki, ekran ma to powiedzieć.
+- [x] Zawężenie osób pomija gerundio i participio, bo nie mają osoby. Ekran to mówi i pozwala je dołączyć (P09, decyzja 197).
 - [ ] Obejrzeć ekran poziomo i z TalkBackiem.
 
 ## Po wygodzie rundy (P02)
@@ -242,6 +242,21 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Przy następnym wydaniu talii startowej poprawić w `source` wzmiankę o SpanishDict. Sama zmiana pliku unieważnia zgodę na wydanie.
 - [ ] Znaleźć osobę biegłą w hiszpańskim z Hiszpanii do oceny próbki zdań, najpóźniej przy progu 100.
 - [ ] Przed progiem 500: gdzie trzymać objaśnienia form. Przy 2000 czasowników wszystkie zajęłyby ok. 70 MiB (szacunek ze średniej z talii).
+
+## Po przewodnikach i szkicach 14 czasów (P09)
+- [ ] Testy na emulatorze. W chmurze przeszły tylko na symulowanym Androidzie.
+- [ ] Właściciel: uruchomić `spanish-checker` na każdej paczce, zanim ją zatwierdzi, i przeczytać raport. Dopiero po zgodzie plik trafia z `out/` do `content/`, a jego skrót do `APPROVED_LIBRARY` (osobny PR).
+- [ ] Uruchomić `factory compare` na komputerze z `private-data/wiktionary`. W chmurze tych plików nie ma. Czasów złożonych i konstrukcji to porównanie nie obejmuje.
+- [ ] Decyzja właściciela: osobna, krótsza lista pominięć dla zakazów. Dziś brakuje częstych *no te enfades, no te equivoques, no tardes*.
+- [ ] Sprawdzić w dle.rae.es *friais*, *riais* i *imprimido*.
+- [ ] Czasowniki 401–430 nie mają jeszcze tych 14 czasów.
+- [ ] Na telefonie z TalkBackiem: czy wiersz tabeli końcówek jest jednym przystankiem i czyta go głos hiszpański.
+- [ ] Budżet pamięci przed wbudowaniem 14 paczek (17,6 MiB JSON, ok. 0,9 MiB po spakowaniu, 28 231 form):
+  - [ ] rozmiar APK przed i po,
+  - [ ] rozmiar bazy na telefonie przed i po,
+  - [ ] czas i szczyt pamięci pierwszego wczytania; paczki mają być czytane po jednej,
+  - [ ] czas ułożenia rundy i otwarcia „Zmień zestaw” przy ok. 43 tysiącach form,
+  - [ ] czas otwarcia czasownika ze wszystkimi 20 czasami.
 
 ## Przed etapem 14
 - [ ] Zmierzyć planowanie na telefonie przy 2000 haseł; w razie potrzeby grupować kandydatów już w zapytaniu.

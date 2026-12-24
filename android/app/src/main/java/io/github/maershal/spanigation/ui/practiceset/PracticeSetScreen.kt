@@ -46,10 +46,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
-import io.github.maershal.spanigation.domain.content.CategoryGroup
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.content.formation
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.INFINITIVE_ENDINGS
 import io.github.maershal.spanigation.domain.library.MissingChoice
@@ -63,11 +63,13 @@ import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.moodLabel
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.practice.SwitchRow
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
 import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.spanish
+import io.github.maershal.spanigation.ui.tenses.anchorText
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 
 /** Chooses tenses, persons and kinds of verbs. Nothing changes before "Zastosuj". */
@@ -111,20 +113,42 @@ fun PracticeSetScreen(
 
 @Composable
 private fun Tenses(draft: PracticeSetDraft, change: ((PracticeSetDraft) -> PracticeSetDraft) -> Unit) {
+    val (advanced, basic) = draft.offeredCategories.partition { it.isAdvanced }
     InfoCard(stringResource(R.string.set_tenses)) {
-        for ((mood, tenses) in draft.offeredCategories.groupBy { it.group.mood }) {
-            Column {
-                if (tenses.size > 1) {
-                    AllRow(stringResource(mood), groupState(tenses.count { it in draft.categories }, tenses.size)) { isOn ->
-                        change { it.withCategories(tenses, isOn) }
-                    }
-                }
-                for (tense in tenses) {
-                    CheckRow(spanish(tense.nameEs), tense in draft.categories, isNested = tenses.size > 1) { isOn ->
-                        change { it.withCategories(listOf(tense), isOn) }
-                    }
-                }
+        for ((mood, tenses) in basic.groupBy { it.group.moodLabel }) TenseGroup(mood, tenses, draft, change)
+        if (advanced.isNotEmpty()) {
+            // A stored choice must not stay out of sight.
+            var showsAdvanced by rememberSaveable { mutableStateOf(advanced.any { it in draft.categories }) }
+            SwitchRow(R.string.tenses_show_advanced, showsAdvanced) { isShown ->
+                showsAdvanced = isShown
+                if (!isShown) change { it.withCategories(advanced, isSelected = false) }
             }
+            if (showsAdvanced) TenseGroup(R.string.tenses_advanced, advanced, draft, change)
+        }
+    }
+}
+
+/** Every tense with a sentence that reminds what it is for. */
+@Composable
+private fun TenseGroup(
+    @StringRes title: Int,
+    tenses: List<VerbCategory>,
+    draft: PracticeSetDraft,
+    change: ((PracticeSetDraft) -> PracticeSetDraft) -> Unit,
+) {
+    Column {
+        if (tenses.size > 1) {
+            AllRow(stringResource(title), groupState(tenses.count { it in draft.categories }, tenses.size)) { isOn ->
+                change { it.withCategories(tenses, isOn) }
+            }
+        }
+        for (tense in tenses) {
+            CheckRow(
+                label = spanish(tense.nameEs),
+                isOn = tense in draft.categories,
+                isNested = tenses.size > 1,
+                detail = anchorText(tense.formation.anchor),
+            ) { isOn -> change { it.withCategories(listOf(tense), isOn) } }
         }
     }
 }
@@ -151,6 +175,12 @@ private fun Persons(draft: PracticeSetDraft, change: ((PracticeSetDraft) -> Prac
         ) { isSkipped -> change { it.withPersons(listOf(plural), !isSkipped) } }
         Pronouns(draft, change)
         if (draft.isWithoutFirstPerson) Secondary(spanishInPolish(R.string.set_no_first_person, "yo"))
+        if (draft.canIncludeNoPerson) {
+            CheckRow(AnnotatedString(stringResource(R.string.set_include_no_person)), draft.includeNoPerson) { isOn ->
+                change { it.copy(includeNoPerson = isOn) }
+            }
+            Secondary(spanishInPolish(R.string.set_no_person_hint, "gerundio", "participio"))
+        }
     }
 }
 
@@ -276,8 +306,14 @@ private fun Ranks(draft: PracticeSetDraft, change: ((PracticeSetDraft) -> Practi
 }
 
 @Composable
-private fun CheckRow(label: AnnotatedString, isOn: Boolean, isNested: Boolean = false, onChange: (Boolean) -> Unit) {
-    ChoiceRow(Modifier.toggleable(isOn, role = Role.Checkbox, onValueChange = onChange), label, isNested) {
+private fun CheckRow(
+    label: AnnotatedString,
+    isOn: Boolean,
+    isNested: Boolean = false,
+    detail: AnnotatedString? = null,
+    onChange: (Boolean) -> Unit,
+) {
+    ChoiceRow(Modifier.toggleable(isOn, role = Role.Checkbox, onValueChange = onChange), label, isNested, detail = detail) {
         Checkbox(isOn, onCheckedChange = null)
     }
 }
@@ -312,6 +348,7 @@ private fun ChoiceRow(
     label: AnnotatedString,
     isNested: Boolean = false,
     isStrong: Boolean = false,
+    detail: AnnotatedString? = null,
     control: @Composable () -> Unit,
 ) {
     Row(
@@ -320,7 +357,10 @@ private fun ChoiceRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         control()
-        Text(label, fontWeight = if (isStrong) FontWeight.Bold else FontWeight.Normal)
+        Column {
+            Text(label, fontWeight = if (isStrong) FontWeight.Bold else FontWeight.Normal)
+            if (detail != null) Secondary(detail)
+        }
     }
 }
 
@@ -384,15 +424,6 @@ private val MissingChoice.message: Int
         MissingChoice.ENDING -> R.string.set_no_ending
     }
 
-private val CategoryGroup.mood: Int
-    get() = when (this) {
-        CategoryGroup.INDICATIVO_START, CategoryGroup.INDICATIVO_FURTHER -> R.string.tenses_indicative
-        CategoryGroup.SUBJUNTIVO -> R.string.tenses_subjunctive
-        CategoryGroup.IMPERATIVO -> R.string.set_commands
-        CategoryGroup.NON_FINITE -> R.string.set_non_finite
-        CategoryGroup.PERIPHRASIS -> R.string.set_periphrasis
-    }
-
 private object NoActions : PracticeSetActions {
     override fun change(change: (PracticeSetDraft) -> PracticeSetDraft) = Unit
     override fun apply() = Unit
@@ -402,7 +433,7 @@ private val PreviewState = PracticeSetState(
     draft = PracticeSetDraft.of(
         FormFilter(categories = setOf(VerbCategory.PRESENT), maxRank = 100),
         PracticeChoices(
-            listOf(VerbCategory.PRESENT, VerbCategory.PRETERITE, VerbCategory.FUTURE, VerbCategory.COMMAND),
+            listOf(VerbCategory.PRESENT, VerbCategory.PRETERITE, VerbCategory.FUTURE, VerbCategory.FUTURE_PERFECT, VerbCategory.COMMAND),
             lastRank = 400,
             unrankedVerbs = 15,
             favorites = 3,

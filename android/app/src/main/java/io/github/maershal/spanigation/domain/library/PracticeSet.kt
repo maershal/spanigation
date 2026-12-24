@@ -46,11 +46,18 @@ data class PracticeSetDraft(
     /** One of [PRONOMINAL_CHOICES]. A stored set may hold another one, which is then only carried over. */
     val pronominal: Set<Boolean?> = emptySet(),
     val favoritesOnly: Boolean = false,
-    /** The stored set names [Person.NONE], which is never a part of [persons]. Dropped once persons are left out. */
+    /**
+     * Whether gerunds and participles stay although some persons are left out. [Person.NONE] itself is never a part of
+     * [persons], and it needs no choice while all of them are selected.
+     */
     val includeNoPerson: Boolean = false,
 ) {
     /** Also tenses of the stored set that have left the library, so that they can be switched off. */
     val offeredCategories: List<VerbCategory> = (choices.categories + categories).distinct().sorted()
+
+    /** Some of the chosen tenses have no persons, so choosing persons would silently leave them out. */
+    val canIncludeNoPerson: Boolean
+        get() = categories.any { Person.NONE in it.persons } && !persons.containsAll(ALL_PERSONS)
 
     /** Null means every verb. Places that would not leave out any ranked verb are not offered. */
     val offeredRanks: List<Int?> =
@@ -93,7 +100,6 @@ data class PracticeSetDraft(
     fun withPersons(changed: Collection<Person>, isSelected: Boolean) = copy(
         persons = if (isSelected) persons + changed else persons - changed.toSet(),
         skippedPronouns = skippedPronouns - changed.flatMap { it.pronouns }.toSet(),
-        includeNoPerson = includeNoPerson && isSelected,
     )
 
     /** The last pronoun switches the whole person off, and the first one switches it on for that pronoun alone. */
@@ -117,15 +123,18 @@ data class PracticeSetDraft(
 
     /**
      * Null when something is [missing]. Everything selected gives no restriction, so that a tense imported later joins
-     * the set by itself.
+     * the set by itself. An advanced one joins only when all advanced ones offered now are selected too.
      */
     fun toFilter(): FormFilter? {
         if (missing != null) return null
         val asked = persons.flatMap { it.pronouns }
         val pronouns = if (asked.any { it in skippedPronouns }) asked.toSet() - skippedPronouns else emptySet()
         val areAllPersons = persons.containsAll(ALL_PERSONS)
+        val (advanced, basic) = choices.categories.partition { it.isAdvanced }
+        val areAllTenses = categories.containsAll(choices.categories)
+        val areAllBasic = basic.isNotEmpty() && categories.containsAll(basic) && categories.none { it.isAdvanced }
         return FormFilter(
-            categories = if (categories.containsAll(choices.categories)) emptySet() else categories,
+            categories = if (areAllTenses || areAllBasic) emptySet() else categories,
             persons = when {
                 areAllPersons && pronouns.isEmpty() -> emptySet()
                 // Leaving out one pronoun says nothing about forms without a person, and pronouns alone would drop them.
@@ -139,6 +148,7 @@ data class PracticeSetDraft(
             includeUnranked = maxRank != null && includeUnranked,
             endings = if (endings.containsAll(INFINITIVE_ENDINGS)) emptySet() else endings,
             favoritesOnly = favoritesOnly,
+            withAdvanced = areAllTenses && advanced.isNotEmpty(),
         )
     }
 
@@ -160,7 +170,9 @@ data class PracticeSetDraft(
                 .filterTo(mutableSetOf()) { filter.pronouns.isEmpty() || it.pronouns.any(filter.pronouns::contains) }
             return PracticeSetDraft(
                 choices = choices,
-                categories = filter.categories.ifEmpty { choices.categories.toSet() },
+                categories = filter.categories.ifEmpty {
+                    choices.categories.filterTo(mutableSetOf()) { filter.withAdvanced || !it.isAdvanced }
+                },
                 persons = persons,
                 maxRank = filter.maxRank,
                 includeUnranked = filter.includeUnranked,
@@ -173,7 +185,7 @@ data class PracticeSetDraft(
                 endings = filter.endings.ifEmpty { INFINITIVE_ENDINGS.toSet() },
                 pronominal = filter.pronominal,
                 favoritesOnly = filter.favoritesOnly,
-                includeNoPerson = Person.NONE in filter.persons,
+                includeNoPerson = Person.NONE in filter.persons && !persons.containsAll(ALL_PERSONS),
             )
         }
     }

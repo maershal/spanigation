@@ -44,6 +44,9 @@ import io.github.maershal.spanigation.ui.quiz.QuizHomeViewModel
 import io.github.maershal.spanigation.ui.quiz.QuizPlayScreen
 import io.github.maershal.spanigation.ui.quiz.QuizPlayViewModel
 import io.github.maershal.spanigation.ui.quiz.QuizStep
+import io.github.maershal.spanigation.ui.tenses.TenseGuideScreen
+import io.github.maershal.spanigation.ui.tenses.TenseGuideViewModel
+import io.github.maershal.spanigation.ui.tenses.TenseGuidesScreen
 import io.github.maershal.spanigation.ui.undo.UndoScreen
 import io.github.maershal.spanigation.ui.undo.UndoViewModel
 
@@ -59,6 +62,10 @@ private const val PRACTICE_VERB_ROUTE = "$PRACTICE_ROUTE/{$VERB_ID}/{$TENSE}"
 private const val QUIZ_ROUTE = "quiz/play"
 private const val QUIZ_VERB_ROUTE = "$QUIZ_ROUTE/{$VERB_ID}/{$TENSE}"
 private val PROGRESS_VERB_ROUTE = "${Section.PROGRESS.route}/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FORM}"
+
+/** Pages about tenses, opened from the library and still a part of it. */
+private const val TENSES_ROUTE = "tenses"
+private const val TENSE_GUIDE_ROUTE = "$TENSES_ROUTE/{$TENSE}"
 private const val IMPORT_ROUTE = "import"
 private const val UNDO_ROUTE = "undo"
 private const val SET_ROUTE = "set"
@@ -202,6 +209,7 @@ fun SpanigationApp(container: AppContainer) {
                     state = state,
                     actions = viewModel,
                     onImport = openImport,
+                    onTenseGuides = { navigation.navigate(TENSES_ROUTE) { launchSingleTop = true } },
                     onOpenVerb = { verbId, tense, formId ->
                         // An argument left out is null. IDs and codes hold only characters that need no escaping.
                         val found = listOfNotNull(tense?.let { "$TENSE=${it.code}" }, formId?.let { "$FORM=$it" })
@@ -211,9 +219,30 @@ fun SpanigationApp(container: AppContainer) {
                 )
             }
             composable(LIBRARY_VERB_ROUTE, listOf(optional(TENSE), optional(FORM))) { entry ->
-                VerbDestination(container, entry, R.string.tenses_back_to_list) {
+                val isFromGuide = remember { navigation.previousBackStackEntry?.destination?.route == TENSE_GUIDE_ROUTE }
+                VerbDestination(container, entry, if (isFromGuide) R.string.guide_back else R.string.tenses_back_to_list) {
                     navigation.popBackStack(LIBRARY_VERB_ROUTE, inclusive = true)
                 }
+            }
+            composable(TENSES_ROUTE) {
+                TenseGuidesScreen(
+                    onOpen = { navigation.navigate("$TENSES_ROUTE/${it.code}") { launchSingleTop = true } },
+                    onBack = { navigation.popBackStack(TENSES_ROUTE, inclusive = true) },
+                )
+            }
+            composable(TENSE_GUIDE_ROUTE) { entry ->
+                val tense = checkNotNull(entry.arguments?.getString(TENSE)?.let(VerbCategory::fromCode))
+                val viewModel = viewModel { TenseGuideViewModel(tense, container.library, container.speaker) }
+                ListeningWhileResumed(container.speaker)
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                TenseGuideScreen(
+                    state = state,
+                    actions = viewModel,
+                    onOpenVerb = { verbId, shown ->
+                        navigation.navigate("${Section.LIBRARY.route}/$verbId?$TENSE=${shown.code}") { launchSingleTop = true }
+                    },
+                    onBack = { navigation.popBackStack(TENSE_GUIDE_ROUTE, inclusive = true) },
+                )
             }
             composable(Section.PROGRESS.route) {
                 val viewModel = viewModel {
@@ -304,9 +333,9 @@ fun SpanigationApp(container: AppContainer) {
     }
 }
 
-/** A verb opened inside a section still belongs to it. */
+/** A verb or a guide opened inside a section still belongs to it. */
 private fun sectionOf(route: String?): Section? = when (route) {
-    LIBRARY_VERB_ROUTE -> Section.LIBRARY
+    LIBRARY_VERB_ROUTE, TENSES_ROUTE, TENSE_GUIDE_ROUTE -> Section.LIBRARY
     PROGRESS_VERB_ROUTE -> Section.PROGRESS
     else -> Section.entries.find { it.route == route }
 }
