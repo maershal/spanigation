@@ -192,7 +192,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po quizach (P04)
 - [ ] Właściciel: wypróbować quiz na telefonie, także przerwanie w połowie, „Posłuchaj” i „Powtórz błędy”.
 - [ ] Zdecydować, czy quiz ma brać zdania z zestawu z „Dzisiaj” (decyzja 171), czy z całej biblioteki.
-- [ ] Obejrzeć ekrany quizu i trzy sekcje paska w obu motywach, na 320 dp z tekstem 200% i z TalkBackiem.
+- [x] Ekrany quizu i trzy sekcje paska obejrzane na emulatorze w obu motywach i z tekstem 200% (2026-12-24).
+- [ ] Przy tekście 200% i długim zdaniu klawiatura zasłania dół pola odpowiedzi. Przewijać tak, aby całe pole było nad nią.
+- [ ] Sprawdzić quiz z TalkBackiem i na ekranie 320 dp z tekstem 200%.
 - [ ] Zgodę na ukrywanie czasu i osoby można dać tylko po odpowiedzi wpisanej. W quizie w myślach ocena od razu otwiera następne zdanie.
 - [ ] Cofnięcie oceny po zmianie zgody może pominąć to zdanie bez oceny, gdy zmieniły się dopuszczone odpowiedzi.
 

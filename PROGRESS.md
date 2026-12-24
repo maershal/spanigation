@@ -150,8 +150,12 @@ Niewykonane jeszcze: kompilacja aplikacji, lint, pełne testy lokalne, testy na 
 | Testy lokalne | 243 z 243, w tym zapis ukrytych wskazówek w filtrze rundy |
 | Lint, `INTERNET` | 0 błędów, 5 ostrzeżeń o nowszych wersjach bibliotek; uprawnienia brak |
 | Zapytania o formy alternatywne, zgody i wybór zdań na bazie SQLite ze schematu wersji 4 | Forma wycofana pominięta, zgoda dla starszej wersji zdania nie działa |
+| Testy na emulatorze (API 37, 2026-12-24) | 320 testów: 319 udanych, 0 błędów, pominięty `InstalledVoiceTest`. Nowe i zmienione klasy: 91 z 91 |
+| Ekrany quizu, jasny i ciemny motyw | Przy tekście 100% nic się nie ucina, pole i „Sprawdź” mieszczą się nad klawiaturą. Przy 200% trzy sekcje paska stoją w jednym rzędzie |
 
-Niewykonane jeszcze: testy na emulatorze (nowe `QuizFlowTest` oraz rozszerzone `SectionBarTest`, `SessionRepositoryTest`, `LibraryRepositoryTest`, `MainActivityTest`), oglądanie ekranów, prawdziwy głos es-ES, TalkBack i telefon właściciela.
+Znane ograniczenie: przy tekście 200% i długim zdaniu klawiatura zasłania dół pola odpowiedzi, a pasek liter i „Sprawdź” są pod nią.
+
+Niewykonane: odsłuch zdania prawdziwym głosem es-ES (na emulatorze przycisku nie było), TalkBack, telefon właściciela.
 
 ## Sprawdzone przy nowych sposobach odpowiadania (P03)
 
