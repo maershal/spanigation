@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.ui.library
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -138,10 +139,16 @@ fun LibraryScreen(
 
     // A restored position would be lost in a list that has no rows yet, so it is taken up only with the results.
     val gridState = if (results == VerbResults.Loading) remember { LazyGridState() } else rememberLazyGridState()
+    val isEnlarged = LocalDensity.current.fontScale > STACKING_SCALE
+    // Large controls and a keyboard would leave no room for what has been found.
+    val isCompact = isEnlarged && results is VerbResults.Ready && results.query.isNotBlank()
     if (results is VerbResults.Ready) {
         ReturnToTopOnChange(
-            "${results.order}:${results.filter}:${results.query}", { gridState.firstVisibleItemIndex }, { gridState.scrollToItem(it) },
+            choice = "${results.order}:${results.filter}:${results.query}",
+            firstVisible = { if (isCompact) CONTROLS_INDEX else gridState.firstVisibleItemIndex },
+            scrollTo = { gridState.scrollToItem(it) },
         )
+        if (isCompact) KeepTitleAwayWhenShrinking(gridState)
         LaunchedEffect(gridState, results.query, results.order, results.filter, results.matches.size, results.total) {
             snapshotFlow { gridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0 }
                 .first { it >= results.matches.size - ROWS_AHEAD }
@@ -155,10 +162,9 @@ fun LibraryScreen(
     // The index of the verb to jump to, until it has been loaded.
     var jumpTarget by rememberSaveable { mutableStateOf<Int?>(null) }
 
-    val isEnlarged = LocalDensity.current.fontScale > STACKING_SCALE
     val isGrid = state.layout == VerbLayout.GRID && !isEnlarged
     val headers = if (results is VerbResults.Ready) {
-        headers(state, results, actions, showsLayout = !isEnlarged) { index ->
+        headers(state, results, actions, showsLayout = !isEnlarged, isCompact) { index ->
             jumpTarget = index
             actions.loadUpTo(index)
         }
@@ -247,6 +253,7 @@ private fun headers(
     results: VerbResults.Ready,
     actions: LibraryActions,
     showsLayout: Boolean,
+    isCompact: Boolean,
     onJump: (index: Int) -> Unit,
 ): List<Header> = buildList {
     add(
@@ -259,10 +266,14 @@ private fun headers(
             )
         },
     )
-    if (results.hasRanks) add(Header(":order") { OrderChoice(state.order, actions::sortBy) })
+    if (isCompact) {
+        add(Header(":choices") { ChoicesInALine(state, results.hasRanks, actions) })
+    } else if (results.hasRanks) {
+        add(Header(":order") { OrderChoice(state.order, actions::sortBy) })
+    }
     if (state.choiceFailed) add(Header(":failed") { SaveFailed(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) })
     // An empty library has nothing to divide.
-    if (results.total > 0 || results.query.isNotBlank() || results.filter != VerbFilter.ALL) {
+    if (!isCompact && (results.total > 0 || results.query.isNotBlank() || results.filter != VerbFilter.ALL)) {
         add(Header(":filter") { FilterChoice(state.filter, actions::filterBy) })
     }
     if (results.filter == VerbFilter.SWITCHED_OFF && !results.switchedOff.isNothing) {
@@ -281,6 +292,21 @@ internal fun ReturnToTopOnChange(choice: String, firstVisible: () -> Int, scroll
             shownChoice = choice
             // The controls stay where they are, also when the title has been scrolled away.
             if (firstVisible() >= CONTROLS_INDEX) scrollTo(CONTROLS_INDEX)
+        }
+    }
+}
+
+/**
+ * As long as everything fits, a list cannot scroll its title away. When the keyboard then takes its part of the screen,
+ * the title would stay and push the results under it.
+ */
+@Composable
+private fun KeepTitleAwayWhenShrinking(gridState: LazyGridState) {
+    LaunchedEffect(gridState) {
+        var height = 0
+        snapshotFlow { gridState.layoutInfo.viewportSize.height }.collect {
+            if (it < height && gridState.firstVisibleItemIndex < CONTROLS_INDEX) gridState.scrollToItem(CONTROLS_INDEX)
+            height = it
         }
     }
 }
@@ -427,9 +453,7 @@ private fun CountRow(
 @Composable
 private fun OrderChoice(selected: VerbOrder, onSelect: (VerbOrder) -> Unit) {
     val name = stringResource(R.string.verbs_order_name)
-    val labels = VerbOrder.entries.associateWith {
-        stringResource(if (it == VerbOrder.ALPHABET) R.string.verbs_order_alphabet else R.string.verbs_order_frequency)
-    }
+    val labels = VerbOrder.entries.associateWith { orderLabel(it) }
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         val style = MaterialTheme.typography.labelLarge
         val isInOneRow = fitInOneRow(labels.values.toList(), style, maxWidth, ORDER_GAP, ORDER_PADDING)
@@ -450,6 +474,10 @@ private fun OrderChoice(selected: VerbOrder, onSelect: (VerbOrder) -> Unit) {
         }
     }
 }
+
+@Composable
+private fun orderLabel(order: VerbOrder) =
+    stringResource(if (order == VerbOrder.ALPHABET) R.string.verbs_order_alphabet else R.string.verbs_order_frequency)
 
 /** One of a few choices of which exactly one holds. */
 @Composable
@@ -488,14 +516,45 @@ private fun FilterChoice(selected: VerbFilter, onSelect: (VerbFilter) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(ORDER_GAP),
         verticalArrangement = Arrangement.spacedBy(ORDER_GAP),
     ) {
-        for (filter in VerbFilter.entries) {
-            val label = when (filter) {
-                VerbFilter.ALL -> R.string.verbs_filter_all
-                VerbFilter.IN_PRACTICE -> R.string.verbs_filter_on
-                VerbFilter.SWITCHED_OFF -> R.string.verbs_filter_off
-                VerbFilter.FAVORITES -> R.string.favorites
+        FilterChoices(selected, onSelect)
+    }
+}
+
+@Composable
+private fun FilterChoices(selected: VerbFilter, onSelect: (VerbFilter) -> Unit) {
+    for (filter in VerbFilter.entries) {
+        val label = when (filter) {
+            VerbFilter.ALL -> R.string.verbs_filter_all
+            VerbFilter.IN_PRACTICE -> R.string.verbs_filter_on
+            VerbFilter.SWITCHED_OFF -> R.string.verbs_filter_off
+            VerbFilter.FAVORITES -> R.string.favorites
+        }
+        Choice(stringResource(label), filter == selected, onSelect = { onSelect(filter) }, Modifier, FILTER_PADDING)
+    }
+}
+
+/** The filters and the order in one low line that scrolls sideways. */
+@Composable
+private fun ChoicesInALine(state: LibraryState, showsOrder: Boolean, actions: LibraryActions) {
+    val filters = stringResource(R.string.verbs_filter_name)
+    val orders = stringResource(R.string.verbs_order_name)
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Row(
+            modifier = Modifier.selectableGroup().semantics { contentDescription = filters },
+            horizontalArrangement = Arrangement.spacedBy(ORDER_GAP),
+        ) { FilterChoices(state.filter, actions::filterBy) }
+        if (showsOrder) {
+            Row(
+                modifier = Modifier.selectableGroup().semantics { contentDescription = orders },
+                horizontalArrangement = Arrangement.spacedBy(ORDER_GAP),
+            ) {
+                for (order in VerbOrder.entries) {
+                    Choice(orderLabel(order), order == state.order, { actions.sortBy(order) }, Modifier, FILTER_PADDING)
+                }
             }
-            Choice(stringResource(label), filter == selected, onSelect = { onSelect(filter) }, Modifier, FILTER_PADDING)
         }
     }
 }

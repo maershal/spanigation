@@ -160,7 +160,7 @@ Wykonane:
 - Testy ekranów, których dotyczy zmiana, na symulowanym Androidzie (Robolectric), poza repozytorium. Nowe przechodzą. Z 11 starszych, które zawiodły, 3 to znane ograniczenia symulacji, 6 nie przechodzi też bez tych zmian, 1 zawodzi losowo także bez nich, a `quickBackAfterUnfoldingLosesNothing` przeszedł po powtórzeniu.
 
 Niewykonane:
-- Testy na emulatorze i telefonie.
+- Testy na telefonie. Na emulatorze (API 37, 2026-12-24), na gałęzi łączącej tę zmianę z kolejnymi PR, przeszły w całości `TenseGuideFlowTest`, `VerbFlowTest`, `PracticeFlowTest`, `LibraryFlowTest` i `MainActivityTest` (159964a) oraz `PracticeSetFlowTest` i `LibraryRepositoryTest` (b2dc8b3).
 - `factory compare`: w chmurze nie ma `private-data/wiktionary`.
 
 ## Postępy (P07)
@@ -175,8 +175,9 @@ Niewykonane:
 | Starsze testy tamże: rundy, powtórki, quizy, biblioteka, cała aplikacja | Przebiegi objęły `PracticeFlowTest`, `MainActivityTest`, `LibraryFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, `PracticeStorageTest` i `QuizFlowTest`. Nie przeszło 8 testów. Sześć tak samo nie przechodzi bez tych zmian, `accentCanBeCorrectedOnce` bez nich też zawodzi co kilka prób (2 z 8), a `bookOpenedBeforeAnsweringCountsAsHelp` ma znany błąd testu (PR 59). To nie zastępuje emulatora |
 | Zapytania statystyk przy 100 000 odpowiedzi i 15 480 formach, SQLite na komputerze | Najwolniejsze („Trudne formy”) 0,26 s, wszystkie razem ok. 0,5 s. Na telefonie nie mierzono |
 | Zrzuty ekranu „Postępy” | Obejrzane w obu motywach, na 320 dp z tekstem 200% oraz z paskiem czterech sekcji w dwóch rzędach |
+| Testy na emulatorze, wspólny przebieg dla całego stosu zmian (PR 58, 60–63 i 65, `b2dc8b3`) | 413: 408 przeszło, 1 pominięty (głos es-ES), 4 błędy układu z PR 65. Po ich poprawce `ProgressFlowTest`, `MainActivityTest` i `PracticeFlowTest` przeszły na `159964a`. Samej wersji z PR 60 osobno nie uruchamiano |
 
-Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
+Niewykonane jeszcze: TalkBack i telefon właściciela.
 
 ## Wyszukiwanie i biblioteka (P06)
 
@@ -192,7 +193,16 @@ Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
 | `factory check` na obu szkicach | Bez błędów |
 | `spanish-checker`, dwa szkice, raport i 10 tekstów interfejsu | Wszystkie formy poprawne; cztery uwagi do objaśnień i powodów poprawione |
 
-Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
+Emulator (API 37), 2026-12-24:
+
+| Próba | Wynik |
+|---|---|
+| Wszystkie klasy na `292bf63`, w dwóch częściach, bo za pierwszym razem przerwał je błąd sterownika grafiki emulatora | 348 testów: 345 przeszło (3 dopiero przy powtórce), 2 niestabilne, 1 pominięty z braku głosu es-ES |
+| Oba niestabilne: tekst 200% na 320 dp, klawiatura wysuwa się po wpisaniu | Prawdziwa usterka: tytuł zostawał i spychał wynik pod klawiaturę. Poprawione, z osobnym testem |
+| `LibraryFlowTest` po poprawce, scalony z następnymi zmianami | Trzy razy 21 z 21 |
+| Ekrany: lista, siatka, skok do litery, odznaki, „ued”, „salio”, „salimos”, książka ze strzałką, tekst 200% z klawiaturą | Działają. Przy „salimos” w siatce druga forma chowa się pod klawiaturą; na liście widać obie |
+
+Niesprawdzone: brzmienie „Posłuchaj” (emulator nie ma głosu es-ES), okno liter i książka w ciemnym motywie i przy 200%, TalkBack, telefon właściciela.
 
 ## Filtry, wyłączenia i ulubione (P05, 11b)
 
