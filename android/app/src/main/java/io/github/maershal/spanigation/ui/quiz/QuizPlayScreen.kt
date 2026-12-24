@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -118,6 +119,7 @@ private fun Question(
     val stage = question.stage
     val questionFocus = remember { FocusRequester() }
     val answerFocus = remember { FocusRequester() }
+    val fieldView = remember { BringIntoViewRequester() }
     val bookFocus = remember { FocusRequester() }
 
     Progress(question)
@@ -152,6 +154,7 @@ private fun Question(
                     pronoun = null,
                     isPronominal = question.isPronominal,
                     actions = actions,
+                    view = fieldView,
                     modifier = Modifier.focusRequester(answerFocus),
                 )
             }
@@ -164,7 +167,7 @@ private fun Question(
             }
         }
     }
-    Commands(question, stage, state.problemCount, actions)
+    Commands(question, stage, state.problemCount, fieldView, actions)
     question.undoable?.let { last -> UndoButton({ actions.undo(last) }, Modifier.fillMaxWidth()) }
     if (state.failed) {
         FailureNotice(actions::retry)
@@ -305,7 +308,13 @@ private fun verbAndPerson(question: QuizStep.Question): AnnotatedString {
 }
 
 @Composable
-private fun Commands(question: QuizStep.Question, stage: QuizStage, problemCount: Int, actions: QuizPlayActions) {
+private fun Commands(
+    question: QuizStep.Question,
+    stage: QuizStage,
+    problemCount: Int,
+    fieldView: BringIntoViewRequester,
+    actions: QuizPlayActions,
+) {
     when (stage) {
         QuizStage.InMind -> Text(
             text = stringResource(R.string.practice_reveal_hint),
@@ -316,7 +325,7 @@ private fun Commands(question: QuizStep.Question, stage: QuizStage, problemCount
         )
         is QuizStage.Typing -> {
             SpanishKeys(actions::insert)
-            AboveKeyboard(problemCount) {
+            AboveKeyboard(problemCount, fieldView) {
                 MainButton(stringResource(R.string.practice_check), onClick = { actions.check(question.key) })
             }
             TextButton(

@@ -127,4 +127,5 @@
 - 88 form nieregularnych, np. *soy*, *voy* i *estoy*, ma teraz objaśnienie budowy. Nowa instalacja dostaje je od razu, a istniejąca może je zatwierdzić w imporcie.
 - Przy rozkazach 58 czasowników, np. *gustar* i *llover*, widać teraz „Nie dotyczy” z powodem zamiast „Brak danych”.
 - Sposób „Mówię”: odpowiedź na głos rozpoznaje telefon, bez internetu i bez zapisywania nagrania. Nierozpoznana odpowiedź nie jest błędem. Wymaga Androida 13, hiszpańskiego (es-ES) w telefonie i zgody na mikrofon.
-- Pierwsze 164 przykłady zdań: po jednym do każdego czasu 25 najczęstszych czasowników. Widać je na karcie po odpowiedzi i w „Przykładach” przy czasowniku. Nowa instalacja ma je od razu, a istniejąca może je zatwierdzić w imporcie.
+- Na małym ekranie z dużym tekstem nowa karta „Wpisuję” sama pokazuje pole i „Sprawdź” nad klawiaturą, tabela końcówek mówi, że da się ją przesunąć, a długie nazwy czasów są dzielone poprawnie.
+- 2338 przykładów zdań: po jednym do każdego czasu 400 czasowników. Widać je na karcie po odpowiedzi i w „Przykładach” przy czasowniku. Nowa instalacja ma je od razu, a istniejąca może je zatwierdzić w imporcie.

@@ -12,9 +12,10 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * The packs that come with the starter deck in a new installation, in the order they are stored. They were imported
- * and approved on the owner's phone, at the owner's word, on 2026-12-23. The last two, with explanations and with
- * commands that are not taught, have a report and the owner's word from 2026-12-24. As with [APPROVED_STARTER_DECK], never copy a new hash here just to
- * make a test pass: a changed or a new pack needs a report and the owner's consent first.
+ * and approved on the owner's phone, at the owner's word, on 2026-12-23. The explanations, the commands that are not
+ * taught and the example sentences have a report and the owner's word from 2026-12-24. As with
+ * [APPROVED_STARTER_DECK], never copy a new hash here just to make a test pass: a changed or a new pack needs a report
+ * and the owner's consent first.
  */
 val APPROVED_LIBRARY = listOf(
     PackRelease("miejsca-w-rankingu-1-35", "08b6860120aacd70fece39f5e49b1756b13919ce397fdd056ffc87747a2dfd0b"),
@@ -44,8 +45,12 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("grammar-quiz-01", "1384c20838f7fe137775b540fc5fa96684824177cf4b5fe75deb78d6fbe0aeb9"),
     PackRelease("objasnienia-form-nieregularnych", "17db9abaa4ebb07a99c02e16999134014ba15feb6258de0a751f7ba26ed1816d"),
     PackRelease("rozkazy-nie-dotyczy", "36a35b2e726b3ac02126871ef9369997bd4428840e4c44aedd74f9dd9a8e2560"),
-    // The first example sentences: one for every tense of the verbs in places 1-25.
+    // Example sentences: one for every tense of a verb. The owner read the first pack and let the rest in without reading them.
     PackRelease("przyklady-1-25", "bd840a42df5567a67061c2dd9e89b29a13ecc86e62b1fdb81ebd3ffa5448bde8"),
+    PackRelease("przyklady-26-100", "b1bbaf6a56b86825458c092b0bbb3c5016ea535cecf40875aaac3f2c2e275697"),
+    PackRelease("przyklady-101-200", "651a9b6d95b44fd84c8e11599478f022f062f9df9d1abd1aecb543051b4f35f0"),
+    PackRelease("przyklady-201-300", "745b230c0be53ae93e5efb050da9e46e7898d5e8a92a6f2432846bdb0a9134f0"),
+    PackRelease("przyklady-301-400", "668f264953366123c9f7d52e9784d6c0005b0df1747cfd0e81458dce41156e43"),
 )
 
 /** Approved packs that come with the app but are not in the library, e.g. because it is older than they are. */

@@ -301,6 +301,7 @@ private fun ColumnScope.Question(
     val questionFocus = remember { FocusRequester() }
     val answerFocus = remember { FocusRequester() }
     val bookFocus = remember { FocusRequester() }
+    val fieldView = remember { BringIntoViewRequester() }
     val hidesMeaning = state.options.hideTranslation
     val showMeaning = { actions.showMeaning(card.key) }
     if (stage == CardStage.AudioOnly) {
@@ -342,13 +343,14 @@ private fun ColumnScope.Question(
                     pronoun = card.pronoun,
                     isPronominal = card.title.verb.pronominal == true,
                     actions = actions,
+                    view = fieldView,
                     modifier = field,
                 )
             }
             is CardStage.Revealed -> {
                 AnswerLine { Solution(stage.answers, Modifier.focusRequester(answerFocus)) }
                 AnswerDetails(detailsHeight) {
-                    if (detailsHeight > 0.dp) {
+                    if (detailsHeight > 0.dp || card.example != null) {
                         OtherVariants(stage.answers)
                     } else {
                         // Keeps the place of the prompt, so that the card does not change its height.
@@ -395,7 +397,7 @@ private fun ColumnScope.Question(
         is CardStage.Choosing -> Options(stage.options, onChoose = { actions.choose(card.key, it) })
         is CardStage.Typing -> {
             SpanishKeys(actions::insert)
-            AboveKeyboard(state.problemCount) {
+            AboveKeyboard(state.problemCount, fieldView) {
                 MainButton(stringResource(R.string.practice_check), onClick = { actions.check(card.key) })
             }
             TextButton(
@@ -1099,7 +1101,7 @@ private fun RateButton(
 }
 
 @Composable
-internal fun ColumnScope.AnswerField(
+internal fun AnswerField(
     question: OccurrenceKey,
     field: TextFieldState,
     problem: TypingProblem?,
@@ -1108,6 +1110,8 @@ internal fun ColumnScope.AnswerField(
     pronoun: String?,
     isPronominal: Boolean,
     actions: TypingActions,
+    /** Asked by [AboveKeyboard] to show the field together with the notice about it. */
+    view: BringIntoViewRequester,
     modifier: Modifier = Modifier,
 ) {
     val message = when (problem) {
@@ -1120,47 +1124,49 @@ internal fun ColumnScope.AnswerField(
     val isError = message != null && problem != TypingProblem.ACCENT
     // Covers the keyboard and pasting; the Spanish keys follow the same limit in the view model.
     val limit = remember(actions) { InputTransformation { if (!keepWithinLimit()) actions.refuseTooLong() } }
-    WithoutSuggestions {
-        OutlinedTextField(
-            state = field,
-            modifier = modifier
-                .fillMaxWidth()
-                .semantics { if (message != null && isError) error(message) },
-            textStyle = MaterialTheme.typography.titleLarge.copy(localeList = SpanishLocale),
-            labelPosition = TextFieldLabelPosition.Above(),
-            label = {
-                if (pronoun == null) {
-                    Text(stringResource(R.string.practice_field))
-                } else {
-                    SpanishInPolish(R.string.practice_field_without, pronoun)
-                }
-            },
-            isError = isError,
-            inputTransformation = limit,
-            keyboardOptions = KeyboardOptions(
-                capitalization = KeyboardCapitalization.None,
-                autoCorrectEnabled = false,
-                imeAction = ImeAction.Done,
-                hintLocales = SpanishLocale,
-            ),
-            onKeyboardAction = { actions.check(question) },
-            lineLimits = TextFieldLineLimits.SingleLine,
-            shape = MaterialTheme.shapes.small,
-        )
-    }
-    if (message != null) {
-        val view = remember { BringIntoViewRequester() }
-        val fontScale = LocalDensity.current.fontScale
-        Text(
-            text = message,
-            color = if (isError) MaterialTheme.colorScheme.error else LocalPalette.current.help,
-            modifier = Modifier
-                .align(Alignment.Start)
-                .bringIntoViewRequester(view)
-                .semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        // With ordinary text [AboveKeyboard] shows this together with "Sprawdź".
-        LaunchedEffect(problemCount) { if (fontScale > STACKING_SCALE) view.bringIntoView() }
+    Column(Modifier.bringIntoViewRequester(view), Arrangement.spacedBy(8.dp)) {
+        WithoutSuggestions {
+            OutlinedTextField(
+                state = field,
+                modifier = modifier
+                    .fillMaxWidth()
+                    .semantics { if (message != null && isError) error(message) },
+                textStyle = MaterialTheme.typography.titleLarge.copy(localeList = SpanishLocale),
+                labelPosition = TextFieldLabelPosition.Above(),
+                label = {
+                    if (pronoun == null) {
+                        Text(stringResource(R.string.practice_field))
+                    } else {
+                        SpanishInPolish(R.string.practice_field_without, pronoun)
+                    }
+                },
+                isError = isError,
+                inputTransformation = limit,
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.None,
+                    autoCorrectEnabled = false,
+                    imeAction = ImeAction.Done,
+                    hintLocales = SpanishLocale,
+                ),
+                onKeyboardAction = { actions.check(question) },
+                lineLimits = TextFieldLineLimits.SingleLine,
+                shape = MaterialTheme.shapes.small,
+            )
+        }
+        if (message != null) {
+            val notice = remember { BringIntoViewRequester() }
+            val fontScale = LocalDensity.current.fontScale
+            Text(
+                text = message,
+                color = if (isError) MaterialTheme.colorScheme.error else LocalPalette.current.help,
+                modifier = Modifier
+                    .align(Alignment.Start)
+                    .bringIntoViewRequester(notice)
+                    .semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            // With ordinary text [AboveKeyboard] shows this together with "Sprawdź".
+            LaunchedEffect(problemCount) { if (fontScale > STACKING_SCALE) notice.bringIntoView() }
+        }
     }
     if (isPronominal) {
         SpanishInPolish(R.string.practice_keep_reflexive, "me, te, se, nos, os")
@@ -1190,19 +1196,20 @@ private fun WithoutSuggestions(content: @Composable () -> Unit) {
 /**
  * Scrolls [content] into view once the keyboard has opened, because a keyboard without suggestions has a row of
  * digits and is taller. A notice about a problem pushes it down, so every new [problemCount] scrolls again. With enlarged text
- * the screen may be too small for that, and then the field matters more.
+ * the screen may be too small for both, and then the [field] matters more, so it has the last word.
  */
 @Composable
-internal fun AboveKeyboard(problemCount: Int, content: @Composable () -> Unit) {
+internal fun AboveKeyboard(problemCount: Int, field: BringIntoViewRequester, content: @Composable () -> Unit) {
     val view = remember { BringIntoViewRequester() }
     val density = LocalDensity.current
     val keyboardHeight = WindowInsets.ime.getBottom(density)
     Box(Modifier.bringIntoViewRequester(view)) { content() }
     LaunchedEffect(keyboardHeight, problemCount) {
-        if (keyboardHeight > 0 && density.fontScale <= STACKING_SCALE) {
+        if (keyboardHeight > 0) {
             // Every step of the opening animation starts this again, so only the last one gets through.
             delay(KEYBOARD_SETTLED)
             view.bringIntoView()
+            if (density.fontScale > STACKING_SCALE) field.bringIntoView()
         }
     }
 }
