@@ -266,7 +266,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Właściciel przyjął treść pięciu przewodników i 25 zdań (2026-12-24).
 - [x] Paczka `grammar-quiz-01` wbudowana w aplikację na polecenie właściciela, razem z 5 formami z paczek P09 (2026-12-24). *Esté* nie ma objaśnienia budowy, tak jak w szkicu P09.
 - [ ] Telefon właściciela: starsza instalacja dostanie paczkę jako propozycję w „Importuj paczkę”.
-- [ ] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` i cały zestaw. W chmurze przeszły tylko na symulowanym Androidzie.
+- [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` i `LibraryFlowTest` (2026-12-24).
 - [ ] Sprawdzić w dle.rae.es *vestíos*, *digámoselo*, *acérquese* i *supe*.
 - [ ] Na telefonie z TalkBackiem: czy wiersz tabeli jest jednym przystankiem, a hiszpańskie fragmenty czyta głos hiszpański.
 - [ ] *Por* i *para* ćwiczy się dziś tylko w całym zdaniu. Luka w miejscu przyimka wymaga zmiany schematu paczki.

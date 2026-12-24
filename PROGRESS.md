@@ -145,7 +145,9 @@ Wykonane w chmurze:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: 12 z 12 nowych testów w `GrammarFlowTest` i `GrammarNavigationTest`, w tym tabele i pułapki na 320 dp z tekstem 200% w obu motywach oraz powrót z przewodnika do tej samej karty. Starsze testy ekranów, których dotyczy zmiana: z 185 nie przeszło 11. Trzy to znane ograniczenia symulacji, sześć tak samo zawodzi bez tych zmian, a `accentCanBeCorrectedOnce` i `quickBackAfterUnfoldingLosesNothing` przeszły po powtórzeniu.
 - Zrzuty obejrzane w obu motywach i przy tekście 200%.
 
-Niewykonane: testy na emulatorze i telefonie, TalkBack.
+Emulator, 2026-12-24, we wspólnym przebiegu na gałęzi PR 63: `GrammarFlowTest`, `GrammarNavigationTest` i `LibraryFlowTest` przeszły.
+
+Niewykonane: próba na telefonie, TalkBack.
 
 Właściciel przyjął treść pięciu przewodników i 25 zdań 2026-12-24, więc „Szkic do sprawdzenia” zniknął. Tego samego dnia zgodził się wbudować zdania razem z 5 formami z niezatwierdzonych paczek P09.
 
