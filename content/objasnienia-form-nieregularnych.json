@@ -1,0 +1,2169 @@
+{
+ "schemaVersion": 1,
+ "packId": "objasnienia-form-nieregularnych",
+ "titlePl": "Objaśnienia form nieregularnych",
+ "locale": "es-ES",
+ "source": "Bloki i objaśnienia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-24. Kolejność: częstość w wybranych źródłach, własne obliczenie z korpusów COR92 (Språkbanken) i ParlaMint-ES 5.0 (CLARIN.SI), oba CC BY 4.0.",
+ "verbs": [
+  {
+   "id": "ser",
+   "lemma": "ser",
+   "pl": "być (kimś, jakimś)",
+   "regularity": "irregular",
+   "rank": 1
+  },
+  {
+   "id": "estar",
+   "lemma": "estar",
+   "pl": "być (gdzieś, w jakimś stanie)",
+   "regularity": "irregular",
+   "rank": 4
+  },
+  {
+   "id": "ir",
+   "lemma": "ir",
+   "pl": "iść, jechać",
+   "regularity": "irregular",
+   "rank": 5
+  },
+  {
+   "id": "decir",
+   "lemma": "decir",
+   "pl": "mówić, powiedzieć",
+   "regularity": "irregular",
+   "rank": 6
+  },
+  {
+   "id": "haber",
+   "lemma": "haber",
+   "pl": "czasownik posiłkowy w czasach złożonych",
+   "regularity": "irregular",
+   "rank": 2
+  },
+  {
+   "id": "saber",
+   "lemma": "saber",
+   "pl": "wiedzieć, umieć",
+   "regularity": "irregular",
+   "rank": 10
+  },
+  {
+   "id": "dar",
+   "lemma": "dar",
+   "pl": "dawać",
+   "regularity": "irregular",
+   "rank": 11
+  },
+  {
+   "id": "irse",
+   "lemma": "irse",
+   "pl": "odchodzić, wyjeżdżać",
+   "regularity": "irregular",
+   "rank": 5,
+   "pronominal": true
+  }
+ ],
+ "forms": [
+  {
+   "id": "ser.pres.1sg",
+   "verbId": "ser",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "soy"
+   ]
+  },
+  {
+   "id": "ser.pres.2sg",
+   "verbId": "ser",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "eres"
+   ]
+  },
+  {
+   "id": "ser.pres.3sg",
+   "verbId": "ser",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "es"
+   ]
+  },
+  {
+   "id": "ser.pres.1pl",
+   "verbId": "ser",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "somos"
+   ]
+  },
+  {
+   "id": "ser.pres.2pl",
+   "verbId": "ser",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "sois"
+   ]
+  },
+  {
+   "id": "ser.pres.3pl",
+   "verbId": "ser",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "son"
+   ]
+  },
+  {
+   "id": "ser.pret.1sg",
+   "verbId": "ser",
+   "category": "ind.pret",
+   "person": "1sg",
+   "answers": [
+    "fui"
+   ]
+  },
+  {
+   "id": "ser.pret.2sg",
+   "verbId": "ser",
+   "category": "ind.pret",
+   "person": "2sg",
+   "answers": [
+    "fuiste"
+   ]
+  },
+  {
+   "id": "ser.pret.3sg",
+   "verbId": "ser",
+   "category": "ind.pret",
+   "person": "3sg",
+   "answers": [
+    "fue"
+   ]
+  },
+  {
+   "id": "ser.pret.1pl",
+   "verbId": "ser",
+   "category": "ind.pret",
+   "person": "1pl",
+   "answers": [
+    "fuimos"
+   ]
+  },
+  {
+   "id": "ser.pret.2pl",
+   "verbId": "ser",
+   "category": "ind.pret",
+   "person": "2pl",
+   "answers": [
+    "fuisteis"
+   ]
+  },
+  {
+   "id": "ser.pret.3pl",
+   "verbId": "ser",
+   "category": "ind.pret",
+   "person": "3pl",
+   "answers": [
+    "fueron"
+   ]
+  },
+  {
+   "id": "ser.impf.1sg",
+   "verbId": "ser",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "era"
+   ]
+  },
+  {
+   "id": "ser.impf.2sg",
+   "verbId": "ser",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "eras"
+   ]
+  },
+  {
+   "id": "ser.impf.3sg",
+   "verbId": "ser",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "era"
+   ]
+  },
+  {
+   "id": "ser.impf.1pl",
+   "verbId": "ser",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "éramos"
+   ]
+  },
+  {
+   "id": "ser.impf.2pl",
+   "verbId": "ser",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "erais"
+   ]
+  },
+  {
+   "id": "ser.impf.3pl",
+   "verbId": "ser",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "eran"
+   ]
+  },
+  {
+   "id": "ser.imp.aff.2sg",
+   "verbId": "ser",
+   "category": "imp.aff",
+   "person": "2sg",
+   "answers": [
+    "sé"
+   ]
+  },
+  {
+   "id": "ser.imp.aff.3sg",
+   "verbId": "ser",
+   "category": "imp.aff",
+   "person": "3sg",
+   "answers": [
+    "sea"
+   ]
+  },
+  {
+   "id": "ser.imp.aff.1pl",
+   "verbId": "ser",
+   "category": "imp.aff",
+   "person": "1pl",
+   "answers": [
+    "seamos"
+   ]
+  },
+  {
+   "id": "ser.imp.aff.3pl",
+   "verbId": "ser",
+   "category": "imp.aff",
+   "person": "3pl",
+   "answers": [
+    "sean"
+   ]
+  },
+  {
+   "id": "estar.pres.1sg",
+   "verbId": "estar",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "estoy"
+   ]
+  },
+  {
+   "id": "estar.pres.2sg",
+   "verbId": "estar",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "estás"
+   ]
+  },
+  {
+   "id": "estar.pres.3sg",
+   "verbId": "estar",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "está"
+   ]
+  },
+  {
+   "id": "estar.pres.1pl",
+   "verbId": "estar",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "estamos"
+   ]
+  },
+  {
+   "id": "estar.pres.2pl",
+   "verbId": "estar",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "estáis"
+   ]
+  },
+  {
+   "id": "estar.pres.3pl",
+   "verbId": "estar",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "están"
+   ]
+  },
+  {
+   "id": "ir.pres.1sg",
+   "verbId": "ir",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "voy"
+   ]
+  },
+  {
+   "id": "ir.pres.2sg",
+   "verbId": "ir",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "vas"
+   ]
+  },
+  {
+   "id": "ir.pres.3sg",
+   "verbId": "ir",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "va"
+   ]
+  },
+  {
+   "id": "ir.pres.1pl",
+   "verbId": "ir",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "vamos"
+   ]
+  },
+  {
+   "id": "ir.pres.2pl",
+   "verbId": "ir",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "vais"
+   ]
+  },
+  {
+   "id": "ir.pres.3pl",
+   "verbId": "ir",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "van"
+   ]
+  },
+  {
+   "id": "ir.pret.1sg",
+   "verbId": "ir",
+   "category": "ind.pret",
+   "person": "1sg",
+   "answers": [
+    "fui"
+   ]
+  },
+  {
+   "id": "ir.pret.2sg",
+   "verbId": "ir",
+   "category": "ind.pret",
+   "person": "2sg",
+   "answers": [
+    "fuiste"
+   ]
+  },
+  {
+   "id": "ir.pret.3sg",
+   "verbId": "ir",
+   "category": "ind.pret",
+   "person": "3sg",
+   "answers": [
+    "fue"
+   ]
+  },
+  {
+   "id": "ir.pret.1pl",
+   "verbId": "ir",
+   "category": "ind.pret",
+   "person": "1pl",
+   "answers": [
+    "fuimos"
+   ]
+  },
+  {
+   "id": "ir.pret.2pl",
+   "verbId": "ir",
+   "category": "ind.pret",
+   "person": "2pl",
+   "answers": [
+    "fuisteis"
+   ]
+  },
+  {
+   "id": "ir.pret.3pl",
+   "verbId": "ir",
+   "category": "ind.pret",
+   "person": "3pl",
+   "answers": [
+    "fueron"
+   ]
+  },
+  {
+   "id": "ir.impf.1sg",
+   "verbId": "ir",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "iba"
+   ]
+  },
+  {
+   "id": "ir.impf.2sg",
+   "verbId": "ir",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "ibas"
+   ]
+  },
+  {
+   "id": "ir.impf.3sg",
+   "verbId": "ir",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "iba"
+   ]
+  },
+  {
+   "id": "ir.impf.1pl",
+   "verbId": "ir",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "íbamos"
+   ]
+  },
+  {
+   "id": "ir.impf.2pl",
+   "verbId": "ir",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "ibais"
+   ]
+  },
+  {
+   "id": "ir.impf.3pl",
+   "verbId": "ir",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "iban"
+   ]
+  },
+  {
+   "id": "ir.imp.aff.2sg",
+   "verbId": "ir",
+   "category": "imp.aff",
+   "person": "2sg",
+   "answers": [
+    "ve"
+   ]
+  },
+  {
+   "id": "ir.imp.aff.3sg",
+   "verbId": "ir",
+   "category": "imp.aff",
+   "person": "3sg",
+   "answers": [
+    "vaya"
+   ]
+  },
+  {
+   "id": "ir.imp.aff.1pl",
+   "verbId": "ir",
+   "category": "imp.aff",
+   "person": "1pl",
+   "answers": [
+    "vamos",
+    "vayamos"
+   ]
+  },
+  {
+   "id": "ir.imp.aff.3pl",
+   "verbId": "ir",
+   "category": "imp.aff",
+   "person": "3pl",
+   "answers": [
+    "vayan"
+   ]
+  },
+  {
+   "id": "decir.imp.aff.2sg",
+   "verbId": "decir",
+   "category": "imp.aff",
+   "person": "2sg",
+   "answers": [
+    "di"
+   ]
+  },
+  {
+   "id": "haber.pres.1sg",
+   "verbId": "haber",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "he"
+   ]
+  },
+  {
+   "id": "haber.pres.2sg",
+   "verbId": "haber",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "has"
+   ]
+  },
+  {
+   "id": "haber.pres.3sg",
+   "verbId": "haber",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "ha"
+   ]
+  },
+  {
+   "id": "haber.pres.1pl",
+   "verbId": "haber",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "hemos"
+   ]
+  },
+  {
+   "id": "haber.pres.2pl",
+   "verbId": "haber",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "habéis"
+   ]
+  },
+  {
+   "id": "haber.pres.3pl",
+   "verbId": "haber",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "han"
+   ]
+  },
+  {
+   "id": "saber.pres.1sg",
+   "verbId": "saber",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "sé"
+   ]
+  },
+  {
+   "id": "dar.pres.1sg",
+   "verbId": "dar",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "doy"
+   ]
+  },
+  {
+   "id": "dar.imp.aff.3sg",
+   "verbId": "dar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "answers": [
+    "dé"
+   ]
+  },
+  {
+   "id": "dar.imp.aff.1pl",
+   "verbId": "dar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "answers": [
+    "demos"
+   ]
+  },
+  {
+   "id": "dar.imp.aff.3pl",
+   "verbId": "dar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "answers": [
+    "den"
+   ]
+  },
+  {
+   "id": "irse.pres.1sg",
+   "verbId": "irse",
+   "category": "ind.pres",
+   "person": "1sg",
+   "answers": [
+    "me voy"
+   ]
+  },
+  {
+   "id": "irse.pres.2sg",
+   "verbId": "irse",
+   "category": "ind.pres",
+   "person": "2sg",
+   "answers": [
+    "te vas"
+   ]
+  },
+  {
+   "id": "irse.pres.3sg",
+   "verbId": "irse",
+   "category": "ind.pres",
+   "person": "3sg",
+   "answers": [
+    "se va"
+   ]
+  },
+  {
+   "id": "irse.pres.1pl",
+   "verbId": "irse",
+   "category": "ind.pres",
+   "person": "1pl",
+   "answers": [
+    "nos vamos"
+   ]
+  },
+  {
+   "id": "irse.pres.2pl",
+   "verbId": "irse",
+   "category": "ind.pres",
+   "person": "2pl",
+   "answers": [
+    "os vais"
+   ]
+  },
+  {
+   "id": "irse.pres.3pl",
+   "verbId": "irse",
+   "category": "ind.pres",
+   "person": "3pl",
+   "answers": [
+    "se van"
+   ]
+  },
+  {
+   "id": "irse.pret.1sg",
+   "verbId": "irse",
+   "category": "ind.pret",
+   "person": "1sg",
+   "answers": [
+    "me fui"
+   ]
+  },
+  {
+   "id": "irse.pret.2sg",
+   "verbId": "irse",
+   "category": "ind.pret",
+   "person": "2sg",
+   "answers": [
+    "te fuiste"
+   ]
+  },
+  {
+   "id": "irse.pret.3sg",
+   "verbId": "irse",
+   "category": "ind.pret",
+   "person": "3sg",
+   "answers": [
+    "se fue"
+   ]
+  },
+  {
+   "id": "irse.pret.1pl",
+   "verbId": "irse",
+   "category": "ind.pret",
+   "person": "1pl",
+   "answers": [
+    "nos fuimos"
+   ]
+  },
+  {
+   "id": "irse.pret.2pl",
+   "verbId": "irse",
+   "category": "ind.pret",
+   "person": "2pl",
+   "answers": [
+    "os fuisteis"
+   ]
+  },
+  {
+   "id": "irse.pret.3pl",
+   "verbId": "irse",
+   "category": "ind.pret",
+   "person": "3pl",
+   "answers": [
+    "se fueron"
+   ]
+  },
+  {
+   "id": "irse.impf.1sg",
+   "verbId": "irse",
+   "category": "ind.impf",
+   "person": "1sg",
+   "answers": [
+    "me iba"
+   ]
+  },
+  {
+   "id": "irse.impf.2sg",
+   "verbId": "irse",
+   "category": "ind.impf",
+   "person": "2sg",
+   "answers": [
+    "te ibas"
+   ]
+  },
+  {
+   "id": "irse.impf.3sg",
+   "verbId": "irse",
+   "category": "ind.impf",
+   "person": "3sg",
+   "answers": [
+    "se iba"
+   ]
+  },
+  {
+   "id": "irse.impf.1pl",
+   "verbId": "irse",
+   "category": "ind.impf",
+   "person": "1pl",
+   "answers": [
+    "nos íbamos"
+   ]
+  },
+  {
+   "id": "irse.impf.2pl",
+   "verbId": "irse",
+   "category": "ind.impf",
+   "person": "2pl",
+   "answers": [
+    "os ibais"
+   ]
+  },
+  {
+   "id": "irse.impf.3pl",
+   "verbId": "irse",
+   "category": "ind.impf",
+   "person": "3pl",
+   "answers": [
+    "se iban"
+   ]
+  },
+  {
+   "id": "irse.imp.aff.2sg",
+   "verbId": "irse",
+   "category": "imp.aff",
+   "person": "2sg",
+   "answers": [
+    "vete"
+   ]
+  },
+  {
+   "id": "irse.imp.aff.3sg",
+   "verbId": "irse",
+   "category": "imp.aff",
+   "person": "3sg",
+   "answers": [
+    "váyase"
+   ]
+  },
+  {
+   "id": "irse.imp.aff.1pl",
+   "verbId": "irse",
+   "category": "imp.aff",
+   "person": "1pl",
+   "answers": [
+    "vámonos",
+    "vayámonos"
+   ]
+  },
+  {
+   "id": "irse.imp.aff.2pl",
+   "verbId": "irse",
+   "category": "imp.aff",
+   "person": "2pl",
+   "answers": [
+    "idos",
+    "iros"
+   ]
+  },
+  {
+   "id": "irse.imp.aff.3pl",
+   "verbId": "irse",
+   "category": "imp.aff",
+   "person": "3pl",
+   "answers": [
+    "váyanse"
+   ]
+  }
+ ],
+ "exercises": [],
+ "builds": [
+  {
+   "formId": "ser.pres.1sg",
+   "answer": "soy",
+   "rulePl": "Ser ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: soy.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "soy"
+    }
+   ]
+  },
+  {
+   "formId": "ser.pres.2sg",
+   "answer": "eres",
+   "rulePl": "Ser ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: eres.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "eres"
+    }
+   ]
+  },
+  {
+   "formId": "ser.pres.3sg",
+   "answer": "es",
+   "rulePl": "Ser ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: es.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "es"
+    }
+   ]
+  },
+  {
+   "formId": "ser.pres.1pl",
+   "answer": "somos",
+   "rulePl": "Ser ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: somos.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "somos"
+    }
+   ]
+  },
+  {
+   "formId": "ser.pres.2pl",
+   "answer": "sois",
+   "rulePl": "Ser ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: sois.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "sois"
+    }
+   ]
+  },
+  {
+   "formId": "ser.pres.3pl",
+   "answer": "son",
+   "rulePl": "Ser ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: son.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "son"
+    }
+   ]
+  },
+  {
+   "formId": "ser.pret.1sg",
+   "answer": "fui",
+   "rulePl": "Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: fui.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "fui"
+    }
+   ]
+  },
+  {
+   "formId": "ser.pret.2sg",
+   "answer": "fuiste",
+   "rulePl": "Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: fuiste.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "fuiste"
+    }
+   ]
+  },
+  {
+   "formId": "ser.pret.3sg",
+   "answer": "fue",
+   "rulePl": "Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: fue.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "fue"
+    }
+   ]
+  },
+  {
+   "formId": "ser.pret.1pl",
+   "answer": "fuimos",
+   "rulePl": "Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: fuimos.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "fuimos"
+    }
+   ]
+  },
+  {
+   "formId": "ser.pret.2pl",
+   "answer": "fuisteis",
+   "rulePl": "Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: fuisteis.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "fuisteis"
+    }
+   ]
+  },
+  {
+   "formId": "ser.pret.3pl",
+   "answer": "fueron",
+   "rulePl": "Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: fueron.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "fueron"
+    }
+   ]
+  },
+  {
+   "formId": "ser.impf.1sg",
+   "answer": "era",
+   "rulePl": "Ser ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: era.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "era"
+    }
+   ]
+  },
+  {
+   "formId": "ser.impf.2sg",
+   "answer": "eras",
+   "rulePl": "Ser ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: eras.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "eras"
+    }
+   ]
+  },
+  {
+   "formId": "ser.impf.3sg",
+   "answer": "era",
+   "rulePl": "Ser ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: era.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "era"
+    }
+   ]
+  },
+  {
+   "formId": "ser.impf.1pl",
+   "answer": "éramos",
+   "rulePl": "Ser ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: éramos.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "éramos"
+    }
+   ]
+  },
+  {
+   "formId": "ser.impf.2pl",
+   "answer": "erais",
+   "rulePl": "Ser ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: erais.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "erais"
+    }
+   ]
+  },
+  {
+   "formId": "ser.impf.3pl",
+   "answer": "eran",
+   "rulePl": "Ser ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: eran.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "eran"
+    }
+   ]
+  },
+  {
+   "formId": "ser.imp.aff.2sg",
+   "answer": "sé",
+   "rulePl": "Krótka, nieregularna forma rozkazu dla tú. Znak akcentu odróżnia sé od zaimka se. Zapamiętaj: sé.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "sé"
+    }
+   ]
+  },
+  {
+   "formId": "ser.imp.aff.3sg",
+   "answer": "sea",
+   "rulePl": "Rozkaz dla usted to nieregularna forma z presente de subjuntivo. Zapamiętaj: sea.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "sea"
+    }
+   ]
+  },
+  {
+   "formId": "ser.imp.aff.1pl",
+   "answer": "seamos",
+   "rulePl": "Rozkaz dla nosotros to nieregularna forma z presente de subjuntivo. Zapamiętaj: seamos.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "seamos"
+    }
+   ]
+  },
+  {
+   "formId": "ser.imp.aff.3pl",
+   "answer": "sean",
+   "rulePl": "Rozkaz dla ustedes to nieregularna forma z presente de subjuntivo. Zapamiętaj: sean.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ser",
+     "to": "sean"
+    }
+   ]
+  },
+  {
+   "formId": "estar.pres.1sg",
+   "answer": "estoy",
+   "rulePl": "Nieregularna forma yo: zamiast -o jest -oy. Odrzuć -ar, do est- dodaj -oy.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "est"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "oy"
+    }
+   ]
+  },
+  {
+   "formId": "estar.pres.2sg",
+   "answer": "estás",
+   "rulePl": "W presente czasownika estar akcent pada na końcówkę, dlatego -ás ma tu znak akcentu. Odrzuć -ar, do est- dodaj -ás.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "est"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "ás"
+    }
+   ]
+  },
+  {
+   "formId": "estar.pres.3sg",
+   "answer": "está",
+   "rulePl": "W presente czasownika estar akcent pada na końcówkę, dlatego -á ma tu znak akcentu. Odrzuć -ar, do est- dodaj -á.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "est"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "á"
+    }
+   ]
+  },
+  {
+   "formId": "estar.pres.1pl",
+   "answer": "estamos",
+   "rulePl": "Ta forma jest regularna. Odrzuć -ar, do est- dodaj -amos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "est"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "amos"
+    }
+   ]
+  },
+  {
+   "formId": "estar.pres.2pl",
+   "answer": "estáis",
+   "rulePl": "Ta forma jest regularna. Odrzuć -ar, do est- dodaj -áis.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "est"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "áis"
+    }
+   ]
+  },
+  {
+   "formId": "estar.pres.3pl",
+   "answer": "están",
+   "rulePl": "W presente czasownika estar akcent pada na końcówkę, dlatego -án ma tu znak akcentu. Odrzuć -ar, do est- dodaj -án.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "est"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "án"
+    }
+   ]
+  },
+  {
+   "formId": "ir.pres.1sg",
+   "answer": "voy",
+   "rulePl": "Ir ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: voy.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "voy"
+    }
+   ]
+  },
+  {
+   "formId": "ir.pres.2sg",
+   "answer": "vas",
+   "rulePl": "Ir ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: vas.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "vas"
+    }
+   ]
+  },
+  {
+   "formId": "ir.pres.3sg",
+   "answer": "va",
+   "rulePl": "Ir ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: va.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "va"
+    }
+   ]
+  },
+  {
+   "formId": "ir.pres.1pl",
+   "answer": "vamos",
+   "rulePl": "Ir ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: vamos.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "vamos"
+    }
+   ]
+  },
+  {
+   "formId": "ir.pres.2pl",
+   "answer": "vais",
+   "rulePl": "Ir ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: vais.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "vais"
+    }
+   ]
+  },
+  {
+   "formId": "ir.pres.3pl",
+   "answer": "van",
+   "rulePl": "Ir ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: van.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "van"
+    }
+   ]
+  },
+  {
+   "formId": "ir.pret.1sg",
+   "answer": "fui",
+   "rulePl": "Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: fui.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "fui"
+    }
+   ]
+  },
+  {
+   "formId": "ir.pret.2sg",
+   "answer": "fuiste",
+   "rulePl": "Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: fuiste.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "fuiste"
+    }
+   ]
+  },
+  {
+   "formId": "ir.pret.3sg",
+   "answer": "fue",
+   "rulePl": "Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: fue.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "fue"
+    }
+   ]
+  },
+  {
+   "formId": "ir.pret.1pl",
+   "answer": "fuimos",
+   "rulePl": "Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: fuimos.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "fuimos"
+    }
+   ]
+  },
+  {
+   "formId": "ir.pret.2pl",
+   "answer": "fuisteis",
+   "rulePl": "Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: fuisteis.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "fuisteis"
+    }
+   ]
+  },
+  {
+   "formId": "ir.pret.3pl",
+   "answer": "fueron",
+   "rulePl": "Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: fueron.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "fueron"
+    }
+   ]
+  },
+  {
+   "formId": "ir.impf.1sg",
+   "answer": "iba",
+   "rulePl": "Ir ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: iba.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "iba"
+    }
+   ]
+  },
+  {
+   "formId": "ir.impf.2sg",
+   "answer": "ibas",
+   "rulePl": "Ir ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: ibas.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "ibas"
+    }
+   ]
+  },
+  {
+   "formId": "ir.impf.3sg",
+   "answer": "iba",
+   "rulePl": "Ir ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: iba.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "iba"
+    }
+   ]
+  },
+  {
+   "formId": "ir.impf.1pl",
+   "answer": "íbamos",
+   "rulePl": "Ir ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: íbamos.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "íbamos"
+    }
+   ]
+  },
+  {
+   "formId": "ir.impf.2pl",
+   "answer": "ibais",
+   "rulePl": "Ir ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: ibais.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "ibais"
+    }
+   ]
+  },
+  {
+   "formId": "ir.impf.3pl",
+   "answer": "iban",
+   "rulePl": "Ir ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: iban.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "iban"
+    }
+   ]
+  },
+  {
+   "formId": "ir.imp.aff.2sg",
+   "answer": "ve",
+   "rulePl": "Krótka, nieregularna forma rozkazu dla tú. Zapamiętaj: ve.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "ve"
+    }
+   ]
+  },
+  {
+   "formId": "ir.imp.aff.3sg",
+   "answer": "vaya",
+   "rulePl": "Rozkaz dla usted to nieregularna forma z presente de subjuntivo. Zapamiętaj: vaya.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "vaya"
+    }
+   ]
+  },
+  {
+   "formId": "ir.imp.aff.1pl",
+   "answer": "vamos",
+   "rulePl": "W rozkazie dla nosotros ir ma zwykle tę samą formę co w presente. Zapamiętaj: vamos.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "vamos"
+    }
+   ]
+  },
+  {
+   "formId": "ir.imp.aff.1pl",
+   "answer": "vayamos",
+   "rulePl": "Rozkaz dla nosotros to forma z presente de subjuntivo. Częściej mówi się vamos. Zapamiętaj: vayamos.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "vayamos"
+    }
+   ]
+  },
+  {
+   "formId": "ir.imp.aff.3pl",
+   "answer": "vayan",
+   "rulePl": "Rozkaz dla ustedes to nieregularna forma z presente de subjuntivo. Zapamiętaj: vayan.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "vayan"
+    }
+   ]
+  },
+  {
+   "formId": "decir.imp.aff.2sg",
+   "answer": "di",
+   "rulePl": "Krótka, nieregularna forma rozkazu dla tú. Zapamiętaj: di.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "decir",
+     "to": "di"
+    }
+   ]
+  },
+  {
+   "formId": "haber.pres.1sg",
+   "answer": "he",
+   "rulePl": "W presente wszystkie formy haber poza habéis są nieregularne. Zapamiętaj: he.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "haber",
+     "to": "he"
+    }
+   ]
+  },
+  {
+   "formId": "haber.pres.2sg",
+   "answer": "has",
+   "rulePl": "W presente wszystkie formy haber poza habéis są nieregularne. Zapamiętaj: has.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "haber",
+     "to": "has"
+    }
+   ]
+  },
+  {
+   "formId": "haber.pres.3sg",
+   "answer": "ha",
+   "rulePl": "W presente wszystkie formy haber poza habéis są nieregularne. Zapamiętaj: ha.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "haber",
+     "to": "ha"
+    }
+   ]
+  },
+  {
+   "formId": "haber.pres.1pl",
+   "answer": "hemos",
+   "rulePl": "W presente wszystkie formy haber poza habéis są nieregularne. Zapamiętaj: hemos.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "haber",
+     "to": "hemos"
+    }
+   ]
+  },
+  {
+   "formId": "haber.pres.2pl",
+   "answer": "habéis",
+   "rulePl": "Ta forma jest regularna. Odrzuć -er, do hab- dodaj -éis.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "hab"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "éis"
+    }
+   ]
+  },
+  {
+   "formId": "haber.pres.3pl",
+   "answer": "han",
+   "rulePl": "W presente wszystkie formy haber poza habéis są nieregularne. Zapamiętaj: han.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "haber",
+     "to": "han"
+    }
+   ]
+  },
+  {
+   "formId": "saber.pres.1sg",
+   "answer": "sé",
+   "rulePl": "Nieregularna forma yo. Znak akcentu odróżnia sé od zaimka se. Zapamiętaj: sé.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "saber",
+     "to": "sé"
+    }
+   ]
+  },
+  {
+   "formId": "dar.pres.1sg",
+   "answer": "doy",
+   "rulePl": "Nieregularna forma yo. Zapamiętaj: doy.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "dar",
+     "to": "doy"
+    }
+   ]
+  },
+  {
+   "formId": "dar.imp.aff.3sg",
+   "answer": "dé",
+   "rulePl": "Rozkaz dla usted to forma z presente de subjuntivo. Znak akcentu odróżnia dé od przyimka de. Odrzuć -ar, do d- dodaj -é.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "é"
+    }
+   ]
+  },
+  {
+   "formId": "dar.imp.aff.1pl",
+   "answer": "demos",
+   "rulePl": "Rozkaz dla nosotros to forma z presente de subjuntivo. Odrzuć -ar, do d- dodaj -emos.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "emos"
+    }
+   ]
+  },
+  {
+   "formId": "dar.imp.aff.3pl",
+   "answer": "den",
+   "rulePl": "Rozkaz dla ustedes to forma z presente de subjuntivo. Odrzuć -ar, do d- dodaj -en.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "d"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "en"
+    }
+   ]
+  },
+  {
+   "formId": "irse.pres.1sg",
+   "answer": "me voy",
+   "rulePl": "Zaimek me stoi przed czasownikiem. Ir ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: me voy.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "me "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "voy"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.pres.2sg",
+   "answer": "te vas",
+   "rulePl": "Zaimek te stoi przed czasownikiem. Ir ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: te vas.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "te "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "vas"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.pres.3sg",
+   "answer": "se va",
+   "rulePl": "Zaimek se stoi przed czasownikiem. Ir ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: se va.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "se "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "va"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.pres.1pl",
+   "answer": "nos vamos",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Ir ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: nos vamos.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "nos "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "vamos"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.pres.2pl",
+   "answer": "os vais",
+   "rulePl": "Zaimek os stoi przed czasownikiem. Ir ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: os vais.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "os "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "vais"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.pres.3pl",
+   "answer": "se van",
+   "rulePl": "Zaimek se stoi przed czasownikiem. Ir ma w presente formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: se van.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "se "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "van"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.pret.1sg",
+   "answer": "me fui",
+   "rulePl": "Zaimek me stoi przed czasownikiem. Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: me fui.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "me "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "fui"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.pret.2sg",
+   "answer": "te fuiste",
+   "rulePl": "Zaimek te stoi przed czasownikiem. Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: te fuiste.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "te "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "fuiste"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.pret.3sg",
+   "answer": "se fue",
+   "rulePl": "Zaimek se stoi przed czasownikiem. Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: se fue.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "se "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "fue"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.pret.1pl",
+   "answer": "nos fuimos",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: nos fuimos.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "nos "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "fuimos"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.pret.2pl",
+   "answer": "os fuisteis",
+   "rulePl": "Zaimek os stoi przed czasownikiem. Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: os fuisteis.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "os "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "fuisteis"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.pret.3pl",
+   "answer": "se fueron",
+   "rulePl": "Zaimek se stoi przed czasownikiem. Ser i ir mają w indefinido te same, całkowicie nieregularne formy. Zapamiętaj: se fueron.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "se "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "fueron"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.impf.1sg",
+   "answer": "me iba",
+   "rulePl": "Zaimek me stoi przed czasownikiem. Ir ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: me iba.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "me "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "iba"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.impf.2sg",
+   "answer": "te ibas",
+   "rulePl": "Zaimek te stoi przed czasownikiem. Ir ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: te ibas.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "te "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "ibas"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.impf.3sg",
+   "answer": "se iba",
+   "rulePl": "Zaimek se stoi przed czasownikiem. Ir ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: se iba.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "se "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "iba"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.impf.1pl",
+   "answer": "nos íbamos",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Ir ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: nos íbamos.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "nos "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "íbamos"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.impf.2pl",
+   "answer": "os ibais",
+   "rulePl": "Zaimek os stoi przed czasownikiem. Ir ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: os ibais.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "os "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "ibais"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.impf.3pl",
+   "answer": "se iban",
+   "rulePl": "Zaimek se stoi przed czasownikiem. Ir ma w imperfecto formy, których nie da się utworzyć z bezokolicznika. Zapamiętaj: se iban.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "se "
+    },
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "iban"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.imp.aff.2sg",
+   "answer": "vete",
+   "rulePl": "Krótka, nieregularna forma rozkazu dla tú. Zaimek te dołącz na końcu. Zapamiętaj: vete.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "ve"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    },
+    {
+     "op": "add",
+     "text": "te"
+    }
+   ]
+  },
+  {
+   "formId": "irse.imp.aff.3sg",
+   "answer": "váyase",
+   "rulePl": "Rozkaz dla usted to nieregularna forma z presente de subjuntivo. Zaimek se dołącz na końcu. Znak akcentu pokazuje, że nacisk zostaje na tej samej sylabie. Zapamiętaj: váyase.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "váya"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    },
+    {
+     "op": "add",
+     "text": "se"
+    }
+   ]
+  },
+  {
+   "formId": "irse.imp.aff.1pl",
+   "answer": "vámonos",
+   "rulePl": "W rozkazie dla nosotros ir ma zwykle tę samą formę co w presente. Zaimek nos dołącz na końcu. Przed nos znika -s. Znak akcentu pokazuje, że nacisk zostaje na tej samej sylabie. Zapamiętaj: vámonos.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "vámo"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    },
+    {
+     "op": "add",
+     "text": "nos"
+    }
+   ]
+  },
+  {
+   "formId": "irse.imp.aff.1pl",
+   "answer": "vayámonos",
+   "rulePl": "Rozkaz dla nosotros to forma z presente de subjuntivo. Częściej mówi się vámonos. Zaimek nos dołącz na końcu. Przed nos znika -s. Znak akcentu pokazuje, że nacisk zostaje na tej samej sylabie. Zapamiętaj: vayámonos.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "vayámo"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    },
+    {
+     "op": "add",
+     "text": "nos"
+    }
+   ]
+  },
+  {
+   "formId": "irse.imp.aff.2pl",
+   "answer": "idos",
+   "rulePl": "Rozkaz dla vosotros to id z zaimkiem os. Tylko w tym czasowniku -d zostaje przed os.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "i"
+    },
+    {
+     "op": "remove",
+     "text": "r"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    },
+    {
+     "op": "add",
+     "text": "d"
+    },
+    {
+     "op": "add",
+     "text": "os"
+    }
+   ]
+  },
+  {
+   "formId": "irse.imp.aff.2pl",
+   "answer": "iros",
+   "rulePl": "To bezokolicznik ir z zaimkiem os. Tak często mówi się zamiast idos i norma to dopuszcza.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "ir"
+    },
+    {
+     "op": "replace",
+     "from": "se",
+     "to": "os"
+    }
+   ]
+  },
+  {
+   "formId": "irse.imp.aff.3pl",
+   "answer": "váyanse",
+   "rulePl": "Rozkaz dla ustedes to nieregularna forma z presente de subjuntivo. Zaimek se dołącz na końcu. Znak akcentu pokazuje, że nacisk zostaje na tej samej sylabie. Zapamiętaj: váyanse.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "ir",
+     "to": "váyan"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    },
+    {
+     "op": "add",
+     "text": "se"
+    }
+   ]
+  }
+ ],
+ "notApplicable": []
+}
