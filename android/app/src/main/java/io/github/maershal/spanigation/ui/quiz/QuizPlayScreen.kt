@@ -126,6 +126,7 @@ private fun Question(
     CardWithBadge(
         badge = when (val tense = question.tense) {
             Hint.Hidden -> AnnotatedString(stringResource(R.string.quiz_tense_hidden))
+            is Hint.Choice -> spanish(tense.label)
             is Hint.Shown -> spanish(badgeLabel(tense.value))
         },
         onClick = { actions.reveal(question.key) }.takeIf { stage == QuizStage.InMind },
@@ -296,6 +297,7 @@ private fun WholeSentence(sentence: FilledSentence, modifier: Modifier = Modifie
 private fun verbAndPerson(question: QuizStep.Question): AnnotatedString {
     val person = when (val person = question.person) {
         Hint.Hidden -> AnnotatedString(stringResource(R.string.quiz_person_hidden))
+        is Hint.Choice -> spanish(person.label)
         is Hint.Shown -> person.value.takeIf { it.isNotEmpty() }?.let { spanish(pronounsLabel(it)) }
     }
     return buildAnnotatedString {
@@ -350,13 +352,18 @@ private fun Commands(
 /** What later quizzes may hide in this sentence. Nobody but the user can say whether its words are enough of a cue. */
 @Composable
 private fun Permission(question: QuizStep.Question, actions: QuizPlayActions) {
+    val person = question.person
+    val hasPerson = person is Hint.Shown && person.value.isNotEmpty()
+    // A switch of the tense would change nothing where it is hidden anyway.
+    if (question.asksForTense && !hasPerson) return
     val permission = question.permission
     val set = { changed: HintPermission -> actions.setPermission(question.key, changed) }
     FoldedCard(title = stringResource(R.string.quiz_permission_title)) {
         Text(stringResource(R.string.quiz_permission_about))
-        SwitchRow(R.string.quiz_permission_tense, permission.canHideCategory) { set(permission.copy(canHideCategory = it)) }
-        val person = question.person
-        if (person is Hint.Shown && person.value.isNotEmpty()) {
+        if (!question.asksForTense) {
+            SwitchRow(R.string.quiz_permission_tense, permission.canHideCategory) { set(permission.copy(canHideCategory = it)) }
+        }
+        if (hasPerson) {
             SwitchRow(R.string.quiz_permission_person, permission.canHidePerson) { set(permission.copy(canHidePerson = it)) }
         }
     }

@@ -5,6 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.content.Exercise
 import io.github.maershal.spanigation.domain.content.FilledSentence
+import io.github.maershal.spanigation.domain.grammar.GrammarRepository
+import io.github.maershal.spanigation.domain.grammar.QuizCue
+import io.github.maershal.spanigation.domain.grammar.quizCues
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.Attempt
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
@@ -70,6 +73,7 @@ class QuizPlayViewModel(
     private val reviews: ReviewRepository,
     private val library: LibraryRepository,
     private val settings: SettingsRepository,
+    private val grammar: GrammarRepository,
     private val drafts: DraftKeeper,
     private val speaker: Speaker,
     private val time: TimeSource = TimeSource.Monotonic,
@@ -79,6 +83,9 @@ class QuizPlayViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), QuizPlayState())
 
     private var round: Session? = null
+
+    /** Null until the guides have been read. They are a part of the app, so once is enough. */
+    private var cues: Map<String, QuizCue>? = null
     private val editor = AnswerEditor(drafts)
 
     private var busy = false
@@ -285,18 +292,26 @@ class QuizPlayViewModel(
         val permission = library.hintPermission(exercise.id, revision)
         val stage = stage(question, attempts, exercise, title)
         val isAnswered = stage is QuizStage.Answered
-        val hidesTense = session.filter.hideCategory && permission.canHideCategory && !isAnswered
+        val cue = cues()[exercise.id]
+        val tenseChoice = cue?.tenseChoice
+        val hidesTense = session.filter.hideCategory && permission.canHideCategory
         val hidesPerson = session.filter.hidePerson && permission.canHidePerson && !isAnswered
         val (before, after) = exercise.sentenceEs.split(Exercise.GAP, limit = 2)
-        val choice = session.filter.verbChoice.takeIf { title.verb.lemma in it && !isAnswered }
+        val verbChoice = session.filter.verbChoice.ifEmpty { cue?.verbChoice.orEmpty() }
+            .takeIf { title.verb.lemma in it && !isAnswered }
         return QuizStep.Question(
             key = question.key,
             pl = exercise.pl,
             before = before,
             after = after,
-            lemma = choice?.joinToString(" / ") ?: title.verb.lemma,
+            lemma = verbChoice?.joinToString(" / ") ?: title.verb.lemma,
             isPronominal = title.verb.pronominal == true,
-            tense = if (hidesTense) Hint.Hidden else Hint.Shown(title.slot.category),
+            tense = when {
+                isAnswered -> Hint.Shown(title.slot.category)
+                tenseChoice != null -> Hint.Choice(tenseChoice)
+                hidesTense -> Hint.Hidden
+                else -> Hint.Shown(title.slot.category)
+            },
             person = if (hidesPerson) Hint.Hidden else Hint.Shown(title.slot.category.pronouns(title.slot.person)),
             marks = session.questions.map {
                 when (it.phase) {
@@ -311,7 +326,17 @@ class QuizPlayViewModel(
             helped = question.helped,
             undoable = undoable,
             permission = permission,
+            asksForTense = tenseChoice != null,
         )
+    }
+
+    /** Without the guides a quiz still works, only with the hints of any other sentence. */
+    private suspend fun cues(): Map<String, QuizCue> = cues ?: try {
+        quizCues(grammar.guides()).also { cues = it }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        emptyMap()
     }
 
     private suspend fun stage(question: SessionQuestion, attempts: List<Attempt>, exercise: Exercise, title: FormTitle): QuizStage {
