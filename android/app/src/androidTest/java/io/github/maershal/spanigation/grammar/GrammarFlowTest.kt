@@ -29,8 +29,10 @@ import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
+import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.ui.grammar.GrammarGuideScreen
@@ -76,8 +78,14 @@ class GrammarFlowTest {
     private lateinit var viewModel: GrammarViewModel
     private val opened = mutableListOf<String>()
 
-    private fun open(isInRound: Boolean = false, darkTheme: Boolean = false, width: Int = 411, fontScale: Float = 1f) {
-        viewModel = GrammarViewModel(guide.id, isInRound, grammar, db.repository, sessions, Silent)
+    private fun open(
+        isInRound: Boolean = false,
+        darkTheme: Boolean = false,
+        width: Int = 411,
+        fontScale: Float = 1f,
+        source: GrammarRepository = grammar,
+    ) {
+        viewModel = GrammarViewModel(guide.id, isInRound, source, db.repository, sessions, Silent)
         val navigation = GrammarNavigation(
             onOpenVerb = { opened += it },
             onOpenTense = { opened += it.code },
@@ -106,7 +114,7 @@ class GrammarFlowTest {
     /** 320 dp with text at 200%. A row of a table is read as one text with the names of its columns. */
     private fun everythingIsReachable(darkTheme: Boolean) {
         open(darkTheme = darkTheme, width = 320, fontScale = 2f)
-        compose.onNodeWithText("Szkic do sprawdzenia").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Szkic do sprawdzenia").assertDoesNotExist()
         for (block in guide.blocks) {
             when (block) {
                 is GrammarBlock.ComparisonTable -> for (row in block.rows) {
@@ -119,6 +127,14 @@ class GrammarFlowTest {
         }
         assertTrue("Pułapka" in texts())
         assertFalse("No markup", texts().any { text -> text.any { it in "<>*" } })
+    }
+
+    @Test
+    fun guideThatNobodyHasApprovedIsLabelled() {
+        open(source = object : GrammarRepository {
+            override suspend fun guides() = listOf(guide.copy(trust = ContentTrust.EXAMPLE))
+        })
+        compose.onNodeWithText("Szkic do sprawdzenia").performScrollTo().assertIsDisplayed()
     }
 
     @Test

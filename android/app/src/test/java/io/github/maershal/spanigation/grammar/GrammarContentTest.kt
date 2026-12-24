@@ -5,6 +5,7 @@ import io.github.maershal.spanigation.content.parsed
 import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
 import io.github.maershal.spanigation.data.grammar.parseGuide
 import io.github.maershal.spanigation.data.library.contentHash
+import io.github.maershal.spanigation.domain.grammar.APPROVED_GUIDES
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.TextSpan
@@ -81,6 +82,13 @@ class GrammarContentTest {
                 assertTrue("${guide.id} → ${link.guideId}", link.guideId != guide.id && guides.any { it.id == link.guideId })
             }
         }
+    }
+
+    /** Fails after any change of a text, until the owner approves the new one. */
+    @Test
+    fun everyGuideOfTheAppIsApproved() {
+        assertEquals(APPROVED_GUIDES.keys, guides.map { it.id }.toSet())
+        for (guide in guides) assertEquals(guide.id, ContentTrust.APPROVED, guide.trust)
     }
 
     @Test

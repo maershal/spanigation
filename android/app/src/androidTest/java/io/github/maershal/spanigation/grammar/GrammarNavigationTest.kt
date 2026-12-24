@@ -53,7 +53,7 @@ class GrammarNavigationTest {
 
         openLinkedGuide()
         waitForTitle("Ser vs estar")
-        waitFor("Szkic do sprawdzenia")
+        compose.onNodeWithText("Szkic do sprawdzenia").assertDoesNotExist()
         waitFor("Zdań do tego tematu nie ma jeszcze w bibliotece. Quiz pojawi się po zaimportowaniu paczki.")
         compose.onNode(hasText("Sprawdź się ·", substring = true)).assertDoesNotExist()
 
