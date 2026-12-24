@@ -291,8 +291,8 @@ class ReviewRepositoryTest {
         assertEquals(GradingResult.Refused(RefusalReason.WRONG_PHASE), reviews.grade(question, Answer.Spoken(listOf("fui"))))
         db.execute("UPDATE session_occurrences SET answerMethod = 'SPOKEN' WHERE sessionId = '${question.sessionId}'")
         val before = db.dump()
-        for (heard in listOf("fuera", "nada", "")) {
-            assertEquals(heard, GradingResult.NotHeard, reviews.grade(question, Answer.Spoken(listOf(heard))))
+        for (heard in listOf(listOf("fuera"), listOf("nada"), listOf(""), listOf("fuera", "fui"), listOf("nada", "fui"))) {
+            assertEquals("$heard", GradingResult.NotHeard, reviews.grade(question, Answer.Spoken(heard)))
         }
         assertEquals("Nothing was stored", before, db.dump())
 

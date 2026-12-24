@@ -10,6 +10,12 @@ import kotlinx.coroutines.flow.StateFlow
 interface SpeechInput {
     val support: StateFlow<SpeechSupport>
 
+    /**
+     * Finds out the [support] before the first card needs it, without the microphone. Does nothing once it is known.
+     * The service is let go of right after its answer, unless [prepare] comes first.
+     */
+    fun warmUp()
+
     /** Checks the support again, because a language can be installed or removed at any time. */
     fun prepare()
 
@@ -28,7 +34,7 @@ interface SpeechInput {
     /** Turns the microphone off and drops everything. */
     fun cancel()
 
-    /** [cancel], and lets go of the service until the next [prepare]. */
+    /** [cancel], and lets go of the service until the next [prepare]. The last known [support] stays. */
     fun release()
 }
 
@@ -61,6 +67,7 @@ sealed interface Heard {
 /** For phones without recognition that is sure to stay on the device. */
 object NoSpeechInput : SpeechInput {
     override val support = MutableStateFlow(SpeechSupport.UNAVAILABLE)
+    override fun warmUp() = Unit
     override fun prepare() = Unit
     override fun download() = Unit
     override fun listen(onEnd: (Heard) -> Unit) = onEnd(Heard.Failed)
