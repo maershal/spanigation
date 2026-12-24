@@ -16,6 +16,7 @@ import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
@@ -27,6 +28,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.text.TextRange
@@ -358,11 +360,13 @@ class MainActivityTest {
         val before = storedAttempts()
 
         openVerb("hacer")
-        waitFor("Mapa opanowania")
+        scrollToItem("Mapa opanowania")
+        scrollToItem("Ćwicz tylko hacer")
         tap("Ćwicz tylko hacer")
         waitFor("Zakończyć otwartą rundę?")
         composeRule.onNodeWithText("Anuluj").performClick()
         composeRule.waitUntilDoesNotExist(hasText("Zakończyć otwartą rundę?"), TIMEOUT)
+        scrollToItem("Ćwicz tylko hacer")
         tap("Ćwicz tylko hacer")
         waitFor("Zakończ i ćwicz")
         composeRule.onNodeWithText("Zakończ i ćwicz").performClick()
@@ -371,19 +375,25 @@ class MainActivityTest {
         assertEquals("Grades of the ended round stay", before, storedAttempts())
 
         composeRule.onNodeWithContentDescription("Wróć do czasownika").performScrollTo().performClick()
-        waitFor("Mapa opanowania")
+        scrollToItem("Mapa opanowania")
         openSection("Dzisiaj")
         waitFor("Wznów · karta 1/10")
         waitFor("Otwarta runda dotyczy jednego czasownika. Zestaw wróci w następnej.")
         // The same verb resumes its round without a question.
         openSection("Biblioteka")
+        scrollToItem("Ćwicz tylko hacer")
         tap("Ćwicz tylko hacer")
         waitFor("Karta 1 z 10")
         back()
-        waitFor("Mapa opanowania")
+        scrollToItem("Mapa opanowania")
         openSection("Dzisiaj")
         tap("Zakończ rundę")
         waitFor("Ćwicz")
+    }
+
+    /** Below the tenses of a verb, in a list that builds only what is visible. */
+    private fun scrollToItem(text: String) = composeRule.waitUntil(TIMEOUT) {
+        runCatching { composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(text)) }.isSuccess
     }
 
     private fun openVerb(lemma: String) {
