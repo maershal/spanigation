@@ -46,6 +46,8 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
 
+- „Ćwiczenia” w „Quizach” mają pierwszą pozycję, „Sojusznik czy zdrajca?”. Karta pokazuje polską podpowiedź i zdanie, a użytkownik decyduje, czy jej ufa, mówi zdanie i dopiero potem je odsłania. Wynik rundy nie zmienia powtórek ani celu dziennego. Karty mają napis „Szkic do sprawdzenia”, bo właściciel nie zatwierdził jeszcze treści.
+
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
 ## Przygotowanie treści
@@ -141,6 +143,18 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Sojusznik czy zdrajca?
+
+2026-12-25 ([decyzje](DECISIONS.md) 290 i 291). Baza zostaje w wersji 7, uprawnienia i schemat paczki bez zmian. `APPROVED_EXERCISES` jest puste.
+
+Wykonane w chmurze:
+- Testy lokalne, lint i kompilacja, także testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `AllyFlowTest`, `AllyNavigationTest` i `QuizFlowTest`. Pierwszy przebieg wykrył błąd w dwóch testach dużego tekstu; po poprawce testu oba przeszły.
+- `spanish-checker` przeczytał 40 kart dwa razy. Jedno objaśnienie poprawiono, trzy uściślono, druga kontrola bez błędów.
+- Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
+
+Niewykonane: testy na emulatorze, telefon, TalkBack, odsłuch prawdziwym głosem.
 
 ## Odpowiadanie głosem
 

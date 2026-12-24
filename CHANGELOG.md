@@ -130,3 +130,4 @@
 - Na małym ekranie z dużym tekstem nowa karta „Wpisuję” sama pokazuje pole i „Sprawdź” nad klawiaturą, tabela końcówek mówi, że da się ją przesunąć, a długie nazwy czasów są dzielone poprawnie.
 - Cztery nowe czasy dla 400 czasowników: *pluscuamperfecto*, *condicional*, zakazy i *subjuntivo presente*, z objaśnieniami i notkami. Nowa instalacja ma je od razu, a istniejąca może je zatwierdzić w imporcie.
 - 2338 przykładów zdań: po jednym do *presente*, *indefinido*, *imperfecto*, *perfecto*, *futuro* i rozkazów 400 czasowników. Widać je na karcie po odpowiedzi i w „Przykładach” przy czasowniku. Nowa instalacja ma je od razu, a istniejąca może je zatwierdzić w imporcie.
+- „Sojusznik czy zdrajca?” w „Quizach”, na nowej karcie „Ćwiczenia”: czy polska podpowiedź prowadzi do dobrego zdania po hiszpańsku. Runda ma do 10 kart i nie zmienia powtórek ani celu dziennego. Treść 40 kart jest na razie szkicem.

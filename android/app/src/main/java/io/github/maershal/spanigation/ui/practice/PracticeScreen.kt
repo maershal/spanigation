@@ -965,10 +965,15 @@ private fun ExampleBlock(card: PracticeStep.Card, canListen: Boolean, actions: P
 }
 
 @Composable
-internal fun SelfAssessment(modifier: Modifier = Modifier, enabled: Boolean = true, onRate: (knewIt: Boolean) -> Unit) {
+internal fun SelfAssessment(
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    @StringRes question: Int = R.string.practice_judge,
+    onRate: (knewIt: Boolean) -> Unit,
+) {
     val palette = LocalPalette.current
     Column(modifier, Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.practice_judge), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        Text(stringResource(question), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
         SideBySide { itemModifier ->
             RateButton(R.drawable.ic_repeat, stringResource(R.string.practice_again), palette.error, enabled, itemModifier) { onRate(false) }
             RateButton(R.drawable.ic_check, stringResource(R.string.practice_knew), palette.success, enabled, itemModifier) { onRate(true) }

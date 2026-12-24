@@ -24,6 +24,8 @@ import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
 import io.github.maershal.spanigation.domain.grammar.GrammarLinks
 import io.github.maershal.spanigation.domain.library.VerbFilter
+import io.github.maershal.spanigation.ui.ally.AllyScreen
+import io.github.maershal.spanigation.ui.ally.AllyViewModel
 import io.github.maershal.spanigation.ui.confusion.ConfusionActions
 import io.github.maershal.spanigation.ui.confusion.ConfusionScreen
 import io.github.maershal.spanigation.ui.confusion.ConfusionViewModel
@@ -56,6 +58,7 @@ import io.github.maershal.spanigation.ui.practiceset.PracticeSetViewModel
 import io.github.maershal.spanigation.ui.progress.ProgressActions
 import io.github.maershal.spanigation.ui.progress.ProgressScreen
 import io.github.maershal.spanigation.ui.progress.ProgressViewModel
+import io.github.maershal.spanigation.ui.quiz.ExerciseEntry
 import io.github.maershal.spanigation.ui.quiz.QuizHomeActions
 import io.github.maershal.spanigation.ui.quiz.QuizHomeScreen
 import io.github.maershal.spanigation.ui.quiz.QuizHomeViewModel
@@ -71,6 +74,7 @@ import io.github.maershal.spanigation.ui.tenses.TenseGuideViewModel
 import io.github.maershal.spanigation.ui.tenses.TenseGuidesScreen
 import io.github.maershal.spanigation.ui.undo.UndoScreen
 import io.github.maershal.spanigation.ui.undo.UndoViewModel
+import kotlin.random.Random
 import kotlinx.coroutines.CancellationException
 
 private val HOME_ROUTE = Section.TODAY.route
@@ -86,6 +90,9 @@ private const val PRACTICE_VERB_ROUTE = "$PRACTICE_ROUTE/{$VERB_ID}/{$TENSE}"
 private const val QUIZ_ROUTE = "quiz/play"
 private const val QUIZ_VERB_ROUTE = "$QUIZ_ROUTE/{$VERB_ID}/{$TENSE}"
 private val PROGRESS_VERB_ROUTE = "${Section.PROGRESS.route}/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FORM}"
+
+/** An exercise opened from the quizzes. It belongs to no section, so the bar with sections stays away. */
+private const val ALLY_ROUTE = "quizzes/ally"
 
 /** Pages about tenses, opened from the library and still a part of it. */
 private const val TENSES_ROUTE = "tenses"
@@ -261,7 +268,20 @@ fun SpanigationApp(container: AppContainer) {
                         onChangeSet = openSet,
                         onImport = openImport,
                     ),
+                    exercises = listOf(
+                        ExerciseEntry("ally-or-traitor", R.string.ally_title, R.string.ally_summary) {
+                            navigation.navigate(ALLY_ROUTE) { launchSingleTop = true }
+                        },
+                    ),
                 )
+            }
+            composable(ALLY_ROUTE) {
+                val viewModel = viewModel {
+                    AllyViewModel(container.allyDeck, container.speaker, createSavedStateHandle(), Random.Default::nextLong)
+                }
+                ListeningWhileResumed(container.speaker)
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                AllyScreen(state, viewModel, onBack = { navigation.popBackStack(ALLY_ROUTE, inclusive = true) })
             }
             composable(QUIZ_ROUTE) {
                 val viewModel = viewModel {
