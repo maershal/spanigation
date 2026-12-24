@@ -54,6 +54,11 @@ class MainActivity : ComponentActivity() {
         (application as SpanigationApplication).container.onResume()
     }
 
+    override fun onPause() {
+        (application as SpanigationApplication).container.onPause()
+        super.onPause()
+    }
+
     /** The system removes the loading screen with the first drawn frame, so that frame waits for the content. */
     private fun keepLoadingScreen() {
         val content = findViewById<View>(android.R.id.content)

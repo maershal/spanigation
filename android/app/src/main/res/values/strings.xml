@@ -63,6 +63,20 @@
     <string name="theme_save_failed">Nie udało się zapisać motywu. Został poprzedni.</string>
     <string name="theme_retry">Ponów zapis motywu</string>
 
+    <string name="reminder_title">Przypomnienie</string>
+    <string name="reminder_switch">Przypominaj o nauce</string>
+    <string name="reminder_about">Raz dziennie, o wybranej porze. Nie przychodzi, gdy cel dzienny jest już osiągnięty. Telefon może je pokazać trochę później.</string>
+    <string name="reminder_time">Pora: %1$s</string>
+    <string name="reminder_time_title">Pora przypomnienia</string>
+    <string name="reminder_time_save">Zapisz</string>
+    <string name="reminder_time_cancel">Anuluj</string>
+    <string name="reminder_blocked">Powiadomienia tej aplikacji są wyłączone w telefonie, więc przypomnienie się nie pokaże.</string>
+    <string name="reminder_system">Otwórz ustawienia powiadomień</string>
+    <string name="reminder_save_failed">Nie udało się zapisać przypomnienia. Zostało poprzednie ustawienie.</string>
+    <string name="reminder_channel">Przypomnienia o nauce</string>
+    <string name="reminder_notification">Pora na hiszpański</string>
+    <string name="reminder_no_answers">Dzisiaj jeszcze bez odpowiedzi. Cel dzienny: %1$d.</string>
+
     <string name="unfolded">rozwinięta</string>
     <string name="folded">zwinięta</string>
 

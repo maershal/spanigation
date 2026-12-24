@@ -2611,7 +2611,7 @@ class PracticeFlowTest {
 
     private fun showSettings() {
         val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = false))
-        val model = SettingsViewModel(AppInfo("test", isTrialBuild = true), db.repository, deck, flowOf(emptyList()), settings)
+        val model = SettingsViewModel(AppInfo("test", isTrialBuild = true), db.repository, deck, flowOf(emptyList()), settings) { true }
         compose.setContent {
             val state by model.state.collectAsStateWithLifecycle()
             SettingsScreen(state, SettingsActions(onThemeChange = model::setTheme), onBack = {})

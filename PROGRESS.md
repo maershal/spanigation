@@ -44,6 +44,8 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Gramatyka” w Bibliotece ma pięć przewodników z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
 
+- „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
+
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
 ## Przygotowanie treści
@@ -984,3 +986,19 @@ W Robolectric nie przeszło 7 testów znanych z wcześniejszych gałęzi (`turne
 Na emulatorze cały zestaw na `b2dc8b3` dał 408 z 413: cztery błędy układu z nowego wyglądu i jeden test pominięty (`InstalledVoiceTest`). Po poprawce, na `159964a`, siedem klas uruchomiono od nowa, w tym te z błędami i `ConfusionFlowTest`: 165 z 165. Pozostałych 20 klas na `159964a` nie powtórzono.
 
 Wymagające właściciela: ocena ekranu na telefonie i TalkBack.
+
+## Przypomnienia o nauce (N01, 2026-12-24)
+
+[Decyzje](DECISIONS.md) 238–243. Baza zostaje w wersji 7. W `docs/01-Wymagania.md` doszedł akapit i zmieniło się jedno zdanie, za zgodą właściciela. `content/` i biblioteki bez zmian. Nowe teksty nie zawierają hiszpańskiego, więc `spanish-checker` nie był potrzebny.
+
+Wykonane w chmurze:
+- Testy lokalne (331), lint i kompilacja, także testów na emulator, bez błędów; lint zgłasza tylko nowsze wersje bibliotek.
+- W manifeście po połączeniu bibliotek są tylko dwa nowe uprawnienia, `INTERNET` nie ma.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `ReminderFlowTest` i `SettingsRepositoryTest` przeszły. W `MainActivityTest` nie przeszedł tylko `turnedPhoneKeepsTheQueryAndTheSections`, czyli znane ograniczenie symulacji.
+- Zrzuty karty i okna z porą obejrzane w obu motywach oraz na 320 dp z tekstem 200%.
+
+Na emulatorze, na `02db316`: 28 z 29 testów z `ReminderFlowTest`, `SettingsRepositoryTest` i `MainActivityTest` przeszło od razu. `tenseGuidesBelongToTheLibrary` raz nie doczekał się pierwszego wczytania biblioteki, a w obu powtórkach przeszedł.
+
+Ręcznie na emulatorze, na `a74a965`: odmowa zgody i włączenie jej w ustawieniach systemu, powiadomienia o 20:15 (przyszło 20:17) i 20:20 (przyszło 20:21), powrót do otwartej aplikacji, alarm i powiadomienie po restarcie bez otwierania aplikacji, brak alarmu po wyłączeniu. Raz, w trakcie pierwszego wczytywania biblioteki, komunikat o blokadzie był jeszcze widoczny tuż po powrocie z ustawień. Kod sprawdza zgodę przy każdym powrocie; pilnuje tego nowy test `everyReturnToTheScreenAsksTheSystemAgain`, na razie uruchomiony tylko w Robolectric.
+
+Niewykonane: testy na telefonie, TalkBack.

@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.domain.settings
 import io.github.maershal.spanigation.domain.learning.SessionPlanner
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.VerbOrder
+import io.github.maershal.spanigation.domain.reminder.Reminder
 import kotlinx.coroutines.flow.Flow
 
 /** [answerMethod], [practiceSet] and [roundSize] are for new rounds; an open round keeps its own. */
@@ -23,6 +24,7 @@ data class Settings(
     val verbLayout: VerbLayout = VerbLayout.LIST,
     /** Graded answers a day, one of [DAILY_GOALS]. */
     val dailyGoal: Int = 20,
+    val reminder: Reminder = Reminder(),
 ) {
     companion object {
         val SPEECH_RATES = listOf(0.75f, 1f, 1.25f)
@@ -96,4 +98,6 @@ interface SettingsRepository {
 
     /** [goal] is one of [Settings.DAILY_GOALS]. */
     suspend fun setDailyGoal(goal: Int)
+
+    suspend fun setReminder(reminder: Reminder)
 }

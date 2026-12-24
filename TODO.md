@@ -321,3 +321,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie: czy usługa rozpoznaje pojedyncze formy, zwłaszcza pary *hablo* i *habló*. Skuteczności nie zmierzono.
 - [ ] Na telefonie: odmowa i cofnięcie zgody na mikrofon, TalkBack w czasie mówienia.
 - [ ] Specyfikacja nadal opisuje przełącznik jako „W myślach / Wpisuję”, choć sposobów jest pięć.
+
+## Po przypomnieniach (N01)
+- [x] Testy na emulatorze: `ReminderFlowTest`, `SettingsRepositoryTest`, `MainActivityTest` (2026-12-24).
+- [x] Ręcznie na emulatorze: pytanie o zgodę, odmowa, powiadomienie o wybranej porze, powrót do otwartej aplikacji po stuknięciu, restart urządzenia (2026-12-24).
+- [ ] Na telefonie właściciela: czy powiadomienie przychodzi wieczorem, gdy telefon długo leżał nieużywany.
+- [ ] TalkBack: przełącznik, pora i okno z dwoma polami.
