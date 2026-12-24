@@ -332,6 +332,9 @@ interface SummaryActions {
 interface TypingActions {
     fun insert(char: Char)
 
+    /** Puts the acute accent on the vowel at [index] of the typed text, or takes it off. The cursor stays. */
+    fun toggleAccent(index: Int)
+
     /** The field has just refused a text over the limit. */
     fun refuseTooLong()
     fun check(question: OccurrenceKey)

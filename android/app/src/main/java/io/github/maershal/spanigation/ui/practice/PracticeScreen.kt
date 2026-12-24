@@ -49,6 +49,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -134,11 +135,10 @@ import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
+import io.github.maershal.spanigation.ui.textHeight
 import io.github.maershal.spanigation.ui.theme.LocalPalette
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
-
-private const val SPANISH_KEYS = "áéíóúüñ"
 
 private const val NO_SUGGESTIONS = InputType.TYPE_CLASS_TEXT or
     InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or
@@ -147,21 +147,32 @@ private const val NO_SUGGESTIONS = InputType.TYPE_CLASS_TEXT or
 /** Above this text scale, pairs of buttons are stacked instead of squeezed. */
 internal const val STACKING_SCALE = 1.3f
 
-/**
- * The least height between the system bars on which the card has room for an explanation without scrolling, and the room
- * itself: a rule of three lines.
- */
-private val EXPLANATION_SCREEN = 788.dp
-private val EXPLANATION_HEIGHT = 128.dp
+/** The height between the system bars that a card in mind needs besides the place for what stands below the solution. */
+private val CARD_WITHOUT_DETAILS = 608.dp
 
-/** The same for an example with the build of the form above it. */
-private val EXAMPLE_SCREEN = 824.dp
+/** A rule of three lines, or an example with the build of the form above it. */
+private val EXPLANATION_HEIGHT = 128.dp
 private val EXAMPLE_HEIGHT = 164.dp
 
-/** On a narrower screen the methods take a second row, of this height with its gap. */
-private val ONE_ROW_WIDTH = 400.dp
-private val FIVE_METHODS_WIDTH = 500.dp
-private val METHOD_ROW = 52.dp
+/** How much more the options with "Dalej" take than the rating buttons, and every further row of options. */
+private val CHOICE_EXTRA = 88.dp
+private val OPTION_ROW = 60.dp
+
+/** How much less "Dalej" alone takes than the rating buttons. */
+private val NEXT_SAVING = 32.dp
+
+/** Kept for the result of a choice: at least a verdict with one other form, at most what still looks like one card. */
+private val MIN_RESULT = 100.dp
+private val MAX_RESULT = 320.dp
+
+/** How much of the screen of a choice is lines of text, which grow with the text size set on the phone. */
+private val TEXT_LINES = 270.dp
+
+/** The button with a hidden meaning is so much taller than the meaning. */
+private val HIDDEN_MEANING_EXTRA = 24.dp
+
+/** The menu of methods in a row of its own, with its gap. */
+private val MENU_ROW = 56.dp
 
 private val KEYBOARD_SETTLED = 100.milliseconds
 
@@ -193,19 +204,23 @@ fun PracticeScreen(
     }
     // A new question and the book start at the top of the page.
     key((step as? PracticeStep.Card)?.key, (step as? PracticeStep.Book)?.key) {
-        val explanation = ((step as? PracticeStep.Card)?.stage as? CardStage.Revealed)?.explanation
+        val card = step as? PracticeStep.Card
         BoxWithConstraints(modifier) {
-            val detailsHeight = detailsHeight(maxWidth, maxHeight, hasFiveMethods = state.speech.support == SpeechSupport.READY)
+            val hasMethodInHeader = hasMethodInHeader(maxWidth)
+            val room = roomForDetails(maxHeight, hasMethodInHeader)
+            val detailsHeight = detailsHeight(room)
+            val result = card?.let { resultPlace(it, state, room, width = minOf(maxWidth, 560.dp) - 32.dp) }
             val hasCorners = hasRoomForCorners(maxWidth)
             // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
             ScreenColumn(
                 modifier = Modifier.shortcuts(shortcuts, state, actions),
                 spacing = 8.dp,
-                fillsHeight = (step as? PracticeStep.Card)?.stage?.isRoomy == true,
-                below = explanation?.takeIf { detailsHeight == 0.dp }?.let { { AnswerExplanation(it) } },
+                fillsHeight = card?.stage?.isRoomy == true,
+                below = card?.let { detailsBelow(it, state.canListen, detailsHeight, result, actions) },
             ) {
                 if (step !is PracticeStep.Book) {
                     ScreenHeader(stringResource(R.string.practice_title), backLabel, onBack) {
+                        if (card != null && hasMethodInHeader) MethodMenu(card, state, isInHeader = true, actions::setMethod)
                         IconButton({ showsOptions = true }, Modifier.size(48.dp)) {
                             Icon(painterResource(R.drawable.ic_tune), stringResource(R.string.options_open))
                         }
@@ -214,7 +229,8 @@ fun PracticeScreen(
                 when (step) {
                     PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
                     is PracticeStep.Card -> Question(
-                        step, state, actions, returning, shortcuts, detailsHeight, hasCorners, withMicrophone, onOptions = { showsOptions = true },
+                        step, state, actions, returning, shortcuts, detailsHeight, result, !hasMethodInHeader, hasCorners,
+                        withMicrophone, onOptions = { showsOptions = true },
                     )
                     is PracticeStep.Book -> BookContent(step, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
                     is PracticeStep.Finished -> {
@@ -228,17 +244,124 @@ fun PracticeScreen(
     if (showsOptions) OptionsSheet(state, actions, onClose = { showsOptions = false })
 }
 
-/** The room that the card keeps for what stands below the solution, or none on a screen too small for it. */
+/** Whether the name of the method fits next to the title without breaking it. Both grow with the text. */
 @Composable
-private fun detailsHeight(width: Dp, height: Dp, hasFiveMethods: Boolean): Dp {
+private fun hasMethodInHeader(width: Dp): Boolean {
+    val fontScale = LocalDensity.current.fontScale
+    return fontScale <= STACKING_SCALE && width >= maxOf(360.dp, 140.dp + 200.dp * fontScale)
+}
+
+/** The height left on the screen for what stands below the solution of a card in mind. Negative on a small screen. */
+@Composable
+private fun roomForDetails(height: Dp, hasMethodInHeader: Boolean): Dp {
     val bars = WindowInsets.systemBars.asPaddingValues()
-    val oneRowWidth = if (hasFiveMethods) FIVE_METHODS_WIDTH else ONE_ROW_WIDTH
-    val free = height - bars.calculateTopPadding() - bars.calculateBottomPadding() - if (width < oneRowWidth) METHOD_ROW else 0.dp
-    return when {
-        LocalDensity.current.fontScale > STACKING_SCALE -> 0.dp
-        free >= EXAMPLE_SCREEN -> EXAMPLE_HEIGHT
-        free >= EXPLANATION_SCREEN -> EXPLANATION_HEIGHT
-        else -> 0.dp
+    val free = height - bars.calculateTopPadding() - bars.calculateBottomPadding()
+    return free - CARD_WITHOUT_DETAILS - if (hasMethodInHeader) 0.dp else MENU_ROW
+}
+
+/** What the card really keeps of that [room], or nothing on a screen too small for it. */
+@Composable
+private fun detailsHeight(room: Dp): Dp = when {
+    LocalDensity.current.fontScale > STACKING_SCALE -> 0.dp
+    room >= EXAMPLE_HEIGHT -> EXAMPLE_HEIGHT
+    room >= EXPLANATION_HEIGHT -> EXPLANATION_HEIGHT
+    else -> 0.dp
+}
+
+/**
+ * The [height] kept on the card for the result, and what of it fits there. The rest stands at the end of the screen.
+ * [columns] are those of the options, if there are any.
+ */
+private data class ResultPlace(
+    val height: Dp,
+    val columns: Int,
+    val hasExplanation: Boolean = false,
+    val hasExample: Boolean = false,
+)
+
+/**
+ * For a card that keeps its buttons in place when the result appears; null for any other. The options stand below the
+ * card, so nothing taller than the kept place may appear on it. [width] is that of the card.
+ */
+@Composable
+private fun resultPlace(card: PracticeStep.Card, state: PracticeState, room: Dp, width: Dp): ResultPlace? {
+    val stage = card.stage
+    val checked = stage as? CardStage.Checked
+    val options = (stage as? CardStage.Choosing)?.options ?: checked?.choice?.options
+    if (options == null && checked?.method != AnswerMethod.SPOKEN) return null
+    val columns = options?.let { optionColumns(it, width) } ?: 1
+    val fontScale = LocalDensity.current.fontScale
+    if (fontScale > STACKING_SCALE) return ResultPlace(0.dp, columns)
+    val extra = if (options == null) {
+        -NEXT_SAVING
+    } else {
+        val rows = options.chunked(columns).size
+        CHOICE_EXTRA + OPTION_ROW * (rows - 2)
+    }
+    val hiddenMeaning = if (state.options.hideTranslation) HIDDEN_MEANING_EXTRA else 0.dp
+    val left = room - extra - hiddenMeaning - TEXT_LINES * (fontScale - 1f).coerceAtLeast(0f)
+    val least = MIN_RESULT * fontScale.coerceAtLeast(1f)
+    // An open hint or a notice takes the place of everything but the verdict.
+    val hasNotice = card.hint != null || card.fallback != null || card.helped
+    val height = if (hasNotice) least else left.coerceIn(least, MAX_RESULT)
+    if (checked == null) return ResultPlace(height, columns)
+
+    val panelWidth = width - 56.dp
+    val gap = 8.dp
+    var used = feedbackHeight(checked.feedback) * fontScale
+    if (checked.answers.size > 1) used += 24.dp * fontScale + gap
+    val explanation = checked.explanation?.let { explanationHeight(it, panelWidth) + gap } ?: 0.dp
+    val hasExplanation = used + explanation <= height
+    if (hasExplanation) used += explanation
+    val hasExample = hasExplanation && used + exampleHeight(card, state.canListen, panelWidth) + gap <= height
+    return ResultPlace(height, columns, hasExplanation, hasExample)
+}
+
+/** An estimate from above, with the padding of the panel. The name of another form usually takes two lines. */
+private fun feedbackHeight(feedback: Feedback): Dp = 44.dp + when (feedback) {
+    is Feedback.Right -> 52.dp * listOfNotNull(feedback.typedVariant, feedback.spelling).size + if (feedback.helped) 28.dp else 0.dp
+    is Feedback.OtherForm -> 52.dp * feedback.matches.size
+    is Feedback.Accent, is Feedback.Wrong -> 28.dp
+    Feedback.DontKnow -> 0.dp
+}
+
+@Composable
+private fun explanationHeight(explanation: ExplainedAnswer, width: Dp): Dp {
+    val change = if (explanation.change == null) 0.dp else 44.dp * LocalDensity.current.fontScale
+    return 16.dp + change + (explanation.build?.let { textHeight(it.rulePl, MaterialTheme.typography.bodyMedium, width) } ?: 0.dp)
+}
+
+/** Enough for the longest of the examples, so that asking for another one moves nothing. */
+@Composable
+private fun exampleHeight(card: PracticeStep.Card, canListen: Boolean, width: Dp): Dp {
+    val textWidth = if (canListen) width - 48.dp else width
+    val sentence = card.examples.maxOfOrNull {
+        textHeight(it.es, LocalTextStyle.current, textWidth) + 4.dp + textHeight(it.pl, MaterialTheme.typography.bodyMedium, textWidth)
+    } ?: return 0.dp
+    return 16.dp + maxOf(sentence, 48.dp) + if (card.examples.size > 1) 56.dp else 0.dp
+}
+
+/** What did not fit on the card, for the end of the screen, or null. */
+private fun detailsBelow(
+    card: PracticeStep.Card,
+    canListen: Boolean,
+    detailsHeight: Dp,
+    result: ResultPlace?,
+    actions: PracticeActions,
+): (@Composable () -> Unit)? {
+    val stage = card.stage
+    val explanation = when {
+        stage is CardStage.Revealed && detailsHeight == 0.dp -> stage.explanation
+        stage is CardStage.Checked && result?.hasExplanation == false -> stage.explanation
+        else -> null
+    }
+    val hasExample = stage is CardStage.Checked && result?.hasExample == false && card.example != null
+    if (explanation == null && !hasExample) return null
+    return {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            explanation?.let { AnswerExplanation(it) }
+            if (hasExample) ExampleBlock(card, canListen, actions)
+        }
     }
 }
 
@@ -267,8 +390,10 @@ fun ListeningWhileResumed(speaker: Speaker) {
 private val CardStage.isCovered
     get() = this == CardStage.InMind || this == CardStage.AudioOnly || this == CardStage.Speaking
 
-/** The keyboard is closed, so the card may take all the height left. Typing needs a compact one. */
-private val CardStage.isRoomy get() = isCovered || this is CardStage.Revealed
+/** The keyboard is closed, so the card may take all the height left. Typing and its result need a compact one. */
+private val CardStage.isRoomy
+    get() = isCovered || this is CardStage.Revealed || this is CardStage.Choosing ||
+        this is CardStage.Checked && method != AnswerMethod.TYPED
 
 /** [returning] says that the book has just been closed; the focus then goes back to its button. */
 @Composable
@@ -279,6 +404,8 @@ private fun ColumnScope.Question(
     returning: MutableState<Boolean>,
     shortcuts: Shortcuts,
     detailsHeight: Dp,
+    result: ResultPlace?,
+    hasMethodMenu: Boolean,
     hasCorners: Boolean,
     withMicrophone: (onRefused: () -> Unit, onAllowed: () -> Unit) -> Unit,
     onOptions: () -> Unit,
@@ -297,9 +424,7 @@ private fun ColumnScope.Question(
             )
         }
         ProgressBar(card.marks, card.key.position)
-        val hasAudio = state.canListen || stage == CardStage.AudioOnly
-        val hasSpeech = state.speech.support == SpeechSupport.READY || stage == CardStage.Speaking
-        MethodSwitch(card.method, hasAudio, hasSpeech, enabled = !stage.isAnswered, actions::setMethod)
+        if (hasMethodMenu) MethodMenu(card, state, isInHeader = false, actions::setMethod)
         card.fallback?.let { FallbackNotice(it, onOptions) }
     }
 
@@ -340,7 +465,10 @@ private fun ColumnScope.Question(
                 AnswerLine { Gap() }
                 AnswerDetails(detailsHeight) { RevealPrompt() }
             }
-            is CardStage.Choosing -> AnswerLine { Gap() }
+            is CardStage.Choosing -> {
+                AnswerLine { Gap() }
+                AnswerDetails(result?.height ?: 0.dp) {}
+            }
             is CardStage.Typing -> CardPanel {
                 val field = Modifier.focusRequester(answerFocus).onFocusChanged { shortcuts.isFieldFocused = it.isFocused }
                 AnswerField(
@@ -376,12 +504,20 @@ private fun ColumnScope.Question(
                     }
                 }
             }
-            is CardStage.Checked -> {
+            is CardStage.Checked -> if (result == null) {
                 Solution(stage.answers, Modifier.focusRequester(answerFocus))
                 OtherVariants(stage.answers)
-                CardPanel { FeedbackText(stage.feedback, isTyped = stage.method == AnswerMethod.TYPED) }
+                CardPanel { FeedbackText(stage.feedback, isTyped = true) }
                 stage.explanation?.let { AnswerExplanation(it) }
                 ExampleBlock(card, state.canListen, actions)
+            } else {
+                AnswerLine { Solution(stage.answers, Modifier.focusRequester(answerFocus)) }
+                AnswerDetails(result.height) {
+                    OtherVariants(stage.answers)
+                    CardPanel { FeedbackText(stage.feedback, isTyped = false) }
+                    if (result.hasExplanation) stage.explanation?.let { AnswerExplanation(it) }
+                    if (result.hasExample) ExampleBlock(card, state.canListen, actions)
+                }
             }
         }
     }
@@ -402,22 +538,20 @@ private fun ColumnScope.Question(
                 }
             }
         }
-        is CardStage.Choosing -> Options(stage.options, onChoose = { actions.choose(card.key, it) })
+        is CardStage.Choosing -> {
+            Options(stage.options, result?.columns ?: 1, onChoose = { actions.choose(card.key, it) })
+            // Keeps the place of "Dalej".
+            MainButton("", onClick = {}, Modifier.focusProperties { canFocus = false }.reserved())
+        }
         is CardStage.Typing -> {
-            SpanishKeys(actions::insert)
+            AccentBar(stage.field.text.toString(), actions::toggleAccent, actions::insert)
             AboveKeyboard(state.problemCount, fieldView) {
-                MainButton(stringResource(R.string.practice_check), onClick = { actions.check(card.key) })
-            }
-            TextButton(
-                onClick = { actions.dontKnow(card.key) },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                Text(stringResource(R.string.practice_dont_know), textDecoration = TextDecoration.Underline)
+                TypingButtons(onDontKnow = { actions.dontKnow(card.key) }, onCheck = { actions.check(card.key) })
             }
         }
         is CardStage.Revealed -> SelfAssessment(onRate = { actions.rate(card.key, it) })
         is CardStage.Checked -> {
-            stage.choice?.let { Options(it.options, OptionsResult(right = stage.answers.first(), picked = it.picked)) }
+            stage.choice?.let { Options(it.options, result?.columns ?: 1, OptionsResult(right = stage.answers.first(), picked = it.picked)) }
             val isLast = card.key.position == card.marks.lastIndex
             MainButton(
                 text = stringResource(if (isLast) R.string.practice_to_summary else R.string.practice_next),
@@ -524,64 +658,33 @@ private val AnswerMethod.label: Int
     }
 
 /**
- * All methods in as few rows as they need, or a menu when the text is enlarged. Without a voice [hasAudio] leaves one
- * of them out, as [hasSpeech] does without recognition of speech, and then nothing may be selected.
+ * The way of answering, as one button with a list of all that work on this phone. In the header it is only as wide as
+ * its name. After answering it is switched off, because the grade already belongs to one of them.
  */
 @Composable
-private fun MethodSwitch(
-    selected: AnswerMethod,
-    hasAudio: Boolean,
-    hasSpeech: Boolean,
-    enabled: Boolean,
-    onSelect: (AnswerMethod) -> Unit,
-) {
+private fun MethodMenu(card: PracticeStep.Card, state: PracticeState, isInHeader: Boolean, onSelect: (AnswerMethod) -> Unit) {
+    val stage = card.stage
+    val selected = card.method
+    val enabled = !stage.isAnswered
     val methods = AnswerMethod.entries.filter {
         when (it) {
-            AnswerMethod.AUDIO_ONLY -> hasAudio
-            AnswerMethod.SPOKEN -> hasSpeech
+            AnswerMethod.AUDIO_ONLY -> state.canListen || stage == CardStage.AudioOnly
+            AnswerMethod.SPOKEN -> state.speech.support == SpeechSupport.READY || stage == CardStage.Speaking
             else -> true
         }
     }
-    val look = Modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.5f)
-    if (LocalDensity.current.fontScale > STACKING_SCALE) {
-        MethodMenu(methods, selected, enabled, onSelect, look)
-        return
-    }
-    FlowRow(
-        modifier = look.selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        for (method in methods) {
-            ChoiceButton(
-                label = AnnotatedString(stringResource(method.label)),
-                isSelected = method == selected,
-                onSelect = { onSelect(method) },
-                enabled = enabled,
-                // Lets four of them stand in one row on an ordinary phone.
-                padding = 6.dp,
-            )
-        }
-    }
-}
-
-@Composable
-private fun MethodMenu(
-    methods: List<AnswerMethod>,
-    selected: AnswerMethod,
-    enabled: Boolean,
-    onSelect: (AnswerMethod) -> Unit,
-    modifier: Modifier,
-) {
     var isOpen by remember { mutableStateOf(false) }
+    LaunchedEffect(enabled) { if (!enabled) isOpen = false }
     val shape = MaterialTheme.shapes.small
-    Box(modifier) {
+    val look = if (isInHeader) {
+        Modifier.clip(shape).background(MaterialTheme.colorScheme.surface)
+    } else {
+        Modifier.fillMaxWidth().clip(shape).border(1.dp, MaterialTheme.colorScheme.outline, shape)
+    }
+    Box(Modifier.alpha(if (enabled) 1f else 0.5f)) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
+            modifier = look
                 .heightIn(min = 48.dp)
-                .clip(shape)
-                .border(1.dp, MaterialTheme.colorScheme.outline, shape)
                 .clickable(enabled, stringResource(R.string.practice_change_method), Role.DropdownList) { isOpen = true }
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -589,8 +692,12 @@ private fun MethodMenu(
         ) {
             // A chosen method that is not offered now is replaced by a card asked in mind.
             val shown = if (selected in methods) selected else AnswerMethod.IN_MIND
-            Text(stringResource(shown.label), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
-            FoldArrow(isOpen)
+            Text(
+                text = stringResource(shown.label),
+                modifier = if (isInHeader) Modifier else Modifier.weight(1f),
+                style = MaterialTheme.typography.labelLarge,
+            )
+            FoldArrow(isOpen, atEnd = true)
         }
         DropdownMenu(isOpen, onDismissRequest = { isOpen = false }) {
             for (method in methods) {
@@ -751,26 +858,29 @@ private fun AudioHeading(
 private data class OptionsResult(val right: String, val picked: String)
 
 /**
- * In two columns when every option fits in one line there, otherwise one under another. With a [result] the options
- * stay in their places and only show which was right and which was picked.
+ * With a [result] the options stay in their places and only show which was right and which was picked.
  */
 @Composable
-private fun Options(options: List<String>, result: OptionsResult? = null, onChoose: (String) -> Unit = {}) {
+private fun Options(options: List<String>, columns: Int, result: OptionsResult? = null, onChoose: (String) -> Unit = {}) {
     val style = MaterialTheme.typography.titleMedium
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val half = (maxWidth - OPTION_GAP) / 2
-        val fitsInHalf = options.all { fitInOneRow(listOf(it), style, half, gap = 0.dp, padding = OPTION_PADDING + OPTION_ICON) }
-        val columns = if (fitsInHalf) 2 else 1
-        Column(verticalArrangement = Arrangement.spacedBy(OPTION_GAP)) {
-            for (row in options.chunked(columns)) {
-                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(OPTION_GAP)) {
-                    for (option in row) Option(option, style, result, { onChoose(option) }, Modifier.weight(1f))
-                    // Three options leave one place empty.
-                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
-                }
+    Column(verticalArrangement = Arrangement.spacedBy(OPTION_GAP)) {
+        for (row in options.chunked(columns)) {
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(OPTION_GAP)) {
+                for (option in row) Option(option, style, result, { onChoose(option) }, Modifier.weight(1f))
+                // Three options leave one place empty.
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
+}
+
+/** Two when every option fits in one line there. */
+@Composable
+private fun optionColumns(options: List<String>, width: Dp): Int {
+    val style = MaterialTheme.typography.titleMedium
+    val half = (width - OPTION_GAP) / 2
+    val fitsInHalf = options.all { fitInOneRow(listOf(it), style, half, gap = 0.dp, padding = OPTION_PADDING + OPTION_ICON) }
+    return if (fitsInHalf) 2 else 1
 }
 
 /** The result is told by an icon and by words for a screen reader, not only by a colour. */
@@ -1051,18 +1161,26 @@ internal fun QuietButton(text: Int, onClick: () -> Unit, modifier: Modifier = Mo
 internal fun UndoButton(onClick: () -> Unit, modifier: Modifier = Modifier) =
     QuietButton(R.string.practice_undo, onClick, modifier)
 
-/** The place of the hint button stays empty once the solution is visible, so that nothing below it moves. */
+/** The place of the buttons stays empty once the solution is visible, so that nothing around it moves. */
 @Composable
 private fun HintAndUndo(card: PracticeStep.Card, actions: PracticeActions) {
-    val hasPlaceForHint = card.stage !is CardStage.Checked && card.hint?.opening == null
+    val stage = card.stage
+    val isTypedResult = stage is CardStage.Checked && stage.method == AnswerMethod.TYPED
+    val hasPlaceForHint = !isTypedResult && card.hint?.opening == null
     val undoable = card.undoable
-    if (!hasPlaceForHint && undoable == null) return
+    // The choice can be taken back once it is made, also on the first card.
+    val keepsPlaceForUndo = undoable == null && (stage is CardStage.Choosing || stage is CardStage.Checked && !isTypedResult)
+    if (!hasPlaceForHint && undoable == null && !keepsPlaceForUndo) return
     SideBySide { itemModifier ->
         if (hasPlaceForHint) {
-            val visibility = if (card.stage.isAnswered) Modifier.reserved() else Modifier
+            val visibility = if (stage.isAnswered) Modifier.focusProperties { canFocus = false }.reserved() else Modifier
             QuietButton(R.string.practice_hint, { actions.hint(card.key) }, itemModifier.then(visibility))
         }
-        if (undoable != null) UndoButton({ actions.undo(undoable) }, itemModifier)
+        if (undoable != null) {
+            UndoButton({ actions.undo(undoable) }, itemModifier)
+        } else if (keepsPlaceForUndo) {
+            UndoButton({}, itemModifier.focusProperties { canFocus = false }.reserved())
+        }
     }
 }
 
@@ -1106,7 +1224,7 @@ private fun inWords(way: FormChange): AnnotatedString {
 }
 
 /** Takes the place of the element without drawing it, reacting to touch or telling a screen reader about it. */
-private fun Modifier.reserved() = clearAndSetSemantics {}.layout { measurable, constraints ->
+internal fun Modifier.reserved() = clearAndSetSemantics {}.layout { measurable, constraints ->
     val size = measurable.measure(constraints)
     layout(size.width, size.height) {}
 }
@@ -1154,7 +1272,7 @@ internal fun AnswerField(
     }
     // Nearly right is not an error, and the field must not be announced as one.
     val isError = message != null && problem != TypingProblem.ACCENT
-    // Covers the keyboard and pasting; the Spanish keys follow the same limit in the view model.
+    // Covers the keyboard and pasting; [AccentBar] follows the same limit in the view model.
     val limit = remember(actions) { InputTransformation { if (!keepWithinLimit()) actions.refuseTooLong() } }
     Column(Modifier.bringIntoViewRequester(view), Arrangement.spacedBy(8.dp)) {
         WithoutSuggestions {
@@ -1242,26 +1360,6 @@ internal fun AboveKeyboard(problemCount: Int, field: BringIntoViewRequester, con
             delay(KEYBOARD_SETTLED)
             view.bringIntoView()
             if (density.fontScale > STACKING_SCALE) field.bringIntoView()
-        }
-    }
-}
-
-/** Each key takes the full 48 dp for touch but looks smaller, so seven of them fit in one row on most phones. */
-@Composable
-internal fun SpanishKeys(onInsert: (Char) -> Unit) {
-    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-        for (char in SPANISH_KEYS) {
-            Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable(role = Role.Button) { onInsert(char) }
-                    .padding(3.dp)
-                    .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(10.dp)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(spanish(char.toString()), style = MaterialTheme.typography.bodyLarge)
-            }
         }
     }
 }

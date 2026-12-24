@@ -8,10 +8,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.InterceptPlatformTextInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.FontScale
+import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -22,7 +27,11 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.then
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.Insets
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
@@ -97,6 +106,10 @@ class QuizFlowTest {
     private var owner by mutableStateOf<Owner?>(null)
     private var isPlaying by mutableStateOf(false)
     private var imports = 0
+
+    /** An ordinary phone without system bars, instead of the device. */
+    private var size: DpSize? = null
+    private var keyboard by mutableStateOf(0.dp)
 
     private val time = MovableClock("2026-12-20T10:00", ZoneId.of("UTC"))
     private val sessions get() = RoomSessionRepository(db.database, db.repository, time, { time.zone }) { 7 }
@@ -253,6 +266,71 @@ class QuizFlowTest {
         assertEquals(0, attempts())
     }
 
+    /** Two sentences that differ only in the length of "Dlaczego?". */
+    private fun startWithTwoExplanations(inMind: Boolean) {
+        val second = """
+            }, {
+              "id": "mixed-01.02", "level": "A2", "topic": "podróż", "formIds": ["ir.pret.1sg"],
+              "es": "Ayer ___ a Madrid.", "pl": "Wczoraj pojechałem do Madrytu.", "whyPl": "$LONG_WHY"
+            }],
+        """
+        val pack = MIXED_PACK.replace(Regex("""\}\],\s*"notes"""")) { "$second \"notes\"" }
+        runBlocking { db.import(pack) }
+        size = DpSize(411.dp, 860.dp)
+        show()
+        waitFor("Dostępne zdania: 2")
+        if (inMind) tap("W myślach")
+        tap("Rozpocznij quiz · 2 zdania")
+    }
+
+    @Test
+    fun buttonAfterTypingStaysInPlaceWhateverTheExplanation() {
+        startWithTwoExplanations(inMind = false)
+        val places = listOf("Dalej", "Podsumowanie").mapIndexed { index, button ->
+            waitFor("Zdanie ${index + 1} z 2")
+            type("fui")
+            tap("Sprawdź")
+            waitFor(button)
+            assertTrue(isShownWhole(button))
+            top(button).also { tap(button) }
+        }
+        assertEquals(places[0], places[1], 1f)
+    }
+
+    @Test
+    fun ratingButtonsStayInPlaceWhateverTheExplanation() {
+        startWithTwoExplanations(inMind = true)
+        val places = (1..2).map { number ->
+            waitFor("Zdanie $number z 2")
+            val book = top("Książka")
+            tap("Stuknij, aby pokazać odpowiedź")
+            waitFor("Umiem")
+            assertEquals("Revealing moves nothing below the card", book, top("Książka"), 1f)
+            assertTrue(isShownWhole("Umiem"))
+            assertEquals(top("Umiem"), top("Powtórz"), 1f)
+            top("Umiem").also { tap("Umiem") }
+        }
+        assertEquals(places[0], places[1], 1f)
+    }
+
+    @Test
+    fun accentIsPutOnTheTypedWordAndBothButtonsFitAboveTheKeyboard() {
+        size = DpSize(411.dp, 860.dp)
+        startMixed(prepare = { keyboard = 300.dp })
+        type("hablo")
+        compose.onNodeWithText("o, postaw akcent: ó, litera 5 z 5").performClick()
+        compose.waitUntilExactlyOneExists(hasSetTextAction() and hasText("habló"), TIMEOUT)
+        compose.waitUntil(TIMEOUT) { listOf("Sprawdź", "Nie wiem").all { isShownWhole(it) } }
+        assertEquals(top("Sprawdź"), top("Nie wiem"), 1f)
+    }
+
+    private fun top(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().positionInRoot.y
+
+    private fun isShownWhole(text: String): Boolean {
+        val node = compose.onNodeWithText(text).fetchSemanticsNode()
+        return node.boundsInRoot.height >= node.size.height - 1f
+    }
+
     @Test
     fun emptyLibraryLeadsToTheImport() {
         show()
@@ -294,7 +372,17 @@ class QuizFlowTest {
             CompositionLocalProvider(LocalViewModelStoreOwner provides current) {
                 // The keyboard of the device opens after a random delay and moves buttons away from taps.
                 InterceptPlatformTextInput(interceptor = { _, _ -> awaitCancellation() }) {
-                    SpanigationTheme(darkTheme = false) { if (isPlaying) Play() else Home() }
+                    val screen = @Composable { SpanigationTheme(darkTheme = false) { if (isPlaying) Play() else Home() } }
+                    val forced = size
+                    if (forced == null) {
+                        screen()
+                    } else {
+                        val height = with(LocalDensity.current) { keyboard.roundToPx() }
+                        val insets = WindowInsetsCompat.Builder().setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, height)).build()
+                        val configuration = DeviceConfigurationOverride.WindowInsets(insets) then
+                            DeviceConfigurationOverride.ForcedSize(forced) then DeviceConfigurationOverride.FontScale(1f)
+                        DeviceConfigurationOverride(configuration) { screen() }
+                    }
                 }
             }
         }
@@ -375,6 +463,7 @@ class QuizFlowTest {
 
     private companion object {
         const val TIMEOUT = 10_000L
+        val LONG_WHY = "To jedna, zakończona podróż w określonym momencie przeszłości. ".repeat(4).trim()
 
         /** From madryt-demo.json: the sentence and its explanation. */
         val HOTEL = mapOf(

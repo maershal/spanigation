@@ -285,6 +285,11 @@ class PracticeViewModel(
         if (!editor.insert(char)) refuseTooLong()
     }
 
+    /** An accent makes no answer longer, so a refusal only means that the text has changed since the tap. */
+    override fun toggleAccent(index: Int) {
+        editor.toggleAccent(index)
+    }
+
     override fun refuseTooLong() {
         // Keystrokes accepted just before must not clear the notice when they are noticed later.
         keepTyped()

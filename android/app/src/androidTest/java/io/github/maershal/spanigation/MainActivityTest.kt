@@ -14,6 +14,7 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -21,6 +22,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -122,7 +124,7 @@ class MainActivityTest {
         repeat(2) { knowIt(it + 1) }
 
         waitFor("Karta 3 z 10")
-        tap("Wpisuję")
+        switchMethod("Wpisuję")
         val missed = currentQuestion()
         typeInto("zzzz")
         tap("Sprawdź")
@@ -144,7 +146,7 @@ class MainActivityTest {
         composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("ab"), TIMEOUT)
         tap("ñ")
         composeRule.waitUntilExactlyOneExists(hasSetTextAction() and hasText("añb"), TIMEOUT)
-        tap("W myślach")
+        switchMethod("W myślach")
         for (number in 4..10) knowIt(number)
         waitFor("Samodzielnie poprawne: 9 z 10")
 
@@ -153,7 +155,7 @@ class MainActivityTest {
         composeRule.onNode(hasText("Powtórz błędy", substring = true)).performClick()
         waitFor("Karta 1 z 1")
         assertEquals(missed, currentQuestion())
-        tap("Wpisuję")
+        switchMethod("Wpisuję")
         typeInto(missed.answer)
         tap("Sprawdź")
         waitFor("Dobrze!")
@@ -548,7 +550,7 @@ class MainActivityTest {
 
     /** Leaving the round, changing the theme and coming back keeps the card, the text and the cursor. */
     private fun changeThemeWithTextHalfTyped(attempts: Long) {
-        tap("Wpisuję")
+        switchMethod("Wpisuję")
         composeRule.waitUntilExactlyOneExists(hasSetTextAction(), TIMEOUT)
         composeRule.onNode(hasSetTextAction()).performTextInput("cons")
         composeRule.onNode(hasSetTextAction()).performTextInputSelection(TextRange(2))
@@ -566,7 +568,7 @@ class MainActivityTest {
         composeRule.onNode(hasSetTextAction())
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.TextSelectionRange, TextRange(2)))
         assertEquals(attempts, storedAttempts())
-        tap("W myślach")
+        switchMethod("W myślach")
     }
 
     private fun startRound() {
@@ -575,7 +577,7 @@ class MainActivityTest {
         tap("Ćwicz")
         // The app remembers the answer method of earlier rounds.
         waitFor("Karta 1 z 10")
-        tap("W myślach")
+        switchMethod("W myślach")
     }
 
     private fun tap(text: String) {
@@ -583,6 +585,19 @@ class MainActivityTest {
         // Longer than a double tap, which the app ignores on purpose.
         Thread.sleep(350)
         composeRule.onNodeWithText(text).performScrollTo().performClick()
+    }
+
+    /** All ways of answering are in one button of the header. */
+    private fun switchMethod(label: String) {
+        val button = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.DropdownList)
+        composeRule.waitUntilExactlyOneExists(button, TIMEOUT)
+        Thread.sleep(350)
+        composeRule.onNode(button).performScrollTo().performClick()
+        val item = hasText(label) and hasAnyAncestor(isPopup())
+        composeRule.waitUntilExactlyOneExists(item, TIMEOUT)
+        Thread.sleep(350)
+        composeRule.onNode(item).performClick()
+        composeRule.waitUntilDoesNotExist(isPopup(), TIMEOUT)
     }
 
     private fun storedAttempts(): Long {
