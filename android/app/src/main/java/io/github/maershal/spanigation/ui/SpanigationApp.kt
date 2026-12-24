@@ -63,6 +63,7 @@ import io.github.maershal.spanigation.ui.quiz.QuizStep
 import io.github.maershal.spanigation.ui.settings.SettingsActions
 import io.github.maershal.spanigation.ui.settings.SettingsScreen
 import io.github.maershal.spanigation.ui.settings.SettingsViewModel
+import io.github.maershal.spanigation.ui.settings.rememberNotificationAccess
 import io.github.maershal.spanigation.ui.tenses.TenseGuideScreen
 import io.github.maershal.spanigation.ui.tenses.TenseGuideViewModel
 import io.github.maershal.spanigation.ui.tenses.TenseGuidesScreen
@@ -213,14 +214,20 @@ fun SpanigationApp(container: AppContainer) {
                 val viewModel = viewModel {
                     SettingsViewModel(
                         container.appInfo, container.library, container.starterDeck, container.bundledPacks.availableUpdates,
-                        container.settings,
+                        container.settings, container.reminderAlarm::canNotify,
                     )
                 }
                 val state by viewModel.state.collectAsStateWithLifecycle()
+                val notifications = rememberNotificationAccess(viewModel::checkNotifications)
                 SettingsScreen(
                     state = state,
                     actions = SettingsActions(
                         onThemeChange = viewModel::setTheme,
+                        onReminderChange = {
+                            viewModel.setReminder(it)
+                            if (it.isOn && !state.reminder.reminder.isOn && state.reminder.isBlocked) notifications.ask()
+                        },
+                        onNotificationSettings = notifications.openSettings,
                         onImport = openImport,
                         onUndo = { navigation.navigate(UNDO_ROUTE) { launchSingleTop = true } },
                     ),

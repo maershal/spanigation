@@ -43,6 +43,8 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Gramatyka” w Bibliotece ma pięć przewodników z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
 
+- „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
+
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
 ## Przygotowanie treści
@@ -941,3 +943,15 @@ Wykonane: 324 testy jednostkowe, lint, kompilacja aplikacji i testów ekranowych
 W Robolectric nie przeszło 7 testów znanych z wcześniejszych gałęzi (`turnedPhone…` i sześć `PracticeFlowTest`). Trzy testy `PracticeFlowTest`, w tym jeden z tych siedmiu, nie przeszły tylko w długim przebiegu; powtórzone osobno przeszły dwa razy.
 
 Niewykonane: testy na emulatorze. Wymagające właściciela: ocena ekranu na telefonie i TalkBack.
+
+## Przypomnienia o nauce (N01, 2026-12-24)
+
+[Decyzje](DECISIONS.md) 237–242. Baza zostaje w wersji 7. W `docs/01-Wymagania.md` doszedł akapit i zmieniło się jedno zdanie, za zgodą właściciela. `content/` i biblioteki bez zmian. Nowe teksty nie zawierają hiszpańskiego, więc `spanish-checker` nie był potrzebny.
+
+Wykonane w chmurze:
+- Testy lokalne (331), lint i kompilacja, także testów na emulator, bez błędów; lint zgłasza tylko nowsze wersje bibliotek.
+- W manifeście po połączeniu bibliotek są tylko dwa nowe uprawnienia, `INTERNET` nie ma.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `ReminderFlowTest` i `SettingsRepositoryTest` przeszły. W `MainActivityTest` nie przeszedł tylko `turnedPhoneKeepsTheQueryAndTheSections`, czyli znane ograniczenie symulacji.
+- Zrzuty karty i okna z porą obejrzane w obu motywach oraz na 320 dp z tekstem 200%.
+
+Niewykonane: testy na emulatorze i telefonie, prawdziwy alarm o wybranej porze, restart urządzenia, TalkBack.

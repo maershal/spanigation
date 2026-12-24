@@ -7,6 +7,7 @@ import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.PackRelease
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.reminder.Reminder
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import java.io.IOException
@@ -31,6 +32,14 @@ data class SettingsState(
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
     /** The last chosen theme that could not be stored; [theme] is still the stored one. */
     val unsavedTheme: ThemeChoice? = null,
+    val reminder: ReminderState = ReminderState(),
+)
+
+/** [isBlocked]: the system shows no notifications of this app. [saveFailed]: the last change was not stored. */
+data class ReminderState(
+    val reminder: Reminder = Reminder(),
+    val isBlocked: Boolean = false,
+    val saveFailed: Boolean = false,
 )
 
 class SettingsViewModel(
@@ -39,6 +48,7 @@ class SettingsViewModel(
     starterDeck: StateFlow<StarterDeckState>,
     availableUpdates: Flow<List<PackRelease>>,
     private val settings: SettingsRepository,
+    private val canNotify: () -> Boolean,
 ) : ViewModel() {
     // A database that cannot be opened is reported through starterDeck and must not crash the screen.
     private val summary: Flow<LibrarySummary?> =
@@ -48,10 +58,18 @@ class SettingsViewModel(
 
     private val unsavedTheme = MutableStateFlow<ThemeChoice?>(null)
 
+    private val isBlocked = MutableStateFlow(!canNotify())
+    private val reminderFailed = MutableStateFlow(false)
+    private val reminder: Flow<ReminderState> =
+        combine(settings.settings, isBlocked, reminderFailed) { stored, blocked, failed ->
+            ReminderState(stored.reminder, blocked, failed)
+        }
+
     val state: StateFlow<SettingsState> =
         combine(starterDeck, updates, summary, settings.settings, unsavedTheme) { deck, updates, summary, stored, unsaved ->
             SettingsState(appInfo, deck, updates.isNotEmpty(), summary, stored.theme, unsaved)
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsState(appInfo))
+        }.combine(reminder) { state, reminder -> state.copy(reminder = reminder) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsState(appInfo))
 
     /** Also retries a failed choice: storing the same theme again changes nothing. */
     fun setTheme(theme: ThemeChoice) {
@@ -63,5 +81,21 @@ class SettingsViewModel(
                 theme
             }
         }
+    }
+
+    fun setReminder(reminder: Reminder) {
+        viewModelScope.launch {
+            reminderFailed.value = try {
+                settings.setReminder(reminder)
+                false
+            } catch (_: IOException) {
+                true
+            }
+        }
+    }
+
+    /** The answer can change in the system while the app is in the background. */
+    fun checkNotifications() {
+        isBlocked.value = !canNotify()
     }
 }

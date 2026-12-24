@@ -143,6 +143,8 @@ hacer · él/ella/usted · Pretérito imperfecto     [>]
 
 Najwyżej na ekranie stoi kobaltowe pole z celem dnia i przyciskiem „Ćwicz" lub „Wznów". Cel pokazuje ściana 20 płytek: pierwsza odpowiedź układa pierwszą, ostatnia czeka na cały cel. Czytnik ekranu słyszy w tym miejscu jedno zdanie z liczbami. Najtrudniejsza forma jest tylko nazwana, bez rozwiązania. Motyw, liczby Biblioteki, import, cofanie zmian i szczegóły wersji są w Ustawieniach, pod kołem zębatym; napis „Wersja próbna" jest tam widoczny bez rozwijania. Runda liczy najwyżej 10 kart. Historia kart nie należy do tej wersji i wymaga osobnej decyzji.
 
+**Przypomnienie o nauce** jest domyślnie wyłączone; włącza się je w Ustawieniach. Raz dziennie, o wybranej porze, pokazuje jedno powiadomienie z liczbą dzisiejszych odpowiedzi. Nie przychodzi, gdy cel dnia jest osiągnięty, i nie straszy utratą serii. O zgodę na powiadomienia aplikacja prosi dopiero przy włączeniu, a bez niej nauka działa bez zmian. Po restarcie telefonu przypomnienie ustawia się samo.
+
 ### Język wizualny
 
 Styl „Kobalt i szafran" (wybór właściciela z 2026-12-24) zastępuje morską zieleń prototypu: chłodne tło, spokojne karty z dużymi zaokrągleniami, jedno kobaltowe pole na ekranie i szafranowy przycisk główny. Motyw płytek azulejo pojawia się tylko przy celu dnia. Kolory nie zależą od tapety. Motyw domyślnie podąża za systemem; można wymusić jasny lub ciemny.
@@ -255,7 +257,7 @@ Każda zachowana część ma neutralne tło. Zamianę pokazują strzałka i burs
 - **W książce** czyta bezokolicznik, formę z rozwiniętego wiersza albo zdanie z przykładu. Każdy przycisk ma dla czytnika ekranu własną nazwę z czytanym tekstem, a przy formie także z osobą, np. „Posłuchaj: *salió*, él / ella / usted". Sama forma nie wystarcza, bo bywa wspólna dla kilku osób. Forma i tak jest tam widoczna, więc reguła pomocy się nie zmienia. W książce i tabelach czasów przycisk to sama ikona głośnika.
 - Użyj wyłącznie zainstalowanego głosu `es-ES`, który nie wymaga sieci. Nie zastępuj go innym wariantem hiszpańskiego. Gdy go brak, nie pokazuj przycisków; Ustawienia wyjaśniają, że głos można doinstalować w systemie.
 - Przejście do innej karty, wyjście z ekranu i ponowne stuknięcie zatrzymują odtwarzanie. Błąd syntezatora nie blokuje nauki.
-- Aplikacja nadal nie ma uprawnienia `INTERNET`. Manifest deklaruje jedynie zapytanie o systemową usługę syntezy mowy.
+- Aplikacja nadal nie ma uprawnienia `INTERNET`. Do wymowy manifest deklaruje jedynie zapytanie o systemową usługę syntezy mowy.
 
 ### Zestawy i quizy
 

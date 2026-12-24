@@ -24,6 +24,7 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.reminder.Reminder
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import io.github.maershal.spanigation.ui.FoldedCard
 import io.github.maershal.spanigation.ui.InfoCard
@@ -34,16 +35,19 @@ import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 
 class SettingsActions(
     val onThemeChange: (ThemeChoice) -> Unit = {},
+    val onReminderChange: (Reminder) -> Unit = {},
+    val onNotificationSettings: () -> Unit = {},
     val onImport: () -> Unit = {},
     val onUndo: () -> Unit = {},
 )
 
-/** What is not needed every day: the theme, the content of the library and the version. Opened from "Dzisiaj". */
+/** What is not needed every day: the theme, the reminder, the content of the library and the version. Opened from "Dzisiaj". */
 @Composable
 fun SettingsScreen(state: SettingsState, actions: SettingsActions, onBack: () -> Unit, modifier: Modifier = Modifier) {
     ScreenColumn(modifier) {
         ScreenHeader(stringResource(R.string.settings_title), R.string.practice_back, onBack)
         ThemeCard(state.theme, state.unsavedTheme, actions.onThemeChange)
+        ReminderCard(state.reminder, actions.onReminderChange, actions.onNotificationSettings)
         LibraryCard(state.deck, state.areUpdatesOffered, state.summary, actions)
         BuildStatusCard(state.appInfo)
     }

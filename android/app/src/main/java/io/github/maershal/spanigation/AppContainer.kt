@@ -14,6 +14,7 @@ import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.data.library.StarterDeckLoader
 import io.github.maershal.spanigation.data.readBuildAppInfo
+import io.github.maershal.spanigation.data.reminder.AndroidReminderAlarm
 import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
 import io.github.maershal.spanigation.data.speech.AndroidSpeechEngine
 import io.github.maershal.spanigation.data.speech.OfflineSpeaker
@@ -33,6 +34,8 @@ import io.github.maershal.spanigation.domain.library.PackFiles
 import io.github.maershal.spanigation.domain.library.PackImport
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.starterDeckTrust
+import io.github.maershal.spanigation.domain.reminder.DailyReminder
+import io.github.maershal.spanigation.domain.reminder.ReminderAlarm
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.speech.Speaker
 import java.time.Clock
@@ -86,6 +89,11 @@ class AppContainer(context: Context) {
     val settings: SettingsRepository = DataStoreSettingsRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("settings") },
     )
+    val reminderAlarm: ReminderAlarm = AndroidReminderAlarm(appContext, Clock.systemUTC(), ZoneId::systemDefault)
+
+    @Volatile
+    private var isInFront = false
+    val reminder = DailyReminder(settings.settings, progress.answersToday, reminderAlarm, isInUse = { isInFront })
     private val mainScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     val speaker: Speaker = OfflineSpeaker(
         main = mainScope,
@@ -106,12 +114,19 @@ class AppContainer(context: Context) {
 
     /** Call it whenever the app returns to the front. */
     fun onResume() {
+        isInFront = true
+        reminderAlarm.hide()
         resumes.tryEmit(Unit)
+    }
+
+    fun onPause() {
+        isInFront = false
     }
 
     init {
         // For every screen that reads aloud, not only for the one where the speed is chosen.
         mainScope.launch { settings.settings.map { it.speechRate }.distinctUntilChanged().collect(speaker::setRate) }
+        storageScope.launch { reminder.keepPlanned() }
         storageScope.launch {
             starterDeckState.value = starterDeckLoader.load()
             starterDeckLoader.lookForUpdates()
