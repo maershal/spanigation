@@ -1,0 +1,433 @@
+{
+ "schemaVersion": 1,
+ "packId": "grammar-quiz-01",
+ "titlePl": "Zdania do przewodników gramatycznych",
+ "locale": "es-ES",
+ "source": "Zdania napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-24.",
+ "verbs": [],
+ "forms": [
+  {
+   "id": "decir.subj.pres.2sg",
+   "verbId": "decir",
+   "category": "subj.pres",
+   "person": "2sg",
+   "answers": [
+    "digas"
+   ]
+  },
+  {
+   "id": "llegar.subj.pres.1sg",
+   "verbId": "llegar",
+   "category": "subj.pres",
+   "person": "1sg",
+   "answers": [
+    "llegue"
+   ]
+  },
+  {
+   "id": "estar.subj.pres.3sg",
+   "verbId": "estar",
+   "category": "subj.pres",
+   "person": "3sg",
+   "answers": [
+    "esté"
+   ]
+  },
+  {
+   "id": "beber.subj.pres.2sg",
+   "verbId": "beber",
+   "category": "subj.pres",
+   "person": "2sg",
+   "answers": [
+    "bebas"
+   ]
+  },
+  {
+   "id": "acostarse.imp.neg.2sg",
+   "verbId": "acostarse",
+   "category": "imp.neg",
+   "person": "2sg",
+   "answers": [
+    "no te acuestes"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "grammar-quiz-01.01",
+   "level": "A2",
+   "topic": "Ser vs estar",
+   "formIds": [
+    "ser.pres.3pl"
+   ],
+   "es": "Mis padres ___ de Sevilla, pero viven en Madrid.",
+   "pl": "Moi rodzice są z Sewilli, ale mieszkają w Madrycie.",
+   "whyPl": "Podajesz pochodzenie, więc ser: son."
+  },
+  {
+   "id": "grammar-quiz-01.02",
+   "level": "A2",
+   "topic": "Ser vs estar",
+   "formIds": [
+    "estar.pres.3pl"
+   ],
+   "es": "¿Dónde ___ las llaves? No las encuentro.",
+   "pl": "Gdzie są klucze? Nie mogę ich znaleźć.",
+   "whyPl": "Pytasz, gdzie coś się znajduje, więc estar: están."
+  },
+  {
+   "id": "grammar-quiz-01.03",
+   "level": "A2",
+   "topic": "Ser vs estar",
+   "formIds": [
+    "ser.pres.3sg"
+   ],
+   "es": "La reunión ___ en la segunda planta, a las diez.",
+   "pl": "Zebranie jest na drugim piętrze, o dziesiątej.",
+   "whyPl": "Zebranie się odbywa, a miejsce i godzinę wydarzenia podaje ser: es."
+  },
+  {
+   "id": "grammar-quiz-01.04",
+   "level": "A2",
+   "topic": "Ser vs estar",
+   "formIds": [
+    "estar.pres.3sg"
+   ],
+   "es": "No te comas ese melocotón, que todavía ___ verde.",
+   "pl": "Nie jedz tej brzoskwini, bo jest jeszcze niedojrzała.",
+   "whyPl": "Chodzi o stan owocu, nie o jego kolor, więc estar: está verde znaczy „jest niedojrzały”."
+  },
+  {
+   "id": "grammar-quiz-01.05",
+   "level": "A2",
+   "topic": "Ser vs estar",
+   "formIds": [
+    "estar.impf.3sg"
+   ],
+   "es": "Cuando llegamos, la tienda ya ___ cerrada.",
+   "pl": "Kiedy dotarliśmy/dotarłyśmy, sklep był już zamknięty.",
+   "whyPl": "Zamknięty sklep to wynik zmiany, więc estar. Tak było już wcześniej, w tle: estaba."
+  },
+  {
+   "id": "grammar-quiz-01.06",
+   "level": "B1",
+   "topic": "Por vs para",
+   "formIds": [
+    "pasar.pres.1sg"
+   ],
+   "es": "Todas las mañanas ___ por el parque para ir al trabajo.",
+   "pl": "Codziennie rano przechodzę przez park w drodze do pracy.",
+   "whyPl": "Por el parque podaje trasę, a para ir al trabajo cel. Pasar jest regularny: paso."
+  },
+  {
+   "id": "grammar-quiz-01.07",
+   "level": "B1",
+   "topic": "Por vs para",
+   "formIds": [
+    "pagar.pret.1pl"
+   ],
+   "es": "Ayer ___ treinta euros por estas entradas.",
+   "pl": "Wczoraj zapłaciliśmy/zapłaciłyśmy trzydzieści euro za te bilety.",
+   "whyPl": "Pieniądze w zamian za bilety to wymiana, więc por. Jednorazowa płatność z wczoraj, więc indefinido: pagamos."
+  },
+  {
+   "id": "grammar-quiz-01.08",
+   "level": "B1",
+   "topic": "Por vs para",
+   "formIds": [
+    "servir.pres.3sg"
+   ],
+   "es": "Esta aplicación ___ para aprender idiomas.",
+   "pl": "Ta aplikacja służy do nauki języków.",
+   "whyPl": "Nauka jest celem, więc para. Servir zmienia e na i: sirve."
+  },
+  {
+   "id": "grammar-quiz-01.09",
+   "level": "B1",
+   "topic": "Por vs para",
+   "formIds": [
+    "salir.pres.3sg"
+   ],
+   "es": "Mañana el tren ___ para Zaragoza a las ocho.",
+   "pl": "Jutro pociąg odjeżdża do Saragossy o ósmej.",
+   "whyPl": "Saragossa jest kierunkiem, więc salir para. O rozkładzie jazdy możesz mówić w presente: sale."
+  },
+  {
+   "id": "grammar-quiz-01.10",
+   "level": "B1",
+   "topic": "Por vs para",
+   "formIds": [
+    "venir.pret.3sg"
+   ],
+   "es": "Ana no ___ a la cena por un problema en el trabajo.",
+   "pl": "Ana nie przyszła na kolację z powodu problemu w pracy.",
+   "whyPl": "Problem jest przyczyną, więc por. Venir ma w indefinido temat vin-: vino."
+  },
+  {
+   "id": "grammar-quiz-01.11",
+   "level": "B1",
+   "topic": "Subjuntivo vs indicativo",
+   "formIds": [
+    "decir.subj.pres.2sg"
+   ],
+   "es": "Quiero que me ___ la verdad.",
+   "pl": "Chcę, żebyś powiedział/powiedziała mi prawdę.",
+   "whyPl": "Chcesz czegoś od innej osoby, więc po que stoi subjuntivo: digas."
+  },
+  {
+   "id": "grammar-quiz-01.12",
+   "level": "B1",
+   "topic": "Subjuntivo vs indicativo",
+   "formIds": [
+    "llegar.subj.pres.1sg"
+   ],
+   "es": "Cuando ___ a Madrid, te llamaré.",
+   "pl": "Kiedy dotrę do Madrytu, zadzwonię do ciebie.",
+   "whyPl": "Przyjazd dopiero nastąpi, więc po cuando stoi subjuntivo: llegue. Gu zachowuje wymowę g."
+  },
+  {
+   "id": "grammar-quiz-01.13",
+   "level": "B1",
+   "topic": "Subjuntivo vs indicativo",
+   "formIds": [
+    "estar.pres.3sg"
+   ],
+   "es": "No contesta. A lo mejor ___ en una reunión.",
+   "pl": "Nie odbiera. Może jest na zebraniu.",
+   "whyPl": "A lo mejor znaczy „może”, ale łączy się z indicativo: está."
+  },
+  {
+   "id": "grammar-quiz-01.14",
+   "level": "B1",
+   "topic": "Subjuntivo vs indicativo",
+   "formIds": [
+    "estar.subj.pres.3sg"
+   ],
+   "es": "No creo que la farmacia ___ abierta a estas horas.",
+   "pl": "Nie sądzę, żeby apteka była o tej porze otwarta.",
+   "whyPl": "Zaprzeczona opinia, więc subjuntivo. Otwarta apteka to stan: esté."
+  },
+  {
+   "id": "grammar-quiz-01.15",
+   "level": "B1",
+   "topic": "Subjuntivo vs indicativo",
+   "formIds": [
+    "beber.subj.pres.2sg"
+   ],
+   "es": "Hace mucho calor. Es importante que ___ mucha agua.",
+   "pl": "Jest bardzo gorąco. Ważne, żebyś pił/piła dużo wody.",
+   "whyPl": "Es importante que ocenia, a nie informuje, więc subjuntivo: bebas."
+  },
+  {
+   "id": "grammar-quiz-01.16",
+   "level": "A2",
+   "topic": "Indefinido vs imperfecto",
+   "formIds": [
+    "ser.impf.1sg"
+   ],
+   "es": "Cuando yo ___ pequeño, vivíamos en un pueblo.",
+   "pl": "Kiedy byłem mały, mieszkaliśmy na wsi.",
+   "whyPl": "Opisujesz dawny okres bez podanych granic, więc imperfecto: era."
+  },
+  {
+   "id": "grammar-quiz-01.17",
+   "level": "A2",
+   "topic": "Indefinido vs imperfecto",
+   "formIds": [
+    "ver.pret.1sg"
+   ],
+   "es": "Ayer ___ a Marta en el supermercado.",
+   "pl": "Wczoraj widziałem/widziałam Martę w supermarkecie.",
+   "whyPl": "Jedno wydarzenie z wczoraj, więc indefinido: vi. Polskie „widziałem” jest niedokonane, ale to nie decyduje."
+  },
+  {
+   "id": "grammar-quiz-01.18",
+   "level": "A2",
+   "topic": "Indefinido vs imperfecto",
+   "formIds": [
+    "preparar.impf.3sg"
+   ],
+   "es": "Mientras Luis ___ la cena, yo ponía la mesa.",
+   "pl": "Kiedy Luis przygotowywał kolację, ja nakrywałem/nakrywałam do stołu.",
+   "whyPl": "Dwie czynności toczą się równolegle, więc imperfecto: preparaba."
+  },
+  {
+   "id": "grammar-quiz-01.19",
+   "level": "A2",
+   "topic": "Indefinido vs imperfecto",
+   "formIds": [
+    "pasar.pret.1pl"
+   ],
+   "es": "El año pasado ___ dos semanas en Canarias.",
+   "pl": "W zeszłym roku spędziliśmy/spędziłyśmy dwa tygodnie na Wyspach Kanaryjskich.",
+   "whyPl": "Dwa tygodnie w zakończonym roku to zamknięta całość, więc indefinido: pasamos."
+  },
+  {
+   "id": "grammar-quiz-01.20",
+   "level": "A2",
+   "topic": "Indefinido vs imperfecto",
+   "formIds": [
+    "comprar.pret.3pl"
+   ],
+   "es": "En 2015 mis tíos ___ una casa en la playa.",
+   "pl": "W 2015 roku wujek i ciocia kupili dom nad morzem.",
+   "whyPl": "Jedno wydarzenie z podaną datą, więc indefinido: compraron."
+  },
+  {
+   "id": "grammar-quiz-01.21",
+   "level": "B1",
+   "topic": "Rozkazy z zaimkami",
+   "formIds": [
+    "sentarse.imp.aff.2sg"
+   ],
+   "es": "Carlos, ___ aquí, a mi lado.",
+   "pl": "Carlos, usiądź tutaj, obok mnie.",
+   "whyPl": "Polecenie, więc te dopisujesz na końcu. Akcent wypada na trzecią sylabę od końca: siéntate."
+  },
+  {
+   "id": "grammar-quiz-01.22",
+   "level": "B1",
+   "topic": "Rozkazy z zaimkami",
+   "formIds": [
+    "lavarse.imp.aff.2pl"
+   ],
+   "es": "Niños, ___ las manos antes de comer.",
+   "pl": "Dzieci, umyjcie ręce przed jedzeniem.",
+   "whyPl": "Lavad + os: przed os znika -d, więc lavaos."
+  },
+  {
+   "id": "grammar-quiz-01.23",
+   "level": "B1",
+   "topic": "Rozkazy z zaimkami",
+   "formIds": [
+    "levantarse.imp.aff.2pl"
+   ],
+   "es": "Chicos, ___ ya, que son las ocho.",
+   "pl": "Chłopaki, wstawajcie już, bo jest ósma.",
+   "whyPl": "Levantad + os: przed os znika -d, więc levantaos. Levantaros to bezokolicznik."
+  },
+  {
+   "id": "grammar-quiz-01.24",
+   "level": "B1",
+   "topic": "Rozkazy z zaimkami",
+   "formIds": [
+    "acercarse.imp.aff.3sg"
+   ],
+   "es": "Señora Ruiz, ___ un poco, por favor.",
+   "pl": "Proszę podejść trochę bliżej, pani Ruiz.",
+   "whyPl": "Mówisz do usted, więc na końcu stoi se. Akcent zostaje na sylabie cer, trzeciej od końca, więc piszesz é: acérquese. Przed e piszesz qu zamiast c."
+  },
+  {
+   "id": "grammar-quiz-01.25",
+   "level": "B1",
+   "topic": "Rozkazy z zaimkami",
+   "formIds": [
+    "acostarse.imp.neg.2sg"
+   ],
+   "es": "Ana, ___ tan tarde hoy.",
+   "pl": "Ana, nie kładź się dziś tak późno.",
+   "whyPl": "Zakaz: te stoi osobno, przed czasownikiem w presente de subjuntivo: no te acuestes."
+  }
+ ],
+ "builds": [
+  {
+   "formId": "decir.subj.pres.2sg",
+   "answer": "digas",
+   "rulePl": "Temat dig- pochodzi z formy yo w presente: digo. Odrzuć -ir, do dig- dodaj -as.",
+   "blocks": [
+    {
+     "op": "replace",
+     "from": "dec",
+     "to": "dig"
+    },
+    {
+     "op": "remove",
+     "text": "ir"
+    },
+    {
+     "op": "add",
+     "text": "as"
+    }
+   ]
+  },
+  {
+   "formId": "llegar.subj.pres.1sg",
+   "answer": "llegue",
+   "rulePl": "Przed e piszemy tu gu zamiast g. Wymowa się nie zmienia. Odrzuć -ar, do llegu- dodaj -e.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "lle"
+    },
+    {
+     "op": "replace",
+     "from": "g",
+     "to": "gu"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "add",
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "formId": "beber.subj.pres.2sg",
+   "answer": "bebas",
+   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -er, do beb- dodaj -as.",
+   "blocks": [
+    {
+     "op": "keep",
+     "text": "beb"
+    },
+    {
+     "op": "remove",
+     "text": "er"
+    },
+    {
+     "op": "add",
+     "text": "as"
+    }
+   ]
+  },
+  {
+   "formId": "acostarse.imp.neg.2sg",
+   "answer": "no te acuestes",
+   "rulePl": "Zakaz to no i forma z presente de subjuntivo. W presente de subjuntivo acostarse zmienia o na ue w formach yo, tú, él i ellos. Zaimek te stoi przed czasownikiem. Odrzuć -ar i -se, do acuest- dodaj -es.",
+   "blocks": [
+    {
+     "op": "add",
+     "text": "no te "
+    },
+    {
+     "op": "keep",
+     "text": "ac"
+    },
+    {
+     "op": "replace",
+     "from": "o",
+     "to": "ue"
+    },
+    {
+     "op": "keep",
+     "text": "st"
+    },
+    {
+     "op": "remove",
+     "text": "ar"
+    },
+    {
+     "op": "remove",
+     "text": "se"
+    },
+    {
+     "op": "add",
+     "text": "es"
+    }
+   ]
+  }
+ ]
+}
