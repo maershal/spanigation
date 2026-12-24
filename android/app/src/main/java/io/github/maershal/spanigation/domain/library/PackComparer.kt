@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.content.PackValidator
 import io.github.maershal.spanigation.domain.content.ParsedPack
 import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.content.answerKey
 
@@ -58,7 +59,7 @@ object PackComparer {
                     affected = if (form == null) Affected() else affectedByForm(formId),
                 )
             }.sortedBy { it.key },
-            examples = pack.examples.map { record(it.id, library.examples[it.id], it) }.sortedBy { it.key },
+            examples = pack.examples.map(::example).sortedBy { it.key },
         )
 
         private fun verb(proposed: Verb): ComparedRecord<Verb> {
@@ -123,6 +124,15 @@ object PackComparer {
                 restores = stored?.isActive == false,
                 conflicts = conflicts,
             )
+        }
+
+        private fun example(proposed: VerbExample): ComparedRecord<VerbExample> {
+            val stored = library.examples[proposed.id]
+            val after = proposed.copy(
+                register = proposed.register ?: stored?.value?.register,
+                whyPl = proposed.whyPl ?: stored?.value?.whyPl,
+            )
+            return record(after.id, stored, after)
         }
 
         private fun affectedByForm(formId: String): Affected {

@@ -211,6 +211,8 @@ class PackComparerTest {
         )
         assertEquals("Nothing else is touched", 3, result.statuses().values.sum())
         assertEquals(first to corrected, result.examples.single { it.key == first.id }.run { before to after })
+        val bare = nothing.copy(examples = listOf(first.copy(register = null, whyPl = null)))
+        assertEquals("Fields left out keep local values", RecordStatus.IDENTICAL, compare(bare).examples.single().status)
         val withdrawn = library.copy(examples = mapOf(first.id to StoredRecord(first, isActive = false)))
         val back = compare(nothing.copy(examples = listOf(first)), withdrawn).examples.single()
         assertEquals(RecordStatus.CHANGED to true, back.status to back.restores)
