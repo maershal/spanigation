@@ -269,6 +269,19 @@ class MainActivityTest {
         assertEquals(before, storedAttempts())
     }
 
+    /** Whether there are answers yet depends on the tests run before, so only the way there and back is checked. */
+    @Test
+    fun progressOpensFromItsSectionAndBackLeadsToToday() {
+        waitFor("Zestaw")
+        openSection("Postępy")
+        waitForTitle("Postępy")
+        composeRule.waitUntil(TIMEOUT) {
+            listOf("Jeszcze bez odpowiedzi", "Cel dzienny").any { composeRule.onAllNodesWithText(it).fetchSemanticsNodes().isNotEmpty() }
+        }
+        back()
+        waitFor("Zestaw")
+    }
+
     /** List → verb → note and back, in the installed app with its real deck, and a detour to the other section. */
     @Test
     fun verbOpensFromTheListAndEveryReturnKeepsItsPlace() {

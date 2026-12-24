@@ -33,6 +33,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 11. **Quizy** (etap 09, P04). Sekcja „Quizy” ze zdaniami z luką, filtrami i ukrywaniem wskazówek ([decyzje](DECISIONS.md) 168–171) jest w kodzie i czeka na odbiór właściciela.
 12. **Filtry, wyłączenia i ulubione** (P05 z 11b, [decyzje](DECISIONS.md) 172–178). W kodzie, czekają na odbiór właściciela.
 13. **Wyszukiwanie i biblioteka** (P06). Szukanie w środku słów, kolejność trafień, siatka, „Przejdź do…”, odznaki i szybki odsłuch ([decyzje](DECISIONS.md) 179–184) są w kodzie. Szkice brakujących objaśnień i wpisów „Nie dotyczy” (decyzja 185) czekają na zatwierdzenie właściciela.
+14. **Postępy** (P07). Cel dzienny, seria dni, mapa aktywności, skuteczność, trudne formy i kroki powtórek ([decyzje](DECISIONS.md) 186–192) są w kodzie i czekają na odbiór właściciela.
 
 ## Przygotowanie treści
 

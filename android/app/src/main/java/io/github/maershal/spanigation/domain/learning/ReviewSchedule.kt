@@ -16,7 +16,7 @@ object ReviewSchedule {
     const val VERSION = 1
 
     /** Days to wait after reaching step 1, 2, … */
-    private val intervals = listOf(1L, 3L, 7L, 14L, 30L, 60L, 120L)
+    val intervals = listOf(1L, 3L, 7L, 14L, 30L, 60L, 120L)
 
     fun next(previous: ReviewState?, event: ReviewEvent): ReviewState {
         if (!event.isHit || event.helped) return ReviewState(step = 0, event.day, event.seq)

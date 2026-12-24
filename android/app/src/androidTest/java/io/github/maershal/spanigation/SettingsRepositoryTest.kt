@@ -84,9 +84,11 @@ class SettingsRepositoryTest {
             it.setSpeechRate(0.75f)
             it.setAutoPlayTts(true)
             it.setRoundSize(30)
+            it.setDailyGoal(50)
         }
         val stored = Settings(
             hideTranslation = true, accentPolicy = AccentPolicy.RETRY_ONCE, speechRate = 0.75f, autoPlayTts = true, roundSize = 30,
+            dailyGoal = 50,
         )
         withRepository { assertEquals(stored, it.settings.first()) }
         withStore { store ->
@@ -94,6 +96,7 @@ class SettingsRepositoryTest {
                 it[stringPreferencesKey("accent_policy")] = "UNKNOWN"
                 it[floatPreferencesKey("speech_rate")] = 9f
                 it[intPreferencesKey("round_size")] = 1000
+                it[intPreferencesKey("daily_goal")] = 7
             }
         }
         withRepository { assertEquals(Settings(hideTranslation = true, autoPlayTts = true), it.settings.first()) }

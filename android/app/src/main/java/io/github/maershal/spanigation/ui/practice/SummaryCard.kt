@@ -90,7 +90,7 @@ fun SummaryCard(
     LaunchedEffect(Unit) { focus.requestFocus() }
 }
 
-private val AnswerSource.label: Int
+internal val AnswerSource.label: Int
     get() = when (this) {
         AnswerSource.SELF_ASSESSED -> R.string.summary_self_assessed
         AnswerSource.AUDIO_ONLY -> R.string.summary_audio
@@ -100,7 +100,7 @@ private val AnswerSource.label: Int
     }
 
 @Composable
-private fun ResultRow(label: String, value: String) {
+internal fun ResultRow(label: String, value: String) {
     FlowRow(
         modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
         horizontalArrangement = Arrangement.SpaceBetween,

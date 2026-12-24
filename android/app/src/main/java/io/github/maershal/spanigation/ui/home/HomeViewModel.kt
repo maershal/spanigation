@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
+import io.github.maershal.spanigation.domain.learning.ProgressRepository
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
@@ -16,6 +17,7 @@ import io.github.maershal.spanigation.domain.library.PackRelease
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import io.github.maershal.spanigation.ui.progress.DailyGoal
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -46,6 +48,8 @@ data class HomeState(
     val unsavedTheme: ThemeChoice? = null,
     val practice: PracticeInfo = PracticeInfo.Loading,
     val command: CommandState = CommandState(),
+    /** Null until today's answers have been counted, or when they cannot be. */
+    val goal: DailyGoal? = null,
 )
 
 sealed interface PracticeInfo {
@@ -75,6 +79,7 @@ class HomeViewModel(
     availableUpdates: Flow<List<PackRelease>>,
     private val sessions: SessionRepository,
     private val settings: SettingsRepository,
+    progress: ProgressRepository,
 ) : ViewModel() {
     // A database that cannot be opened is reported through starterDeck and must not crash the screen.
     private val summary: Flow<LibrarySummary?> =
@@ -109,10 +114,16 @@ class HomeViewModel(
 
     private val theme = combine(settings.settings, unsavedTheme) { stored, unsaved -> stored.theme to unsaved }
 
+    private val goal: Flow<DailyGoal?> =
+        combine(progress.answersToday, settings.settings) { answers, settings -> DailyGoal(answers, settings.dailyGoal) }
+            .map<DailyGoal, DailyGoal?> { it }
+            .onStart { emit(null) }
+            .catch { emit(null) }
+
     val state: StateFlow<HomeState> =
         combine(deck, summary, theme, practice, command) { deck, summary, theme, practice, command ->
             HomeState(appInfo, deck.first, deck.second, summary, theme.first, theme.second, practice, command)
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState(appInfo))
+        }.combine(goal) { state, goal -> state.copy(goal = goal) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState(appInfo))
 
     /** Also retries a failed choice: storing the same theme again changes nothing. */
     fun setTheme(theme: ThemeChoice) {

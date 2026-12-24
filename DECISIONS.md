@@ -187,6 +187,13 @@
 | 183 | 2026-12-24 | Zwinięta forma też ma „Posłuchaj”; przy dwóch wariantach czyta oba. Rozwinięta ma przyciski przy wariantach | Słuchanie całego czasu nie wymaga rozwijania osób |
 | 184 | 2026-12-24 | Forma, która zastępuje cały bezokolicznik (*ser → soy*), jest pokazana w całości, bez szukania wspólnych liter. Imiesłowy zostają bez zmian (*h · acer → echo*) | Wspólne *s* w *ser* i *soy* jest przypadkowe i uczyłoby fałszywego podziału |
 | 185 | 2026-12-24 | Szkic „Nie dotyczy” obejmuje 58 z 62 czasowników bez kart z rozkazem. Bez *estar*, *importar*, *perderse* i *querer*. Szkic objaśnień dzieli *dé*, *demos*, *den* i *habéis* na rdzeń i końcówkę | `spanish-checker`: *¡Estate quieto!* czy *Importa el archivo* to zwykłe polecenia, więc brakuje tam danych, a nie formy. Cztery wymienione formy są zbudowane regularnie. Oba szkice czekają na właściciela |
+| 186 | 2026-12-24 | Cel dzienny i seria dni wchodzą do aplikacji, w „Postępach” i jako pasek na „Dzisiaj”. Celem jest liczba ocenionych odpowiedzi (10–100, domyślnie 20) | Właściciel zlecił to w P07. To osobna decyzja, której wymagały W2 i rozdział C. Między kartami nadal nie ma serii ani gratulacji |
+| 187 | 2026-12-24 | Seria liczy dni z co najmniej jedną ocenioną odpowiedzią, bez względu na cel. Trwa, dopóki nie minie cały dzień bez odpowiedzi | Zmiana celu nie może skasować serii |
+| 188 | 2026-12-24 | Odcienie mapy aktywności zależą od celu: poniżej połowy, od połowy, cel, dwa cele | Jeden rekordowy dzień nie rozjaśnia wszystkich pozostałych |
+| 189 | 2026-12-24 | Zdanie z quizu liczy się w „Skuteczności według czasu” do czasu formy docelowej. „Trudne formy” obejmują tylko karty odmiany i odpowiedzi z wybranego okresu | Zdania i formy mają osobne powtórki |
+| 190 | 2026-12-24 | „Trudne formy” i „Powtórki” pomijają treści wycofane i wyłączone z ćwiczeń. Wyniki okresu, seria i mapa obejmują całą historię | Zgodnie ze specyfikacją: wyłączenie zmienia licznik błędów, a nie historię |
+| 191 | 2026-12-24 | Liczba nowych form jest podana bez paska, a paski kroków porównują się między sobą | Przy 14 tysiącach nowych form pozostałe paski byłyby niewidoczne |
+| 192 | 2026-12-24 | „Powtórz błędy” w „Postępach” bierze błędy z wybranego zestawu, jak „Dzisiaj”. Gdy błędy są tylko poza nim, zamiast przycisku jest wyjaśnienie, a przy otwartej rundzie przycisk ją wznawia | Jedna runda i jeden zestaw działają tak samo na obu ekranach |
 
 ## Biblioteki dodane w etapie 03
 

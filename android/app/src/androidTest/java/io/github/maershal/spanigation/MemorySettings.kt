@@ -32,4 +32,5 @@ class MemorySettings : SettingsRepository {
     override suspend fun setSpeechRate(rate: Float) = change { it.copy(speechRate = rate) }
     override suspend fun setAutoPlayTts(isOn: Boolean) = change { it.copy(autoPlayTts = isOn) }
     override suspend fun setRoundSize(size: Int) = change { it.copy(roundSize = size) }
+    override suspend fun setDailyGoal(goal: Int) = change { it.copy(dailyGoal = goal) }
 }

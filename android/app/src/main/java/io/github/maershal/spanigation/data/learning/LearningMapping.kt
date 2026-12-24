@@ -45,21 +45,23 @@ internal fun AttemptResult.toGrade(): Grade = when (this) {
     AttemptResult.DONT_KNOW -> Grade.Miss(Mistake.DONT_KNOW)
 }
 
+/** Quizzes are one group, however they are answered. */
+internal fun sourceOf(kind: ItemKind, method: AnswerMethod): AnswerSource = when {
+    kind == ItemKind.EXERCISE -> AnswerSource.QUIZ
+    else -> when (method) {
+        AnswerMethod.IN_MIND -> AnswerSource.SELF_ASSESSED
+        AnswerMethod.TYPED -> AnswerSource.TYPED
+        AnswerMethod.MULTIPLE_CHOICE -> AnswerSource.MULTIPLE_CHOICE
+        AnswerMethod.AUDIO_ONLY -> AnswerSource.AUDIO_ONLY
+    }
+}
+
 internal fun AttemptEntity.toDomain() = Attempt(
     seq = seq,
     occurrence = OccurrenceKey(sessionId, position),
     item = ItemKey(kind, itemId),
     grade = result.toGrade(),
-    source = if (kind == ItemKind.EXERCISE) {
-        AnswerSource.QUIZ
-    } else {
-        when (answerMethod) {
-            AnswerMethod.IN_MIND -> AnswerSource.SELF_ASSESSED
-            AnswerMethod.TYPED -> AnswerSource.TYPED
-            AnswerMethod.MULTIPLE_CHOICE -> AnswerSource.MULTIPLE_CHOICE
-            AnswerMethod.AUDIO_ONLY -> AnswerSource.AUDIO_ONLY
-        }
-    },
+    source = sourceOf(kind, answerMethod),
     helped = helped,
     gradedAt = Instant.ofEpochMilli(gradedAt),
     zone = ZoneId.of(zoneId),

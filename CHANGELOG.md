@@ -101,7 +101,5 @@
 - „Posłuchaj” także przy zwiniętych formach.
 - Czas, którego czasownik nie ma, jest podpisany „Nie dotyczy”, a wspólny powód widać raz.
 - Gdy kolejności lub układu listy nie uda się zapisać, lista się nie zmienia, a aplikacja o tym mówi.
-
-### Uzgodnione wymagania, jeszcze nie w aplikacji
-
-- Ostatnia sekcja dolnego paska: Postępy.
+- Nowa sekcja „Postępy”: cel dzienny, seria dni, mapa aktywności, skuteczność według sposobu odpowiadania i czasu, trudne formy oraz kroki powtórek.
+- „Dzisiaj” pokazuje pasek celu dziennego oraz liczbę kart do poprawy, zaległych i nowych.

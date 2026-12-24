@@ -103,8 +103,10 @@ data class PracticeOverview(
     val open: Session?,
     /** Unresolved corrections. */
     val toFix: Int,
-    /** Everything a new round could ask today, corrections included. */
-    val available: Int,
+    /** Learned before and due today or earlier, without corrections. */
+    val due: Int,
+    /** Never answered yet. */
+    val newCount: Int,
     /** The nearest date among items that are not due yet. */
     val nextDueDay: LocalDate?,
     /** Categories of all items that pass the filters, in display order. */
@@ -114,6 +116,9 @@ data class PracticeOverview(
     /** The most questions a new round may have. */
     val roundSize: Int = SessionPlanner.MAX_QUESTIONS,
 ) {
+    /** Everything a new round could ask today. */
+    val available: Int get() = toFix + due + newCount
+
     val nextRoundSize: Int get() = minOf(available, roundSize)
 }
 

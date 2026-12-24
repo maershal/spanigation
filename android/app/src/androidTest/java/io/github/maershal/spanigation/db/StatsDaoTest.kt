@@ -1,0 +1,228 @@
+package io.github.maershal.spanigation.db
+
+import androidx.room.withTransaction
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.data.learning.RoomProgressRepository
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.AnswerSource
+import io.github.maershal.spanigation.domain.learning.ProgressPeriod
+import io.github.maershal.spanigation.domain.learning.ReviewQueue
+import io.github.maershal.spanigation.domain.learning.Score
+import io.github.maershal.spanigation.domain.learning.Streak
+import io.github.maershal.spanigation.domain.library.PracticeTarget
+import java.time.LocalDate
+import java.time.ZoneOffset
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** The sums of `StatsDao`, read as the app reads them: through the repository and from a real database file. */
+@RunWith(AndroidJUnit4::class)
+class StatsDaoTest {
+    @get:Rule
+    val db = TestDatabase()
+
+    private val today = LocalDate.parse("2026-12-24")
+    private val clock = MovableClock("2026-12-24T12:00", ZoneOffset.UTC)
+    private val signals = MutableSharedFlow<Unit>()
+    private val progress get() = RoomProgressRepository(db.database, clock, { ZoneOffset.UTC }, signals)
+    private var sessions = 0
+
+    @Before
+    fun addContent() {
+        runBlocking { db.import(MIXED_PACK) }
+    }
+
+    private fun stats(period: ProgressPeriod = ProgressPeriod.TODAY) = runBlocking { progress.progress(period).first() }
+
+    /** 6 independent hits, 1 hit with help, 2 mistakes, one of them an accent, and 1 "don't know". */
+    @Test
+    fun exampleFromTheSpecification() {
+        repeat(6) { attempt("CORRECT") }
+        attempt("CORRECT", helped = true)
+        attempt("ACCENT", method = "TYPED")
+        attempt("WRONG", method = "TYPED")
+        attempt("DONT_KNOW", method = "TYPED")
+        val results = stats().results
+        assertEquals(Score(6, 10), results.overall)
+        assertEquals(60, results.overall.percent)
+        assertEquals(1, results.helped)
+        assertEquals(1, results.accentMistakes)
+        assertEquals(mapOf(AnswerSource.SELF_ASSESSED to Score(6, 7), AnswerSource.TYPED to Score(0, 3)), results.bySource)
+        assertEquals(10, stats().answersToday)
+    }
+
+    @Test
+    fun voidedGradesAndPlacementTestsNeverCount() {
+        attempt("WRONG", voided = true)
+        attempt("WRONG", sessionKind = "PLACEMENT_TEST")
+        val empty = stats(ProgressPeriod.ALL)
+        assertTrue(empty.isEmpty)
+        assertEquals(Streak(0, 0), empty.streak)
+        assertEquals(0, empty.activity.activeDays)
+        assertEquals(Score(0, 0), empty.results.overall)
+        assertNull("Neither 0% nor NaN", empty.results.overall.percent)
+        assertTrue(empty.results.bySource.isEmpty() && empty.results.byTense.isEmpty() && empty.results.hardForms.isEmpty())
+
+        attempt("CORRECT")
+        val one = stats(ProgressPeriod.ALL)
+        assertFalse(one.isEmpty)
+        assertEquals(Score(1, 1), one.results.overall)
+        assertEquals(listOf(1, 1), listOf(one.answersToday, one.streak.best))
+    }
+
+    @Test
+    fun everyWayOfAnsweringHasItsOwnRow() {
+        attempt("CORRECT", method = "MULTIPLE_CHOICE")
+        attempt("CORRECT", method = "AUDIO_ONLY")
+        attempt("CORRECT", EXERCISE, method = "TYPED")
+        attempt("OTHER_FORM", EXERCISE, method = "IN_MIND")
+        val expected = mapOf(
+            AnswerSource.AUDIO_ONLY to Score(1, 1), AnswerSource.MULTIPLE_CHOICE to Score(1, 1), AnswerSource.QUIZ to Score(1, 2),
+        )
+        val bySource = stats().results.bySource
+        assertEquals(expected, bySource)
+        assertEquals("In a fixed order", expected.keys.toList(), bySource.keys.toList())
+    }
+
+    @Test
+    fun periodsUseTheDayStoredWithTheGrade() {
+        for (daysAgo in listOf(0L, 6L, 7L, 29L, 30L)) attempt("CORRECT", daysAgo = daysAgo)
+        assertEquals(listOf(1, 2, 4, 5), ProgressPeriod.entries.map { stats(it).results.overall.total })
+        assertEquals("All 12 weeks, whatever the period", 5, stats().activity.answers)
+    }
+
+    @Test
+    fun sentenceCountsForTheTenseOfItsTarget() {
+        attempt("CORRECT", "ir.impf.1sg")
+        attempt("WRONG", "ir.pret.1sg")
+        // Its second form is an imperfect.
+        attempt("CORRECT", EXERCISE)
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'ir.impf.1sg'")
+        val byTense = stats().results.byTense
+        assertEquals(mapOf(VerbCategory.PRETERITE to Score(1, 2), VerbCategory.IMPERFECT to Score(1, 1)), byTense)
+        assertEquals(listOf(VerbCategory.PRETERITE, VerbCategory.IMPERFECT), byTense.keys.toList())
+    }
+
+    @Test
+    fun hardFormsAreSortedByMistakesAndThenByShare() = runBlocking {
+        repeat(2) { attempt("WRONG", "ser.pret.1sg") }
+        attempt("CORRECT", "ser.pret.1sg")
+        attempt("WRONG", "ir.pret.1sg")
+        attempt("CORRECT", "ir.pret.1sg", helped = true)
+        attempt("WRONG", "ir.impf.1sg")
+        state("ir.impf.1sg", step = 0)
+        // Wrong once and not waiting for correction, then never wrong at all.
+        attempt("WRONG", "oir.nf.ger.none")
+        state("oir.nf.ger.none", step = 1)
+        repeat(3) { attempt("CORRECT", "levantarse.pres.2pl") }
+        repeat(5) { attempt("WRONG", EXERCISE) }
+
+        fun hard() = stats().results.hardForms.map { it.slot.formId to it.score }
+        assertEquals(
+            listOf("ir.pret.1sg" to Score(0, 2), "ser.pret.1sg" to Score(1, 3), "ir.impf.1sg" to Score(0, 1)),
+            hard(),
+        )
+        assertEquals("ir", stats().results.hardForms.first().lemma)
+
+        db.repository.setInPractice(PracticeTarget.VERB, "ser", false)
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'ir.pret.1sg'")
+        assertEquals(listOf("ir.impf.1sg" to Score(0, 1)), hard())
+    }
+
+    @Test
+    fun queueCountsOnlyWhatCanBePractised() = runBlocking {
+        attempt("WRONG")
+        state("ser.pret.1sg", step = 0)
+        state("ir.pret.1sg", step = 1)
+        state("ir.impf.1sg", step = 7)
+        state(EXERCISE, step = 0)
+        // Mistakes made again and again are still one form to correct.
+        repeat(3) { attempt("WRONG") }
+        val steps = listOf(1, 0, 0, 0, 0, 0, 1)
+        assertEquals(ReviewQueue(newForms = 3, formsToFix = 1, formsBySteps = steps, sentencesToFix = 1), stats().queue)
+
+        db.repository.setInPractice(PracticeTarget.FORM, "ser.pret.1sg", false)
+        db.repository.setInPractice(PracticeTarget.VERB, "ir", false)
+        db.execute("UPDATE verbs SET active = 0 WHERE id = 'oir'")
+        assertEquals(ReviewQueue(newForms = 2, formsToFix = 0, formsBySteps = List(7) { 0 }, sentencesToFix = 0), stats().queue)
+    }
+
+    @Test
+    fun midnightAndNewGradesAreNoticed() = runBlocking {
+        attempt("CORRECT")
+        val counts = Channel<Int>(Channel.UNLIMITED)
+        val job = launch(Dispatchers.Default) { progress.answersToday.collect { counts.send(it) } }
+        suspend fun next() = withTimeout(10_000) { counts.receive() }
+        assertEquals(1, next())
+        db.database.withTransaction { attempt("WRONG") }
+        assertEquals(2, next())
+        clock.moveTo("2026-12-25T00:00")
+        signals.emit(Unit)
+        assertEquals(0, next())
+        assertEquals("Yesterday keeps the streak", Streak(1, 1), stats().streak)
+        job.cancel()
+    }
+
+    private fun state(itemId: String, step: Int) = db.execute(
+        """
+        INSERT INTO review_states(kind, itemId, step, dueDay, lastSeq)
+        SELECT '${kindOf(itemId)}', '$itemId', $step, ${today.toEpochDay()}, MAX(seq) FROM attempts
+        """,
+    )
+
+    private fun kindOf(itemId: String) = if (itemId == EXERCISE) "EXERCISE" else "FORM"
+
+    /** A closed round with one graded question. */
+    private fun attempt(
+        result: String,
+        itemId: String = "ser.pret.1sg",
+        method: String = "IN_MIND",
+        helped: Boolean = false,
+        daysAgo: Long = 0,
+        voided: Boolean = false,
+        sessionKind: String = if (itemId == EXERCISE) "QUIZ" else "PRACTICE",
+    ) {
+        val id = "s${++sessions}"
+        val help = if (helped) 1 else 0
+        db.execute(
+            """
+            INSERT INTO sessions(id, kind, openKind, correctionsOnly, filters, seed, plannerVersion, answerMethod,
+                currentPosition, startedAt, endedAt)
+            VALUES ('$id', '$sessionKind', NULL, 0, '{}', 7, 1, '$method', 1, 0, 1)
+            """,
+        )
+        db.execute(
+            """
+            INSERT INTO session_occurrences(sessionId, position, kind, itemId, contentRevision, answerSnapshot, phase,
+                answerMethod, helped, draftText, draftCursor, draftVersion)
+            VALUES ('$id', 0, '${kindOf(itemId)}', '$itemId', 1, '["x"]', 'DONE', '$method', $help, '', 0, 0)
+            """,
+        )
+        db.execute(
+            """
+            INSERT INTO attempts(sessionId, position, kind, itemId, result, helped, answerMethod, gradedAt, zoneId, localDay,
+                gradingVersion, scheduleVersion, voidedAt)
+            VALUES ('$id', 0, '${kindOf(itemId)}', '$itemId', '$result', $help, '$method', 0, 'UTC',
+                ${today.minusDays(daysAgo).toEpochDay()}, 1, 1, ${if (voided) "1" else "NULL"})
+            """,
+        )
+    }
+
+    private companion object {
+        /** Its target is *ir.pret.1sg*, its other form *ir.impf.1sg*. */
+        const val EXERCISE = "mixed-01.01"
+    }
+}

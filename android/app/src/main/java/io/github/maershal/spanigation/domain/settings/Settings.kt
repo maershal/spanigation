@@ -21,10 +21,13 @@ data class Settings(
     /** One of [ROUND_SIZES]. */
     val roundSize: Int = SessionPlanner.MAX_QUESTIONS,
     val verbLayout: VerbLayout = VerbLayout.LIST,
+    /** Graded answers a day, one of [DAILY_GOALS]. */
+    val dailyGoal: Int = 20,
 ) {
     companion object {
         val SPEECH_RATES = listOf(0.75f, 1f, 1.25f)
         val ROUND_SIZES = listOf(5, 10, 15, 20, 30)
+        val DAILY_GOALS = listOf(10, 20, 30, 50, 100)
     }
 }
 
@@ -87,4 +90,7 @@ interface SettingsRepository {
 
     /** [size] is one of [Settings.ROUND_SIZES]. */
     suspend fun setRoundSize(size: Int)
+
+    /** [goal] is one of [Settings.DAILY_GOALS]. */
+    suspend fun setDailyGoal(goal: Int)
 }

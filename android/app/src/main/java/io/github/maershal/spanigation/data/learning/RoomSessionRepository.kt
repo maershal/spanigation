@@ -66,7 +66,8 @@ class RoomSessionRepository(
                 PracticeOverview(
                     open = openSession(kind)?.takeIf { it.current != null },
                     toFix = statuses.count { it == ReviewStatus.TO_FIX },
-                    available = statuses.count { it != ReviewStatus.SCHEDULED },
+                    due = statuses.count { it == ReviewStatus.DUE },
+                    newCount = statuses.count { it == ReviewStatus.NEW },
                     nextDueDay = nextDueDay(candidates, today),
                     categories = candidates.map { it.slot.category }.distinct().sorted(),
                     nextRoundIsMixed = SessionPlanner.willNextRoundBeMixed(candidates, today, maxQuestions),

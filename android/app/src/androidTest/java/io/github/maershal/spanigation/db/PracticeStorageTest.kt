@@ -215,7 +215,7 @@ class PracticeStorageTest {
             question.key
         }
         val after = overview()
-        assertEquals(listOf(1, 63), listOf(after.toFix, after.available))
+        assertEquals(listOf(1, 0, 62, 63), listOf(after.toFix, after.due, after.newCount, after.available))
         assertEquals(LocalDate.parse("2026-12-21"), after.nextDueDay)
         assertNull("Nothing left to answer", after.open)
         assertEquals(attempts, sessions.attempts(session.id).map { it.occurrence })
