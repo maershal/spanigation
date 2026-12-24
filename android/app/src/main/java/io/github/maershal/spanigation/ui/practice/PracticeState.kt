@@ -126,7 +126,7 @@ sealed interface PracticeStep {
             get() = buildSet {
                 add(page.verb.lemma)
                 for (row in page.rows) {
-                    if (row is BookRow.Form && row.slot.formId in openForms) addAll(row.answers.map { it.answer })
+                    if (row is BookRow.Form) addAll(row.spoken(isOpen = row.slot.formId in openForms))
                 }
                 addAll(page.note?.examples.orEmpty().map { it.es })
             }
@@ -143,6 +143,10 @@ sealed interface PracticeStep {
         val undoable: OccurrenceKey? = null,
     ) : PracticeStep
 }
+
+/** Texts with a listening button: every answer of an unfolded row, or all of them read together while it is folded. */
+internal fun BookRow.Form.spoken(isOpen: Boolean): List<String> =
+    if (isOpen) answers.map { it.answer } else listOf(answers.joinToString { it.answer })
 
 /** What the questions of one round have in common, for the caption of the card. */
 sealed interface Variety {

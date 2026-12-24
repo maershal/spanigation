@@ -118,7 +118,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] 09b: lista i pasek w obu motywach, na 320 dp z tekstem 200%, z klawiaturą i z TalkBackiem.
 - [ ] 09b, na telefonie z TalkBackiem: posłuchać, czy hasła czyta głos hiszpański, a znaczenia polski, i czy słychać liczbę wyników.
 - [x] 09b: właściciel przyjął listę (2026-12-22).
-- [ ] 09b, decyzja właściciela: zakresy wyników przy długiej liście. Propozycja: od 200 wyników przycisk „Przejdź do…” z listą istniejących liter, np. „A (143)”, zamiast setek i bocznego paska.
+- [x] 09b, zakresy wyników przy długiej liście (P06, decyzja 182): od 200 wyników przycisk „Przejdź do…” z listą istniejących liter, np. „A (143)”, zamiast setek i bocznego paska.
 - [x] Ekran hasła: wiersz listy jest przyciskiem (10).
 - [x] 09a: wszystkie testy na jednorazowym emulatorze, w tym nowe w `LibraryRepositoryTest` (2026-12-22).
 - [ ] 09a: zmierzyć na telefonie p95 wyszukiwania przy 2000 haseł (G02, cel 300 ms). Każde zapytanie czyta klucze wszystkich aktywnych haseł; gdyby było za wolno, zaproponować kolumnę ze znormalizowanym znaczeniem i migrację.
@@ -135,8 +135,17 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: głośnik ma się nazywać „Posłuchaj: …” z czytanym tekstem, a słowo „strzałka” nie może paść w tabelach, książce, notce ani na liście.
 - [ ] Zrzuty 02, 03, 05 i 06 pokazują jeszcze stary znak ✓ i przyciski bez ikon. Odświeżyć przy następnej zmianie karty.
 
+## Po Postępach (P07)
+- [ ] Testy na emulatorze, razem z nowymi `StatsDaoTest` i `ProgressFlowTest`.
+- [ ] Zgoda na zmianę `docs/01-Wymagania.md`, rozdział C: zdanie, że cel dzienny nie należy do tej wersji, jest nieaktualne po decyzji 186.
+- [ ] Właściciel ocenia na telefonie, czy cel domyślny 20 i układ ekranu są wygodne.
+- [ ] Na telefonie z TalkBackiem: czy podsumowanie mapy aktywności wystarcza bez oglądania siatki.
+- [ ] Zmierzyć otwieranie „Postępów” na telefonie po dłuższej nauce.
+- [ ] Kopia prywatna (P08) ma objąć też cel dzienny z ustawień.
+
 ## Odłożone do osobnej decyzji
-- [ ] Cel dzienny i historia kart (W2).
+- [x] Cel dzienny (P07, decyzja 186).
+- [ ] Historia kart (W2).
 - [ ] Kiedyś: usunąć rząd cyfr z klawiatury przy wpisywaniu (skutek decyzji 61). Najpierw wypróbować inny typ pola, np. adres strony lub e-mail, i sprawdzić, czy Gboard nadal nie podpowiada „comí”.
 
 ## Prompty
@@ -146,7 +155,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Właściciel: wypróbować „Zmień zestaw” na telefonie z 400 czasownikami.
 - [x] Regularność, czasowniki zwrotne i ulubione w zestawie (P05).
 - [ ] Reszta zestawu ze specyfikacji: poziomy i „Zapisz zestaw”.
-- [ ] Zawężenie osób pomija gerundio i participio, bo nie mają osoby. Gdy trafią do biblioteki, ekran ma to powiedzieć.
+- [x] Zawężenie osób pomija gerundio i participio, bo nie mają osoby. Ekran to mówi i pozwala je dołączyć (P09, decyzja 197).
 - [ ] Obejrzeć ekran poziomo i z TalkBackiem.
 
 ## Po wygodzie rundy (P02)
@@ -184,6 +193,14 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: gwiazdka, przełącznik hasła i formy, filtry listy.
 - [ ] Gdy na ekranie czasownika jest rozwinięta forma, wyłączenie całego czasownika zsuwa przełącznik z objaśnieniem pod dolną krawędź. Przewinąć wtedy samą listę.
 - [ ] Quiz bez pasujących zdań i „Zmień zestaw” nie mówią jeszcze, że powodem mogą być wyłączenia; mówi to tylko „Dzisiaj”. Karta „Zestaw” nie wymienia wtedy czasów.
+
+## Po wyszukiwaniu i bibliotece (P06)
+- [ ] Właściciel: przejrzeć `tools/content-factory/out/missing_builds_report.md` (tworzy go `python -m factory gaps`), uruchomić `spanish-checker` na ostatecznej wersji i zatwierdzić szkice, zanim trafią do `content/` i `APPROVED_LIBRARY`.
+- [ ] Decyzja właściciela: czy „Nie dotyczy” ma obejmować rozkazy rzadkie, ale istniejące, np. *sepa usted*. Specyfikacja mówi o potwierdzonych wyjątkach.
+- [ ] Dodać karty z rozkazem dla *estar*, *importar*, *perderse* i *querer* albo zostawić „Brak danych”.
+- [ ] Obejrzeć siatkę, odznaki i „Przejdź do…” w obu motywach, na 320 dp z tekstem 200% i z TalkBackiem.
+- [ ] Zmierzyć na telefonie szukanie w środku słów.
+- [ ] *Leyó*, *oíste* i *ten* nie mają podobnych form, bo `changedForms` pomija zmiany samej końcówki.
 
 ## Przed quizami (etap 09)
 - [x] Pole luki używa `fitsAnswer` i `keepWithinLimit` (decyzja 79), bez własnego limitu (P04).
@@ -228,6 +245,30 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Przy następnym wydaniu talii startowej poprawić w `source` wzmiankę o SpanishDict. Sama zmiana pliku unieważnia zgodę na wydanie.
 - [ ] Znaleźć osobę biegłą w hiszpańskim z Hiszpanii do oceny próbki zdań, najpóźniej przy progu 100.
 - [ ] Przed progiem 500: gdzie trzymać objaśnienia form. Przy 2000 czasowników wszystkie zajęłyby ok. 70 MiB (szacunek ze średniej z talii).
+
+## Po przewodnikach i szkicach 14 czasów (P09)
+- [ ] Testy na emulatorze. W chmurze przeszły tylko na symulowanym Androidzie.
+- [ ] Właściciel: uruchomić `spanish-checker` na każdej paczce, zanim ją zatwierdzi, i przeczytać raport. Dopiero po zgodzie plik trafia z `out/` do `content/`, a jego skrót do `APPROVED_LIBRARY` (osobny PR).
+- [ ] Uruchomić `factory compare` na komputerze z `private-data/wiktionary`. W chmurze tych plików nie ma. Czasów złożonych i konstrukcji to porównanie nie obejmuje.
+- [x] Decyzja właściciela: osobna, krótsza lista pominięć dla zakazów (decyzja 199).
+- [ ] Sprawdzić w dle.rae.es *friais*, *riais* i *imprimido*.
+- [ ] Czasowniki 401–430 nie mają jeszcze tych 14 czasów.
+- [ ] Na telefonie z TalkBackiem: czy wiersz tabeli końcówek jest jednym przystankiem i czyta go głos hiszpański.
+- [ ] Budżet pamięci przed wbudowaniem 14 paczek (17,7 MiB JSON, ok. 0,9 MiB po spakowaniu, 28 311 form):
+  - [ ] rozmiar APK przed i po,
+  - [ ] rozmiar bazy na telefonie przed i po,
+  - [ ] czas i szczyt pamięci pierwszego wczytania; paczki mają być czytane po jednej,
+  - [ ] czas ułożenia rundy i otwarcia „Zmień zestaw” przy ok. 43 tysiącach form,
+  - [ ] czas otwarcia czasownika ze wszystkimi 20 czasami.
+
+## Po przewodnikach gramatycznych (P10)
+- [ ] Wszystkie pięć przewodników wymaga pełnego przejścia `spanish-checker` przed ostatecznym przyjęciem. Trzy kontrole szkicu są za nami, ale każda późniejsza zmiana tekstu wymaga następnej.
+- [ ] Właściciel: przeczytać przewodniki i zgodzić się na każdy z osobna. Dopiero wtedy jego skrót trafia do `APPROVED_GUIDES` i znika „Szkic do sprawdzenia”.
+- [ ] Właściciel: zgoda na paczkę `grammar-quiz-01` (25 zdań). Bez niej przewodnik zamiast quizu prowadzi do importu.
+- [ ] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` i cały zestaw. W chmurze przeszły tylko na symulowanym Androidzie.
+- [ ] Sprawdzić w dle.rae.es *vestíos*, *digámoselo*, *acérquese* i *supe*.
+- [ ] Na telefonie z TalkBackiem: czy wiersz tabeli jest jednym przystankiem, a hiszpańskie fragmenty czyta głos hiszpański.
+- [ ] *Por* i *para* ćwiczy się dziś tylko w całym zdaniu. Luka w miejscu przyimka wymaga zmiany schematu paczki.
 
 ## Przed etapem 14
 - [ ] Zmierzyć planowanie na telefonie przy 2000 haseł; w razie potrzeby grupować kandydatów już w zapytaniu.

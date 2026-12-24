@@ -151,6 +151,55 @@ class PracticeSetTest {
     }
 
     @Test
+    fun advancedTensesWaitUntilTheyAreChosen() {
+        val advanced = VerbCategory.entries.filter { it.isAdvanced }
+        val more = choices.copy(categories = tenses + advanced)
+        val draft = PracticeSetDraft.of(FormFilter(), more)
+        assertEquals(tenses.toSet(), draft.categories)
+        assertTrue("Offered, though not selected", draft.offeredCategories.containsAll(advanced))
+        assertTrue(draft.isUnrestricted)
+        assertEquals(VerbCategory.entries.toSet() - advanced.toSet(), FormFilter().askedCategories)
+
+        val all = draft.withCategories(advanced, isSelected = true)
+        assertEquals(FormFilter(withAdvanced = true), all.toFilter())
+        assertEquals(emptySet<VerbCategory>(), FormFilter(withAdvanced = true).askedCategories)
+        assertEquals(all, PracticeSetDraft.of(FormFilter(withAdvanced = true), more))
+        assertEquals(draft, all.cleared())
+
+        val one = draft.withCategories(advanced.take(1), isSelected = true)
+        assertEquals(FormFilter(categories = tenses.toSet() + advanced.first()), one.toFilter())
+        assertEquals(one, PracticeSetDraft.of(checkNotNull(one.toFilter()), more))
+        val onlyAdvanced = draft.withCategories(tenses, isSelected = false).withCategories(advanced, isSelected = true)
+        assertEquals(FormFilter(categories = advanced.toSet()), onlyAdvanced.toFilter())
+    }
+
+    @Test
+    fun formsWithoutAPersonAreLeftOutOrKeptOnPurpose() {
+        val nonFinite = listOf(VerbCategory.GERUND, VerbCategory.PARTICIPLE)
+        val draft = PracticeSetDraft.of(FormFilter(), choices.copy(categories = tenses + nonFinite))
+        assertFalse("Every person gives every form", draft.canIncludeNoPerson)
+        assertEquals(FormFilter(), draft.toFilter())
+
+        val narrowed = draft.withPersons(listOf(Person.SECOND_PLURAL), isSelected = false)
+        val persons = PracticeSetDraft.ALL_PERSONS.toSet() - Person.SECOND_PLURAL
+        assertTrue(narrowed.canIncludeNoPerson)
+        assertFalse(narrowed.includeNoPerson)
+        assertEquals(FormFilter(persons = persons), narrowed.toFilter())
+
+        val included = narrowed.copy(includeNoPerson = true)
+        val filter = FormFilter(persons = persons + Person.NONE)
+        assertEquals(filter, included.toFilter())
+        assertTrue(PracticeSetDraft.of(filter, draft.choices).includeNoPerson)
+        val fewer = included.withPersons(listOf(Person.FIRST_SINGULAR), isSelected = false)
+        assertTrue("The next person left out does not undo the choice", fewer.includeNoPerson)
+        assertEquals(FormFilter(), included.withPersons(listOf(Person.SECOND_PLURAL), isSelected = true).toFilter())
+
+        val alone = included.withCategories(tenses, isSelected = false).withPersons(PracticeSetDraft.ALL_PERSONS, isSelected = false)
+        assertEquals(FormFilter(categories = nonFinite.toSet(), persons = setOf(Person.NONE)), alone.toFilter())
+        assertFalse("Nothing to include", narrowed.withCategories(nonFinite, isSelected = false).canIncludeNoPerson)
+    }
+
+    @Test
     fun aStoredTenseMissingFromTheLibraryCanBeSwitchedOff() {
         val draft = PracticeSetDraft.of(FormFilter(categories = setOf(VerbCategory.FUTURE)), choices)
         assertEquals(tenses.toSet() + VerbCategory.FUTURE, draft.offeredCategories.toSet())

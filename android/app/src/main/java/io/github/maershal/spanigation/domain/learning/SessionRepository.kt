@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * [levels] and [topics] matter only for exercises; an empty set means no restriction.
+ * [exerciseIds] narrow exercises to the ones named.
+ * [verbChoice] are infinitives shown together until the answer, where the right one is among them.
  * [hideCategory] and [hidePerson] leave no sentence out. They hide a hint where the owner has allowed it for the sentence.
  */
 data class SessionFilter(
@@ -17,6 +19,8 @@ data class SessionFilter(
     val topics: Set<String> = emptySet(),
     val hideCategory: Boolean = false,
     val hidePerson: Boolean = false,
+    val exerciseIds: Set<String> = emptySet(),
+    val verbChoice: Set<String> = emptySet(),
 )
 
 data class SessionRequest(
@@ -103,8 +107,10 @@ data class PracticeOverview(
     val open: Session?,
     /** Unresolved corrections. */
     val toFix: Int,
-    /** Everything a new round could ask today, corrections included. */
-    val available: Int,
+    /** Learned before and due today or earlier, without corrections. */
+    val due: Int,
+    /** Never answered yet. */
+    val newCount: Int,
     /** The nearest date among items that are not due yet. */
     val nextDueDay: LocalDate?,
     /** Categories of all items that pass the filters, in display order. */
@@ -114,6 +120,9 @@ data class PracticeOverview(
     /** The most questions a new round may have. */
     val roundSize: Int = SessionPlanner.MAX_QUESTIONS,
 ) {
+    /** Everything a new round could ask today. */
+    val available: Int get() = toFix + due + newCount
+
     val nextRoundSize: Int get() = minOf(available, roundSize)
 }
 

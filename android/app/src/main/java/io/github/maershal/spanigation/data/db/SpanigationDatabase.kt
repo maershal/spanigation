@@ -67,6 +67,8 @@ abstract class SpanigationDatabase : RoomDatabase() {
 
     abstract fun learningDao(): LearningDao
 
+    abstract fun statsDao(): StatsDao
+
     companion object {
         const val VERSION = 5
         const val FILE_NAME = "spanigation.db"

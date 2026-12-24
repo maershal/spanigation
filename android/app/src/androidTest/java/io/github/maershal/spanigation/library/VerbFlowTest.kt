@@ -101,6 +101,7 @@ class VerbFlowTest {
         withManyTenses: Boolean = true,
         withSentences: Boolean = false,
         start: VerbCategory? = null,
+        startForm: String? = null,
         size: DpSize? = null,
         fontScale: Float = 1f,
         darkTheme: Boolean = false,
@@ -110,7 +111,7 @@ class VerbFlowTest {
             if (withManyTenses) db.import(TENSES_PACK)
             if (withSentences) db.import(SENTENCES_PACK)
         }
-        viewModel = VerbViewModel("salir", start, db.repository, speaker, saved)
+        viewModel = VerbViewModel("salir", start, db.repository, speaker, saved, startForm)
         restoration.setContent {
             val content = @Composable {
                 SpanigationTheme(darkTheme) {
@@ -242,12 +243,11 @@ class VerbFlowTest {
     }
 
     @Test
-    fun noteOpensOnlyWhereItExistsAndReturnsToTheSamePlace() {
+    fun noteOpensAndReturnsToTheSamePlace() {
         open()
         val before = db.dump()
         tap(header("Presente"))
         tap(header(PRETERITE))
-        compose.onNodeWithText("O czasie: Presente").assertDoesNotExist()
         // The forms are read after the tap, and until then there is nothing to scroll.
         waitFor(hasText("salgo"))
         waitFor(hasText("salieron"))
@@ -261,6 +261,7 @@ class VerbFlowTest {
 
         compose.onNode(NOTE).assertHeightIsAtLeast(48.dp).performClick()
         waitFor(hasText("Wskazówki"))
+        waitFor(hasText("él / ella / usted, -ar: -ó, -er: -ió, -ir: -ió"))
         // Rotation and the end of the process.
         restart()
         waitFor(hasText("Wskazówki"))
@@ -280,6 +281,44 @@ class VerbFlowTest {
         assertEquals(position, top(NOTE), 1f)
         assertEquals(0, backs)
         assertEquals("Looking around writes nothing", before, db.dump())
+    }
+
+    @Test
+    fun aTenseWithoutANoteStillShowsHowItIsFormed() {
+        open()
+        tap(hasText("O czasie: Presente"))
+        waitFor(hasText("yo, -ar: -o, -er: -o, -ir: -o"))
+        waitFor(hasText("Brak notki o tym czasie."))
+        compose.onNodeWithText("Posłuchaj: Ellos hablan despacio en clase.").performScrollTo().performClick()
+        assertEquals(listOf("Ellos hablan despacio en clase."), speaker.heard)
+        restart()
+        waitFor(hasText("Brak notki o tym czasie."))
+        Espresso.pressBack()
+        waitFor(header("Presente"))
+        assertEquals(0, backs)
+    }
+
+    @Test
+    fun advancedTensesAreFoldedAwayUntilAskedFor() {
+        open()
+        compose.onNodeWithText("Pokaż czasy zaawansowane").assertDoesNotExist()
+        runBlocking { db.import(ADVANCED_PACK) }
+        val switch = hasText("Pokaż czasy zaawansowane")
+        reach(switch)
+        compose.onNode(header("Futuro compuesto")).assertDoesNotExist()
+        compose.onNode(switch).assertIsOff().assertHeightIsAtLeast(48.dp).performClick()
+        reach(header("Futuro compuesto"))
+        restart()
+        reach(header("Futuro compuesto"))
+        tap(switch)
+        compose.onNode(header("Futuro compuesto")).assertDoesNotExist()
+    }
+
+    @Test
+    fun startsAtAnAdvancedTenseThatIsShownAtOnce() {
+        open(start = VerbCategory.FUTURE_PERFECT)
+        runBlocking { db.import(ADVANCED_PACK) }
+        reach(hasText("habré salido"))
     }
 
     @Test
@@ -322,6 +361,64 @@ class VerbFlowTest {
         waitFor(hasText("saliendo"))
         compose.onNodeWithText("Inne").assertIsSelected()
         assertHeader("Imperativo afirmativo", isOpen = false)
+    }
+
+    @Test
+    fun startsAtTheFormThatWasFound() {
+        open(start = VerbCategory.PRETERITE, startForm = "salir.pret.3sg")
+        waitFor(row("salió") and hasStateDescription("rozwinięta"))
+        compose.onNode(row("salí")).assert(hasStateDescription("zwinięta"))
+        tap(row("salió"))
+        restart()
+        waitFor(row("salió") and hasStateDescription("zwinięta"))
+    }
+
+    @Test
+    fun foldedFormsCanBeHeardWithoutUnfoldingThem() {
+        open(start = VerbCategory.SUBJUNCTIVE_IMPERFECT)
+        val both = hasText("Posłuchaj: saliera/saliese, yo, Imperfecto de subjuntivo")
+        reach(both)
+        compose.onNode(both).assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp).performClick()
+        assertEquals(listOf("saliera, saliese"), speaker.heard)
+        compose.onNode(row("saliera / saliese")).assert(hasStateDescription("zwinięta"))
+        tap(row("saliera / saliese"))
+        waitFor(hasText("Posłuchaj: saliera, yo, Imperfecto de subjuntivo"))
+        compose.onNode(both).assertDoesNotExist()
+    }
+
+    @Test
+    fun verbThatIsNotInTheLibraryIsAFailureAndNotACrash() {
+        runBlocking { db.loadStarterDeck() }
+        viewModel = VerbViewModel("nikt", VerbCategory.PRETERITE, db.repository, speaker, saved, "nikt.pret.1sg")
+        restoration.setContent {
+            SpanigationTheme {
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                VerbScreen(state, viewModel, R.string.tenses_back_to_list, onBack = { backs++ })
+            }
+        }
+        waitFor(hasText("Tego hasła nie ma już w bibliotece."))
+        compose.onNodeWithContentDescription("Wróć do listy").performClick()
+        assertEquals(1, backs)
+    }
+
+    @Test
+    fun tenseThatAVerbDoesNotHaveSaysSoOnce() {
+        val persons = listOf("2sg", "3sg", "1pl", "2pl", "3pl")
+        runBlocking {
+            db.loadStarterDeck()
+            db.import(
+                """{"schemaVersion": 1, "packId": "gaps", "titlePl": "Luki", "locale": "es-ES", "source": "test",
+                   "verbs": [], "forms": [], "exercises": [],
+                   "notApplicable": [${persons.joinToString { """{"verbId": "salir", "category": "imp.aff", "person": "$it", "reasonPl": "Powód testowy"}""" }}]}""",
+            )
+        }
+        open(withManyTenses = false)
+        tap(hasText("Inne"))
+        val commands = header("Imperativo afirmativo")
+        compose.onNode(commands and hasText("Nie dotyczy")).assertExists()
+        tap(commands)
+        waitFor(hasText("Nie dotyczy: Powód testowy"))
+        compose.onNodeWithText("tú").assertDoesNotExist()
     }
 
     @Test
@@ -436,7 +533,7 @@ class VerbFlowTest {
         waitFor(row("salió"))
         val place = top(header(PRETERITE))
         compose.onNode(row("salió")).performClick()
-        waitFor(hasText("Posłuchaj: salió, él / ella / usted, $PRETERITE"))
+        waitFor(row("salió") and hasStateDescription("rozwinięta"))
         compose.waitForIdle()
         for (text in listOf(row("salieron"), hasText("Brak danych"))) {
             val node = compose.onNode(text).assertIsDisplayed().fetchSemanticsNode()
@@ -568,6 +665,14 @@ val TENSES_PACK = """
          "blocks": [{"op": "keep", "text": "sal"}, {"op": "remove", "text": "ir"}, {"op": "add", "text": "iera"}]}
       ],
       "notApplicable": [{"verbId": "salir", "category": "imp.aff", "person": "1pl", "reasonPl": "Przykład testowy"}]
+    }
+""".trimIndent()
+
+private val ADVANCED_PACK = """
+    {
+      "schemaVersion": 1, "packId": "advanced-01", "titlePl": "Rzadsze", "locale": "es-ES", "source": "test",
+      "verbs": [], "exercises": [],
+      "forms": [{"id": "salir.futperf.1sg", "verbId": "salir", "category": "ind.futperf", "person": "1sg", "answers": ["habré salido"]}]
     }
 """.trimIndent()
 

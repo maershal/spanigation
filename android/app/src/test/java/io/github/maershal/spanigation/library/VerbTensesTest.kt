@@ -93,11 +93,31 @@ class VerbTensesTest {
             place = VerbPlace(TenseTab.INDICATIVE, tenses, setOf("salir.pret.1sg", "salir.nf.ger.none", "salir.pres.1pl")),
             content = VerbContent.Ready(entry, tenses.associate(::page), mapOf(VerbCategory.PRETERITE to note)),
         )
-        assertEquals(setOf("salir", "salí"), state.audible)
+        assertEquals("Folded forms have a button too, forms of folded tenses do not", setOf("salir", "salí", "salimos"), state.audible)
         assertEquals(setOf("salir", "saliendo"), state.copy(place = state.place.copy(tab = TenseTab.OTHER)).audible)
-        assertEquals(setOf("Ayer salí."), state.copy(place = state.place.copy(note = VerbCategory.PRETERITE)).audible)
-        assertNull("No note, so the table stays", state.copy(place = state.place.copy(note = VerbCategory.GERUND)).openNote)
+        assertEquals(
+            setOf("Ayer hablé con mi hermana.", "Ayer salí."),
+            state.copy(place = state.place.copy(note = VerbCategory.PRETERITE)).audible,
+        )
+        val withoutNote = state.copy(place = state.place.copy(note = VerbCategory.GERUND))
+        assertEquals("The table of endings needs no note", VerbCategory.GERUND, withoutNote.openNote)
+        assertEquals(setOf("Sigue hablando, te escucho."), withoutNote.audible)
+        assertNull("The verb has no such tense", state.copy(place = state.place.copy(note = VerbCategory.FUTURE)).openNote)
         assertEquals(emptySet<String>(), state.copy(content = VerbContent.Loading).audible)
+    }
+
+    @Test
+    fun advancedTensesAreListedOnlyWhenAskedFor() {
+        val tense = VerbCategory.FUTURE_PERFECT
+        val more = entry.copy(forms = entry.forms + form(tense, Person.FIRST_SINGULAR, "habré salido"))
+        val page = BookPage.of(verb, tense, more.forms, more.notApplicable, builds = emptyList(), note = null)
+        val hidden = VerbState(VerbPlace(openTenses = setOf(tense)), VerbContent.Ready(more, mapOf(tense to page), emptyMap()))
+        val coverage = more.coverage(TenseTab.INDICATIVE)
+        assertEquals(listOf(VerbCategory.PRESENT, VerbCategory.PRETERITE), hidden.listed(coverage).map { it.tense })
+        assertEquals(setOf("salir"), hidden.audible)
+        val shown = hidden.copy(place = hidden.place.copy(showsAdvanced = true))
+        assertEquals(coverage, shown.listed(coverage))
+        assertEquals(setOf("salir", "habré salido"), shown.audible)
     }
 
     @Test

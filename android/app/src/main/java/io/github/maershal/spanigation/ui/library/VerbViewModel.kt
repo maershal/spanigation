@@ -15,6 +15,8 @@ import io.github.maershal.spanigation.domain.library.VerbMarks
 import io.github.maershal.spanigation.domain.library.VerbPractice
 import io.github.maershal.spanigation.domain.library.verbMarks
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.ui.practice.spoken
+import io.github.maershal.spanigation.ui.tenses.audibleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -35,8 +37,9 @@ data class VerbPlace(
     val openTenses: Set<VerbCategory> = emptySet(),
     val openForms: Set<String> = emptySet(),
     val areExamplesOpen: Boolean = false,
-    /** The tense whose note covers the table. */
+    /** The tense whose page "O czasie" covers the table. */
     val note: VerbCategory? = null,
+    val showsAdvanced: Boolean = false,
 )
 
 data class VerbState(
@@ -47,19 +50,24 @@ data class VerbState(
     /** The last change of a switch or of the star could not be stored, so they are as they were. */
     val saveFailed: Boolean = false,
 ) {
-    /** Null also when the note has left the library since. */
-    val openNote: CategoryNote? get() = (content as? VerbContent.Ready)?.notes?.get(place.note)
+    /** The tense of the page "O czasie". Null also when the tense has left the library since. */
+    val openNote: VerbCategory?
+        get() = place.note?.takeIf { tense -> content is VerbContent.Ready && content.entry.coverage(TenseTab.of(tense)).any { it.tense == tense } }
+
+    /** Tenses that the current tab lists, without the advanced ones until they are asked for. */
+    fun listed(coverage: List<TenseCoverage>): List<TenseCoverage> =
+        coverage.filter { place.showsAdvanced || !it.tense.isAdvanced }
 
     /** The only texts that may be read aloud now. All of them are on the screen. */
     val audible: Set<String>
         get() {
             if (content !is VerbContent.Ready) return emptySet()
-            openNote?.let { note -> return note.examples.map { it.es }.toSet() }
+            openNote?.let { return audibleIn(it, content.notes[it]) }
             return buildSet {
                 add(content.entry.verb.lemma)
-                for (tense in place.openTenses.filter { TenseTab.of(it) == place.tab }) {
+                for (tense in listed(content.entry.coverage(place.tab)).map { it.tense }.filter { it in place.openTenses }) {
                     for (row in content.pages[tense]?.rows.orEmpty()) {
-                        if (row is BookRow.Form && row.slot.formId in place.openForms) addAll(row.answers.map { it.answer })
+                        if (row is BookRow.Form) addAll(row.spoken(isOpen = row.slot.formId in place.openForms))
                     }
                 }
                 if (place.areExamplesOpen) addAll(content.examples(place.tab).map { it.sentence.text })
@@ -104,7 +112,12 @@ suspend fun LibraryRepository.verbContent(
     val known = TenseTab.entries.flatMap { entry.coverage(it) }.map { it.tense }
     return VerbContent.Ready(
         entry = entry,
-        pages = known.filter { it in openTenses }.associateWith { loaded.getOrPut(it) { bookPage(verbId, it) } },
+        pages = buildMap {
+            for (tense in known.filter { it in openTenses }) {
+                val page = loaded[tense] ?: bookPage(verbId, tense)?.also { loaded[tense] = it } ?: continue
+                put(tense, page)
+            }
+        },
         notes = known.mapNotNull { note(it) }.associateBy { it.category },
         examples = examples(verbId),
         marks = verbMarks(),
@@ -119,6 +132,8 @@ interface VerbActions {
     fun setUnfolded(formId: String, isUnfolded: Boolean)
 
     fun setExamplesUnfolded(isUnfolded: Boolean)
+
+    fun setAdvancedShown(isShown: Boolean)
 
     fun openNote(tense: VerbCategory)
 
@@ -140,7 +155,8 @@ interface VerbActions {
 }
 
 /**
- * All tenses of one verb. Starts at [startTense] when it was opened from the book. The place outlives the process.
+ * All tenses of one verb. Starts at [startTense], with [startForm] unfolded, when it was opened from the book or from a
+ * form that was found. The place outlives the process.
  * Knows nothing about rounds and grades, so nothing done here can change them. Switches only tell later rounds what to
  * leave out.
  */
@@ -151,9 +167,12 @@ class VerbViewModel(
     private val library: LibraryRepository,
     private val speaker: Speaker,
     private val saved: SavedStateHandle,
+    startForm: String? = null,
 ) : ViewModel(), VerbActions {
     private val place = MutableStateFlow(
-        restoredPlace() ?: startTense?.let { VerbPlace(TenseTab.of(it), setOf(it)) } ?: VerbPlace(),
+        restoredPlace()
+            ?: startTense?.let { VerbPlace(TenseTab.of(it), setOf(it), setOfNotNull(startForm), showsAdvanced = it.isAdvanced) }
+            ?: VerbPlace(),
     )
     private val attempt = MutableStateFlow(0)
     private val saveFailed = MutableStateFlow(false)
@@ -178,6 +197,8 @@ class VerbViewModel(
         move { it.copy(openForms = it.openForms.with(formId, isUnfolded)) }
 
     override fun setExamplesUnfolded(isUnfolded: Boolean) = move { it.copy(areExamplesOpen = isUnfolded) }
+
+    override fun setAdvancedShown(isShown: Boolean) = move { it.copy(showsAdvanced = isShown) }
 
     override fun openNote(tense: VerbCategory) = move { it.copy(note = tense) }
 
@@ -227,6 +248,7 @@ class VerbViewModel(
         saved[FORMS] = ArrayList(next.openForms)
         saved[EXAMPLES] = next.areExamplesOpen
         saved[NOTE] = next.note?.code
+        saved[ADVANCED] = next.showsAdvanced
         place.value = next
     }
 
@@ -238,6 +260,7 @@ class VerbViewModel(
             openForms = saved.get<List<String>>(FORMS).orEmpty().toSet(),
             areExamplesOpen = saved[EXAMPLES] ?: false,
             note = saved.get<String>(NOTE)?.let(VerbCategory::fromCode),
+            showsAdvanced = saved[ADVANCED] ?: false,
         )
     }
 
@@ -247,5 +270,6 @@ class VerbViewModel(
         const val FORMS = "openForms"
         const val EXAMPLES = "openExamples"
         const val NOTE = "note"
+        const val ADVANCED = "showsAdvanced"
     }
 }

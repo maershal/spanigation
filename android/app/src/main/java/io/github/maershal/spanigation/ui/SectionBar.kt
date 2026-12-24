@@ -52,6 +52,7 @@ enum class Section(val route: String, @param:StringRes val label: Int, @param:Dr
     TODAY("home", R.string.home_title, R.drawable.ic_today),
     QUIZZES("quizzes", R.string.quiz_title, R.drawable.ic_quiz),
     LIBRARY("library", R.string.library_title, R.drawable.ic_library),
+    PROGRESS("progress", R.string.progress_title, R.drawable.ic_progress),
 }
 
 private val MAX_BAR_WIDTH = 560.dp

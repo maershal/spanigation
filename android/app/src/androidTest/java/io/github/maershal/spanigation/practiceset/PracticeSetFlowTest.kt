@@ -23,6 +23,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.then
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -35,6 +36,7 @@ import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.PracticeChoices
 import io.github.maershal.spanigation.domain.library.PracticeSetDraft
+import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.practiceset.PracticeSetScreen
 import io.github.maershal.spanigation.ui.practiceset.PracticeSetViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
@@ -59,8 +61,11 @@ class PracticeSetFlowTest {
     private val stored get() = settings.settings.value.practiceSet
     private var closed = 0
 
-    private fun open(set: FormFilter = FormFilter(), isNarrow: Boolean = false) {
-        runBlocking { db.import(MIXED_PACK) }
+    private fun open(set: FormFilter = FormFilter(), isNarrow: Boolean = false, withAdvanced: Boolean = false) {
+        runBlocking {
+            db.import(MIXED_PACK)
+            if (withAdvanced) db.import(ADVANCED_PACK)
+        }
         settings.settings.update { it.copy(practiceSet = set) }
         val viewModel = PracticeSetViewModel(db.repository, settings)
         compose.setContent {
@@ -184,6 +189,53 @@ class PracticeSetFlowTest {
     }
 
     @Test
+    fun everyTenseHasASentenceWithItsForm() {
+        open()
+        waitFor("W zestawie: 6 kart")
+        val sentence = "Ellos hablan despacio en clase."
+        compose.onNode(hasText("Presente") and hasText(sentence) and hasClickAction()).performScrollTo().assertIsOn()
+        val text = compose.onNodeWithText(sentence, useUnmergedTree = true).fetchSemanticsNode().config[SemanticsProperties.Text].single()
+        val bold = text.spanStyles.single { it.item.fontWeight == FontWeight.Bold }
+        assertEquals("hablan", text.substring(bold.start, bold.end))
+        assertEquals(SpanishLocale, text.spanStyles.single { it.item.localeList != null }.item.localeList)
+        compose.onNodeWithText("Pokaż czasy zaawansowane").assertDoesNotExist()
+    }
+
+    @Test
+    fun advancedTensesJoinTheSetOnlyWhenChosen() {
+        open(withAdvanced = true)
+        waitFor("W zestawie: 6 kart · 4 czasowniki")
+        compose.onNodeWithText("Futuro compuesto").assertDoesNotExist()
+        row("Pokaż czasy zaawansowane").assertIsOff().performClick().assertIsOn()
+        waitFor("W zestawie: 6 kart · 4 czasowniki")
+        row("Futuro compuesto").assertIsOff().performClick().assertIsOn()
+        waitFor("W zestawie: 7 kart · 4 czasowniki")
+        row("Pokaż czasy zaawansowane").performClick()
+        waitFor("W zestawie: 6 kart · 4 czasowniki")
+        row("Pokaż czasy zaawansowane").performClick()
+        row("Futuro compuesto").assertIsOff().performClick()
+        compose.onNodeWithText("Zastosuj").performClick()
+        compose.waitUntil(TIMEOUT) { closed == 1 }
+        assertEquals(FormFilter(withAdvanced = true), stored)
+    }
+
+    /** MIXED_PACK has one gerund. */
+    @Test
+    fun formsWithoutAPersonCanBeKeptWithSomePersons() {
+        open()
+        waitFor("W zestawie: 6 kart")
+        val include = "Dołącz formy nieosobowe"
+        compose.onNodeWithText(include).assertDoesNotExist()
+        row("Wszystkie osoby").performClick()
+        waitFor("Wybierz co najmniej jeden czas i jedną osobę.")
+        row(include).assertIsOff().performClick().assertIsOn()
+        waitFor("W zestawie: 1 karta · 1 czasownik")
+        compose.onNodeWithText("Zastosuj").performClick()
+        compose.waitUntil(TIMEOUT) { closed == 1 }
+        assertEquals(FormFilter(persons = setOf(Person.NONE)), stored)
+    }
+
+    @Test
     fun aStoredSetIsShownAndCanBeCleared() {
         open(FormFilter(categories = setOf(VerbCategory.PRESENT), maxRank = 50))
         // Neither verb with a place in the ranking has a form in this tense.
@@ -230,5 +282,9 @@ class PracticeSetFlowTest {
 
     private companion object {
         const val TIMEOUT = 15_000L
+
+        const val ADVANCED_PACK = """{"schemaVersion": 1, "packId": "advanced-01", "titlePl": "Rzadsze", "locale": "es-ES",
+            "source": "test", "verbs": [], "exercises": [],
+            "forms": [{"id": "ser.futperf.1sg", "verbId": "ser", "category": "ind.futperf", "person": "1sg", "answers": ["habré sido"]}]}"""
     }
 }

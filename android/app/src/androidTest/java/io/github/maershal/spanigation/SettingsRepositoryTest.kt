@@ -18,6 +18,7 @@ import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import io.github.maershal.spanigation.domain.settings.VerbLayout
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -51,9 +52,12 @@ class SettingsRepositoryTest {
             it.setTheme(ThemeChoice.DARK)
             it.setAnswerMethod(AnswerMethod.TYPED)
             it.setVerbOrder(VerbOrder.FREQUENCY)
+            it.setVerbLayout(VerbLayout.GRID)
         }
         withRepository {
-            val stored = Settings(ThemeChoice.DARK, AnswerMethod.TYPED, verbOrder = VerbOrder.FREQUENCY)
+            val stored = Settings(
+                ThemeChoice.DARK, AnswerMethod.TYPED, verbOrder = VerbOrder.FREQUENCY, verbLayout = VerbLayout.GRID,
+            )
             assertEquals(stored, it.settings.first())
         }
     }
@@ -80,9 +84,11 @@ class SettingsRepositoryTest {
             it.setSpeechRate(0.75f)
             it.setAutoPlayTts(true)
             it.setRoundSize(30)
+            it.setDailyGoal(50)
         }
         val stored = Settings(
             hideTranslation = true, accentPolicy = AccentPolicy.RETRY_ONCE, speechRate = 0.75f, autoPlayTts = true, roundSize = 30,
+            dailyGoal = 50,
         )
         withRepository { assertEquals(stored, it.settings.first()) }
         withStore { store ->
@@ -90,6 +96,7 @@ class SettingsRepositoryTest {
                 it[stringPreferencesKey("accent_policy")] = "UNKNOWN"
                 it[floatPreferencesKey("speech_rate")] = 9f
                 it[intPreferencesKey("round_size")] = 1000
+                it[intPreferencesKey("daily_goal")] = 7
             }
         }
         withRepository { assertEquals(Settings(hideTranslation = true, autoPlayTts = true), it.settings.first()) }

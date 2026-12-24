@@ -20,14 +20,21 @@ data class Settings(
     val autoPlayTts: Boolean = false,
     /** One of [ROUND_SIZES]. */
     val roundSize: Int = SessionPlanner.MAX_QUESTIONS,
+    val verbLayout: VerbLayout = VerbLayout.LIST,
+    /** Graded answers a day, one of [DAILY_GOALS]. */
+    val dailyGoal: Int = 20,
 ) {
     companion object {
         val SPEECH_RATES = listOf(0.75f, 1f, 1.25f)
         val ROUND_SIZES = listOf(5, 10, 15, 20, 30)
+        val DAILY_GOALS = listOf(10, 20, 30, 50, 100)
     }
 }
 
 enum class ThemeChoice { SYSTEM, LIGHT, DARK }
+
+/** How the library shows its verbs: one below another, or in columns. */
+enum class VerbLayout { LIST, GRID }
 
 /** The names are stored with rounds, grades and settings, so they must never change. */
 enum class AnswerMethod {
@@ -70,6 +77,8 @@ interface SettingsRepository {
 
     suspend fun setVerbOrder(order: VerbOrder)
 
+    suspend fun setVerbLayout(layout: VerbLayout)
+
     suspend fun setHideTranslation(isHidden: Boolean)
 
     suspend fun setAccentPolicy(policy: AccentPolicy)
@@ -81,4 +90,7 @@ interface SettingsRepository {
 
     /** [size] is one of [Settings.ROUND_SIZES]. */
     suspend fun setRoundSize(size: Int)
+
+    /** [goal] is one of [Settings.DAILY_GOALS]. */
+    suspend fun setDailyGoal(goal: Int)
 }

@@ -83,7 +83,7 @@ class RoomLibraryRepository(
         filter: VerbFilter,
     ): VerbSearchPage = database.withTransaction {
         val key = searchKey(query)
-        val entries = dao.searchEntries(key, key + RANGE_END)
+        val entries = dao.searchEntries(key, key + RANGE_END, VerbSearch.looksInside(key))
         val found = VerbSearch.find(entries, query, order, filter)
         val ids = found.drop(page.offset).take(page.limit)
         val verbs = ids.chunked(MAX_VARIABLES).flatMap { dao.verbsById(it) }.associateBy { it.id }
@@ -97,12 +97,21 @@ class RoomLibraryRepository(
             total = found.size,
             matches = matches,
             hasRanks = entries.any { it.rank != null },
+            letters = if (key.isEmpty() && order == VerbOrder.ALPHABET) {
+                VerbSearch.letters(found.map { marks.getValue(it).lemma })
+            } else {
+                emptyList()
+            },
             switchedOff = SwitchedOff(verbs = entries.count { !it.isOn }, forms = entries.sumOf { it.forms - it.formsOn }),
         )
     }
 
+    /** Forms with [key] in the middle count only for a verb that has none beginning with it. */
     private suspend fun matchingForms(verbIds: List<String>, key: String): Map<String, List<MatchedForm>> =
-        verbIds.chunked(MAX_VARIABLES).flatMap { dao.matchingAnswers(it, key, key + RANGE_END) }
+        verbIds.chunked(MAX_VARIABLES)
+            .flatMap { dao.matchingAnswers(it, key, key + RANGE_END, VerbSearch.looksInside(key)) }
+            .groupBy { it.verbId }.values
+            .flatMap { rows -> rows.filter { it.isStart }.ifEmpty { rows } }
             .groupBy({ slotOf(it.verbId, it.category, it.person) }, { it.answer })
             .map { (slot, answers) -> MatchedForm(slot, answers) }
             .sortedWith(compareBy({ it.slot.category }, { it.slot.person }))
@@ -169,12 +178,14 @@ class RoomLibraryRepository(
         }
     }
 
-    override suspend fun bookPage(verbId: String, category: VerbCategory): BookPage = database.withTransaction {
+    override suspend fun bookPage(verbId: String, category: VerbCategory): BookPage? = database.withTransaction {
         val entry = verbEntry(verbId)
+        val verb = entry?.verb ?: dao.verbsEvenWithdrawn(listOf(verbId)).singleOrNull()?.toDomain()
+            ?: return@withTransaction null
         val forms = entry?.forms.orEmpty().filter { it.slot.category == category }
         val builds = buildsOf(forms.map { it.id })
         BookPage.of(
-            verb = entry?.verb ?: dao.verbsEvenWithdrawn(listOf(verbId)).single().toDomain(),
+            verb = verb,
             category = category,
             forms = forms,
             notApplicable = entry?.notApplicable.orEmpty(),
@@ -219,8 +230,8 @@ class RoomLibraryRepository(
 
     private suspend fun formCandidates(filter: FormFilter, exclusions: PracticeExclusions): List<FormCandidate> =
         dao.formCandidates(
-            anyCategory = filter.categories.isEmpty(),
-            categories = filter.categories.map { it.code },
+            anyCategory = filter.askedCategories.isEmpty(),
+            categories = filter.askedCategories.map { it.code },
             anyPerson = filter.persons.isEmpty(),
             persons = filter.persons.map { it.code },
             anyRegularity = filter.regularities.isEmpty(),
@@ -241,8 +252,8 @@ class RoomLibraryRepository(
             return PoolSize.of(if (ignoresExclusions) formCandidates(filter, PracticeExclusions()) else formCandidates(filter))
         }
         return dao.countFormPool(
-            anyCategory = filter.categories.isEmpty(),
-            categories = filter.categories.map { it.code },
+            anyCategory = filter.askedCategories.isEmpty(),
+            categories = filter.askedCategories.map { it.code },
             anyPerson = filter.persons.isEmpty(),
             persons = filter.persons.map { it.code },
             anyRegularity = filter.regularities.isEmpty(),
@@ -265,8 +276,8 @@ class RoomLibraryRepository(
     ): List<ExerciseCandidate> = database.withTransaction {
         val exclusions = practiceExclusions()
         dao.exerciseCandidates(
-            anyCategory = filter.categories.isEmpty(),
-            categories = filter.categories.map { it.code },
+            anyCategory = filter.askedCategories.isEmpty(),
+            categories = filter.askedCategories.map { it.code },
             anyPerson = filter.persons.isEmpty(),
             persons = filter.persons.map { it.code },
             anyRegularity = filter.regularities.isEmpty(),

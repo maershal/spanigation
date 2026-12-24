@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 5) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 5) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
@@ -21,8 +21,8 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Szkic można zatwierdzić na końcu podglądu, po decyzji przy każdym konflikcie i potwierdzeniu. Nowe karty odmiany wchodzą wtedy do nauki; zdania trafiają do quizów.
 - „Cofnij zmianę treści” na karcie Biblioteka pojawia się, gdy jest co cofnąć. Pokazuje skutki i po potwierdzeniu cofa tylko najnowszą zmianę. Przy starszej podaje, co ją blokuje i w jakiej kolejności cofać. Oceny, terminy i dziennik zmian zostają.
 
-- „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, a przy trafieniu przez odmianę podaje znalezioną formę. Stąd też otwiera się import.
-- Stuknięcie hasła otwiera jego tabele czasów w zakładkach „Oznajmujący”, „Łączący” i „Inne”. Można rozwinąć kilka czasów i osób naraz. Czasy bez danych są wymienione z nazwy, a „? O czasie” jest tylko przy czasie z notką. Powrót z notki, obrót i ponowne uruchomienie wracają w to samo miejsce.
+- „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, także w środku słowa, a przy trafieniu przez odmianę podaje znalezioną formę i otwiera hasło na jej czasie. Listę można zamienić na siatkę, a „Przejdź do…” prowadzi do litery. Stąd też otwiera się import.
+- Stuknięcie hasła otwiera jego tabele czasów w zakładkach „Oznajmujący”, „Łączący” i „Inne”. Można rozwinąć kilka czasów i osób naraz. Czasy bez danych są wymienione z nazwy, a „? O czasie” przy każdym czasie pokazuje tabelę końcówek i notkę, jeśli jest w bibliotece. Rzadsze czasy odsłania „Pokaż czasy zaawansowane”. Powrót z notki, obrót i ponowne uruchomienie wracają w to samo miejsce.
 - Pod czasami hasła jest karta „Przykłady”, gdy biblioteka ma zdania do form z otwartej zakładki. Zdanie ma wstawioną i wyróżnioną formę, osobę i czas, przekład, „Dlaczego?” i „Posłuchaj”.
 - Strzałki, powrót, „Posłuchaj” i sekcje wyglądają tak samo na wszystkich ekranach. W telefonie trzymanym poziomo sekcje stoją w kolumnie z lewej strony.
 - Rozwinięta forma pokazuje znaczek typu zmiany, działanie od bezokolicznika do formy, regułę i do czterech podobnych form, np. przy *tengo*: *me pongo, vengo, salgo, valgo*. Tak samo w książce i w tabelach czasów.
@@ -31,6 +31,12 @@ Ostatnia aktualizacja: 2026-12-23. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Zobacz wszystkie czasy” w książce otwiera te same tabele, gdy hasło ma formy w co najmniej dwóch czasach.
 
 - Na ekranie czasownika i w książce przełącznik „W ćwiczeniach” wyłącza całe hasło albo jedną formę, a gwiazdka dodaje hasło do ulubionych. Lista ma filtry „Wszystkie”, „W ćwiczeniach”, „Wyłączone” i „Ulubione” oraz „Włącz wszystko”. Wyłączone hasło zostaje na liście i w wyszukiwarce. Gdy z powodu wyłączeń nie ma czego ćwiczyć, „Dzisiaj” mówi o tym i prowadzi do ich listy.
+
+- „Postępy” na dolnym pasku pokazują cel dzienny, serię dni, mapę ostatnich 12 tygodni, samodzielne odpowiedzi według sposobu i czasu dla wybranego okresu, trudne formy oraz to, ile form stoi na każdym kroku powtórek. Trudna forma otwiera się od razu w swojej odmianie. „Dzisiaj” ma pasek celu i liczby „Do poprawy”, „Zaległe” i „Nowe”.
+
+- „Przewodnik po czasach” w Bibliotece opisuje 20 czasów: regułę, końcówki, nieregularności, częste określenia i zdanie z *hablar*. Przykład prowadzi do odmiany czasownika, gdy hasło jest w bibliotece. Czas bez danych mówi, że notki i form jeszcze nie zaimportowano.
+
+- „Gramatyka” w Bibliotece ma pięć przewodników z tabelami, pułapkami i przykładami, oznaczonych „Szkic do sprawdzenia”. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Quiz na końcu pojawia się po zaimportowaniu paczki `grammar-quiz-01`.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
@@ -127,6 +133,66 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Przewodniki gramatyczne (P10)
+
+2026-12-24 ([decyzje](DECISIONS.md) 200–205). Baza bez migracji. `docs/`, schemat paczki, `APPROVED_LIBRARY` i uprawnienia bez zmian. Tekst przewodników i 25 zdań napisano od zera.
+
+Wykonane w chmurze:
+- Testy lokalne (292), lint i kompilacja, także testów na emulator, bez błędów; lint zgłasza tylko nowsze wersje bibliotek.
+- Testy narzędzia (740) i `factory check` paczki `grammar-quiz-01` razem z zatwierdzonymi paczkami, bez błędów.
+- `spanish-checker` trzy razy: formy bez błędów, uwagi naniesione, ostatnia kontrola poprawek bez błędów. *Vestíos*, *digámoselo*, *acérquese* i *supe* nie mają potwierdzenia w dle.rae.es.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: 10 z 10 nowych testów w `GrammarFlowTest` i `GrammarNavigationTest`, w tym tabele i pułapki na 320 dp z tekstem 200% w obu motywach oraz powrót z przewodnika do tej samej karty. Starsze testy ekranów, których dotyczy zmiana: z 185 nie przeszło 11. Trzy to znane ograniczenia symulacji, sześć tak samo zawodzi bez tych zmian, a `accentCanBeCorrectedOnce` i `quickBackAfterUnfoldingLosesNothing` przeszły po powtórzeniu.
+- Zrzuty obejrzane w obu motywach i przy tekście 200%.
+
+Niewykonane: testy na emulatorze i telefonie, TalkBack.
+
+Wymagają właściciela: zgoda na treść każdego przewodnika i na paczkę zdań.
+
+## Przewodniki i szkice 14 czasów (P09)
+
+2026-12-24. Szkice 14 paczek dla 400 czasowników powstają w `tools/content-factory/out/`: 28 311 form, 33 953 objaśnienia i 14 notek, razem 17,7 MiB, największa 2,33 MiB. Nie ma ich w aplikacji ani w `content/`. `APPROVED_LIBRARY` i `copyBundledPacks` są bez zmian.
+
+Wykonane:
+- Testy narzędzia (737), testy lokalne aplikacji (280), lint i kompilacja bez błędów. `BundledLibraryTest` przechodzi bez zmian.
+- `factory draft` i `factory check --with` zatwierdzone paczki: 14 z 14 bez błędów.
+- `spanish-checker`: wszystkie formy bez błędów; uwagi do notek i przewodników naniesione w trzech rundach. Ostatnich, przepisanych z raportu poprawek nie czytał ponownie.
+- Testy ekranów, których dotyczy zmiana, na symulowanym Androidzie (Robolectric), poza repozytorium. Nowe przechodzą. Z 11 starszych, które zawiodły, 3 to znane ograniczenia symulacji, 6 nie przechodzi też bez tych zmian, 1 zawodzi losowo także bez nich, a `quickBackAfterUnfoldingLosesNothing` przeszedł po powtórzeniu.
+
+Niewykonane:
+- Testy na emulatorze i telefonie.
+- `factory compare`: w chmurze nie ma `private-data/wiktionary`.
+
+## Postępy (P07)
+
+2026-12-24 ([decyzje](DECISIONS.md) 186–192). Baza zostaje w wersji 5, bez migracji. `docs/`, `content/` i biblioteki bez zmian. Nowe teksty nie zawierają hiszpańskiego, więc `spanish-checker` nie był potrzebny.
+
+| Próba | Wynik |
+|---|---|
+| Kompilacja aplikacji i testów na emulator, lint, w chmurze | Bez błędów; lint zgłasza tylko nowsze wersje |
+| Testy lokalne | 269 z 269, w tym seria, okresy, procenty i mapa |
+| Nowe testy na symulowanym Androidzie (Robolectric, kopia poza repozytorium) | `StatsDaoTest` i `ProgressFlowTest` przechodzą, `SectionBarTest` i `SettingsRepositoryTest` też |
+| Starsze testy tamże: rundy, powtórki, quizy, biblioteka, cała aplikacja | Przebiegi objęły `PracticeFlowTest`, `MainActivityTest`, `LibraryFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, `PracticeStorageTest` i `QuizFlowTest`. Nie przeszło 8 testów. Sześć tak samo nie przechodzi bez tych zmian, `accentCanBeCorrectedOnce` bez nich też zawodzi co kilka prób (2 z 8), a `bookOpenedBeforeAnsweringCountsAsHelp` ma znany błąd testu (PR 59). To nie zastępuje emulatora |
+| Zapytania statystyk przy 100 000 odpowiedzi i 15 480 formach, SQLite na komputerze | Najwolniejsze („Trudne formy”) 0,26 s, wszystkie razem ok. 0,5 s. Na telefonie nie mierzono |
+| Zrzuty ekranu „Postępy” | Obejrzane w obu motywach, na 320 dp z tekstem 200% oraz z paskiem czterech sekcji w dwóch rzędach |
+
+Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
+
+## Wyszukiwanie i biblioteka (P06)
+
+2026-12-24 ([decyzje](DECISIONS.md) 179–185). Baza bez migracji. `docs/`, `content/`, `APPROVED_STARTER_DECK`, `APPROVED_LIBRARY` i biblioteki bez zmian.
+
+| Próba | Wynik |
+|---|---|
+| Kompilacja wersji próbnej i lint, w chmurze | Bez błędów; lint zgłasza tylko nowsze wersje bibliotek |
+| Testy lokalne | 260 z 260 |
+| Testy ekranów i bazy na symulowanym Androidzie (Robolectric, kopia robocza poza repozytorium) | Testy biblioteki, wyszukiwarki, hasła i książki przechodzą, poza 10 przypadkami, które tak samo nie przechodzą bez tych zmian. Migracji i obrotu telefonu nie da się tam sprawdzić. To nie zastępuje emulatora |
+| Zrzuty listy, siatki, skoku do litery i trafienia przez formę | Obejrzane w jasnym motywie; lista także w ciemnym na 320 dp z tekstem 200% |
+| Narzędzie treści, `pytest` | 704 testy bez błędów, uruchomione w częściach |
+| `factory check` na obu szkicach | Bez błędów |
+| `spanish-checker`, dwa szkice, raport i 10 tekstów interfejsu | Wszystkie formy poprawne; cztery uwagi do objaśnień i powodów poprawione |
+
+Niewykonane jeszcze: testy na emulatorze, TalkBack i telefon właściciela.
 
 ## Filtry, wyłączenia i ulubione (P05, 11b)
 

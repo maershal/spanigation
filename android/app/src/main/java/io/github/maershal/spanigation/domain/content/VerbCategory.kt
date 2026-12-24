@@ -63,6 +63,9 @@ enum class VerbCategory(
     /** The code as it appears inside a form ID. */
     val idCode: String = code.removePrefix("ind.")
 
+    /** Rare in everyday talk, so a new set leaves it out and the lists fold it away until it is asked for. */
+    val isAdvanced: Boolean get() = this in ADVANCED
+
     /** Pronoun cues for [person]. Commands address only *usted* and *ustedes* in the third person. */
     fun pronouns(person: Person): List<String> = when {
         person !in persons -> emptyList()
@@ -72,6 +75,8 @@ enum class VerbCategory(
     }
 
     companion object {
+        private val ADVANCED = setOf(FUTURE_PERFECT, CONDITIONAL_PERFECT, SUBJUNCTIVE_PERFECT, SUBJUNCTIVE_PLUPERFECT)
+
         fun fromCode(code: String): VerbCategory? = entries.find { it.code == code }
 
         /** The most forms one verb can have before `notApplicable` exceptions are subtracted. */

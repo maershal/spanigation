@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.ui.library
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.maershal.spanigation.domain.library.LetterStart
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.Page
 import io.github.maershal.spanigation.domain.library.StarterDeckState
@@ -12,6 +13,7 @@ import io.github.maershal.spanigation.domain.library.VerbMatch
 import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.VerbSearchPage
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import io.github.maershal.spanigation.domain.settings.VerbLayout
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -36,6 +38,9 @@ data class LibraryState(
     val filter: VerbFilter = VerbFilter.ALL,
     /** The last attempt to switch everything on has failed. */
     val saveFailed: Boolean = false,
+    val layout: VerbLayout = VerbLayout.LIST,
+    /** The last change of [order] or [layout] could not be stored, so they are as they were. */
+    val choiceFailed: Boolean = false,
 ) {
     val isSearching: Boolean
         get() = results is VerbResults.Ready && (results.query != query || results.filter != filter)
@@ -57,6 +62,8 @@ sealed interface VerbResults {
         val hasRanks: Boolean = false,
         val filter: VerbFilter = VerbFilter.ALL,
         val switchedOff: SwitchedOff = SwitchedOff(),
+        /** Where the letters begin, also beyond [matches]. Empty when there is no need to jump. */
+        val letters: List<LetterStart> = emptyList(),
     ) : VerbResults
 }
 
@@ -74,6 +81,9 @@ data class VerbRequest(
         return if (isDue) copy(limit = limit + PAGE_SIZE) else this
     }
 
+    /** The request that also loads the verb at [index] and what fits on the screen below it. */
+    fun reaching(index: Int): VerbRequest = copy(limit = maxOf(limit, (index / PAGE_SIZE + 2) * PAGE_SIZE))
+
     companion object {
         const val PAGE_SIZE = 50
     }
@@ -90,7 +100,9 @@ fun Flow<Pair<VerbRequest, VerbOrder>>.verbResults(
     flatMapLatest { (request, order) ->
         search(request.query, Page(limit = request.limit), order, request.filter)
             .map<VerbSearchPage, VerbResults> {
-                VerbResults.Ready(request.query, it.total, it.matches, order, it.hasRanks, request.filter, it.switchedOff)
+                VerbResults.Ready(
+                    request.query, it.total, it.matches, order, it.hasRanks, request.filter, it.switchedOff, it.letters,
+                )
             }
             .catch { emit(VerbResults.Failed) }
     }
@@ -100,6 +112,8 @@ interface LibraryActions {
 
     fun sortBy(order: VerbOrder)
 
+    fun arrange(layout: VerbLayout)
+
     fun filterBy(filter: VerbFilter)
 
     /** Puts every verb and form back into practice. */
@@ -107,12 +121,15 @@ interface LibraryActions {
 
     fun loadMore()
 
+    /** Loads the list at least as far as the verb at [index]. */
+    fun loadUpTo(index: Int)
+
     fun retry()
 }
 
 /**
  * The query, the filter and the number of loaded verbs outlive the process, so that the scroll position has where to
- * return. The order is a setting: it stays until it is changed. [startFilter] counts only when nothing has been saved.
+ * return. The order and the layout are settings: they stay until they are changed. [startFilter] counts only when nothing has been saved.
  */
 class LibraryViewModel(
     private val library: LibraryRepository,
@@ -128,14 +145,22 @@ class LibraryViewModel(
             filter = saved.get<String>(FILTER)?.let(VerbFilter::valueOf) ?: startFilter ?: VerbFilter.ALL,
         ),
     )
-    private val saveFailed = MutableStateFlow(false)
-    private val order = settings.settings.map { it.verbOrder }.distinctUntilChanged()
+    private enum class Failure { SWITCHING_ON, CHOICE }
+
+    private val failure = MutableStateFlow<Failure?>(null)
+    private val choices = settings.settings.map { it.verbOrder to it.verbLayout }.distinctUntilChanged()
+    private val order = choices.map { it.first }.distinctUntilChanged()
     private val results = combine(request, order, ::Pair).verbResults(library::search)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), VerbResults.Loading)
 
     val state: StateFlow<LibraryState> =
-        combine(request, order, results, starterDeck, saveFailed) { request, order, results, deck, saveFailed ->
-            LibraryState(request.query, order, results, deck, request.filter, saveFailed)
+        combine(request, choices, results, starterDeck, failure) { request, (order, layout), results, deck, failure ->
+            LibraryState(
+                request.query, order, results, deck, request.filter,
+                saveFailed = failure == Failure.SWITCHING_ON,
+                layout = layout,
+                choiceFailed = failure == Failure.CHOICE,
+            )
         }.stateIn(
             viewModelScope, SharingStarted.WhileSubscribed(5_000),
             LibraryState(request.value.query, filter = request.value.filter),
@@ -151,36 +176,46 @@ class LibraryViewModel(
     }
 
     override fun filterBy(filter: VerbFilter) {
-        saveFailed.value = false
+        failure.value = null
         if (filter != request.value.filter) send(VerbRequest(request.value.query, filter = filter))
     }
 
     override fun switchEverythingOn() {
         viewModelScope.launch {
-            saveFailed.value = try {
+            failure.value = try {
                 library.clearExclusions()
-                false
+                null
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                true
+                Failure.SWITCHING_ON
             }
         }
     }
 
     /** The other order starts from its top with the first page. */
-    override fun sortBy(order: VerbOrder) {
+    override fun sortBy(order: VerbOrder) = choose {
+        setVerbOrder(order)
         send(VerbRequest(request.value.query, filter = request.value.filter))
+    }
+
+    override fun arrange(layout: VerbLayout) = choose { setVerbLayout(layout) }
+
+    /** The choice on the screen comes from the stored one, so after a failure everything simply stays as it was. */
+    private fun choose(change: suspend SettingsRepository.() -> Unit) {
         viewModelScope.launch {
-            try {
-                settings.setVerbOrder(order)
+            failure.value = try {
+                settings.change()
+                null
             } catch (_: IOException) {
-                // The choice on the screen comes from the stored one, so it simply stays where it was.
+                Failure.CHOICE
             }
         }
     }
 
     override fun loadMore() = send(request.value.withNextPage(results.value))
+
+    override fun loadUpTo(index: Int) = send(request.value.reaching(index))
 
     override fun retry() = send(request.value.let { it.copy(attempt = it.attempt + 1) })
 

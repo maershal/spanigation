@@ -5,6 +5,8 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import io.github.maershal.spanigation.data.content.AndroidPackFiles
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
+import io.github.maershal.spanigation.data.learning.RoomProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.data.library.RoomChangeHistory
@@ -18,7 +20,9 @@ import io.github.maershal.spanigation.data.speech.OfflineSpeaker
 import io.github.maershal.spanigation.data.timeChanges
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.ContentPackReader
+import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
+import io.github.maershal.spanigation.domain.learning.ProgressRepository
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
@@ -59,16 +63,22 @@ class AppContainer(context: Context) {
 
     val appInfo: AppInfo = readBuildAppInfo()
     val library: LibraryRepository = RoomLibraryRepository(database, Clock.systemUTC())
+    val grammar: GrammarRepository = AssetGrammarRepository(
+        list = { appContext.assets.list(AssetGrammarRepository.FOLDER).orEmpty().toList() },
+        open = { appContext.assets.open("${AssetGrammarRepository.FOLDER}/$it") },
+    )
     val packFiles: PackFiles = AndroidPackFiles(appContext.contentResolver, packReader)
     val packImport: PackImport = RoomPackImport(database, library, packReader, Clock.systemUTC())
     val changeHistory: ChangeHistory = RoomChangeHistory(database, Clock.systemUTC())
     val reviews: ReviewRepository = RoomReviewRepository(database, Clock.systemUTC(), ZoneId::systemDefault)
+
+    // A broadcast can be late or missed in the background, so returning to the app checks the date again.
+    private val timeSignals = merge(resumes, appContext.timeChanges())
     val sessions: SessionRepository = RoomSessionRepository(
-        database, library, Clock.systemUTC(), ZoneId::systemDefault,
-        // A broadcast can be late or missed in the background, so returning to the app checks the date again.
-        timeSignals = merge(resumes, appContext.timeChanges()),
-        newSeed = Random.Default::nextLong,
+        database, library, Clock.systemUTC(), ZoneId::systemDefault, timeSignals, newSeed = Random.Default::nextLong,
     )
+    val progress: ProgressRepository =
+        RoomProgressRepository(database, Clock.systemUTC(), ZoneId::systemDefault, timeSignals)
     val drafts = DraftKeeper(sessions::saveDraft, storageScope)
 
     /** Separate, because an open quiz and an open practice round may both have a text on its way. */

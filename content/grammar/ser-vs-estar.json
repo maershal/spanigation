@@ -1,0 +1,735 @@
+{
+ "schemaVersion": 1,
+ "id": "ser-vs-estar",
+ "titlePl": "Ser vs estar",
+ "summaryPl": "Dwa hiszpańskie czasowniki na jedno polskie „być”. Pierwszy określa, kim lub czym ktoś albo coś jest. Drugi mówi, w jakim jest stanie albo gdzie się znajduje.",
+ "level": "A2",
+ "relatedVerbs": [
+  "ser",
+  "estar"
+ ],
+ "relatedCategories": [
+  "ind.pres",
+  "ind.impf",
+  "ind.pret"
+ ],
+ "sections": [
+  {
+   "id": "wybor",
+   "titlePl": "Od czego zależy wybór",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Mówisz „Ana jest lekarką” i „Ana jest zmęczona” z tym samym „jest”. Hiszpański rozdziela te dwa sensy. "
+      },
+      {
+       "text": "Ser",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " określa: podaje tożsamość, pochodzenie, cechę. "
+      },
+      {
+       "text": "Estar",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " mówi o stanie, samopoczuciu albo miejscu."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Co mówisz"
+       }
+      ],
+      [
+       {
+        "text": "Czasownik"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Zawód, tożsamość"
+        }
+       ],
+       [
+        {
+         "text": "ser",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Marta ",
+         "es": true
+        },
+        {
+         "text": "es",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " médica.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Pochodzenie, materiał"
+        }
+       ],
+       [
+        {
+         "text": "ser",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Somos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " de Polonia.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Godzina, dzień"
+        }
+       ],
+       [
+        {
+         "text": "ser",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Son",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " las tres.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Gdzie odbywa się wydarzenie"
+        }
+       ],
+       [
+        {
+         "text": "ser",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "El concierto ",
+         "es": true
+        },
+        {
+         "text": "es",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " en la plaza.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Gdzie coś się znajduje"
+        }
+       ],
+       [
+        {
+         "text": "estar",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "El museo ",
+         "es": true
+        },
+        {
+         "text": "está",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " en la plaza.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Samopoczucie, stan"
+        }
+       ],
+       [
+        {
+         "text": "estar",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Estoy",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " de mal humor.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Wynik zmiany"
+        }
+       ],
+       [
+        {
+         "text": "estar",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "La puerta ",
+         "es": true
+        },
+        {
+         "text": "está",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " abierta.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Czynność w toku"
+        }
+       ],
+       [
+        {
+         "text": "estar",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "Están",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " comiendo.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Nie pytaj, czy coś jest na stałe",
+     "body": [
+      {
+       "text": "Podział „na zawsze” i „na chwilę” często zawodzi: "
+      },
+      {
+       "text": "está",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " muerto",
+       "es": true
+      },
+      {
+       "text": " nie jest chwilowe, a "
+      },
+      {
+       "text": "es",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " joven",
+       "es": true
+      },
+      {
+       "text": " kiedyś minie. Zapytaj raczej, czy określasz, jaki ktoś jest, czy mówisz, w jakim jest stanie."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "przymiotniki",
+   "titlePl": "Przymiotniki, które zmieniają znaczenie",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Z niektórymi przymiotnikami wybór czasownika zmienia polski odpowiednik."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Przymiotnik"
+       }
+      ],
+      [
+       {
+        "text": "Z "
+       },
+       {
+        "text": "ser",
+        "es": true,
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Z "
+       },
+       {
+        "text": "estar",
+        "es": true,
+        "bold": true
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "listo",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "bystry"
+        }
+       ],
+       [
+        {
+         "text": "gotowy"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "aburrido",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "nudny"
+        }
+       ],
+       [
+        {
+         "text": "znudzony"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "malo",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "zły, niedobry"
+        }
+       ],
+       [
+        {
+         "text": "chory"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "verde",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "zielony"
+        }
+       ],
+       [
+        {
+         "text": "niedojrzały"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "rico",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "bogaty"
+        }
+       ],
+       [
+        {
+         "text": "smaczny"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Los plátanos todavía están verdes.",
+       "highlightStart": 21,
+       "highlightEnd": 33,
+       "pl": "Banany są jeszcze niedojrzałe.",
+       "whyPl": "Zwykły kolor podaje ser. Tu chodzi o stan owocu, więc estar."
+      },
+      {
+       "es": "Mi hermano es muy listo.",
+       "highlightStart": 11,
+       "highlightEnd": 23,
+       "pl": "Mój brat jest bardzo bystry.",
+       "whyPl": "To cecha brata, więc ser."
+      },
+      {
+       "es": "¿Estáis listas para salir?",
+       "highlightStart": 1,
+       "highlightEnd": 14,
+       "pl": "Jesteście gotowe do wyjścia?",
+       "whyPl": "Gotowość to stan, więc estar. Końcówka -as, bo pytasz same kobiety."
+      },
+      {
+       "es": "Esta película es muy larga y estoy aburrido.",
+       "highlightStart": 29,
+       "highlightEnd": 43,
+       "pl": "Ten film jest bardzo długi i jestem znudzony.",
+       "whyPl": "Film ma taką cechę, więc ser. Znudzenie to stan, więc estar. Kobieta powie: estoy aburrida."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "przeszlosc",
+   "titlePl": "Ser i estar w przeszłości",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Zasada wyboru się nie zmienia, dochodzi tylko czas. "
+      },
+      {
+       "text": "Imperfecto",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " ("
+      },
+      {
+       "text": "era",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "estaba",
+       "es": true
+      },
+      {
+       "text": ") opisuje tło. "
+      },
+      {
+       "text": "Indefinido",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " ("
+      },
+      {
+       "text": "fue",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "estuvo",
+       "es": true
+      },
+      {
+       "text": ") zamyka całość."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "El hotel era pequeño y estaba cerca del mar.",
+       "highlightStart": 23,
+       "highlightEnd": 35,
+       "pl": "Hotel był mały i znajdował się blisko morza.",
+       "whyPl": "Opis tła, więc imperfecto. Era mówi, jaki był hotel, a estaba, gdzie się znajdował."
+      },
+      {
+       "es": "La fiesta fue en casa de Luis.",
+       "highlightStart": 10,
+       "highlightEnd": 21,
+       "pl": "Impreza odbyła się w domu Luisa.",
+       "whyPl": "Wydarzenie się odbywa, więc ser, choć podajesz miejsce."
+      },
+      {
+       "es": "Estuvimos tres días en Valencia.",
+       "highlightStart": 0,
+       "highlightEnd": 9,
+       "pl": "Byliśmy/byłyśmy trzy dni w Walencji.",
+       "whyPl": "Miejsce pobytu to estar. Trzy dni zamykają całość, więc indefinido."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "titlePl": "Na co uważać",
+   "blocks": [
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Miejsce budynku, miejsce wydarzenia",
+     "body": [
+      {
+       "text": "O budynku: "
+      },
+      {
+       "text": "El teatro ",
+       "es": true
+      },
+      {
+       "text": "está",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " en el centro",
+       "es": true
+      },
+      {
+       "text": ". O koncercie: "
+      },
+      {
+       "text": "El concierto ",
+       "es": true
+      },
+      {
+       "text": "es",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " en el teatro",
+       "es": true
+      },
+      {
+       "text": ". Gdy po polsku pasuje „odbywa się”, wybierz "
+      },
+      {
+       "text": "ser",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "„Dobry” i „w porządku”",
+     "body": [
+      {
+       "text": "Estoy ",
+       "es": true
+      },
+      {
+       "text": "bien",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " znaczy „u mnie w porządku”. O zupie powiesz "
+      },
+      {
+       "text": "está buena",
+       "es": true
+      },
+      {
+       "text": ", czyli „jest smaczna”. O życzliwej osobie powiesz "
+      },
+      {
+       "text": "es buena persona",
+       "es": true
+      },
+      {
+       "text": ". Samo "
+      },
+      {
+       "text": "está bueno",
+       "es": true
+      },
+      {
+       "text": " o człowieku znaczy „jest atrakcyjny”."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Zawód i zajęcie na teraz",
+     "body": [
+      {
+       "text": "Luis ",
+       "es": true
+      },
+      {
+       "text": "es",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " camarero",
+       "es": true
+      },
+      {
+       "text": " podaje zawód. "
+      },
+      {
+       "text": "Luis ",
+       "es": true
+      },
+      {
+       "text": "está",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " de camarero",
+       "es": true
+      },
+      {
+       "text": " mówi, że teraz tak pracuje, zwykle tymczasowo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sprawdz",
+   "titlePl": "Sprawdź się",
+   "blocks": [
+    {
+     "type": "quiz",
+     "titlePl": "Ser czy estar?",
+     "topic": "Ser vs estar",
+     "exerciseIds": [
+      "grammar-quiz-01.01",
+      "grammar-quiz-01.02",
+      "grammar-quiz-01.03",
+      "grammar-quiz-01.04",
+      "grammar-quiz-01.05"
+     ],
+     "verbChoice": [
+      "ser",
+      "estar"
+     ]
+    }
+   ]
+  }
+ ]
+}

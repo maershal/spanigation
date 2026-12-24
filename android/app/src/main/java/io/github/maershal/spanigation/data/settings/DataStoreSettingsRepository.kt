@@ -19,6 +19,7 @@ import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import io.github.maershal.spanigation.domain.settings.VerbLayout
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
@@ -41,7 +42,9 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
                 accentPolicy = AccentPolicy.entries.find { it.name == stored[ACCENT_POLICY] } ?: defaults.accentPolicy,
                 speechRate = stored[SPEECH_RATE]?.takeIf { it in Settings.SPEECH_RATES } ?: defaults.speechRate,
                 autoPlayTts = stored[AUTO_PLAY_TTS] ?: defaults.autoPlayTts,
+                verbLayout = VerbLayout.entries.find { it.name == stored[VERB_LAYOUT] } ?: defaults.verbLayout,
                 roundSize = stored[ROUND_SIZE]?.takeIf { it in Settings.ROUND_SIZES } ?: defaults.roundSize,
+                dailyGoal = stored[DAILY_GOAL]?.takeIf { it in Settings.DAILY_GOALS } ?: defaults.dailyGoal,
             )
         }
 
@@ -59,6 +62,10 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
 
     override suspend fun setVerbOrder(order: VerbOrder) {
         store.edit { it[VERB_ORDER] = order.name }
+    }
+
+    override suspend fun setVerbLayout(layout: VerbLayout) {
+        store.edit { it[VERB_LAYOUT] = layout.name }
     }
 
     override suspend fun setHideTranslation(isHidden: Boolean) {
@@ -81,16 +88,22 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         store.edit { it[ROUND_SIZE] = size }
     }
 
+    override suspend fun setDailyGoal(goal: Int) {
+        store.edit { it[DAILY_GOAL] = goal }
+    }
+
     companion object {
         private val THEME = stringPreferencesKey("theme")
         private val ANSWER_METHOD = stringPreferencesKey("answer_method")
         private val PRACTICE_SET = stringPreferencesKey("practice_set")
         private val VERB_ORDER = stringPreferencesKey("verb_order")
+        private val VERB_LAYOUT = stringPreferencesKey("verb_layout")
         private val HIDE_TRANSLATION = booleanPreferencesKey("hide_translation")
         private val ACCENT_POLICY = stringPreferencesKey("accent_policy")
         private val SPEECH_RATE = floatPreferencesKey("speech_rate")
         private val AUTO_PLAY_TTS = booleanPreferencesKey("auto_play_tts")
         private val ROUND_SIZE = intPreferencesKey("round_size")
+        private val DAILY_GOAL = intPreferencesKey("daily_goal")
 
         /** Create one store per file; DataStore refuses to open the same file twice. */
         fun createStore(scope: CoroutineScope, file: () -> File): DataStore<Preferences> =

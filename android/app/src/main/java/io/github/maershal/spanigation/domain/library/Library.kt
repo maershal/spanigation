@@ -28,7 +28,9 @@ interface LibraryRepository {
     val changes: Flow<Unit>
 
     /**
-     * Verbs whose infinitive, any answer or any Polish meaning starts with [query], e.g. both *ir* and *ser* for *fui*.
+     * Verbs whose infinitive, any answer or Polish meaning has [query] in it, e.g. both *ir* and *ser* for *fui*. The
+     * best matches come first: a whole word, then the beginning of one, then any part of it. A single letter is looked
+     * for only at the beginning.
      * Case and marks do not matter. A blank query gives the whole list. Equal places in [order] follow the Spanish
      * alphabet, then the ID.
      * Every change of the content gives a new page, also after an import or undoing it.
@@ -66,8 +68,8 @@ interface LibraryRepository {
 
     suspend fun builds(formId: String): List<FormBuild>
 
-    /** [verbId] must be known. Once withdrawn, it gives a page without any forms. */
-    suspend fun bookPage(verbId: String, category: VerbCategory): BookPage
+    /** Null for a verb that the library has never had. Once withdrawn, a verb gives a page without any forms. */
+    suspend fun bookPage(verbId: String, category: VerbCategory): BookPage?
 
     /** Names of forms by form ID, without their answers. Withdrawn ones too, because past grades refer to them. */
     suspend fun formTitles(formIds: Collection<String>): Map<String, FormTitle>
@@ -184,7 +186,8 @@ data class FormCandidate(val formId: String, val slot: FormSlot, val revision: I
 data class ExerciseCandidate(val exerciseId: String, val target: FormSlot, val revision: Int)
 
 /**
- * An empty set or a null [maxRank] means no restriction.
+ * An empty set or a null [maxRank] means no restriction, but no [categories] leave out the advanced ones, see
+ * [withAdvanced].
  * In [regularities] and [pronominal] a null element selects verbs with no data, which are never guessed.
  * To leave out pronominal verbs use [NON_PRONOMINAL_OR_UNKNOWN], not false alone.
  */
@@ -201,7 +204,13 @@ data class FormFilter(
     /** Endings of the infinitive out of [INFINITIVE_ENDINGS], see [infinitiveEnding]. */
     val endings: Set<String> = emptySet(),
     val favoritesOnly: Boolean = false,
+    /** Only matters while [categories] are empty: true means every tense, false every tense but [VerbCategory.isAdvanced]. */
+    val withAdvanced: Boolean = false,
 ) {
+    /** Tenses to ask about. Empty when there is no restriction at all. */
+    val askedCategories: Set<VerbCategory>
+        get() = if (categories.isNotEmpty() || withAdvanced) categories else BASIC_CATEGORIES
+
     /** Cues that may be shown for [slot], or null when [pronouns] rule the form out. */
     fun allowedPronouns(slot: FormSlot): List<String>? {
         val all = slot.category.pronouns(slot.person)
@@ -217,6 +226,8 @@ data class FormFilter(
         allowedPronouns(target) == target.category.pronouns(target.person)
 
     companion object {
+        private val BASIC_CATEGORIES = VerbCategory.entries.filterNot { it.isAdvanced }.toSet()
+
         /**
          * For [pronominal]: every verb that is not known to be pronominal. The bundled packs state only true and leave
          * the field out otherwise, so false alone would match none of their verbs.

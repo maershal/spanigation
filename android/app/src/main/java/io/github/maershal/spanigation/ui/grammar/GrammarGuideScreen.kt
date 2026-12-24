@@ -1,0 +1,231 @@
+package io.github.maershal.spanigation.ui.grammar
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.Level
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.grammar.CalloutKind
+import io.github.maershal.spanigation.domain.grammar.GrammarBlock
+import io.github.maershal.spanigation.domain.grammar.GrammarExample
+import io.github.maershal.spanigation.domain.grammar.GrammarGuide
+import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
+import io.github.maershal.spanigation.domain.grammar.GrammarSection
+import io.github.maershal.spanigation.domain.grammar.TextSpan
+import io.github.maershal.spanigation.domain.library.ContentTrust
+import io.github.maershal.spanigation.ui.InfoCard
+import io.github.maershal.spanigation.ui.MainButton
+import io.github.maershal.spanigation.ui.ScreenColumn
+import io.github.maershal.spanigation.ui.ScreenHeader
+import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.polishDay
+import io.github.maershal.spanigation.ui.polishPlural
+import io.github.maershal.spanigation.ui.practice.Example
+import io.github.maershal.spanigation.ui.practice.spanishInPolish
+import io.github.maershal.spanigation.ui.spanish
+import io.github.maershal.spanigation.ui.theme.SpanigationTheme
+
+/** Where the links of a guide lead. */
+class GrammarNavigation(
+    val onBack: () -> Unit = {},
+    val onOpenVerb: (verbId: String) -> Unit = {},
+    val onOpenTense: (VerbCategory) -> Unit = {},
+    val onOpenGuide: (guideId: String) -> Unit = {},
+    val onResumeQuiz: () -> Unit = {},
+    val onImport: () -> Unit = {},
+)
+
+/** One guide with everything it is linked to. [titles] name the guides that its text leads to. */
+@Composable
+fun GrammarGuideScreen(
+    state: GrammarGuideState,
+    actions: GrammarGuideActions,
+    navigation: GrammarNavigation,
+    titles: List<GrammarGuideRef>,
+    @StringRes backLabel: Int,
+) {
+    ScreenColumn {
+        when (val content = state.content) {
+            GrammarContent.Loading -> ScreenHeader(stringResource(R.string.grammar_title), backLabel, navigation.onBack)
+            GrammarContent.Failed -> {
+                ScreenHeader(stringResource(R.string.grammar_title), backLabel, navigation.onBack)
+                Text(
+                    text = stringResource(R.string.grammar_failed),
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
+                SideButton(stringResource(R.string.practice_retry), actions::retry)
+            }
+            is GrammarContent.Ready -> Guide(content, state, actions, navigation, titles, backLabel)
+        }
+    }
+}
+
+@Composable
+private fun Guide(
+    content: GrammarContent.Ready,
+    state: GrammarGuideState,
+    actions: GrammarGuideActions,
+    navigation: GrammarNavigation,
+    titles: List<GrammarGuideRef>,
+    @StringRes backLabel: Int,
+) {
+    val guide = content.guide
+    val listen: ((String) -> Unit)? = if (state.canListen) actions::listen else null
+    ScreenHeader(guide.titlePl, backLabel, navigation.onBack)
+    InfoCard {
+        if (guide.trust != ContentTrust.APPROVED) DraftLabel()
+        Text(guide.summaryPl)
+        Quiet(stringResource(R.string.grammar_level, guide.level.name))
+    }
+    for (section in guide.sections) {
+        InfoCard(section.titlePl) {
+            for (block in section.blocks) {
+                when (block) {
+                    is GrammarBlock.Prose -> Text(block.text.annotated())
+                    is GrammarBlock.ComparisonTable -> TableBlock(block)
+                    is GrammarBlock.Callout -> CalloutBox(block)
+                    is GrammarBlock.ExampleList -> for (example in block.items) {
+                        Example(example.es, example.pl, example.whyPl, listen) { Text(highlighted(example)) }
+                    }
+                    is GrammarBlock.InlineQuizRef -> QuizCard(block, content.quiz, state.startFailed, actions, navigation)
+                    is GrammarBlock.CrossLink -> {
+                        Text(block.text.annotated())
+                        titles.find { it.id == block.guideId }?.let { target ->
+                            val name = AnnotatedString(stringResource(R.string.grammar_open, target.titlePl))
+                            SideButton(target.titlePl, { navigation.onOpenGuide(target.id) }, name = name, icon = R.drawable.ic_book)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (content.verbs.isNotEmpty()) {
+        InfoCard(stringResource(R.string.grammar_verbs)) {
+            Chips(content.verbs.map { it.lemma }, R.string.grammar_open_verb) { navigation.onOpenVerb(content.verbs[it].id) }
+        }
+    }
+    if (guide.relatedCategories.isNotEmpty()) {
+        InfoCard(stringResource(R.string.grammar_tenses)) {
+            Chips(guide.relatedCategories.map { it.nameEs }, R.string.grammar_open_tense) {
+                navigation.onOpenTense(guide.relatedCategories[it])
+            }
+        }
+    }
+}
+
+/** Spanish names as buttons. A screen reader hears [spoken] with the name in it. */
+@Composable
+private fun Chips(names: List<String>, @StringRes spoken: Int, onOpen: (index: Int) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        names.forEachIndexed { index, name ->
+            val label = spanishInPolish(spoken, name)
+            OutlinedButton(
+                onClick = { onOpen(index) },
+                modifier = Modifier.heightIn(min = 48.dp),
+                shape = MaterialTheme.shapes.small,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+            ) { Text(spanish(name), Modifier.clearAndSetSemantics { text = label }) }
+        }
+    }
+}
+
+/** There is a button only for what really works now. */
+@Composable
+private fun QuizCard(
+    quiz: GrammarBlock.InlineQuizRef,
+    offer: QuizOffer,
+    failed: Boolean,
+    actions: GrammarGuideActions,
+    navigation: GrammarNavigation,
+) {
+    Text(quiz.titlePl)
+    when (offer) {
+        QuizOffer.AfterRound -> Quiet(stringResource(R.string.grammar_quiz_after_round))
+        QuizOffer.NotImported -> {
+            Quiet(stringResource(R.string.grammar_quiz_missing))
+            SideButton(stringResource(R.string.library_import), navigation.onImport)
+        }
+        QuizOffer.SwitchedOff -> Quiet(stringResource(R.string.grammar_quiz_switched_off))
+        is QuizOffer.Ready -> {
+            val label = polishPlural(
+                offer.sentences, R.string.grammar_quiz_one, R.string.grammar_quiz_few, R.string.grammar_quiz_many,
+            )
+            MainButton(stringResource(label, offer.sentences), actions::startQuiz)
+        }
+        is QuizOffer.Done -> Quiet(stringResource(R.string.grammar_quiz_done, polishDay(offer.nextDueDay)))
+        is QuizOffer.Open -> {
+            Quiet(stringResource(R.string.grammar_quiz_open))
+            SideButton(stringResource(R.string.quiz_resume, offer.question, offer.questions), navigation.onResumeQuiz)
+        }
+    }
+    if (failed) {
+        Text(
+            text = stringResource(R.string.today_save_failed),
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+    }
+}
+
+@Composable
+private fun Quiet(text: String) =
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+private object NoActions : GrammarGuideActions {
+    override fun listen(text: String) = Unit
+    override fun startQuiz() = Unit
+    override fun retry() = Unit
+}
+
+private val PreviewGuide = GrammarGuide(
+    id = "ser-vs-estar", titlePl = "Ser vs estar", summaryPl = "Dwa czasowniki na jedno polskie „być”.", level = Level.A2,
+    relatedVerbs = listOf("ser"), relatedCategories = listOf(VerbCategory.PRESENT), trust = ContentTrust.EXAMPLE,
+    sections = listOf(
+        GrammarSection(
+            "wybor", "Od czego zależy wybór",
+            listOf(
+                GrammarBlock.ComparisonTable(
+                    listOf(listOf(TextSpan("Z ser")), listOf(TextSpan("Z estar"))),
+                    listOf(listOf(listOf(TextSpan("nudny")), listOf(TextSpan("znudzony")))),
+                ),
+                GrammarBlock.Callout(CalloutKind.TRAP, "Miejsce wydarzenia", listOf(TextSpan("Koncert to ser."))),
+                GrammarBlock.ExampleList(listOf(GrammarExample("Mi hermano es listo.", 11, 19, "Mój brat jest bystry.", "Cecha."))),
+                GrammarBlock.InlineQuizRef("Ser czy estar?", "Ser vs estar", listOf("a")),
+            ),
+        ),
+    ),
+)
+
+@Preview(locale = "pl", heightDp = 1200)
+@Composable
+private fun GrammarGuidePreview() {
+    val state = GrammarGuideState(GrammarContent.Ready(PreviewGuide, emptyList(), QuizOffer.Ready(5)), canListen = true)
+    SpanigationTheme(darkTheme = false) { GrammarGuideScreen(state, NoActions, GrammarNavigation(), emptyList(), R.string.grammar_back) }
+}
+
+@Preview(locale = "pl", widthDp = 320, heightDp = 2000, fontScale = 2f)
+@Composable
+private fun GrammarGuideLargeTextPreview() {
+    val state = GrammarGuideState(GrammarContent.Ready(PreviewGuide, emptyList(), QuizOffer.NotImported))
+    SpanigationTheme(darkTheme = true) { GrammarGuideScreen(state, NoActions, GrammarNavigation(), emptyList(), R.string.grammar_back) }
+}

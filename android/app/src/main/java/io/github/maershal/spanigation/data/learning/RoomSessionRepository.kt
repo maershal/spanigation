@@ -66,7 +66,8 @@ class RoomSessionRepository(
                 PracticeOverview(
                     open = openSession(kind)?.takeIf { it.current != null },
                     toFix = statuses.count { it == ReviewStatus.TO_FIX },
-                    available = statuses.count { it != ReviewStatus.SCHEDULED },
+                    due = statuses.count { it == ReviewStatus.DUE },
+                    newCount = statuses.count { it == ReviewStatus.NEW },
                     nextDueDay = nextDueDay(candidates, today),
                     categories = candidates.map { it.slot.category }.distinct().sorted(),
                     nextRoundIsMixed = SessionPlanner.willNextRoundBeMixed(candidates, today, maxQuestions),
@@ -232,7 +233,8 @@ class RoomSessionRepository(
             }
             ItemKind.EXERCISE -> {
                 val latest = dao.latestByTarget().associate { it.formId to it.lastSeq }
-                library.exerciseCandidates(filter.forms, filter.levels, filter.topics).map { exercise ->
+                library.exerciseCandidates(filter.forms, filter.levels, filter.topics)
+                    .filter { filter.exerciseIds.isEmpty() || it.exerciseId in filter.exerciseIds }.map { exercise ->
                     PlanCandidate(
                         item = ItemKey(kind, exercise.exerciseId),
                         slot = exercise.target,
