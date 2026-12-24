@@ -134,3 +134,6 @@
 - 2338 przykładów zdań: po jednym do *presente*, *indefinido*, *imperfecto*, *perfecto*, *futuro* i rozkazów 400 czasowników. Widać je na karcie po odpowiedzi i w „Przykładach” przy czasowniku. Nowa instalacja ma je od razu, a istniejąca może je zatwierdzić w imporcie.
 - „Ćwicz”: sposób odpowiadania wybiera się jednym przyciskiem w nagłówku. W „Wybieram” opcje nie przesuwają się po wyborze, a po trafieniu w „Mówię” i po odpowiedzi w quizie przyciski stoją u dołu.
 - „Wpisuję”: „Nie wiem” stoi obok „Sprawdź” nad klawiaturą, a akcent stawia się i zdejmuje stuknięciem samogłoski we wpisanym słowie. *ñ* i *ü* mają osobne przyciski.
+- „Macierz pomyłek” pokazuje czasy jako siatkę „pytanie × Twój wpis” ze znakami czasów. Stuknięcie pola pokazuje mylone formy tej pary, rundę tylko z niej i, jeśli jest, przewodnik.
+- Mur celu dnia pokazuje, jakie czasy dziś ćwiczysz, a po osiągnięciu celu mówi „Cel na dziś osiągnięty”.
+- Koniec rundy i quizu: mur celu, seria dni i wynik według czasu. Pozycja z „Do powtórki” otwiera czasownik na danym czasie, a „Wstecz” wraca do podsumowania.

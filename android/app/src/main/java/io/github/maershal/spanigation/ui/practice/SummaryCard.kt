@@ -61,7 +61,7 @@ fun SummaryCard(
 ) {
     val focus = remember { FocusRequester() }
     step.today.wall?.let { Wall(it, step.today.streak) }
-    Results(step, Modifier.focusRequester(focus).focusable())
+    Results(step, focus)
     if (step.toRepeat.isNotEmpty()) ToRepeat(step.toRepeat, onOpenForm)
     step.undoable?.let { last -> UndoButton(onClick = { actions.undo(last) }, Modifier.fillMaxWidth()) }
     val overview = step.overview
@@ -108,7 +108,7 @@ private fun Wall(wall: GoalWall, streak: Int?) {
 }
 
 @Composable
-private fun Results(step: PracticeStep.Finished, scoreModifier: Modifier) {
+private fun Results(step: PracticeStep.Finished, focus: FocusRequester) {
     val summary = step.summary
     InfoCard(title = stringResource(R.string.summary_title)) {
         Text(
@@ -118,7 +118,7 @@ private fun Results(step: PracticeStep.Finished, scoreModifier: Modifier) {
                 stringResource(R.string.summary_score, summary.overall.independent, summary.overall.total)
             },
             fontWeight = FontWeight.Bold,
-            modifier = scoreModifier,
+            modifier = Modifier.focusRequester(focus).focusable(),
         )
         for ((tense, score) in summary.byTense) {
             WithTenseTile(tense, 36.dp) {

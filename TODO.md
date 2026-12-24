@@ -351,3 +351,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Testy na emulatorze: `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`.
 - [ ] Na telefonie właściciela (Pixel 8 Pro) z Gboardem, w obu motywach: „Nie wiem” i „Sprawdź” nad klawiaturą, stawianie akcentu, „Wybieram” bez przesuwania opcji.
 - [ ] Na telefonie z TalkBackiem: nazwy samogłosek i przycisk sposobu odpowiadania.
+
+## Po siatce pomyłek i nowym końcu rundy
+- [ ] Testy na emulatorze: `ConfusionFlowTest`, `StatsDaoTest`, `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`, `ProgressFlowTest`.
+- [ ] Na telefonie właściciela (Pixel 8 Pro), w obu motywach: czy cyfry i znaki w siatce oraz znaki w płytkach muru są czytelne.
+- [ ] Na telefonie z TalkBackiem: pola siatki („Oczekiwano…, podano…, pomyłki…”) i powrót z hasła do podsumowania.
