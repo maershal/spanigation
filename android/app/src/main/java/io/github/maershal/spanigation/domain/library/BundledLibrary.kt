@@ -12,8 +12,8 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * The packs that come with the starter deck in a new installation, in the order they are stored. They were imported
- * and approved on the owner's phone, at the owner's word, on 2026-12-23. The last one, with explanations only, has a
- * report and the owner's word from 2026-12-24. As with [APPROVED_STARTER_DECK], never copy a new hash here just to
+ * and approved on the owner's phone, at the owner's word, on 2026-12-23. The last two, with explanations and with
+ * commands that are not taught, have a report and the owner's word from 2026-12-24. As with [APPROVED_STARTER_DECK], never copy a new hash here just to
  * make a test pass: a changed or a new pack needs a report and the owner's consent first.
  */
 val APPROVED_LIBRARY = listOf(
@@ -43,6 +43,7 @@ val APPROVED_LIBRARY = listOf(
     // Approved in the project thread on 2026-12-24, with five forms of the subjunctive and of prohibitions.
     PackRelease("grammar-quiz-01", "1384c20838f7fe137775b540fc5fa96684824177cf4b5fe75deb78d6fbe0aeb9"),
     PackRelease("objasnienia-form-nieregularnych", "17db9abaa4ebb07a99c02e16999134014ba15feb6258de0a751f7ba26ed1816d"),
+    PackRelease("rozkazy-nie-dotyczy", "36a35b2e726b3ac02126871ef9369997bd4428840e4c44aedd74f9dd9a8e2560"),
 )
 
 /** Approved packs that come with the app but are not in the library, e.g. because it is older than they are. */
