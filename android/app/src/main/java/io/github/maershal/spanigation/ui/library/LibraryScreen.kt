@@ -142,9 +142,14 @@ fun LibraryScreen(
 
     // A restored position would be lost in a list that has no rows yet, so it is taken up only with the results.
     val gridState = if (results == VerbResults.Loading) remember { LazyGridState() } else rememberLazyGridState()
+    val isEnlarged = LocalDensity.current.fontScale > STACKING_SCALE
+    // Large controls and a keyboard would leave no room for what has been found.
+    val isCompact = isEnlarged && results is VerbResults.Ready && results.query.isNotBlank()
     if (results is VerbResults.Ready) {
         ReturnToTopOnChange(
-            "${results.order}:${results.filter}:${results.query}", { gridState.firstVisibleItemIndex }, { gridState.scrollToItem(it) },
+            choice = "${results.order}:${results.filter}:${results.query}",
+            firstVisible = { if (isCompact) CONTROLS_INDEX else gridState.firstVisibleItemIndex },
+            scrollTo = { gridState.scrollToItem(it) },
         )
         LaunchedEffect(gridState, results.query, results.order, results.filter, results.matches.size, results.total) {
             snapshotFlow { gridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0 }
@@ -159,10 +164,9 @@ fun LibraryScreen(
     // The index of the verb to jump to, until it has been loaded.
     var jumpTarget by rememberSaveable { mutableStateOf<Int?>(null) }
 
-    val isEnlarged = LocalDensity.current.fontScale > STACKING_SCALE
     val isGrid = state.layout == VerbLayout.GRID && !isEnlarged
     val headers = if (results is VerbResults.Ready) {
-        headers(state, results, actions, showsLayout = !isEnlarged) { index ->
+        headers(state, results, actions, showsLayout = !isEnlarged, isCompact) { index ->
             jumpTarget = index
             actions.loadUpTo(index)
         }
@@ -251,13 +255,15 @@ private fun headers(
     results: VerbResults.Ready,
     actions: LibraryActions,
     showsLayout: Boolean,
+    isCompact: Boolean,
     onJump: (index: Int) -> Unit,
 ): List<Header> = buildList {
     add(
         Header(":count") {
             CountRow(
                 results.total, state.isSearching,
-                order = state.order.takeIf { results.hasRanks },
+                order = state.order.takeIf { results.hasRanks && !isCompact },
+                isAlphabetical = !results.hasRanks,
                 letters = results.letters,
                 layout = state.layout.takeIf { showsLayout && results.total > 0 },
                 onSort = actions::sortBy,
@@ -266,9 +272,10 @@ private fun headers(
             )
         },
     )
+    if (isCompact) add(Header(":choices") { ChoicesInALine(state, results.hasRanks, actions) })
     if (state.choiceFailed) add(Header(":failed") { SaveFailed(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) })
     // An empty library has nothing to divide.
-    if (results.total > 0 || results.query.isNotBlank() || results.filter != VerbFilter.ALL) {
+    if (!isCompact && (results.total > 0 || results.query.isNotBlank() || results.filter != VerbFilter.ALL)) {
         add(Header(":filter") { FilterChoice(state.filter, actions::filterBy) })
     }
     if (results.filter == VerbFilter.SWITCHED_OFF && !results.switchedOff.isNothing) {
@@ -390,12 +397,13 @@ private fun SearchField(field: TextFieldState) {
     }
 }
 
-/** How many verbs there are and how they stand. [order] is null when they can only stand from A to Z. */
+/** How many verbs there are and how they stand. [order] is null when it cannot be chosen in this row. */
 @Composable
 private fun CountRow(
     total: Int,
     isSearching: Boolean,
     order: VerbOrder?,
+    isAlphabetical: Boolean,
     letters: List<LetterStart>,
     layout: VerbLayout?,
     onSort: (VerbOrder) -> Unit,
@@ -424,7 +432,7 @@ private fun CountRow(
             )
             if (order != null) {
                 OrderChoice(order, onSort)
-            } else {
+            } else if (isAlphabetical) {
                 Text(
                     text = stringResource(R.string.verbs_order),
                     style = MaterialTheme.typography.bodyMedium,
@@ -453,11 +461,14 @@ private fun OrderChoice(selected: VerbOrder, onSelect: (VerbOrder) -> Unit) {
     val name = stringResource(R.string.verbs_order_name)
     FlowRow(Modifier.selectableGroup().semantics { contentDescription = name }) {
         for (order in VerbOrder.entries) {
-            val label = if (order == VerbOrder.ALPHABET) R.string.verbs_order_alphabet else R.string.verbs_order_frequency
-            Choice(stringResource(label), order == selected, onSelect = { onSelect(order) })
+            Choice(orderLabel(order), order == selected, onSelect = { onSelect(order) })
         }
     }
 }
+
+@Composable
+private fun orderLabel(order: VerbOrder) =
+    stringResource(if (order == VerbOrder.ALPHABET) R.string.verbs_order_alphabet else R.string.verbs_order_frequency)
 
 /** One of a few choices of which exactly one holds. The pill is lower than the area that takes the touch. */
 @Composable
@@ -494,14 +505,43 @@ private fun FilterChoice(selected: VerbFilter, onSelect: (VerbFilter) -> Unit) {
             .selectableGroup()
             .semantics { contentDescription = name },
     ) {
-        for (filter in VerbFilter.entries) {
-            val label = when (filter) {
-                VerbFilter.ALL -> R.string.verbs_filter_all
-                VerbFilter.IN_PRACTICE -> R.string.verbs_filter_on
-                VerbFilter.SWITCHED_OFF -> R.string.verbs_filter_off
-                VerbFilter.FAVORITES -> R.string.favorites
+        FilterChoices(selected, onSelect)
+    }
+}
+
+@Composable
+private fun FilterChoices(selected: VerbFilter, onSelect: (VerbFilter) -> Unit) {
+    for (filter in VerbFilter.entries) {
+        val label = when (filter) {
+            VerbFilter.ALL -> R.string.verbs_filter_all
+            VerbFilter.IN_PRACTICE -> R.string.verbs_filter_on
+            VerbFilter.SWITCHED_OFF -> R.string.verbs_filter_off
+            VerbFilter.FAVORITES -> R.string.favorites
+        }
+        Choice(stringResource(label), filter == selected, onSelect = { onSelect(filter) })
+    }
+}
+
+/** The filters and the order in one low line that scrolls sideways. */
+@Composable
+private fun ChoicesInALine(state: LibraryState, showsOrder: Boolean, actions: LibraryActions) {
+    val filters = stringResource(R.string.verbs_filter_name)
+    val orders = stringResource(R.string.verbs_order_name)
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Row(
+            modifier = Modifier.selectableGroup().semantics { contentDescription = filters },
+        ) { FilterChoices(state.filter, actions::filterBy) }
+        if (showsOrder) {
+            Row(
+                modifier = Modifier.selectableGroup().semantics { contentDescription = orders },
+            ) {
+                for (order in VerbOrder.entries) {
+                    Choice(orderLabel(order), order == state.order, onSelect = { actions.sortBy(order) })
+                }
             }
-            Choice(stringResource(label), filter == selected, onSelect = { onSelect(filter) })
         }
     }
 }

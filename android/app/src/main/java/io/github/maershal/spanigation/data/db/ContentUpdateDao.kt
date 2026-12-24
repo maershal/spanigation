@@ -29,6 +29,9 @@ interface ContentUpdateDao {
     @Update
     suspend fun updateBuilds(rows: List<BuildEntity>)
 
+    @Update
+    suspend fun updateVerbExamples(rows: List<VerbExampleEntity>)
+
     @Query("DELETE FROM answers WHERE formId = :formId")
     suspend fun deleteAnswers(formId: String)
 

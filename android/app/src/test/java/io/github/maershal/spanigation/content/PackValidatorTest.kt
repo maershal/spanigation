@@ -50,7 +50,7 @@ class PackValidatorTest {
 
     @Test
     fun buildMustExplainAcceptedAnswer() {
-        val text = Packs.complete.edit(""""answers": ["habéis vuelto"]""", """"answers": ["habéis regresado"]""")
+        val text = Packs.withoutExamples.edit(""""answers": ["habéis vuelto"]""", """"answers": ["habéis regresado"]""")
         assertRefused(text, CONSISTENCY, IssueCode.UNKNOWN_BUILD_ANSWER, "builds[0].answer", "volver.perf.2pl")
     }
 
@@ -146,6 +146,86 @@ class PackValidatorTest {
         assertEquals(PackReferences(setOf("salir"), setOf("salir.impf.2pl")), PackValidator.missingFrom(parsed(build)))
         valid(build, valid(Packs.madrid).asKnown())
         assertRefused(build, CONSISTENCY, IssueCode.MISSING_REFERENCE, "builds[0].formId", "salir.impf.2pl")
+    }
+
+    /** A pack of one example for a form that is only in the library. */
+    private fun overlay(
+        es: String, start: Int, end: Int, answer: String = "levántate", formId: String = "levantarse.imp.aff.2sg",
+        verbId: String = "levantarse",
+    ) = """
+        {"schemaVersion": 1, "packId": "ex-01", "titlePl": "Przykłady", "locale": "es-ES", "source": "test",
+         "verbs": [], "forms": [], "exercises": [],
+         "examples": [{"id": "ex-01.1", "verbId": "$verbId", "formId": "$formId", "answer": "$answer",
+           "es": "$es", "pl": "Test", "targetStart": $start, "targetEnd": $end}]}
+    """
+
+    private val library = valid(
+        """
+        {"schemaVersion": 1, "packId": "lib-01", "titlePl": "Baza", "locale": "es-ES", "source": "test",
+         "verbs": [{"id": "levantarse", "lemma": "levantarse", "pl": "wstawać"}, {"id": "hablar", "lemma": "hablar", "pl": "mówić"},
+           {"id": "tener", "lemma": "tener", "pl": "mieć"}],
+         "forms": [
+           {"id": "levantarse.imp.aff.2sg", "verbId": "levantarse", "category": "imp.aff", "person": "2sg", "answers": ["levántate"]},
+           {"id": "levantarse.perf.3sg", "verbId": "levantarse", "category": "ind.perf", "person": "3sg", "answers": ["se ha levantado"]},
+           {"id": "hablar.pret.3sg", "verbId": "hablar", "category": "ind.pret", "person": "3sg", "answers": ["habló"]},
+           {"id": "tener.imp.aff.2sg", "verbId": "tener", "category": "imp.aff", "person": "2sg", "answers": ["ten"]}],
+         "exercises": []}
+        """,
+    ).asKnown()
+
+    @Test
+    fun exampleMayPointAtAKnownForm() {
+        val text = overlay("¡Levántate ya!", 1, 10)
+        assertEquals(PackReferences(setOf("levantarse"), setOf("levantarse.imp.aff.2sg")), PackValidator.missingFrom(parsed(text)))
+        val accepted = listOf(
+            text,
+            overlay("Ten cuidado.", 0, 3, "ten", "tener.imp.aff.2sg", "tener"),
+            overlay("Hoy se ha levantado tarde.", 4, 19, "se ha levantado", "levantarse.perf.3sg"),
+            // Counted in code points: the emoji is one of them, but two units of UTF-16.
+            overlay("😀 ¡Levántate!", 3, 12),
+            // An accent written apart is joined before anything is counted.
+            Normalizer.normalize(text, Normalizer.Form.NFD),
+        )
+        for (pack in accepted) assertEquals(1, valid(pack, library).examples.size)
+        assertRefused(text, CONSISTENCY, IssueCode.MISSING_REFERENCE, "examples[0].formId", "ex-01.1", library.copy(forms = emptyMap()))
+    }
+
+    @Test
+    fun exampleMustBeAboutAnAnswerOfItsForm() {
+        val first = """"id": "full-01.ex2", "verbId": "volver""""
+        val otherVerb = Packs.complete.edit(first, first.replace("volver", "ir"))
+        assertRefused(otherVerb, CONSISTENCY, IssueCode.ID_MISMATCH, "examples[1].verbId", "full-01.ex2")
+        val otherForm = Packs.complete.edit(
+            """"formId": "volver.pret.2pl", "answer"""", """"formId": "volver.pret.3pl", "answer"""",
+        )
+        assertRefused(otherForm, CONSISTENCY, IssueCode.MISSING_REFERENCE, "examples[1].formId", "full-01.ex2")
+        val otherAnswer = Packs.complete.edit(""""answer": "volvisteis"""", """"answer": "volvimos"""")
+            .edit("Volvisteis tarde.", "Volvimos tarde.").edit(""""targetEnd": 10""", """"targetEnd": 8""")
+        assertRefused(otherAnswer, CONSISTENCY, IssueCode.UNKNOWN_EXAMPLE_ANSWER, "examples[1].answer", "full-01.ex2")
+        assertRefused(
+            Packs.complete.edit("full-01.ex2", "full-01.ex1"),
+            CONSISTENCY, IssueCode.DUPLICATE_ID, "examples[1].id", "full-01.ex1",
+        )
+    }
+
+    @Test
+    fun exampleMustHaveItsFormExactlyThere() {
+        val wrong = listOf(
+            // One accent makes it another form.
+            overlay("Ayer hablo con ella.", 5, 10, "habló", "hablar.pret.3sg", "hablar"),
+            overlay("¡Levántate ya!", 0, 9),
+            overlay("¡Levántate ya!", 1, 12),
+            overlay("¡Levántate ya!", 5, 5),
+            overlay("¡Levántate ya!", 10, 1),
+            overlay("¡Levántate ya!", 1, 15),
+            // Places counted in UTF-16 units.
+            overlay("😀 ¡Levántate!", 4, 13),
+        )
+        for (text in wrong) {
+            assertRefused(text, CONSISTENCY, IssueCode.INVALID_TARGET_SPAN, "examples[0].targetStart", "ex-01.1", library)
+        }
+        assertRefused(overlay("¡Levántate ___!", 1, 10), STRUCTURE, IssueCode.INVALID_GAP, "examples[0].es", "ex-01.1", library)
+        assertRefused(overlay("  ", 1, 10), STRUCTURE, IssueCode.EMPTY_TEXT, "examples[0].es", "ex-01.1", library)
     }
 
     @Test

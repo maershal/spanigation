@@ -345,6 +345,23 @@ class PackApprovalTest {
     }
 
     @Test
+    fun examplesAreAddedWithoutTouchingVerbsAndForms() = runBlocking {
+        db.loadStarterDeck()
+        val others = db.dump() - setOf("verb_examples", "changes", "import_batches", "drafts", "sqlite_sequence")
+        assertEquals(ApprovalResult.Approved(added = 3, changed = 0), approve(save(EXAMPLES_PACK)))
+        db.reopen()
+        assertEquals(others, db.dump().filterKeys { it in others })
+        assertEquals(3, db.repository.summary.first().examples)
+        assertEquals(listOf("ex-01.1", "ex-01.2"), db.repository.examplesForForm("conseguir.pret.1sg").map { it.id })
+        assertEquals("The same pack again has nothing to add", ApprovalResult.Approved(0, 0), approve(save(EXAMPLES_PACK)))
+
+        val corrected = EXAMPLES_PACK.replace("Zdobyłem dwa bilety.", "Zdobyłam dwa bilety.")
+        assertEquals(ApprovalResult.Approved(added = 0, changed = 1), approve(save(corrected)))
+        assertEquals("Zdobyłam dwa bilety.", db.repository.examplesForForm("conseguir.pret.1sg").last().pl)
+        assertEquals(others, db.dump().filterKeys { it in others })
+    }
+
+    @Test
     fun closedDraftsStayClosed() = runBlocking {
         db.loadStarterDeck()
         val rejected = save(madrid)

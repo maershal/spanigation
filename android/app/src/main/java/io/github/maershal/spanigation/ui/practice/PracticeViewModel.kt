@@ -28,6 +28,7 @@ import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.PracticeTarget
+import io.github.maershal.spanigation.domain.library.ShownExample
 import io.github.maershal.spanigation.domain.library.verbMarks
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
@@ -93,6 +94,11 @@ class PracticeViewModel(
 
     /** The question that has already had its chance to correct an accent. */
     private var accentRetried: OccurrenceKey? = null
+
+    /** What "Kolejny przykład" has led to. Without it the round itself decides which sentence comes first. */
+    private var chosenExample: ChosenExample? = null
+
+    private data class ChosenExample(val question: OccurrenceKey, val index: Int)
 
     private data class Hinted(val question: OccurrenceKey, val withOpening: Boolean)
 
@@ -286,6 +292,16 @@ class PracticeViewModel(
 
     override fun next(question: OccurrenceKey) = command { sessions.advance(question) }
 
+    /** Nothing is stored, so this is no command: it neither waits for one nor holds back the next. */
+    override fun nextExample(question: OccurrenceKey) {
+        val card = mutableState.value.step as? PracticeStep.Card ?: return
+        if (card.key != question || card.example == null) return
+        val next = ChosenExample(question, (card.exampleIndex + 1) % card.examples.size)
+        chosenExample = next
+        speaker.stop()
+        mutableState.update { it.copy(step = card.copy(exampleIndex = next.index)) }
+    }
+
     /** Mistakes come from the set of the finished round; a new round takes the set chosen now. */
     override fun startAnother(correctionsOnly: Boolean) {
         val finished = round ?: return
@@ -380,6 +396,7 @@ class PracticeViewModel(
         val stage = stage(question, attempts, title, options)
         val lacksOptions = session.answerMethod == AnswerMethod.MULTIPLE_CHOICE && options == null &&
             stage.method == AnswerMethod.IN_MIND
+        val examples = if (stage.isAnswered) examples(question) else emptyList()
         return PracticeStep.Card(
             key = question.key,
             title = title,
@@ -400,8 +417,19 @@ class PracticeViewModel(
             undoable = undoable,
             chosenMethod = session.answerMethod,
             fallback = Fallback.NO_OPTIONS.takeIf { lacksOptions },
+            examples = examples,
+            exampleIndex = if (examples.isEmpty()) 0 else exampleIndex(session, question.key, examples.size),
         )
     }
+
+    /** The answers of a question are kept since the start of the round, and no sentence may contradict them. */
+    private suspend fun examples(question: SessionQuestion): List<ShownExample> =
+        library.examplesForForm(question.item.id).filter { it.answer in question.answers }.map { ShownExample.of(it) }
+
+    /** Follows the round, so that a resumed card shows the same sentence and another round may show another one. */
+    private fun exampleIndex(session: Session, question: OccurrenceKey, count: Int): Int =
+        chosenExample?.takeIf { it.question == question && it.index < count }?.index
+            ?: (session.seed + question.position).mod(count)
 
     /** Null when the library has too few other forms. */
     private suspend fun options(session: Session, question: SessionQuestion, title: FormTitle): List<String>? =

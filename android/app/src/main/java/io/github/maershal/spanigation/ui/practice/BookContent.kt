@@ -61,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.BuildBlock
 import io.github.maershal.spanigation.domain.content.CategoryNote
+import io.github.maershal.spanigation.domain.content.ExampleRegister
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.Verb
@@ -71,6 +72,7 @@ import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.ExplainedAnswer
 import io.github.maershal.spanigation.domain.library.FormChange
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
+import io.github.maershal.spanigation.domain.library.ShownExample
 import io.github.maershal.spanigation.domain.library.VerbMarks
 import io.github.maershal.spanigation.domain.library.isSeparateWord
 import io.github.maershal.spanigation.ui.BackButton
@@ -84,6 +86,7 @@ import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.grammar.RelatedGuides
 import io.github.maershal.spanigation.ui.pronounsLabel
+import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.tenses.Formation
 import io.github.maershal.spanigation.ui.theme.LocalPalette
@@ -550,6 +553,58 @@ internal fun Example(es: String, pl: String, whyPl: String, listen: ((String) ->
         ListenButton(es, es, listen)
     }
 }
+
+/**
+ * One sentence with its form marked. A [isBrief] one leaves out the name of the form, which stands above it already, and
+ * the comment. A screen reader stops once at the texts.
+ */
+@Composable
+internal fun ExampleSentence(example: ShownExample, listen: ((String) -> Unit)?, isBrief: Boolean) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(
+            modifier = Modifier.weight(1f).semantics(mergeDescendants = true) {},
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+            if (!isBrief) {
+                val register = example.register?.label?.let { stringResource(it) }
+                Text(
+                    text = buildAnnotatedString {
+                        append(spanish(slotLabel(example.slot)))
+                        if (register != null) append(" · $register")
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = quiet,
+                )
+            }
+            Text(markedSentence(example.es, example.marked))
+            Text(example.pl, style = MaterialTheme.typography.bodyMedium, color = quiet)
+            if (!isBrief) {
+                example.whyPl?.let { Text(stringResource(R.string.note_why, it), style = MaterialTheme.typography.bodyMedium) }
+            }
+        }
+        ListenButton(example.es, example.es, listen)
+    }
+}
+
+/** Marked by the weight as well, because colour alone would not be enough. */
+@Composable
+internal fun markedSentence(es: String, marked: IntRange?): AnnotatedString {
+    val style = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+    return buildAnnotatedString {
+        append(spanish(es))
+        if (marked != null) addStyle(style, marked.first, marked.last + 1)
+    }
+}
+
+/** An ordinary sentence needs no label. */
+@get:StringRes
+private val ExampleRegister.label: Int?
+    get() = when (this) {
+        ExampleRegister.NEUTRAL -> null
+        ExampleRegister.COLLOQUIAL -> R.string.register_colloquial
+        ExampleRegister.FORMAL -> R.string.register_formal
+    }
 
 /** Stands closer to its own text than to the section above, so that the sections do not run together. */
 @Composable

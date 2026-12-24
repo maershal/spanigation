@@ -144,6 +144,30 @@ data class HintPermissionEntity(
     val decidedAt: Long,
 )
 
+/** The form stands in [es] from [targetStart] up to [targetEnd], counted in code points. */
+@Entity(
+    tableName = "verb_examples",
+    foreignKeys = [
+        ForeignKey(VerbEntity::class, ["id"], ["verbId"]),
+        ForeignKey(FormEntity::class, ["id"], ["formId"]),
+        ForeignKey(ImportBatchEntity::class, ["id"], ["batchId"]),
+    ],
+    indices = [Index("verbId", "active"), Index("formId", "active"), Index("batchId")],
+)
+data class VerbExampleEntity(
+    @PrimaryKey val id: String,
+    val verbId: String,
+    val formId: String,
+    val answer: String,
+    val es: String,
+    val pl: String,
+    val targetStart: Int,
+    val targetEnd: Int,
+    val register: String?,
+    val whyPl: String?,
+    @Embedded val meta: ContentMeta,
+)
+
 @Entity(
     tableName = "notes",
     foreignKeys = [

@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.data.db
 
 import io.github.maershal.spanigation.domain.content.BuildBlock
 import io.github.maershal.spanigation.domain.content.CategoryNote
+import io.github.maershal.spanigation.domain.content.ExampleRegister
 import io.github.maershal.spanigation.domain.content.Exercise
 import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.FormSlot
@@ -12,6 +13,7 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.content.answerKey
 import io.github.maershal.spanigation.domain.content.searchKey
@@ -95,6 +97,12 @@ fun BuildBlockEntity.toDomain(): BuildBlock = when (op) {
     OP_REPLACE -> BuildBlock.Replace(text, checkNotNull(replacement))
     else -> error("Unknown block operation in the database")
 }
+
+fun VerbExample.toEntity(meta: ContentMeta) =
+    VerbExampleEntity(id, verbId, formId, answer, es, pl, targetStart, targetEnd, register?.code, whyPl, meta)
+
+fun VerbExampleEntity.toDomain() =
+    VerbExample(id, verbId, formId, answer, es, pl, targetStart, targetEnd, register?.let(ExampleRegister::fromCode), whyPl)
 
 fun slotOf(verbId: String, category: String, person: String) = FormSlot(
     verbId = verbId,

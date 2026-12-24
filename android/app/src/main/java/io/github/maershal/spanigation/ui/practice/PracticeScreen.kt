@@ -256,7 +256,9 @@ private fun ColumnScope.Question(
         )
     }
     val reveal = { actions.reveal(card.key) }
-    val isTall = LocalWindowInfo.current.containerDpSize.height >= TALL_SCREEN && LocalDensity.current.fontScale <= STACKING_SCALE
+    // An example takes the room of the explanation, which then stands below the rating buttons, so that they never move.
+    val explainsOnCard = card.example == null &&
+        LocalWindowInfo.current.containerDpSize.height >= TALL_SCREEN && LocalDensity.current.fontScale <= STACKING_SCALE
     CardWithBadge(
         badge = spanish(badgeLabel(card.title.slot.category)),
         onClick = reveal.takeIf { stage == CardStage.InMind || stage == CardStage.AudioOnly },
@@ -292,13 +294,15 @@ private fun ColumnScope.Question(
                     RevealPrompt(Modifier.alpha(0f).clearAndSetSemantics {})
                     OtherVariants(stage.answers)
                 }
-                if (isTall) stage.explanation?.let { AnswerExplanation(it) }
+                ExampleBlock(card, state.canListen, actions)
+                if (explainsOnCard) stage.explanation?.let { AnswerExplanation(it) }
             }
             is CardStage.Checked -> {
                 Solution(stage.answers, Modifier.focusRequester(answerFocus))
                 OtherVariants(stage.answers)
                 CardPanel { FeedbackText(stage.feedback, isTyped = stage.choice == null) }
                 stage.explanation?.let { AnswerExplanation(it) }
+                ExampleBlock(card, state.canListen, actions)
             }
         }
     }
@@ -323,7 +327,7 @@ private fun ColumnScope.Question(
         }
         is CardStage.Revealed -> {
             SelfAssessment(onRate = { actions.rate(card.key, it) })
-            if (!isTall) stage.explanation?.let { AnswerExplanation(it) }
+            if (!explainsOnCard) stage.explanation?.let { AnswerExplanation(it) }
         }
         is CardStage.Checked -> {
             stage.choice?.let { Options(it.options, OptionsResult(right = stage.answers.first(), picked = it.picked)) }
@@ -449,7 +453,7 @@ private fun MethodSwitch(selected: AnswerMethod, hasAudio: Boolean, enabled: Boo
     ) {
         for (method in methods) {
             ChoiceButton(
-                label = stringResource(method.label),
+                label = AnnotatedString(stringResource(method.label)),
                 isSelected = method == selected,
                 onSelect = { onSelect(method) },
                 enabled = enabled,
@@ -528,7 +532,7 @@ private fun FallbackNotice(fallback: Fallback, onOptions: () -> Unit) {
 /** One of several choices next to each other. The group around it needs [selectableGroup]. */
 @Composable
 internal fun ChoiceButton(
-    label: String,
+    label: AnnotatedString,
     isSelected: Boolean,
     onSelect: () -> Unit,
     modifier: Modifier = Modifier,
@@ -837,6 +841,16 @@ private fun Solution(answers: List<String>, modifier: Modifier = Modifier) {
 internal fun OtherVariants(answers: List<String>) {
     if (answers.size > 1) {
         SpanishInPolish(R.string.practice_also_correct, answers.drop(1).joinToString(", "))
+    }
+}
+
+/** Stands at the end of the card, so that it moves neither the answer nor the verdict. */
+@Composable
+private fun ExampleBlock(card: PracticeStep.Card, canListen: Boolean, actions: PracticeActions) {
+    val example = card.example ?: return
+    CardPanel {
+        ExampleSentence(example, if (canListen) actions::listen else null, isBrief = true)
+        if (card.examples.size > 1) QuietButton(R.string.example_next, { actions.nextExample(card.key) })
     }
 }
 

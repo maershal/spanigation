@@ -24,13 +24,15 @@ interface LibraryDao {
             (SELECT COUNT(*) FROM builds WHERE active) AS builds,
             (SELECT COUNT(*) FROM notes WHERE active) AS notes,
             (SELECT COUNT(*) FROM exercises WHERE active) AS exercises,
+            (SELECT COUNT(*) FROM verb_examples WHERE active) AS examples,
             EXISTS(
                 SELECT 1 FROM import_batches b WHERE b.trust = 'EXAMPLE' AND (
                     EXISTS(SELECT 1 FROM verbs WHERE batchId = b.id AND active) OR
                     EXISTS(SELECT 1 FROM forms WHERE batchId = b.id AND active) OR
                     EXISTS(SELECT 1 FROM builds WHERE batchId = b.id AND active) OR
                     EXISTS(SELECT 1 FROM notes WHERE batchId = b.id AND active) OR
-                    EXISTS(SELECT 1 FROM exercises WHERE batchId = b.id AND active)
+                    EXISTS(SELECT 1 FROM exercises WHERE batchId = b.id AND active) OR
+                    EXISTS(SELECT 1 FROM verb_examples WHERE batchId = b.id AND active)
                 )
             ) AS hasExamples,
             EXISTS(
@@ -117,7 +119,24 @@ interface LibraryDao {
         WHERE f.verbId = :verbId AND f.active AND e.active
         """,
     )
-    suspend fun examples(verbId: String): List<ExampleRow>
+    suspend fun exerciseSentences(verbId: String): List<ExampleRow>
+
+    @Query(
+        """
+        SELECT e.* FROM verb_examples e JOIN forms f ON f.id = e.formId
+        WHERE e.verbId = :verbId AND e.active AND f.active
+        """,
+    )
+    suspend fun examplesOfVerb(verbId: String): List<VerbExampleEntity>
+
+    @Query(
+        """
+        SELECT e.* FROM verb_examples e JOIN forms f ON f.id = e.formId
+        WHERE e.formId = :formId AND e.active AND f.active
+        ORDER BY e.id
+        """,
+    )
+    suspend fun examplesOfForm(formId: String): List<VerbExampleEntity>
 
     @Transaction
     @Query("SELECT * FROM exercises WHERE active AND id = :id")
@@ -340,6 +359,7 @@ data class SummaryRow(
     val builds: Int,
     val notes: Int,
     val exercises: Int,
+    val examples: Int,
     val hasExamples: Boolean,
     val canUndo: Boolean,
 )

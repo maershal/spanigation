@@ -141,7 +141,7 @@ hacer · él/ella/usted · Pretérito imperfecto     [>]
 
 „Wstecz" z karty wstrzymuje rundę bez oceny. Na ekranie Dzisiaj główny przycisk brzmi wtedy „Wznów · karta 4/10". Analogicznie „Wznów quiz" czeka w Quizach. Gdy nie ma błędów, zamiast nieaktywnego przycisku pojawia się „Brak błędów do powtórki". Jeśli na dziś wyczerpano materiał, pokaż najbliższy termin i „Zmień zestaw". Bez odliczania, serii dni i ekranów gratulacyjnych pomiędzy kartami.
 
-Najwyżej na ekranie stoi kobaltowe pole z celem dnia i przyciskiem „Ćwicz" lub „Wznów". Cel pokazuje ściana 20 płytek: pierwsza odpowiedź układa pierwszą, ostatnia czeka na cały cel. Czytnik ekranu słyszy w tym miejscu jedno zdanie z liczbami. Najtrudniejsza forma jest tylko nazwana, bez rozwiązania. Motyw, liczby Biblioteki, import, cofanie zmian i szczegóły wersji są w Ustawieniach, pod kołem zębatym; napis „Wersja próbna" jest tam widoczny bez rozwijania.
+Najwyżej na ekranie stoi kobaltowe pole z celem dnia i przyciskiem „Ćwicz" lub „Wznów". Cel pokazuje ściana 20 płytek: pierwsza odpowiedź układa pierwszą, ostatnia czeka na cały cel. Czytnik ekranu słyszy w tym miejscu jedno zdanie z liczbami. Najtrudniejsza forma jest tylko nazwana, bez rozwiązania. Motyw, liczby Biblioteki, import, cofanie zmian i szczegóły wersji są w Ustawieniach, pod kołem zębatym; napis „Wersja próbna" jest tam widoczny bez rozwijania. Runda liczy najwyżej 10 kart. Historia kart nie należy do tej wersji i wymaga osobnej decyzji.
 
 ### Język wizualny
 

@@ -169,6 +169,21 @@ class PackImportTest {
     }
 
     @Test
+    fun packOfExamplesNeedsItsFormsAndNothingElse() = runBlocking {
+        val refused = imports.check(EXAMPLES_PACK) as PackResult.Rejected
+        assertEquals(setOf(IssueCode.MISSING_REFERENCE), refused.issues.map { it.code }.toSet())
+        db.loadStarterDeck()
+        val before = dumpWithoutDrafts()
+        val draft = imports.save(check(EXAMPLES_PACK))
+        db.reopen()
+        val comparison = TestDatabase.accepted(checkNotNull(imports.open(draft.id)).pack).comparison
+        assertEquals(RecordCounts(added = 3), comparison.counts(RecordType.EXAMPLE))
+        assertEquals(0, comparison.conflicts.size)
+        for (type in RecordType.entries - RecordType.EXAMPLE) assertEquals(type.name, 0, comparison.records(type).size)
+        assertEquals(before, dumpWithoutDrafts())
+    }
+
+    @Test
     fun wrongPackLeavesNoTrace() = runBlocking {
         db.loadStarterDeck()
         val before = db.dump()

@@ -8,6 +8,7 @@ import io.github.maershal.spanigation.data.library.RoomChangeHistory
 import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.domain.content.BuildBlock
+import io.github.maershal.spanigation.domain.content.ExampleRegister
 import io.github.maershal.spanigation.domain.content.Exercise
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.IssueCode
@@ -87,15 +88,39 @@ class LibraryRepositoryTest {
                 ${sentence("s.3", "¿Dónde ___ ella?", "vivir.pret.3sg")},
                 ${sentence("s.4", "Anoche ___ tarde.", "salir.pret.2sg")}]}""",
         )
-        suspend fun texts() = db.repository.examples("salir").map { it.sentence.text }
+        suspend fun texts() = db.repository.examples("salir").map { it.es }
         val all = listOf("Salí de casa y cerré la puerta.", "Anoche saliste tarde.", "Ayer ellos salieron tarde.")
         assertEquals("In the order of persons", all, texts())
         val first = db.repository.examples("salir").first()
-        assertEquals(listOf("s.2", "salir.pret.1sg", "pl s.2", "why s.2"), first.run { listOf(exerciseId, slot.formId, pl, whyPl) })
+        assertEquals(listOf("s.2", "salir.pret.1sg", "pl s.2", "why s.2"), first.run { listOf(id, slot.formId, pl, whyPl) })
         db.execute("UPDATE exercises SET active = 0 WHERE id = 's.4'")
         db.execute("UPDATE forms SET active = 0 WHERE id = 'salir.pret.3pl'")
         assertEquals("Withdrawn sentences and forms are left out", all.take(1), texts())
-        assertEquals(emptyList<String>(), db.repository.examples("comer").map { it.exerciseId })
+        assertEquals(emptyList<String>(), db.repository.examples("comer").map { it.id })
+    }
+
+    @Test
+    fun examplesStandNextToSentencesOfQuizzesButNeverTwice() = runBlocking {
+        db.loadStarterDeck()
+        db.import(EXAMPLES_PACK)
+        db.import(
+            """{"schemaVersion": 1, "packId": "s-01", "titlePl": "Zdania", "locale": "es-ES", "source": "test",
+                "verbs": [], "forms": [], "exercises": [
+                {"id": "a.1", "level": "A2", "topic": "t", "formIds": ["conseguir.pret.1sg"],
+                 "es": "___ dos entradas.", "pl": "Test", "whyPl": "Test"},
+                {"id": "a.2", "level": "A2", "topic": "t", "formIds": ["conseguir.pret.1sg"],
+                 "es": "Ayer ___ trabajo.", "pl": "Test", "whyPl": "Test"}]}""",
+        )
+        assertEquals(listOf("ex-01.1", "ex-01.2", "a.2"), db.repository.examples("conseguir").map { it.id })
+        val salir = db.repository.examples("salir").single()
+        assertEquals(ExampleRegister.COLLOQUIAL to "Skończona czynność.", salir.register to salir.whyPl)
+        assertEquals("salí", salir.es.substring(checkNotNull(salir.marked)))
+        assertEquals("Quizzes keep their sentences", 2, db.repository.examplesForForm("conseguir.pret.1sg").size)
+
+        db.execute("UPDATE verb_examples SET active = 0 WHERE id = 'ex-01.2'")
+        assertEquals(listOf("ex-01.1"), db.repository.examplesForForm("conseguir.pret.1sg").map { it.id })
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'salir.pret.1sg'")
+        assertEquals(emptyList<Any>(), db.repository.examples("salir") + db.repository.examplesForForm("salir.pret.1sg"))
     }
 
     @Test
@@ -807,13 +832,19 @@ class LibraryRepositoryTest {
         val large = pack(
             verbs = ids.joinToString { """{"id": "$it", "lemma": "$it", "pl": "test"}""" },
             forms = ids.joinToString { """{"id": "$it.pret.1sg", "verbId": "$it", "category": "ind.pret", "person": "1sg", "answers": ["$it"]}""" },
+            examples = ids.joinToString {
+                """{"id": "e.$it", "verbId": "$it", "formId": "$it.pret.1sg", "answer": "$it", "es": "$it", "pl": "test",
+                    "targetStart": 0, "targetEnd": ${it.length}}"""
+            },
         )
         db.import(large)
         val result = compared(large)
         assertEquals(RecordCounts(identical = 1000), result.counts(RecordType.VERB))
         assertEquals(RecordCounts(identical = 1000), result.counts(RecordType.FORM))
-        val changed = compared(large.replace("\"]}", " x\"]}"))
+        assertEquals(RecordCounts(identical = 1000), result.counts(RecordType.EXAMPLE))
+        val changed = compared(large.substringBefore(""", "examples"""").replace("\"]}", " x\"]}") + "}")
         assertEquals(RecordCounts(conflicting = 1000), changed.counts(RecordType.FORM))
+        assertTrue(changed.forms.all { it.affected.examples.size == 1 })
     }
 
     private companion object {
@@ -821,8 +852,8 @@ class LibraryRepositoryTest {
         val SIMILAR_TO_TENGO = listOf("valgo", "supongo", "mantengo", "me pongo", "salgo")
     }
 
-    private fun pack(forms: String = "", verbs: String = "", exercises: String = "", notApplicable: String = "") = """
+    private fun pack(forms: String = "", verbs: String = "", exercises: String = "", notApplicable: String = "", examples: String = "") = """
         {"schemaVersion": 1, "packId": "test-01", "titlePl": "Test", "locale": "es-ES", "source": "test",
-         "verbs": [$verbs], "forms": [$forms], "exercises": [$exercises], "notApplicable": [$notApplicable]}
+         "verbs": [$verbs], "forms": [$forms], "exercises": [$exercises], "notApplicable": [$notApplicable], "examples": [$examples]}
     """.trimIndent()
 }

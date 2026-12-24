@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.data.content
 
 import io.github.maershal.spanigation.domain.content.ContentIds
+import io.github.maershal.spanigation.domain.content.ExampleRegister
 import io.github.maershal.spanigation.domain.content.Exercise
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.IssueCode
@@ -47,6 +48,7 @@ internal class PackStructureCheck(private val root: JsonElement, private val iss
         "notes" to ::note,
         "builds" to ::build,
         "notApplicable" to ::exception,
+        "examples" to ::verbExample,
     )
 
     fun run() {
@@ -104,9 +106,7 @@ internal class PackStructureCheck(private val root: JsonElement, private val iss
 
     private fun exercise(value: JsonElement, path: JsonPath) {
         val exercise = record(value, path, setOf("id", "level", "topic", "formIds", "es", "pl", "whyPl")) ?: return
-        exercise.on("id", path) { it, at ->
-            id(it, at, ContentIds.MAX_LONG_ID, "$ID_CHARACTERS, części oddzielone kropką", ContentIds::isExerciseId)
-        }
+        exercise.on("id", path) { it, at -> dottedId(it, at) }
         exercise.on("level", path) { it, at -> oneOf(it, at, Level.entries.map(Level::name)) }
         exercise.on("topic", path) { it, at -> text(it, at) }
         exercise.on("formIds", path) { it, at ->
@@ -129,11 +129,7 @@ internal class PackStructureCheck(private val root: JsonElement, private val iss
 
     private fun example(value: JsonElement, path: JsonPath) {
         val example = record(value, path, setOf("es", "pl", "whyPl")) ?: return
-        example.on("es", path) { it, at ->
-            if (text(it, at)?.contains('_') == true) {
-                report(INVALID_GAP, at, "Przykład w notce musi być pełnym zdaniem, bez luki i znaku _.")
-            }
-        }
+        example.on("es", path) { it, at -> wholeSentence(it, at) }
         example.on("pl", path) { it, at -> text(it, at) }
         example.on("whyPl", path) { it, at -> text(it, at) }
     }
@@ -171,6 +167,29 @@ internal class PackStructureCheck(private val root: JsonElement, private val iss
         val exception = record(value, path, setOf("verbId", "category", "person", "reasonPl")) ?: return
         slot(exception, path)
         exception.on("reasonPl", path) { it, at -> text(it, at) }
+    }
+
+    private fun verbExample(value: JsonElement, path: JsonPath) {
+        val required = setOf("id", "verbId", "formId", "answer", "es", "pl", "targetStart", "targetEnd")
+        val example = record(value, path, required, setOf("register", "whyPl")) ?: return
+        example.on("id", path) { it, at -> dottedId(it, at) }
+        example.on("verbId", path) { it, at -> shortId(it, at) }
+        example.on("formId", path) { it, at -> formId(it, at) }
+        example.on("answer", path) { it, at -> answer(it, at) }
+        example.on("es", path) { it, at -> wholeSentence(it, at) }
+        example.on("pl", path) { it, at -> text(it, at) }
+        example.on("targetStart", path) { it, at -> place(it, at, least = 0) }
+        example.on("targetEnd", path) { it, at -> place(it, at, least = 1) }
+        example.on("register", path) { it, at -> oneOf(it, at, ExampleRegister.entries.map(ExampleRegister::code)) }
+        example.on("whyPl", path) { it, at -> text(it, at) }
+    }
+
+    /** A place in a sentence. Whether the form really stands there is checked together with the form. */
+    private fun place(value: JsonElement, path: JsonPath, least: Int) {
+        val place = integer(value, path) ?: return
+        if (place < BigDecimal(least) || place > BigDecimal(MAX_TEXT)) {
+            report(INVALID_VALUE, path, "Miejsce w zdaniu musi być liczbą od $least do $MAX_TEXT.")
+        }
     }
 
     private fun slot(record: JsonObject, path: JsonPath) {
@@ -213,6 +232,9 @@ internal class PackStructureCheck(private val root: JsonElement, private val iss
     private fun shortId(value: JsonElement, path: JsonPath) =
         id(value, path, ContentIds.MAX_SHORT_ID, ID_CHARACTERS, ContentIds::isShortId)
 
+    private fun dottedId(value: JsonElement, path: JsonPath) =
+        id(value, path, ContentIds.MAX_LONG_ID, "$ID_CHARACTERS, części oddzielone kropką", ContentIds::isExerciseId)
+
     private fun formId(value: JsonElement, path: JsonPath) =
         id(value, path, ContentIds.MAX_LONG_ID, "hasło.kategoria.osoba, np. tener.pres.2pl") {
             FormSlot.parse(it) != null
@@ -237,6 +259,12 @@ internal class PackStructureCheck(private val root: JsonElement, private val iss
         }
         if (!isClean) {
             report(INVALID_ANSWER, path, "Dozwolone są tylko pojedyncze spacje między słowami, bez znaków _.")
+        }
+    }
+
+    private fun wholeSentence(value: JsonElement, path: JsonPath) {
+        if (text(value, path)?.contains('_') == true) {
+            report(INVALID_GAP, path, "Przykład musi być pełnym zdaniem, bez luki i znaku _.")
         }
     }
 

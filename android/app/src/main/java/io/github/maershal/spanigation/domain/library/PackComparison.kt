@@ -8,6 +8,7 @@ import io.github.maershal.spanigation.domain.content.KnownContent
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 
 /** A withdrawn record is hidden from learning, but its ID and history are still taken. */
@@ -59,6 +60,7 @@ data class LibraryExcerpt(
     val builds: Map<BuildKey, StoredRecord<FormBuild>> = emptyMap(),
     /** By the form ID of the excluded slot. */
     val notApplicable: Map<String, StoredRecord<NotApplicable>> = emptyMap(),
+    val examples: Map<String, StoredRecord<VerbExample>> = emptyMap(),
 )
 
 /**
@@ -80,6 +82,7 @@ data class PackComparison(
     val notes: List<ComparedRecord<CategoryNote>>,
     val builds: List<ComparedRecord<FormBuild>>,
     val notApplicable: List<ComparedRecord<NotApplicable>>,
+    val examples: List<ComparedRecord<VerbExample>>,
 ) {
     /** Everything that needs a decision of its own. */
     val conflicts: List<ConflictId>
@@ -94,6 +97,7 @@ data class PackComparison(
         RecordType.NOTE -> notes
         RecordType.BUILD -> builds
         RecordType.NOT_APPLICABLE -> notApplicable
+        RecordType.EXAMPLE -> examples
     }
 
     /** Every record of the pack is counted exactly once. */
@@ -110,7 +114,7 @@ data class PackComparison(
 }
 
 /** The change log stores these names, so never rename one without a migration. */
-enum class RecordType { VERB, FORM, EXERCISE, NOTE, BUILD, NOT_APPLICABLE }
+enum class RecordType { VERB, FORM, EXERCISE, NOTE, BUILD, NOT_APPLICABLE, EXAMPLE }
 
 /** A record with any conflict is a [CONFLICT], even if it is new. */
 enum class RecordStatus { NEW, CHANGED, IDENTICAL, CONFLICT }
@@ -143,6 +147,8 @@ data class Affected(
     val exercises: List<AffectedExercise> = emptyList(),
     /** Explanations that would no longer fit the infinitive or any answer of their form. */
     val builds: List<FormBuild> = emptyList(),
+    /** Example sentences whose answer their form would no longer have. */
+    val examples: List<VerbExample> = emptyList(),
 )
 
 /** [before] is empty for a sentence that is not in the library; [after] is empty when no answer would be left. */

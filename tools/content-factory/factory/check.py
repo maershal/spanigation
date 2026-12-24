@@ -39,6 +39,29 @@ def _words(sentence: str) -> str:
     return f" {' '.join(re.findall(r'\w+', nfc(sentence).lower()))} "
 
 
+def _key(text: str) -> str:
+    """The app compares answers the same way: accents matter, case and spaces do not."""
+    return " ".join(nfc(text).lower().split())
+
+
+def _example(example: dict, verbs: dict, forms: dict) -> list[str]:
+    form = forms.get(example["formId"])
+    if form is None:
+        return [f"nieznana forma {example['formId']}"]
+    found = []
+    if example["verbId"] != form["verbId"]:
+        found.append(f"{example['formId']} nie jest formą hasła {example['verbId']}")
+    elif example["verbId"] not in verbs:
+        found.append(f"nieznane hasło {example['verbId']}")
+    if nfc(example["answer"]) not in map(nfc, form["answers"]):
+        found.append(f"{example['answer']} nie należy do odpowiedzi {example['formId']}")
+    # Places are counted in code points, exactly as Python indexes text.
+    sentence, start, end = nfc(example["es"]), example["targetStart"], example["targetEnd"]
+    if not start < end <= len(sentence) or _key(sentence[start:end]) != _key(example["answer"]):
+        found.append(f"znaki od {start} do {end} to nie {example['answer']}")
+    return found
+
+
 def _links(pack: dict, library: tuple[dict, ...]) -> list[str]:
     found = []
     everything = (*library, pack)
@@ -52,6 +75,7 @@ def _links(pack: dict, library: tuple[dict, ...]) -> list[str]:
     once("formy", [f["id"] for f in pack["forms"]])
     once("zdania", [e["id"] for e in pack["exercises"]])
     once("treść zdań", [e["es"] for e in pack["exercises"]])
+    once("przykłady", [e["id"] for e in pack.get("examples", [])])
     once("notki", [n["category"] for n in pack.get("notes", [])])
     once("objaśnienia", [(b["formId"], nfc(b["answer"])) for b in pack.get("builds", [])])
     for form in pack["forms"]:
@@ -86,6 +110,8 @@ def _links(pack: dict, library: tuple[dict, ...]) -> list[str]:
             for answer in {nfc(a) for t in targets for a in t["answers"]}:
                 if f" {' '.join(answer.lower().split())} " in words:
                     found.append(f"{exercise['id']}: odpowiedź {answer} widać poza luką")
+    for example in pack.get("examples", []):
+        found.extend(f"{example['id']}: {problem}" for problem in _example(example, verbs, forms))
     earlier = {_words(e["es"]): e["id"] for p in library for e in p["exercises"]}
     for exercise in pack["exercises"]:
         copy = earlier.get(_words(exercise["es"]))

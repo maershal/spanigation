@@ -5,6 +5,7 @@ import io.github.maershal.spanigation.domain.content.FormBuild
 import io.github.maershal.spanigation.domain.content.NotApplicable
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 
 /** One record as the log keeps it. A null [before] means that the change added it. */
@@ -102,6 +103,7 @@ object UndoPlanner {
         notes = changes.of(),
         builds = changes.of(),
         notApplicable = changes.of(),
+        examples = changes.of(),
     )
 
     /** Both versions of a record always have the same type. */
@@ -118,6 +120,7 @@ object UndoPlanner {
         val exercises: Map<String, Exercise>,
         val builds: Map<BuildKey, FormBuild>,
         val exceptions: Map<String, NotApplicable>,
+        val examples: Map<String, VerbExample>,
     ) {
         val exercisesByForm by lazy {
             exercises.values.flatMap { exercise -> exercise.formIds.map { it to exercise } }
@@ -130,6 +133,7 @@ object UndoPlanner {
             exercises = exercises.changed(changes) { it.id },
             builds = builds.changed(changes) { BuildKey(it.formId, it.answer) },
             exceptions = exceptions.changed(changes) { it.slot.formId },
+            examples = examples.changed(changes) { it.id },
         )
 
         private inline fun <K, reified V> Map<K, V>.changed(changes: List<RecordChange<Any>>, key: (V) -> K): Map<K, V> {
@@ -163,12 +167,17 @@ object UndoPlanner {
                     add(Contradiction(RecordType.BUILD, key.text, form.slot.verbId))
                 }
             }
+            for (example in examples.values) {
+                if (example.answer !in forms[example.formId]?.answers.orEmpty()) {
+                    add(Contradiction(RecordType.EXAMPLE, example.id, example.formId))
+                }
+            }
         }
 
         companion object {
             fun of(library: LibraryExcerpt) = State(
                 library.verbs.active(), library.forms.active(), library.exercises.active(), library.builds.active(),
-                library.notApplicable.active(),
+                library.notApplicable.active(), library.examples.active(),
             )
         }
     }
@@ -180,5 +189,6 @@ object UndoPlanner {
         RecordType.NOTE -> VerbCategory.fromCode(key)?.let { notes[it] }
         RecordType.BUILD -> builds[BuildKey.parse(key)]
         RecordType.NOT_APPLICABLE -> notApplicable[key]
+        RecordType.EXAMPLE -> examples[key]
     }
 }

@@ -56,7 +56,20 @@ object Packs {
     fun bundled(packId: String) = text("content/$packId.json")
 
     /** Small valid pack that uses every list and every optional field. */
-    val complete = """
+    val complete = small(
+        """, "examples": [
+            {"id": "full-01.ex1", "verbId": "volver", "formId": "volver.perf.2pl", "answer": "habéis vuelto",
+             "es": "¿Vosotros ya habéis vuelto a casa?", "pl": "Czy wróciliście już do domu?",
+             "targetStart": 13, "targetEnd": 26, "register": "neutral", "whyPl": "Wynik trwa."},
+            {"id": "full-01.ex2", "verbId": "volver", "formId": "volver.pret.2pl", "answer": "volvisteis",
+             "es": "Volvisteis tarde.", "pl": "Wróciliście późno.", "targetStart": 0, "targetEnd": 10}
+        ]""",
+    )
+
+    /** The same pack without example sentences, for tests that change the answers of its forms. */
+    val withoutExamples = small("")
+
+    private fun small(examples: String) = """
         {
           "schemaVersion": 1, "packId": "full-01", "titlePl": "Pełna", "locale": "es-ES", "source": "test",
           "verbs": [{"id": "volver", "lemma": "volver", "pl": "wracać", "rank": 7, "regularity": "irregular", "pronominal": false}],
@@ -77,7 +90,7 @@ object Packs {
             "formId": "volver.perf.2pl", "answer": "habéis vuelto", "rulePl": "Haber i imiesłów.",
             "blocks": [{"op": "add", "text": "habéis "}, {"op": "replace", "from": "volver", "to": "vuelto"}]
           }],
-          "notApplicable": [{"verbId": "volver", "category": "imp.aff", "person": "1pl", "reasonPl": "Przykład"}]
+          "notApplicable": [{"verbId": "volver", "category": "imp.aff", "person": "1pl", "reasonPl": "Przykład"}]$examples
         }
     """.trimIndent()
 

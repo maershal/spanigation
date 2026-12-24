@@ -11,6 +11,7 @@ import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.content.PackValidator
 import io.github.maershal.spanigation.domain.content.ParsedPack
 import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 
 /** One record to write. [stored] is null when it is new; an inactive one is withdrawn, never deleted. */
@@ -31,8 +32,9 @@ data class ImportPlan(
     val notes: List<RecordChange<CategoryNote>>,
     val builds: List<RecordChange<FormBuild>>,
     val notApplicable: List<RecordChange<NotApplicable>>,
+    val examples: List<RecordChange<VerbExample>>,
 ) {
-    private val all get() = verbs + forms + exercises + notes + builds + notApplicable
+    private val all get() = verbs + forms + exercises + notes + builds + notApplicable + examples
 
     val added: Int get() = all.count { it.stored == null }
 
@@ -83,6 +85,8 @@ object PackResolver {
             library.notApplicable[it.slot.formId]
         }
 
+        val examples = accepted(RecordType.EXAMPLE, comparison.examples, { it }) { library.examples[it.id] }
+
         // A slot has either a form or an exception. The user has decided about each of these pairs.
         val withdrawnForms = exceptions.mapNotNull { withdrawal(it.key, library.forms[it.key]) }
         val withdrawnExceptions = forms.mapNotNull { withdrawal(it.key, library.notApplicable[it.key]) }
@@ -104,6 +108,12 @@ object PackResolver {
                 )
         }
 
+        // The same goes for example sentences, except that the infinitive does not matter to them.
+        val outdatedExamples = (library.examples - examples.map { it.key }.toSet()).filter { (_, stored) ->
+            val example = stored.value
+            example.formId in touchedForms && example.answer !in formsAfter[example.formId]?.answers.orEmpty()
+        }
+
         val result = ContentPack(
             id = comparison.packId,
             titlePl = comparison.titlePl,
@@ -114,6 +124,8 @@ object PackResolver {
             notes = notes.map { it.value },
             builds = (oldBuilds - outdatedBuilds.keys).values.map { it.value } + builds.map { it.value },
             notApplicable = exceptions.map { it.value },
+            // The other ones have just been compared with the forms that change.
+            examples = examples.map { it.value },
         )
         return when (val checked = PackValidator.validate(ParsedPack(result), KnownContent(verbsAfter, formsAfter))) {
             // Paths would point into this temporary pack, which nobody can see.
@@ -127,6 +139,7 @@ object PackResolver {
                     notes = notes,
                     builds = builds + outdatedBuilds.mapNotNull { withdrawal(it.key.text, it.value) },
                     notApplicable = exceptions + withdrawnExceptions,
+                    examples = examples + outdatedExamples.mapNotNull { withdrawal(it.key, it.value) },
                 ),
             )
         }

@@ -154,7 +154,7 @@ internal fun <T> Choices(all: List<T>, selected: T, onSelect: (T) -> Unit, label
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        for (choice in all) ChoiceButton(label(choice), choice == selected, onSelect = { onSelect(choice) })
+        for (choice in all) ChoiceButton(AnnotatedString(label(choice)), choice == selected, onSelect = { onSelect(choice) })
     }
 }
 
