@@ -30,7 +30,7 @@ Status: projekt do wdrożenia, nie gotowa aplikacja. Dokument zastępuje wcześn
 
 ### Przyjęte decyzje projektowe, możliwe do zmiany
 
-Natywny projekt w **prywatnym repozytorium poza Google3**. Kotlin, Jetpack Compose z Material 3, lokalna baza Room, brak serwera, logowania, reklam i telemetrii. Pierwsza wersja nie prosi o internet, mikrofon ani pełny dostęp do plików. Minimalny Android 8.0 (API 26) to propozycja do potwierdzenia na urządzeniu przed napisaniem kodu. Wybrany czas i poziom zapamiętujemy. Seria domyślnie liczy 10 pytań, a tempo i progi powtórek są parametrami do dostrojenia, nie gwarancją skuteczności nauki.
+Natywny projekt w **prywatnym repozytorium poza Google3**. Kotlin, Jetpack Compose z Material 3, lokalna baza Room, brak serwera, logowania, reklam i telemetrii. Aplikacja nie prosi o internet ani o pełny dostęp do plików. O mikrofon prosi dopiero przy pierwszej odpowiedzi w sposobie „Mówię”. Minimalny Android 8.0 (API 26) to propozycja do potwierdzenia na urządzeniu przed napisaniem kodu. Wybrany czas i poziom zapamiętujemy. Seria domyślnie liczy 10 pytań, a tempo i progi powtórek są parametrami do dostrojenia, nie gwarancją skuteczności nauki.
 
 | Kamień milowy | Do czego nadaje się wynik | Warunek przejścia |
 |---|---|---|
@@ -40,7 +40,7 @@ Natywny projekt w **prywatnym repozytorium poza Google3**. Kotlin, Jetpack Compo
 | **M3 · 14** | Rozbudowa partiami do 500, 1 000 i 2 000 haseł oraz 20 kategorii. | Dla każdej partii źródła, metryki pokrycia, raport rozbieżności i test cofnięcia. |
 | **M4 · 15, opcjonalnie** | Połączenie z wybranym agentem. | Zgoda, możliwość odłączenia, tylko szkice, wciąż działający import ręczny. |
 
-**Poza pierwszą wersją:** ocena mowy, swobodne tłumaczenie całych wypowiedzi przez model, społeczność, płatności, synchronizacja wielu urządzeń, automatyczna publikacja odpowiedzi AI i sklep Play. Nie tworzyć nieaktywnych przycisków do tych funkcji.
+**Poza pierwszą wersją:** ocena jakości wymowy, swobodne tłumaczenie całych wypowiedzi przez model, społeczność, płatności, synchronizacja wielu urządzeń, automatyczna publikacja odpowiedzi AI i sklep Play. Nie tworzyć nieaktywnych przycisków do tych funkcji.
 
 ## B · Projekt nauki
 
@@ -142,6 +142,8 @@ hacer · él/ella/usted · Pretérito imperfecto     [>]
 „Wstecz" z karty wstrzymuje rundę bez oceny. Na ekranie Dzisiaj główny przycisk brzmi wtedy „Wznów · karta 4/10". Analogicznie „Wznów quiz" czeka w Quizach. Gdy nie ma błędów, zamiast nieaktywnego przycisku pojawia się „Brak błędów do powtórki". Jeśli na dziś wyczerpano materiał, pokaż najbliższy termin i „Zmień zestaw". Bez odliczania, serii dni i ekranów gratulacyjnych pomiędzy kartami.
 
 Najwyżej na ekranie stoi kobaltowe pole z celem dnia i przyciskiem „Ćwicz" lub „Wznów". Cel pokazuje ściana 20 płytek: pierwsza odpowiedź układa pierwszą, ostatnia czeka na cały cel. Czytnik ekranu słyszy w tym miejscu jedno zdanie z liczbami. Najtrudniejsza forma jest tylko nazwana, bez rozwiązania. Motyw, liczby Biblioteki, import, cofanie zmian i szczegóły wersji są w Ustawieniach, pod kołem zębatym; napis „Wersja próbna" jest tam widoczny bez rozwijania. Runda liczy najwyżej 10 kart. Historia kart nie należy do tej wersji i wymaga osobnej decyzji.
+
+**Przypomnienie o nauce** jest domyślnie wyłączone; włącza się je w Ustawieniach. Raz dziennie, o wybranej porze, pokazuje jedno powiadomienie z liczbą dzisiejszych odpowiedzi. Nie przychodzi, gdy cel dnia jest osiągnięty, i nie straszy utratą serii. O zgodę na powiadomienia aplikacja prosi dopiero przy włączeniu, a bez niej nauka działa bez zmian. Po restarcie telefonu przypomnienie ustawia się samo.
 
 ### Język wizualny
 
@@ -255,7 +257,18 @@ Każda zachowana część ma neutralne tło. Zamianę pokazują strzałka i burs
 - **W książce** czyta bezokolicznik, formę z rozwiniętego wiersza albo zdanie z przykładu. Każdy przycisk ma dla czytnika ekranu własną nazwę z czytanym tekstem, a przy formie także z osobą, np. „Posłuchaj: *salió*, él / ella / usted". Sama forma nie wystarcza, bo bywa wspólna dla kilku osób. Forma i tak jest tam widoczna, więc reguła pomocy się nie zmienia. W książce i tabelach czasów przycisk to sama ikona głośnika.
 - Użyj wyłącznie zainstalowanego głosu `es-ES`, który nie wymaga sieci. Nie zastępuj go innym wariantem hiszpańskiego. Gdy go brak, nie pokazuj przycisków; Ustawienia wyjaśniają, że głos można doinstalować w systemie.
 - Przejście do innej karty, wyjście z ekranu i ponowne stuknięcie zatrzymują odtwarzanie. Błąd syntezatora nie blokuje nauki.
-- Aplikacja nadal nie ma uprawnienia `INTERNET`. Manifest deklaruje jedynie zapytanie o systemową usługę syntezy mowy.
+- Aplikacja nadal nie ma uprawnienia `INTERNET`. Do wymowy manifest deklaruje jedynie zapytanie o systemową usługę syntezy mowy.
+
+### Odpowiadanie głosem
+
+W sposobie „Mówię” użytkownik wypowiada formę, a telefon rozpoznaje słowa. Jakości wymowy aplikacja nie ocenia.
+
+- Mikrofon włącza się tylko po stuknięciu przycisku i wyłącza po jednej odpowiedzi, a także po wyjściu z ekranu lub zmianie karty.
+- Mowę rozpoznaje wyłącznie systemowa usługa działająca na urządzeniu, z zainstalowanym językiem `es-ES`. Aplikacja nigdy nie przełącza się na rozpoznawanie przez internet i nadal nie ma uprawnienia `INTERNET`. Bez takiej usługi sposobu „Mówię” nie ma na liście. Gdy brakuje tylko języka, opcje ćwiczeń pozwalają zlecić systemowi jego pobranie.
+- Aplikacja nie zapisuje nagrania ani rozpoznanego tekstu, także w dzienniku.
+- Rozpoznana poprawna forma jest trafieniem. Każdy inny wynik niczego nie ocenia, bo mógł zawinić telefon: widać usłyszany tekst i można powiedzieć formę jeszcze raz albo odkryć odpowiedź i ocenić się samemu.
+- Zaimek osobowy przed formą jest pomijany, a zapisy, które brzmią tak samo, są równe, np. *tuvo* i *tubo*. *Hablo* zamiast *habló* nie jest trafieniem.
+- Podsumowanie i „Postępy” liczą te odpowiedzi osobno.
 
 ### Zestawy i quizy
 

@@ -43,6 +43,7 @@ val APPROVED_LIBRARY = listOf(
     // Approved in the project thread on 2026-12-24, with five forms of the subjunctive and of prohibitions.
     PackRelease("grammar-quiz-01", "1384c20838f7fe137775b540fc5fa96684824177cf4b5fe75deb78d6fbe0aeb9"),
     PackRelease("objasnienia-form-nieregularnych", "17db9abaa4ebb07a99c02e16999134014ba15feb6258de0a751f7ba26ed1816d"),
+    PackRelease("rozkazy-nie-dotyczy", "36a35b2e726b3ac02126871ef9369997bd4428840e4c44aedd74f9dd9a8e2560"),
     // Four more tenses for 400 verbs, chosen by the owner on 2026-12-24 as the first of three waves.
     PackRelease("czasowniki-1-400-pluscuamperfecto", "f56351189b4e0e0888dcc0b1d3acd7c783b568642ee892cea40da587236c7099"),
     PackRelease("czasowniki-1-400-condicional", "a7029a688e2022f4b71438fd052d3084f904ff80319cfff8fa18d0b6169aea14"),

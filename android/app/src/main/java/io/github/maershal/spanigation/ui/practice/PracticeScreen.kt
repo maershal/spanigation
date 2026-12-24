@@ -1,5 +1,8 @@
 package io.github.maershal.spanigation.ui.practice
 
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS
 import android.text.InputType
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.compose.BackHandler
@@ -114,6 +117,8 @@ import io.github.maershal.spanigation.domain.library.FormChange
 import io.github.maershal.spanigation.domain.library.FormHint
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.domain.speech.SpeechInput
+import io.github.maershal.spanigation.domain.speech.SpeechSupport
 import io.github.maershal.spanigation.ui.FoldArrow
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
@@ -152,6 +157,7 @@ private val EXAMPLE_HEIGHT = 164.dp
 
 /** On a narrower screen the methods take a second row, of this height with its gap. */
 private val ONE_ROW_WIDTH = 400.dp
+private val FIVE_METHODS_WIDTH = 500.dp
 private val METHOD_ROW = 52.dp
 
 private val KEYBOARD_SETTLED = 100.milliseconds
@@ -170,6 +176,8 @@ fun PracticeScreen(
     modifier: Modifier = Modifier,
     guides: GuideLinks = GuideLinks(),
     @StringRes backLabel: Int = R.string.practice_back,
+    /** Runs its argument once the user has allowed the microphone, or else reports the refusal. */
+    withMicrophone: (onRefused: () -> Unit, onAllowed: () -> Unit) -> Unit = { _, onAllowed -> onAllowed() },
 ) {
     val step = state.step
     // Consumed by the card that appears once the book is closed.
@@ -184,7 +192,7 @@ fun PracticeScreen(
     key((step as? PracticeStep.Card)?.key, (step as? PracticeStep.Book)?.key) {
         val explanation = ((step as? PracticeStep.Card)?.stage as? CardStage.Revealed)?.explanation
         BoxWithConstraints(modifier) {
-            val detailsHeight = detailsHeight(maxWidth, maxHeight)
+            val detailsHeight = detailsHeight(maxWidth, maxHeight, hasFiveMethods = state.speech.support == SpeechSupport.READY)
             // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
             ScreenColumn(
                 modifier = Modifier.shortcuts(shortcuts, state, actions),
@@ -201,7 +209,9 @@ fun PracticeScreen(
                 }
                 when (step) {
                     PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
-                    is PracticeStep.Card -> Question(step, state, actions, returning, shortcuts, detailsHeight, onOptions = { showsOptions = true })
+                    is PracticeStep.Card -> Question(
+                        step, state, actions, returning, shortcuts, detailsHeight, withMicrophone, onOptions = { showsOptions = true },
+                    )
                     is PracticeStep.Book -> BookContent(step, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
                     is PracticeStep.Finished -> {
                         SummaryCard(step, actions)
@@ -216,14 +226,27 @@ fun PracticeScreen(
 
 /** The room that the card keeps for what stands below the solution, or none on a screen too small for it. */
 @Composable
-private fun detailsHeight(width: Dp, height: Dp): Dp {
+private fun detailsHeight(width: Dp, height: Dp, hasFiveMethods: Boolean): Dp {
     val bars = WindowInsets.systemBars.asPaddingValues()
-    val free = height - bars.calculateTopPadding() - bars.calculateBottomPadding() - if (width < ONE_ROW_WIDTH) METHOD_ROW else 0.dp
+    val oneRowWidth = if (hasFiveMethods) FIVE_METHODS_WIDTH else ONE_ROW_WIDTH
+    val free = height - bars.calculateTopPadding() - bars.calculateBottomPadding() - if (width < oneRowWidth) METHOD_ROW else 0.dp
     return when {
         LocalDensity.current.fontScale > STACKING_SCALE -> 0.dp
         free >= EXAMPLE_SCREEN -> EXAMPLE_HEIGHT
         free >= EXPLANATION_SCREEN -> EXPLANATION_HEIGHT
         else -> 0.dp
+    }
+}
+
+/** Recognition of speech is checked on every return, and the microphone never stays on in the background. */
+@Composable
+fun SpeakingWhileResumed(speech: SpeechInput, onPause: () -> Unit) {
+    LifecycleResumeEffect(speech) {
+        speech.prepare()
+        onPauseOrDispose {
+            onPause()
+            speech.release()
+        }
     }
 }
 
@@ -236,8 +259,12 @@ fun ListeningWhileResumed(speaker: Speaker) {
     }
 }
 
+/** The whole card is a button that shows the solution. */
+private val CardStage.isCovered
+    get() = this == CardStage.InMind || this == CardStage.AudioOnly || this == CardStage.Speaking
+
 /** The keyboard is closed, so the card may take all the height left. Typing needs a compact one. */
-private val CardStage.isRoomy get() = this == CardStage.InMind || this == CardStage.AudioOnly || this is CardStage.Revealed
+private val CardStage.isRoomy get() = isCovered || this is CardStage.Revealed
 
 /** [returning] says that the book has just been closed; the focus then goes back to its button. */
 @Composable
@@ -248,6 +275,7 @@ private fun ColumnScope.Question(
     returning: MutableState<Boolean>,
     shortcuts: Shortcuts,
     detailsHeight: Dp,
+    withMicrophone: (onRefused: () -> Unit, onAllowed: () -> Unit) -> Unit,
     onOptions: () -> Unit,
 ) {
     val stage = card.stage
@@ -265,7 +293,8 @@ private fun ColumnScope.Question(
         }
         ProgressBar(card.marks, card.key.position)
         val hasAudio = state.canListen || stage == CardStage.AudioOnly
-        MethodSwitch(card.method, hasAudio, enabled = !stage.isAnswered, actions::setMethod)
+        val hasSpeech = state.speech.support == SpeechSupport.READY || stage == CardStage.Speaking
+        MethodSwitch(card.method, hasAudio, hasSpeech, enabled = !stage.isAnswered, actions::setMethod)
         card.fallback?.let { FallbackNotice(it, onOptions) }
     }
 
@@ -290,7 +319,7 @@ private fun ColumnScope.Question(
     val reveal = { actions.reveal(card.key) }
     CardWithBadge(
         badge = spanish(badgeLabel(card.title.slot.category)),
-        onClick = reveal.takeIf { stage == CardStage.InMind || stage == CardStage.AudioOnly },
+        onClick = reveal.takeIf { stage.isCovered },
         modifier = if (stage.isRoomy) Modifier.weight(1f) else Modifier,
         arrangement = if (stage.isRoomy) Arrangement.SpaceEvenly else Arrangement.spacedBy(8.dp),
     ) {
@@ -298,7 +327,7 @@ private fun ColumnScope.Question(
             Text(spanish(card.pronoun), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         }
         when (stage) {
-            CardStage.InMind, CardStage.AudioOnly -> {
+            CardStage.InMind, CardStage.AudioOnly, CardStage.Speaking -> {
                 AnswerLine { Gap() }
                 AnswerDetails(detailsHeight) { RevealPrompt() }
             }
@@ -340,7 +369,7 @@ private fun ColumnScope.Question(
             is CardStage.Checked -> {
                 Solution(stage.answers, Modifier.focusRequester(answerFocus))
                 OtherVariants(stage.answers)
-                CardPanel { FeedbackText(stage.feedback, isTyped = stage.choice == null) }
+                CardPanel { FeedbackText(stage.feedback, isTyped = stage.method == AnswerMethod.TYPED) }
                 stage.explanation?.let { AnswerExplanation(it) }
                 ExampleBlock(card, state.canListen, actions)
             }
@@ -351,6 +380,17 @@ private fun ColumnScope.Question(
         CardStage.InMind, CardStage.AudioOnly -> Box {
             SelfAssessment(Modifier.reserved(), enabled = false, onRate = {})
             Hint(stringResource(R.string.practice_reveal_hint), Modifier.fillMaxWidth())
+        }
+        CardStage.Speaking -> Box {
+            SelfAssessment(Modifier.reserved(), enabled = false, onRate = {})
+            Microphone(state.speech) {
+                // Only turning it on needs the permission.
+                if (state.speech.isListening) {
+                    actions.speak(card.key)
+                } else {
+                    withMicrophone({ actions.refuseMicrophone(card.key) }, { actions.speak(card.key) })
+                }
+            }
         }
         is CardStage.Choosing -> Options(stage.options, onChoose = { actions.choose(card.key, it) })
         is CardStage.Typing -> {
@@ -431,7 +471,7 @@ private fun ColumnScope.Question(
             shortcuts.hasClosedBook = false
         }
         // A screen reader has to read the new question first. Everyone else can start typing at once.
-        val readQuestion = stage == CardStage.InMind || stage == CardStage.AudioOnly || stage is CardStage.Choosing ||
+        val readQuestion = stage.isCovered || stage is CardStage.Choosing ||
             stage is CardStage.Typing && accessibility?.isTouchExplorationEnabled == true
         (if (readQuestion) questionFocus else answerFocus).requestFocus()
     }
@@ -470,15 +510,28 @@ private val AnswerMethod.label: Int
         AnswerMethod.TYPED -> R.string.practice_typed
         AnswerMethod.MULTIPLE_CHOICE -> R.string.practice_choose
         AnswerMethod.AUDIO_ONLY -> R.string.practice_audio
+        AnswerMethod.SPOKEN -> R.string.practice_spoken
     }
 
 /**
  * All methods in as few rows as they need, or a menu when the text is enlarged. Without a voice [hasAudio] leaves one
- * of them out, and then nothing may be selected.
+ * of them out, as [hasSpeech] does without recognition of speech, and then nothing may be selected.
  */
 @Composable
-private fun MethodSwitch(selected: AnswerMethod, hasAudio: Boolean, enabled: Boolean, onSelect: (AnswerMethod) -> Unit) {
-    val methods = AnswerMethod.entries.filter { it != AnswerMethod.AUDIO_ONLY || hasAudio }
+private fun MethodSwitch(
+    selected: AnswerMethod,
+    hasAudio: Boolean,
+    hasSpeech: Boolean,
+    enabled: Boolean,
+    onSelect: (AnswerMethod) -> Unit,
+) {
+    val methods = AnswerMethod.entries.filter {
+        when (it) {
+            AnswerMethod.AUDIO_ONLY -> hasAudio
+            AnswerMethod.SPOKEN -> hasSpeech
+            else -> true
+        }
+    }
     val look = Modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.5f)
     if (LocalDensity.current.fontScale > STACKING_SCALE) {
         MethodMenu(methods, selected, enabled, onSelect, look)
@@ -559,11 +612,13 @@ private fun FallbackNotice(fallback: Fallback, onOptions: () -> Unit) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         val text = when (fallback) {
             Fallback.NO_VOICE -> R.string.fallback_no_voice
+            Fallback.NO_SPEECH -> R.string.fallback_no_speech
             Fallback.NO_OPTIONS -> R.string.fallback_no_options
         }
         Hint(stringResource(text), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         // The options hold the whole instruction, which is too long to be read with every card.
         if (fallback == Fallback.NO_VOICE) QuietButton(R.string.fallback_install_voice, onOptions)
+        if (fallback == Fallback.NO_SPEECH) QuietButton(R.string.fallback_check_speech, onOptions)
     }
 }
 
@@ -915,6 +970,39 @@ internal fun SelfAssessment(modifier: Modifier = Modifier, enabled: Boolean = tr
         SideBySide { itemModifier ->
             RateButton(R.drawable.ic_repeat, stringResource(R.string.practice_again), palette.error, enabled, itemModifier) { onRate(false) }
             RateButton(R.drawable.ic_check, stringResource(R.string.practice_knew), palette.success, enabled, itemModifier) { onRate(true) }
+        }
+    }
+}
+
+/** Stands where the rating buttons will be. [onSpeak] turns the microphone on and ends the answer. */
+@Composable
+private fun Microphone(speech: SpeechState, onSpeak: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        val heard = speech.heard
+        val status = when {
+            speech.isListening -> AnnotatedString(stringResource(R.string.speech_listening))
+            speech.support == SpeechSupport.CHECKING -> AnnotatedString(stringResource(R.string.speech_checking))
+            speech.problem == SpeechProblem.NOT_HEARD && heard != null -> spanishInPolish(R.string.speech_not_heard, heard)
+            speech.problem == SpeechProblem.SILENCE -> AnnotatedString(stringResource(R.string.speech_silence))
+            speech.problem == SpeechProblem.NO_PERMISSION -> AnnotatedString(stringResource(R.string.speech_no_permission))
+            speech.problem != null -> AnnotatedString(stringResource(R.string.speech_failed))
+            else -> AnnotatedString(stringResource(R.string.speech_hint))
+        }
+        Hint(status, Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite })
+        if (speech.support == SpeechSupport.READY) {
+            val label = if (speech.isListening) R.string.speech_stop else R.string.speech_start
+            SideButton(stringResource(label), onSpeak, icon = R.drawable.ic_mic)
+        }
+        if (speech.problem == SpeechProblem.NO_PERMISSION) {
+            val context = LocalContext.current
+            QuietButton(R.string.speech_open_settings, {
+                val details = Intent(ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                context.startActivity(details)
+            })
         }
     }
 }

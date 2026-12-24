@@ -14,6 +14,7 @@ import io.github.maershal.spanigation.data.learning.FilterSnapshot
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.VerbOrder
+import io.github.maershal.spanigation.domain.reminder.Reminder
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
@@ -22,6 +23,7 @@ import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import io.github.maershal.spanigation.domain.settings.VerbLayout
 import java.io.File
 import java.io.IOException
+import java.time.LocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -45,6 +47,11 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
                 verbLayout = VerbLayout.entries.find { it.name == stored[VERB_LAYOUT] } ?: defaults.verbLayout,
                 roundSize = stored[ROUND_SIZE]?.takeIf { it in Settings.ROUND_SIZES } ?: defaults.roundSize,
                 dailyGoal = stored[DAILY_GOAL]?.takeIf { it in Settings.DAILY_GOALS } ?: defaults.dailyGoal,
+                reminder = Reminder(
+                    isOn = stored[REMINDER_ON] ?: defaults.reminder.isOn,
+                    time = stored[REMINDER_MINUTE]?.takeIf { it in 0 until MINUTES_IN_DAY }
+                        ?.let { LocalTime.of(it / 60, it % 60) } ?: defaults.reminder.time,
+                ),
             )
         }
 
@@ -92,6 +99,13 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         store.edit { it[DAILY_GOAL] = goal }
     }
 
+    override suspend fun setReminder(reminder: Reminder) {
+        store.edit {
+            it[REMINDER_ON] = reminder.isOn
+            it[REMINDER_MINUTE] = reminder.time.hour * 60 + reminder.time.minute
+        }
+    }
+
     companion object {
         private val THEME = stringPreferencesKey("theme")
         private val ANSWER_METHOD = stringPreferencesKey("answer_method")
@@ -104,6 +118,11 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         private val AUTO_PLAY_TTS = booleanPreferencesKey("auto_play_tts")
         private val ROUND_SIZE = intPreferencesKey("round_size")
         private val DAILY_GOAL = intPreferencesKey("daily_goal")
+        private val REMINDER_ON = booleanPreferencesKey("reminder_on")
+
+        /** Counted from midnight. */
+        private val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
+        private const val MINUTES_IN_DAY = 24 * 60
 
         /** Create one store per file; DataStore refuses to open the same file twice. */
         fun createStore(scope: CoroutineScope, file: () -> File): DataStore<Preferences> =

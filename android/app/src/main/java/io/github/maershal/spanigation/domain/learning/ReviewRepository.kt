@@ -16,7 +16,7 @@ data class ItemKey(val kind: ItemKind, val id: String)
 data class OccurrenceKey(val sessionId: String, val position: Int)
 
 /** Groups of answers that G01a reports separately, because they are not equally hard. */
-enum class AnswerSource { SELF_ASSESSED, AUDIO_ONLY, TYPED, MULTIPLE_CHOICE, QUIZ }
+enum class AnswerSource { SELF_ASSESSED, AUDIO_ONLY, SPOKEN, TYPED, MULTIPLE_CHOICE, QUIZ }
 
 /** A stored grade. Voided attempts stay in history but count neither for the schedule nor for statistics. */
 data class Attempt(
@@ -41,6 +41,9 @@ sealed interface Answer {
     /** The option picked in [AnswerMethod.MULTIPLE_CHOICE]. */
     data class Chosen(val text: String) : Answer
 
+    /** What the phone may have heard in [AnswerMethod.SPOKEN], the most likely first. Never stored. */
+    data class Spoken(val heard: List<String>) : Answer
+
     data object DontKnow : Answer
 }
 
@@ -53,6 +56,9 @@ sealed interface GradingResult {
 
     /** Only an accent was wrong and [AccentPolicy.RETRY_ONCE] leaves the question open. Nothing was stored. */
     data object AccentRetry : GradingResult
+
+    /** The phone has not heard a right answer, which proves nothing. The question stays open and nothing was stored. */
+    data object NotHeard : GradingResult
 
     /** Nothing was stored. */
     data class Refused(val reason: RefusalReason) : GradingResult
@@ -85,8 +91,8 @@ interface ReviewRepository {
     ): GradingResult
 
     /**
-     * Takes back the grade of [question] and returns to it: to the revealed solution in self-assessment, to the typed
-     * text or the options otherwise. Help stays recorded. Returns false and changes nothing unless [Session.undoable] names it.
+     * Takes back the grade of [question] and returns to it: to the revealed solution in self-assessment and after
+     * a spoken answer, to the typed text or the options otherwise. Help stays recorded. Returns false and changes nothing unless [Session.undoable] names it.
      */
     suspend fun undoLast(question: OccurrenceKey): Boolean
 

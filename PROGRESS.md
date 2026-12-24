@@ -9,6 +9,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby lub pojedyncze zaimki, miejsca w rankingu, regularność, końcówkę bezokolicznika, czasowniki zwrotne i ulubione. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
 - „Wybieram” daje najwyżej cztery opcje, a „Ze słuchu” czyta bezokolicznik zamiast go pokazywać. Gdy opcji lub głosu es-ES brakuje, karta jest zadana w myślach i mówi o tym. Z klawiaturą sprzętową działają skróty.
+- „Mówię” rozpoznaje odpowiedź na głos, tylko na telefonie i bez zapisywania nagrania. Zalicza poprawną formę, a po każdym innym wyniku można mówić ponownie albo odkryć odpowiedź i ocenić się samemu. Gdy telefon nie rozpoznaje hiszpańskiego bez internetu, tego sposobu nie ma, a opcje ćwiczeń mówią dlaczego.
 - „Cofnij ocenę” cofa ostatnią ocenę: samoocenę z następnej karty lub podsumowania, wpisaną odpowiedź przed „Dalej”. Termin wraca do poprzedniego, a cofnięta ocena zostaje w historii.
 - „Podpowiedź” najpierw podaje typ zmiany i grupę czasownika, a za drugim razem początek odpowiedzi. Tylko drugi krok jest pomocą.
 - Ikona nad kartą otwiera opcje: ukryte znaczenie, zasada dla samego akcentu, tempo i samoczynne czytanie odpowiedzi, długość rundy. Bez głosu es-ES jest tam tylko rada, jak go zainstalować.
@@ -42,6 +43,8 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Przewodnik po czasach” w Bibliotece opisuje 20 czasów: regułę, końcówki, nieregularności, częste określenia i zdanie z *hablar*. Przykład prowadzi do odmiany czasownika, gdy hasło jest w bibliotece. Czas bez danych mówi, że notki i form jeszcze nie zaimportowano.
 
 - „Gramatyka” w Bibliotece ma pięć przewodników z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
+
+- „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
@@ -138,6 +141,18 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 | Ręcznie: TalkBack, karta, ocena, książka i powrót | Kolejność jak na ekranie, bloki pominięte, reguła to jeden przystanek; mowy nie słuchano |
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
+
+## Odpowiadanie głosem
+
+2026-12-24 ([decyzje](DECISIONS.md) 247–255). Baza zostaje w wersji 7, `content/` i biblioteki bez zmian. Nowe uprawnienie `RECORD_AUDIO`, nadal bez `INTERNET`. W `docs/01-Wymagania.md` trzy zmiany za zgodą właściciela.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne i lint | Bez błędów, w tym nowe `SpokenAnswerTest` i `OnDeviceSpeechInputTest` |
+| `PracticeFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest` w Robolectric | 141 ze 147 po poprawce testu i powtórzeniu nieudanych. Sześć pozostałych nie przechodzi tam także bez tej zmiany |
+| Testy na emulatorze, commit 52656d3: `PracticeFlowTest`, `ReviewRepositoryTest`, `SessionRepositoryTest`, `StatsDaoTest` | 156 z 156, bez pominiętych |
+
+Niewykonane: telefon właściciela, prawdziwe rozpoznawanie mowy i jego skuteczność, okno zgody na mikrofon, TalkBack. Rozpoznawanie w testach to atrapa.
 
 ## Narzędzia do przykładów zdań (E02)
 
@@ -248,7 +263,9 @@ Emulator (API 37), 2026-12-24:
 | `LibraryFlowTest` po poprawce, scalony z następnymi zmianami | Trzy razy 21 z 21 |
 | Ekrany: lista, siatka, skok do litery, odznaki, „ued”, „salio”, „salimos”, książka ze strzałką, tekst 200% z klawiaturą | Działają. Przy „salimos” w siatce druga forma chowa się pod klawiaturą; na liście widać obie |
 
-Paczka `content/objasnienia-form-nieregularnych.json` (88 objaśnień, [decyzja](DECISIONS.md) 237), 2026-12-24: `factory check` razem z biblioteką bez błędów, 874 testy narzędzia, a typ zmiany każdej formy zgadza się z jej regułą w testach lokalnych. Za osobną zgodą właściciela jest wbudowana w aplikację: razem 25 paczek i 14 625 objaśnień. Testy lokalne i lint bez błędów. Emulator (API 37), `StarterDeckTest` i `MainActivityTest` na `b42cf05`: 37 z 37. Telefon właściciela jeszcze jej nie ma.
+Paczka `content/objasnienia-form-nieregularnych.json` (88 objaśnień, [decyzja](DECISIONS.md) 237), 2026-12-24: `factory check` razem z biblioteką bez błędów, 874 testy narzędzia, a typ zmiany każdej formy zgadza się z jej regułą w testach lokalnych. Za osobną zgodą właściciela jest wbudowana w aplikację: razem 25 paczek i 14 625 objaśnień. Testy lokalne i lint bez błędów. Emulator (API 37), `StarterDeckTest` i `MainActivityTest` na `b42cf05`: 37 z 37. Od 2026-12-24 jest w aplikacji na telefonie właściciela i czeka tam na zatwierdzenie w imporcie.
+
+Paczka `content/rozkazy-nie-dotyczy.json` (290 wpisów „Nie dotyczy” dla 58 czasowników, [decyzja](DECISIONS.md) 257), 2026-12-24: treść taka sama jak w szkicu, który sprawdził `spanish-checker`; `factory check` razem z biblioteką bez błędów. Wbudowana w aplikację: razem 26 paczek. Emulator (API 37), `StarterDeckTest` i `MainActivityTest` na `647e958`: 37 z 37.
 
 Niesprawdzone: brzmienie „Posłuchaj” (emulator nie ma głosu es-ES), okno liter i książka w ciemnym motywie i przy 200%, TalkBack, telefon właściciela.
 
@@ -982,3 +999,19 @@ W Robolectric nie przeszło 7 testów znanych z wcześniejszych gałęzi (`turne
 Na emulatorze cały zestaw na `b2dc8b3` dał 408 z 413: cztery błędy układu z nowego wyglądu i jeden test pominięty (`InstalledVoiceTest`). Po poprawce, na `159964a`, siedem klas uruchomiono od nowa, w tym te z błędami i `ConfusionFlowTest`: 165 z 165. Pozostałych 20 klas na `159964a` nie powtórzono.
 
 Wymagające właściciela: ocena ekranu na telefonie i TalkBack.
+
+## Przypomnienia o nauce (N01, 2026-12-24)
+
+[Decyzje](DECISIONS.md) 238–243. Baza zostaje w wersji 7. W `docs/01-Wymagania.md` doszedł akapit i zmieniło się jedno zdanie, za zgodą właściciela. `content/` i biblioteki bez zmian. Nowe teksty nie zawierają hiszpańskiego, więc `spanish-checker` nie był potrzebny.
+
+Wykonane w chmurze:
+- Testy lokalne (331), lint i kompilacja, także testów na emulator, bez błędów; lint zgłasza tylko nowsze wersje bibliotek.
+- W manifeście po połączeniu bibliotek są tylko dwa nowe uprawnienia, `INTERNET` nie ma.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `ReminderFlowTest` i `SettingsRepositoryTest` przeszły. W `MainActivityTest` nie przeszedł tylko `turnedPhoneKeepsTheQueryAndTheSections`, czyli znane ograniczenie symulacji.
+- Zrzuty karty i okna z porą obejrzane w obu motywach oraz na 320 dp z tekstem 200%.
+
+Na emulatorze, na `02db316`: 28 z 29 testów z `ReminderFlowTest`, `SettingsRepositoryTest` i `MainActivityTest` przeszło od razu. `tenseGuidesBelongToTheLibrary` raz nie doczekał się pierwszego wczytania biblioteki, a w obu powtórkach przeszedł.
+
+Ręcznie na emulatorze, na `a74a965`: odmowa zgody i włączenie jej w ustawieniach systemu, powiadomienia o 20:15 (przyszło 20:17) i 20:20 (przyszło 20:21), powrót do otwartej aplikacji, alarm i powiadomienie po restarcie bez otwierania aplikacji, brak alarmu po wyłączeniu. Raz, w trakcie pierwszego wczytywania biblioteki, komunikat o blokadzie był jeszcze widoczny tuż po powrocie z ustawień. Kod sprawdza zgodę przy każdym powrocie; pilnuje tego nowy test `everyReturnToTheScreenAsksTheSystemAgain`, na razie uruchomiony tylko w Robolectric.
+
+Niewykonane: testy na telefonie, TalkBack.

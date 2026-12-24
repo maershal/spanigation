@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.domain.settings
 import io.github.maershal.spanigation.domain.learning.SessionPlanner
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.VerbOrder
+import io.github.maershal.spanigation.domain.reminder.Reminder
 import kotlinx.coroutines.flow.Flow
 
 /** [answerMethod], [practiceSet] and [roundSize] are for new rounds; an open round keeps its own. */
@@ -23,6 +24,7 @@ data class Settings(
     val verbLayout: VerbLayout = VerbLayout.LIST,
     /** Graded answers a day, one of [DAILY_GOALS]. */
     val dailyGoal: Int = 20,
+    val reminder: Reminder = Reminder(),
 ) {
     companion object {
         val SPEECH_RATES = listOf(0.75f, 1f, 1.25f)
@@ -45,10 +47,13 @@ enum class AnswerMethod {
     MULTIPLE_CHOICE,
 
     /** The infinitive is heard instead of read, then as [IN_MIND]. Needs a voice. */
-    AUDIO_ONLY;
+    AUDIO_ONLY,
 
-    /** The solution is revealed first and the user judges the answer. */
-    val isSelfAssessed: Boolean get() = this == IN_MIND || this == AUDIO_ONLY
+    /** Said aloud and recognised by the phone. What it does not recognise is judged by the user, as [IN_MIND]. */
+    SPOKEN;
+
+    /** The solution can be revealed before there is any grade, and then the user judges the answer. */
+    val isSelfAssessed: Boolean get() = this == IN_MIND || this == AUDIO_ONLY || this == SPOKEN
 }
 
 /**
@@ -93,4 +98,6 @@ interface SettingsRepository {
 
     /** [goal] is one of [Settings.DAILY_GOALS]. */
     suspend fun setDailyGoal(goal: Int)
+
+    suspend fun setReminder(reminder: Reminder)
 }

@@ -197,9 +197,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po wyszukiwaniu i bibliotece (P06)
 - [x] Objaśnienia 88 form sprawdzone przez `spanish-checker` i za zgodą właściciela przeniesione do `content/objasnienia-form-nieregularnych.json` (2026-12-24, decyzja 237).
 - [x] Paczka wbudowana w aplikację (`APPROVED_LIBRARY`) za zgodą właściciela (2026-12-24).
-- [ ] Na telefonie właściciela zatwierdzić ją z listy w imporcie: istniejąca biblioteka nie zmienia się sama.
-- [ ] Szkic „Nie dotyczy” z raportem tworzy `python -m factory gaps`. Przed przeniesieniem do `content/`: `spanish-checker` na ostatecznej wersji i zgoda właściciela.
-- [ ] Decyzja właściciela: czy „Nie dotyczy” ma obejmować rozkazy rzadkie, ale istniejące, np. *sepa usted*. Specyfikacja mówi o potwierdzonych wyjątkach.
+- [ ] Na telefonie właściciela zatwierdzić obie paczki, `objasnienia-form-nieregularnych` i `rozkazy-nie-dotyczy`, z listy w imporcie: istniejąca biblioteka nie zmienia się sama.
+- [x] „Nie dotyczy” przy rozkazach 58 czasowników, także rzadkich, za zgodą właściciela w `content/rozkazy-nie-dotyczy.json` i w aplikacji (2026-12-24, decyzja 257).
 - [ ] Dodać karty z rozkazem dla *estar*, *importar*, *perderse* i *querer* albo zostawić „Brak danych”.
 - [ ] Obejrzeć siatkę, odznaki i „Przejdź do…” w obu motywach, na 320 dp z tekstem 200% i z TalkBackiem.
 - [ ] Zmierzyć na telefonie szukanie w środku słów.
@@ -317,3 +316,16 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Testy na emulatorze (2026-12-24).
 - [ ] Na telefonie: pomylić formę w trybie „Wpisuję”, otworzyć Postępy → Macierz pomyłek, przejść rundę i sprawdzić, że „Wstecz” wraca do macierzy.
 - [ ] TalkBack: czy pary „oczekiwano → podano” są zrozumiałe, a hiszpańskie nazwy czyta głos hiszpański.
+
+## Po odpowiadaniu głosem
+- [x] Testy na emulatorze (2026-12-24).
+- [ ] Na telefonie właściciela: czy „Mówię” jest na liście, czy pobranie hiszpańskiego działa i czy rozpoznawanie działa w trybie samolotowym.
+- [ ] Na telefonie: czy usługa rozpoznaje pojedyncze formy, zwłaszcza pary *hablo* i *habló*. Skuteczności nie zmierzono.
+- [ ] Na telefonie: odmowa i cofnięcie zgody na mikrofon, TalkBack w czasie mówienia.
+- [ ] Specyfikacja nadal opisuje przełącznik jako „W myślach / Wpisuję”, choć sposobów jest pięć.
+
+## Po przypomnieniach (N01)
+- [x] Testy na emulatorze: `ReminderFlowTest`, `SettingsRepositoryTest`, `MainActivityTest` (2026-12-24).
+- [x] Ręcznie na emulatorze: pytanie o zgodę, odmowa, powiadomienie o wybranej porze, powrót do otwartej aplikacji po stuknięciu, restart urządzenia (2026-12-24).
+- [ ] Na telefonie właściciela: czy powiadomienie przychodzi wieczorem, gdy telefon długo leżał nieużywany.
+- [ ] TalkBack: przełącznik, pora i okno z dwoma polami.

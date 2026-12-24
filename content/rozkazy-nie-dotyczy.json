@@ -1,0 +1,2168 @@
+{
+ "schemaVersion": 1,
+ "packId": "rozkazy-nie-dotyczy",
+ "titlePl": "Rozkazy, których nie uczymy",
+ "locale": "es-ES",
+ "source": "Uzasadnienia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-24. Kolejność: częstość w wybranych źródłach, własne obliczenie z korpusów COR92 (Språkbanken) i ParlaMint-ES 5.0 (CLARIN.SI), oba CC BY 4.0.",
+ "verbs": [
+  {
+   "id": "haber",
+   "lemma": "haber",
+   "pl": "czasownik posiłkowy w czasach złożonych",
+   "regularity": "irregular",
+   "rank": 2
+  },
+  {
+   "id": "poder",
+   "lemma": "poder",
+   "pl": "móc",
+   "regularity": "irregular",
+   "rank": 8
+  },
+  {
+   "id": "saber",
+   "lemma": "saber",
+   "pl": "wiedzieć, umieć",
+   "regularity": "irregular",
+   "rank": 10
+  },
+  {
+   "id": "aparecer",
+   "lemma": "aparecer",
+   "pl": "pojawiać się",
+   "regularity": "irregular",
+   "rank": 83
+  },
+  {
+   "id": "caer",
+   "lemma": "caer",
+   "pl": "spadać",
+   "regularity": "irregular",
+   "rank": 100
+  },
+  {
+   "id": "deber",
+   "lemma": "deber",
+   "pl": "musieć, mieć obowiązek; być winnym (np. pieniądze)",
+   "regularity": "regular",
+   "rank": 21
+  },
+  {
+   "id": "existir",
+   "lemma": "existir",
+   "pl": "istnieć",
+   "regularity": "regular",
+   "rank": 49
+  },
+  {
+   "id": "gustar",
+   "lemma": "gustar",
+   "pl": "podobać się (komuś), smakować (komuś)",
+   "regularity": "regular",
+   "rank": 30
+  },
+  {
+   "id": "necesitar",
+   "lemma": "necesitar",
+   "pl": "potrzebować",
+   "regularity": "regular",
+   "rank": 62
+  },
+  {
+   "id": "ocurrir",
+   "lemma": "ocurrir",
+   "pl": "zdarzać się, dziać się",
+   "regularity": "regular",
+   "rank": 50
+  },
+  {
+   "id": "parecer",
+   "lemma": "parecer",
+   "pl": "wydawać się, wyglądać na",
+   "regularity": "irregular",
+   "rank": 18
+  },
+  {
+   "id": "referirse",
+   "lemma": "referirse",
+   "pl": "odnosić się do, mieć na myśli",
+   "regularity": "irregular",
+   "rank": 91,
+   "pronominal": true
+  },
+  {
+   "id": "resultar",
+   "lemma": "resultar",
+   "pl": "okazywać się",
+   "regularity": "regular",
+   "rank": 94
+  },
+  {
+   "id": "valer",
+   "lemma": "valer",
+   "pl": "kosztować, być wartym",
+   "regularity": "irregular",
+   "rank": 31
+  },
+  {
+   "id": "aburrirse",
+   "lemma": "aburrirse",
+   "pl": "nudzić się",
+   "regularity": "regular",
+   "rank": 540,
+   "pronominal": true
+  },
+  {
+   "id": "afectar",
+   "lemma": "afectar",
+   "pl": "wpływać na, dotyczyć",
+   "regularity": "regular",
+   "rank": 123
+  },
+  {
+   "id": "apetecer",
+   "lemma": "apetecer",
+   "pl": "mieć ochotę (me apetece: mam ochotę)",
+   "regularity": "irregular",
+   "rank": 396
+  },
+  {
+   "id": "caber",
+   "lemma": "caber",
+   "pl": "mieścić się",
+   "regularity": "irregular",
+   "rank": 181
+  },
+  {
+   "id": "caerse",
+   "lemma": "caerse",
+   "pl": "przewracać się, upadać",
+   "regularity": "irregular",
+   "rank": 100,
+   "pronominal": true
+  },
+  {
+   "id": "cansarse",
+   "lemma": "cansarse",
+   "pl": "męczyć się",
+   "regularity": "regular",
+   "rank": 624,
+   "pronominal": true
+  },
+  {
+   "id": "coincidir",
+   "lemma": "coincidir",
+   "pl": "zgadzać się, pokrywać się; spotykać się przypadkiem",
+   "regularity": "regular",
+   "rank": 241
+  },
+  {
+   "id": "consistir",
+   "lemma": "consistir",
+   "pl": "polegać (na czymś)",
+   "regularity": "regular",
+   "rank": 288
+  },
+  {
+   "id": "corresponder",
+   "lemma": "corresponder",
+   "pl": "odpowiadać (czemuś); należeć się",
+   "regularity": "regular",
+   "rank": 152
+  },
+  {
+   "id": "costar",
+   "lemma": "costar",
+   "pl": "kosztować",
+   "regularity": "irregular",
+   "rank": 117
+  },
+  {
+   "id": "depender",
+   "lemma": "depender",
+   "pl": "zależeć",
+   "regularity": "regular",
+   "rank": 120
+  },
+  {
+   "id": "doler",
+   "lemma": "doler",
+   "pl": "boleć",
+   "regularity": "irregular",
+   "rank": 474
+  },
+  {
+   "id": "durar",
+   "lemma": "durar",
+   "pl": "trwać",
+   "regularity": "regular",
+   "rank": 292
+  },
+  {
+   "id": "encantar",
+   "lemma": "encantar",
+   "pl": "bardzo się podobać (me encanta: uwielbiam)",
+   "regularity": "regular",
+   "rank": 270
+  },
+  {
+   "id": "enfadarse",
+   "lemma": "enfadarse",
+   "pl": "złościć się, gniewać się",
+   "regularity": "regular",
+   "rank": 632,
+   "pronominal": true
+  },
+  {
+   "id": "engordar",
+   "lemma": "engordar",
+   "pl": "tyć",
+   "regularity": "regular",
+   "rank": 877
+  },
+  {
+   "id": "equivocarse",
+   "lemma": "equivocarse",
+   "pl": "mylić się",
+   "regularity": "regular",
+   "rank": 238,
+   "pronominal": true
+  },
+  {
+   "id": "estropear",
+   "lemma": "estropear",
+   "pl": "psuć, uszkadzać",
+   "regularity": "regular",
+   "rank": 610
+  },
+  {
+   "id": "fallar",
+   "lemma": "fallar",
+   "pl": "zawodzić, psuć się; nie trafiać",
+   "regularity": "regular",
+   "rank": 311
+  },
+  {
+   "id": "faltar",
+   "lemma": "faltar",
+   "pl": "brakować; być nieobecnym",
+   "regularity": "regular",
+   "rank": 127
+  },
+  {
+   "id": "funcionar",
+   "lemma": "funcionar",
+   "pl": "działać, funkcjonować",
+   "regularity": "regular",
+   "rank": 118
+  },
+  {
+   "id": "interesar",
+   "lemma": "interesar",
+   "pl": "interesować",
+   "regularity": "regular",
+   "rank": 134
+  },
+  {
+   "id": "llamarse",
+   "lemma": "llamarse",
+   "pl": "nazywać się, mieć na imię",
+   "regularity": "regular",
+   "rank": 23,
+   "pronominal": true
+  },
+  {
+   "id": "llover",
+   "lemma": "llover",
+   "pl": "padać (o deszczu)",
+   "regularity": "irregular",
+   "rank": 345
+  },
+  {
+   "id": "merecer",
+   "lemma": "merecer",
+   "pl": "zasługiwać (na coś)",
+   "regularity": "irregular",
+   "rank": 164
+  },
+  {
+   "id": "molestar",
+   "lemma": "molestar",
+   "pl": "przeszkadzać, drażnić",
+   "regularity": "regular",
+   "rank": 304
+  },
+  {
+   "id": "morir",
+   "lemma": "morir",
+   "pl": "umierać",
+   "regularity": "irregular",
+   "rank": 114
+  },
+  {
+   "id": "nacer",
+   "lemma": "nacer",
+   "pl": "rodzić się",
+   "regularity": "irregular",
+   "rank": 190
+  },
+  {
+   "id": "nevar",
+   "lemma": "nevar",
+   "pl": "padać (o śniegu)",
+   "regularity": "irregular",
+   "rank": 899
+  },
+  {
+   "id": "parecerse",
+   "lemma": "parecerse",
+   "pl": "być podobnym (do kogoś, czegoś)",
+   "regularity": "irregular",
+   "rank": 18,
+   "pronominal": true
+  },
+  {
+   "id": "pertenecer",
+   "lemma": "pertenecer",
+   "pl": "należeć (do kogoś, czegoś)",
+   "regularity": "irregular",
+   "rank": 346
+  },
+  {
+   "id": "preferir",
+   "lemma": "preferir",
+   "pl": "woleć",
+   "regularity": "irregular",
+   "rank": 196
+  },
+  {
+   "id": "pretender",
+   "lemma": "pretender",
+   "pl": "zamierzać, chcieć osiągnąć",
+   "regularity": "regular",
+   "rank": 115
+  },
+  {
+   "id": "resfriarse",
+   "lemma": "resfriarse",
+   "pl": "przeziębiać się",
+   "regularity": "irregular",
+   "pronominal": true
+  },
+  {
+   "id": "significar",
+   "lemma": "significar",
+   "pl": "znaczyć, oznaczać",
+   "regularity": "regular",
+   "rank": 135
+  },
+  {
+   "id": "soler",
+   "lemma": "soler",
+   "pl": "mieć zwyczaj, zwykle (coś robić)",
+   "regularity": "irregular",
+   "rank": 166
+  },
+  {
+   "id": "sonar",
+   "lemma": "sonar",
+   "pl": "brzmieć; dzwonić (np. o telefonie)",
+   "regularity": "irregular",
+   "rank": 257
+  },
+  {
+   "id": "suceder",
+   "lemma": "suceder",
+   "pl": "zdarzać się, dziać się",
+   "regularity": "regular",
+   "rank": 173
+  },
+  {
+   "id": "sufrir",
+   "lemma": "sufrir",
+   "pl": "cierpieć; doznawać",
+   "regularity": "regular",
+   "rank": 119
+  },
+  {
+   "id": "tardar",
+   "lemma": "tardar",
+   "pl": "potrzebować czasu, długo coś robić",
+   "regularity": "regular",
+   "rank": 231
+  },
+  {
+   "id": "causar",
+   "lemma": "causar",
+   "pl": "powodować",
+   "regularity": "regular",
+   "rank": 419
+  },
+  {
+   "id": "constituir",
+   "lemma": "constituir",
+   "pl": "stanowić, tworzyć",
+   "regularity": "irregular",
+   "rank": 349
+  },
+  {
+   "id": "poseer",
+   "lemma": "poseer",
+   "pl": "posiadać",
+   "regularity": "irregular",
+   "rank": 780
+  },
+  {
+   "id": "surgir",
+   "lemma": "surgir",
+   "pl": "pojawiać się, powstawać",
+   "regularity": "regular",
+   "rank": 379
+  }
+ ],
+ "forms": [],
+ "exercises": [],
+ "builds": [],
+ "notApplicable": [
+  {
+   "verbId": "haber",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Haber jako czasownik posiłkowy nie ma dziś używanego rozkaźnika."
+  },
+  {
+   "verbId": "haber",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Haber jako czasownik posiłkowy nie ma dziś używanego rozkaźnika."
+  },
+  {
+   "verbId": "haber",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Haber jako czasownik posiłkowy nie ma dziś używanego rozkaźnika."
+  },
+  {
+   "verbId": "haber",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Haber jako czasownik posiłkowy nie ma dziś używanego rozkaźnika."
+  },
+  {
+   "verbId": "haber",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Haber jako czasownik posiłkowy nie ma dziś używanego rozkaźnika."
+  },
+  {
+   "verbId": "poder",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "poder",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "poder",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "poder",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "poder",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "saber",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "saber",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "saber",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "saber",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "saber",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "aparecer",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "aparecer",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "aparecer",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "aparecer",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "aparecer",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caer",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caer",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caer",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caer",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caer",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "deber",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "deber",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "deber",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "deber",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "deber",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "existir",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "existir",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "existir",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "existir",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "existir",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "gustar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "gustar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "gustar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "gustar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "gustar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "necesitar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "necesitar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "necesitar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "necesitar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "necesitar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "ocurrir",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Ocurrir mówi o zdarzeniach, dlatego używa się go tylko w trzeciej osobie."
+  },
+  {
+   "verbId": "ocurrir",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "ocurrir",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Ocurrir mówi o zdarzeniach, dlatego używa się go tylko w trzeciej osobie."
+  },
+  {
+   "verbId": "ocurrir",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Ocurrir mówi o zdarzeniach, dlatego używa się go tylko w trzeciej osobie."
+  },
+  {
+   "verbId": "ocurrir",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "parecer",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "parecer",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "parecer",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "parecer",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "parecer",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "referirse",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "referirse",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "referirse",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "referirse",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "referirse",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "resultar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "resultar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "resultar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "resultar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "resultar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "valer",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "valer",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "valer",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "valer",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "valer",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "aburrirse",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "aburrirse",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "aburrirse",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "aburrirse",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "aburrirse",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "afectar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "afectar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "afectar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "afectar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "afectar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "apetecer",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "apetecer",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "apetecer",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "apetecer",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "apetecer",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caber",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caber",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caber",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caber",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caber",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caerse",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caerse",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caerse",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caerse",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "caerse",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "cansarse",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "cansarse",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "cansarse",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "cansarse",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "cansarse",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "coincidir",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "coincidir",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "coincidir",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "coincidir",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "coincidir",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "consistir",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "consistir",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "consistir",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "consistir",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "consistir",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "corresponder",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "corresponder",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "corresponder",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "corresponder",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "corresponder",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "costar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "costar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "costar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "costar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "costar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "depender",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "depender",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "depender",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "depender",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "depender",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "doler",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Doler w znaczeniu „boleć” używa się w trzeciej osobie: me duele, me duelen."
+  },
+  {
+   "verbId": "doler",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "doler",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Doler w znaczeniu „boleć” używa się w trzeciej osobie: me duele, me duelen."
+  },
+  {
+   "verbId": "doler",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Doler w znaczeniu „boleć” używa się w trzeciej osobie: me duele, me duelen."
+  },
+  {
+   "verbId": "doler",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "durar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "durar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "durar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "durar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "durar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "encantar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "encantar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "encantar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "encantar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "encantar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "enfadarse",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "enfadarse",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "enfadarse",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "enfadarse",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "enfadarse",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "engordar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "engordar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "engordar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "engordar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "engordar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "equivocarse",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "equivocarse",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "equivocarse",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "equivocarse",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "equivocarse",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "estropear",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "estropear",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "estropear",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "estropear",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "estropear",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "fallar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "fallar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "fallar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "fallar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "fallar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "faltar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "faltar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "faltar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "faltar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "faltar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "funcionar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "funcionar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "funcionar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "funcionar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "funcionar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "interesar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "interesar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "interesar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "interesar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "interesar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "llamarse",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "llamarse",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "llamarse",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "llamarse",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "llamarse",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "llover",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "O pogodzie mówi się tylko w trzeciej osobie liczby pojedynczej, np. llueve, nieva."
+  },
+  {
+   "verbId": "llover",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "O pogodzie mówi się tylko w trzeciej osobie liczby pojedynczej, np. llueve, nieva."
+  },
+  {
+   "verbId": "llover",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "O pogodzie mówi się tylko w trzeciej osobie liczby pojedynczej, np. llueve, nieva."
+  },
+  {
+   "verbId": "llover",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "O pogodzie mówi się tylko w trzeciej osobie liczby pojedynczej, np. llueve, nieva."
+  },
+  {
+   "verbId": "llover",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "O pogodzie mówi się tylko w trzeciej osobie liczby pojedynczej, np. llueve, nieva."
+  },
+  {
+   "verbId": "merecer",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "merecer",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "merecer",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "merecer",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "merecer",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "molestar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "molestar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "molestar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "molestar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "molestar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "morir",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "morir",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "morir",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "morir",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "morir",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "nacer",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "nacer",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "nacer",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "nacer",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "nacer",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "nevar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "O pogodzie mówi się tylko w trzeciej osobie liczby pojedynczej, np. llueve, nieva."
+  },
+  {
+   "verbId": "nevar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "O pogodzie mówi się tylko w trzeciej osobie liczby pojedynczej, np. llueve, nieva."
+  },
+  {
+   "verbId": "nevar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "O pogodzie mówi się tylko w trzeciej osobie liczby pojedynczej, np. llueve, nieva."
+  },
+  {
+   "verbId": "nevar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "O pogodzie mówi się tylko w trzeciej osobie liczby pojedynczej, np. llueve, nieva."
+  },
+  {
+   "verbId": "nevar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "O pogodzie mówi się tylko w trzeciej osobie liczby pojedynczej, np. llueve, nieva."
+  },
+  {
+   "verbId": "parecerse",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "parecerse",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "parecerse",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "parecerse",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "parecerse",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "pertenecer",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "pertenecer",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "pertenecer",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "pertenecer",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "pertenecer",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "preferir",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "preferir",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "preferir",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "preferir",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "preferir",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "pretender",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "pretender",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "pretender",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "pretender",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "pretender",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "resfriarse",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "resfriarse",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "resfriarse",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "resfriarse",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "resfriarse",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "significar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "significar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "significar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "significar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "significar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "soler",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
+  },
+  {
+   "verbId": "soler",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
+  },
+  {
+   "verbId": "soler",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
+  },
+  {
+   "verbId": "soler",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
+  },
+  {
+   "verbId": "soler",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
+  },
+  {
+   "verbId": "sonar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "sonar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "sonar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "sonar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "sonar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "suceder",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Suceder mówi o zdarzeniach, dlatego używa się go tylko w trzeciej osobie."
+  },
+  {
+   "verbId": "suceder",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "suceder",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Suceder mówi o zdarzeniach, dlatego używa się go tylko w trzeciej osobie."
+  },
+  {
+   "verbId": "suceder",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Suceder mówi o zdarzeniach, dlatego używa się go tylko w trzeciej osobie."
+  },
+  {
+   "verbId": "suceder",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "sufrir",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "sufrir",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "sufrir",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "sufrir",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "sufrir",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "tardar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "tardar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "tardar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "tardar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "tardar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "causar",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "causar",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "causar",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "causar",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "causar",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "constituir",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "constituir",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "constituir",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "constituir",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "constituir",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "poseer",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "poseer",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "poseer",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "poseer",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "poseer",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "surgir",
+   "category": "imp.aff",
+   "person": "2sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "surgir",
+   "category": "imp.aff",
+   "person": "3sg",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "surgir",
+   "category": "imp.aff",
+   "person": "1pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "surgir",
+   "category": "imp.aff",
+   "person": "2pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  },
+  {
+   "verbId": "surgir",
+   "category": "imp.aff",
+   "person": "3pl",
+   "reasonPl": "Polecenie twierdzące z tym czasownikiem jest w codziennym języku rzadkie lub nienaturalne, dlatego go tu nie uczymy."
+  }
+ ]
+}

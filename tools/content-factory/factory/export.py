@@ -109,9 +109,10 @@ RELEASES = {release.id: release for release in (
             "Bloki i objaśnienia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-24. " + FREQUENCY,
             TOOL.parents[1] / "content", tuple(c for _, c in START) + ("ind.fut", "imp.aff"), LEARNT + FIFTH, ranked=True,
             no_commands=NO_COMMANDS | NO_COMMANDS_FIFTH, only_unexplained=True),
-    # A draft that waits for the owner.
-    Release("szkic-rozkazy-nie-dotyczy", "Szkic – rozkazy, których nie uczymy",
-            "Uzasadnienia napisane przez AI. Szkic do sprawdzenia, niezatwierdzony do nauki.", TOOL / "out", ("imp.aff",),
+    # Says why these verbs have no cards with commands. It repeats the verbs and adds no forms.
+    Release("rozkazy-nie-dotyczy", "Rozkazy, których nie uczymy",
+            "Uzasadnienia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-24. " + FREQUENCY,
+            TOOL.parents[1] / "content", ("imp.aff",),
             tuple(v for v in LEARNT + FIFTH if v.lemma in (NO_COMMANDS | NO_COMMANDS_FIFTH) - COMMANDS_IN_USE), ranked=True,
             no_commands=NO_COMMANDS | NO_COMMANDS_FIFTH, only_gaps=True),
 )}
