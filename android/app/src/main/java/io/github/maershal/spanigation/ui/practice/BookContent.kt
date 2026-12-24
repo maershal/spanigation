@@ -81,6 +81,8 @@ import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.categoryLabel
 import io.github.maershal.spanigation.ui.fitInOneRow
+import io.github.maershal.spanigation.ui.grammar.GuideLinks
+import io.github.maershal.spanigation.ui.grammar.RelatedGuides
 import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.tenses.Formation
@@ -98,6 +100,7 @@ internal fun BookContent(
     failed: Boolean,
     actions: BookActions,
     onAllTenses: (verbId: String, tense: VerbCategory) -> Unit,
+    guides: GuideLinks,
 ) {
     val close = { actions.closeBook(book.key) }
     val focus = remember { FocusRequester() }
@@ -147,6 +150,7 @@ internal fun BookContent(
         Formation(book.page.category, listen)
         val note = book.page.note
         if (note == null) Text(stringResource(R.string.book_no_note)) else Note(note, listen)
+        RelatedGuides(guides.links.of(book.page.verb.id, book.page.category), guides.onOpen)
     }
     MainButton(stringResource(R.string.book_back), onClick = close)
 

@@ -1,0 +1,859 @@
+{
+ "schemaVersion": 1,
+ "id": "subjuntivo",
+ "titlePl": "Subjuntivo vs indicativo",
+ "summaryPl": "Kiedy po que stoi tryb oznajmujący, a kiedy łączący. Także aunque, cuando i a lo mejor oraz wybór jednego z czterech czasów subjuntivo.",
+ "level": "B1",
+ "relatedVerbs": [
+  "querer",
+  "creer",
+  "esperar"
+ ],
+ "relatedCategories": [
+  "subj.pres",
+  "subj.perf",
+  "subj.impf",
+  "subj.plup"
+ ],
+ "sections": [
+  {
+   "id": "wybor",
+   "titlePl": "Informacja albo coś innego",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Indicativo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " podaje coś jako informację. "
+      },
+      {
+       "text": "Subjuntivo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " pojawia się, gdy tego nie robisz: gdy czegoś chcesz, w coś wątpisz, coś oceniasz albo po słowach takich jak "
+      },
+      {
+       "text": "cuando",
+       "es": true
+      },
+      {
+       "text": " mówisz o czymś, co dopiero nastąpi. Najczęściej rozstrzyga pierwsza część zdania, przed "
+      },
+      {
+       "text": "que",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Pierwsza część zdania"
+       }
+      ],
+      [
+       {
+        "text": "Tryb"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Stwierdza"
+        }
+       ],
+       [
+        {
+         "text": "indicativo"
+        }
+       ],
+       [
+        {
+         "text": "Sé que ",
+         "es": true
+        },
+        {
+         "text": "vive",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " aquí.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Wyraża życzenie"
+        }
+       ],
+       [
+        {
+         "text": "subjuntivo"
+        }
+       ],
+       [
+        {
+         "text": "Quiero que ",
+         "es": true
+        },
+        {
+         "text": "vengas",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Zaprzecza opinii"
+        }
+       ],
+       [
+        {
+         "text": "subjuntivo"
+        }
+       ],
+       [
+        {
+         "text": "No creo que ",
+         "es": true
+        },
+        {
+         "text": "llueva",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Ocenia"
+        }
+       ],
+       [
+        {
+         "text": "subjuntivo"
+        }
+       ],
+       [
+        {
+         "text": "Me alegra que ",
+         "es": true
+        },
+        {
+         "text": "estés",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " aquí.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Podaje cel"
+        }
+       ],
+       [
+        {
+         "text": "subjuntivo"
+        }
+       ],
+       [
+        {
+         "text": "Te lo explico para que lo ",
+         "es": true
+        },
+        {
+         "text": "entiendas",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dwa-tryby",
+   "titlePl": "To samo słowo, dwa tryby",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Z indicativo"
+       }
+      ],
+      [
+       {
+        "text": "Z subjuntivo"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Aunque ",
+         "es": true
+        },
+        {
+         "text": "llueve",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ", salgo.",
+         "es": true
+        },
+        {
+         "text": " Pada, a ja i tak wychodzę."
+        }
+       ],
+       [
+        {
+         "text": "Aunque ",
+         "es": true
+        },
+        {
+         "text": "llueva",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ", saldré.",
+         "es": true
+        },
+        {
+         "text": " Nawet jeśli będzie padać, wyjdę."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Cuando ",
+         "es": true
+        },
+        {
+         "text": "llego",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " a casa, ceno.",
+         "es": true
+        },
+        {
+         "text": " Tak jest zwykle."
+        }
+       ],
+       [
+        {
+         "text": "Cuando ",
+         "es": true
+        },
+        {
+         "text": "llegue",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " a casa, cenaré.",
+         "es": true
+        },
+        {
+         "text": " To dopiero nastąpi."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Busco a la chica que ",
+         "es": true
+        },
+        {
+         "text": "habla",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " polaco.",
+         "es": true
+        },
+        {
+         "text": " Wiem, o kogo chodzi."
+        }
+       ],
+       [
+        {
+         "text": "Busco a alguien que ",
+         "es": true
+        },
+        {
+         "text": "hable",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " polaco.",
+         "es": true
+        },
+        {
+         "text": " Szukam kogokolwiek takiego."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Aunque nie ma jednego trybu",
+     "body": [
+      {
+       "text": "Po "
+      },
+      {
+       "text": "aunque",
+       "es": true
+      },
+      {
+       "text": " możliwe są oba tryby. "
+      },
+      {
+       "text": "Subjuntivo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " nie zawsze znaczy „nawet jeśli”. Może też dotyczyć faktu, o którym rozmówca już wie: "
+      },
+      {
+       "text": "Aunque ",
+       "es": true
+      },
+      {
+       "text": "sea",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " caro, me lo compro",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "A lo mejor i quizás",
+     "body": [
+      {
+       "text": "Oba znaczą „może”, ale "
+      },
+      {
+       "text": "a lo mejor",
+       "es": true
+      },
+      {
+       "text": " łączy się z "
+      },
+      {
+       "text": "indicativo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "A lo mejor ",
+       "es": true
+      },
+      {
+       "text": "viene",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " mañana",
+       "es": true
+      },
+      {
+       "text": ". Po "
+      },
+      {
+       "text": "quizás",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "tal vez",
+       "es": true
+      },
+      {
+       "text": " usłyszysz oba tryby: "
+      },
+      {
+       "text": "Quizás ",
+       "es": true
+      },
+      {
+       "text": "viene",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " albo "
+      },
+      {
+       "text": "Quizás ",
+       "es": true
+      },
+      {
+       "text": "venga",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". "
+      },
+      {
+       "text": "Subjuntivo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " brzmi zwykle mniej pewnie."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "czasy",
+   "titlePl": "Który czas subjuntivo",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Czas"
+       }
+      ],
+      [
+       {
+        "text": "O czym mówi"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "presente",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "teraz albo w przyszłości"
+        }
+       ],
+       [
+        {
+         "text": "Espero que ",
+         "es": true
+        },
+        {
+         "text": "estés",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " bien.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "perfecto",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "już się stało, patrzysz z perspektywy teraźniejszości"
+        }
+       ],
+       [
+        {
+         "text": "Espero que ",
+         "es": true
+        },
+        {
+         "text": "hayas dormido",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " bien.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "imperfecto",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "życzenie z przeszłości albo „gdyby” o teraz"
+        }
+       ],
+       [
+        {
+         "text": "Quería que ",
+         "es": true
+        },
+        {
+         "text": "vinieras",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "pluscuamperfecto",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "„gdyby” o czymś, co się nie stało"
+        }
+       ],
+       [
+        {
+         "text": "Si lo ",
+         "es": true
+        },
+        {
+         "text": "hubiera sabido",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ", te habría llamado.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Me alegro de que hayas venido.",
+       "highlightStart": 17,
+       "highlightEnd": 29,
+       "pl": "Cieszę się, że przyszedłeś/przyszłaś.",
+       "whyPl": "Oceniasz coś, co już się stało. Po polsku jest zwykłe „że”, a po hiszpańsku subjuntivo."
+      },
+      {
+       "es": "Es mejor que vayamos en metro.",
+       "highlightStart": 13,
+       "highlightEnd": 20,
+       "pl": "Lepiej, żebyśmy pojechali/pojechały metrem.",
+       "whyPl": "Ocena i rada, więc subjuntivo."
+      },
+      {
+       "es": "No creo que Marta lo sepa.",
+       "highlightStart": 21,
+       "highlightEnd": 25,
+       "pl": "Nie sądzę, żeby Marta to wiedziała.",
+       "whyPl": "Zaprzeczona opinia, więc subjuntivo."
+      },
+      {
+       "es": "Si tuviera más tiempo, aprendería a nadar.",
+       "highlightStart": 3,
+       "highlightEnd": 10,
+       "pl": "Gdybym miał/miała więcej czasu, nauczyłbym/nauczyłabym się pływać.",
+       "whyPl": "Warunek, który teraz nie jest spełniony: po si imperfecto de subjuntivo, w drugiej części condicional."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "titlePl": "Na co uważać",
+   "blocks": [
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Creo que podaje opinię jako informację",
+     "body": [
+      {
+       "text": "Po "
+      },
+      {
+       "text": "creo que",
+       "es": true
+      },
+      {
+       "text": " stoi "
+      },
+      {
+       "text": "indicativo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Creo que ",
+       "es": true
+      },
+      {
+       "text": "tiene",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " razón",
+       "es": true
+      },
+      {
+       "text": ". Po "
+      },
+      {
+       "text": "no creo que",
+       "es": true
+      },
+      {
+       "text": " stoi zwykle "
+      },
+      {
+       "text": "subjuntivo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "No creo que ",
+       "es": true
+      },
+      {
+       "text": "tenga",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " razón",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Jedna osoba, bezokolicznik",
+     "body": [
+      {
+       "text": "Po "
+      },
+      {
+       "text": "querer",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "esperar",
+       "es": true
+      },
+      {
+       "text": " i podobnych: gdy obie czynności dotyczą tej samej osoby, zamiast "
+      },
+      {
+       "text": "que",
+       "es": true
+      },
+      {
+       "text": " użyj bezokolicznika: "
+      },
+      {
+       "text": "Quiero ",
+       "es": true
+      },
+      {
+       "text": "dormir",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", „chcę spać”. Gdy osoby są różne, potrzebne jest "
+      },
+      {
+       "text": "que",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Quiero que ",
+       "es": true
+      },
+      {
+       "text": "duermas",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", „chcę, żebyś spał/spała”."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Po si bez presente de subjuntivo",
+     "body": [
+      {
+       "text": "O realnym warunku powiesz "
+      },
+      {
+       "text": "Si ",
+       "es": true
+      },
+      {
+       "text": "tengo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " tiempo, te llamo",
+       "es": true
+      },
+      {
+       "text": ". "
+      },
+      {
+       "text": "Presente de subjuntivo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " po takim "
+      },
+      {
+       "text": "si",
+       "es": true
+      },
+      {
+       "text": " jest błędem."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sprawdz",
+   "titlePl": "Sprawdź się",
+   "blocks": [
+    {
+     "type": "quiz",
+     "titlePl": "Który tryb?",
+     "topic": "Subjuntivo vs indicativo",
+     "exerciseIds": [
+      "grammar-quiz-01.11",
+      "grammar-quiz-01.12",
+      "grammar-quiz-01.13",
+      "grammar-quiz-01.14",
+      "grammar-quiz-01.15"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * [levels] and [topics] matter only for exercises; an empty set means no restriction.
+ * [exerciseIds] narrow exercises to the ones named.
+ * [verbChoice] are infinitives shown together until the answer, where the right one is among them.
  * [hideCategory] and [hidePerson] leave no sentence out. They hide a hint where the owner has allowed it for the sentence.
  */
 data class SessionFilter(
@@ -17,6 +19,8 @@ data class SessionFilter(
     val topics: Set<String> = emptySet(),
     val hideCategory: Boolean = false,
     val hidePerson: Boolean = false,
+    val exerciseIds: Set<String> = emptySet(),
+    val verbChoice: Set<String> = emptySet(),
 )
 
 data class SessionRequest(

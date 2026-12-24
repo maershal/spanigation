@@ -7,6 +7,8 @@ from .compare import compare
 from .drafts import DRAFTS, plan, save, state
 from .engine import conjugate
 from .export import COMMANDS_IN_USE, NOT_TAUGHT, RELEASES, TOOL, build_pack, unexplained, write_pack
+from .grammar_quiz import ID as GRAMMAR_QUIZ
+from .grammar_quiz import build as build_grammar_quiz
 from .lexicon import VERBS
 from .whole import report
 
@@ -31,6 +33,7 @@ def main() -> None:
     draft = commands.add_parser("draft", help="save one checked, unapproved draft")
     draft.add_argument("pack", choices=RELEASES)
     commands.add_parser("gaps", help="write both draft packs about gaps and their report to out/")
+    commands.add_parser("grammar-quiz", help="write the sentences for the grammar guides to content/")
     commands.add_parser("status", help="list saved drafts")
     args = parser.parse_args()
     if args.command == "show":
@@ -64,6 +67,10 @@ def main() -> None:
             print(path, counts)
         path = TOOL / "out" / "missing_builds_report.md"
         path.write_text(report(unexplained(missing), build_pack(silent)["notApplicable"], NOT_TAUGHT, COMMANDS_IN_USE), "utf-8", newline="\n")
+        print(path)
+    elif args.command == "grammar-quiz":
+        path = TOOL.parents[1] / "content" / f"{GRAMMAR_QUIZ}.json"
+        path.write_text(json.dumps(build_grammar_quiz(), ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
         print(path)
     elif args.command == "status":
         for folder in sorted(DRAFTS.glob("[!.]*")):

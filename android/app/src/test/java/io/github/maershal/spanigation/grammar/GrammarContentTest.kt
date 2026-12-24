@@ -1,0 +1,148 @@
+package io.github.maershal.spanigation.grammar
+
+import io.github.maershal.spanigation.content.Packs
+import io.github.maershal.spanigation.content.parsed
+import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
+import io.github.maershal.spanigation.data.grammar.parseGuide
+import io.github.maershal.spanigation.data.library.contentHash
+import io.github.maershal.spanigation.domain.grammar.APPROVED_GUIDES
+import io.github.maershal.spanigation.domain.grammar.GrammarBlock
+import io.github.maershal.spanigation.domain.grammar.GrammarGuide
+import io.github.maershal.spanigation.domain.grammar.TextSpan
+import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
+import io.github.maershal.spanigation.domain.library.ContentTrust
+import java.io.File
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** The guides in content/grammar/, read as the app reads them. Their Spanish is checked by spanish-checker, not here. */
+class GrammarContentTest {
+    private val guides = Guides.all
+
+    @Test
+    fun fiveGuidesHaveTheirFileNamesAsIds() {
+        assertEquals(
+            setOf("ser-vs-estar", "por-vs-para", "subjuntivo", "indefinido-vs-imperfecto", "imperativo-zaimki"),
+            guides.map { it.id }.toSet(),
+        )
+        assertEquals(Guides.files.map { it.nameWithoutExtension }.toSet(), guides.map { it.id }.toSet())
+        assertEquals("Once each", 5, guides.size)
+        assertEquals("The easiest first", guides.sortedBy { it.level }, guides)
+    }
+
+    @Test
+    fun relatedVerbsAreInTheBundledLibrary() {
+        val known = APPROVED_LIBRARY.flatMap { parsed(Packs.bundled(it.packId)).content.verbs }.map { it.id }.toSet()
+        for (guide in guides) {
+            assertEquals(guide.id, emptySet<String>(), guide.relatedVerbs.toSet() - known)
+            assertEquals(guide.id, guide.relatedVerbs.distinct(), guide.relatedVerbs)
+            assertEquals(guide.id, guide.relatedCategories.distinct(), guide.relatedCategories)
+        }
+    }
+
+    @Test
+    fun textsHaveNoMarkupAndNoStrayPieces() {
+        for (guide in guides) {
+            for (text in guide.texts()) {
+                assertTrue("${guide.id}: $text", text.isNotBlank() && text.none { it in "<>*_{}[]\\`" } && "  " !in text)
+            }
+        }
+    }
+
+    @Test
+    fun highlightsAreWholeWordsAndExamplesAreNotRepeated() {
+        val examples = guides.flatMap { it.blocks }.filterIsInstance<GrammarBlock.ExampleList>().flatMap { it.items }
+        assertTrue(examples.size >= 15)
+        assertEquals(examples.size, examples.map { it.es }.distinct().size)
+        for (example in examples) {
+            assertEquals(example.es, example.highlight.trim(), example.highlight)
+            assertTrue(example.es, example.es.getOrNull(example.highlightStart - 1)?.isLetter() != true)
+            assertTrue(example.es, example.es.getOrNull(example.highlightEnd)?.isLetter() != true)
+        }
+    }
+
+    @Test
+    fun everyGuideComparesWarnsAndAsksFiveQuestions() {
+        for (guide in guides) {
+            assertTrue(guide.id, guide.blocks.any { it is GrammarBlock.ComparisonTable })
+            assertTrue(guide.id, guide.blocks.any { it is GrammarBlock.Callout })
+            assertEquals(guide.id, 5, guide.quiz?.exerciseIds?.size)
+        }
+        val questions = guides.flatMap { it.quiz?.exerciseIds.orEmpty() }
+        assertEquals("No sentence serves two guides", questions.size, questions.distinct().size)
+    }
+
+    @Test
+    fun linksLeadToOtherGuides() {
+        for (guide in guides) {
+            for (link in guide.blocks.filterIsInstance<GrammarBlock.CrossLink>()) {
+                assertTrue("${guide.id} → ${link.guideId}", link.guideId != guide.id && guides.any { it.id == link.guideId })
+            }
+        }
+    }
+
+    /** Fails after any change of a text, until the owner approves the new one. */
+    @Test
+    fun everyGuideOfTheAppIsApproved() {
+        assertEquals(APPROVED_GUIDES.keys, guides.map { it.id }.toSet())
+        for (guide in guides) assertEquals(guide.id, ContentTrust.APPROVED, guide.trust)
+    }
+
+    @Test
+    fun onlyTheApprovedTextIsNotADraft() {
+        val text = Guides.files.first().readText()
+        val id = parseGuide(text).id
+        assertEquals(ContentTrust.EXAMPLE, parseGuide(text, approved = emptyMap()).trust)
+        assertEquals(ContentTrust.APPROVED, parseGuide(text, mapOf(id to contentHash(text))).trust)
+        assertEquals(ContentTrust.EXAMPLE, parseGuide(text, mapOf(id to contentHash("$text\n"))).trust)
+    }
+
+    @Test
+    fun brokenGuidesAreRefused() {
+        val text = Guides.files.single { it.nameWithoutExtension == "ser-vs-estar" }.readText()
+        val changes = listOf(
+            "\"schemaVersion\": 1" to "\"schemaVersion\": 2",
+            "\"level\": \"A2\"" to "\"level\": \"Z9\"",
+            "\"ind.pres\"" to "\"ind.none\"",
+            "\"type\": \"table\"" to "\"type\": \"html\"",
+            "\"kind\": \"TIP\"" to "\"kind\": \"OTHER\"",
+            "\"id\": \"wybor\"" to "\"id\": \"sprawdz\"",
+            "\"summaryPl\"" to "\"summary\"",
+        )
+        for ((old, new) in changes) {
+            assertTrue(old, old in text)
+            assertThrows(new, IllegalArgumentException::class.java) { parseGuide(text.replaceFirst(old, new)) }
+        }
+        val end = Regex("\"highlightEnd\": \\d+")
+        assertThrows(IllegalArgumentException::class.java) { parseGuide(text.replaceFirst(end, "\"highlightEnd\": 999")) }
+    }
+
+    private fun GrammarGuide.texts(): List<String> = listOf(titlePl, summaryPl) + sections.map { it.titlePl } + blocks.flatMap { block ->
+        fun whole(spans: List<TextSpan>) = spans.joinToString("") { it.text }
+        when (block) {
+            is GrammarBlock.Prose -> listOf(whole(block.text))
+            is GrammarBlock.ComparisonTable -> (block.rows + listOf(block.headers)).flatten().map(::whole)
+            is GrammarBlock.Callout -> listOf(block.titlePl, whole(block.body))
+            is GrammarBlock.ExampleList -> block.items.flatMap { listOf(it.es, it.pl, it.whyPl) }
+            is GrammarBlock.InlineQuizRef -> listOf(block.titlePl, block.topic)
+            is GrammarBlock.CrossLink -> listOf(whole(block.text))
+        }
+    }
+}
+
+object Guides {
+    val files: List<File> = File(checkNotNull(System.getProperty("spanigation.repository")), "content/grammar")
+        .listFiles { file -> file.extension == "json" }.orEmpty().sortedBy { it.name }
+
+    /** Lazy, because the files are read on another thread, which would wait for this object to be ready. */
+    val all: List<GrammarGuide> by lazy {
+        val grammar = AssetGrammarRepository(
+            list = { files.map { it.name } },
+            open = { name -> files.single { it.name == name }.inputStream() },
+        )
+        runBlocking { grammar.guides() }
+    }
+}

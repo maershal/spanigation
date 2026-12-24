@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
@@ -19,7 +20,15 @@ import androidx.navigation.navArgument
 import io.github.maershal.spanigation.AppContainer
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.grammar.GrammarGuide
+import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
+import io.github.maershal.spanigation.domain.grammar.GrammarLinks
 import io.github.maershal.spanigation.domain.library.VerbFilter
+import io.github.maershal.spanigation.ui.grammar.GrammarGuideScreen
+import io.github.maershal.spanigation.ui.grammar.GrammarIndexScreen
+import io.github.maershal.spanigation.ui.grammar.GrammarNavigation
+import io.github.maershal.spanigation.ui.grammar.GrammarViewModel
+import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.home.HomeActions
 import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
@@ -49,6 +58,7 @@ import io.github.maershal.spanigation.ui.tenses.TenseGuideViewModel
 import io.github.maershal.spanigation.ui.tenses.TenseGuidesScreen
 import io.github.maershal.spanigation.ui.undo.UndoScreen
 import io.github.maershal.spanigation.ui.undo.UndoViewModel
+import kotlinx.coroutines.CancellationException
 
 private val HOME_ROUTE = Section.TODAY.route
 private const val PRACTICE_ROUTE = "practice"
@@ -66,6 +76,19 @@ private val PROGRESS_VERB_ROUTE = "${Section.PROGRESS.route}/{$VERB_ID}?$TENSE={
 /** Pages about tenses, opened from the library and still a part of it. */
 private const val TENSES_ROUTE = "tenses"
 private const val TENSE_GUIDE_ROUTE = "$TENSES_ROUTE/{$TENSE}"
+
+/**
+ * Guides to grammar, and the verbs and tenses opened from them. [BASE] is the route of the section they were opened in,
+ * or [ROUND] when a round lies below them and the bar with sections has to stay away.
+ */
+private const val GRAMMAR_ROUTE = "grammar"
+private const val BASE = "base"
+private const val ROUND = "round"
+private const val GUIDE_ID = "guideId"
+private const val GRAMMAR_GUIDE_ROUTE = "{$BASE}/grammar/{$GUIDE_ID}"
+private const val GRAMMAR_VERB_ROUTE = "{$BASE}/grammar/verb/{$VERB_ID}?$TENSE={$TENSE}"
+private const val GRAMMAR_TENSE_ROUTE = "{$BASE}/grammar/tense/{$TENSE}"
+private val GRAMMAR_ROUTES = setOf(GRAMMAR_GUIDE_ROUTE, GRAMMAR_VERB_ROUTE, GRAMMAR_TENSE_ROUTE)
 private const val IMPORT_ROUTE = "import"
 private const val UNDO_ROUTE = "undo"
 private const val SET_ROUTE = "set"
@@ -77,13 +100,12 @@ private const val LIBRARY_FILTER = "startFilter"
 @Composable
 fun SpanigationApp(container: AppContainer) {
     val navigation = rememberNavController()
-    val route = navigation.currentBackStackEntryAsState().value?.destination?.route
-    val section = sectionOf(route)
+    val section = sectionOf(navigation.currentBackStackEntryAsState().value)
     // The pattern of the navigation library for sections: each one keeps its state while another is open.
     val openSection: (Section) -> Unit = { target ->
         // Asked for only now: captured, it would make NavHost build its graph again after every navigation.
         val current = navigation.currentDestination?.route
-        if (target.route != current && target == sectionOf(current)) {
+        if (target.route != current && target == sectionOf(navigation.currentBackStackEntry)) {
             navigation.popBackStack(target.route, inclusive = false)
         } else if (target.route != current) {
             navigation.navigate(target.route) {
@@ -107,6 +129,29 @@ fun SpanigationApp(container: AppContainer) {
     val openSet = { navigation.navigate(SET_ROUTE) { launchSingleTop = true } }
     val openQuiz = { navigation.navigate(QUIZ_ROUTE) { launchSingleTop = true } }
     val openPractice = { navigation.navigate(PRACTICE_ROUTE) { launchSingleTop = true } }
+    // Part of the app, so they are read once. Until then, and if they are broken, other screens have no links to them.
+    val shelf by produceState(GuideShelf(), container) {
+        value = try {
+            GuideShelf(container.grammar.guides())
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            GuideShelf(failed = true)
+        }
+    }
+    // Verbs and guides lead to each other without end, so above one guide the next replaces it with all that it opened.
+    val openGuide = { base: String, guideId: String ->
+        val isAboveGuide = navigation.currentDestination?.route in GRAMMAR_ROUTES
+        if (isAboveGuide && navigation.getBackStackEntry(GRAMMAR_GUIDE_ROUTE).arguments?.getString(GUIDE_ID) == guideId) {
+            navigation.popBackStack(GRAMMAR_GUIDE_ROUTE, inclusive = false)
+        } else {
+            navigation.navigate("$base/grammar/$guideId") {
+                if (isAboveGuide) popUpTo(GRAMMAR_GUIDE_ROUTE) { inclusive = true }
+                launchSingleTop = true
+            }
+        }
+    }
+    val guidesIn = { base: String -> GuideLinks(shelf.links) { openGuide(base, it) } }
     WithSections(section, openSection) { modifier ->
         NavHost(
             navController = navigation,
@@ -178,7 +223,8 @@ fun SpanigationApp(container: AppContainer) {
                 }
                 ListeningWhileResumed(container.speaker)
                 val state by viewModel.state.collectAsStateWithLifecycle()
-                val goBack: () -> Unit = { navigation.popBackStack(Section.QUIZZES.route, inclusive = false) }
+                val goBack: () -> Unit = { navigation.popBackStack(QUIZ_ROUTE, inclusive = true) }
+                val isFromGuide = remember { navigation.previousBackStackEntry?.destination?.route == GRAMMAR_GUIDE_ROUTE }
                 LaunchedEffect(state.step == QuizStep.Closed) {
                     if (state.step == QuizStep.Closed) goBack()
                 }
@@ -189,10 +235,12 @@ fun SpanigationApp(container: AppContainer) {
                     onAllTenses = { verbId, tense ->
                         navigation.navigate("$QUIZ_ROUTE/$verbId/${tense.code}") { launchSingleTop = true }
                     },
+                    backLabel = if (isFromGuide) R.string.guide_back else R.string.quiz_back,
+                    guides = guidesIn(ROUND),
                 )
             }
             composable(QUIZ_VERB_ROUTE) { entry ->
-                VerbDestination(container, entry, R.string.tenses_back_to_book) {
+                VerbDestination(container, entry, R.string.tenses_back_to_book, guidesIn(ROUND)) {
                     navigation.popBackStack(QUIZ_VERB_ROUTE, inclusive = true)
                 }
             }
@@ -211,6 +259,7 @@ fun SpanigationApp(container: AppContainer) {
                     actions = viewModel,
                     onImport = openImport,
                     onTenseGuides = { navigation.navigate(TENSES_ROUTE) { launchSingleTop = true } },
+                    onGrammar = { navigation.navigate(GRAMMAR_ROUTE) { launchSingleTop = true } },
                     onOpenVerb = { verbId, tense, formId ->
                         // An argument left out is null. IDs and codes hold only characters that need no escaping.
                         val found = listOfNotNull(tense?.let { "$TENSE=${it.code}" }, formId?.let { "$FORM=$it" })
@@ -221,7 +270,7 @@ fun SpanigationApp(container: AppContainer) {
             }
             composable(LIBRARY_VERB_ROUTE, listOf(optional(TENSE), optional(FORM))) { entry ->
                 val isFromGuide = remember { navigation.previousBackStackEntry?.destination?.route == TENSE_GUIDE_ROUTE }
-                VerbDestination(container, entry, if (isFromGuide) R.string.guide_back else R.string.tenses_back_to_list) {
+                VerbDestination(container, entry, if (isFromGuide) R.string.guide_back else R.string.tenses_back_to_list, guidesIn(Section.LIBRARY.route)) {
                     navigation.popBackStack(LIBRARY_VERB_ROUTE, inclusive = true)
                 }
             }
@@ -232,17 +281,66 @@ fun SpanigationApp(container: AppContainer) {
                 )
             }
             composable(TENSE_GUIDE_ROUTE) { entry ->
-                val tense = checkNotNull(entry.arguments?.getString(TENSE)?.let(VerbCategory::fromCode))
-                val viewModel = viewModel { TenseGuideViewModel(tense, container.library, container.speaker) }
-                ListeningWhileResumed(container.speaker)
-                val state by viewModel.state.collectAsStateWithLifecycle()
-                TenseGuideScreen(
-                    state = state,
-                    actions = viewModel,
+                TenseGuideDestination(
+                    container, entry, R.string.guides_back, guidesIn(Section.LIBRARY.route),
                     onOpenVerb = { verbId, shown ->
                         navigation.navigate("${Section.LIBRARY.route}/$verbId?$TENSE=${shown.code}") { launchSingleTop = true }
                     },
                     onBack = { navigation.popBackStack(TENSE_GUIDE_ROUTE, inclusive = true) },
+                )
+            }
+            composable(GRAMMAR_ROUTE) {
+                GrammarIndexScreen(
+                    guides = shelf.guides,
+                    failed = shelf.failed,
+                    onOpen = { openGuide(Section.LIBRARY.route, it) },
+                    onBack = { navigation.popBackStack(GRAMMAR_ROUTE, inclusive = true) },
+                )
+            }
+            composable(GRAMMAR_GUIDE_ROUTE) { entry ->
+                val base = entry.base
+                val guideId = checkNotNull(entry.arguments?.getString(GUIDE_ID))
+                val viewModel = viewModel {
+                    GrammarViewModel(
+                        guideId, isInRound = base == ROUND, container.grammar, container.library, container.sessions, container.speaker,
+                    )
+                }
+                ListeningWhileResumed(container.speaker)
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                val isFromIndex = remember { navigation.previousBackStackEntry?.destination?.route == GRAMMAR_ROUTE }
+                LaunchedEffect(state.opensQuiz) {
+                    if (state.opensQuiz) {
+                        viewModel.quizOpened()
+                        openQuiz()
+                    }
+                }
+                GrammarGuideScreen(
+                    state = state,
+                    actions = viewModel,
+                    navigation = GrammarNavigation(
+                        onBack = { navigation.popBackStack(GRAMMAR_GUIDE_ROUTE, inclusive = true) },
+                        onOpenVerb = { navigation.navigate("$base/grammar/verb/$it") { launchSingleTop = true } },
+                        onOpenTense = { navigation.navigate("$base/grammar/tense/${it.code}") { launchSingleTop = true } },
+                        onOpenGuide = { openGuide(base, it) },
+                        onResumeQuiz = openQuiz,
+                        onImport = openImport,
+                    ),
+                    titles = shelf.refs,
+                    backLabel = if (isFromIndex) R.string.grammar_back_to_index else R.string.grammar_back,
+                )
+            }
+            composable(GRAMMAR_VERB_ROUTE, listOf(optional(TENSE))) { entry ->
+                VerbDestination(container, entry, R.string.guide_back, guidesIn(entry.base)) {
+                    navigation.popBackStack(GRAMMAR_VERB_ROUTE, inclusive = true)
+                }
+            }
+            composable(GRAMMAR_TENSE_ROUTE) { entry ->
+                TenseGuideDestination(
+                    container, entry, R.string.guide_back, guidesIn(entry.base),
+                    onOpenVerb = { verbId, shown ->
+                        navigation.navigate("${entry.base}/grammar/verb/$verbId?$TENSE=${shown.code}") { launchSingleTop = true }
+                    },
+                    onBack = { navigation.popBackStack(GRAMMAR_TENSE_ROUTE, inclusive = true) },
                 )
             }
             composable(Section.PROGRESS.route) {
@@ -275,7 +373,7 @@ fun SpanigationApp(container: AppContainer) {
                 )
             }
             composable(PROGRESS_VERB_ROUTE, listOf(optional(TENSE), optional(FORM))) { entry ->
-                VerbDestination(container, entry, R.string.progress_back) {
+                VerbDestination(container, entry, R.string.progress_back, guidesIn(Section.PROGRESS.route)) {
                     navigation.popBackStack(PROGRESS_VERB_ROUTE, inclusive = true)
                 }
             }
@@ -300,10 +398,11 @@ fun SpanigationApp(container: AppContainer) {
                     onAllTenses = { verbId, tense ->
                         navigation.navigate("$PRACTICE_ROUTE/$verbId/${tense.code}") { launchSingleTop = true }
                     },
+                    guides = guidesIn(ROUND),
                 )
             }
             composable(PRACTICE_VERB_ROUTE) { entry ->
-                VerbDestination(container, entry, R.string.tenses_back_to_book) {
+                VerbDestination(container, entry, R.string.tenses_back_to_book, guidesIn(ROUND)) {
                     navigation.popBackStack(PRACTICE_VERB_ROUTE, inclusive = true)
                 }
             }
@@ -334,9 +433,18 @@ fun SpanigationApp(container: AppContainer) {
     }
 }
 
+/** What is known about the guides, for all screens. No [guides] means that they are still being read, or have [failed]. */
+private class GuideShelf(val guides: List<GrammarGuide>? = null, val failed: Boolean = false) {
+    val refs: List<GrammarGuideRef> = guides.orEmpty().map { GrammarGuideRef(it.id, it.titlePl) }
+    val links = GrammarLinks(guides.orEmpty())
+}
+
+private val NavBackStackEntry.base: String get() = checkNotNull(arguments?.getString(BASE))
+
 /** A verb or a guide opened inside a section still belongs to it. */
-private fun sectionOf(route: String?): Section? = when (route) {
-    LIBRARY_VERB_ROUTE, TENSES_ROUTE, TENSE_GUIDE_ROUTE -> Section.LIBRARY
+private fun sectionOf(entry: NavBackStackEntry?): Section? = when (val route = entry?.destination?.route) {
+    LIBRARY_VERB_ROUTE, TENSES_ROUTE, TENSE_GUIDE_ROUTE, GRAMMAR_ROUTE -> Section.LIBRARY
+    in GRAMMAR_ROUTES -> Section.entries.find { it.route == entry?.base }
     PROGRESS_VERB_ROUTE -> Section.PROGRESS
     else -> Section.entries.find { it.route == route }
 }
@@ -349,7 +457,13 @@ private fun optional(name: String) = navArgument(name) {
 
 /** It never touches a round, so nothing done here counts as help. */
 @Composable
-private fun VerbDestination(container: AppContainer, entry: NavBackStackEntry, @StringRes backLabel: Int, onBack: () -> Unit) {
+private fun VerbDestination(
+    container: AppContainer,
+    entry: NavBackStackEntry,
+    @StringRes backLabel: Int,
+    guides: GuideLinks,
+    onBack: () -> Unit,
+) {
     val verbId = checkNotNull(entry.arguments?.getString(VERB_ID))
     val tense = entry.arguments?.getString(TENSE)?.let(VerbCategory::fromCode)
     val formId = entry.arguments?.getString(FORM)
@@ -358,5 +472,21 @@ private fun VerbDestination(container: AppContainer, entry: NavBackStackEntry, @
     }
     ListeningWhileResumed(container.speaker)
     val state by viewModel.state.collectAsStateWithLifecycle()
-    VerbScreen(state, viewModel, backLabel, onBack)
+    VerbScreen(state, viewModel, backLabel, onBack, guides = guides)
+}
+
+@Composable
+private fun TenseGuideDestination(
+    container: AppContainer,
+    entry: NavBackStackEntry,
+    @StringRes backLabel: Int,
+    guides: GuideLinks,
+    onOpenVerb: (verbId: String, tense: VerbCategory) -> Unit,
+    onBack: () -> Unit,
+) {
+    val tense = checkNotNull(entry.arguments?.getString(TENSE)?.let(VerbCategory::fromCode))
+    val viewModel = viewModel { TenseGuideViewModel(tense, container.library, container.speaker) }
+    ListeningWhileResumed(container.speaker)
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    TenseGuideScreen(state, viewModel, onOpenVerb, onBack, backLabel, guides)
 }

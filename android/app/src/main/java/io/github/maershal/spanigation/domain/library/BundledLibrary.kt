@@ -38,6 +38,8 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("czasowniki-401-430", "157efbe9750abe92024b7cf647798ffd4407000a281883da1ca14c4c647575bb"),
     PackRelease("zdania-01", "a0b413e8ba0462c5e680dcabc150400ff909a20e14672aba16cadc1ac8a4b777"),
     PackRelease("zdania-02", "6d12815adf991ac5c77d880be43a9bc97fbdd5c7ed2b11cb736795ed671cbfc0"),
+    // Approved in the project thread on 2026-12-24, with five forms of the subjunctive and of prohibitions.
+    PackRelease("grammar-quiz-01", "1384c20838f7fe137775b540fc5fa96684824177cf4b5fe75deb78d6fbe0aeb9"),
 )
 
 /** Approved packs that come with the app but are not in the library, e.g. because it is older than they are. */

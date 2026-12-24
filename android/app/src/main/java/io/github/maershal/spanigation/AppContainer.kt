@@ -5,6 +5,7 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import io.github.maershal.spanigation.data.content.AndroidPackFiles
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
@@ -19,6 +20,7 @@ import io.github.maershal.spanigation.data.speech.OfflineSpeaker
 import io.github.maershal.spanigation.data.timeChanges
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.ContentPackReader
+import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ProgressRepository
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
@@ -61,6 +63,10 @@ class AppContainer(context: Context) {
 
     val appInfo: AppInfo = readBuildAppInfo()
     val library: LibraryRepository = RoomLibraryRepository(database, Clock.systemUTC())
+    val grammar: GrammarRepository = AssetGrammarRepository(
+        list = { appContext.assets.list(AssetGrammarRepository.FOLDER).orEmpty().toList() },
+        open = { appContext.assets.open("${AssetGrammarRepository.FOLDER}/$it") },
+    )
     val packFiles: PackFiles = AndroidPackFiles(appContext.contentResolver, packReader)
     val packImport: PackImport = RoomPackImport(database, library, packReader, Clock.systemUTC())
     val changeHistory: ChangeHistory = RoomChangeHistory(database, Clock.systemUTC())

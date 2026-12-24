@@ -1,0 +1,632 @@
+{
+ "schemaVersion": 1,
+ "id": "indefinido-vs-imperfecto",
+ "titlePl": "Indefinido vs imperfecto",
+ "summaryPl": "Dwa czasy przeszłe: jeden opowiada, co się stało, drugi pokazuje, jak było. Polski aspekt pomaga, ale czasem myli.",
+ "level": "A2",
+ "relatedVerbs": [
+  "saber",
+  "conocer",
+  "querer",
+  "poder"
+ ],
+ "relatedCategories": [
+  "ind.pret",
+  "ind.impf",
+  "ind.perf"
+ ],
+ "sections": [
+  {
+   "id": "wybor",
+   "titlePl": "Wydarzenie albo tło",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Wyobraź sobie film. "
+      },
+      {
+       "text": "Imperfecto",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " to scenografia: pogoda, nastrój, zwyczaje, czynność w tle. "
+      },
+      {
+       "text": "Indefinido",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " to akcja: coś się zaczęło, skończyło albo przerwało tło."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Imperfecto: jak było"
+       }
+      ],
+      [
+       {
+        "text": "Indefinido: co się stało"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Tło: "
+        },
+        {
+         "text": "Hacía",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " frío.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Wydarzenie: "
+        },
+        {
+         "text": "Empezó",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " a nevar.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Zwyczaj: "
+        },
+        {
+         "text": "Íbamos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " a la playa cada verano.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Jeden raz: "
+        },
+        {
+         "text": "En 2019 ",
+         "es": true
+        },
+        {
+         "text": "fuimos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " a la playa.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Czynność w toku: "
+        },
+        {
+         "text": "Dormía",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": "…",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "To, co ją przerwało: "
+        },
+        {
+         "text": "…cuando ",
+         "es": true
+        },
+        {
+         "text": "sonó",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " el teléfono.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Wiek i godzina: "
+        },
+        {
+         "text": "Tenía",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " diez años.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Zmiana: "
+        },
+        {
+         "text": "Cumplió",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " diez años.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Cenábamos cuando llamó mi abuela.",
+       "highlightStart": 0,
+       "highlightEnd": 9,
+       "pl": "Jedliśmy/jadłyśmy kolację, kiedy zadzwoniła moja babcia.",
+       "whyPl": "Kolacja trwała w tle, więc cenábamos. Telefon to wydarzenie, więc llamó."
+      },
+      {
+       "es": "Cuando era pequeña, tenía un perro.",
+       "highlightStart": 7,
+       "highlightEnd": 10,
+       "pl": "Kiedy byłam mała, miałam psa.",
+       "whyPl": "Opis dawnego okresu bez podanych granic. Mówi kobieta; mężczyzna powie: era pequeño."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aspekt",
+   "titlePl": "Gdzie polski aspekt myli",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Czasownik dokonany („napisać”) zwykle prowadzi do "
+      },
+      {
+       "text": "indefinido",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". Niedokonany („pisać”) często znaczy "
+      },
+      {
+       "text": "imperfecto",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", ale nie wtedy, gdy mówisz o jednym zakończonym zdarzeniu, zamkniętym okresie albo liczbie powtórzeń."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Estudié cinco años en Granada.",
+       "highlightStart": 0,
+       "highlightEnd": 7,
+       "pl": "Studiowałem/studiowałam pięć lat w Grenadzie.",
+       "whyPl": "Po polsku czasownik niedokonany, ale pięć lat zamyka całość."
+      },
+      {
+       "es": "El año pasado vi esa serie tres veces.",
+       "highlightStart": 14,
+       "highlightEnd": 16,
+       "pl": "W zeszłym roku oglądałem/oglądałam ten serial trzy razy.",
+       "whyPl": "Policzone powtórzenia też zamykają całość."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Siempre nie przesądza o czasie",
+     "body": [
+      {
+       "text": "Określenia czasu tylko podpowiadają. "
+      },
+      {
+       "text": "Siempre ",
+       "es": true
+      },
+      {
+       "text": "comía",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " allí",
+       "es": true
+      },
+      {
+       "text": " opisuje zwyczaj. "
+      },
+      {
+       "text": "Siempre ",
+       "es": true
+      },
+      {
+       "text": "fue",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " amable conmigo",
+       "es": true
+      },
+      {
+       "text": " ocenia całą znajomość jako zamkniętą całość."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "znaczenia",
+   "titlePl": "Czasowniki, które zmieniają odpowiednik",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Czasownik"
+       }
+      ],
+      [
+       {
+        "text": "Imperfecto"
+       }
+      ],
+      [
+       {
+        "text": "Indefinido"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "saber",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "sabía",
+         "es": true
+        },
+        {
+         "text": ": wiedziałem/wiedziałam"
+        }
+       ],
+       [
+        {
+         "text": "supe",
+         "es": true
+        },
+        {
+         "text": ": dowiedziałem/dowiedziałam się"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "conocer",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "conocía",
+         "es": true
+        },
+        {
+         "text": ": znałem/znałam"
+        }
+       ],
+       [
+        {
+         "text": "conocí",
+         "es": true
+        },
+        {
+         "text": ": poznałem/poznałam"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "no querer",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "no quería",
+         "es": true
+        },
+        {
+         "text": ": nie chciałem/chciałam"
+        }
+       ],
+       [
+        {
+         "text": "no quise",
+         "es": true
+        },
+        {
+         "text": ": nie zgodziłem/zgodziłam się"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "poder",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "podía",
+         "es": true
+        },
+        {
+         "text": ": mogłem/mogłam"
+        }
+       ],
+       [
+        {
+         "text": "pude",
+         "es": true
+        },
+        {
+         "text": ": udało mi się"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Najczęstsze odpowiedniki, nie sztywna reguła",
+     "body": [
+      {
+       "text": "O sensie decyduje całe zdanie. "
+      },
+      {
+       "text": "Supe",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " la respuesta",
+       "es": true
+      },
+      {
+       "text": " może też znaczyć, że w danej chwili znałem/znałam odpowiedź."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "perfecto",
+   "titlePl": "A co z perfecto",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "W większości Hiszpanii o tym, co stało się w okresie, który jeszcze trwa ("
+      },
+      {
+       "text": "hoy",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "esta semana",
+       "es": true
+      },
+      {
+       "text": "), mówi się w "
+      },
+      {
+       "text": "pretérito perfecto",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Okres trwa"
+       }
+      ],
+      [
+       {
+        "text": "Okres się skończył"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Hoy ",
+         "es": true
+        },
+        {
+         "text": "he ido",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " al médico.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Ayer ",
+         "es": true
+        },
+        {
+         "text": "fui",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " al médico.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Este año ",
+         "es": true
+        },
+        {
+         "text": "hemos viajado",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " mucho.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "El año pasado ",
+         "es": true
+        },
+        {
+         "text": "viajamos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " mucho.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Nie wszędzie tak samo",
+     "body": [
+      {
+       "text": "W Galicji, Asturii, na Wyspach Kanaryjskich i w dużej części Ameryki także o dzisiejszych wydarzeniach możesz usłyszeć "
+      },
+      {
+       "text": "indefinido",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Hoy ",
+       "es": true
+      },
+      {
+       "text": "fui",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " al médico",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sprawdz",
+   "titlePl": "Sprawdź się",
+   "blocks": [
+    {
+     "type": "quiz",
+     "titlePl": "Indefinido czy imperfecto?",
+     "topic": "Indefinido vs imperfecto",
+     "exerciseIds": [
+      "grammar-quiz-01.16",
+      "grammar-quiz-01.17",
+      "grammar-quiz-01.18",
+      "grammar-quiz-01.19",
+      "grammar-quiz-01.20"
+     ]
+    }
+   ]
+  }
+ ]
+}

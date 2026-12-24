@@ -40,6 +40,12 @@ class FilterSnapshotTest {
     }
 
     @Test
+    fun namedSentencesAndTheChoiceOfVerbsAreKept() {
+        val filter = SessionFilter(exerciseIds = setOf("grammar-quiz-01.01"), verbChoice = setOf("ser", "estar"))
+        assertEquals(filter, FilterSnapshot.decodeOrNull(FilterSnapshot.encode(filter)))
+    }
+
+    @Test
     fun unreadableFiltersAreNull() {
         assertEquals(SessionFilter(), FilterSnapshot.decodeOrNull("{}"))
         val unreadable = listOf(
