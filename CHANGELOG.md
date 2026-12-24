@@ -124,3 +124,4 @@
 - Baza przechodzi z wersji 6 do 7 bez utraty danych. Przy pomyłce zapisuje identyfikator podanej formy, nigdy wpisany tekst.
 - Osoby przy formach zapisane tak samo jak na listach: „nosotros/as” i „vosotros/as”.
 - 88 form nieregularnych, np. *soy*, *voy* i *estoy*, ma teraz objaśnienie budowy. Nowa instalacja dostaje je od razu, a istniejąca może je zatwierdzić w imporcie.
+- Przy rozkazach 58 czasowników, np. *gustar* i *llover*, widać teraz „Nie dotyczy” z powodem zamiast „Brak danych”.

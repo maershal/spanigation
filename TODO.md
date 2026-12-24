@@ -197,9 +197,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po wyszukiwaniu i bibliotece (P06)
 - [x] Objaśnienia 88 form sprawdzone przez `spanish-checker` i za zgodą właściciela przeniesione do `content/objasnienia-form-nieregularnych.json` (2026-12-24, decyzja 237).
 - [x] Paczka wbudowana w aplikację (`APPROVED_LIBRARY`) za zgodą właściciela (2026-12-24).
-- [ ] Na telefonie właściciela zatwierdzić ją z listy w imporcie: istniejąca biblioteka nie zmienia się sama.
-- [ ] Szkic „Nie dotyczy” z raportem tworzy `python -m factory gaps`. Przed przeniesieniem do `content/`: `spanish-checker` na ostatecznej wersji i zgoda właściciela.
-- [ ] Decyzja właściciela: czy „Nie dotyczy” ma obejmować rozkazy rzadkie, ale istniejące, np. *sepa usted*. Specyfikacja mówi o potwierdzonych wyjątkach.
+- [ ] Na telefonie właściciela zatwierdzić obie paczki, `objasnienia-form-nieregularnych` i `rozkazy-nie-dotyczy`, z listy w imporcie: istniejąca biblioteka nie zmienia się sama.
+- [x] „Nie dotyczy” przy rozkazach 58 czasowników, także rzadkich, za zgodą właściciela w `content/rozkazy-nie-dotyczy.json` i w aplikacji (2026-12-24, decyzja 238).
 - [ ] Dodać karty z rozkazem dla *estar*, *importar*, *perderse* i *querer* albo zostawić „Brak danych”.
 - [ ] Obejrzeć siatkę, odznaki i „Przejdź do…” w obu motywach, na 320 dp z tekstem 200% i z TalkBackiem.
 - [ ] Zmierzyć na telefonie szukanie w środku słów.

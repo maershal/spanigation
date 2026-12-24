@@ -239,6 +239,8 @@ Emulator (API 37), 2026-12-24:
 
 Paczka `content/objasnienia-form-nieregularnych.json` (88 objaśnień, [decyzja](DECISIONS.md) 237), 2026-12-24: `factory check` razem z biblioteką bez błędów, 874 testy narzędzia, a typ zmiany każdej formy zgadza się z jej regułą w testach lokalnych. Za osobną zgodą właściciela jest wbudowana w aplikację: razem 25 paczek i 14 625 objaśnień. Testy lokalne i lint bez błędów. Emulator (API 37), `StarterDeckTest` i `MainActivityTest` na `b42cf05`: 37 z 37. Telefon właściciela jeszcze jej nie ma.
 
+Paczka `content/rozkazy-nie-dotyczy.json` (290 wpisów „Nie dotyczy” dla 58 czasowników, [decyzja](DECISIONS.md) 238), 2026-12-24: treść taka sama jak w szkicu, który sprawdził `spanish-checker`; `factory check` razem z biblioteką bez błędów. Wbudowana w aplikację: razem 26 paczek.
+
 Niesprawdzone: brzmienie „Posłuchaj” (emulator nie ma głosu es-ES), okno liter i książka w ciemnym motywie i przy 200%, TalkBack, telefon właściciela.
 
 ## Filtry, wyłączenia i ulubione (P05, 11b)
