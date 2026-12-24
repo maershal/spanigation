@@ -230,8 +230,8 @@ class RoomLibraryRepository(
 
     private suspend fun formCandidates(filter: FormFilter, exclusions: PracticeExclusions): List<FormCandidate> =
         dao.formCandidates(
-            anyCategory = filter.categories.isEmpty(),
-            categories = filter.categories.map { it.code },
+            anyCategory = filter.askedCategories.isEmpty(),
+            categories = filter.askedCategories.map { it.code },
             anyPerson = filter.persons.isEmpty(),
             persons = filter.persons.map { it.code },
             anyRegularity = filter.regularities.isEmpty(),
@@ -252,8 +252,8 @@ class RoomLibraryRepository(
             return PoolSize.of(if (ignoresExclusions) formCandidates(filter, PracticeExclusions()) else formCandidates(filter))
         }
         return dao.countFormPool(
-            anyCategory = filter.categories.isEmpty(),
-            categories = filter.categories.map { it.code },
+            anyCategory = filter.askedCategories.isEmpty(),
+            categories = filter.askedCategories.map { it.code },
             anyPerson = filter.persons.isEmpty(),
             persons = filter.persons.map { it.code },
             anyRegularity = filter.regularities.isEmpty(),
@@ -276,8 +276,8 @@ class RoomLibraryRepository(
     ): List<ExerciseCandidate> = database.withTransaction {
         val exclusions = practiceExclusions()
         dao.exerciseCandidates(
-            anyCategory = filter.categories.isEmpty(),
-            categories = filter.categories.map { it.code },
+            anyCategory = filter.askedCategories.isEmpty(),
+            categories = filter.askedCategories.map { it.code },
             anyPerson = filter.persons.isEmpty(),
             persons = filter.persons.map { it.code },
             anyRegularity = filter.regularities.isEmpty(),

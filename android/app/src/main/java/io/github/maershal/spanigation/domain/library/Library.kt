@@ -186,7 +186,8 @@ data class FormCandidate(val formId: String, val slot: FormSlot, val revision: I
 data class ExerciseCandidate(val exerciseId: String, val target: FormSlot, val revision: Int)
 
 /**
- * An empty set or a null [maxRank] means no restriction.
+ * An empty set or a null [maxRank] means no restriction, but no [categories] leave out the advanced ones, see
+ * [withAdvanced].
  * In [regularities] and [pronominal] a null element selects verbs with no data, which are never guessed.
  * To leave out pronominal verbs use [NON_PRONOMINAL_OR_UNKNOWN], not false alone.
  */
@@ -203,7 +204,13 @@ data class FormFilter(
     /** Endings of the infinitive out of [INFINITIVE_ENDINGS], see [infinitiveEnding]. */
     val endings: Set<String> = emptySet(),
     val favoritesOnly: Boolean = false,
+    /** Only matters while [categories] are empty: true means every tense, false every tense but [VerbCategory.isAdvanced]. */
+    val withAdvanced: Boolean = false,
 ) {
+    /** Tenses to ask about. Empty when there is no restriction at all. */
+    val askedCategories: Set<VerbCategory>
+        get() = if (categories.isNotEmpty() || withAdvanced) categories else BASIC_CATEGORIES
+
     /** Cues that may be shown for [slot], or null when [pronouns] rule the form out. */
     fun allowedPronouns(slot: FormSlot): List<String>? {
         val all = slot.category.pronouns(slot.person)
@@ -219,6 +226,8 @@ data class FormFilter(
         allowedPronouns(target) == target.category.pronouns(target.person)
 
     companion object {
+        private val BASIC_CATEGORIES = VerbCategory.entries.filterNot { it.isAdvanced }.toSet()
+
         /**
          * For [pronominal]: every verb that is not known to be pronominal. The bundled packs state only true and leave
          * the field out otherwise, so false alone would match none of their verbs.

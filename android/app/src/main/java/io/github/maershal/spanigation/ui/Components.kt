@@ -286,6 +286,17 @@ private val dayAndTime = DateTimeFormatter.ofPattern("d MMMM, HH:mm", Locale.for
 /** E.g. *21 grudnia, 18:05*, in the time zone of the phone. */
 fun polishTime(time: Instant): String = dayAndTime.format(time.atZone(ZoneId.systemDefault()))
 
+/** The Polish name of a group of tenses. */
+@get:StringRes
+val CategoryGroup.moodLabel: Int
+    get() = when (this) {
+        CategoryGroup.INDICATIVO_START, CategoryGroup.INDICATIVO_FURTHER -> R.string.tenses_indicative
+        CategoryGroup.SUBJUNTIVO -> R.string.tenses_subjunctive
+        CategoryGroup.IMPERATIVO -> R.string.set_commands
+        CategoryGroup.NON_FINITE -> R.string.set_non_finite
+        CategoryGroup.PERIPHRASIS -> R.string.set_periphrasis
+    }
+
 /** E.g. *Indicativo · Presente*. Other groups name the mood in the category itself, or have none. */
 fun categoryLabel(category: VerbCategory): String = when (category.group) {
     CategoryGroup.INDICATIVO_START, CategoryGroup.INDICATIVO_FURTHER -> "Indicativo · ${category.nameEs}"

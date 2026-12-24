@@ -272,6 +272,30 @@ class MainActivityTest {
         assertEquals(before, storedAttempts())
     }
 
+    /** Library → guides → one tense → a verb of its table, and back the same way. */
+    @Test
+    fun tenseGuidesBelongToTheLibrary() {
+        openSection("Biblioteka")
+        waitFor("430 haseł")
+        composeRule.onNodeWithText("Przewodnik po czasach").performClick()
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do biblioteki"), TIMEOUT)
+        composeRule.onNode(hasText("Presente") and hasClickAction()).performScrollTo().performClick()
+        waitFor("Otwórz odmianę: tener, tengo")
+        composeRule.onNodeWithText("Otwórz odmianę: tener, tengo").performScrollTo().performClick()
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do przewodnika"), TIMEOUT)
+        waitFor("tenemos")
+        back()
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do listy czasów"), TIMEOUT)
+        openSection("Dzisiaj")
+        waitFor("Zestaw")
+        openSection("Biblioteka")
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do listy czasów"), TIMEOUT)
+        back()
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do biblioteki"), TIMEOUT)
+        back()
+        waitFor("430 haseł")
+    }
+
     /** Whether there are answers yet depends on the tests run before, so only the way there and back is checked. */
     @Test
     fun progressOpensFromItsSectionAndBackLeadsToToday() {

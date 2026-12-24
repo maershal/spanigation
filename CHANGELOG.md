@@ -103,3 +103,7 @@
 - Gdy kolejności lub układu listy nie uda się zapisać, lista się nie zmienia, a aplikacja o tym mówi.
 - Nowa sekcja „Postępy”: cel dzienny, seria dni, mapa aktywności, skuteczność według sposobu odpowiadania i czasu, trudne formy oraz kroki powtórek.
 - „Dzisiaj” pokazuje pasek celu dziennego oraz liczbę kart do poprawy, zaległych i nowych.
+- „Przewodnik po czasach” w Bibliotece: dla każdego z 20 czasów sposób tworzenia, tabela końcówek, typowe nieregularności, częste określenia i zdanie z *hablar*. Działa także dla czasów, których jeszcze nie ma w bibliotece.
+- „O czasie” w książce i przy haśle zaczyna się od tabeli końcówek i jest dostępne przy każdym czasie.
+- „Zmień zestaw” pokazuje pod każdym czasem zdanie z wyróżnioną formą, a rzadsze czasy odsłania dopiero „Pokaż czasy zaawansowane”.
+- Po wybraniu osób można dołączyć formy nieosobowe: *gerundio* i *participio*.

@@ -29,6 +29,7 @@ internal data class FilterSnapshot(
     val hidePerson: Boolean = false,
     val endings: List<String> = emptyList(),
     val favoritesOnly: Boolean = false,
+    val withAdvanced: Boolean = false,
 ) {
     fun toDomain() = SessionFilter(
         forms = FormFilter(
@@ -41,6 +42,7 @@ internal data class FilterSnapshot(
             includeUnranked = includeUnranked,
             endings = endings.mapTo(mutableSetOf()) { ending -> known(ending, ending.takeIf { it in INFINITIVE_ENDINGS }) },
             favoritesOnly = favoritesOnly,
+            withAdvanced = withAdvanced,
         ),
         levels = levels.mapTo(mutableSetOf()) { Level.valueOf(it) },
         topics = topics.toSet(),
@@ -66,6 +68,7 @@ internal data class FilterSnapshot(
                 hidePerson = filter.hidePerson,
                 endings = filter.forms.endings.toList(),
                 favoritesOnly = filter.forms.favoritesOnly,
+                withAdvanced = filter.forms.withAdvanced,
             ),
         )
 

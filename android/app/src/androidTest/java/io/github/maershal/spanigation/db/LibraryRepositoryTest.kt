@@ -358,6 +358,7 @@ class LibraryRepositoryTest {
             FormFilter(endings = setOf("ir")),
             FormFilter(endings = setOf("ar", "er"), regularities = setOf(Regularity.REGULAR)),
             FormFilter(favoritesOnly = true),
+            FormFilter(withAdvanced = true),
         )
         db.repository.setFavorite("oir", true)
         suspend fun assertSame() {
@@ -381,6 +382,25 @@ class LibraryRepositoryTest {
     }
 
     /** The numbers given by the owner for the first 400 verbs, and those of the whole library. */
+    @Test
+    fun advancedTensesAreAskedForOnlyOnPurpose() = runBlocking {
+        db.import(MIXED_PACK)
+        db.import(
+            """{"schemaVersion": 1, "packId": "advanced", "titlePl": "Rzadsze", "locale": "es-ES", "source": "test",
+               "verbs": [], "exercises": [],
+               "forms": [{"id": "ser.futperf.1sg", "verbId": "ser", "category": "ind.futperf", "person": "1sg", "answers": ["habré sido"]}]}""",
+        )
+        suspend fun asked(filter: FormFilter): Boolean {
+            val ids = db.repository.formCandidates(filter).map { it.formId }
+            assertEquals("$filter", ids.size, db.repository.countFormPool(filter).cards)
+            return "ser.futperf.1sg" in ids
+        }
+        assertFalse(asked(FormFilter()))
+        assertTrue(asked(FormFilter(withAdvanced = true)))
+        assertTrue(asked(FormFilter(categories = setOf(VerbCategory.FUTURE_PERFECT))))
+        assertFalse(asked(FormFilter(categories = setOf(VerbCategory.PRETERITE), withAdvanced = true)))
+    }
+
     @Test
     fun kindsOfVerbsAreCountedInTheRealLibrary() = runBlocking {
         db.wholeLibraryLoader().load()

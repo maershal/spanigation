@@ -111,7 +111,7 @@ def test_ties_are_stable_and_a_missing_source_blocks_the_ranking():
 def test_published_packs_have_no_problems():
     deck, madrid = load("talia-startowa-01.json"), json.loads((ROOT / "docs" / "madryt-demo.json").read_text("utf-8"))
     assert [len(deck[k]) for k in ("verbs", "forms", "builds", "notes", "exercises")] == [12, 72, 72, 1, 0]
-    batch = tuple(load(f"{r}.json") for r in RELEASES if r.startswith("czasowniki-"))
+    batch = tuple(load(f"{r.id}.json") for r in RELEASES.values() if r.folder.name == "content" and r.id.startswith("czasowniki-"))
     for path in CONTENT.glob("*.json"):
         if path.name != "talia-12.json":
             assert problems(path.read_bytes(), (deck, madrid, *batch)) == [], path.name

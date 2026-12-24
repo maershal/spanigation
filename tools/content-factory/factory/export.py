@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .engine import CATEGORIES, FIVE, conjugate, is_regular
-from .lexicon import CORE, FIFTH, FOURTH, NO_COMMANDS, NO_COMMANDS_FIFTH, SECOND, THIRD, Verb
+from .lexicon import CORE, FIFTH, FOURTH, NO_COMMANDS, NO_COMMANDS_FIFTH, NO_JUST_DONE, NO_PROGRESSIVE, NO_PROHIBITIONS, SECOND, THIRD, Verb
 from .notes import NOTES
 from .ranking import ranks
 from .whole import explain
@@ -22,6 +22,25 @@ NOT_TAUGHT = "Polecenie twierdzące z tym czasownikiem jest w codziennym języku
 # library and not a form to rule out.
 COMMANDS_IN_USE = frozenset({"estar", "importar", "perderse", "querer"})
 START = (("presente", "ind.pres"), ("indefinido", "ind.pret"), ("imperfecto", "ind.impf"), ("perfecto", "ind.perf"))
+
+DRAFT = "Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka napisane przez AI. Szkic, niezatwierdzony do nauki. "
+# One category in one pack, from the most useful to the rarest: wave, name, category, verbs without natural cards.
+WAVES = (
+    ("A", "pluscuamperfecto", "ind.plup", frozenset()),
+    ("A", "condicional", "ind.cond", frozenset()),
+    ("A", "zakazy", "imp.neg", NO_PROHIBITIONS),
+    ("A", "subjuntivo-presente", "subj.pres", frozenset()),
+    ("B", "gerundio", "nf.ger", frozenset()),
+    ("B", "participio", "nf.part", frozenset()),
+    ("B", "subjuntivo-imperfecto", "subj.impf", frozenset()),
+    ("B", "ir-a", "peri.ir_a", frozenset({"haber"})),
+    ("B", "estar-gerundio", "peri.estar_ger", NO_PROGRESSIVE),
+    ("B", "acabar-de", "peri.acabar_de", NO_JUST_DONE),
+    ("C", "futuro-compuesto", "ind.futperf", frozenset()),
+    ("C", "condicional-compuesto", "ind.condperf", frozenset()),
+    ("C", "subjuntivo-perfecto", "subj.perf", frozenset()),
+    ("C", "subjuntivo-pluscuamperfecto", "subj.plup", frozenset()),
+)
 
 
 @dataclass(frozen=True)
@@ -74,6 +93,10 @@ RELEASES = {release.id: release for release in (
     # The older packs stay as they are; this one only adds places to their verbs.
     Release("miejsca-w-rankingu-1-35", "Miejsca w rankingu – pierwsze 35 czasowników", FREQUENCY,
             TOOL.parents[1] / "content", (), CORE + SECOND, ranked=True),
+    # Drafts of the remaining fourteen categories. They move to content/ only after the owner accepts them.
+    *(Release(f"czasowniki-1-400-{name}", f"400 czasowników – {name.replace('-', ' ')}", DRAFT + FREQUENCY, TOOL / "out",
+              (category,), tuple(v for v in LEARNT if v.lemma not in left_out), notes=True, ranked=True)
+      for _, name, category, left_out in WAVES),
     # Drafts that wait for spanish-checker and the owner. They only add records to verbs of the approved packs.
     Release("szkic-rozkazy-nie-dotyczy", "Szkic – rozkazy, których nie uczymy",
             "Uzasadnienia napisane przez AI. Szkic do sprawdzenia, niezatwierdzony do nauki.", TOOL / "out", ("imp.aff",),

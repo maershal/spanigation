@@ -220,3 +220,10 @@
 | Core KTX, Lifecycle Runtime | Pochodzą z szablonu; Lifecycle przyda się sesjom |
 | Navigation Compose | Wymagana w etapie 01; na razie jeden ekran |
 | JUnit, AndroidX Test, Espresso, Compose UI Test | Testy lokalne i na emulatorze |
+| 193 | 2026-12-24 | Cztery rzadsze czasy (*futuro compuesto*, *condicional compuesto*, *pretérito perfecto* i *pluscuamperfecto de subjuntivo*) nie wchodzą do zestawu bez ograniczeń. Zestaw zapisuje osobno, że mają się w nim znaleźć | Polecenie właściciela: domyślnie ukryte. Nowy import nie dokłada ich sam do ćwiczeń, a stare zestawy i rundy czyta się bez migracji |
+| 194 | 2026-12-24 | Wyłączenie „Pokaż czasy zaawansowane” w „Zmień zestaw” także je odznacza | Zaznaczony czas nie może być niewidoczny |
+| 195 | 2026-12-24 | Tabele końcówek, grupy nieregularne, określenia i zdania z *hablar* są w kodzie aplikacji (`TenseFormation`), a nie w paczkach | Schemat v1 się nie zmienia, a przewodnik działa przed importem. Test porównuje przykłady z zatwierdzonymi paczkami |
+| 196 | 2026-12-24 | „? O czasie” jest przy każdym czasie hasła. Bez notki strona pokazuje tabelę i mówi, że notki brak | Zmienia decyzję, że przycisk jest tylko przy czasie z notką: tabela jest zawsze |
+| 197 | 2026-12-24 | „Dołącz formy nieosobowe” pojawia się tylko przy wybranych osobach i czasie bez osób. Odznaczenie kolejnej osoby nie cofa tego wyboru | Wcześniej zawężenie osób po cichu pomijało *gerundio* i *participio* |
+| 198 | 2026-12-24 | Szkice *estar* + *gerundio* i *acabar de* pomijają czasowniki, które brzmią w nich nienaturalnie, bez wpisu „Nie dotyczy” | Forma istnieje, tylko nie warto jej ćwiczyć. *Haber* nie ma tych konstrukcji wcale |
+| 199 | 2026-12-24 | Zakazy mają własną, krótszą listę pominięć niż rozkazy: 42 czasowniki zamiast 58 | Decyzja właściciela. *No te enfades* czy *no tardes* słychać na co dzień, choć takich rozkazów twierdzących się nie używa |

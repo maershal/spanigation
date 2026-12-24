@@ -34,6 +34,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 12. **Filtry, wyłączenia i ulubione** (P05 z 11b, [decyzje](DECISIONS.md) 172–178). W kodzie, czekają na odbiór właściciela.
 13. **Wyszukiwanie i biblioteka** (P06). Szukanie w środku słów, kolejność trafień, siatka, „Przejdź do…”, odznaki i szybki odsłuch ([decyzje](DECISIONS.md) 179–184) są w kodzie. Szkice brakujących objaśnień i wpisów „Nie dotyczy” (decyzja 185) czekają na zatwierdzenie właściciela.
 14. **Postępy** (P07). Cel dzienny, seria dni, mapa aktywności, skuteczność, trudne formy i kroki powtórek ([decyzje](DECISIONS.md) 186–192) są w kodzie i czekają na odbiór właściciela.
+15. **Przewodniki po czasach** (P09). Tabele końcówek, grupy nieregularne i zdania z *hablar* dla 20 czasów, czasy zaawansowane i formy nieosobowe w „Zmień zestaw” ([decyzje](DECISIONS.md) 193–198) są w kodzie i czekają na odbiór właściciela.
 
 ## Przygotowanie treści
 
@@ -50,6 +51,7 @@ Osobny tor, niezależny od ekranów. Zasady: [decyzje](DECISIONS.md) 116–128 i
 | CF-3 | Ranking 100 czasowników | Ukończony; ranking na podstawie COR92 i ParlaMint-ES |
 | Partia 3 | 70 czasowników z pozycjami, razem 105 | Zatwierdzona na telefonie właściciela |
 | Partia 4 | 295 czasowników do A2 i wczesnego B1, futuro i rozkazy, razem 400 | Zatwierdzona na telefonie właściciela |
+| P09 | 14 brakujących czasów dla 400 czasowników, paczka na czas, z notkami | Szkice w `out/`, czekają na zatwierdzenie właściciela |
 | CF-4 | Znaczenia, zdania i notki dla 100 czasowników | Znaczenia i cztery notki gotowe; 75 zdań dla 25 najczęstszych czasowników zatwierdzone i wbudowane; zostają zdania dla miejsc 26–100 |
 | CF-5 | Pomiary i projekt formatu v2 przed progiem 500 | Po CF-4 |
 | R09 | Skalowanie do 500, 1000 i 2000 | Częściowo: 400 na życzenie właściciela. Dalej wstrzymane do czasu kopii prywatnej (etap 12) |

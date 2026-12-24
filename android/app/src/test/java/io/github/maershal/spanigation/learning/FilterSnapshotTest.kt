@@ -33,6 +33,13 @@ class FilterSnapshotTest {
     }
 
     @Test
+    fun advancedTensesAreKeptAndAnOldFilterLeavesThemOut() {
+        val filter = SessionFilter(FormFilter(withAdvanced = true))
+        assertEquals(filter, FilterSnapshot.decodeOrNull(FilterSnapshot.encode(filter)))
+        assertEquals(false, FilterSnapshot.decodeOrNull("""{"favoritesOnly":true}""")?.forms?.withAdvanced)
+    }
+
+    @Test
     fun unreadableFiltersAreNull() {
         assertEquals(SessionFilter(), FilterSnapshot.decodeOrNull("{}"))
         val unreadable = listOf(
