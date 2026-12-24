@@ -136,7 +136,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Zrzuty 02, 03, 05 i 06 pokazują jeszcze stary znak ✓ i przyciski bez ikon. Odświeżyć przy następnej zmianie karty.
 
 ## Po Postępach (P07)
-- [ ] Testy na emulatorze, razem z nowymi `StatsDaoTest` i `ProgressFlowTest`.
+- [x] Testy na emulatorze, razem z nowymi `StatsDaoTest` i `ProgressFlowTest` (2026-12-24).
 - [x] `docs/01-Wymagania.md`, rozdział C: usunięte zdanie, że cel dzienny nie należy do tej wersji (zgoda właściciela 2026-12-24).
 - [ ] Właściciel ocenia na telefonie, czy cel domyślny 20 i układ ekranu są wygodne.
 - [ ] Na telefonie z TalkBackiem: czy podsumowanie mapy aktywności wystarcza bez oglądania siatki.
