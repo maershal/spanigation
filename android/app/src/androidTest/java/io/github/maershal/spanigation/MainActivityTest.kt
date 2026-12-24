@@ -40,6 +40,7 @@ import io.github.maershal.spanigation.domain.library.PracticeTarget
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -49,6 +50,9 @@ import org.junit.runner.RunWith
 class MainActivityTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Before
+    fun waitForTheLibrary() = composeRule.activity.waitForFirstLoad()
 
     @Test
     fun startScreenShowsPracticeAndTrialBuild() {

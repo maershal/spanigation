@@ -27,8 +27,10 @@ import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.waitForFirstLoad
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,6 +41,9 @@ import org.junit.runner.RunWith
 class GrammarNavigationTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
+
+    @Before
+    fun waitForTheLibrary() = compose.activity.waitForFirstLoad()
 
     @Test
     fun verbsAndGuidesLeadToEachOtherWithoutPilingUp() {
