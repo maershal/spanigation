@@ -47,7 +47,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - Ikona w nagłówku „Przewodnika po czasach” zamienia listę na „Mapę czasów”: 18 czasów osobowych wokół linii „teraz”, a niżej *gerundio* i *participio*. Czasy wybrane w „Zmień zestaw” mają znacznik. Znak czasu jest też na karcie, w „Postępach” i w „Mapie opanowania”, a osoby stoją tam w siatce 2×3.
 
-- Poradnik ma piętnaście przewodników gramatycznych z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Dziesięć z nich nie ma quizu, bo ich tematem nie są formy czasowników. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
+- Poradnik ma piętnaście przewodników gramatycznych z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Dziesięć z nich nie ma quizu, bo ich tematem nie są formy czasowników. Obok stoi pięć szkiców z napisem „Szkic do sprawdzenia”. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
 
 - „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
 
@@ -190,6 +190,19 @@ Niewykonane: TalkBack, prawdziwy telefon.
 Wymagające właściciela: Pixel 8 Pro z prawdziwym Gboardem w obu motywach, TalkBack na pasku akcentu.
 
 Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przykład po wyborze opcji stoją pod przyciskami, trzeba do nich przewinąć.
+
+## Przewodniki gramatyczne, fala 2
+
+2026-12-25 ([decyzja](DECISIONS.md) 300). Pięć nowych plików w `content/grammar/`, napisanych od zera. Kod aplikacji, `APPROVED_GUIDES`, `docs/`, baza (wersja 7) i uprawnienia są bez zmian.
+
+Wykonane w chmurze:
+- 436 z 437 testów lokalnych, lint i kompilacja, także testów na emulator. Nie przechodzi tylko `everyGuideOfTheAppIsApproved`, celowo: szkice czekają na zgodę właściciela.
+- Test przewodników w narzędziu do treści, 4 z 4. Pozostałych testów narzędzia nie powtarzano, bo jego kod się nie zmienił.
+- Formy czasowników sprawdzone przez `factory show`.
+- `spanish-checker`: 2 błędy i 12 uwag, wszystkie uwzględnione; ponowna kontrola całości bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `GrammarFlowTest`, `GrammarNavigationTest` i `GuideHubFlowTest`, bez błędów.
+
+Niewykonane: emulator, telefon, TalkBack.
 
 ## Przewodniki gramatyczne, fala 1
 

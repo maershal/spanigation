@@ -399,3 +399,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Obejrzeć nowe przewodniki w ciemnym motywie.
 - [ ] Sprawdzić na dle.rae.es: *constipado* („przeziębiony”), *diván* i *contestar*.
 - [ ] Na telefonie z TalkBackiem: tabela wymowy w „Alfabet, sylaby i akcent”, w której hiszpański głos czyta pojedyncze litery i końcówki.
+
+## Po przewodnikach fali 2
+- [ ] Właściciel: przeczytać 5 szkiców i zgodzić się na ich treść. Dopiero wtedy dopisać skróty do `APPROVED_GUIDES`. Do tego czasu `everyGuideOfTheAppIsApproved` celowo nie przechodzi, a PR czeka.
+- [ ] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` i `GuideHubFlowTest`.

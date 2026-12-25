@@ -147,3 +147,4 @@
 - „Poradnik”, nowa zakładka na dolnym pasku: wyszukiwarka tematów i czasów, „Mapa czasów”, lista 20 czasów i przewodniki gramatyczne na kafelkach, według działu lub poziomu. Przeczytany przewodnik można oznaczyć.
 - W „Bibliotece” zamiast menu jest jeden przycisk „Importuj paczkę”.
 - Dziesięć nowych przewodników w „Poradniku”: rzeczowniki, zaimki osobowe i *usted*, przymiotniki, pytania i przeczenia, przyimki, wymowa i akcent, *gustar*, *lo, la, le*, *hace* i *desde* oraz fałszywi przyjaciele. Porównują hiszpański z polskim, a tam, gdzie to pomaga, także z angielskim.
+- Pięć kolejnych przewodników, na razie jako szkice: *saber* i *conocer*, znaczenia *se*, zdania z *si*, czasowniki z przyimkami oraz *muy* i *mucho*.
