@@ -201,11 +201,39 @@ class QuizFlowTest {
     fun shownTenseRefusesTheOtherForm() {
         startMixed()
         waitFor("Indicativo · Pretérito indefinido")
+        waitFor("Czas: Indicativo · Pretérito indefinido")
         type("iba")
         tap("Sprawdź")
         waitFor("Twój wpis: iba")
         compose.onNodeWithText("Dobrze!").assertDoesNotExist()
         assertEquals(1, attempts())
+    }
+
+    @Test
+    fun mistakeInASentenceIsExplainedWithoutStepsNobodyHasWritten() {
+        startMixed()
+        type("fuy")
+        tap("Sprawdź")
+        waitFor("Poprawna forma: fui")
+        waitFor("Twój wpis: fuy")
+        waitFor("Zamiast y powinno być i.")
+        compose.onNodeWithText("Krok po kroku").assertDoesNotExist()
+    }
+
+    @Test
+    fun stepsOfAnExplainedFormOpenTheBookWithoutBeingHelp() {
+        startMixed(before = {
+            db.execute("INSERT INTO builds (formId, answer, rulePl, revision, active, batchId) SELECT 'ir.pret.1sg', 'fui', 'Inny wyraz', 1, 1, MAX(id) FROM import_batches")
+            db.execute("INSERT INTO build_blocks (formId, answer, position, op, text, replacement) VALUES ('ir.pret.1sg', 'fui', 0, 'replace', 'ir', 'fui')")
+        })
+        compose.onNodeWithText("Krok po kroku").assertDoesNotExist()
+        type("fuy")
+        tap("Sprawdź")
+        waitFor("Twój wpis: fuy")
+        tap("Krok po kroku")
+        tap("Wróć do karty")
+        waitFor("Twój wpis: fuy")
+        assertEquals(0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE helped"))
     }
 
     @Test
@@ -233,6 +261,7 @@ class QuizFlowTest {
         )
         waitFor("Czas ukryty")
         assertFalse(allTexts().any { "Pretérito" in it })
+        assertNoTenseAtTheField()
         assertFalse("The sign would give the tense away", hasSign("Czas ukryty"))
         type("iba")
         tap("Sprawdź")
@@ -437,6 +466,7 @@ class QuizFlowTest {
     fun contrastOfTensesHidesTheRightOneWithoutPermission() {
         startContrast("Indefinido vs imperfecto")
         assertHint(shown = "Indefinido / Imperfecto", hidden = "Pretérito")
+        assertNoTenseAtTheField()
         type("veía")
         tap("Sprawdź")
         waitFor("Indicativo · Pretérito indefinido")
@@ -543,6 +573,12 @@ class QuizFlowTest {
         assertFalse("Cut off", text.hasVisualOverflow)
         // A line may end only after a space, never inside a word.
         for (line in 0 until text.lineCount - 1) assertEquals(' ', label[text.getLineEnd(line) - 1])
+    }
+
+    /** The keyboard may cover the badge, but the field must not say what the badge does not. */
+    private fun assertNoTenseAtTheField() {
+        compose.onNode(hasSetTextAction()).assertExists()
+        assertFalse(allTexts().any { it.startsWith("Czas:") })
     }
 
     /** Before the answer. No text for the eye or for a screen reader may give away the [hidden] hint. */

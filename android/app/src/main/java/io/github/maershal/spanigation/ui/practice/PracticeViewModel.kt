@@ -212,6 +212,14 @@ class PracticeViewModel(
         }
     }
 
+    override fun confirmSpoken(question: OccurrenceKey) {
+        val card = mutableState.value.step as? PracticeStep.Card ?: return
+        val speech = mutableState.value.speech
+        if (card.key != question || card.stage != CardStage.Speaking || speech.isListening) return
+        if (speech.problem != SpeechProblem.NOT_HEARD || speech.heard == null) return
+        command { reviews.grade(question, Answer.SpokenConfirmed) }
+    }
+
     override fun refuseMicrophone(question: OccurrenceKey) {
         if ((mutableState.value.step as? PracticeStep.Card)?.key == question) showSpeech(SpeechProblem.NO_PERMISSION)
     }
@@ -557,7 +565,7 @@ class PracticeViewModel(
             )
             OccurrencePhase.CHECKED -> CardStage.Checked(
                 answers = question.answers,
-                feedback = library.feedback(question, attempts.single { it.occurrence == question.key }, title.slot),
+                feedback = library.feedback(question, attempts.single { it.occurrence == question.key }, title),
                 choice = question.draft.text.takeIf { question.answerMethod == AnswerMethod.MULTIPLE_CHOICE }
                     ?.let { picked -> choice(options.orEmpty(), picked, question.answers) },
                 explanation = explanation(title, question.answers.first()),

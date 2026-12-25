@@ -149,7 +149,16 @@
 - Dziesięć nowych przewodników w „Poradniku”: rzeczowniki, zaimki osobowe i *usted*, przymiotniki, pytania i przeczenia, przyimki, wymowa i akcent, *gustar*, *lo, la, le*, *hace* i *desde* oraz fałszywi przyjaciele. Porównują hiszpański z polskim, a tam, gdzie to pomaga, także z angielskim.
 - Pięć kolejnych przewodników: *saber* i *conocer*, znaczenia *se*, zdania z *si*, czasowniki z przyimkami oraz *muy* i *mucho*.
 - „Zapisz kopię” w „Ustawieniach” zapisuje bibliotekę, wyniki, szkice, trwającą rundę i ustawienia do jednego pliku i sprawdza go po zapisie.
+- „Odtwórz kopię” w „Ustawieniach” sprawdza taki plik, porównuje go z obecnymi danymi i po potwierdzeniu zastępuje nim wszystko w aplikacji. Zły plik niczego nie zmienia.
+- Baza przechodzi z wersji 7 do 8 bez utraty danych. Starsza wersja aplikacji nie otworzy już takiej bazy.
 - Poradnik pokazuje, ile przewodników jest przeczytanych, i potrafi ukryć przeczytane. Szuka też w ramkach i tabelach i otwiera przewodnik na znalezionej sekcji.
 - W przewodniku gramatycznym: przyciski sekcji, pasek postępu czytania i „Dalej w dziale” z następnym nieprzeczytanym przewodnikiem.
 - „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania prowadzą do pasującego przewodnika, a w przewodniku karta „Poćwicz w ćwiczeniach” otwiera rundę z kartami lub zdaniami na jego temat.
+- Mapa aktywności pokazuje liczbę odpowiedzi z wybranego dnia, np. „18 grudnia: 14 odpowiedzi”: po stuknięciu kratki albo przyciskami „Sprawdź dzień”, „Poprzedni dzień” i „Następny dzień”.
+- Znak czasu stoi też przy najtrudniejszej formie na „Dzisiaj”, przy trudnych formach w „Postępach” i w nagłówku przewodnika po czasie.
+- „Wpisuję” podaje nazwę czasu tuż nad polem, więc widać ją także przy otwartej klawiaturze. W quizie tylko wtedy, gdy czas nie jest ukryty.
+- Na małym ekranie z dużym tekstem: osoby w szerokiej tabeli końcówek zostają na miejscu przy przesuwaniu, a dolny pasek jest niższy i bez ikon.
+- Suwak czasu po przesunięciu przewija do zdania, a „Domino” po zmianie wraca do zmienionego kafelka.
+- Po błędnym wpisie w ćwiczeniach i quizach widać różnicę litera pod literą, przyczynę błędu i „Krok po kroku” do budowy formy.
+- W „Mówię”, gdy telefon nie rozpozna formy, można wybrać „Powiedziałem dobrze”.
 - Runda „W zdaniu” w „Quizach”: zdanie z luką, bezokolicznik, osoba i tłumaczenie, a czas trzeba rozpoznać samemu. Po odpowiedzi widać, które słowa go wskazują.

@@ -81,7 +81,7 @@ class RoomReviewRepository(
             is Answer.Typed -> dao.setChecked(sessionId, position, answer.text, answer.text.length)
             is Answer.Chosen -> dao.setChecked(sessionId, position, answer.text, answer.text.length)
             // Without the text: what was heard is right, and it is nobody's business afterwards.
-            is Answer.Spoken, Answer.DontKnow -> dao.setPhase(sessionId, position, OccurrencePhase.CHECKED)
+            is Answer.Spoken, Answer.SpokenConfirmed, Answer.DontKnow -> dao.setPhase(sessionId, position, OccurrencePhase.CHECKED)
         }
         GradingResult.Recorded(attempt, state)
     }
@@ -125,13 +125,14 @@ class RoomReviewRepository(
     private fun OccurrenceEntity.accepts(answer: Answer): Boolean = when (answer) {
         is Answer.SelfAssessed -> answerMethod.isSelfAssessed && phase == OccurrencePhase.REVEALED
         is Answer.Typed, Answer.DontKnow -> answerMethod == AnswerMethod.TYPED && phase == OccurrencePhase.QUESTION
-        is Answer.Spoken -> answerMethod == AnswerMethod.SPOKEN && phase == OccurrencePhase.QUESTION
+        is Answer.Spoken, Answer.SpokenConfirmed -> answerMethod == AnswerMethod.SPOKEN && phase == OccurrencePhase.QUESTION
         is Answer.Chosen -> answerMethod == AnswerMethod.MULTIPLE_CHOICE && phase == OccurrencePhase.QUESTION
     }
 
     /** Compares with the key frozen in the round, which is what the user was asked. */
     private suspend fun check(question: OccurrenceEntity, answer: Answer, accents: AccentPolicy): AnswerCheck = when (answer) {
         is Answer.SelfAssessed -> AnswerCheck.Graded(if (answer.knewIt) Grade.Hit else Grade.Miss(Mistake.OTHER))
+        Answer.SpokenConfirmed -> AnswerCheck.Graded(Grade.Hit)
         Answer.DontKnow -> AnswerCheck.Graded(Grade.Miss(Mistake.DONT_KNOW))
         is Answer.Typed -> compare(question, answer.text, accents)
         // Every option is spelled for the user, so there is no accent to forgive.

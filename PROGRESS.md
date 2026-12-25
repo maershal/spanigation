@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 7) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 8) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
@@ -9,8 +9,9 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby lub pojedyncze zaimki, miejsca w rankingu, regularność, końcówkę bezokolicznika, czasowniki zwrotne i ulubione. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
 - „Wybieram” daje najwyżej cztery opcje, a „Ze słuchu” czyta bezokolicznik zamiast go pokazywać. Gdy opcji lub głosu es-ES brakuje, karta jest zadana w myślach i mówi o tym. Z klawiaturą sprzętową działają skróty.
-- „Mówię” rozpoznaje odpowiedź na głos, tylko na telefonie i bez zapisywania nagrania. Zalicza poprawną formę, a po każdym innym wyniku można mówić ponownie albo odkryć odpowiedź i ocenić się samemu. Gdy telefon nie rozpoznaje hiszpańskiego bez internetu, tego sposobu nie ma, a opcje ćwiczeń mówią dlaczego.
+- „Mówię” rozpoznaje odpowiedź na głos, tylko na telefonie i bez zapisywania nagrania. Zalicza poprawną formę, a po każdym innym wyniku można mówić ponownie, wybrać „Powiedziałem dobrze” albo odkryć odpowiedź i ocenić się samemu. Gdy telefon nie rozpoznaje hiszpańskiego bez internetu, tego sposobu nie ma, a opcje ćwiczeń mówią dlaczego.
 - Sposób odpowiadania wybiera się jednym przyciskiem w nagłówku. W „Wpisuję” stuknięcie samogłoski we wpisanym słowie stawia lub zdejmuje akcent, a *ñ* i *ü* mają osobne przyciski. Po wyborze opcji, trafieniu głosem i odpowiedzi w quizie przyciski nie zmieniają miejsca.
+- Po błędzie we wpisanej odpowiedzi, w ćwiczeniach i quizach, karta pokazuje poprawną formę nad wpisaną, litera pod literą, i podaje przyczynę, gdy jest pewna, np. regułę akcentu, inny czasownik, brak zaimka lub zmiany w temacie. „Krok po kroku” otwiera budowę formy w książce, jeśli forma ma objaśnienie.
 - „Cofnij ocenę” cofa ostatnią ocenę: samoocenę z następnej karty lub podsumowania, wpisaną odpowiedź przed „Dalej”. Termin wraca do poprzedniego, a cofnięta ocena zostaje w historii.
 - „Podpowiedź” najpierw podaje typ zmiany i grupę czasownika, a za drugim razem początek odpowiedzi. Tylko drugi krok jest pomocą.
 - Ikona nad kartą otwiera opcje: ukryte znaczenie, zasada dla samego akcentu, tempo i samoczynne czytanie odpowiedzi, długość rundy. Bez głosu es-ES jest tam tylko rada, jak go zainstalować.
@@ -35,7 +36,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - Na ekranie czasownika i w książce przełącznik „W ćwiczeniach” wyłącza całe hasło albo jedną formę, a gwiazdka dodaje hasło do ulubionych. Lista ma filtry „Wszystkie”, „W ćwiczeniach”, „Wyłączone” i „Ulubione” oraz „Włącz wszystko”. Wyłączone hasło zostaje na liście i w wyszukiwarce. Gdy z powodu wyłączeń nie ma czego ćwiczyć, „Dzisiaj” mówi o tym i prowadzi do ich listy.
 
-- „Postępy” na dolnym pasku pokazują cel dzienny, serię dni, mapę ostatnich 12 tygodni, samodzielne odpowiedzi według sposobu i czasu dla wybranego okresu, trudne formy oraz to, ile form stoi na każdym kroku powtórek. Trudna forma otwiera się od razu w swojej odmianie. „Dzisiaj” ma cel ułożony z 20 płytek ze znakami ćwiczonych czasów i liczby w skrótach. Ten sam mur, wynik według czasu i klikalna lista „Do powtórki” są na końcu rundy i quizu.
+- „Postępy” na dolnym pasku pokazują cel dzienny, serię dni, mapę ostatnich 12 tygodni z liczbą odpowiedzi w wybranym dniu, samodzielne odpowiedzi według sposobu i czasu dla wybranego okresu, trudne formy oraz to, ile form stoi na każdym kroku powtórek. Trudna forma otwiera się od razu w swojej odmianie. „Dzisiaj” ma cel ułożony z 20 płytek ze znakami ćwiczonych czasów i liczby w skrótach. Ten sam mur, wynik według czasu i klikalna lista „Do powtórki” są na końcu rundy i quizu.
 
 - „Macierz pomyłek” w „Postępach” pokazuje, które czasy, osoby i konkretne formy są podawane zamiast innych, z ostatnich 30 dni albo z całej historii. Czasy tworzą siatkę „pytanie × Twój wpis”; stuknięte pole pokazuje mylone formy, rundę z tej pary i przewodnik. „Runda snajperska” ćwiczy do 10 form z najczęściej mylonych par, a „Ćwicz tę parę” jedną parę. Pomyłki sprzed wersji 7 bazy są w osobnej sekcji.
 
@@ -61,7 +62,9 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Suwak czasu” w przewodniku „Indefinido vs imperfecto” zmienia czas zdania razem z położeniem zdarzenia na osi. W „Ćwicz” użytkownik ustawia pasek do podanego zdania. Wynik zostaje tylko na ekranie.
 
-- „Kopia zapasowa” w „Ustawieniach” zapisuje całą bazę, ustawienia i przeczytane przewodniki do jednego pliku w wybranym miejscu. Sukces ogłasza dopiero po ponownym odczytaniu tego pliku i porównaniu sumy SHA-256. Plik nie jest zaszyfrowany. Odtwarzania jeszcze nie ma.
+- „Kopia zapasowa” w „Ustawieniach” zapisuje całą bazę, ustawienia i przeczytane przewodniki do jednego pliku w wybranym miejscu. Sukces ogłasza dopiero po ponownym odczytaniu tego pliku i porównaniu sumy SHA-256. Plik nie jest zaszyfrowany.
+
+- „Odtwórz kopię” w tej samej karcie czyta taki plik, sprawdza go w całości na boku i pokazuje „obecnie → po odtworzeniu”. Dopiero po potwierdzeniu zastępuje bibliotekę, oceny, terminy, szkice, trwającą rundę, przeczytane przewodniki i ustawienia. Zły plik niczego nie zmienia, a przerwane odtworzenie kończy się przy następnym uruchomieniu, zanim pokaże się nauka.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
@@ -197,6 +200,31 @@ Wymagające właściciela: Pixel 8 Pro z prawdziwym Gboardem w obu motywach, Tal
 
 Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przykład po wyborze opcji stoją pod przyciskami, trzeba do nich przewinąć.
 
+## Szlify UX i podgląd dnia na mapie aktywności
+
+2026-12-25 ([decyzja](DECISIONS.md) 312). Pięć pozycji z TODO, trzy brakujące znaki czasów i wybór dnia na mapie aktywności. Wersja bazy się nie zmienia. Uprawnienia, `docs/`, `content/` i `APPROVED_*` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Wykonane w chmurze:
+- 485 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów, po połączeniu z PR 93–97, 99 i 104.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `SectionBarTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `DominoFlowTest`, `QuizFlowTest`, `ProgressFlowTest` i nowy `HardestFormTest` przeszły. W `PracticeFlowTest` nie przeszły cztery testy, które nie przechodzą tam także bez tych zmian: trzy czekają na prawdziwą klawiaturę, czwarty to `bookSwitchesTheFormOffAndMarksTheVerb`. Trzy inne nie przeszły tylko w długim przebiegu, a osobno przeszły.
+- Zrzuty: tabela końcówek, dolny pasek i mapa aktywności na 320 dp z tekstem 200% oraz na 411 dp, każdy ekran w jednym lub dwóch motywach.
+
+Wykonane na emulatorze, na `3031090` (przed połączeniem z PR 97): `SectionBarTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `DominoFlowTest`, `PracticeFlowTest`, `QuizFlowTest`, `ProgressFlowTest`, `HardestFormTest` i `MainActivityTest`, 228 z 229.
+- `PracticeFlowTest.longWordIsScrolledWhileTheOtherKeysStay` nie przeszedł, a w dwóch powtórkach raz przeszedł i raz nie. Po ustaniu przewijania układ jest dobry przy klawiaturach od 340 do 460 dp (sprawdzone w Robolectric). Prawdopodobnie test ścigał się z otwieraną klawiaturą, bo linia „Czas” obniżyła klawisze. Test używa teraz klawiatury o stałej wysokości, jak sąsiednie. Powtórka na `3182c92`, po połączeniu z PR 97: ten test 5 z 5 z rzędu, a całe `PracticeFlowTest` i `MainActivityTest` 124 z 124, bez pominiętych. Na `9ee6089`, po połączeniu z PR 99 i 104: `DominoFlowTest` 16 z 16, a `changedTileComesBackIntoView` 3 z 3 z rzędu.
+- „Wpisuję” na 320 dp z tekstem 200%, oba motywy: „Czas: …”, pole, znaki i komunikat widać razem, a z „Sprawdź” tylko górną krawędź. Wcześniej „Sprawdź” było widać od razu. Zostaje do oceny właściciela.
+- Suwak czasu na 320 dp z tekstem 200%, oba motywy: skrajne godziny mają odstęp od ramki.
+
+Niewykonane: telefon, TalkBack.
+
+Różnice wobec opisu etapu:
+- W przypiętej kolumnie zaimki są mniejsze, gdy najdłuższy nie mieści się w 42% szerokości. Inaczej *nosotros* i *ustedes* łamały się w środku słowa.
+- Wysokość wierszy mierzy `onSizeChanged` zamiast `onGloballyPositioned`, bo to drugie działa przy każdym przesunięciu tabeli.
+- Przy tekście powyżej 130% liczba odpowiedzi stoi nad przyciskami dni, a nie między nimi.
+- Skrajne godziny w Suwaku czasu są dosunięte do brzegów tylko wtedy, gdy podpisy nie mieszczą się w jednym rzędzie. Przy zwykłym tekście nie dotykają ramki, a dosunięte nie stałyby pod swoimi kreskami.
+- Test przeciągania w Suwaku czasu szuka osi przed każdym gestem, bo ekran przewija się teraz do zdania.
+
+Wymagające właściciela: wygoda na 320 dp z tekstem 200% w obu motywach, mapa aktywności z TalkBackiem i pole „Wpisuję” z otwartym Gboardem na Pixelu 8 Pro.
+
 ## Przewodniki gramatyczne, fala 2
 
 2026-12-25 ([decyzja](DECISIONS.md) 300). Pięć nowych plików w `content/grammar/`, napisanych od zera. `docs/`, baza (wersja 7) i uprawnienia są bez zmian. Właściciel przyjął treść 2026-12-25, więc w kodzie aplikacji doszło tylko 5 skrótów w `APPROVED_GUIDES`.
@@ -234,6 +262,20 @@ Wykonane na emulatorze, przed połączeniem z poprawką przewijania Poradnika (P
 Niewykonane: ciemny motyw, telefon, TalkBack.
 
 Różnica wobec opisu etapu: *el puente* i „ten most” mają ten sam rodzaj, więc w tabeli różnic z polskim stoi jako wyjątek, a zamiast „ten samochód” jest „to auto”.
+
+## Kopia prywatna: odtwarzanie
+
+2026-12-25 ([decyzje](DECISIONS.md) 303–306). Baza przechodzi z wersji 7 do 8: dochodzi tylko pusta tabela `pending_restore`. `docs/01-Wymagania.md`, `content/`, uprawnienia i biblioteki bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Sprawdzone:
+- Testy lokalne: 463 z 463. Lint bez nowych błędów, wersja próbna i release kompilują się.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `RestoreTest` 18 z 18, `BackupTest` 16 z 16, `BackupFlowTest` 19 z 19 (także 320 dp z tekstem 200% w obu motywach), `SettingsRepositoryTest`, `ReminderFlowTest`, `GrammarNavigationTest` i testy importu.
+- Tam też próba z rozdziału G03 w całej aplikacji (`MainActivityTest.restoredBackupBringsTheRoundBack`): zapis na trzeciej karcie, dalsza nauka, odtworzenie i „Wznów · karta 3/10” z tym samym pytaniem.
+- Na emulatorze (`2d829ae`): 82 z 82, w tym migracja 7 → 8 i próba G03 w całej aplikacji. Wcześniej próba G03 nie przeszła, bo sprawdzanie trwało ponad 30 s; teraz plik jest czytany raz zamiast dwa razy, a wiersze trafiają do bazy grupami.
+- Na emulatorze (`fe365a7`), po zmianie przewijania podglądu: `BackupFlowTest` i próba G03, 20 z 20. Ręcznie: odtworzenie po odinstalowaniu z „Wznów · karta 3/10” i tą samą kartą, motywem i przewodnikiem, rezygnacja, zapis obecnej kopii z podglądu, odmowa przy uciętym pliku oraz 411 i 320 dp w obu motywach.
+- Czas na emulatorze, kopia 25 MB: sprawdzanie 16–25 s w wersji próbnej i 13–30 s w codziennej, zastępowanie 14–25 s i 6–20 s. Komputer był obciążony, stąd rozrzut. Przed przyspieszeniem wersja próbna potrzebowała 48–54 s i 27–32 s.
+
+Niewykonane: pomiar i odsłuch z TalkBackiem na telefonie. Na telefonie właściciela niczego nie odtwarzano.
 
 ## Kopia prywatna: eksport
 
@@ -336,6 +378,8 @@ Emulator na `9fac0c5`: `DominoFlowTest`, `DominoNavigationTest`, `AllyNavigation
 
 Powtórka na `4558e8a`, po tej poprawce: `DominoFlowTest` i `DominoNavigationTest`, 14 z 14 testów, a wcześniej zawodny test przeszedł 3 na 3. Klawiatura sprawdzona ręcznie w jasnym motywie, także przy 320 dp z tekstem 200%. Samego połączenia z Suwakiem czasu nie uruchamiano na emulatorze; testy lokalne (416), lint i kompilacja przeszły.
 
+Test z wpisywaniem formy raz padł jeszcze na `588e053` (brak „Dobrze!”), a dwie powtórki przeszły. Prawdziwa klawiatura otwiera się na emulatorze po losowym czasie i odsuwa przyciski spod stuknięć testu. `DominoFlowTest` nie otwiera jej więcej, tak jak `QuizFlowTest`. Kod aplikacji bez zmian: na symulowanym Androidzie „Sprawdź ponownie” rusza się tylko, gdy zasłania je jeszcze zamykana klawiatura, a potem stoi w miejscu. Emulator na `ce4ab82`: `DominoFlowTest` 12 z 12, a ten test pięć razy z rzędu 5 z 5. Po dołączeniu odsyłaczy do przewodników 15 testów tej klasy przeszło na symulowanym Androidzie, bez powtórki na emulatorze.
+
 Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
 
 ## Poradnik i ćwiczenia
@@ -353,6 +397,26 @@ Wykonane w chmurze:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 66 z 66 testów, w tym układ przy 320 dp z tekstem 200% w obu motywach.
 
 Emulator, sześć tych samych klas na `588e053`: 57 z 58 testów. `DominoFlowTest.formCanBeTypedAndItsAccentPutWithTheBar` raz nie doczekał się „Dobrze!”, a w dwóch powtórkach przeszedł. Był niestabilny już wcześniej, a przyczyny nie ustalono. Po połączeniu z nawigacją Poradnika, na `d476819`: `GrammarFlowTest` i `GrammarNavigationTest`, 35 z 35. Pozostałych czterech klas na `d476819` nie powtórzono. Ręcznie na `d476819`, przy 411 dp: z przewodnika do „Domina”, stamtąd do obu przewodników i z powrotem do tego samego zdania oraz do tego samego miejsca przewodnika.
+
+Niewykonane: telefon, TalkBack.
+
+## Wyjaśnianie błędów
+
+2026-12-25 ([decyzja](DECISIONS.md) 313). Schemat bazy, uprawnienia, biblioteki, `content/` i `APPROVED_*` bez zmian. W specyfikacji jedno zdanie za zgodą właściciela. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Różnice względem polecenia:
+- Przy wyborze z opcji przyczyna i „Krok po kroku” stoją na karcie tylko wtedy, gdy mieszczą się w zachowanym miejscu. W przeciwnym razie są na końcu ekranu, żeby opcje i „Dalej” nie zmieniły położenia.
+- Dla form nieosobowych nie ma zdania „dobra osoba, inny czas”, bo nie mają osoby.
+- Pomyłka w *haber*, która daje inną formę tego samego czasownika (*hemos vuelto*), ma tylko opis osoby i czasu, bez osobnego dopisku o *haber*.
+
+Wykonane w chmurze:
+- Testy lokalne, lint i kompilacja, także testów na emulator, bez błędów. Reguły akcentu sprawdzono na wszystkich 10 931 akcentowanych wyrazach zatwierdzonej biblioteki: *hiato* 5966, *aguda* 4513, *esdrújula* 446, *dé* i *sé* 6, żadnego poza regułami.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `QuizFlowTest`, `ReviewRepositoryTest` i `LibraryRepositoryTest` przeszły. W `PracticeFlowTest` pięć testów nie przechodzi tam także bez tej zmiany albo jest tam niestabilnych (klawiatura ekranowa, przełącznik w książce, szybki powrót z książki). `accentCanBeCorrectedOnce` i `unrecognisedAnswerCanBeConfirmedAndTakenBack` nie przechodzą tam czasem pod obciążeniem, pierwszy także na `main`: stuknięcie w trakcie zapisu poprzedniego polecenia jest pomijane.
+- Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
+
+Wykonane na emulatorze, bez pominiętych i bez powtórek:
+- `61d0a81`: `PracticeFlowTest`, `QuizFlowTest`, `ReviewRepositoryTest` i `LibraryRepositoryTest`, 197 z 197.
+- `e0f1dea`, po połączeniu z `main`: `PracticeFlowTest` 109 z 109 i `QuizFlowTest` 28 z 28.
 
 Niewykonane: telefon, TalkBack.
 
@@ -1309,7 +1373,7 @@ Niewykonane: testy na telefonie, TalkBack.
 [Decyzja](DECISIONS.md) 318. Baza, terminy powtórek, statystyki i `docs/` bez zmian. Paczka `w-zdaniu-01` (134 zdania z zatwierdzonych przykładów, nowe są tylko objaśnienia) jest wbudowana za zgodą właściciela z 2026-12-25. Istniejąca instalacja dostanie ją z karty „Paczki z aplikacji” w imporcie.
 
 Wykonane lokalnie:
-- 471 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator, z wbudowaną paczką, bez błędów.
+- 503 testy jednostkowe (po wciągnięciu main), lint, `assembleDebug` i kompilacja testów na emulator, z wbudowaną paczką, bez błędów.
 - 884 testy narzędzia do treści przed ostatnią poprawką jednego objaśnienia, po niej 4 testy tej paczki.
 - `spanish-checker` dwa razy. Po pierwszym odpadło 19 zdań, w tym wszystkie, w których czas miało wskazywać samo *ya*. Dwie poprawki z drugiego raportu naniesiono dokładnie według jego propozycji, bez trzeciego sprawdzenia.
 

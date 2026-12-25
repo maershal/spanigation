@@ -192,6 +192,19 @@ class LibraryRepositoryTest {
     }
 
     @Test
+    fun formsOfOtherVerbsAreFoundByTheirExactAnswer() = runBlocking {
+        db.import(MIXED_PACK)
+        suspend fun ids(key: String, verb: String, limit: Int = 5) =
+            db.repository.formsByAnswerKey(key, verb, limit).map { it.slot.formId }
+        assertEquals("The more frequent verb first", listOf("ser.pret.1sg", "ir.pret.1sg"), ids("fui", "oir"))
+        assertEquals(listOf("ser.pret.1sg"), ids("fui", "oir", limit = 1))
+        assertEquals(listOf("ir.pret.1sg"), ids("fui", "ser"))
+        assertEquals("Accents matter", emptyList<String>(), ids("os levantais", "ser"))
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'ir.pret.1sg'")
+        assertEquals(emptyList<String>(), ids("fui", "ser"))
+    }
+
+    @Test
     fun wholeFormsComeFirstAndTheMiddleOfAFormLast() = runBlocking {
         db.import(
             pack(

@@ -58,6 +58,6 @@ internal class ReadBackup(val reading: BackupReading, val records: List<BackupRe
 
 internal fun read(text: String): ReadBackup {
     val records = mutableListOf<BackupRecord>()
-    val reading = BackupReader().read(text.encodeToByteArray().inputStream(), records::add)
+    val reading = BackupReader().read(text.encodeToByteArray().inputStream(), onRecord = records::add)
     return ReadBackup(reading, records)
 }

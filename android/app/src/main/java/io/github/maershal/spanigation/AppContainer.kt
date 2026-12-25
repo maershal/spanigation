@@ -5,7 +5,10 @@ import android.os.Build
 import androidx.datastore.preferences.preferencesDataStoreFile
 import io.github.maershal.spanigation.data.ally.AssetAllyRepository
 import io.github.maershal.spanigation.data.backup.AndroidBackupDocuments
+import io.github.maershal.spanigation.data.backup.DatabaseFiles
+import io.github.maershal.spanigation.data.backup.PendingRestore
 import io.github.maershal.spanigation.data.backup.RoomPersonalBackup
+import io.github.maershal.spanigation.data.backup.RoomPersonalRestore
 import io.github.maershal.spanigation.data.content.AndroidPackFiles
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
@@ -31,6 +34,8 @@ import io.github.maershal.spanigation.data.timeChanges
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.ally.AllyRepository
 import io.github.maershal.spanigation.domain.backup.PersonalBackup
+import io.github.maershal.spanigation.domain.backup.PersonalRestore
+import io.github.maershal.spanigation.domain.backup.StartupRestoreState
 import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.domino.DominoRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
@@ -63,6 +68,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
@@ -70,6 +76,11 @@ import kotlinx.coroutines.launch
 /** The single place where dependencies are created and wired by hand. Create it once per process. */
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
+
+    init {
+        DatabaseFiles(appContext, SpanigationDatabase.FILE_NAME).completeSwap()
+    }
+
     private val database = SpanigationDatabase.open(appContext)
     private val packReader: ContentPackReader = JsonContentPackReader()
     private val starterDeckState = MutableStateFlow<StarterDeckState>(StarterDeckState.Preparing)
@@ -119,6 +130,16 @@ class AppContainer(context: Context) {
         appInfo, Clock.systemUTC(), ZoneId::systemDefault,
     )
     val backup: PersonalBackup = roomBackup
+    private val pendingRestore = PendingRestore(database.restoreDao(), dataStoreSettings, dataStoreGuideProgress)
+
+    /** Until it is [StartupRestoreState.READY], the preferences may not belong to what is in the database. */
+    val restoreState: StateFlow<StartupRestoreState> = pendingRestore.state
+    private val roomRestore = RoomPersonalRestore(
+        appContext, database, SpanigationDatabase.FILE_NAME, dataStoreSettings, dataStoreGuideProgress, listOf(drafts, quizDrafts),
+        pendingRestore, AndroidBackupDocuments(appContext.contentResolver), appContext.cacheDir.resolve("backup"),
+        appInfo.isTrialBuild, Clock.systemUTC(), storageScope,
+    )
+    val restore: PersonalRestore = roomRestore
     val reminderAlarm: ReminderAlarm = AndroidReminderAlarm(appContext, Clock.systemUTC(), ZoneId::systemDefault)
 
     @Volatile
@@ -162,12 +183,26 @@ class AppContainer(context: Context) {
         speechInput.release()
     }
 
+    /** Waits for the first answer, [StartupRestoreState.READY] or [StartupRestoreState.FAILED]. */
+    suspend fun awaitStartupRestore(): StartupRestoreState = restoreState.first { it != StartupRestoreState.CHECKING }
+
+    fun retryRestore() {
+        storageScope.launch { pendingRestore.finish() }
+    }
+
     init {
+        storageScope.launch { pendingRestore.finish() }
         // For every screen that reads aloud, not only for the one where the speed is chosen.
         mainScope.launch { settings.settings.map { it.speechRate }.distinctUntilChanged().collect(speaker::setRate) }
-        storageScope.launch { reminder.keepPlanned() }
-        storageScope.launch { roomBackup.deleteOld() }
         storageScope.launch {
+            restoreState.first { it == StartupRestoreState.READY }
+            // Also plans again when a restore changes the reminder.
+            reminder.keepPlanned()
+        }
+        storageScope.launch { roomBackup.deleteOld() }
+        storageScope.launch { roomRestore.deleteOld() }
+        storageScope.launch {
+            restoreState.first { it == StartupRestoreState.READY }
             starterDeckState.value = starterDeckLoader.load()
             starterDeckLoader.lookForUpdates()
         }

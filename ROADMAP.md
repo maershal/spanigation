@@ -50,10 +50,12 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 28. **Poradnik.** Piąta zakładka z wyszukiwarką tematów i czasów, kartą „Koniugacje i czasy”, kafelkami przewodników i oznaczaniem przeczytanych ([decyzje](DECISIONS.md) 294–296) jest w kodzie, przeszedł testy na emulatorze i czeka na odbiór właściciela.
 29. **Przewodniki gramatyczne, fala 1.** Dziesięć tematów spoza samej odmiany: rzeczowniki, zaimki osobowe, przymiotniki, pytania i przeczenia, przyimki, wymowa i akcent, *gustar*, *lo/la/le*, *hace/desde/llevar* i fałszywi przyjaciele ([decyzja](DECISIONS.md) 299). Przeszły `spanish-checker`, a treść przyjął właściciel.
 30. **Przewodniki gramatyczne, fala 2.** Pięć tematów: *saber* i *conocer*, znaczenia *se*, zdania z *si*, czasowniki z przyimkami oraz *muy* i *mucho* ([decyzja](DECISIONS.md) 300). Przeszły `spanish-checker`, a treść przyjął właściciel.
-31. **Kopia prywatna.** Eksport do jednego pliku ze sprawdzeniem ([decyzje](DECISIONS.md) 301 i 302) jest w kodzie, po testach na emulatorze, i czeka na odbiór właściciela. Odtwarzanie jest następnym etapem.
+31. **Kopia prywatna.** Eksport do jednego pliku ze sprawdzeniem ([decyzje](DECISIONS.md) 301 i 302) jest w kodzie, po testach na emulatorze. Odtwarzanie całości z podglądem ([decyzje](DECISIONS.md) 303–306) jest w kodzie, po testach na emulatorze, i czeka na odbiór właściciela.
 32. **Nawigacja w Poradniku.** Postęp czytania, filtr nieprzeczytanych, szukanie w ramkach i tabelach, przyciski sekcji i „Dalej w dziale” ([decyzja](DECISIONS.md) 310) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 33. **Poradnik i ćwiczenia.** Linki do przewodników po odsłonięciu rozwiązania i karta „Poćwicz w ćwiczeniach” w przewodniku ([decyzja](DECISIONS.md) 311) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
-34. **Runda „W zdaniu”.** Zdania z luką i ukrytym czasem, z objaśnieniem, skąd go poznać ([decyzja](DECISIONS.md) 318). Jest w kodzie, a paczkę przyjął właściciel. Czeka na testy na emulatorze.
+34. **Szlify UX i podgląd dnia na mapie aktywności.** Przypięte osoby w tabeli końcówek, zwarty dolny pasek, przewijanie w Suwaku czasu i Domino, nazwa czasu przy polu „Wpisuję” i brakujące znaki czasów ([decyzja](DECISIONS.md) 312) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
+35. **Wyjaśnianie błędów.** Porównanie liter, przyczyna błędu, „Krok po kroku” i „Powiedziałem dobrze” ([decyzja](DECISIONS.md) 313) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
+36. **Runda „W zdaniu”.** Zdania z luką i ukrytym czasem, z objaśnieniem, skąd go poznać ([decyzja](DECISIONS.md) 318). Jest w kodzie, a paczkę przyjął właściciel. Czeka na testy na emulatorze.
 
 ## Przygotowanie treści
 
