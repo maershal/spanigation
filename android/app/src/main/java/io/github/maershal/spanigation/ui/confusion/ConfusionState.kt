@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.ui.confusion
 
 import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.ConfusionHistory
 import io.github.maershal.spanigation.domain.learning.ConfusionMatrix
 import io.github.maershal.spanigation.domain.learning.FormConfusion
@@ -35,7 +36,14 @@ sealed interface ConfusionContent {
     ) : ConfusionContent {
         /** Forms of a round with this pair alone, or null when one of them is withdrawn. A switched off one may be asked. */
         fun pairOf(confusion: FormConfusion): List<String>? =
-            SniperRound.pair(confusion) { forms[it.formId]?.isActive == true }
+            SniperRound.pair(confusion, ::isInLibrary)
+
+        /** Forms of a round with this pair of tenses alone. Empty when all of them are withdrawn. */
+        fun roundOf(expected: VerbCategory, typed: VerbCategory): List<String> =
+            SniperRound.ofTenses(matrix, expected, typed, ::isInLibrary)
+
+        /** Choosing one pair is a wish to practise it, so a form switched off in practice may be asked too. */
+        private fun isInLibrary(slot: FormSlot): Boolean = forms[slot.formId]?.isActive == true
     }
 
     companion object {

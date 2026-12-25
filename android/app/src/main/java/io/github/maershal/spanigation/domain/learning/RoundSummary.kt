@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.domain.learning
 
+import io.github.maershal.spanigation.domain.content.VerbCategory
 import kotlin.math.roundToInt
 
 /** [independent] counts right answers given without help; [total] is every graded answer. */
@@ -31,9 +32,12 @@ data class RoundSummary(
     val accentMistakes: Int,
     /** Questions that were not answered independently, in the order of answering. */
     val toRepeat: List<OccurrenceKey>,
+    /** Only tenses with an answer, in display order. */
+    val byTense: Map<VerbCategory, Score> = emptyMap(),
 ) {
     companion object {
-        fun of(attempts: List<Attempt>): RoundSummary {
+        /** [categoryOf] names the tense of a question. One without a tense is left out of [byTense] alone. */
+        fun of(attempts: List<Attempt>, categoryOf: (OccurrenceKey) -> VerbCategory? = { null }): RoundSummary {
             val valid = attempts.filterNot { it.isVoided }.sortedBy { it.seq }
             return RoundSummary(
                 overall = score(valid),
@@ -41,6 +45,8 @@ data class RoundSummary(
                 helped = valid.count { it.helped },
                 accentMistakes = valid.count { it.grade == Grade.Miss(Mistake.ACCENT) },
                 toRepeat = valid.filterNot { it.isIndependent }.map { it.occurrence },
+                byTense = valid.mapNotNull { attempt -> categoryOf(attempt.occurrence)?.let { it to attempt } }
+                    .groupBy({ it.first }, { it.second }).toSortedMap().mapValues { score(it.value) },
             )
         }
 

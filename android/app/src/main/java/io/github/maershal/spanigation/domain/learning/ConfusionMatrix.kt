@@ -49,6 +49,10 @@ data class ConfusionMatrix(
 
     val isEmpty: Boolean get() = forms.isEmpty() && legacyForms.isEmpty()
 
+    /** The forms behind one pair of [tenses], the most frequent first. */
+    fun formsOf(expected: VerbCategory, typed: VerbCategory): List<FormConfusion> =
+        forms.filter { form -> form.expected.category == expected && form.typed.any { it.category == typed } }
+
     companion object {
         /** Counts [mistakes] of one [period], given from the oldest. */
         fun of(mistakes: List<FormMistake>, period: ProgressPeriod, today: LocalDate): ConfusionMatrix {

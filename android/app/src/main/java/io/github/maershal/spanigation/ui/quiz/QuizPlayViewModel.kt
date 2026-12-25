@@ -16,6 +16,7 @@ import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.OccurrencePhase
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
+import io.github.maershal.spanigation.domain.learning.ProgressRepository
 import io.github.maershal.spanigation.domain.learning.RefusalReason
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
 import io.github.maershal.spanigation.domain.learning.RoundSummary
@@ -39,6 +40,7 @@ import io.github.maershal.spanigation.ui.practice.Mark
 import io.github.maershal.spanigation.ui.practice.PracticeStep
 import io.github.maershal.spanigation.ui.practice.TypingProblem
 import io.github.maershal.spanigation.ui.practice.feedback
+import io.github.maershal.spanigation.ui.progress.todayProgress
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
@@ -51,6 +53,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
@@ -73,6 +76,7 @@ class QuizPlayViewModel(
     private val reviews: ReviewRepository,
     private val library: LibraryRepository,
     private val settings: SettingsRepository,
+    private val progress: ProgressRepository,
     private val grammar: GrammarRepository,
     private val drafts: DraftKeeper,
     private val speaker: Speaker,
@@ -380,11 +384,12 @@ class QuizPlayViewModel(
     }
 
     private suspend fun finished(session: Session, attempts: List<Attempt>, undoable: OccurrenceKey?): PracticeStep.Finished {
-        val summary = RoundSummary.of(attempts)
         val questions = session.questions.associateBy { it.key }
-        val missed = summary.toRepeat.map { questions.getValue(it).item.id }
-        val targets = library.exercisesById(missed).mapValues { it.value.exercise.formIds.first() }
+        val answered = attempts.map { it.item.id }.distinct()
+        val targets = library.exercisesById(answered).mapValues { it.value.exercise.formIds.first() }
         val titles = library.formTitles(targets.values)
+        val summary = RoundSummary.of(attempts) { titles.getValue(targets.getValue(questions.getValue(it).item.id)).slot.category }
+        val missed = summary.toRepeat.map { questions.getValue(it).item.id }
         return PracticeStep.Finished(
             summary = summary,
             toRepeat = missed.map { CardName(titles.getValue(targets.getValue(it)), pronoun = null) },
@@ -392,16 +397,18 @@ class QuizPlayViewModel(
             overview = overviewAfter(session.filter).first(),
             filter = session.filter,
             undoable = undoable,
+            today = todayProgress(progress, settings).first(),
         )
     }
 
     /** A summary stays on screen for a long time, and what can be asked next may change under it. */
     private fun withCurrentOverview(state: QuizPlayState): Flow<QuizPlayState> {
         val step = state.step as? QuizStep.Finished ?: return flowOf(state)
-        return overviewAfter(step.result.filter)
-            .map { state.copy(step = QuizStep.Finished(step.result.copy(overview = it))) }
-            // The numbers read with the results stay.
-            .catch { emit(state) }
+        val result = step.result
+        // Numbers that cannot be read again stay as they were read with the results.
+        return combine(overviewAfter(result.filter).catch { emit(result.overview) }, todayProgress(progress, settings)) { overview, today ->
+            state.copy(step = QuizStep.Finished(result.copy(overview = overview, today = today)))
+        }
     }
 
     private fun overviewAfter(finished: SessionFilter): Flow<PracticeOverview> =

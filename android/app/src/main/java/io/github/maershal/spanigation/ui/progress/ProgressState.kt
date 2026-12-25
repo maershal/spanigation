@@ -1,9 +1,17 @@
 package io.github.maershal.spanigation.ui.progress
 
+import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.ProgressPeriod
+import io.github.maershal.spanigation.domain.learning.ProgressRepository
 import io.github.maershal.spanigation.domain.learning.ProgressStats
+import io.github.maershal.spanigation.domain.learning.Streak
 import io.github.maershal.spanigation.domain.settings.Settings
+import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 
 data class ProgressState(
     val content: ProgressContent = ProgressContent.Loading,
@@ -36,7 +44,33 @@ data class DailyGoal(val answers: Int, val goal: Int) {
             else -> (answers * TILES / goal).coerceAtLeast(1)
         }
 
+    /**
+     * A tense for each of the [tiles], in the order of answering. Answers stand for equal parts of the day when there
+     * are more or fewer of them than tiles. Null for every tile when the tenses are not known.
+     */
+    fun tileCategories(todayTenses: List<VerbCategory>): List<VerbCategory?> =
+        List(tiles) { if (todayTenses.isEmpty()) null else todayTenses[it * todayTenses.size / tiles] }
+
     companion object {
         const val TILES = 20
     }
 }
+
+/** The wall of the daily goal: how much of it is laid and which tense each tile shows. */
+data class GoalWall(val goal: DailyGoal, val tileTenses: List<VerbCategory?>)
+
+/** Emits again after every answer, change of the goal or of the date. Without the tenses the wall is still shown. */
+fun goalWall(progress: ProgressRepository, settings: SettingsRepository): Flow<GoalWall> = combine(
+    progress.answersToday,
+    progress.tensesToday.catch { emit(emptyList()) },
+    settings.settings.map { it.dailyGoal },
+) { answers, tenses, goal -> DailyGoal(answers, goal).let { GoalWall(it, it.tileCategories(tenses)) } }
+
+/** What stands above the results of a round. A part that cannot be read is null and the results are shown without it. */
+data class TodayProgress(val wall: GoalWall? = null, val streak: Int? = null)
+
+fun todayProgress(progress: ProgressRepository, settings: SettingsRepository): Flow<TodayProgress> = combine(
+    goalWall(progress, settings).map<GoalWall, GoalWall?> { it }.catch { emit(null) },
+    progress.streak.map<Streak, Int?> { it.current }.catch { emit(null) },
+    ::TodayProgress,
+)

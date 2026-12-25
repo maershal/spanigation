@@ -35,9 +35,9 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - Na ekranie czasownika i w książce przełącznik „W ćwiczeniach” wyłącza całe hasło albo jedną formę, a gwiazdka dodaje hasło do ulubionych. Lista ma filtry „Wszystkie”, „W ćwiczeniach”, „Wyłączone” i „Ulubione” oraz „Włącz wszystko”. Wyłączone hasło zostaje na liście i w wyszukiwarce. Gdy z powodu wyłączeń nie ma czego ćwiczyć, „Dzisiaj” mówi o tym i prowadzi do ich listy.
 
-- „Postępy” na dolnym pasku pokazują cel dzienny, serię dni, mapę ostatnich 12 tygodni, samodzielne odpowiedzi według sposobu i czasu dla wybranego okresu, trudne formy oraz to, ile form stoi na każdym kroku powtórek. Trudna forma otwiera się od razu w swojej odmianie. „Dzisiaj” ma cel ułożony z 20 płytek i liczby w skrótach.
+- „Postępy” na dolnym pasku pokazują cel dzienny, serię dni, mapę ostatnich 12 tygodni, samodzielne odpowiedzi według sposobu i czasu dla wybranego okresu, trudne formy oraz to, ile form stoi na każdym kroku powtórek. Trudna forma otwiera się od razu w swojej odmianie. „Dzisiaj” ma cel ułożony z 20 płytek ze znakami ćwiczonych czasów i liczby w skrótach. Ten sam mur, wynik według czasu i klikalna lista „Do powtórki” są na końcu rundy i quizu.
 
-- „Macierz pomyłek” w „Postępach” pokazuje, które czasy, osoby i konkretne formy są podawane zamiast innych, z ostatnich 30 dni albo z całej historii. „Runda snajperska” ćwiczy do 10 form z najczęściej mylonych par, a „Ćwicz tę parę” jedną parę. Pomyłki sprzed wersji 7 bazy są w osobnej sekcji.
+- „Macierz pomyłek” w „Postępach” pokazuje, które czasy, osoby i konkretne formy są podawane zamiast innych, z ostatnich 30 dni albo z całej historii. Czasy tworzą siatkę „pytanie × Twój wpis”; stuknięte pole pokazuje mylone formy, rundę z tej pary i przewodnik. „Runda snajperska” ćwiczy do 10 form z najczęściej mylonych par, a „Ćwicz tę parę” jedną parę. Pomyłki sprzed wersji 7 bazy są w osobnej sekcji.
 
 - „Ćwicz tylko *hacer*” na ekranie czasownika rozpoczyna rundę z jednego czasownika, a „Mapa opanowania” pokazuje dla każdego czasu i osoby, czy forma jest nowa, w nauce czy pewna.
 
@@ -1091,6 +1091,21 @@ W Robolectric nie przeszło 7 testów znanych z wcześniejszych gałęzi (`turne
 Na emulatorze cały zestaw na `b2dc8b3` dał 408 z 413: cztery błędy układu z nowego wyglądu i jeden test pominięty (`InstalledVoiceTest`). Po poprawce, na `159964a`, siedem klas uruchomiono od nowa, w tym te z błędami i `ConfusionFlowTest`: 165 z 165. Pozostałych 20 klas na `159964a` nie powtórzono.
 
 Wymagające właściciela: ocena ekranu na telefonie i TalkBack.
+
+## Siatka pomyłek, mur celu i koniec rundy (2026-12-24)
+
+[Decyzja](DECISIONS.md) 264. Baza zostaje w wersji 7: doszło tylko jedno zapytanie odczytujące `StatsDao.tensesOn(day)`. Bez nowych uprawnień i bibliotek. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny. W `docs/01-Wymagania.md` tylko zdanie podane przez właściciela.
+
+Na wąskim ekranie (poniżej 340 dp) i przy tekście powyżej 130% zamiast siatki jest lista tych samych par, bo pola nie zmieściłyby się w 48 dp. Nagłówki siatki to same znaki czasów; nazwy są w szczegółach pary i w opisie dla czytnika ekranu.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne, lint, `assembleDebug`, kompilacja testów na emulator | 372 testy, wszystkie przeszły; lint bez błędów. Kontrast cyfr w polach siatki co najmniej 4,5:1 w obu motywach |
+| `ConfusionFlowTest`, `StatsDaoTest`, `ProgressFlowTest`, `QuizFlowTest`, `PracticeFlowTest`, `MainActivityTest`, `VerbFlowTest` na symulowanym Androidzie (Robolectric), poza repozytorium | Nowe testy przeszły. Nie przeszło siedem starszych, znanych z tej symulacji: `turnedPhone…`, `unfoldingATense…` i pięć `PracticeFlowTest`. Dwa kolejne `PracticeFlowTest` nie przeszły tylko w długim przebiegu; osobno przeszły |
+| Zrzuty: macierz, koniec rundy i mur w obu motywach oraz na 320 dp z tekstem 200% | Obejrzane, nic nie jest ucięte |
+| `ConfusionFlowTest`, `StatsDaoTest`, `MainActivityTest`, `ProgressFlowTest`, `PracticeFlowTest`, `QuizFlowTest` na emulatorze, commit 7975196 | 169 ze 169. W pierwszym przebiegu proces padł w wątku rysowania (SIGSEGV w `RenderThread`) po zastoju całego emulatora; obie przerwane klasy przeszły w powtórce w całości. Przyczyny nie ustalono |
+
+Wymagające właściciela: czytelność siatki i znaków w płytkach muru na Pixelu 8 Pro, TalkBack w macierzy.
 
 ## Przypomnienia o nauce (N01, 2026-12-24)
 

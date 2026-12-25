@@ -19,6 +19,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import io.github.maershal.spanigation.AppContainer
 import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
@@ -79,12 +80,12 @@ private const val VERB_ID = "verbId"
 private const val TENSE = "tense"
 private const val FORM = "form"
 
-/** One verb opened from the list, within the section and maybe at a form that was found, and from the book, within the round. */
+/** One verb opened from the list, within the section and maybe at a form that was found, and from the book or the summary, within the round. */
 private val LIBRARY_VERB_ROUTE = "${Section.LIBRARY.route}/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FORM}"
 private val HOME_VERB_ROUTE = "$HOME_ROUTE/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FORM}"
-private const val PRACTICE_VERB_ROUTE = "$PRACTICE_ROUTE/{$VERB_ID}/{$TENSE}"
+private const val PRACTICE_VERB_ROUTE = "$PRACTICE_ROUTE/{$VERB_ID}/{$TENSE}?$FORM={$FORM}"
 private const val QUIZ_ROUTE = "quiz/play"
-private const val QUIZ_VERB_ROUTE = "$QUIZ_ROUTE/{$VERB_ID}/{$TENSE}"
+private const val QUIZ_VERB_ROUTE = "$QUIZ_ROUTE/{$VERB_ID}/{$TENSE}?$FORM={$FORM}"
 private val PROGRESS_VERB_ROUTE = "${Section.PROGRESS.route}/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FORM}"
 
 /** Pages about tenses, opened from the library and still a part of it. */
@@ -266,8 +267,8 @@ fun SpanigationApp(container: AppContainer) {
             composable(QUIZ_ROUTE) {
                 val viewModel = viewModel {
                     QuizPlayViewModel(
-                        container.sessions, container.reviews, container.library, container.settings, container.grammar,
-                        container.quizDrafts, container.speaker,
+                        container.sessions, container.reviews, container.library, container.settings, container.progress,
+                        container.grammar, container.quizDrafts, container.speaker,
                     )
                 }
                 ListeningWhileResumed(container.speaker)
@@ -284,12 +285,13 @@ fun SpanigationApp(container: AppContainer) {
                     onAllTenses = { verbId, tense ->
                         navigation.navigate("$QUIZ_ROUTE/$verbId/${tense.code}") { launchSingleTop = true }
                     },
+                    onOpenForm = { navigation.navigate("$QUIZ_ROUTE/${it.path}") { launchSingleTop = true } },
                     backLabel = if (isFromGuide) R.string.guide_back else R.string.quiz_back,
                     guides = guidesIn(ROUND),
                 )
             }
-            composable(QUIZ_VERB_ROUTE) { entry ->
-                VerbDestination(container, entry, R.string.tenses_back_to_book, guidesIn(ROUND), null) {
+            composable(QUIZ_VERB_ROUTE, listOf(optional(FORM))) { entry ->
+                VerbDestination(container, entry, entry.backToRound, guidesIn(ROUND), null) {
                     navigation.popBackStack(QUIZ_VERB_ROUTE, inclusive = true)
                 }
             }
@@ -447,13 +449,14 @@ fun SpanigationApp(container: AppContainer) {
                         onSettled = viewModel::settle,
                         onBack = { navigation.popBackStack(CONFUSION_ROUTE, inclusive = true) },
                     ),
+                    guides = guidesIn(Section.PROGRESS.route),
                 )
             }
             composable(PRACTICE_ROUTE) {
                 val viewModel = viewModel {
                     PracticeViewModel(
-                        container.sessions, container.reviews, container.library, container.settings, container.drafts,
-                        container.speaker, container.speechInput,
+                        container.sessions, container.reviews, container.library, container.settings, container.progress,
+                        container.drafts, container.speaker, container.speechInput,
                     )
                 }
                 ListeningWhileResumed(container.speaker)
@@ -485,12 +488,13 @@ fun SpanigationApp(container: AppContainer) {
                     onAllTenses = { verbId, tense ->
                         navigation.navigate("$PRACTICE_ROUTE/$verbId/${tense.code}") { launchSingleTop = true }
                     },
+                    onOpenForm = { navigation.navigate("$PRACTICE_ROUTE/${it.path}") { launchSingleTop = true } },
                     guides = guidesIn(ROUND),
                     withMicrophone = rememberMicrophonePermission(),
                 )
             }
-            composable(PRACTICE_VERB_ROUTE) { entry ->
-                VerbDestination(container, entry, R.string.tenses_back_to_book, guidesIn(ROUND), null) {
+            composable(PRACTICE_VERB_ROUTE, listOf(optional(FORM))) { entry ->
+                VerbDestination(container, entry, entry.backToRound, guidesIn(ROUND), null) {
                     navigation.popBackStack(PRACTICE_VERB_ROUTE, inclusive = true)
                 }
             }
@@ -528,6 +532,13 @@ private class GuideShelf(val guides: List<GrammarGuide>? = null, val failed: Boo
 }
 
 private val NavBackStackEntry.base: String get() = checkNotNull(arguments?.getString(BASE))
+
+/** Within a round only the summary names the form, and the book only its tense. */
+private val NavBackStackEntry.backToRound: Int
+    get() = if (arguments?.getString(FORM) == null) R.string.tenses_back_to_book else R.string.summary_back
+
+/** Within the route of a round. */
+private val FormSlot.path: String get() = "$verbId/${category.code}?$FORM=$formId"
 
 /** A verb or a guide opened inside a section still belongs to it. */
 private fun sectionOf(entry: NavBackStackEntry?): Section? = when (val route = entry?.destination?.route) {

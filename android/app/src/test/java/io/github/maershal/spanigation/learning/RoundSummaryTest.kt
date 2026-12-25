@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.learning
 
+import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
 import io.github.maershal.spanigation.domain.learning.AnswerSource
 import io.github.maershal.spanigation.domain.learning.Attempt
@@ -56,6 +57,25 @@ class RoundSummaryTest {
     @Test
     fun emptyRoundHasNoResults() {
         assertEquals(RoundSummary(Score(0, 0), emptyMap(), 0, 0, emptyList()), RoundSummary.of(emptyList()))
+    }
+
+    @Test
+    fun resultsAreSplitByTense() {
+        val attempts = listOf(
+            attempt(0, Grade.Hit),
+            attempt(1, Grade.Hit, helped = true),
+            attempt(2, Grade.Miss(Mistake.OTHER), isVoided = true),
+            attempt(3, Grade.Hit, AnswerSource.QUIZ),
+            attempt(4, Grade.Miss(Mistake.OTHER), AnswerSource.QUIZ),
+            attempt(5, Grade.Hit),
+        )
+        val tenses = listOf(
+            VerbCategory.IMPERFECT, VerbCategory.IMPERFECT, VerbCategory.IMPERFECT, VerbCategory.PRETERITE, VerbCategory.PRETERITE, null,
+        )
+        val summary = RoundSummary.of(attempts) { tenses[it.position] }
+        assertEquals(mapOf(VerbCategory.PRETERITE to Score(1, 2), VerbCategory.IMPERFECT to Score(1, 2)), summary.byTense)
+        assertEquals("In display order", listOf(VerbCategory.PRETERITE, VerbCategory.IMPERFECT), summary.byTense.keys.toList())
+        assertEquals("An unknown tense still counts as an answer", 5, summary.overall.total)
     }
 
     @Test

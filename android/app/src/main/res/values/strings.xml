@@ -82,6 +82,8 @@
 
     <string name="settings_title">Ustawienia</string>
     <string name="today_goal_of">z %1$d na dziś</string>
+    <string name="today_goal_reached">Cel na dziś osiągnięty</string>
+    <string name="goal_tiles_about">Każda płytka pokazuje, jaki czas ćwiczysz.</string>
     <string name="today_streak">Seria: %1$s</string>
     <string name="today_more_tenses">\u0020i jeszcze %1$d</string>
     <string name="today_hardest">Najtrudniejsza forma ostatnio</string>
@@ -538,6 +540,14 @@
     <string name="confusion_none_in_period">W ciągu ostatnich 30 dni żadna forma nie została pomylona z inną.</string>
     <string name="confusion_direction">Oczekiwano → podano</string>
     <string name="confusion_count">Pomyłki: %1$s</string>
+    <string name="confusion_axes">Wiersz: pytanie · kolumna: Twój wpis. Stuknij pole z liczbą, żeby zobaczyć mylone formy.</string>
+    <string name="confusion_tap">Stuknij parę, żeby zobaczyć mylone formy.</string>
+    <string name="confusion_cell">Oczekiwano: %1$s, podano: %2$s, pomyłki: %3$s</string>
+    <string name="confusion_instead">%1$s zamiast %2$s</string>
+    <string name="confusion_most_often">Pomyłki: %1$s. Najczęściej tutaj:</string>
+    <string name="confusion_form_row">%1$s. Podano: %2$s, oczekiwano: %3$s</string>
+    <string name="confusion_practise_tenses">Ćwicz tę parę · %1$s</string>
+    <string name="confusion_guide">Kiedy który? Otwórz przewodnik</string>
     <string name="confusion_shared">Gdy podana forma pasuje do kilku miejsc w odmianie, pomyłka dzieli się między nie po równo. Stąd ułamki.</string>
     <string name="confusion_no_person">bez osoby</string>
     <string name="confusion_forms">Konkretne pary form</string>
@@ -573,6 +583,7 @@
     <string name="summary_to_repeat">Do powtórki z tej rundy</string>
     <string name="summary_all_mistakes">Wszystkie zaległe błędy w tym zestawie: %1$d</string>
     <string name="summary_new_round">Nowa runda</string>
+    <string name="summary_back">Wróć do podsumowania</string>
     <string name="summary_finish">Zakończ</string>
 
     <string name="library_updates_offered">Aplikacja ma zatwierdzone paczki, których nie ma w Twojej bibliotece. Obejrzysz je w „Importuj paczkę”.</string>
