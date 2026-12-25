@@ -71,6 +71,9 @@ class BackupViewModel(private val backup: PersonalBackup) : ViewModel(), BackupA
 
     override fun cancel() = discard(BackupStep.Ready)
 
+    /** The counts of a saved copy would look like those of the data that are about to replace the present ones. */
+    fun forgetResult() = mutableState.update { if (it.step is BackupStep.Done) it.copy(step = BackupStep.Ready) else it }
+
     private fun discard(next: BackupStep) {
         // Before cancelling, because the work may answer at once that a partial file was left.
         mutableState.value = BackupState(next)
