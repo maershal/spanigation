@@ -132,3 +132,5 @@
 - Na małym ekranie z dużym tekstem nowa karta „Wpisuję” sama pokazuje pole i „Sprawdź” nad klawiaturą, tabela końcówek mówi, że da się ją przesunąć, a długie nazwy czasów są dzielone poprawnie.
 - Cztery nowe czasy dla 400 czasowników: *pluscuamperfecto*, *condicional*, zakazy i *subjuntivo presente*, z objaśnieniami i notkami. Nowa instalacja ma je od razu, a istniejąca może je zatwierdzić w imporcie.
 - 2338 przykładów zdań: po jednym do *presente*, *indefinido*, *imperfecto*, *perfecto*, *futuro* i rozkazów 400 czasowników. Widać je na karcie po odpowiedzi i w „Przykładach” przy czasowniku. Nowa instalacja ma je od razu, a istniejąca może je zatwierdzić w imporcie.
+- „Ćwicz”: sposób odpowiadania wybiera się jednym przyciskiem w nagłówku. W „Wybieram” opcje nie przesuwają się po wyborze, a po trafieniu w „Mówię” i po odpowiedzi w quizie przyciski stoją u dołu.
+- „Wpisuję”: „Nie wiem” stoi obok „Sprawdź” nad klawiaturą, a akcent stawia się i zdejmuje stuknięciem samogłoski we wpisanym słowie. *ñ* i *ü* mają osobne przyciski.

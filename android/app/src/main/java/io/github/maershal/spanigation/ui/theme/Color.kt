@@ -22,6 +22,8 @@ data class Palette(
     /** The main action, and the solution on [hero]. */
     val accent: Color,
     val onAccent: Color,
+    /** A vowel that can be tapped to accent it. The accent colour itself is too light for a light surface. */
+    val vowel: Color,
     val success: Color,
     val error: Color,
     val help: Color,
@@ -44,6 +46,7 @@ val LightPalette = Palette(
     heroLine = Color(0xFF9AA8FF),
     accent = Saffron,
     onAccent = Ink,
+    vowel = Color(0xFF2340D9),
     success = Color(0xFF00694A),
     error = Color(0xFFA8371F),
     help = Color(0xFF7D4A00),
@@ -63,6 +66,7 @@ val DarkPalette = Palette(
     heroLine = Color(0xFF9AA8FF),
     accent = Saffron,
     onAccent = Ink,
+    vowel = Saffron,
     success = Color(0xFF86E3BD),
     error = Color(0xFFFFA28C),
     help = Color(0xFFFFCE8A),

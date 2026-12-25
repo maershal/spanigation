@@ -18,6 +18,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.PlatformTextInputMethodRequest
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -26,6 +27,7 @@ import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
@@ -258,7 +260,7 @@ class PracticeFlowTest {
             waitFor("Umiem")
             assertTrue(allTexts().any { answer in it })
             assertEquals("Revealing is not a grade", number - 1L, attempts())
-            compose.onNodeWithText("Wpisuję").assertIsNotEnabled()
+            methodButton().assertIsNotEnabled()
             tap(if (number == 3) "Powtórz" else "Umiem")
         }
         waitFor("Koniec sesji")
@@ -401,7 +403,7 @@ class PracticeFlowTest {
 
         // Typing is never held back.
         clock += 1.seconds
-        tap("Wpisuję")
+        switchMethod("Wpisuję")
         waitFor("Sprawdź")
         field().performTextInput("ab")
         waitForField("ab")
@@ -465,7 +467,7 @@ class PracticeFlowTest {
         waitFor("Sprawdź akcent")
         waitFor("consegui → conseguí")
         waitFor("Oceniono: 1")
-        compose.onNodeWithText("W myślach").assertIsNotEnabled()
+        methodButton().assert(hasText("Wpisuję")).assertIsNotEnabled()
         restart()
         waitFor("consegui → conseguí")
         assertEquals(1, attempts())
@@ -593,27 +595,28 @@ class PracticeFlowTest {
     @Test
     fun draftAndCursorSurviveSwitchingAndRestart() {
         openRound()
-        tap("Wpisuję")
+        switchMethod("Wpisuję")
         waitFor("Wpisz formę bez yo")
         field().performTextInput("cosegu")
         compose.waitForIdle()
         field().performTextInputSelection(TextRange(2))
         tapKey("ñ")
         waitForField("coñsegu")
-        tapKey("í")
-        waitForField("coñísegu")
+        tapVowel("o, postaw akcent: ó, litera 2 z 7")
+        waitForField("cóñsegu")
+        assertField("cóñsegu", TextRange(3))
 
-        tap("W myślach")
+        switchMethod("W myślach")
         waitFor(REVEAL)
-        tap("Wpisuję")
-        waitForField("coñísegu")
+        switchMethod("Wpisuję")
+        waitForField("cóñsegu")
         assertEquals("The choice is remembered", AnswerMethod.TYPED, settings.settings.value.answerMethod)
 
         restart()
-        waitForField("coñísegu")
-        compose.onNodeWithText("Wpisuję").assertIsSelected()
-        tapKey("á")
-        waitForField("coñíásegu")
+        waitForField("cóñsegu")
+        methodButton().assert(hasText("Wpisuję")).assertIsEnabled()
+        tapKey("ü")
+        waitForField("cóñüsegu")
         assertEquals(0, attempts())
     }
 
@@ -657,19 +660,26 @@ class PracticeFlowTest {
 
         // Every way in is refused, and the cursor stays where it was.
         field().performTextInputSelection(TextRange(2))
-        val ways = listOf({ tapKey("á") }, { field().performTextInput("x") }, { paste("xyz") })
+        val ways = listOf({ tapKey("ü") }, { field().performTextInput("x") }, { paste("xyz") })
         for (way in ways) {
             way()
             waitFor(TOO_LONG)
             assertField(almost + "ñ", TextRange(2))
             // A shorter text takes the notice away.
             field().performTextInputSelection(TextRange(0, 2))
-            tapKey("é")
+            tapKey("ñ")
             waitUntilGone(TOO_LONG)
-            assertField("é" + "a".repeat(117) + "ñ", TextRange(1))
+            assertField("ñ" + "a".repeat(117) + "ñ", TextRange(1))
             type(almost + "ñ")
             field().performTextInputSelection(TextRange(2))
         }
+
+        // An accent makes the text no longer, so it is never refused.
+        tapVowel("a, postaw akcent: á, litera 1 z 120")
+        waitForField("á" + "a".repeat(118) + "ñ")
+        compose.onNodeWithText(TOO_LONG).assertDoesNotExist()
+        tapVowel("á, usuń akcent: a, litera 1 z 120")
+        waitForField(almost + "ñ")
 
         // A selection makes room for exactly as much as it holds.
         field().performTextInputSelection(TextRange(0, 3))
@@ -681,7 +691,7 @@ class PracticeFlowTest {
         assertField("xyz" + "a".repeat(116) + "ñ", TextRange(3))
 
         // The notice does not stand in the way of an answer.
-        tapKey("á")
+        tapKey("ü")
         waitFor(TOO_LONG)
         pause()
         field().performImeAction()
@@ -762,7 +772,7 @@ class PracticeFlowTest {
 
         waitFor("Karta 2 z 10")
         type("apre")
-        tap("W myślach")
+        switchMethod("W myślach")
         tap(REVEAL)
         waitFor("Umiem")
         assertEquals("", question().draft.text)
@@ -1049,7 +1059,8 @@ class PracticeFlowTest {
         assertEquals("Neither after the book nor after a restart", listOf("conseguí"), speaker.heard)
         tap("Umiem")
         waitFor("Karta 2 z 10")
-        tap("Wpisuję")
+        switchMethod("Wpisuję")
+        waitFor("Sprawdź")
         type("x")
         tap("Sprawdź")
         waitFor("Do powtórki")
@@ -2054,7 +2065,7 @@ class PracticeFlowTest {
         waitFor("conseguí")
         val options = options()
         assertEquals("Without repetitions", 4, options.toSet().size)
-        compose.onNodeWithText("Wybieram").assertIsSelected()
+        methodButton().assert(hasText("Wybieram"))
         restart()
         waitFor("conseguí")
         assertEquals("The same after a restart", options, options())
@@ -2134,7 +2145,7 @@ class PracticeFlowTest {
         openRound(AnswerMethod.AUDIO_ONLY)
         waitFor(NO_VOICE)
         waitFor("conseguir")
-        compose.onNodeWithText("Ze słuchu").assertDoesNotExist()
+        assertMethods("W myślach", "Wpisuję", "Wybieram")
         tap(REVEAL)
         tap("Umiem")
         waitFor("Karta 2 z 10")
@@ -2146,7 +2157,7 @@ class PracticeFlowTest {
         waitUntilGone(NO_VOICE)
         waitFor("Posłuchaj ponownie")
         compose.waitUntil(TIMEOUT) { speaker.heard == listOf("aprender") }
-        compose.onNodeWithText("Ze słuchu").assertIsSelected()
+        methodButton().assert(hasText("Ze słuchu"))
 
         speaker.isAvailable.value = false
         waitFor(NO_VOICE)
@@ -2246,7 +2257,7 @@ class PracticeFlowTest {
     fun phoneWithoutRecognitionAsksInMindAndOffersTheLanguage() {
         openRound(AnswerMethod.SPOKEN)
         waitFor(NO_SPEECH)
-        compose.onNodeWithText("Mówię").assertDoesNotExist()
+        assertMethods("W myślach", "Wpisuję", "Wybieram", "Ze słuchu")
         speech.support.value = SpeechSupport.LANGUAGE_MISSING
         tap("Co można zrobić")
         waitFor("Długość rundy")
@@ -2257,7 +2268,7 @@ class PracticeFlowTest {
         speech.support.value = SpeechSupport.READY
         waitUntilGone(NO_SPEECH)
         waitFor(SPEAK)
-        compose.onNodeWithText("Mówię").assertIsSelected()
+        methodButton().assert(hasText("Mówię"))
     }
 
     @Test
@@ -2356,13 +2367,188 @@ class PracticeFlowTest {
     // Layout
 
     @Test
-    fun fourMethodsStandInOneRowOnAnOrdinaryPhone() {
-        fontScale = 1f
-        forcedSize = DpSize(411.dp, 800.dp)
+    fun allMethodsAreInOneButtonOfTheHeader() {
+        ordinaryScreen(411, 800)
         openRound()
-        val methods = listOf("W myślach", "Wpisuję", "Wybieram", "Ze słuchu")
-        assertEquals(1, methods.map { top(it) }.toSet().size)
-        for (method in methods) compose.onNodeWithText(method).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        waitFor(REVEAL)
+        methodButton().assertIsDisplayed().assertHeightIsAtLeast(48.dp).assert(hasText("W myślach"))
+        val centre = methodButton().fetchSemanticsNode().boundsInRoot.center.y
+        val options = compose.onNodeWithContentDescription("Opcje ćwiczeń").fetchSemanticsNode().boundsInRoot.center.y
+        assertEquals("In the row of the title", options, centre, 1f)
+        val card = top(REVEAL)
+
+        speech.support.value = SpeechSupport.READY
+        compose.waitForIdle()
+        assertEquals("The fifth method moves nothing", card, top(REVEAL), 0.5f)
+        for (method in listOf("Wpisuję", "Wybieram", "Ze słuchu", "Mówię")) compose.onNodeWithText(method).assertDoesNotExist()
+        assertMethods("W myślach", "Wpisuję", "Wybieram", "Ze słuchu", "Mówię")
+
+        switchMethod("Wybieram")
+        waitFor("conseguí")
+        tap("conseguí")
+        waitFor("Dalej")
+        methodButton().assertIsNotEnabled()
+    }
+
+    /** The title would break in the middle of the word if the button stood next to it. */
+    @Test
+    fun methodsHaveARowOfTheirOwnOnNarrowScreen() {
+        ordinaryScreen(320, 760)
+        openRound()
+        waitFor(REVEAL)
+        val title = compose.onNodeWithText("Ćwicz").fetchSemanticsNode().boundsInRoot
+        assertTrue(methodButton().fetchSemanticsNode().boundsInRoot.top >= title.bottom)
+        switchMethod("Wpisuję")
+        waitFor("Sprawdź")
+    }
+
+    private fun assertMethods(vararg names: String) {
+        pause()
+        methodButton().performScrollTo().performClick()
+        compose.waitUntilNodeCount(hasAnyAncestor(isPopup()) and hasClickAction(), names.size, TIMEOUT)
+        for (name in names) compose.onNode(hasText(name) and hasAnyAncestor(isPopup())).assertExists()
+        Espresso.pressBack()
+        compose.waitUntilDoesNotExist(isPopup(), TIMEOUT)
+    }
+
+    /** Neither the options nor "Dalej" may move under the finger, whatever the result says. */
+    private fun assertChoiceMovesNothing(prepare: () -> Unit, option: String) {
+        prepare()
+        waitFor("conseguí")
+        pause()
+        val before = options().associateWith { top(it) }
+        assertEquals(4, before.size)
+        val person = top("yo")
+        val book = top("Książka")
+        tap(if (option == "WRONG") before.keys.first { it != "conseguí" } else option)
+        waitFor("Dalej")
+        compose.waitForIdle()
+        for ((text, place) in before) assertEquals(text, place, optionTop(text), 1f)
+        assertEquals("The person", person, top("yo"), 1f)
+        assertEquals("Below the options", book, top("Książka"), 1f)
+        assertTrue(isShownWhole("Dalej"))
+    }
+
+    /** The solution on the card repeats the text of an option, which stands lower. */
+    private fun optionTop(text: String) =
+        compose.onAllNodesWithText(text).fetchSemanticsNodes().maxOf { it.positionInRoot.y }
+
+    @Test
+    fun rightChoiceMovesNothing() {
+        ordinaryScreen(411, 860)
+        assertChoiceMovesNothing({ openRound(AnswerMethod.MULTIPLE_CHOICE) }, "conseguí")
+    }
+
+    @Test
+    fun wrongChoiceMovesNothing() {
+        ordinaryScreen(411, 860)
+        assertChoiceMovesNothing({ openRound(AnswerMethod.MULTIPLE_CHOICE) }, "WRONG")
+    }
+
+    @Test
+    fun choiceMovesNothingWithSlightlyLargerText() {
+        ordinaryScreen(448, 997)
+        fontScale = 1.3f
+        assertChoiceMovesNothing({ openRound(AnswerMethod.MULTIPLE_CHOICE) }, "WRONG")
+    }
+
+    @Test
+    fun choiceWithExamplesMovesNothingOnLargePhone() {
+        ordinaryScreen(448, 997)
+        assertChoiceMovesNothing({ openRoundWithExamples(AnswerMethod.MULTIPLE_CHOICE) }, "conseguí")
+        compose.onNodeWithText("Posłuchaj: $TICKETS").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun longRuleMovesNothingAndIsShownWhole() {
+        ordinaryScreen(448, 997)
+        val rule = "Bardzo długa reguła o odmianie tego czasownika. ".repeat(12).trim()
+        val prepare = {
+            runBlocking { db.loadStarterDeck() }
+            db.execute("UPDATE builds SET rulePl = '$rule'")
+            show(AnswerMethod.MULTIPLE_CHOICE)
+        }
+        assertChoiceMovesNothing(prepare, "conseguí")
+        val shown = compose.onNodeWithText(rule).performScrollTo().assertIsDisplayed()
+        val layouts = mutableListOf<TextLayoutResult>()
+        shown.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        assertFalse(layouts.single().hasVisualOverflow)
+    }
+
+    @Test
+    fun rightSpokenAnswerKeepsTheButtonAtTheBottom() {
+        ordinaryScreen(411, 860)
+        speech.support.value = SpeechSupport.READY
+        openRound(AnswerMethod.SPOKEN)
+        waitFor(SPEAK)
+        val book = top("Książka")
+        tap(SPEAK)
+        hear("conseguí")
+        waitFor("Dalej")
+        compose.waitForIdle()
+        assertEquals(book, top("Książka"), 1f)
+        assertTrue(isShownWhole("Dalej"))
+    }
+
+    @Test
+    fun bothTypingButtonsStandInOneRowAboveTheKeyboard() {
+        shownKeyboard = 300.dp
+        speech.support.value = SpeechSupport.READY
+        for ((width, height) in listOf(411 to 860, 448 to 997)) {
+            ordinaryScreen(width, height)
+            if (owner == null) openRound(AnswerMethod.TYPED) else restart()
+            waitFor("Sprawdź")
+            compose.waitUntil(TIMEOUT) { isShownWhole("Sprawdź") && isShownWhole("Nie wiem") }
+            assertEquals(top("Sprawdź"), top("Nie wiem"), 1f)
+            compose.onNodeWithText("Nie wiem").assertHeightIsAtLeast(56.dp)
+            assertEquals("One line", 1, linesOf("Nie wiem"))
+            assertTrue("The accents too", isShownWhole("ñ"))
+        }
+    }
+
+    private fun linesOf(text: String): Int {
+        val layouts = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithText(text, useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        return layouts.single().lineCount
+    }
+
+    @Test
+    fun accentIsPutOnAndTakenOffWithoutMovingTheCursor() {
+        ordinaryScreen(411, 860)
+        openRound(AnswerMethod.TYPED)
+        waitFor("Wpisz słowo, aby postawić akcent")
+        type("hablo")
+        field().performTextInputSelection(TextRange(5))
+        val vowels = compose.onAllNodes(hasText("postaw akcent", substring = true)).fetchSemanticsNodes()
+        assertEquals("Both alike, so neither is suggested", 1, vowels.map { it.config[SemanticsProperties.StateDescription] }.toSet().size)
+        tapVowel("o, postaw akcent: ó, litera 5 z 5")
+        assertField("habló", TextRange(5))
+        compose.onNodeWithText("ó, usuń akcent: o, litera 5 z 5").assert(hasStateDescription("z akcentem"))
+
+        restart()
+        waitForField("habló")
+        assertField("habló", TextRange(5))
+        tapVowel("ó, usuń akcent: o, litera 5 z 5")
+        assertField("hablo", TextRange(5))
+        compose.onNodeWithText("o, postaw akcent: ó, litera 5 z 5")
+            .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).assert(hasStateDescription("bez akcentu"))
+    }
+
+    @Test
+    fun longWordIsScrolledWhileTheOtherKeysStay() {
+        ordinaryScreen(411, 860)
+        openRound(AnswerMethod.TYPED)
+        waitFor("Sprawdź")
+        type("esforcemonos")
+        for (key in listOf("ñ", "ü")) assertTrue(isShownWhole(key))
+        assertTrue("The newest letters are in view", isShownWhole("o, postaw akcent: ó, litera 11 z 12"))
+        compose.onNodeWithText("e, postaw akcent: é, litera 1 z 12").performScrollTo().assertIsDisplayed()
+        for (key in listOf("ñ", "ü")) assertTrue(isShownWhole(key))
+        tapVowel("e, postaw akcent: é, litera 7 z 12")
+        waitForField("esforcémonos")
+        field().performTextInputSelection(TextRange(12))
+        tapKey("ü")
+        waitForField("esforcémonosü")
     }
 
     /** What was once found only after scrolling by hand: the field and "Sprawdź" of a new card above the keyboard. */
@@ -2388,11 +2574,9 @@ class PracticeFlowTest {
         forcedSize = DpSize(320.dp, 560.dp)
         openRound(AnswerMethod.AUDIO_ONLY)
         waitFor(NO_VOICE)
-        compose.onNodeWithText("Ze słuchu").assertDoesNotExist()
-        tap("W myślach")
-        waitFor("Wybieram")
-        pause()
-        compose.onNode(hasText("W myślach") and hasAnyAncestor(isPopup())).performClick()
+        methodButton().assert(hasText("W myślach"))
+        assertMethods("W myślach", "Wpisuję", "Wybieram")
+        switchMethod("W myślach")
         waitUntilGone(NO_VOICE)
         assertEquals(AnswerMethod.IN_MIND, settings.settings.value.answerMethod)
     }
@@ -2415,16 +2599,18 @@ class PracticeFlowTest {
         waitFor("Wpisz formę bez yo")
         waitForKeyboard()
         field().performScrollTo().assertIsDisplayed()
-        for (key in "áéíóúüñ") {
-            compose.onNodeWithText("$key").performScrollTo().assertIsDisplayed()
+        type("trabajo")
+        val vowels = listOf("a, postaw akcent: á, litera 3 z 7", "a, postaw akcent: á, litera 5 z 7", "o, postaw akcent: ó, litera 7 z 7")
+        // Scrolling to a vowel moves only the row of the word, so the page has to show the bar first.
+        compose.onNodeWithText("ñ").performScrollTo()
+        for (key in vowels + listOf("ñ", "ü")) {
+            compose.onNodeWithText(key).performScrollTo().assertIsDisplayed()
                 .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
         }
         for (button in listOf("Sprawdź", "Nie wiem", "Wpisuję")) {
             compose.onNodeWithText(button).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         }
-        // With large text the methods are in a menu.
-        tap("Wpisuję")
-        tap("W myślach")
+        switchMethod("W myślach")
         tap(REVEAL)
         waitFor("Umiem")
         for (button in listOf("Powtórz", "Umiem")) {
@@ -2788,6 +2974,29 @@ class PracticeFlowTest {
     private fun settle() {
         pause()
         compose.waitForIdle()
+    }
+
+    /** The one button that says how the card is asked, in the header or in a row of its own. */
+    private fun methodButton() = compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.DropdownList))
+
+    private fun switchMethod(label: String) {
+        // Longer than a double tap, and the layout has settled.
+        pause()
+        compose.waitForIdle()
+        methodButton().performScrollTo().performClick()
+        val item = hasText(label) and hasAnyAncestor(isPopup())
+        compose.waitUntilExactlyOneExists(item, TIMEOUT)
+        pause()
+        compose.onNode(item).performClick()
+        compose.waitUntilDoesNotExist(isPopup(), TIMEOUT)
+    }
+
+    /** Named as a screen reader hears it, because a word may have the same vowel twice. */
+    private fun tapVowel(name: String) = tapKey(name)
+
+    private fun ordinaryScreen(width: Int, height: Int) {
+        fontScale = 1f
+        forcedSize = DpSize(width.dp, height.dp)
     }
 
     private fun tapKey(key: String) {
