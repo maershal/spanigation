@@ -203,7 +203,7 @@ Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przy
 
 ## Postępy i „Mądre powtórki”
 
-2026-12-25 ([decyzja](DECISIONS.md) 314). Wskaźniki, pasek A1–C2, sortowanie i start rundy z wiersza czasu oraz ekran `progress/smart`. Baza zostaje w wersji 7, a DataStore, uprawnienia, biblioteki, `content/` i `APPROVED_*` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny. W `docs/01-Wymagania.md` dopisano tylko jedno zdanie w brzmieniu właściciela.
+2026-12-25 ([decyzja](DECISIONS.md) 314). Wskaźniki, pasek A1–C2, sortowanie i start rundy z wiersza czasu oraz ekran `progress/smart`. Wersja bazy, DataStore, uprawnienia, biblioteki, `content/` i `APPROVED_*` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny. W `docs/01-Wymagania.md` dopisano tylko jedno zdanie w brzmieniu właściciela.
 
 Wykonane w chmurze:
 - 480 testów lokalnych, lint bez błędów i kompilacja, także testów na emulator.
