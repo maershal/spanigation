@@ -1,0 +1,925 @@
+{
+ "schemaVersion": 1,
+ "id": "muy-czy-mucho",
+ "titlePl": "Muy czy mucho",
+ "summaryPl": "„Bardzo” to raz muy, a raz mucho. Decyduje słowo, które stoi obok, a nie polskie znaczenie.",
+ "level": "A1",
+ "topic": "adjectives",
+ "icon": "scale",
+ "keywords": [
+  "bardzo",
+  "dużo",
+  "wiele",
+  "very",
+  "much",
+  "many",
+  "mucha",
+  "muchos",
+  "muchas",
+  "poco"
+ ],
+ "order": 20,
+ "relatedVerbs": [
+  "trabajar",
+  "dormir",
+  "sentir"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "wybor",
+   "titlePl": "Co stoi obok",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Zwykle pomaga angielski: gdzie powiesz „very”, stoi "
+      },
+      {
+       "text": "muy",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", a gdzie „much”, „many” lub „a lot”, stoi "
+      },
+      {
+       "text": "mucho",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Obok czego"
+       }
+      ],
+      [
+       {
+        "text": "Słowo"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Przymiotnik"
+        }
+       ],
+       [
+        {
+         "text": "muy",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "La sopa está ",
+         "es": true
+        },
+        {
+         "text": "muy",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " caliente.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Przysłówek"
+        }
+       ],
+       [
+        {
+         "text": "muy",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Hablas ",
+         "es": true
+        },
+        {
+         "text": "muy",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " rápido.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Czasownik"
+        }
+       ],
+       [
+        {
+         "text": "mucho",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Trabajo ",
+         "es": true
+        },
+        {
+         "text": "mucho",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Rzeczownik"
+        }
+       ],
+       [
+        {
+         "text": "mucho",
+         "es": true
+        },
+        {
+         "text": " i jego formy"
+        }
+       ],
+       [
+        {
+         "text": "Tengo ",
+         "es": true
+        },
+        {
+         "text": "muchos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " amigos.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "odmiana",
+   "titlePl": "Kiedy się odmienia",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Muy",
+       "es": true
+      },
+      {
+       "text": " nigdy się nie zmienia. "
+      },
+      {
+       "text": "Mucho",
+       "es": true
+      },
+      {
+       "text": " przy czasowniku też nie. Dopasowuje się tylko do rzeczownika."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Liczba i rodzaj"
+       }
+      ],
+      [
+       {
+        "text": "Forma"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "pojedyncza, męski"
+        }
+       ],
+       [
+        {
+         "text": "mucho",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "mucho",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " trabajo",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "pojedyncza, żeński"
+        }
+       ],
+       [
+        {
+         "text": "mucha",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "mucha",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " agua",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "mnoga, męski"
+        }
+       ],
+       [
+        {
+         "text": "muchos",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "muchos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " años",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "mnoga, żeński"
+        }
+       ],
+       [
+        {
+         "text": "muchas",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "muchas",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " cosas",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Dużo ludzi w liczbie pojedynczej",
+     "body": [
+      {
+       "text": "La gente",
+       "es": true
+      },
+      {
+       "text": ", „ludzie”, to po hiszpańsku rzeczownik żeński w liczbie pojedynczej: "
+      },
+      {
+       "text": "Hay ",
+       "es": true
+      },
+      {
+       "text": "mucha gente",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Poco działa tak samo",
+     "body": [
+      {
+       "text": "Poco",
+       "es": true
+      },
+      {
+       "text": ", czyli „mało”, też się dopasowuje: "
+      },
+      {
+       "text": "poco",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " tiempo",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "poca",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " gente",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "pocos",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " días",
+       "es": true
+      },
+      {
+       "text": ". Przy czasowniku zostaje "
+      },
+      {
+       "text": "poco",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Duermo ",
+       "es": true
+      },
+      {
+       "text": "poco",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "polskie",
+   "titlePl": "Gdy polskie „bardzo” myli",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Polskie „bardzo” łączy się i z przymiotnikiem, i z czasownikiem. Po hiszpańsku w wielu takich zdaniach stoi rzeczownik."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Po polsku"
+       }
+      ],
+      [
+       {
+        "text": "Po hiszpańsku"
+       }
+      ],
+      [
+       {
+        "text": "Obok czego"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Bardzo mi się podoba."
+        }
+       ],
+       [
+        {
+         "text": "Me gusta ",
+         "es": true
+        },
+        {
+         "text": "mucho",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "czasownik"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Bardzo mi przykro."
+        }
+       ],
+       [
+        {
+         "text": "Lo siento ",
+         "es": true
+        },
+        {
+         "text": "mucho",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "czasownik"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Jest mi bardzo zimno."
+        }
+       ],
+       [
+        {
+         "text": "Tengo ",
+         "es": true
+        },
+        {
+         "text": "mucho",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " frío.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "rzeczownik "
+        },
+        {
+         "text": "el frío",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Bardzo chce mi się pić."
+        }
+       ],
+       [
+        {
+         "text": "Tengo ",
+         "es": true
+        },
+        {
+         "text": "mucha",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " sed.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "rzeczownik "
+        },
+        {
+         "text": "la sed",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Dziękuję bardzo."
+        }
+       ],
+       [
+        {
+         "text": "Muchas",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " gracias.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "rzeczownik "
+        },
+        {
+         "text": "las gracias",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Nie mów tengo muy frío",
+     "body": [
+      {
+       "text": "Po "
+      },
+      {
+       "text": "tener",
+       "es": true
+      },
+      {
+       "text": " stoi rzeczownik, więc "
+      },
+      {
+       "text": "mucho",
+       "es": true
+      },
+      {
+       "text": ". Z przymiotnikiem jest odwrotnie: "
+      },
+      {
+       "text": "El agua está ",
+       "es": true
+      },
+      {
+       "text": "muy",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " fría",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wyjatki",
+   "titlePl": "Mucho mejor i sama odpowiedź",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Przed "
+      },
+      {
+       "text": "mejor",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "peor",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "más",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "menos",
+       "es": true
+      },
+      {
+       "text": " stoi "
+      },
+      {
+       "text": "mucho",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", tak jak angielskie „much better”, a nie „very better”: "
+      },
+      {
+       "text": "mucho",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " mejor",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "mucho",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " más caro",
+       "es": true
+      },
+      {
+       "text": ". Gdy po "
+      },
+      {
+       "text": "más",
+       "es": true
+      },
+      {
+       "text": " lub "
+      },
+      {
+       "text": "menos",
+       "es": true
+      },
+      {
+       "text": " stoi rzeczownik, "
+      },
+      {
+       "text": "mucho",
+       "es": true
+      },
+      {
+       "text": " dopasowuje się do niego: "
+      },
+      {
+       "text": "mucha",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " más gente",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "muchos",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " más libros",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Krótka odpowiedź to mucho",
+     "body": [
+      {
+       "text": "Na pytanie "
+      },
+      {
+       "text": "¿Estás cansado?",
+       "es": true
+      },
+      {
+       "text": " odpowiesz "
+      },
+      {
+       "text": "Sí, ",
+       "es": true
+      },
+      {
+       "text": "mucho",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". "
+      },
+      {
+       "text": "Muy",
+       "es": true
+      },
+      {
+       "text": " nie może stać samo."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Bardzo, bardzo dużo",
+     "body": [
+      {
+       "text": "Zamiast "
+      },
+      {
+       "text": "muy mucho",
+       "es": true
+      },
+      {
+       "text": " powiesz "
+      },
+      {
+       "text": "muchísimo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Me gusta ",
+       "es": true
+      },
+      {
+       "text": "muchísimo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Hoy hace mucho frío.",
+       "highlightStart": 9,
+       "highlightEnd": 14,
+       "pl": "Dziś jest bardzo zimno.",
+       "whyPl": "Frío jest tu rzeczownikiem, dosłownie „robi duże zimno”."
+      },
+      {
+       "es": "Tu hermana canta muy bien.",
+       "highlightStart": 17,
+       "highlightEnd": 20,
+       "pl": "Twoja siostra bardzo dobrze śpiewa.",
+       "whyPl": "Bien to przysłówek, więc muy."
+      },
+      {
+       "es": "Este fin de semana he dormido mucho.",
+       "highlightStart": 30,
+       "highlightEnd": 35,
+       "pl": "W ten weekend dużo spałem/spałam.",
+       "whyPl": "Mucho określa czasownik, więc się nie odmienia."
+      },
+      {
+       "es": "Tenemos muchas ganas de verte.",
+       "highlightStart": 8,
+       "highlightEnd": 14,
+       "pl": "Bardzo chcemy cię zobaczyć.",
+       "whyPl": "Ganas to rzeczownik żeński w liczbie mnogiej."
+      },
+      {
+       "es": "Este café es mucho mejor que el otro.",
+       "highlightStart": 13,
+       "highlightEnd": 24,
+       "pl": "Ta kawa jest o wiele lepsza niż tamta.",
+       "whyPl": "Przed mejor stoi mucho, nie muy."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "gustar-i-podobne",
+     "text": [
+      {
+       "text": "Dlaczego „bardzo mi się podoba” to "
+      },
+      {
+       "text": "me gusta mucho",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "przymiotniki-i-stopniowanie",
+     "text": [
+      {
+       "text": "Więcej o "
+      },
+      {
+       "text": "más",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "mejor",
+       "es": true
+      },
+      {
+       "text": " i porównywaniu."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

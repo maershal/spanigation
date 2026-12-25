@@ -1,0 +1,765 @@
+{
+ "schemaVersion": 1,
+ "id": "saber-vs-conocer",
+ "titlePl": "Saber vs conocer",
+ "summaryPl": "„Wiem”, „umiem” i „znam” nie dzielą się po hiszpańsku tak samo jak po polsku. Zobacz, kiedy saber, a kiedy conocer.",
+ "level": "A2",
+ "topic": "verbs",
+ "icon": "balance",
+ "keywords": [
+  "wiedzieć",
+  "znać",
+  "umieć",
+  "poznać",
+  "know",
+  "wiem",
+  "znam"
+ ],
+ "order": 80,
+ "relatedVerbs": [
+  "saber",
+  "conocer"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "wybor",
+   "titlePl": "Informacja albo doświadczenie",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Saber",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " to mieć informację albo umiejętność. "
+      },
+      {
+       "text": "Conocer",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " to znać kogoś lub coś, bo miało się z tym do czynienia. Angielski ma na wszystko „know”. Polski rozróżnia „wiem” i „znam”, ale granica biegnie trochę inaczej: „znam odpowiedź” to "
+      },
+      {
+       "text": "Sé",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " la respuesta",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "O czym mówisz"
+       }
+      ],
+      [
+       {
+        "text": "Czasownik"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Fakt"
+        }
+       ],
+       [
+        {
+         "text": "saber",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Sé",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " que Ana vive en Málaga.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Miejsce, czas, powód"
+        }
+       ],
+       [
+        {
+         "text": "saber",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "No ",
+         "es": true
+        },
+        {
+         "text": "sé",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " dónde está la parada.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Umiejętność"
+        }
+       ],
+       [
+        {
+         "text": "saber",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Mi hijo ya ",
+         "es": true
+        },
+        {
+         "text": "sabe",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " nadar.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Osoba"
+        }
+       ],
+       [
+        {
+         "text": "conocer",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Conozco",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " a tu hermana.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Miejsce, w którym się było"
+        }
+       ],
+       [
+        {
+         "text": "conocer",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Conoces",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " Toledo?",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Coś, z czym masz doświadczenie"
+        }
+       ],
+       [
+        {
+         "text": "conocer",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Conozco",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " un restaurante muy bueno.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Spójrz, co stoi dalej",
+     "body": [
+      {
+       "text": "Przed "
+      },
+      {
+       "text": "que",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "si",
+       "es": true
+      },
+      {
+       "text": ", słowem pytającym i bezokolicznikiem stoi "
+      },
+      {
+       "text": "saber",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". Przed osobą i miejscem stoi "
+      },
+      {
+       "text": "conocer",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "znac",
+   "titlePl": "Gdy po polsku mówisz „znam”",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Po polsku"
+       }
+      ],
+      [
+       {
+        "text": "Po hiszpańsku"
+       }
+      ],
+      [
+       {
+        "text": "Dlaczego"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Znam odpowiedź."
+        }
+       ],
+       [
+        {
+         "text": "Sé",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " la respuesta.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "to informacja"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Znam twój numer telefonu."
+        }
+       ],
+       [
+        {
+         "text": "Sé",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " tu número de teléfono.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "to informacja"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Znam hiszpański."
+        }
+       ],
+       [
+        {
+         "text": "Sé",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " español.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "to umiejętność"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Znam ten wiersz na pamięć."
+        }
+       ],
+       [
+        {
+         "text": "Me sé",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " este poema de memoria.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "umiesz go powtórzyć"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Znam ten wiersz."
+        }
+       ],
+       [
+        {
+         "text": "Conozco",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " este poema.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "już się z nim spotkałeś/spotkałaś"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "umiec",
+   "titlePl": "Umieć i móc",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "„Umiem gotować” to po prostu "
+      },
+      {
+       "text": "Sé",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " cocinar",
+       "es": true
+      },
+      {
+       "text": ". Angielskie „I know how to cook” kusi, żeby dodać "
+      },
+      {
+       "text": "cómo",
+       "es": true
+      },
+      {
+       "text": ", ale przy umiejętnościach jest zbędne. "
+      },
+      {
+       "text": "Poder",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " mówi o czym innym: czy masz teraz możliwość."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Umiejętność"
+       }
+      ],
+      [
+       {
+        "text": "Możliwość"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "No ",
+         "es": true
+        },
+        {
+         "text": "sé",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " nadar.",
+         "es": true
+        },
+        {
+         "text": " Nie umiem pływać."
+        }
+       ],
+       [
+        {
+         "text": "Hoy no ",
+         "es": true
+        },
+        {
+         "text": "puedo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " nadar.",
+         "es": true
+        },
+        {
+         "text": " Dziś nie mogę pływać."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Sabes",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " conducir?",
+         "es": true
+        },
+        {
+         "text": " Umiesz prowadzić samochód?"
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Puedes",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " conducir tú?",
+         "es": true
+        },
+        {
+         "text": " Możesz ty poprowadzić?"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Sé cómo też istnieje",
+     "body": [
+      {
+       "text": "Sé ",
+       "es": true
+      },
+      {
+       "text": "cómo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " llegar",
+       "es": true
+      },
+      {
+       "text": " znaczy „wiem, jak tam dojechać”. Mówisz wtedy o sposobie w konkretnej sytuacji, a nie o stałej umiejętności."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "titlePl": "Na co uważać",
+   "blocks": [
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Conocer a, gdy chodzi o osobę",
+     "body": [
+      {
+       "text": "Przed osobą stawiasz "
+      },
+      {
+       "text": "a",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Conozco ",
+       "es": true
+      },
+      {
+       "text": "a",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " Marta",
+       "es": true
+      },
+      {
+       "text": ". Przed miastem nie: "
+      },
+      {
+       "text": "Conozco Madrid",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Conocer to także poznać",
+     "body": [
+      {
+       "text": "„Chcę poznać twoich przyjaciół” to "
+      },
+      {
+       "text": "Quiero ",
+       "es": true
+      },
+      {
+       "text": "conocer",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " a tus amigos",
+       "es": true
+      },
+      {
+       "text": ". Dlatego przy powitaniu usłyszysz "
+      },
+      {
+       "text": "Encantado de ",
+       "es": true
+      },
+      {
+       "text": "conocerte",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", a od kobiety "
+      },
+      {
+       "text": "Encantada de ",
+       "es": true
+      },
+      {
+       "text": "conocerte",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "¿Sabes a qué hora abre el museo?",
+       "highlightStart": 1,
+       "highlightEnd": 6,
+       "pl": "Wiesz, o której otwierają muzeum?",
+       "whyPl": "Pytasz o informację, a dalej stoi słowo pytające."
+      },
+      {
+       "es": "Conozco a su madre, pero no a su padre.",
+       "highlightStart": 0,
+       "highlightEnd": 7,
+       "pl": "Znam jego/jej mamę, ale taty nie.",
+       "whyPl": "Osoba, więc conocer. Przyimek a stoi przed każdą z nich."
+      },
+      {
+       "es": "Mi abuelo no sabe usar el móvil.",
+       "highlightStart": 13,
+       "highlightEnd": 17,
+       "pl": "Mój dziadek nie umie korzystać z komórki.",
+       "whyPl": "Umiejętność to saber i bezokolicznik, bez cómo."
+      },
+      {
+       "es": "¿Conoces algún bar tranquilo por aquí?",
+       "highlightStart": 1,
+       "highlightEnd": 8,
+       "pl": "Znasz tu jakiś spokojny bar?",
+       "whyPl": "Pytasz o miejsce znane z doświadczenia."
+      },
+      {
+       "es": "No sé si Luis viene a cenar.",
+       "highlightStart": 3,
+       "highlightEnd": 5,
+       "pl": "Nie wiem, czy Luis przyjdzie na kolację.",
+       "whyPl": "Przed si, czyli „czy”, stoi saber."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "indefinido-vs-imperfecto",
+     "text": [
+      {
+       "text": "W "
+      },
+      {
+       "text": "indefinido",
+       "es": true
+      },
+      {
+       "text": " oba zmieniają odpowiednik: "
+      },
+      {
+       "text": "supe",
+       "es": true
+      },
+      {
+       "text": " to zwykle „dowiedziałem/dowiedziałam się”, a "
+      },
+      {
+       "text": "conocí",
+       "es": true
+      },
+      {
+       "text": " „poznałem/poznałam”."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "przyimki-podstawowe",
+     "text": [
+      {
+       "text": "Więcej o "
+      },
+      {
+       "text": "a",
+       "es": true
+      },
+      {
+       "text": " przed osobą."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

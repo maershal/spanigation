@@ -37,6 +37,11 @@ class GrammarLinksTest {
             "ver" to "zaimki-lo-la-le",
             "llevar" to "od-kiedy-hace-desde",
             "molestar" to "falszywi-przyjaciele",
+            "conocer" to "saber-vs-conocer",
+            "irse" to "rozne-znaczenia-se",
+            "llover" to "zdania-z-si",
+            "depender" to "czasowniki-z-przyimkami",
+            "trabajar" to "muy-czy-mucho",
         )
         for ((verb, guide) in expected) assertTrue("$verb → $guide", links.of(verb).any { it.id == guide })
     }
@@ -44,7 +49,10 @@ class GrammarLinksTest {
     @Test
     fun guidesOfTheVerbComeFirstAndOnlyOnce() {
         assertEquals(listOf("ser-vs-estar", "indefinido-vs-imperfecto"), links.of("ser", VerbCategory.IMPERFECT).map { it.id })
-        assertEquals(listOf("indefinido-vs-imperfecto", "ser-vs-estar"), links.of("saber", VerbCategory.IMPERFECT).map { it.id })
+        assertEquals(
+            listOf("indefinido-vs-imperfecto", "saber-vs-conocer", "ser-vs-estar"),
+            links.of("saber", VerbCategory.IMPERFECT).map { it.id },
+        )
         assertEquals(listOf("ser-vs-estar"), links.of("ser", VerbCategory.PRESENT).map { it.id })
     }
 
