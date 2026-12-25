@@ -1105,11 +1105,12 @@
        "es": true
       },
       {
-       "text": " spotkasz oba warianty, częściej ten z "
+       "text": " zwykle jednak wraca "
       },
       {
        "text": "a",
-       "es": true
+       "es": true,
+       "bold": true
       },
       {
        "text": ": "
@@ -1124,14 +1125,23 @@
        "bold": true
       },
       {
-       "text": " nadie que me ayude",
+       "text": " nadie",
        "es": true
       },
       {
-       "text": ", rzadziej "
+       "text": ". Tak samo, gdy mówisz, gdzie ktoś jest albo w jakim jest stanie: "
       },
       {
-       "text": "No tengo nadie en casa",
+       "text": "Tengo ",
+       "es": true
+      },
+      {
+       "text": "a",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " mi madre en el hospital",
        "es": true
       },
       {
