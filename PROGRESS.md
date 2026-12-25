@@ -202,7 +202,12 @@ Wykonane w chmurze:
 - `spanish-checker`: 7 błędów i 19 uwag w pierwszej kontroli. Błędy poprawiono, uwagi uwzględniono; ponowna kontrola i kontrola ostatnich zmian bez błędów. Ramka o *tener* ma brzmienie zaproponowane przez kontrolę, za zgodą właściciela.
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `GrammarFlowTest`, `GrammarNavigationTest` i `GuideHubFlowTest`, bez błędów, także na 320 dp z tekstem 200%.
 
-Niewykonane: emulator, telefon, TalkBack.
+Wykonane na emulatorze, przed połączeniem z poprawką przewijania Poradnika (PR 89):
+- `GrammarFlowTest`, `GrammarNavigationTest` i `GuideHubFlowTest`: 36 z 36, bez powtórek.
+- Przegląd 10 nowych przewodników na 411 dp w jasnym motywie: wszystko się mieści, a napisu „Szkic do sprawdzenia” nie ma w żadnym z 15.
+- 320 dp z tekstem 200%, dwa przewodniki: nic się nie ucina, ale przewijania jest dużo.
+
+Niewykonane: ciemny motyw, telefon, TalkBack.
 
 Różnica wobec opisu etapu: *el puente* i „ten most” mają ten sam rodzaj, więc w tabeli różnic z polskim stoi jako wyjątek, a zamiast „ten samochód” jest „to auto”.
 
