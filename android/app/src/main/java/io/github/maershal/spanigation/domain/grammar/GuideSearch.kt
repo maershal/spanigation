@@ -12,20 +12,30 @@ data class GuideSearchResult(val tenses: List<VerbCategory> = emptyList(), val g
     val isEmpty: Boolean get() = tenses.isEmpty() && guides.isEmpty()
 }
 
-/** Why a guide was found, when its title does not say it. The query stands at [start] until [end], exclusive. */
-data class GuideSnippet(val text: String, val start: Int, val end: Int, val source: Source) {
-    enum class Source { SUMMARY, SECTION, KEYWORD, VERB }
+/**
+ * Why a guide was found, when its title does not say it. The query stands at [start] until [end], exclusive.
+ * [sectionId] names the section that the text belongs to, if it belongs to one.
+ */
+data class GuideSnippet(val text: String, val start: Int, val end: Int, val source: Source, val sectionId: String? = null) {
+    /** [CONTENT] is a callout or a cell of a table. */
+    enum class Source { SUMMARY, SECTION, KEYWORD, VERB, CONTENT }
 }
 
 /** Finds guides and tenses at once. Case, Polish letters and Spanish accents do not matter. */
 object GuideSearch {
     /** From the best. Equal ones keep their usual order. */
-    private enum class Relevance { NAME_START, NAME, DESCRIPTION }
+    private enum class Relevance { NAME_START, NAME, DESCRIPTION, CONTENT }
 
-    /** Everything already as [meaningKey]. [names] count more than [descriptions]. */
-    private class Texts(names: List<String>, descriptions: List<String>) {
+    /** Shorter queries would find nearly every guide by its callouts and tables. */
+    private const val MIN_LENGTH_CONTENT = 3
+
+    /** Everything already as [meaningKey]. [names] count more than [descriptions], and those more than [content]. */
+    private class Texts(names: List<String>, descriptions: List<String>, content: List<String> = emptyList()) {
         private val names = names.map(::meaningKey)
         private val descriptions = descriptions.map(::meaningKey)
+
+        /** By far the longest part, and most queries are answered without it. */
+        private val content by lazy { content.map(::meaningKey) }
 
         fun relevance(key: String): Relevance? = when {
             names.any { it.startsWith(key) } -> Relevance.NAME_START
@@ -33,6 +43,7 @@ object GuideSearch {
             !VerbSearch.looksInside(key) -> Relevance.NAME.takeIf { names.any { it.hasWordStartingWith(key) } }
             names.any { key in it } -> Relevance.NAME
             descriptions.any { key in it } -> Relevance.DESCRIPTION
+            key.length >= MIN_LENGTH_CONTENT && content.any { key in it } -> Relevance.CONTENT
             else -> null
         }
 
@@ -78,7 +89,19 @@ object GuideSearch {
     private fun textsOf(guide: GrammarGuide) = Texts(
         names = listOf(guide.titlePl) + GuideCatalog.metaOf(guide).keywords,
         descriptions = listOf(guide.summaryPl) + guide.sections.map { it.titlePl } + guide.relatedVerbs,
+        content = guide.sections.flatMap(::contentOf),
     )
+
+    /** The callouts and tables of [section]. Its paragraphs and sentences are left out on purpose. */
+    private fun contentOf(section: GrammarSection): List<String> = section.blocks.flatMap { block ->
+        when (block) {
+            is GrammarBlock.Callout -> listOf(block.titlePl, whole(block.body))
+            is GrammarBlock.ComparisonTable -> (listOf(block.headers) + block.rows).flatten().map(::whole)
+            else -> emptyList()
+        }
+    }
+
+    private fun whole(text: List<TextSpan>) = text.joinToString("") { it.text }
 
     /** Without the asterisks around Spanish words. */
     private fun plain(text: String) = mixedParts(text).joinToString("") { it.text }
@@ -101,16 +124,31 @@ object GuideSearch {
     fun snippet(guide: GrammarGuide, query: String): GuideSnippet? {
         val key = meaningKey(query)
         if (key.isEmpty() || key in meaningKey(guide.titlePl)) return null
-        val texts = listOf(guide.summaryPl to GuideSnippet.Source.SUMMARY) +
-            guide.sections.map { it.titlePl to GuideSnippet.Source.SECTION } +
-            GuideCatalog.metaOf(guide).keywords.map { it to GuideSnippet.Source.KEYWORD } +
-            guide.relatedVerbs.map { it to GuideSnippet.Source.VERB }
-        // One letter is never looked for in descriptions, so it must not be shown there either.
-        return texts.filter { (_, source) -> VerbSearch.looksInside(key) || source == GuideSnippet.Source.KEYWORD }
-            .firstNotNullOfOrNull { (text, source) ->
-                find(text, key)?.let { GuideSnippet(text, it.first, it.last + 1, source) }
+        val texts = listOf(Candidate(guide.summaryPl, GuideSnippet.Source.SUMMARY)) +
+            guide.sections.map { Candidate(it.titlePl, GuideSnippet.Source.SECTION, it.id) } +
+            GuideCatalog.metaOf(guide).keywords.map { Candidate(it, GuideSnippet.Source.KEYWORD) } +
+            guide.relatedVerbs.map { Candidate(it, GuideSnippet.Source.VERB) } +
+            guide.sections.flatMap { section -> contentOf(section).map { Candidate(it, GuideSnippet.Source.CONTENT, section.id) } }
+        // Short queries are never looked for in some of the texts, so they must not be shown there either.
+        return texts.asSequence()
+            .filter { (_, source) ->
+                when (source) {
+                    GuideSnippet.Source.KEYWORD -> true
+                    GuideSnippet.Source.CONTENT -> key.length >= MIN_LENGTH_CONTENT
+                    else -> VerbSearch.looksInside(key)
+                }
+            }
+            // Finding the exact place is slow, so only a text that has the query is worth it.
+            .filter { key in meaningKey(it.text) }
+            .firstNotNullOfOrNull { (text, source, sectionId) ->
+                find(text, key)?.let { GuideSnippet(text, it.first, it.last + 1, source, sectionId) }
             }
     }
+
+    private data class Candidate(val text: String, val source: GuideSnippet.Source, val sectionId: String? = null)
+
+    /** The section to show after [query] led to [guide]. Null means its beginning, e.g. when the title has the query. */
+    fun matchingSectionId(guide: GrammarGuide, query: String): String? = snippet(guide, query)?.sectionId
 
     /** Where [text] has [key], counted in its own characters, which may be more or fewer than those of its key. */
     private fun find(text: String, key: String): IntRange? {

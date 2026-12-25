@@ -198,6 +198,47 @@ class DominoEngineTest {
     }
 
     @Test
+    fun withoutPrioritySentencesComeInTheOrderFromBefore() = runBlocking {
+        val many = List(8) { friends.copy(id = "s$it") }
+        for (seed in 0L..20) {
+            val planned = planDominoRound(many, seed) { verbs[it] }
+            assertEquals(many.shuffled(Random(seed)).take(DOMINO_ROUND_SIZE).map { it.id }, planned.map { it.templateId })
+            assertEquals(planned, planDominoRound(many, seed, priorityTemplates = emptySet(), preferUsted = false) { verbs[it] })
+        }
+    }
+
+    @Test
+    fun prioritySentencesComeFirstAndTheRestFillsTheRoundUp() = runBlocking {
+        val many = List(8) { friends.copy(id = "s$it") }
+        val fillers = mutableSetOf<String>()
+        for (seed in 0L..50) {
+            val ids = planDominoRound(many, seed, priorityTemplates = setOf("s3", "s6")) { verbs[it] }.map { it.templateId }
+            assertEquals(DOMINO_ROUND_SIZE, ids.distinct().size)
+            assertEquals(setOf("s3", "s6"), ids.take(2).toSet())
+            fillers += ids.drop(2)
+        }
+        assertEquals(many.map { it.id }.toSet() - setOf("s3", "s6"), fillers)
+    }
+
+    @Test
+    fun prioritySentenceWithoutItsVerbGivesWayToOthers() = runBlocking {
+        val planned = planDominoRound(listOf(friends, name), 3, priorityTemplates = setOf("friends")) { id -> verbs[id].takeIf { id != "volver" } }
+        assertEquals(listOf("name"), planned.map { it.templateId })
+    }
+
+    @Test
+    fun ustedIsPreferredOnlyWhereThereIsOne() = runBlocking {
+        val plural = pair(Person.SECOND_SINGULAR, Person.SECOND_PLURAL)
+        val asked = name.copy(pairs = listOf(plural, pair(Person.SECOND_PLURAL, Person.SECOND_SINGULAR)) + name.pairs)
+        suspend fun labels(template: DominoTemplate, prefers: Boolean) = (0L..30).map { seed ->
+            planDominoRound(listOf(template), seed, preferUsted = prefers) { verbs[it] }.single().pair.toLabel
+        }.toSet()
+        assertEquals(setOf("usted"), labels(asked, prefers = true))
+        assertTrue(labels(asked, prefers = false).size > 1)
+        assertEquals(setOf("vosotros"), labels(friends, prefers = true))
+    }
+
+    @Test
     fun roundGoesThroughEverySentence() {
         val start = DominoRound(listOf(task, checkNotNull(build(name))))
         assertSame("A word without other forms", start, start.put(2, "a"))

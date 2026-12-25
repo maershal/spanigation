@@ -41,7 +41,9 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Ćwicz tylko *hacer*” na ekranie czasownika rozpoczyna rundę z jednego czasownika, a „Mapa opanowania” pokazuje dla każdego czasu i osoby, czy forma jest nowa, w nauce czy pewna.
 
-- „Poradnik” na dolnym pasku zbiera wszystkie przewodniki. Wyszukiwarka szuka naraz w tematach i w 20 czasach, bez polskich znaków i akcentów. Kobaltowa karta „Koniugacje i czasy” otwiera „Mapę czasów”, listę czasów i cztery najczęstsze czasy. Tematy stoją na kafelkach według działu lub poziomu, a przeczytane oznacza się przełącznikiem na końcu przewodnika.
+- „Poradnik” na dolnym pasku zbiera wszystkie przewodniki. Wyszukiwarka szuka naraz w tematach i w 20 czasach, bez polskich znaków i akcentów. Kobaltowa karta „Koniugacje i czasy” otwiera „Mapę czasów”, listę czasów i cztery najczęstsze czasy. Szuka też w ramkach i tabelach, od trzech znaków, i otwiera przewodnik na znalezionej sekcji. Tematy stoją na kafelkach według działu lub poziomu, a przeczytane oznacza się przełącznikiem na końcu przewodnika. Nad nimi widać, ile przewodników jest przeczytanych, a „Tylko nieprzeczytane” ukrywa resztę.
+
+- Przewodnik gramatyczny ma u góry przyciski sekcji i cienki pasek postępu czytania, a na końcu kartę „Dalej w dziale” z następnym nieprzeczytanym przewodnikiem.
 
 - „Przewodnik po czasach” w Poradniku opisuje 20 czasów: regułę, końcówki, nieregularności, częste określenia i zdanie z *hablar*. Przykład prowadzi do odmiany czasownika, gdy hasło jest w bibliotece. Czas bez danych mówi, że notki i form jeszcze nie zaimportowano.
 
@@ -54,6 +56,8 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Ćwiczenia” w „Quizach” mają pierwszą pozycję, „Sojusznik czy zdrajca?”. Karta pokazuje polską podpowiedź i zdanie, a użytkownik decyduje, czy jej ufa, mówi zdanie i dopiero potem je odsłania. Wynik rundy nie zmienia powtórek ani celu dziennego.
 
 - „Domino”, druga pozycja w „Ćwiczeniach”, prosi o zmianę osoby w całym zdaniu, np. *yo* na *vosotros*. Użytkownik sam znajduje kafelki do zmiany. Sprawdzenie i podpowiedź wskazują kafelek, a nie właściwą formę.
+
+- Ćwiczenia i Poradnik prowadzą do siebie nawzajem. „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania pokazują pasujący przewodnik, a przewodnik ma kartę „Poćwicz w ćwiczeniach”. Runda otwarta z przewodnika bierze najpierw jego karty lub zdania i dopełnia się pozostałymi, a „Nowa runda” losuje już ze wszystkich.
 
 - „Suwak czasu” w przewodniku „Indefinido vs imperfecto” zmienia czas zdania razem z położeniem zdarzenia na osi. W „Ćwicz” użytkownik ustawia pasek do podanego zdania. Wynik zostaje tylko na ekranie.
 
@@ -241,7 +245,6 @@ Sprawdzone:
 - Testy lokalne: 463 z 463. Lint bez nowych błędów, wersja próbna i release kompilują się.
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `RestoreTest` 18 z 18, `BackupTest` 16 z 16, `BackupFlowTest` 18 z 18 (także 320 dp z tekstem 200% w obu motywach), `SettingsRepositoryTest`, `ReminderFlowTest`, `GrammarNavigationTest` i testy importu.
 - Tam też próba z rozdziału G03 w całej aplikacji (`MainActivityTest.restoredBackupBringsTheRoundBack`): zapis na trzeciej karcie, dalsza nauka, odtworzenie i „Wznów · karta 3/10” z tym samym pytaniem.
-
 - Na emulatorze (`4d4331b`): 93 z 94 testów, w tym migracja 7 → 8. Nie przeszła próba G03 w całej aplikacji, bo sprawdzanie kopii 25 MB trwało ponad 30 s. Od tego czasu plik jest czytany raz zamiast dwa razy, a wiersze trafiają do bazy grupami.
 
 Niewykonane: powtórka na emulatorze po przyspieszeniu, z pomiarem czasu, i ręczna próba G03. Na telefonie właściciela niczego nie odtwarzano.
@@ -282,6 +285,21 @@ Zauważone na emulatorze: pasek w trzech rzędach zajmuje ok. 1/3 ekranu 320 dp 
 Niewykonane: telefon, TalkBack.
 
 Różnice wobec opisu etapu: „Indefinido vs imperfecto” ma sześć sekcji, bo doszedł Suwak czasu. „przesz” znajduje osiem czasów, a nie cztery jak na makiecie, bo opis etapu nadaje słowo „przeszły” ośmiu. Na 360 dp skróty czasów stoją 2 × 2, przyciski jeden pod drugim, a „Przeczytane” pod tytułem kafelka, bo obok siebie by się nie zmieściły.
+
+## Nawigacja w Poradniku
+
+2026-12-25 ([decyzja](DECISIONS.md) 310). Zbiorczy postęp i filtr nieprzeczytanych, szukanie w ramkach i tabelach ze skokiem do sekcji, przyciski sekcji, pasek czytania i „Dalej w dziale”. Baza zostaje w wersji 7, a uprawnienia, biblioteki, `guide_progress`, `content/` i `APPROVED_GUIDES` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny. W `docs/01-Wymagania.md` zmieniono tylko wiersz „Poradnik”, w brzmieniu właściciela.
+
+Wykonane w chmurze:
+- Testy lokalne, lint i kompilacja, także testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `GuideHubFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `ScreenColumnTest` i `MainActivityTest`. Nie przechodzi tylko `turnedPhoneKeepsTheQueryAndTheSections`, bo obrotu telefonu nie da się tam sprawdzić.
+- Zrzuty obejrzane na 411 dp w obu motywach i na 320 dp z tekstem 200%.
+
+Emulator na `42d3a57`, z 15 przewodnikami: te same pięć klas, 72 z 72 bez powtórek i pominięć. Ręcznie na 411 dp: „aburrido” otwiera „Ser vs estar” na sekcji z przymiotnikami, obrót tam i z powrotem zachowuje miejsce, a pasek czytania stoi tuż pod paskiem stanu w obu motywach. Po wciągnięciu 5 przewodników fali 2 i eksportu kopii powtórzono tylko testy lokalne i Robolectric.
+
+Niewykonane: telefon, TalkBack.
+
+Różnice wobec opisu etapu: przywracanie przewinięcia pyta o zgodę przy każdym ruchu (`canRestore`), a nie dostaje jej raz jako wartość, bo inaczej mogłoby cofnąć skok, zanim ekran się przerysuje. Filtr czyści się też po odznaczeniu jedynego przeczytanego przewodnika. Liczniki działów liczą również przewodniki ukryte filtrem.
 
 ## Suwak czasu
 
@@ -333,6 +351,24 @@ Emulator na `9fac0c5`: `DominoFlowTest`, `DominoNavigationTest`, `AllyNavigation
 Powtórka na `4558e8a`, po tej poprawce: `DominoFlowTest` i `DominoNavigationTest`, 14 z 14 testów, a wcześniej zawodny test przeszedł 3 na 3. Klawiatura sprawdzona ręcznie w jasnym motywie, także przy 320 dp z tekstem 200%. Samego połączenia z Suwakiem czasu nie uruchamiano na emulatorze; testy lokalne (416), lint i kompilacja przeszły.
 
 Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
+
+## Poradnik i ćwiczenia
+
+2026-12-25 ([decyzja](DECISIONS.md) 311). Baza zostaje w wersji 7. Uprawnienia, biblioteki, `content/`, skróty `APPROVED_*` i specyfikacja bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Mapa powiązań zna 16 przewodników i wszystkie są już w aplikacji. Szesnasty, „Zdania z si”, doszedł do podpowiedzi „jeśli” za zgodą właściciela. Cztery podpowiedzi „Sojusznika” i 15 zdań „Domina” nie mają linku, bo żaden przewodnik ich nie objaśnia.
+
+Różnice względem polecenia:
+- Skąd otwarto ćwiczenie, mówi `guideId` w jego trasie, a nie poprzedni ekran na stosie. Etykieta powrotu jest ta sama, a nie zależy od chwili, w której ekran się rysuje.
+- Przewodnik otwarty z ćwiczenia, do którego weszło się z innego przewodnika, zostaje w sekcji tamtego przewodnika, a nie w „Quizach”. Inaczej pasek zaznaczałby „Quizy”, których pod spodem nie ma, i stuknięcie w nie nic by nie robiło.
+
+Wykonane w chmurze:
+- 469 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów. Kolejność rundy „Sojusznika” bez priorytetu porównano z wynikiem kodu sprzed zmiany.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 66 z 66 testów, w tym układ przy 320 dp z tekstem 200% w obu motywach.
+
+Emulator, sześć tych samych klas na `588e053`: 57 z 58 testów. `DominoFlowTest.formCanBeTypedAndItsAccentPutWithTheBar` raz nie doczekał się „Dobrze!”, a w dwóch powtórkach przeszedł. Był niestabilny już wcześniej, a przyczyny nie ustalono. Po połączeniu z nawigacją Poradnika, na `d476819`: `GrammarFlowTest` i `GrammarNavigationTest`, 35 z 35. Pozostałych czterech klas na `d476819` nie powtórzono. Ręcznie na `d476819`, przy 411 dp: z przewodnika do „Domina”, stamtąd do obu przewodników i z powrotem do tego samego zdania oraz do tego samego miejsca przewodnika.
+
+Niewykonane: telefon, TalkBack.
 
 ## Odpowiadanie głosem
 

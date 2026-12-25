@@ -5,6 +5,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -12,6 +14,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -27,6 +30,7 @@ import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.waitForFirstLoad
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -91,6 +95,98 @@ class GrammarNavigationTest {
         waitFor("Wznów quiz · zdanie 1 z 5")
         closeQuiz()
         waitFor("Sprawdź się · 5 zdań")
+    }
+
+    /** From a word in a table straight to its section, then on through the topic, and back to the same search. */
+    @Test
+    fun foundGuideOpensAtItsSectionAndLeadsToTheNextOne() {
+        waitFor("Zestaw")
+        val progress = (compose.activity.application as SpanigationApplication).container.guideProgress
+        val before = runBlocking { progress.readIds.first() }
+        runBlocking { for (id in before) progress.setRead(id, false) }
+        try {
+            openSection("Poradnik")
+            waitForTitle("Poradnik")
+            compose.onNode(hasSetTextAction()).performTextInput("aburrido")
+            val tile = hasText("Ser vs estar", substring = true) and hasClickAction()
+            compose.waitUntilExactlyOneExists(tile, TIMEOUT)
+            compose.onNode(tile).performScrollTo().performClick()
+            waitForTitle("Przymiotniki, które zmieniają znaczenie")
+            compose.waitUntil(TIMEOUT) {
+                runCatching { compose.onNode(hasText("Przymiotniki, które zmieniają znaczenie") and isHeading()).assertIsDisplayed() }.isSuccess
+            }
+            compose.onNode(hasText("Ser vs estar") and isHeading()).assertIsNotDisplayed()
+            waitFor("Dalej w dziale")
+            tap("Indefinido vs imperfecto")
+            waitForTitle("Indefinido vs imperfecto")
+            compose.onNode(hasText("Indefinido vs imperfecto") and isHeading()).assertIsDisplayed()
+            back()
+            compose.waitUntilExactlyOneExists(hasSetTextAction() and hasText("aburrido"), TIMEOUT)
+        } finally {
+            runBlocking { for (id in before) progress.setRead(id, true) }
+        }
+    }
+
+    /** To the exercise and back to the guide, and from a solution to a guide that stays in the same section. */
+    @Test
+    fun exerciseOpensFromItsGuideAndReturnsThere() {
+        waitFor("Zestaw")
+        openSection("Poradnik")
+        waitForTitle("Poradnik")
+        compose.onNode(hasText("Ser vs estar", substring = true) and hasClickAction()).performScrollTo().performClick()
+        waitForTitle("Ser vs estar")
+        tap("Sojusznik czy zdrajca?")
+        waitFor("Karta 1 z 10")
+        compose.onNode(section("Poradnik")).assertDoesNotExist()
+        compose.onNode(hasContentDescription("Wróć do przewodnika")).performClick()
+        waitForTitle("Ser vs estar")
+
+        tap("Sojusznik czy zdrajca?")
+        // Four of the ten cards are about the guide.
+        val link = hasText("Zobacz przewodnik gramatyczny: Ser vs estar")
+        for (number in 1..10) {
+            waitFor("Karta $number z 10")
+            tap("Ufam")
+            tap("Pokaż odpowiedź")
+            waitFor("Umiem")
+            if (compose.onAllNodes(link).fetchSemanticsNodes().isNotEmpty()) break
+            tap("Umiem")
+        }
+        tap("Zobacz przewodnik gramatyczny: Ser vs estar")
+        waitForTitle("Ser vs estar")
+        // The section below is still the one of the guides, so its button leads to their list.
+        openSection("Poradnik")
+        waitForTitle("Poradnik")
+    }
+
+    @Test
+    fun guideOpenedFromAnExerciseReturnsToTheSameCard() {
+        waitFor("Zestaw")
+        openSection("Quizy")
+        compose.waitUntilExactlyOneExists(hasText("Sojusznik czy zdrajca?", substring = true) and hasClickAction(), TIMEOUT)
+        compose.onNode(hasText("Sojusznik czy zdrajca?", substring = true) and hasClickAction()).performScrollTo().performClick()
+        val link = hasText("Zobacz przewodnik gramatyczny:", substring = true)
+        // Eight of the forty cards have no guide, so at least two of the ten do.
+        var card = 0
+        do {
+            card++
+            waitFor("Karta $card z 10")
+            assertEquals("Not before the solution", 0, compose.onAllNodes(link).fetchSemanticsNodes().size)
+            tap("Ufam")
+            tap("Pokaż odpowiedź")
+            waitFor("Umiem")
+            val isLinked = compose.onAllNodes(link).fetchSemanticsNodes().isNotEmpty()
+            if (!isLinked) tap("Umiem")
+        } while (!isLinked)
+        Thread.sleep(DOUBLE_TAP)
+        // A hint may have more than one guide.
+        compose.onAllNodes(link).onFirst().performScrollTo().performClick()
+        compose.waitUntilExactlyOneExists(hasContentDescription("Wróć"), TIMEOUT)
+        back()
+        waitFor("Karta $card z 10")
+        waitFor("Umiem")
+        compose.onNode(hasContentDescription("Wróć do quizów")).performScrollTo().performClick()
+        waitForTitle("Ćwiczenia")
     }
 
     @Test

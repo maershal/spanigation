@@ -68,24 +68,41 @@ data class DominoRound(
 
 /**
  * Draws at most [size] sentences, each with one of its pairs, the same ones for the same [seed] and library. [verb]
- * reads the library, once for each verb. Empty when no sentence has all its verbs there.
+ * reads the library, once for each verb. Empty when no sentence has all its verbs there. Sentences from
+ * [priorityTemplates] come first, and the others only fill the round up. With [preferUsted] a sentence is asked with
+ * *usted* or *ustedes* whenever it can be.
  */
 suspend fun planDominoRound(
     templates: List<DominoTemplate>,
     seed: Long,
     size: Int = DOMINO_ROUND_SIZE,
+    priorityTemplates: Set<String> = emptySet(),
+    preferUsted: Boolean = false,
     verb: suspend (verbId: String) -> VerbEntry?,
 ): List<DominoTask> {
     val random = Random(seed)
     val asked = mutableSetOf<String>()
     val verbs = mutableMapOf<String, VerbEntry>()
     val tasks = mutableListOf<DominoTask>()
-    for (template in templates.shuffled(random)) {
+    // Nothing is shuffled twice without a priority, so a round kept by an older version of the app comes back.
+    val ordered = if (priorityTemplates.isEmpty()) {
+        templates.shuffled(random)
+    } else {
+        val (priority, rest) = templates.partition { it.id in priorityTemplates }
+        priority.shuffled(random) + rest.shuffled(random)
+    }
+    for (template in ordered) {
         if (tasks.size == size) break
         for (token in template.tokens) {
             if (token is DominoToken.Verb && asked.add(token.verbId)) verb(token.verbId)?.let { verbs[token.verbId] = it }
         }
-        template.pairs.shuffled(random).firstNotNullOfOrNull { buildDominoTask(template, it, verbs, random) }?.let(tasks::add)
+        val shuffled = template.pairs.shuffled(random)
+        val pairs = if (preferUsted) shuffled.sortedByDescending { it.hasUsted } else shuffled
+        pairs.firstNotNullOfOrNull { buildDominoTask(template, it, verbs, random) }?.let(tasks::add)
     }
     return tasks
 }
+
+private val USTED = setOf("usted", "ustedes")
+
+private val DominoPair.hasUsted: Boolean get() = fromLabel in USTED || toLabel in USTED

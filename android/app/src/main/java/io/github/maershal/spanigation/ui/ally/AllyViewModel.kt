@@ -4,13 +4,16 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.ally.AllyAnswer
+import io.github.maershal.spanigation.domain.ally.AllyCard
 import io.github.maershal.spanigation.domain.ally.AllyDeck
 import io.github.maershal.spanigation.domain.ally.AllyRepository
 import io.github.maershal.spanigation.domain.ally.AllyRound
 import io.github.maershal.spanigation.domain.ally.isRecognized
 import io.github.maershal.spanigation.domain.ally.planAllyRound
+import io.github.maershal.spanigation.domain.exercises.ExerciseGuideLinks
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.ui.GUIDE_ID
 import io.github.maershal.spanigation.ui.practice.Mark
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
@@ -32,6 +35,9 @@ class AllyViewModel(
     private val content = MutableStateFlow(AllyState())
     private var deck: AllyDeck? = null
     private var round: AllyRound? = null
+
+    /** The guide that the exercise was opened from. Only the first round is about it. */
+    private var focusGuide: String? = saved[GUIDE_ID]
     private var shownAt = TimeSource.Monotonic.markNow()
 
     val state: StateFlow<AllyState> = combine(content, speaker.isAvailable) { content, canListen ->
@@ -61,7 +67,10 @@ class AllyViewModel(
 
     override fun newRound() {
         val cards = deck?.cards ?: return
-        if (round?.current == null && isSettled()) show(AllyRound(planAllyRound(cards, newSeed())))
+        if (round?.current != null || !isSettled()) return
+        focusGuide = null
+        saved[GUIDE_ID] = null
+        show(draw(cards))
     }
 
     override fun retry() {
@@ -76,7 +85,7 @@ class AllyViewModel(
             try {
                 val read = repository.deck()
                 deck = read
-                show(restore(read) ?: AllyRound(planAllyRound(read.cards, newSeed())))
+                show(restore(read) ?: draw(read.cards))
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -84,6 +93,10 @@ class AllyViewModel(
             }
         }
     }
+
+    private fun draw(cards: List<AllyCard>) = AllyRound(
+        planAllyRound(cards, newSeed(), priorityCues = focusGuide?.let(ExerciseGuideLinks::allyCuesForGuide).orEmpty()),
+    )
 
     private fun onCard(cardId: String, change: (AllyRound) -> AllyRound) {
         val old = round?.takeIf { it.current?.id == cardId } ?: return
@@ -150,6 +163,7 @@ private fun AllyRound.toStep(): AllyStep {
             whyPl = card.whyPl,
             previousSameCue = previousSameCue?.let(cards::get),
             previousSameCueNumber = previousSameCue?.plus(1),
+            guideIds = ExerciseGuideLinks.guidesForAllyCue(card.cueId),
         )
     }
     val marks = cards.indices.map { if (it < answers.size) Mark.GRADED else Mark.WAITING }

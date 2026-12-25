@@ -51,6 +51,8 @@ sealed interface AllyStage {
         /** The last earlier card of the round with the same hint, and its number counted from 1. */
         val previousSameCue: AllyCard? = null,
         val previousSameCueNumber: Int? = null,
+        /** Guides about the hint, maybe not all of them in the app. Their titles could give the verdict away, so they are only here. */
+        val guideIds: List<String> = emptyList(),
     ) : AllyStage
 }
 

@@ -51,6 +51,8 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 29. **Przewodniki gramatyczne, fala 1.** Dziesięć tematów spoza samej odmiany: rzeczowniki, zaimki osobowe, przymiotniki, pytania i przeczenia, przyimki, wymowa i akcent, *gustar*, *lo/la/le*, *hace/desde/llevar* i fałszywi przyjaciele ([decyzja](DECISIONS.md) 299). Przeszły `spanish-checker`, a treść przyjął właściciel.
 30. **Przewodniki gramatyczne, fala 2.** Pięć tematów: *saber* i *conocer*, znaczenia *se*, zdania z *si*, czasowniki z przyimkami oraz *muy* i *mucho* ([decyzja](DECISIONS.md) 300). Przeszły `spanish-checker`, a treść przyjął właściciel.
 31. **Kopia prywatna.** Eksport do jednego pliku ze sprawdzeniem ([decyzje](DECISIONS.md) 301 i 302) jest w kodzie, po testach na emulatorze. Odtwarzanie całości z podglądem ([decyzje](DECISIONS.md) 303–306) jest w kodzie i czeka na testy na emulatorze oraz odbiór właściciela.
+32. **Nawigacja w Poradniku.** Postęp czytania, filtr nieprzeczytanych, szukanie w ramkach i tabelach, przyciski sekcji i „Dalej w dziale” ([decyzja](DECISIONS.md) 310) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
+33. **Poradnik i ćwiczenia.** Linki do przewodników po odsłonięciu rozwiązania i karta „Poćwicz w ćwiczeniach” w przewodniku ([decyzja](DECISIONS.md) 311) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 
 ## Przygotowanie treści
 

@@ -17,6 +17,7 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -39,9 +40,12 @@ import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.exercises.ExerciseGuideLinks
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
+import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
+import io.github.maershal.spanigation.domain.grammar.GrammarSection
 import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.domain.grammar.TimelineScene
@@ -114,6 +118,8 @@ class GrammarFlowTest {
         width: Int = 411,
         fontScale: Float = 1f,
         source: GrammarRepository = grammar,
+        sectionId: String? = null,
+        next: GrammarGuideRef? = null,
     ) {
         viewModel = GrammarViewModel(guide.id, isInRound, source, db.repository, sessions, speaker, progress)
         val navigation = GrammarNavigation(
@@ -121,6 +127,9 @@ class GrammarFlowTest {
             onOpenTense = { opened += it.code },
             onImport = { opened += "import" },
             onResumeQuiz = { opened += "quiz" },
+            onOpenGuide = { opened += it },
+            onOpenAlly = { opened += "ally $it" },
+            onOpenDomino = { opened += "domino $it" },
         )
         restoration = StateRestorationTester(compose)
         restoration.setContent {
@@ -129,7 +138,7 @@ class GrammarFlowTest {
             ) {
                 SpanigationTheme(darkTheme) {
                     val state by viewModel.state.collectAsStateWithLifecycle()
-                    GrammarGuideScreen(state, viewModel, navigation, emptyList(), R.string.grammar_back)
+                    GrammarGuideScreen(state, viewModel, navigation, emptyList(), R.string.grammar_back, sectionId, next)
                 }
             }
         }
@@ -164,6 +173,9 @@ class GrammarFlowTest {
                 is GrammarBlock.Callout -> compose.onNode(hasText(block.titlePl)).performScrollTo().assertIsDisplayed()
                 else -> Unit
             }
+        }
+        if (ExerciseGuideLinks.allyCuesForGuide(guide.id).isNotEmpty()) {
+            compose.onNodeWithText("Sojusznik czy zdrajca?").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         }
         assertTrue("Pułapka" in texts())
         assertFalse("No markup", texts().any { text -> text.any { it in "<>*" } })
@@ -231,6 +243,118 @@ class GrammarFlowTest {
         val tense = VerbCategory.IMPERFECT
         compose.onNodeWithText("Otwórz przewodnik po czasie: ${tense.nameEs}").performScrollTo().performClick()
         assertEquals(listOf("ser", tense.code), opened)
+    }
+
+    private fun chip(section: GrammarSection) = compose.onNodeWithText("Przejdź do sekcji: ${section.titlePl}")
+
+    private fun scrolled(): Float =
+        compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
+            .fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+
+    /** Below the top of the screen. */
+    private fun top(section: GrammarSection): Float {
+        val root = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).fetchSemanticsNode()
+        return compose.onNode(hasText(section.titlePl) and isHeading()).fetchSemanticsNode().positionInRoot.y - root.positionInRoot.y
+    }
+
+    private fun assertAtTheTop(section: GrammarSection) {
+        compose.waitForIdle()
+        val room = with(compose.density) { 60.dp.toPx() }
+        assertTrue("${section.titlePl}: ${top(section)}", top(section) in 0f..room)
+    }
+
+    @Test
+    fun chipsLeadToEverySection() {
+        guideId = "indefinido-vs-imperfecto"
+        open()
+        // Scrolling to a chip moves only the row of chips, so the page has to be brought back to it first.
+        fun showChips() = compose.onNodeWithText(guide.summaryPl).performScrollTo()
+        for (section in guide.sections.dropLast(1)) {
+            showChips()
+            chip(section).performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+            assertAtTheTop(section)
+        }
+        showChips()
+        chip(guide.sections.last()).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNode(hasText(guide.sections.last().titlePl) and isHeading()).assertIsDisplayed()
+    }
+
+    @Test
+    fun chipsAreReachableWithLargeText() {
+        open(width = 320, fontScale = 2f)
+        for (section in guide.sections) chip(section).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        chip(guide.sections[2]).performScrollTo().performClick()
+        assertAtTheTop(guide.sections[2])
+    }
+
+    /** For two seconds a new activity brings the page back to its place. A jump, even to the very end, comes first. */
+    @Test
+    fun jumpToTheEndRightAfterARestartIsNotUndone() {
+        open()
+        chip(guide.sections[1]).performScrollTo().performClick()
+        assertAtTheTop(guide.sections[1])
+        val before = scrolled()
+        restoration.emulateSavedInstanceStateRestore()
+        compose.waitForIdle()
+        assertEquals("The place is kept", before, scrolled(), 1f)
+        chip(guide.sections.last()).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        val after = scrolled()
+        assertTrue("$before → $after", after > before)
+        compose.mainClock.advanceTimeBy(2_500)
+        compose.waitForIdle()
+        assertEquals(after, scrolled(), 1f)
+    }
+
+    @Test
+    fun guideOpensAtTheGivenSectionOnlyOnce() {
+        open(sectionId = guide.sections[2].id)
+        assertAtTheTop(guide.sections[2])
+        chip(guide.sections[1]).performSemanticsAction(SemanticsActions.OnClick)
+        assertAtTheTop(guide.sections[1])
+        val before = scrolled()
+        restoration.emulateSavedInstanceStateRestore()
+        compose.waitForIdle()
+        assertEquals(before, scrolled(), 1f)
+    }
+
+    @Test
+    fun unknownSectionOpensTheGuideAtItsTop() {
+        open(sectionId = "nie-istnieje")
+        compose.waitForIdle()
+        assertEquals(0f, scrolled(), 0f)
+    }
+
+    @Test
+    fun nextGuideIsOffered() {
+        open(next = GrammarGuideRef("subjuntivo", "Subjuntivo vs indicativo"))
+        compose.onNode(hasText("Dalej w dziale") and isHeading()).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Subjuntivo vs indicativo").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals(listOf("subjuntivo"), opened)
+    }
+
+    @Test
+    fun withoutANextGuideThereIsNoCard() {
+        open()
+        compose.onNodeWithText("Dalej w dziale").assertDoesNotExist()
+    }
+
+    @Test
+    fun exercisesWithCardsAboutTheGuideAreOffered() {
+        open()
+        compose.onNodeWithText("Poćwicz w ćwiczeniach").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Domino").assertDoesNotExist()
+        tap("Sojusznik czy zdrajca?")
+        assertEquals(listOf("ally ser-vs-estar"), opened)
+    }
+
+    @Test
+    fun guideWithoutCardsOffersNoExercises() {
+        guideId = "imperativo-zaimki"
+        open()
+        compose.onNodeWithText(MARK).performScrollTo()
+        for (text in listOf("Poćwicz w ćwiczeniach", "Sojusznik czy zdrajca?", "Domino")) assertFalse(text, text in texts())
     }
 
     @Test

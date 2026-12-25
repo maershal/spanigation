@@ -87,10 +87,11 @@ private const val KEEPS_PLACE_FOR_MS = 2_000L
 /**
  * A new activity learns only after its first frames how much room the system bars and the sections take. Until then the
  * page can be scrolled less far, which would cut a saved place near its end. So for a moment it goes back there as soon as
- * it can, unless it has been scrolled in the meantime.
+ * it can, unless it has been scrolled in the meantime. A jump to the very end cannot be told from a page that has become too
+ * short, so a screen that jumps says so with [canRestore], which is asked again after every move.
  */
 @Composable
-private fun rememberKeptScrollState(): ScrollState {
+internal fun rememberKeptScrollState(canRestore: () -> Boolean = { true }): ScrollState {
     val scroll = rememberScrollState()
     val kept = remember(scroll) { scroll.value }
     LaunchedEffect(scroll) {
@@ -99,7 +100,7 @@ private fun rememberKeptScrollState(): ScrollState {
             var place = scroll.value
             snapshotFlow { scroll.value to scroll.maxValue }
                 // Only a page that has become too short moves by itself, and then to its end.
-                .takeWhile { (value, end) -> value == place || value == end }
+                .takeWhile { (value, end) -> canRestore() && (value == place || value == end) }
                 .collect { (_, end) ->
                     place = minOf(kept, end)
                     if (scroll.value != place) scroll.scrollTo(place)
@@ -113,7 +114,7 @@ private fun rememberKeptScrollState(): ScrollState {
  * One scrolling column, centred on wide screens and kept clear of system bars and the keyboard.
  * [spacing] separates the elements and the content from the top and bottom edges.
  * With [fillsHeight] an element with a weight takes the height left on the screen, but never less than it needs.
- * [below] follows without taking any of that height.
+ * [below] follows without taking any of that height. A screen that moves the page itself passes its own [scroll].
  */
 @Composable
 fun ScreenColumn(
@@ -121,6 +122,7 @@ fun ScreenColumn(
     spacing: Dp = 16.dp,
     fillsHeight: Boolean = false,
     below: (@Composable () -> Unit)? = null,
+    scroll: ScrollState = rememberKeptScrollState(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -128,7 +130,7 @@ fun ScreenColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .safeDrawingPadding()
-                .verticalScroll(rememberKeptScrollState()),
+                .verticalScroll(scroll),
             // Passes on the height of the screen as the least height of the column.
             propagateMinConstraints = true,
         ) {

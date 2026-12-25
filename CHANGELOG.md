@@ -151,3 +151,6 @@
 - „Zapisz kopię” w „Ustawieniach” zapisuje bibliotekę, wyniki, szkice, trwającą rundę i ustawienia do jednego pliku i sprawdza go po zapisie.
 - „Odtwórz kopię” w „Ustawieniach” sprawdza taki plik, porównuje go z obecnymi danymi i po potwierdzeniu zastępuje nim wszystko w aplikacji. Zły plik niczego nie zmienia.
 - Baza przechodzi z wersji 7 do 8 bez utraty danych. Starsza wersja aplikacji nie otworzy już takiej bazy.
+- Poradnik pokazuje, ile przewodników jest przeczytanych, i potrafi ukryć przeczytane. Szuka też w ramkach i tabelach i otwiera przewodnik na znalezionej sekcji.
+- W przewodniku gramatycznym: przyciski sekcji, pasek postępu czytania i „Dalej w dziale” z następnym nieprzeczytanym przewodnikiem.
+- „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania prowadzą do pasującego przewodnika, a w przewodniku karta „Poćwicz w ćwiczeniach” otwiera rundę z kartami lub zdaniami na jego temat.
