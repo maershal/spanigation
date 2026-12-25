@@ -443,3 +443,4 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie właściciela (Pixel 8 Pro): 320 dp z tekstem 200% w obu motywach, czyli tabela końcówek, dolny pasek i Suwak czasu.
 - [ ] Na telefonie z TalkBackiem: „Sprawdź dzień”, „Poprzedni dzień” i „Następny dzień” pod mapą aktywności.
 - [ ] Na telefonie z otwartym Gboardem: nazwa czasu nad polem w „Wpisuję” i w quizie.
+- [ ] Rozważyć: na 320 dp z tekstem 200% linia „Czas: …” zajmuje do trzech wierszy i spycha „Sprawdź” pod klawiaturę. Zatwierdzić można też z klawiatury.

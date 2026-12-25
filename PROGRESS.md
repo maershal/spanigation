@@ -201,14 +201,19 @@ Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przy
 
 ## Szlify UX i podgląd dnia na mapie aktywności
 
-2026-12-25 ([decyzja](DECISIONS.md) 312). Pięć pozycji z TODO, trzy brakujące znaki czasów i wybór dnia na mapie aktywności. Baza zostaje w wersji 7. Uprawnienia, `docs/`, `content/` i `APPROVED_*` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+2026-12-25 ([decyzja](DECISIONS.md) 312). Pięć pozycji z TODO, trzy brakujące znaki czasów i wybór dnia na mapie aktywności. Wersja bazy się nie zmienia. Uprawnienia, `docs/`, `content/` i `APPROVED_*` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
 
 Wykonane w chmurze:
-- 474 testy lokalne, lint i kompilacja, także testów na emulator, bez błędów, po połączeniu z PR 93–96.
+- 485 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów, po połączeniu z PR 93–97.
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `SectionBarTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `DominoFlowTest`, `QuizFlowTest`, `ProgressFlowTest` i nowy `HardestFormTest` przeszły. W `PracticeFlowTest` nie przeszły cztery testy, które nie przechodzą tam także bez tych zmian: trzy czekają na prawdziwą klawiaturę, czwarty to `bookSwitchesTheFormOffAndMarksTheVerb`. Trzy inne nie przeszły tylko w długim przebiegu, a osobno przeszły.
 - Zrzuty: tabela końcówek, dolny pasek i mapa aktywności na 320 dp z tekstem 200% oraz na 411 dp, każdy ekran w jednym lub dwóch motywach.
 
-Niewykonane: emulator, prawdziwa klawiatura, telefon, TalkBack.
+Wykonane na emulatorze, na `3031090` (przed połączeniem z PR 97): `SectionBarTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `DominoFlowTest`, `PracticeFlowTest`, `QuizFlowTest`, `ProgressFlowTest`, `HardestFormTest` i `MainActivityTest`, 228 z 229.
+- `PracticeFlowTest.longWordIsScrolledWhileTheOtherKeysStay` nie przeszedł, a w dwóch powtórkach raz przeszedł i raz nie. Po ustaniu przewijania układ jest dobry przy klawiaturach od 340 do 460 dp (sprawdzone w Robolectric). Prawdopodobnie test ścigał się z otwieraną klawiaturą, bo linia „Czas” obniżyła klawisze. Test używa teraz klawiatury o stałej wysokości, jak sąsiednie.
+- „Wpisuję” na 320 dp z tekstem 200%, oba motywy: „Czas: …”, pole, znaki i komunikat widać razem, a z „Sprawdź” tylko górną krawędź. Wcześniej „Sprawdź” było widać od razu. Zostaje do oceny właściciela.
+- Suwak czasu na 320 dp z tekstem 200%, oba motywy: skrajne godziny mają odstęp od ramki.
+
+Niewykonane: telefon, TalkBack.
 
 Różnice wobec opisu etapu:
 - W przypiętej kolumnie zaimki są mniejsze, gdy najdłuższy nie mieści się w 42% szerokości. Inaczej *nosotros* i *ustedes* łamały się w środku słowa.
