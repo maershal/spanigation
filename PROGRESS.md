@@ -202,7 +202,12 @@ Wykonane w chmurze:
 - `spanish-checker`: 2 błędy i 12 uwag, wszystkie uwzględnione; ponowna kontrola całości bez błędów.
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `GrammarFlowTest`, `GrammarNavigationTest` i `GuideHubFlowTest`, bez błędów.
 
-Niewykonane: emulator, telefon, TalkBack.
+Wykonane na emulatorze, razem z falą 1 i poprawką przewijania Poradnika:
+- `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`, `ScreenColumnTest` i `MainActivityTest`: 58 z 58, bez powtórek.
+- Przegląd 5 nowych przewodników na 411 dp w jasnym motywie, a „Muy czy mucho” także w ciemnym: wszystko się mieści. Napisu „Szkic do sprawdzenia” nie ma przy żadnym z 20.
+- 320 dp z tekstem 200%, „Zdania z si”: tabele się mieszczą, a końcówki od ramki „Condicional tylko raz” nie obejrzano.
+
+Niewykonane: telefon, TalkBack.
 
 ## Przewodniki gramatyczne, fala 1
 

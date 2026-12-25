@@ -402,4 +402,4 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Po przewodnikach fali 2
 - [x] Właściciel przyjął treść 5 przewodników (2026-12-25), a ich skróty są w `APPROVED_GUIDES`.
-- [ ] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` i `GuideHubFlowTest`.
+- [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`, `ScreenColumnTest` i `MainActivityTest` (58 z 58, 2026-12-25).
