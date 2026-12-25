@@ -210,7 +210,9 @@ Wykonane w chmurze:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `StatsDaoTest`, `ProgressFlowTest`, `SmartPracticeFlowTest`, `ConfusionFlowTest` i `SessionRepositoryTest` przeszły. W `MainActivityTest` nie przeszedł tylko `turnedPhoneKeepsTheQueryAndTheSections`, czyli znane ograniczenie symulacji. W `VerbFlowTest` nie przeszedł `unfoldingATenseReadsOnlyThatOneUntilTheLibraryChanges`, który nie przechodzi tam także bez tych zmian, a `narrowDarkScreenWithLargeTextReachesEverything` nie przeszedł w długim przebiegu, a osobno przeszedł.
 - Zrzuty obu ekranów w obu motywach na 411 dp oraz na 320 dp z tekstem 200%.
 
-Niewykonane: emulator, telefon, TalkBack.
+Emulator, na `9ae72f2`: `StatsDaoTest`, `SessionRepositoryTest`, `ProgressFlowTest`, `SmartPracticeFlowTest`, `VerbFlowTest`, `ConfusionFlowTest` i `MainActivityTest`, 124 z 124.
+
+Niewykonane: telefon, TalkBack.
 
 Zasady szacunku i zachowania:
 - Każdy czas danego poziomu waży tyle samo, przewodniki dają 20% wyniku, a forma w nauce liczy się za 0,35 formy pewnej. Poziom B2 obejmuje też 5 czasów, których nie ma jeszcze w aplikacji, więc dziś nie dojdzie do 100%.
