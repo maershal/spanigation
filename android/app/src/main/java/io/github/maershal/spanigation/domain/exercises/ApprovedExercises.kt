@@ -6,4 +6,5 @@ package io.github.maershal.spanigation.domain.exercises
  */
 val APPROVED_EXERCISES: Map<String, String> = mapOf(
     "ally-or-traitor" to "24f5bb9f7a5fe3d9dbe277fec6d2b4472301dfc6b2b296639d381ff9872a02aa",
+    "domino" to "06c46bf7ce679f661bf6f437e2d63d8867fd8050ceae72781b0bd02f97e943b4",
 )

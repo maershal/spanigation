@@ -369,6 +369,13 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: przełączanie głosu PL/ES na karcie i odsłuch po odsłonięciu.
 - [ ] Opcjonalna uwaga subagenta do karty `w-02`: „w jaki dzień tygodnia” zamiast „w jaki dzień”.
 
+## Po „Domino”
+- [x] Zgoda właściciela na treść 25 wzorów w `content/exercises/domino.json` (2026-12-25).
+- [x] Testy na emulatorze: `DominoFlowTest`, `DominoNavigationTest`, `AllyNavigationTest`, `PracticeFlowTest`, `QuizFlowTest` (2026-12-25).
+- [ ] Przy 320 dp po „Wstaw” ekran zostaje przy polu, więc zmieniony kafelek widać dopiero po przewinięciu w górę.
+- [ ] Na telefonie z TalkBackiem: odczyt zmienionego kafelka („Os zamiast Me”) i kafelka w przerywanej ramce („wymaga poprawy”).
+- [ ] Na telefonie: wpisywanie formy bez podpowiedzi klawiatury i odsłuch całego zdania.
+
 ## Po Suwaku czasu
 - [x] Zgoda właściciela na 10 scen w `content/grammar/indefinido-vs-imperfecto.json` (2026-12-25).
 - [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` (2026-12-25).

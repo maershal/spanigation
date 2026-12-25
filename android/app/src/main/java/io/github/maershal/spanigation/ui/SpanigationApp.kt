@@ -31,6 +31,9 @@ import io.github.maershal.spanigation.ui.confusion.ConfusionActions
 import io.github.maershal.spanigation.ui.confusion.ConfusionScreen
 import io.github.maershal.spanigation.ui.confusion.ConfusionViewModel
 import io.github.maershal.spanigation.ui.confusion.SniperStart
+import io.github.maershal.spanigation.ui.domino.DominoScreen
+import io.github.maershal.spanigation.ui.domino.DominoStep
+import io.github.maershal.spanigation.ui.domino.DominoViewModel
 import io.github.maershal.spanigation.ui.grammar.GrammarGuideScreen
 import io.github.maershal.spanigation.ui.grammar.GrammarIndexScreen
 import io.github.maershal.spanigation.ui.grammar.GrammarNavigation
@@ -92,8 +95,9 @@ private const val QUIZ_ROUTE = "quiz/play"
 private const val QUIZ_VERB_ROUTE = "$QUIZ_ROUTE/{$VERB_ID}/{$TENSE}?$FORM={$FORM}"
 private val PROGRESS_VERB_ROUTE = "${Section.PROGRESS.route}/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FORM}"
 
-/** An exercise opened from the quizzes. It belongs to no section, so the bar with sections stays away. */
+/** Exercises opened from the quizzes. They belong to no section, so the bar with sections stays away. */
 private const val ALLY_ROUTE = "quizzes/ally"
+private const val DOMINO_ROUTE = "quizzes/domino"
 
 /** Pages about tenses, opened from the library and still a part of it. */
 private const val TENSES_ROUTE = "tenses"
@@ -273,6 +277,9 @@ fun SpanigationApp(container: AppContainer) {
                         ExerciseEntry("ally-or-traitor", R.string.ally_title, R.string.ally_summary) {
                             navigation.navigate(ALLY_ROUTE) { launchSingleTop = true }
                         },
+                        ExerciseEntry("domino", R.string.domino_title, R.string.domino_summary) {
+                            navigation.navigate(DOMINO_ROUTE) { launchSingleTop = true }
+                        },
                     ),
                 )
             }
@@ -283,6 +290,20 @@ fun SpanigationApp(container: AppContainer) {
                 ListeningWhileResumed(container.speaker)
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 AllyScreen(state, viewModel, onBack = { navigation.popBackStack(ALLY_ROUTE, inclusive = true) })
+            }
+            composable(DOMINO_ROUTE) {
+                val viewModel = viewModel {
+                    DominoViewModel(
+                        container.domino, container.library, container.speaker, createSavedStateHandle(), Random.Default::nextLong,
+                    )
+                }
+                ListeningWhileResumed(container.speaker)
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                val goBack: () -> Unit = { navigation.popBackStack(DOMINO_ROUTE, inclusive = true) }
+                LaunchedEffect(state.step == DominoStep.Closed) {
+                    if (state.step == DominoStep.Closed) goBack()
+                }
+                DominoScreen(state, viewModel, onBack = goBack)
             }
             composable(QUIZ_ROUTE) {
                 val viewModel = viewModel {

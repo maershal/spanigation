@@ -1,0 +1,1144 @@
+{
+  "schemaVersion": 1,
+  "id": "domino",
+  "templates": [
+    {
+      "id": "despedirse-amigos",
+      "tokens": [
+        {"type": "reflexive", "capitalized": true},
+        {"type": "verb", "verbId": "despedirse", "category": "ind.pres", "stripReflexive": true},
+        {"type": "fixed", "text": "de"},
+        {"type": "possessive", "gender": "M", "number": "PL"},
+        {"type": "fixed", "text": "amigos"},
+        {"type": "fixed", "text": "y"},
+        {"type": "verb", "verbId": "volver", "category": "ind.pres"},
+        {"type": "fixed", "text": "a"},
+        {"type": "possessive", "gender": "M", "number": "SG"},
+        {"type": "fixed", "text": "hotel", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Żegnam się ze swoimi znajomymi i wracam do swojego hotelu.",
+          "targetPl": "Żegnacie się ze swoimi znajomymi i wracacie do swojego hotelu.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Żegnam się ze swoimi znajomymi i wracam do swojego hotelu.",
+          "targetPl": "Żegnamy się ze swoimi znajomymi i wracamy do swojego hotelu.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "Żegnasz się ze swoimi znajomymi i wracasz do swojego hotelu.",
+          "targetPl": "Oni żegnają się ze swoimi znajomymi i wracają do swojego hotelu.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "él",
+          "promptPl": "Żegnam się ze swoimi znajomymi i wracam do swojego hotelu.",
+          "targetPl": "On żegna się ze swoimi znajomymi i wraca do swojego hotelu.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Żegnacie się ze swoimi znajomymi i wracacie do swojego hotelu.",
+          "targetPl": "Żegnasz się ze swoimi znajomymi i wracasz do swojego hotelu.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        }
+      ]
+    },
+    {
+      "id": "decir-nombre",
+      "tokens": [
+        {"type": "fixed", "text": "me", "choices": ["me", "te", "se"], "capitalized": true, "prefix": "¿"},
+        {"type": "verb", "verbId": "decir", "category": "ind.pres"},
+        {"type": "possessive", "gender": "M", "number": "SG"},
+        {"type": "fixed", "text": "nombre", "suffix": "?"}
+      ],
+      "pairs": [
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3sg", "toLabel": "usted",
+          "promptPl": "Powiesz mi, jak masz na imię?",
+          "targetPl": "Powie mi pan, jak ma pan na imię?",
+          "whyPl": "Imię podaje ktoś inny, ale nadal mnie. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i zaimek przy imieniu."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Powiesz mi, jak masz na imię?",
+          "targetPl": "Powiecie mi, jak macie na imię?",
+          "whyPl": "Imię podaje ktoś inny, ale nadal mnie. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i zaimek przy imieniu."
+        },
+        {
+          "from": "3sg", "fromLabel": "usted", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Powie mi pan, jak ma pan na imię?",
+          "targetPl": "Powiesz mi, jak masz na imię?",
+          "whyPl": "Imię podaje ktoś inny, ale nadal mnie. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i zaimek przy imieniu."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "3sg", "toLabel": "usted",
+          "promptPl": "Powiecie mi, jak macie na imię?",
+          "targetPl": "Powie mi pan, jak ma pan na imię?",
+          "whyPl": "Imię podaje ktoś inny, ale nadal mnie. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i zaimek przy imieniu."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3pl", "toLabel": "ustedes",
+          "promptPl": "Powiesz mi, jak masz na imię?",
+          "targetPl": "Powiedzą mi państwo, jak mają państwo na imię?",
+          "whyPl": "Imię podaje ktoś inny, ale nadal mnie. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i zaimek przy imieniu."
+        }
+      ]
+    },
+    {
+      "id": "levantarse-cafe",
+      "tokens": [
+        {"type": "reflexive", "capitalized": true},
+        {"type": "verb", "verbId": "levantarse", "category": "ind.pres", "stripReflexive": true},
+        {"type": "fixed", "text": "a"},
+        {"type": "fixed", "text": "las"},
+        {"type": "fixed", "text": "siete"},
+        {"type": "fixed", "text": "y"},
+        {"type": "verb", "verbId": "preparar", "category": "ind.pres"},
+        {"type": "possessive", "gender": "M", "number": "SG"},
+        {"type": "fixed", "text": "café", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Wstaję o siódmej i przygotowuję sobie kawę.",
+          "targetPl": "Wstajesz o siódmej i przygotowujesz sobie kawę.",
+          "whyPl": "Hiszpańskie „wstawać” ma zaimek zwrotny, a przy kawie stoi zaimek dzierżawczy. Oba zmieniają się razem z osobą."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "ella",
+          "promptPl": "Wstaję o siódmej i przygotowuję sobie kawę.",
+          "targetPl": "Ona wstaje o siódmej i przygotowuje sobie kawę.",
+          "whyPl": "Hiszpańskie „wstawać” ma zaimek zwrotny, a przy kawie stoi zaimek dzierżawczy. Oba zmieniają się razem z osobą."
+        },
+        {
+          "from": "3sg", "fromLabel": "ella", "to": "3pl", "toLabel": "ellas",
+          "promptPl": "Ona wstaje o siódmej i przygotowuje sobie kawę.",
+          "targetPl": "One wstają o siódmej i przygotowują sobie kawę.",
+          "whyPl": "Oba zaimki są takie same dla „ona” i dla „one”. Zmieniają się tylko czasowniki."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "2pl", "toLabel": "vosotras",
+          "promptPl": "Wstajesz o siódmej i przygotowujesz sobie kawę.",
+          "targetPl": "Wstajecie o siódmej i przygotowujecie sobie kawę.",
+          "whyPl": "Hiszpańskie „wstawać” ma zaimek zwrotny, a przy kawie stoi zaimek dzierżawczy. Oba zmieniają się razem z osobą."
+        },
+        {
+          "from": "3sg", "fromLabel": "ella", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Ona wstaje o siódmej i przygotowuje sobie kawę.",
+          "targetPl": "Wstajemy o siódmej i przygotowujemy sobie kawę.",
+          "whyPl": "Hiszpańskie „wstawać” ma zaimek zwrotny, a przy kawie stoi zaimek dzierżawczy. Oba zmieniają się razem z osobą."
+        }
+      ]
+    },
+    {
+      "id": "acostarse-luz",
+      "tokens": [
+        {"type": "verb", "verbId": "apagar", "category": "ind.pret", "capitalized": true},
+        {"type": "fixed", "text": "la"},
+        {"type": "fixed", "text": "luz"},
+        {"type": "fixed", "text": "de"},
+        {"type": "possessive", "gender": "F", "number": "SG"},
+        {"type": "fixed", "text": "habitación"},
+        {"type": "fixed", "text": "y"},
+        {"type": "reflexive"},
+        {"type": "verb", "verbId": "acostarse", "category": "ind.pret", "stripReflexive": true},
+        {"type": "fixed", "text": "tarde", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "él",
+          "promptPl": "Zgasiłem światło w swoim pokoju i późno się położyłem.",
+          "targetPl": "On zgasił światło w swoim pokoju i późno się położył.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Zgasiłaś światło w swoim pokoju i późno się położyłaś.",
+          "targetPl": "Zgasiliście światło w swoim pokoju i późno się położyliście.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "1pl", "toLabel": "nosotras",
+          "promptPl": "Zgasiłem światło w swoim pokoju i późno się położyłem.",
+          "targetPl": "Zgasiłyśmy światło w swoim pokoju i późno się położyłyśmy.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        },
+        {
+          "from": "3sg", "fromLabel": "él", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "On zgasił światło w swoim pokoju i późno się położył.",
+          "targetPl": "Oni zgasili światło w swoim pokoju i późno się położyli.",
+          "whyPl": "Hiszpańskie słowa oznaczające „się” i „swój” są takie same dla „on” i dla „oni”. Zmieniają się tylko czasowniki."
+        },
+        {
+          "from": "3pl", "fromLabel": "ellos", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Oni zgasili światło w swoim pokoju i późno się położyli.",
+          "targetPl": "Zgasiłaś światło w swoim pokoju i późno się położyłaś.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        }
+      ]
+    },
+    {
+      "id": "ducharse-desayunar",
+      "tokens": [
+        {"type": "reflexive", "capitalized": true},
+        {"type": "verb", "verbId": "ducharse", "category": "ind.perf", "stripReflexive": true},
+        {"type": "fixed", "text": "y"},
+        {"type": "verb", "verbId": "desayunar", "category": "ind.perf"},
+        {"type": "fixed", "text": "con"},
+        {"type": "possessive", "gender": "F", "number": "SG"},
+        {"type": "fixed", "text": "familia", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Wzięłam prysznic i zjadłam śniadanie ze swoją rodziną.",
+          "targetPl": "Wziąłeś prysznic i zjadłeś śniadanie ze swoją rodziną.",
+          "whyPl": "Hiszpańskie „wziąć prysznic” to czasownik zwrotny, a przy rodzinie stoi zaimek dzierżawczy. Oba słowa zmieniają się razem z osobą."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3sg", "toLabel": "ella",
+          "promptPl": "Wziąłeś prysznic i zjadłeś śniadanie ze swoją rodziną.",
+          "targetPl": "Ona wzięła prysznic i zjadła śniadanie ze swoją rodziną.",
+          "whyPl": "Hiszpańskie „wziąć prysznic” to czasownik zwrotny, a przy rodzinie stoi zaimek dzierżawczy. Oba słowa zmieniają się razem z osobą."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Wzięłam prysznic i zjadłam śniadanie ze swoją rodziną.",
+          "targetPl": "Wzięliśmy prysznic i zjedliśmy śniadanie ze swoją rodziną.",
+          "whyPl": "Hiszpańskie „wziąć prysznic” to czasownik zwrotny, a przy rodzinie stoi zaimek dzierżawczy. Oba słowa zmieniają się razem z osobą."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotros", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Wzięliśmy prysznic i zjedliśmy śniadanie ze swoją rodziną.",
+          "targetPl": "Wzięliście prysznic i zjedliście śniadanie ze swoją rodziną.",
+          "whyPl": "Hiszpańskie „wziąć prysznic” to czasownik zwrotny, a przy rodzinie stoi zaimek dzierżawczy. Oba słowa zmieniają się razem z osobą."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "Wzięliście prysznic i zjedliście śniadanie ze swoją rodziną.",
+          "targetPl": "Oni wzięli prysznic i zjedli śniadanie ze swoją rodziną.",
+          "whyPl": "Hiszpańskie „wziąć prysznic” to czasownik zwrotny, a przy rodzinie stoi zaimek dzierżawczy. Oba słowa zmieniają się razem z osobą."
+        }
+      ]
+    },
+    {
+      "id": "dormir-empezar",
+      "tokens": [
+        {"type": "verb", "verbId": "dormir", "category": "ind.pres", "capitalized": true},
+        {"type": "fixed", "text": "poco"},
+        {"type": "fixed", "text": "porque"},
+        {"type": "verb", "verbId": "empezar", "category": "ind.pres"},
+        {"type": "possessive", "gender": "M", "number": "SG"},
+        {"type": "fixed", "text": "turno"},
+        {"type": "fixed", "text": "a"},
+        {"type": "fixed", "text": "las"},
+        {"type": "fixed", "text": "seis", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Mało śpię, bo zaczynam swoją zmianę o szóstej.",
+          "targetPl": "Mało śpimy, bo zaczynamy swoją zmianę o szóstej.",
+          "whyPl": "Po polsku „swoją” pasuje do każdej osoby. Po hiszpańsku ten zaimek zmienia się razem z nią, tak jak oba czasowniki."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Mało śpisz, bo zaczynasz swoją zmianę o szóstej.",
+          "targetPl": "Mało śpicie, bo zaczynacie swoją zmianę o szóstej.",
+          "whyPl": "Po polsku „swoją” pasuje do każdej osoby. Po hiszpańsku ten zaimek zmienia się razem z nią, tak jak oba czasowniki."
+        },
+        {
+          "from": "3sg", "fromLabel": "él", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "On mało śpi, bo zaczyna swoją zmianę o szóstej.",
+          "targetPl": "Oni mało śpią, bo zaczynają swoją zmianę o szóstej.",
+          "whyPl": "Hiszpańskie słowo oznaczające „swój” jest takie samo dla „on” i dla „oni”. Zmieniają się tylko czasowniki."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotros", "to": "3sg", "toLabel": "él",
+          "promptPl": "Mało śpimy, bo zaczynamy swoją zmianę o szóstej.",
+          "targetPl": "On mało śpi, bo zaczyna swoją zmianę o szóstej.",
+          "whyPl": "Po polsku „swoją” pasuje do każdej osoby. Po hiszpańsku ten zaimek zmienia się razem z nią, tak jak oba czasowniki."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Mało śpicie, bo zaczynacie swoją zmianę o szóstej.",
+          "targetPl": "Mało śpię, bo zaczynam swoją zmianę o szóstej.",
+          "whyPl": "Po polsku „swoją” pasuje do każdej osoby. Po hiszpańsku ten zaimek zmienia się razem z nią, tak jak oba czasowniki."
+        }
+      ]
+    },
+    {
+      "id": "perder-llaves",
+      "tokens": [
+        {"type": "fixed", "text": "siempre", "capitalized": true},
+        {"type": "verb", "verbId": "perder", "category": "ind.pres"},
+        {"type": "possessive", "gender": "F", "number": "PL"},
+        {"type": "fixed", "text": "llaves"},
+        {"type": "fixed", "text": "y"},
+        {"type": "verb", "verbId": "pedir", "category": "ind.pres"},
+        {"type": "fixed", "text": "ayuda"},
+        {"type": "fixed", "text": "a"},
+        {"type": "possessive", "gender": "M", "number": "PL"},
+        {"type": "fixed", "text": "vecinos", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "ella",
+          "promptPl": "Ciągle gubię swoje klucze i proszę o pomoc swoich sąsiadów.",
+          "targetPl": "Ona ciągle gubi swoje klucze i prosi o pomoc swoich sąsiadów.",
+          "whyPl": "Po polsku „swoje” i „swoich” pasują do każdej osoby. Po hiszpańsku oba zaimki dzierżawcze zmieniają się razem z nią, tak jak czasowniki."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "1pl", "toLabel": "nosotras",
+          "promptPl": "Ciągle gubisz swoje klucze i prosisz o pomoc swoich sąsiadów.",
+          "targetPl": "Ciągle gubimy swoje klucze i prosimy o pomoc swoich sąsiadów.",
+          "whyPl": "Po polsku „swoje” i „swoich” pasują do każdej osoby. Po hiszpańsku oba zaimki dzierżawcze zmieniają się razem z nią, tak jak czasowniki."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Ciągle gubię swoje klucze i proszę o pomoc swoich sąsiadów.",
+          "targetPl": "Ciągle gubicie swoje klucze i prosicie o pomoc swoich sąsiadów.",
+          "whyPl": "Po polsku „swoje” i „swoich” pasują do każdej osoby. Po hiszpańsku oba zaimki dzierżawcze zmieniają się razem z nią, tak jak czasowniki."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotras", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "Ciągle gubimy swoje klucze i prosimy o pomoc swoich sąsiadów.",
+          "targetPl": "Oni ciągle gubią swoje klucze i proszą o pomoc swoich sąsiadów.",
+          "whyPl": "Po polsku „swoje” i „swoich” pasują do każdej osoby. Po hiszpańsku oba zaimki dzierżawcze zmieniają się razem z nią, tak jak czasowniki."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Ciągle gubicie swoje klucze i prosicie o pomoc swoich sąsiadów.",
+          "targetPl": "Ciągle gubisz swoje klucze i prosisz o pomoc swoich sąsiadów.",
+          "whyPl": "Po polsku „swoje” i „swoich” pasują do każdej osoby. Po hiszpańsku oba zaimki dzierżawcze zmieniają się razem z nią, tak jak czasowniki."
+        }
+      ]
+    },
+    {
+      "id": "vivir-jugar",
+      "tokens": [
+        {"type": "fixed", "text": "antes", "capitalized": true},
+        {"type": "verb", "verbId": "vivir", "category": "ind.impf"},
+        {"type": "fixed", "text": "en"},
+        {"type": "fixed", "text": "el"},
+        {"type": "fixed", "text": "centro"},
+        {"type": "fixed", "text": "y"},
+        {"type": "verb", "verbId": "jugar", "category": "ind.impf"},
+        {"type": "fixed", "text": "en"},
+        {"type": "fixed", "text": "la"},
+        {"type": "fixed", "text": "calle"},
+        {"type": "fixed", "text": "con"},
+        {"type": "possessive", "gender": "M", "number": "PL"},
+        {"type": "fixed", "text": "primos", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "él",
+          "promptPl": "Dawniej mieszkałem w centrum i bawiłem się na ulicy ze swoimi kuzynami.",
+          "targetPl": "Dawniej on mieszkał w centrum i bawił się na ulicy ze swoimi kuzynami.",
+          "whyPl": "W tym czasie formy dla „ja” i dla „on” są takie same, więc czasowniki zostają. Zmienia się tylko zaimek, bo teraz chodzi o jego kuzynów."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Dawniej mieszkałem w centrum i bawiłem się na ulicy ze swoimi kuzynami.",
+          "targetPl": "Dawniej mieszkaliśmy w centrum i bawiliśmy się na ulicy ze swoimi kuzynami.",
+          "whyPl": "Polskie „bawić się” jest tu po hiszpańsku zwykłym czasownikiem bez „się”. Zmieniają się oba czasowniki i zaimek przy kuzynach."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Dawniej mieszkałaś w centrum i bawiłaś się na ulicy ze swoimi kuzynami.",
+          "targetPl": "Dawniej mieszkałem w centrum i bawiłem się na ulicy ze swoimi kuzynami.",
+          "whyPl": "Polskie „bawić się” jest tu po hiszpańsku zwykłym czasownikiem bez „się”. Zmieniają się oba czasowniki i zaimek przy kuzynach."
+        },
+        {
+          "from": "3pl", "fromLabel": "ellos", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Dawniej oni mieszkali w centrum i bawili się na ulicy ze swoimi kuzynami.",
+          "targetPl": "Dawniej mieszkaliście w centrum i bawiliście się na ulicy ze swoimi kuzynami.",
+          "whyPl": "Polskie „bawić się” jest tu po hiszpańsku zwykłym czasownikiem bez „się”. Zmieniają się oba czasowniki i zaimek przy kuzynach."
+        },
+        {
+          "from": "3sg", "fromLabel": "él", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "Dawniej on mieszkał w centrum i bawił się na ulicy ze swoimi kuzynami.",
+          "targetPl": "Dawniej oni mieszkali w centrum i bawili się na ulicy ze swoimi kuzynami.",
+          "whyPl": "Zaimek przy kuzynach jest taki sam dla „on” i dla „oni”. Zmieniają się tylko czasowniki."
+        }
+      ]
+    },
+    {
+      "id": "prestar-coche",
+      "tokens": [
+        {"type": "fixed", "text": "me", "choices": ["me", "te", "se"], "capitalized": true, "prefix": "¿"},
+        {"type": "verb", "verbId": "prestar", "category": "ind.pres"},
+        {"type": "possessive", "gender": "M", "number": "SG"},
+        {"type": "fixed", "text": "coche"},
+        {"type": "fixed", "text": "este"},
+        {"type": "fixed", "text": "fin"},
+        {"type": "fixed", "text": "de"},
+        {"type": "fixed", "text": "semana", "suffix": "?"}
+      ],
+      "pairs": [
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3sg", "toLabel": "usted",
+          "promptPl": "Pożyczysz mi swój samochód na ten weekend?",
+          "targetPl": "Pożyczy mi pani swój samochód na ten weekend?",
+          "whyPl": "Samochód pożycza ktoś inny, ale nadal mnie. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i „swój”."
+        },
+        {
+          "from": "3sg", "fromLabel": "usted", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Pożyczy mi pani swój samochód na ten weekend?",
+          "targetPl": "Pożyczycie mi swój samochód na ten weekend?",
+          "whyPl": "Samochód pożycza ktoś inny, ale nadal mnie. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i „swój”."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Pożyczycie mi swój samochód na ten weekend?",
+          "targetPl": "Pożyczysz mi swój samochód na ten weekend?",
+          "whyPl": "Samochód pożycza ktoś inny, ale nadal mnie. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i „swój”."
+        },
+        {
+          "from": "3pl", "fromLabel": "ustedes", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Pożyczą mi państwo swój samochód na ten weekend?",
+          "targetPl": "Pożyczysz mi swój samochód na ten weekend?",
+          "whyPl": "Samochód pożycza ktoś inny, ale nadal mnie. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i „swój”."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "3pl", "toLabel": "ustedes",
+          "promptPl": "Pożyczycie mi swój samochód na ten weekend?",
+          "targetPl": "Pożyczą mi państwo swój samochód na ten weekend?",
+          "whyPl": "Samochód pożycza ktoś inny, ale nadal mnie. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i „swój”."
+        }
+      ]
+    },
+    {
+      "id": "ensennar-casa",
+      "tokens": [
+        {"type": "fixed", "text": "nos", "choices": ["nos", "os", "se"], "capitalized": true, "prefix": "¿"},
+        {"type": "verb", "verbId": "ensennar", "category": "ind.pres"},
+        {"type": "possessive", "gender": "F", "number": "SG"},
+        {"type": "fixed", "text": "casa", "suffix": "?"}
+      ],
+      "pairs": [
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Pokażesz nam swój dom?",
+          "targetPl": "Pokażecie nam swój dom?",
+          "whyPl": "Ktoś inny pokazuje dom, ale nadal nam. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i „swój”."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3sg", "toLabel": "usted",
+          "promptPl": "Pokażesz nam swój dom?",
+          "targetPl": "Pokaże nam pan swój dom?",
+          "whyPl": "Ktoś inny pokazuje dom, ale nadal nam. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i „swój”."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Pokażecie nam swój dom?",
+          "targetPl": "Pokażesz nam swój dom?",
+          "whyPl": "Ktoś inny pokazuje dom, ale nadal nam. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i „swój”."
+        },
+        {
+          "from": "3sg", "fromLabel": "usted", "to": "3pl", "toLabel": "ustedes",
+          "promptPl": "Pokaże nam pan swój dom?",
+          "targetPl": "Pokażą nam państwo swój dom?",
+          "whyPl": "Zaimek „nam” zostaje, bo dom nadal ma być pokazany nam. Hiszpańskie słowo oznaczające „swój” jest w tych dwóch zwrotach takie samo, więc zmienia się tylko czasownik."
+        },
+        {
+          "from": "3pl", "fromLabel": "ustedes", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Pokażą nam państwo swój dom?",
+          "targetPl": "Pokażecie nam swój dom?",
+          "whyPl": "Ktoś inny pokazuje dom, ale nadal nam. Dlatego pierwszy zaimek zostaje, a zmieniają się czasownik i „swój”."
+        }
+      ]
+    },
+    {
+      "id": "llamar-contar",
+      "tokens": [
+        {"type": "fixed", "text": "mañana", "capitalized": true},
+        {"type": "fixed", "text": "te", "choices": ["te", "me", "se"]},
+        {"type": "verb", "verbId": "llamar", "category": "ind.fut"},
+        {"type": "fixed", "text": "desde"},
+        {"type": "possessive", "gender": "M", "number": "SG"},
+        {"type": "fixed", "text": "hotel"},
+        {"type": "fixed", "text": "y"},
+        {"type": "fixed", "text": "te", "choices": ["te", "me", "se"]},
+        {"type": "verb", "verbId": "contar", "category": "ind.fut"},
+        {"type": "fixed", "text": "todo", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Jutro zadzwonię do Ciebie ze swojego hotelu i wszystko Ci opowiem.",
+          "targetPl": "Jutro zadzwonimy do Ciebie ze swojego hotelu i wszystko Ci opowiemy.",
+          "whyPl": "Telefon i opowieść są nadal dla Ciebie, więc oba zaimki przed czasownikami zostają. Zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "él",
+          "promptPl": "Jutro zadzwonię do Ciebie ze swojego hotelu i wszystko Ci opowiem.",
+          "targetPl": "Jutro on zadzwoni do Ciebie ze swojego hotelu i wszystko Ci opowie.",
+          "whyPl": "Telefon i opowieść są nadal dla Ciebie, więc oba zaimki przed czasownikami zostają. Zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "3pl", "fromLabel": "ellos", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Jutro oni zadzwonią do Ciebie ze swojego hotelu i wszystko Ci opowiedzą.",
+          "targetPl": "Jutro zadzwonię do Ciebie ze swojego hotelu i wszystko Ci opowiem.",
+          "whyPl": "Telefon i opowieść są nadal dla Ciebie, więc oba zaimki przed czasownikami zostają. Zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotros", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "Jutro zadzwonimy do Ciebie ze swojego hotelu i wszystko Ci opowiemy.",
+          "targetPl": "Jutro oni zadzwonią do Ciebie ze swojego hotelu i wszystko Ci opowiedzą.",
+          "whyPl": "Telefon i opowieść są nadal dla Ciebie, więc oba zaimki przed czasownikami zostają. Zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "3sg", "fromLabel": "ella", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Jutro ona zadzwoni do Ciebie ze swojego hotelu i wszystko Ci opowie.",
+          "targetPl": "Jutro zadzwonimy do Ciebie ze swojego hotelu i wszystko Ci opowiemy.",
+          "whyPl": "Telefon i opowieść są nadal dla Ciebie, więc oba zaimki przed czasownikami zostają. Zmieniają się czasowniki i „swój”."
+        }
+      ]
+    },
+    {
+      "id": "escribir-profesor",
+      "tokens": [
+        {"type": "fixed", "text": "le", "choices": ["le", "me", "te"], "capitalized": true},
+        {"type": "verb", "verbId": "escribir", "category": "ind.pres"},
+        {"type": "fixed", "text": "a"},
+        {"type": "possessive", "gender": "M", "number": "SG"},
+        {"type": "fixed", "text": "profesor"},
+        {"type": "fixed", "text": "y"},
+        {"type": "fixed", "text": "le", "choices": ["le", "me", "te"]},
+        {"type": "verb", "verbId": "pedir", "category": "ind.pres"},
+        {"type": "fixed", "text": "consejo", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Piszę do swojego nauczyciela i proszę go o radę.",
+          "targetPl": "Piszecie do swojego nauczyciela i prosicie go o radę.",
+          "whyPl": "Oba zaimki przed czasownikami oznaczają nauczyciela, a on się nie zmienia. Zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3sg", "toLabel": "ella",
+          "promptPl": "Piszesz do swojego nauczyciela i prosisz go o radę.",
+          "targetPl": "Ona pisze do swojego nauczyciela i prosi go o radę.",
+          "whyPl": "Oba zaimki przed czasownikami oznaczają nauczyciela, a on się nie zmienia. Zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "Piszę do swojego nauczyciela i proszę go o radę.",
+          "targetPl": "Oni piszą do swojego nauczyciela i proszą go o radę.",
+          "whyPl": "Oba zaimki przed czasownikami oznaczają nauczyciela, a on się nie zmienia. Zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotros", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Piszemy do swojego nauczyciela i prosimy go o radę.",
+          "targetPl": "Piszesz do swojego nauczyciela i prosisz go o radę.",
+          "whyPl": "Oba zaimki przed czasownikami oznaczają nauczyciela, a on się nie zmienia. Zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Piszecie do swojego nauczyciela i prosicie go o radę.",
+          "targetPl": "Piszemy do swojego nauczyciela i prosimy go o radę.",
+          "whyPl": "Oba zaimki przed czasownikami oznaczają nauczyciela, a on się nie zmienia. Zmieniają się czasowniki i „swój”."
+        }
+      ]
+    },
+    {
+      "id": "buscar-pasaporte",
+      "tokens": [
+        {"type": "verb", "verbId": "buscar", "category": "ind.pres", "capitalized": true},
+        {"type": "possessive", "gender": "M", "number": "SG"},
+        {"type": "fixed", "text": "pasaporte"},
+        {"type": "fixed", "text": "y"},
+        {"type": "fixed", "text": "no"},
+        {"type": "fixed", "text": "lo", "choices": ["lo", "la", "los"]},
+        {"type": "verb", "verbId": "encontrar", "category": "ind.pres", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Szukam swojego paszportu i nie mogę go znaleźć.",
+          "targetPl": "Szukasz swojego paszportu i nie możesz go znaleźć.",
+          "whyPl": "Zaimek po przeczeniu oznacza paszport, a nie osobę, która szuka. Dlatego zostaje, a zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3sg", "toLabel": "él",
+          "promptPl": "Szukasz swojego paszportu i nie możesz go znaleźć.",
+          "targetPl": "On szuka swojego paszportu i nie może go znaleźć.",
+          "whyPl": "Zaimek po przeczeniu oznacza paszport, a nie osobę, która szuka. Dlatego zostaje, a zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "ella",
+          "promptPl": "Szukam swojego paszportu i nie mogę go znaleźć.",
+          "targetPl": "Ona szuka swojego paszportu i nie może go znaleźć.",
+          "whyPl": "Zaimek po przeczeniu oznacza paszport, a nie osobę, która szuka. Dlatego zostaje, a zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Szukasz swojego paszportu i nie możesz go znaleźć.",
+          "targetPl": "Szukam swojego paszportu i nie mogę go znaleźć.",
+          "whyPl": "Zaimek po przeczeniu oznacza paszport, a nie osobę, która szuka. Dlatego zostaje, a zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "3sg", "fromLabel": "usted", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Szuka pan swojego paszportu i nie może go znaleźć.",
+          "targetPl": "Szukam swojego paszportu i nie mogę go znaleźć.",
+          "whyPl": "Zaimek po przeczeniu oznacza paszport, a nie osobę, która szuka. Dlatego zostaje, a zmieniają się czasowniki i „swój”."
+        }
+      ]
+    },
+    {
+      "id": "acordarse-cumple",
+      "tokens": [
+        {"type": "fixed", "text": "siempre", "capitalized": true},
+        {"type": "reflexive"},
+        {"type": "verb", "verbId": "acordarse", "category": "ind.pres", "stripReflexive": true},
+        {"type": "fixed", "text": "de"},
+        {"type": "fixed", "text": "tu", "choices": ["tu", "mi", "su"]},
+        {"type": "fixed", "text": "cumpleaños", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Zawsze pamiętam o Twoich urodzinach.",
+          "targetPl": "Zawsze pamiętamy o Twoich urodzinach.",
+          "whyPl": "To nadal Twoje urodziny, więc zaimek przy nich zostaje. Zmieniają się hiszpański czasownik i jego zaimek zwrotny, bo zależą od osoby, która pamięta."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "él",
+          "promptPl": "Zawsze pamiętam o Twoich urodzinach.",
+          "targetPl": "On zawsze pamięta o Twoich urodzinach.",
+          "whyPl": "To nadal Twoje urodziny, więc zaimek przy nich zostaje. Zmieniają się hiszpański czasownik i jego zaimek zwrotny, bo zależą od osoby, która pamięta."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotros", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Zawsze pamiętamy o Twoich urodzinach.",
+          "targetPl": "Zawsze pamiętam o Twoich urodzinach.",
+          "whyPl": "To nadal Twoje urodziny, więc zaimek przy nich zostaje. Zmieniają się hiszpański czasownik i jego zaimek zwrotny, bo zależą od osoby, która pamięta."
+        },
+        {
+          "from": "3sg", "fromLabel": "él", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "On zawsze pamięta o Twoich urodzinach.",
+          "targetPl": "Oni zawsze pamiętają o Twoich urodzinach.",
+          "whyPl": "To nadal Twoje urodziny, więc zaimek przy nich zostaje. Zaimek zwrotny jest taki sam dla „on” i dla „oni”, więc zmienia się tylko czasownik."
+        },
+        {
+          "from": "3pl", "fromLabel": "ellas", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "One zawsze pamiętają o Twoich urodzinach.",
+          "targetPl": "Zawsze pamiętamy o Twoich urodzinach.",
+          "whyPl": "To nadal Twoje urodziny, więc zaimek przy nich zostaje. Zmieniają się hiszpański czasownik i jego zaimek zwrotny, bo zależą od osoby, która pamięta."
+        }
+      ]
+    },
+    {
+      "id": "vestirse-perro",
+      "tokens": [
+        {"type": "reflexive", "capitalized": true},
+        {"type": "verb", "verbId": "vestirse", "category": "ind.pres", "stripReflexive": true},
+        {"type": "fixed", "text": "rápido"},
+        {"type": "fixed", "text": "y"},
+        {"type": "verb", "verbId": "salir", "category": "ind.pres"},
+        {"type": "fixed", "text": "con"},
+        {"type": "possessive", "gender": "M", "number": "SG"},
+        {"type": "fixed", "text": "perro", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "ella",
+          "promptPl": "Szybko się ubieram i wychodzę ze swoim psem.",
+          "targetPl": "Ona szybko się ubiera i wychodzi ze swoim psem.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Szybko się ubierasz i wychodzisz ze swoim psem.",
+          "targetPl": "Szybko się ubieramy i wychodzimy ze swoim psem.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Szybko się ubieracie i wychodzicie ze swoim psem.",
+          "targetPl": "Szybko się ubieram i wychodzę ze swoim psem.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        },
+        {
+          "from": "3sg", "fromLabel": "él", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "On szybko się ubiera i wychodzi ze swoim psem.",
+          "targetPl": "Oni szybko się ubierają i wychodzą ze swoim psem.",
+          "whyPl": "Hiszpańskie słowa oznaczające „się” i „swój” są takie same dla „on” i dla „oni”. Zmieniają się tylko czasowniki."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotros", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Szybko się ubieramy i wychodzimy ze swoim psem.",
+          "targetPl": "Szybko się ubieracie i wychodzicie ze swoim psem.",
+          "whyPl": "Po polsku „się” i „swój” pasują do każdej osoby. Po hiszpańsku zmieniają się razem z nią."
+        }
+      ]
+    },
+    {
+      "id": "ponerse-abrigo",
+      "tokens": [
+        {"type": "reflexive", "capitalized": true},
+        {"type": "verb", "verbId": "ponerse", "category": "ind.pres", "stripReflexive": true},
+        {"type": "fixed", "text": "el"},
+        {"type": "fixed", "text": "abrigo"},
+        {"type": "fixed", "text": "y"},
+        {"type": "verb", "verbId": "coger", "category": "ind.pres"},
+        {"type": "possessive", "gender": "F", "number": "PL"},
+        {"type": "fixed", "text": "llaves", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "él",
+          "promptPl": "Zakładam płaszcz i biorę swoje klucze.",
+          "targetPl": "On zakłada płaszcz i bierze swoje klucze.",
+          "whyPl": "Po polsku można powiedzieć „zakładam płaszcz” bez „się”. Po hiszpańsku ten czasownik ma zaimek zwrotny, który zmienia się razem z osobą. Tak samo zmienia się zaimek przy kluczach."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Zakładasz płaszcz i bierzesz swoje klucze.",
+          "targetPl": "Zakładam płaszcz i biorę swoje klucze.",
+          "whyPl": "Po polsku można powiedzieć „zakładam płaszcz” bez „się”. Po hiszpańsku ten czasownik ma zaimek zwrotny, który zmienia się razem z osobą. Tak samo zmienia się zaimek przy kluczach."
+        },
+        {
+          "from": "3sg", "fromLabel": "él", "to": "1pl", "toLabel": "nosotras",
+          "promptPl": "On zakłada płaszcz i bierze swoje klucze.",
+          "targetPl": "Zakładamy płaszcze i bierzemy swoje klucze.",
+          "whyPl": "Po polsku można powiedzieć „zakładam płaszcz” bez „się”. Po hiszpańsku ten czasownik ma zaimek zwrotny, który zmienia się razem z osobą. Tak samo zmienia się zaimek przy kluczach."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Zakładam płaszcz i biorę swoje klucze.",
+          "targetPl": "Zakładacie płaszcze i bierzecie swoje klucze.",
+          "whyPl": "Po polsku można powiedzieć „zakładam płaszcz” bez „się”. Po hiszpańsku ten czasownik ma zaimek zwrotny, który zmienia się razem z osobą. Tak samo zmienia się zaimek przy kluczach."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotras", "to": "3pl", "toLabel": "ellas",
+          "promptPl": "Zakładamy płaszcze i bierzemy swoje klucze.",
+          "targetPl": "One zakładają płaszcze i biorą swoje klucze.",
+          "whyPl": "Po polsku można powiedzieć „zakładam płaszcz” bez „się”. Po hiszpańsku ten czasownik ma zaimek zwrotny, który zmienia się razem z osobą. Tak samo zmienia się zaimek przy kluczach."
+        }
+      ]
+    },
+    {
+      "id": "quedarse-abuelos",
+      "tokens": [
+        {"type": "reflexive", "capitalized": true},
+        {"type": "verb", "verbId": "quedarse", "category": "ind.pret", "stripReflexive": true},
+        {"type": "fixed", "text": "en"},
+        {"type": "fixed", "text": "casa"},
+        {"type": "fixed", "text": "y"},
+        {"type": "verb", "verbId": "llamar", "category": "ind.pret"},
+        {"type": "fixed", "text": "a"},
+        {"type": "possessive", "gender": "M", "number": "PL"},
+        {"type": "fixed", "text": "abuelos", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "ella",
+          "promptPl": "Zostałam w domu i zadzwoniłam do swoich dziadków.",
+          "targetPl": "Ona została w domu i zadzwoniła do swoich dziadków.",
+          "whyPl": "Hiszpański czasownik „zostać” ma tu zaimek zwrotny. Ten zaimek, oba czasowniki i zaimek przy dziadkach zmieniają się razem z osobą."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "Zostałeś w domu i zadzwoniłeś do swoich dziadków.",
+          "targetPl": "Oni zostali w domu i zadzwonili do swoich dziadków.",
+          "whyPl": "Hiszpański czasownik „zostać” ma tu zaimek zwrotny. Ten zaimek, oba czasowniki i zaimek przy dziadkach zmieniają się razem z osobą."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "2pl", "toLabel": "vosotras",
+          "promptPl": "Zostałam w domu i zadzwoniłam do swoich dziadków.",
+          "targetPl": "Zostałyście w domu i zadzwoniłyście do swoich dziadków.",
+          "whyPl": "Hiszpański czasownik „zostać” ma tu zaimek zwrotny. Ten zaimek, oba czasowniki i zaimek przy dziadkach zmieniają się razem z osobą."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotros", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Zostaliśmy w domu i zadzwoniliśmy do swoich dziadków.",
+          "targetPl": "Zostałeś w domu i zadzwoniłeś do swoich dziadków.",
+          "whyPl": "Hiszpański czasownik „zostać” ma tu zaimek zwrotny. Ten zaimek, oba czasowniki i zaimek przy dziadkach zmieniają się razem z osobą."
+        },
+        {
+          "from": "3sg", "fromLabel": "ella", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Ona została w domu i zadzwoniła do swoich dziadków.",
+          "targetPl": "Zostałam w domu i zadzwoniłam do swoich dziadków.",
+          "whyPl": "Hiszpański czasownik „zostać” ma tu zaimek zwrotny. Ten zaimek, oba czasowniki i zaimek przy dziadkach zmieniają się razem z osobą."
+        }
+      ]
+    },
+    {
+      "id": "cenar-compis",
+      "tokens": [
+        {"type": "verb", "verbId": "cenar", "category": "ind.pret", "capitalized": true},
+        {"type": "fixed", "text": "con"},
+        {"type": "possessive", "gender": "M", "number": "PL"},
+        {"type": "fixed", "text": "compañeros"},
+        {"type": "fixed", "text": "de"},
+        {"type": "fixed", "text": "trabajo"},
+        {"type": "fixed", "text": "y"},
+        {"type": "verb", "verbId": "volver", "category": "ind.pret"},
+        {"type": "fixed", "text": "en"},
+        {"type": "fixed", "text": "autobús", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Zjadłem kolację ze swoimi znajomymi z pracy i wróciłem autobusem.",
+          "targetPl": "Zjadłaś kolację ze swoimi znajomymi z pracy i wróciłaś autobusem.",
+          "whyPl": "Po polsku „swoimi” pasuje do każdej osoby. Po hiszpańsku ten zaimek zmienia się razem z nią, tak jak oba czasowniki."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3sg", "toLabel": "él",
+          "promptPl": "Zjadłaś kolację ze swoimi znajomymi z pracy i wróciłaś autobusem.",
+          "targetPl": "On zjadł kolację ze swoimi znajomymi z pracy i wrócił autobusem.",
+          "whyPl": "Po polsku „swoimi” pasuje do każdej osoby. Po hiszpańsku ten zaimek zmienia się razem z nią, tak jak oba czasowniki."
+        },
+        {
+          "from": "3sg", "fromLabel": "él", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "On zjadł kolację ze swoimi znajomymi z pracy i wrócił autobusem.",
+          "targetPl": "Zjedliśmy kolację ze swoimi znajomymi z pracy i wróciliśmy autobusem.",
+          "whyPl": "Po polsku „swoimi” pasuje do każdej osoby. Po hiszpańsku ten zaimek zmienia się razem z nią, tak jak oba czasowniki."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "3pl", "toLabel": "ustedes",
+          "promptPl": "Zjedliście kolację ze swoimi znajomymi z pracy i wróciliście autobusem.",
+          "targetPl": "Zjedli państwo kolację ze swoimi znajomymi z pracy i wrócili autobusem.",
+          "whyPl": "W Hiszpanii do kilku osób na „ty” mówi się inaczej niż do kilku osób grzecznościowo. Zmieniają się oba czasowniki i zaimek."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotros", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Zjedliśmy kolację ze swoimi znajomymi z pracy i wróciliśmy autobusem.",
+          "targetPl": "Zjadłem kolację ze swoimi znajomymi z pracy i wróciłem autobusem.",
+          "whyPl": "Po polsku „swoimi” pasuje do każdej osoby. Po hiszpańsku ten zaimek zmienia się razem z nią, tak jak oba czasowniki."
+        }
+      ]
+    },
+    {
+      "id": "perder-cartera",
+      "tokens": [
+        {"type": "verb", "verbId": "perder", "category": "ind.perf", "capitalized": true},
+        {"type": "possessive", "gender": "F", "number": "SG"},
+        {"type": "fixed", "text": "cartera"},
+        {"type": "fixed", "text": "y"},
+        {"type": "verb", "verbId": "llamar", "category": "ind.perf"},
+        {"type": "fixed", "text": "a"},
+        {"type": "possessive", "gender": "M", "number": "SG"},
+        {"type": "fixed", "text": "banco", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "él",
+          "promptPl": "Zgubiłam swój portfel i zadzwoniłam do swojego banku.",
+          "targetPl": "On zgubił swój portfel i zadzwonił do swojego banku.",
+          "whyPl": "W tym czasie zmienia się tylko pierwsza część formy, czyli czasownik posiłkowy. Razem z nią zmieniają się zaimki dzierżawcze."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3sg", "toLabel": "usted",
+          "promptPl": "Zgubiłeś swój portfel i zadzwoniłeś do swojego banku.",
+          "targetPl": "Zgubiła pani swój portfel i zadzwoniła do swojego banku.",
+          "whyPl": "W tym czasie zmienia się tylko pierwsza część formy, czyli czasownik posiłkowy. Razem z nią zmieniają się zaimki dzierżawcze."
+        },
+        {
+          "from": "3sg", "fromLabel": "ella", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Ona zgubiła swój portfel i zadzwoniła do swojego banku.",
+          "targetPl": "Zgubiłeś swój portfel i zadzwoniłeś do swojego banku.",
+          "whyPl": "W tym czasie zmienia się tylko pierwsza część formy, czyli czasownik posiłkowy. Razem z nią zmieniają się zaimki dzierżawcze."
+        },
+        {
+          "from": "3sg", "fromLabel": "usted", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Zgubiła pani swój portfel i zadzwoniła do swojego banku.",
+          "targetPl": "Zgubiłam swój portfel i zadzwoniłam do swojego banku.",
+          "whyPl": "W tym czasie zmienia się tylko pierwsza część formy, czyli czasownik posiłkowy. Razem z nią zmieniają się zaimki dzierżawcze."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Zgubiłeś swój portfel i zadzwoniłeś do swojego banku.",
+          "targetPl": "Zgubiłam swój portfel i zadzwoniłam do swojego banku.",
+          "whyPl": "W tym czasie zmienia się tylko pierwsza część formy, czyli czasownik posiłkowy. Razem z nią zmieniają się zaimki dzierżawcze."
+        }
+      ]
+    },
+    {
+      "id": "visitar-hermana",
+      "tokens": [
+        {"type": "fixed", "text": "en", "capitalized": true},
+        {"type": "fixed", "text": "verano"},
+        {"type": "verb", "verbId": "visitar", "category": "ind.fut"},
+        {"type": "fixed", "text": "a"},
+        {"type": "possessive", "gender": "F", "number": "SG"},
+        {"type": "fixed", "text": "hermana"},
+        {"type": "fixed", "text": "y"},
+        {"type": "verb", "verbId": "dormir", "category": "ind.fut"},
+        {"type": "fixed", "text": "en"},
+        {"type": "fixed", "text": "su", "choices": ["su", "mi", "tu"]},
+        {"type": "fixed", "text": "casa", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Latem odwiedzę swoją siostrę i będę spać w jej domu.",
+          "targetPl": "Latem odwiedzisz swoją siostrę i będziesz spać w jej domu.",
+          "whyPl": "Drugi zaimek dzierżawczy mówi o domu siostry, więc zostaje. Zmieniają się czasowniki i zaimek przy siostrze."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Latem odwiedzę swoją siostrę i będę spać w jej domu.",
+          "targetPl": "Latem odwiedzimy swoją siostrę i będziemy spać w jej domu.",
+          "whyPl": "Drugi zaimek dzierżawczy mówi o domu siostry, więc zostaje. Zmieniają się czasowniki i zaimek przy siostrze."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Latem odwiedzisz swoją siostrę i będziesz spać w jej domu.",
+          "targetPl": "Latem odwiedzicie swoją siostrę i będziecie spać w jej domu.",
+          "whyPl": "Drugi zaimek dzierżawczy mówi o domu siostry, więc zostaje. Zmieniają się czasowniki i zaimek przy siostrze."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotros", "to": "3sg", "toLabel": "él",
+          "promptPl": "Latem odwiedzimy swoją siostrę i będziemy spać w jej domu.",
+          "targetPl": "Latem on odwiedzi swoją siostrę i będzie spać w jej domu.",
+          "whyPl": "Drugi zaimek dzierżawczy mówi o domu siostry, więc zostaje. Zmieniają się czasowniki i zaimek przy siostrze."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "Latem odwiedzicie swoją siostrę i będziecie spać w jej domu.",
+          "targetPl": "Latem oni odwiedzą swoją siostrę i będą spać w jej domu.",
+          "whyPl": "Drugi zaimek dzierżawczy mówi o domu siostry, więc zostaje. Zmieniają się czasowniki i zaimek przy siostrze."
+        }
+      ]
+    },
+    {
+      "id": "casarse-mayo",
+      "tokens": [
+        {"type": "reflexive", "capitalized": true},
+        {"type": "verb", "verbId": "casarse", "category": "ind.fut", "stripReflexive": true},
+        {"type": "fixed", "text": "en"},
+        {"type": "fixed", "text": "mayo"},
+        {"type": "fixed", "text": "e"},
+        {"type": "verb", "verbId": "invitar", "category": "ind.fut"},
+        {"type": "fixed", "text": "a"},
+        {"type": "possessive", "gender": "M", "number": "PL"},
+        {"type": "fixed", "text": "amigos", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "él",
+          "promptPl": "Wezmę ślub w maju i zaproszę swoich znajomych.",
+          "targetPl": "On weźmie ślub w maju i zaprosi swoich znajomych.",
+          "whyPl": "Po polsku „wziąć ślub” nie ma „się”. Hiszpański czasownik jest zwrotny, więc jego zaimek zmienia się razem z osobą, tak jak „swój”."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Weźmiesz ślub w maju i zaprosisz swoich znajomych.",
+          "targetPl": "Weźmiemy ślub w maju i zaprosimy swoich znajomych.",
+          "whyPl": "Po polsku „wziąć ślub” nie ma „się”. Hiszpański czasownik jest zwrotny, więc jego zaimek zmienia się razem z osobą, tak jak „swój”."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotros", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Weźmiemy ślub w maju i zaprosimy swoich znajomych.",
+          "targetPl": "Weźmiecie ślub w maju i zaprosicie swoich znajomych.",
+          "whyPl": "Po polsku „wziąć ślub” nie ma „się”. Hiszpański czasownik jest zwrotny, więc jego zaimek zmienia się razem z osobą, tak jak „swój”."
+        },
+        {
+          "from": "3pl", "fromLabel": "ellos", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Oni wezmą ślub w maju i zaproszą swoich znajomych.",
+          "targetPl": "Wezmę ślub w maju i zaproszę swoich znajomych.",
+          "whyPl": "Po polsku „wziąć ślub” nie ma „się”. Hiszpański czasownik jest zwrotny, więc jego zaimek zmienia się razem z osobą, tak jak „swój”."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "Weźmiecie ślub w maju i zaprosicie swoich znajomych.",
+          "targetPl": "Oni wezmą ślub w maju i zaproszą swoich znajomych.",
+          "whyPl": "Po polsku „wziąć ślub” nie ma „się”. Hiszpański czasownik jest zwrotny, więc jego zaimek zmienia się razem z osobą, tak jak „swój”."
+        }
+      ]
+    },
+    {
+      "id": "despertarse-madrid",
+      "tokens": [
+        {"type": "fixed", "text": "cuando", "capitalized": true},
+        {"type": "verb", "verbId": "vivir", "category": "ind.impf"},
+        {"type": "fixed", "text": "en"},
+        {"type": "fixed", "text": "Madrid", "suffix": ","},
+        {"type": "reflexive"},
+        {"type": "verb", "verbId": "despertarse", "category": "ind.impf", "stripReflexive": true},
+        {"type": "fixed", "text": "temprano", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "ella",
+          "promptPl": "Kiedy mieszkałam w Madrycie, budziłam się wcześnie.",
+          "targetPl": "Kiedy ona mieszkała w Madrycie, budziła się wcześnie.",
+          "whyPl": "W tym czasie formy dla „ja” i dla „ona” są takie same, więc oba czasowniki zostają. Zmienia się tylko zaimek zwrotny."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Kiedy mieszkałam w Madrycie, budziłam się wcześnie.",
+          "targetPl": "Kiedy mieszkałeś w Madrycie, budziłeś się wcześnie.",
+          "whyPl": "Po polsku „budzić się” ma zawsze to samo „się”. Po hiszpańsku ten zaimek i oba czasowniki zmieniają się razem z osobą."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Kiedy mieszkałeś w Madrycie, budziłeś się wcześnie.",
+          "targetPl": "Kiedy mieszkaliśmy w Madrycie, budziliśmy się wcześnie.",
+          "whyPl": "Po polsku „budzić się” ma zawsze to samo „się”. Po hiszpańsku ten zaimek i oba czasowniki zmieniają się razem z osobą."
+        },
+        {
+          "from": "3sg", "fromLabel": "ella", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Kiedy ona mieszkała w Madrycie, budziła się wcześnie.",
+          "targetPl": "Kiedy mieszkaliście w Madrycie, budziliście się wcześnie.",
+          "whyPl": "Po polsku „budzić się” ma zawsze to samo „się”. Po hiszpańsku ten zaimek i oba czasowniki zmieniają się razem z osobą."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotros", "to": "3pl", "toLabel": "ellas",
+          "promptPl": "Kiedy mieszkaliśmy w Madrycie, budziliśmy się wcześnie.",
+          "targetPl": "Kiedy one mieszkały w Madrycie, budziły się wcześnie.",
+          "whyPl": "Po polsku „budzić się” ma zawsze to samo „się”. Po hiszpańsku ten zaimek i oba czasowniki zmieniają się razem z osobą."
+        }
+      ]
+    },
+    {
+      "id": "hacer-deberes",
+      "tokens": [
+        {"type": "fixed", "text": "por", "capitalized": true},
+        {"type": "fixed", "text": "las"},
+        {"type": "fixed", "text": "tardes"},
+        {"type": "verb", "verbId": "hacer", "category": "ind.impf"},
+        {"type": "possessive", "gender": "M", "number": "PL"},
+        {"type": "fixed", "text": "deberes"},
+        {"type": "fixed", "text": "y"},
+        {"type": "verb", "verbId": "ver", "category": "ind.impf"},
+        {"type": "fixed", "text": "la"},
+        {"type": "fixed", "text": "tele", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "3sg", "fromLabel": "él", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Popołudniami on odrabiał swoje lekcje i oglądał telewizję.",
+          "targetPl": "Popołudniami odrabiałem swoje lekcje i oglądałem telewizję.",
+          "whyPl": "W tym czasie formy dla „ja” i dla „on” są takie same, więc czasowniki zostają. Zmienia się tylko zaimek, bo teraz chodzi o moje lekcje."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Popołudniami odrabiałem swoje lekcje i oglądałem telewizję.",
+          "targetPl": "Popołudniami odrabialiście swoje lekcje i oglądaliście telewizję.",
+          "whyPl": "Po polsku „swoje” pasuje do każdej osoby. Po hiszpańsku ten zaimek zmienia się razem z nią, tak jak oba czasowniki."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3sg", "toLabel": "ella",
+          "promptPl": "Popołudniami odrabiałaś swoje lekcje i oglądałaś telewizję.",
+          "targetPl": "Popołudniami ona odrabiała swoje lekcje i oglądała telewizję.",
+          "whyPl": "Po polsku „swoje” pasuje do każdej osoby. Po hiszpańsku ten zaimek zmienia się razem z nią, tak jak oba czasowniki."
+        },
+        {
+          "from": "3pl", "fromLabel": "ellos", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Popołudniami oni odrabiali swoje lekcje i oglądali telewizję.",
+          "targetPl": "Popołudniami odrabialiśmy swoje lekcje i oglądaliśmy telewizję.",
+          "whyPl": "Po polsku „swoje” pasuje do każdej osoby. Po hiszpańsku ten zaimek zmienia się razem z nią, tak jak oba czasowniki."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Popołudniami odrabialiście swoje lekcje i oglądaliście telewizję.",
+          "targetPl": "Popołudniami odrabiałaś swoje lekcje i oglądałaś telewizję.",
+          "whyPl": "Po polsku „swoje” pasuje do każdej osoby. Po hiszpańsku ten zaimek zmienia się razem z nią, tak jak oba czasowniki."
+        }
+      ]
+    },
+    {
+      "id": "traer-fotos",
+      "tokens": [
+        {"type": "verb", "verbId": "traer", "category": "ind.pres", "capitalized": true},
+        {"type": "possessive", "gender": "M", "number": "SG"},
+        {"type": "fixed", "text": "ordenador"},
+        {"type": "fixed", "text": "y"},
+        {"type": "fixed", "text": "te", "choices": ["te", "me", "se"]},
+        {"type": "verb", "verbId": "ensennar", "category": "ind.pres"},
+        {"type": "possessive", "gender": "F", "number": "PL"},
+        {"type": "fixed", "text": "fotos", "suffix": "."}
+      ],
+      "pairs": [
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "3sg", "toLabel": "él",
+          "promptPl": "Przynoszę swój komputer i pokazuję Ci swoje zdjęcia.",
+          "targetPl": "On przynosi swój komputer i pokazuje Ci swoje zdjęcia.",
+          "whyPl": "Zdjęcia są pokazywane nadal Tobie, więc zaimek przed drugim czasownikiem zostaje. Zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "1sg", "fromLabel": "yo", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Przynoszę swój komputer i pokazuję Ci swoje zdjęcia.",
+          "targetPl": "Przynosimy swój komputer i pokazujemy Ci swoje zdjęcia.",
+          "whyPl": "Zdjęcia są pokazywane nadal Tobie, więc zaimek przed drugim czasownikiem zostaje. Zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "3pl", "fromLabel": "ellos", "to": "1sg", "toLabel": "yo",
+          "promptPl": "Oni przynoszą swój komputer i pokazują Ci swoje zdjęcia.",
+          "targetPl": "Przynoszę swój komputer i pokazuję Ci swoje zdjęcia.",
+          "whyPl": "Zdjęcia są pokazywane nadal Tobie, więc zaimek przed drugim czasownikiem zostaje. Zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "3sg", "fromLabel": "ella", "to": "1pl", "toLabel": "nosotros",
+          "promptPl": "Ona przynosi swój komputer i pokazuje Ci swoje zdjęcia.",
+          "targetPl": "Przynosimy swój komputer i pokazujemy Ci swoje zdjęcia.",
+          "whyPl": "Zdjęcia są pokazywane nadal Tobie, więc zaimek przed drugim czasownikiem zostaje. Zmieniają się czasowniki i „swój”."
+        },
+        {
+          "from": "1pl", "fromLabel": "nosotros", "to": "3pl", "toLabel": "ellos",
+          "promptPl": "Przynosimy swój komputer i pokazujemy Ci swoje zdjęcia.",
+          "targetPl": "Oni przynoszą swój komputer i pokazują Ci swoje zdjęcia.",
+          "whyPl": "Zdjęcia są pokazywane nadal Tobie, więc zaimek przed drugim czasownikiem zostaje. Zmieniają się czasowniki i „swój”."
+        }
+      ]
+    },
+    {
+      "id": "sentarse-mesa",
+      "tokens": [
+        {"type": "reflexive", "capitalized": true, "prefix": "¿"},
+        {"type": "verb", "verbId": "sentarse", "category": "ind.pres", "stripReflexive": true},
+        {"type": "fixed", "text": "aquí"},
+        {"type": "fixed", "text": "o"},
+        {"type": "verb", "verbId": "preferir", "category": "ind.pres"},
+        {"type": "possessive", "gender": "F", "number": "SG"},
+        {"type": "fixed", "text": "mesa"},
+        {"type": "fixed", "text": "de"},
+        {"type": "fixed", "text": "siempre", "suffix": "?"}
+      ],
+      "pairs": [
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "3sg", "toLabel": "usted",
+          "promptPl": "Siadasz tutaj czy wolisz swój stały stolik?",
+          "targetPl": "Siada pan tutaj czy woli swój stały stolik?",
+          "whyPl": "Tutaj pierwszy zaimek oznacza osobę, która siada, więc zmienia się razem z nią. Tak samo oba czasowniki i zaimek dzierżawczy."
+        },
+        {
+          "from": "2sg", "fromLabel": "tú", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Siadasz tutaj czy wolisz swój stały stolik?",
+          "targetPl": "Siadacie tutaj czy wolicie swój stały stolik?",
+          "whyPl": "Tutaj pierwszy zaimek oznacza osobę, która siada, więc zmienia się razem z nią. Tak samo oba czasowniki i zaimek dzierżawczy."
+        },
+        {
+          "from": "2pl", "fromLabel": "vosotros", "to": "3pl", "toLabel": "ustedes",
+          "promptPl": "Siadacie tutaj czy wolicie swój stały stolik?",
+          "targetPl": "Siadają państwo tutaj czy wolą swój stały stolik?",
+          "whyPl": "Tutaj pierwszy zaimek oznacza osobę, która siada, więc zmienia się razem z nią. Tak samo oba czasowniki i zaimek dzierżawczy."
+        },
+        {
+          "from": "3sg", "fromLabel": "usted", "to": "2sg", "toLabel": "tú",
+          "promptPl": "Siada pan tutaj czy woli swój stały stolik?",
+          "targetPl": "Siadasz tutaj czy wolisz swój stały stolik?",
+          "whyPl": "Tutaj pierwszy zaimek oznacza osobę, która siada, więc zmienia się razem z nią. Tak samo oba czasowniki i zaimek dzierżawczy."
+        },
+        {
+          "from": "3pl", "fromLabel": "ustedes", "to": "2pl", "toLabel": "vosotros",
+          "promptPl": "Siadają państwo tutaj czy wolą swój stały stolik?",
+          "targetPl": "Siadacie tutaj czy wolicie swój stały stolik?",
+          "whyPl": "Tutaj pierwszy zaimek oznacza osobę, która siada, więc zmienia się razem z nią. Tak samo oba czasowniki i zaimek dzierżawczy."
+        }
+      ]
+    }
+  ]
+}
