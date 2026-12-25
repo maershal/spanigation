@@ -370,6 +370,7 @@ fun SpanigationApp(container: AppContainer) {
                                 restoreStep, restore,
                                 isSaving = backupState.step.isWorking,
                                 onSaveFirst = backup::prepare,
+                                onReplace = backup::forgetResult,
                                 onCloseApp = {
                                     activity?.finishAndRemoveTask()
                                     exitProcess(0)

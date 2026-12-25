@@ -26,6 +26,7 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.then
@@ -170,7 +171,10 @@ class BackupFlowTest {
                     SettingsState(AppInfo("test", isTrialBuild = true)), SettingsActions(), onBack = {},
                     backup = {
                         BackupCard(state, viewModel, isRestoring = step.isBusy) {
-                            RestorePart(step, restoring, state.step.isWorking, onSaveFirst = viewModel::prepare, onCloseApp = { closings++ })
+                            RestorePart(
+                                step, restoring, state.step.isWorking,
+                                onSaveFirst = viewModel::prepare, onReplace = viewModel::forgetResult, onCloseApp = { closings++ },
+                            )
                         }
                     },
                 )
@@ -403,6 +407,24 @@ class BackupFlowTest {
         for (text in listOf("Co się zmieni", "Oceny: 7 → 45", "Trwająca runda: Nie → Tak")) compose.onNodeWithText(text).assertIsDisplayed()
     }
 
+    /** Without it a refusal below the lower edge would look as if nothing had happened. */
+    @Test
+    fun refusalScrollsIntoViewByItself() {
+        restore.checking = CompletableDeferred(RestoreCheck.Refused(RestoreProblem.DAMAGED))
+        compose.setContent {
+            DeviceConfigurationOverride(
+                DeviceConfigurationOverride.ForcedSize(DpSize(320.dp, 640.dp)) then DeviceConfigurationOverride.FontScale(2f),
+            ) { Content() }
+        }
+        openCopy()
+        waitFor("Plik jest niepełny")
+        compose.waitForIdle()
+        compose.onNodeWithText("Plik jest niepełny", substring = true).assertIsDisplayed()
+        val screen = compose.onRoot().fetchSemanticsNode().boundsInRoot
+        val message = compose.onNodeWithText("Plik jest niepełny", substring = true).fetchSemanticsNode()
+        assertTrue("All of it", message.positionInRoot.y + message.size.height <= screen.bottom + 1)
+    }
+
     @Test
     fun presentDataCanBeSavedFirst() {
         compose.setContent { Content() }
@@ -422,6 +444,9 @@ class BackupFlowTest {
         assertEquals(0, restore.discards)
         confirmReplacing()
         waitFor("Dane odtworzone z kopii.")
+        // They were about the data that are gone.
+        compose.onNodeWithText("Kopia zapisana", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Oceny: 45", substring = true).assertDoesNotExist()
     }
 
     @Test
