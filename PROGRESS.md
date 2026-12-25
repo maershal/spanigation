@@ -4,7 +4,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
-- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 23 512 form, 23 478 objaśnień, 10 notek, 108 zdań z luką i 2338 przykładów. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
+- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 23 512 form, 23 478 objaśnień, 10 notek, 242 zdania z luką i 2338 przykładów. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Na górze ma cel dnia ułożony z płytek, a pod nim zestaw, skróty i najtrudniejszą formę. Motyw, zawartość biblioteki, import, cofanie zmian i szczegóły wersji są w „Ustawieniach” pod kołem zębatym. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby lub pojedyncze zaimki, miejsca w rankingu, regularność, końcówkę bezokolicznika, czasowniki zwrotne i ulubione. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
@@ -1306,11 +1306,11 @@ Niewykonane: testy na telefonie, TalkBack.
 
 ## Runda „W zdaniu” (2026-12-25)
 
-[Decyzja](DECISIONS.md) 318. Baza, terminy powtórek, statystyki i `docs/` bez zmian. Paczka `w-zdaniu-01` (134 zdania z zatwierdzonych przykładów, nowe są tylko objaśnienia) **nie jest jeszcze wbudowana**: czeka na zgodę właściciela. Do tego czasu karty „W zdaniu” w aplikacji nie widać.
+[Decyzja](DECISIONS.md) 318. Baza, terminy powtórek, statystyki i `docs/` bez zmian. Paczka `w-zdaniu-01` (134 zdania z zatwierdzonych przykładów, nowe są tylko objaśnienia) jest wbudowana za zgodą właściciela z 2026-12-25. Istniejąca instalacja dostanie ją z karty „Paczki z aplikacji” w imporcie.
 
 Wykonane lokalnie:
-- Wszystkie testy jednostkowe, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów.
+- 471 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator, z wbudowaną paczką, bez błędów.
 - 884 testy narzędzia do treści przed ostatnią poprawką jednego objaśnienia, po niej 4 testy tej paczki.
 - `spanish-checker` dwa razy. Po pierwszym odpadło 19 zdań, w tym wszystkie, w których czas miało wskazywać samo *ya*. Dwie poprawki z drugiego raportu naniesiono dokładnie według jego propozycji, bez trzeciego sprawdzenia.
 
-Niewykonane: testy na emulatorze (`QuizFlowTest` z trzema nowymi testami), obejrzenie karty na ekranie, TalkBack.
+Niewykonane: testy na emulatorze (`StarterDeckTest`, `MainActivityTest`, `QuizFlowTest` z trzema nowymi testami), obejrzenie karty na ekranie, TalkBack.

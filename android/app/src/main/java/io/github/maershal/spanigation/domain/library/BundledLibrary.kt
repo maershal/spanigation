@@ -55,6 +55,8 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("przyklady-101-200", "651a9b6d95b44fd84c8e11599478f022f062f9df9d1abd1aecb543051b4f35f0"),
     PackRelease("przyklady-201-300", "745b230c0be53ae93e5efb050da9e46e7898d5e8a92a6f2432846bdb0a9134f0"),
     PackRelease("przyklady-301-400", "668f264953366123c9f7d52e9784d6c0005b0df1747cfd0e81458dce41156e43"),
+    // The round "W zdaniu": 134 of the example sentences with new explanations, approved by the owner on 2026-12-25.
+    PackRelease("w-zdaniu-01", "f8e132b63629553ecf87f74e074fa8e8dfe3c40e1b1af84f4972e9b5fcae74f6"),
 )
 
 /** Approved packs that come with the app but are not in the library, e.g. because it is older than they are. */

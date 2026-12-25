@@ -425,7 +425,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: przycisk przewodnika pod oceną karty i powrót z ćwiczenia do przewodnika.
 
 ## Po rundzie „W zdaniu”
-- [ ] Zgoda właściciela na paczkę `w-zdaniu-01` (134 zdania z nowymi objaśnieniami).
+- [x] Zgoda właściciela na paczkę `w-zdaniu-01` (134 zdania z nowymi objaśnieniami, 2026-12-25).
 - [ ] Testy na emulatorze: `QuizFlowTest`, `StarterDeckTest`, `MainActivityTest`.
 - [ ] Trudniejszy wariant bez bezokolicznika: wymaga zdań, do których pasuje tylko jeden czasownik.
 - [ ] Kolejne zdania z przykładów dla czasowników 101–400.
