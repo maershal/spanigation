@@ -4,6 +4,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -61,6 +63,7 @@ import io.github.maershal.spanigation.ui.quiz.QuizHomeScreen
 import io.github.maershal.spanigation.ui.quiz.QuizHomeState
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import java.io.IOException
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -69,7 +72,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /** The real screen and view model with one or two known sentences. The way through the whole app is in [DominoNavigationTest]. */
-@OptIn(ExperimentalTestApi::class)
+@OptIn(ExperimentalTestApi::class, ExperimentalComposeUiApi::class)
 @RunWith(AndroidJUnit4::class)
 class DominoFlowTest {
     @get:Rule(order = 0)
@@ -113,16 +116,19 @@ class DominoFlowTest {
             DeviceConfigurationOverride(
                 DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, 640.dp)) then DeviceConfigurationOverride.FontScale(fontScale),
             ) {
-                SpanigationTheme(darkTheme) {
-                    var isOpen by remember { mutableStateOf(false) }
-                    val state by viewModel.state.collectAsStateWithLifecycle()
-                    if (isOpen) {
-                        DominoScreen(state, viewModel, onBack = {})
-                    } else {
-                        QuizHomeScreen(
-                            QuizHomeState(QuizContent.Empty), QuizHomeActions(),
-                            exercises = listOf(ExerciseEntry("domino", R.string.domino_title, R.string.domino_summary) { isOpen = true }),
-                        )
+                // The keyboard of the device opens after a random delay and moves buttons away from taps.
+                InterceptPlatformTextInput(interceptor = { _, _ -> awaitCancellation() }) {
+                    SpanigationTheme(darkTheme) {
+                        var isOpen by remember { mutableStateOf(false) }
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+                        if (isOpen) {
+                            DominoScreen(state, viewModel, onBack = {})
+                        } else {
+                            QuizHomeScreen(
+                                QuizHomeState(QuizContent.Empty), QuizHomeActions(),
+                                exercises = listOf(ExerciseEntry("domino", R.string.domino_title, R.string.domino_summary) { isOpen = true }),
+                            )
+                        }
                     }
                 }
             }
@@ -237,11 +243,14 @@ class DominoFlowTest {
         tap("vuelvo")
         compose.onNode(hasSetTextAction()).performTextInput("volvéis")
         tap("Wstaw")
+        waitForTile("volvéis zamiast vuelvo")
         tap("Sprawdź")
         waitFor("Sprawdź akcent: despedis")
         tap("despedis zamiast despido")
         tap("i, postaw akcent: í, litera 7 z 8")
+        compose.onNode(hasSetTextAction()).assert(hasText("despedís"))
         tap("Wstaw")
+        waitForTile("despedís zamiast despido")
         tap("Sprawdź ponownie")
         waitFor("Dobrze!")
     }
@@ -387,24 +396,8 @@ class DominoFlowTest {
         // Longer than a double tap, which the app ignores on purpose.
         Thread.sleep(DOUBLE_TAP)
         compose.onNode(button).performScrollTo()
-        waitUntilStill(button)
         compose.onNode(button).performClick()
         compose.waitForIdle()
-    }
-
-    /** The keyboard moves the page as it opens and closes, which the test rule does not wait for. */
-    private fun waitUntilStill(button: SemanticsMatcher) {
-        var place = compose.onNode(button).fetchSemanticsNode().boundsInRoot
-        var since = System.currentTimeMillis()
-        compose.waitUntil(TIMEOUT) {
-            Thread.sleep(50)
-            val now = compose.onNode(button).fetchSemanticsNode().boundsInRoot
-            if (now != place) {
-                place = now
-                since = System.currentTimeMillis()
-            }
-            System.currentTimeMillis() - since >= STILL
-        }
     }
 
     private class SetOf(private vararg val templates: DominoTemplate, private val trust: ContentTrust = ContentTrust.EXAMPLE) :
@@ -415,7 +408,6 @@ class DominoFlowTest {
     private companion object {
         const val TIMEOUT = 10_000L
         const val DOUBLE_TAP = 350L
-        const val STILL = 200L
         const val TARGET = "Os despedís de vuestros amigos y volvéis a vuestro hotel."
 
         fun entry(id: String, vararg answers: String): Pair<String, VerbEntry> {
