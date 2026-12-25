@@ -241,8 +241,10 @@ Dla właściciela na Pixelu 8 Pro: czy „Mówię” widać od razu na pierwszej
 - Testy w chmurze: 880 narzędzia, 346 lokalnych aplikacji, lint i kompilacja, także testów na emulator, bez błędów. Wszystkie pięć paczek jest w APK.
 - Emulator na `26497a8`: 155 z 155 testów (`StarterDeckTest`, `MainActivityTest`, `VerbFlowTest`, `PracticeFlowTest`). Na 8 obejrzanych kartach ze wszystkich sześciu czasów wyróżniona jest właściwa forma, a skrypt potwierdził to dla wszystkich 2338 zdań.
 - Przy 320 dp i tekście 200% do przycisków oceny pod zdaniem trzeba przewinąć.
+- „Przykłady” przy *ser* są czytelne w ciemnym motywie, a przy 320 dp i tekście 200% nic się nie ucina.
+- Baza na emulatorze urosła o 3,2%, z 19,9 do 20,6 MB. Pierwsze wczytanie w dwóch parach pomiarów trwało prawie tyle samo co przed zmianą (24,6 i 23,9 s; 12,5 i 13,0 s). Trzeciej pary nie porównano, bo dzieliły ją prawie trzy godziny (14,2 i 27,8 s). Różnicy rzędu sekundy te pomiary nie wykryją.
 
-Niewykonane: „Przykłady” w ciemnym motywie i przy 320 dp, czas pierwszego wczytania z nowymi paczkami, telefon właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
+Niewykonane: telefon właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## Narzędzia do przykładów zdań (E02)
 
