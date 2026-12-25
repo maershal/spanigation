@@ -370,6 +370,6 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Opcjonalna uwaga subagenta do karty `w-02`: „w jaki dzień tygodnia” zamiast „w jaki dzień”.
 
 ## Po Suwaku czasu
-- [ ] Zgoda właściciela na 10 scen w `content/grammar/indefinido-vs-imperfecto.json`, potem nowy skrót w `APPROVED_GUIDES`. Do tego czasu `everyGuideOfTheAppIsApproved` celowo nie przechodzi, a po zgodzie trzeba usunąć test `guideWithTheTimeSliderIsStillADraft`.
+- [x] Zgoda właściciela na 10 scen w `content/grammar/indefinido-vs-imperfecto.json` (2026-12-25).
 - [ ] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest`.
 - [ ] Na telefonie z TalkBackiem: czytanie trzech przycisków Suwaka czasu i działanie gestu przeciągania w bok obok przewijania ekranu.

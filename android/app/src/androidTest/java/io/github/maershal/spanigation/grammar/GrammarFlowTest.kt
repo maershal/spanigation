@@ -218,13 +218,6 @@ class GrammarFlowTest {
         assertEquals(listOf("ser", tense.code), opened)
     }
 
-    /** Fails once the owner approves the new text: then only this expectation has to go. */
-    @Test
-    fun guideWithTheTimeSliderIsStillADraft() {
-        openTimeSlider()
-        compose.onNodeWithText("Szkic do sprawdzenia").performScrollTo().assertIsDisplayed()
-    }
-
     @Test
     fun exploringShowsAndReadsTheSentenceOfEveryPosition() {
         openTimeSlider()

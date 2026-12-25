@@ -141,4 +141,4 @@
 - Mur celu dnia pokazuje, jakie czasy dziś ćwiczysz, a po osiągnięciu celu mówi „Cel na dziś osiągnięty”.
 - Koniec rundy i quizu: mur celu, seria dni i wynik według czasu. Pozycja z „Do powtórki” otwiera czasownik na danym czasie, a „Wstecz” wraca do podsumowania.
 - „Sojusznik czy zdrajca?” w „Quizach”, na nowej karcie „Ćwiczenia”: czy polska podpowiedź prowadzi do dobrego zdania po hiszpańsku. Runda ma do 10 kart i nie zmienia powtórek ani celu dziennego.
-- „Suwak czasu” w przewodniku „Indefinido vs imperfecto”: 10 scen, w których przesunięcie zdarzenia na osi zmienia czas zdania. „Odkrywaj” pokazuje zdanie, przekład i wyjaśnienie, a „Ćwicz” prosi o ustawienie paska do podanego zdania. Przewodnik ma napis „Szkic do sprawdzenia” do czasu zatwierdzenia nowej treści.
+- „Suwak czasu” w przewodniku „Indefinido vs imperfecto”: 10 scen, w których przesunięcie zdarzenia na osi zmienia czas zdania. „Odkrywaj” pokazuje zdanie, przekład i wyjaśnienie, a „Ćwicz” prosi o ustawienie paska do podanego zdania.

@@ -187,14 +187,14 @@ Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przy
 
 ## Suwak czasu
 
-2026-12-25 ([decyzja](DECISIONS.md) 293). Nowy blok `timeline` w `grammar-v1` i sekcja „Suwak czasu” w przewodniku „Indefinido vs imperfecto”. Baza zostaje w wersji 7, a uprawnienia, `docs/` i pozostałe cztery przewodniki bez zmian. Treść 10 scen to szkic, więc przewodnik ma napis „Szkic do sprawdzenia”.
+2026-12-25 ([decyzja](DECISIONS.md) 293). Nowy blok `timeline` w `grammar-v1` i sekcja „Suwak czasu” w przewodniku „Indefinido vs imperfecto”. Baza zostaje w wersji 7, a uprawnienia, `docs/` i pozostałe cztery przewodniki bez zmian. Właściciel przyjął treść 10 scen, więc nowy skrót przewodnika jest w `APPROVED_GUIDES`.
 
 Wykonane w chmurze:
-- Testy lokalne: 395 z 396. Nie przechodzi tylko `everyGuideOfTheAppIsApproved`, celowo, do zgody właściciela na nową treść. Lint i kompilacja, także testów na emulator, bez błędów.
+- Testy lokalne: 396 z 396 po wpisaniu skrótu. Lint i kompilacja, także testów na emulator, bez błędów.
 - Testy narzędzia do treści: 880, bez błędów.
 - 30 wyróżnionych form zgodnych z `factory show`.
 - `spanish-checker` trzy razy: formy bez błędów. Poprawiono jedno objaśnienie i etykiety zdarzeń, a scenę z pociągiem napisano od nowa; ostatnia kontrola bez uwag.
-- Na symulowanym Androidzie (Robolectric), poza repozytorium: `GrammarFlowTest` (17) i `GrammarNavigationTest` (4), w tym przeciąganie, odtworzenie stanu i 320 dp z tekstem 200% w obu motywach.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `GrammarFlowTest` (17, w tym usunięty potem test napisu „Szkic do sprawdzenia”) i `GrammarNavigationTest` (4), w tym przeciąganie, odtworzenie stanu i 320 dp z tekstem 200% w obu motywach.
 - Zrzuty obejrzane w obu motywach.
 
 Niewykonane: emulator, telefon, TalkBack, odsłuch prawdziwym głosem.

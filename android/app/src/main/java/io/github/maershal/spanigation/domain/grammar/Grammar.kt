@@ -162,6 +162,6 @@ val APPROVED_GUIDES: Map<String, String> = mapOf(
     "ser-vs-estar" to "efa29607d0cdfe06800ced2f074e5ea28361066312397062ca7b02a0c281193f",
     "por-vs-para" to "b44193989ab7d397abb0588554c0dded35e3afaf7ff1e5405ea639a04eaf1e86",
     "subjuntivo" to "1395bc2e50c987f6a77d1c5c91b5682cac11933f1eefe804cdf32fdd27268905",
-    "indefinido-vs-imperfecto" to "8a5d357bbf589d503548baeecd45098809b8c2eadc3a3af32dde0e642621595f",
+    "indefinido-vs-imperfecto" to "76a2c7eec74401c9148c1ccc1856b3923f4a65b1367f116e0ce78f29f6c5bc35",
     "imperativo-zaimki" to "debe3043e3b4b75480adf135942163bc866b6cec03978c53061d6d3aca664065",
 )
