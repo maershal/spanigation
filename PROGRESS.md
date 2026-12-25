@@ -51,7 +51,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Ćwiczenia” w „Quizach” mają pierwszą pozycję, „Sojusznik czy zdrajca?”. Karta pokazuje polską podpowiedź i zdanie, a użytkownik decyduje, czy jej ufa, mówi zdanie i dopiero potem je odsłania. Wynik rundy nie zmienia powtórek ani celu dziennego.
 
-- „Domino”, druga pozycja w „Ćwiczeniach”, prosi o zmianę osoby w całym zdaniu, np. *yo* na *vosotros*. Użytkownik sam znajduje kafelki do zmiany. Sprawdzenie i podpowiedź wskazują kafelek, a nie właściwą formę. Zdania są szkicem i ekran o tym mówi.
+- „Domino”, druga pozycja w „Ćwiczeniach”, prosi o zmianę osoby w całym zdaniu, np. *yo* na *vosotros*. Użytkownik sam znajduje kafelki do zmiany. Sprawdzenie i podpowiedź wskazują kafelek, a nie właściwą formę.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
@@ -201,7 +201,7 @@ Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
 
 ## Domino
 
-2026-12-25 ([decyzja](DECISIONS.md) 292). Baza zostaje w wersji 7, uprawnienia, biblioteki i schemat paczki bez zmian. Formy czasowników pochodzą z `LibraryRepository.verbEntry`; zdanie, do którego brakuje czasownika lub formy, jest pomijane. Treść to szkic: skrótu nie ma w `APPROVED_EXERCISES`.
+2026-12-25 ([decyzja](DECISIONS.md) 292). Baza zostaje w wersji 7, uprawnienia, biblioteki i schemat paczki bez zmian. Formy czasowników pochodzą z `LibraryRepository.verbEntry`; zdanie, do którego brakuje czasownika lub formy, jest pomijane. Właściciel przyjął treść 25 wzorów (125 par zdań), siatki osób i chwilę pokazania „Dlaczego?”, więc skrót pliku jest w `APPROVED_EXERCISES`.
 
 Różnice względem polecenia:
 - Zamiast `SpanishKeys`, którego już nie ma (decyzja 262), pod polem stoi pasek akcentu z ekranu „Ćwicz”.
