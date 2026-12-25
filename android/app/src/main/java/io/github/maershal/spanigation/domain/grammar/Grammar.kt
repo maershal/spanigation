@@ -181,4 +181,9 @@ val APPROVED_GUIDES: Map<String, String> = mapOf(
     "zaimki-lo-la-le" to "9694cf23c8a2aacc240ba73268bcf00df944298b80da426324e27ba3dbe0b76b",
     "od-kiedy-hace-desde" to "efc3932108b78e7dbcc914ee536fab42edaeeaf10ecd8433b18e5883fd49a647",
     "falszywi-przyjaciele" to "5380bbc0b9780b76908053e22df7ed8f0adf9cc7022483873be21551215a8238",
+    "saber-vs-conocer" to "2ccf85f35ff401ac94ba0232fa3b34e51658901a1fa38acb9fac8221a2278879",
+    "rozne-znaczenia-se" to "ff52e8124bde6b08d7688d05855bae8024ad5c6fea340c1f90857901ca08c439",
+    "zdania-z-si" to "b20cfa7ec8b799182a51f5ed5eac0e073acdf160bcce20da4da511f803e4694e",
+    "czasowniki-z-przyimkami" to "8cf1b296a854199137257910d0bf06be037586fef8b977ece2833a797f3ede27",
+    "muy-czy-mucho" to "6e594aa88c0ebc68d5299b173391d2946edce3120e8407726c0961b38bd8217d",
 )
