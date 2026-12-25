@@ -48,6 +48,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 26. **Domino.** Zmiana osoby w całym zdaniu ([decyzja](DECISIONS.md) 292) jest w kodzie, po testach na emulatorze. Treść 25 wzorów zdań przyjął właściciel.
 27. **Suwak czasu.** Blok `timeline` w przewodniku „Indefinido vs imperfecto” z trybami „Odkrywaj” i „Ćwicz” ([decyzja](DECISIONS.md) 293) jest w kodzie, po testach na emulatorze. Treść 10 scen przyjął właściciel.
 28. **Poradnik.** Piąta zakładka z wyszukiwarką tematów i czasów, kartą „Koniugacje i czasy”, kafelkami przewodników i oznaczaniem przeczytanych ([decyzje](DECISIONS.md) 294–296) jest w kodzie, przeszedł testy na emulatorze i czeka na odbiór właściciela.
+29. **Poradnik i ćwiczenia.** Linki do przewodników po odsłonięciu rozwiązania i karta „Poćwicz w ćwiczeniach” w przewodniku ([decyzja](DECISIONS.md) 311) są w kodzie i czekają na testy na emulatorze.
 
 ## Przygotowanie treści
 

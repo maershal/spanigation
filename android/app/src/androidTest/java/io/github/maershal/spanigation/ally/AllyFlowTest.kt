@@ -28,6 +28,8 @@ import io.github.maershal.spanigation.domain.ally.AllyCard
 import io.github.maershal.spanigation.domain.ally.AllyDeck
 import io.github.maershal.spanigation.domain.ally.AllyRepository
 import io.github.maershal.spanigation.domain.ally.AllyVerdict
+import io.github.maershal.spanigation.domain.ally.planAllyRound
+import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.speech.Speaker
@@ -63,6 +65,7 @@ class AllyFlowTest {
     private val speaker = FakeSpeaker()
     private lateinit var viewModel: AllyViewModel
     private var finished = 0
+    private val openedGuides = mutableListOf<String>()
 
     private fun open(
         trust: ContentTrust = ContentTrust.EXAMPLE,
@@ -71,6 +74,7 @@ class AllyFlowTest {
         fontScale: Float = 1f,
         saved: SavedStateHandle = SavedStateHandle(),
         repository: AllyRepository = DeckOf(CARDS, trust),
+        guides: List<GrammarGuideRef> = emptyList(),
     ) {
         viewModel = AllyViewModel(repository, speaker, saved) { 7 }
         compose.setContent {
@@ -79,7 +83,7 @@ class AllyFlowTest {
             ) {
                 SpanigationTheme(darkTheme) {
                     val state by viewModel.state.collectAsStateWithLifecycle()
-                    AllyScreen(state, viewModel, onBack = { finished++ })
+                    AllyScreen(state, viewModel, onBack = { finished++ }, guides = guides, onOpenGuide = { openedGuides += it })
                 }
             }
         }
@@ -212,6 +216,50 @@ class AllyFlowTest {
         compose.onNode(hasText("Posłuchaj", substring = true)).assertDoesNotExist()
     }
 
+    /** One hint has a guide in the app, one has a guide that is not there yet, and one has none. */
+    @Test
+    fun guidesAreLinkedOnlyWithTheSolutionAndOnlyWhenTheyAreThere() {
+        val deck = listOf("za", "desde", "miec").map { testCard(it) }
+        open(repository = DeckOf(deck, ContentTrust.APPROVED), guides = listOf(FOR_GUIDE, GrammarGuideRef("subjuntivo", "Subjuntivo")))
+        for (number in 1..3) {
+            waitFor("Karta $number z 3")
+            assertNoGuide()
+            tap("Ufam")
+            waitFor("Pokaż odpowiedź")
+            assertNoGuide()
+            tap("Pokaż odpowiedź")
+            waitFor("Umiem")
+            if (deck.single { it.answerEs in texts() }.cueId == "za") {
+                compose.onNodeWithText("Powiązana gramatyka").performScrollTo().assertIsDisplayed()
+                tap(FOR_LINK)
+            } else {
+                assertNoGuide()
+            }
+            tap("Umiem")
+        }
+        compose.runOnIdle { assertEquals(listOf(FOR_GUIDE.id), openedGuides) }
+    }
+
+    /** The first round is about the guide it was opened from, and the next one about everything again. */
+    @Test
+    fun onlyTheFirstRoundPrefersTheCardsOfItsGuide() {
+        val deck = List(12) { testCard("x$it") } + List(3) { testCard("desde$it", "desde") }
+        val saved = SavedStateHandle(mapOf("guideId" to "od-kiedy-hace-desde"))
+        open(saved = saved, repository = DeckOf(deck, ContentTrust.APPROVED))
+        waitFor("Karta 1 z 10")
+        fun drawn() = checkNotNull(saved.get<ArrayList<String>>("allyCards")).toList()
+        assertEquals(planAllyRound(deck, 7, priorityCues = setOf("desde")).map { it.id }, drawn())
+        assertEquals(3, drawn().count { it.startsWith("desde") })
+        for (number in 1..10) {
+            waitFor("Karta $number z 10")
+            answer(trusts = true, knewIt = true)
+        }
+        tap("Nowa runda")
+        waitFor("Karta 1 z 10")
+        assertEquals(planAllyRound(deck, 7).map { it.id }, drawn())
+        assertEquals(null, saved.get<String>("guideId"))
+    }
+
     @Test
     fun largeTextInTheLightThemeKeepsEverythingReachable() = everythingIsReachable(darkTheme = false)
 
@@ -220,7 +268,7 @@ class AllyFlowTest {
 
     /** 320 dp with text at 200%. */
     private fun everythingIsReachable(darkTheme: Boolean) {
-        open(darkTheme = darkTheme, width = 320, fontScale = 2f)
+        open(darkTheme = darkTheme, width = 320, fontScale = 2f, guides = listOf(FOR_GUIDE))
         for (number in 1..3) {
             waitFor("Karta $number z 3")
             val card = current()
@@ -232,6 +280,7 @@ class AllyFlowTest {
             for (text in listOf(card.answerEs, "Twój wybór: Nie ufam")) compose.onNodeWithText(text).performScrollTo().assertIsDisplayed()
             if (number == 3) compose.onNodeWithText("Ta sama podpowiedź na karcie 1").performScrollTo().assertIsDisplayed()
             assertButtons("Posłuchaj: ${card.answerEs}", "Powtórz", "Umiem")
+            if (card.cueId == "za") assertButtons(FOR_LINK)
             tap("Powtórz")
         }
         waitFor("Zdania samodzielnie: 0 z 3")
@@ -268,6 +317,10 @@ class AllyFlowTest {
         )
     }
 
+    private fun assertNoGuide() = assertEquals(
+        emptyList<String>(), texts().filter { it == "Powiązana gramatyka" || FOR_GUIDE.titlePl in it || "Subjuntivo" in it },
+    )
+
     /** Every text and description that an accessibility service could read, from the unmerged tree. */
     private fun texts(): List<String> {
         fun collect(node: SemanticsNode): List<String> = node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } +
@@ -292,6 +345,8 @@ class AllyFlowTest {
     private companion object {
         const val TIMEOUT = 10_000L
         const val DOUBLE_TAP = 350L
+        val FOR_GUIDE = GrammarGuideRef("por-vs-para", "Por vs para")
+        const val FOR_LINK = "Zobacz przewodnik gramatyczny: Por vs para"
         val HIDDEN = listOf("Sojusznik", "Zdrajca", "Ta sama podpowiedź", "Trafny", "Posłuchaj")
 
         fun card(id: String, cue: String, prompt: String, verdict: AllyVerdict, answer: String, highlight: String, why: String): AllyCard {
@@ -301,6 +356,9 @@ class AllyFlowTest {
                 listOf(TextSpan(why)),
             )
         }
+
+        fun testCard(id: String, cue: String = id) =
+            card(id, cue, "Zdanie $id.", AllyVerdict.ALLY, "Frase $id.", "Frase", "Powód $id.")
 
         val CARDS = listOf(
             card("a1", "od", "Mieszkam tu od 2019 roku.", AllyVerdict.ALLY, "Vivo aquí desde 2019.", "desde", "Przy dacie."),

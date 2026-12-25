@@ -85,6 +85,8 @@ data class DominoSolution(
     val whyPl: String,
     /** Only after the last sentence. */
     val result: DominoResult?,
+    /** Guides about the sentence, maybe not all of them in the app. Their titles could point at a trap, so they are only here. */
+    val guideIds: List<String> = emptyList(),
 )
 
 data class DominoResult(val solved: Int, val shown: Int, val total: Int)

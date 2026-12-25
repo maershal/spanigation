@@ -121,6 +121,8 @@ class GrammarFlowTest {
             onOpenTense = { opened += it.code },
             onImport = { opened += "import" },
             onResumeQuiz = { opened += "quiz" },
+            onOpenAlly = { opened += "ally $it" },
+            onOpenDomino = { opened += "domino $it" },
         )
         restoration = StateRestorationTester(compose)
         restoration.setContent {
@@ -156,6 +158,7 @@ class GrammarFlowTest {
                 else -> Unit
             }
         }
+        compose.onNodeWithText("Sojusznik czy zdrajca?").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         assertTrue("Pułapka" in texts())
         assertFalse("No markup", texts().any { text -> text.any { it in "<>*" } })
     }
@@ -222,6 +225,23 @@ class GrammarFlowTest {
         val tense = VerbCategory.IMPERFECT
         compose.onNodeWithText("Otwórz przewodnik po czasie: ${tense.nameEs}").performScrollTo().performClick()
         assertEquals(listOf("ser", tense.code), opened)
+    }
+
+    @Test
+    fun exercisesWithCardsAboutTheGuideAreOffered() {
+        open()
+        compose.onNodeWithText("Poćwicz w ćwiczeniach").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Domino").assertDoesNotExist()
+        tap("Sojusznik czy zdrajca?")
+        assertEquals(listOf("ally ser-vs-estar"), opened)
+    }
+
+    @Test
+    fun guideWithoutCardsOffersNoExercises() {
+        guideId = "imperativo-zaimki"
+        open()
+        compose.onNodeWithText(MARK).performScrollTo()
+        for (text in listOf("Poćwicz w ćwiczeniach", "Sojusznik czy zdrajca?", "Domino")) assertFalse(text, text in texts())
     }
 
     @Test

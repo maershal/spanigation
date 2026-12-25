@@ -50,9 +50,46 @@ class AllyRoundPlannerTest {
         }
     }
 
+    /** The order from before cards could have priority. */
+    @Test
+    fun withoutPriorityNothingChanges() {
+        assertEquals(GOLDEN, planAllyRound(cards, 7).map { it.id })
+        assertEquals(planAllyRound(cards, 7), planAllyRound(cards, 7, priorityCues = emptySet()))
+    }
+
+    @Test
+    fun priorityCardsAreAllInTheRoundAndTheRestFillsItUp() {
+        val since = cards.filter { it.cueId == "desde" }
+        assertEquals(3, since.size)
+        val rounds = (0L..<100L).map { planAllyRound(cards, it, priorityCues = setOf("desde")) }
+        for (round in rounds) {
+            assertEquals(10, round.map { it.id }.toSet().size)
+            assertTrue(round.containsAll(since))
+            assertEquals(0, round.repeatedHints())
+        }
+        assertEquals("The rest is still drawn", cards.toSet(), rounds.flatten().toSet())
+        assertEquals(rounds[7], planAllyRound(cards, 7, priorityCues = setOf("desde")))
+    }
+
+    @Test
+    fun moreThanARoundOfPriorityCardsLeavesNoRoomForOthers() {
+        val pool = cardsOf("aaaabbbbccccdddd")
+        for (seed in 0L..<100L) {
+            val round = planAllyRound(pool, seed, priorityCues = setOf("a", "b", "c"))
+            assertEquals(10, round.size)
+            assertTrue(round.none { it.cueId == "d" })
+        }
+    }
+
     private fun List<AllyCard>.repeatedHints() = zipWithNext().count { (one, next) -> one.cueId == next.cueId }
 
     private fun cardsOf(cues: String) = cues.mapIndexed { index, cue -> testCard("$cue$index", cue.toString()) }
+
+    private companion object {
+        val GOLDEN = listOf(
+            "cuando-02", "w-02", "aspekt-02", "rodzajnik-01", "cuando-01", "na-01", "zeby-02", "w-01", "jesli-02", "dla-02",
+        )
+    }
 }
 
 internal fun testCard(id: String, cue: String = id, verdict: AllyVerdict = AllyVerdict.ALLY) = AllyCard(

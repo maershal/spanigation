@@ -93,6 +93,67 @@ class GrammarNavigationTest {
         waitFor("Sprawdź się · 5 zdań")
     }
 
+    /** To the exercise and back to the guide, and from a solution to a guide that stays in the same section. */
+    @Test
+    fun exerciseOpensFromItsGuideAndReturnsThere() {
+        waitFor("Zestaw")
+        openSection("Poradnik")
+        waitForTitle("Poradnik")
+        compose.onNode(hasText("Ser vs estar", substring = true) and hasClickAction()).performScrollTo().performClick()
+        waitForTitle("Ser vs estar")
+        tap("Sojusznik czy zdrajca?")
+        waitFor("Karta 1 z 10")
+        compose.onNode(section("Poradnik")).assertDoesNotExist()
+        compose.onNode(hasContentDescription("Wróć do przewodnika")).performClick()
+        waitForTitle("Ser vs estar")
+
+        tap("Sojusznik czy zdrajca?")
+        // Four of the ten cards are about the guide.
+        val link = hasText("Zobacz przewodnik gramatyczny: Ser vs estar")
+        for (number in 1..10) {
+            waitFor("Karta $number z 10")
+            tap("Ufam")
+            tap("Pokaż odpowiedź")
+            waitFor("Umiem")
+            if (compose.onAllNodes(link).fetchSemanticsNodes().isNotEmpty()) break
+            tap("Umiem")
+        }
+        tap("Zobacz przewodnik gramatyczny: Ser vs estar")
+        waitForTitle("Ser vs estar")
+        // The section below is still the one of the guides, so its button leads to their list.
+        openSection("Poradnik")
+        waitForTitle("Poradnik")
+    }
+
+    @Test
+    fun guideOpenedFromAnExerciseReturnsToTheSameCard() {
+        waitFor("Zestaw")
+        openSection("Quizy")
+        compose.waitUntilExactlyOneExists(hasText("Sojusznik czy zdrajca?", substring = true) and hasClickAction(), TIMEOUT)
+        compose.onNode(hasText("Sojusznik czy zdrajca?", substring = true) and hasClickAction()).performScrollTo().performClick()
+        val link = hasText("Zobacz przewodnik gramatyczny:", substring = true)
+        // Some hints have no guide, or none in the app yet, but hardly all ten of a round.
+        var card = 0
+        do {
+            card++
+            waitFor("Karta $card z 10")
+            assertEquals("Not before the solution", 0, compose.onAllNodes(link).fetchSemanticsNodes().size)
+            tap("Ufam")
+            tap("Pokaż odpowiedź")
+            waitFor("Umiem")
+            val isLinked = compose.onAllNodes(link).fetchSemanticsNodes().isNotEmpty()
+            if (!isLinked) tap("Umiem")
+        } while (!isLinked)
+        Thread.sleep(DOUBLE_TAP)
+        compose.onNode(link).performScrollTo().performClick()
+        compose.waitUntilExactlyOneExists(hasContentDescription("Wróć"), TIMEOUT)
+        back()
+        waitFor("Karta $card z 10")
+        waitFor("Umiem")
+        compose.onNode(hasContentDescription("Wróć do quizów")).performScrollTo().performClick()
+        waitForTitle("Ćwiczenia")
+    }
+
     @Test
     fun listOfTopicsLeadsToATenseAndBack() {
         waitFor("Zestaw")

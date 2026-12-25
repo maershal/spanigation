@@ -55,6 +55,8 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Domino”, druga pozycja w „Ćwiczeniach”, prosi o zmianę osoby w całym zdaniu, np. *yo* na *vosotros*. Użytkownik sam znajduje kafelki do zmiany. Sprawdzenie i podpowiedź wskazują kafelek, a nie właściwą formę.
 
+- Ćwiczenia i Poradnik prowadzą do siebie nawzajem. „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania pokazują pasujący przewodnik, a przewodnik ma kartę „Poćwicz w ćwiczeniach”. Runda otwarta z przewodnika bierze najpierw jego karty lub zdania i dopełnia się pozostałymi, a „Nowa runda” losuje już ze wszystkich.
+
 - „Suwak czasu” w przewodniku „Indefinido vs imperfecto” zmienia czas zdania razem z położeniem zdarzenia na osi. W „Ćwicz” użytkownik ustawia pasek do podanego zdania. Wynik zostaje tylko na ekranie.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
@@ -258,6 +260,24 @@ Emulator na `9fac0c5`: `DominoFlowTest`, `DominoNavigationTest`, `AllyNavigation
 Powtórka na `4558e8a`, po tej poprawce: `DominoFlowTest` i `DominoNavigationTest`, 14 z 14 testów, a wcześniej zawodny test przeszedł 3 na 3. Klawiatura sprawdzona ręcznie w jasnym motywie, także przy 320 dp z tekstem 200%. Samego połączenia z Suwakiem czasu nie uruchamiano na emulatorze; testy lokalne (416), lint i kompilacja przeszły.
 
 Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
+
+## Poradnik i ćwiczenia
+
+2026-12-25 ([decyzja](DECISIONS.md) 311). Baza zostaje w wersji 7. Uprawnienia, biblioteki, `content/`, skróty `APPROVED_*` i specyfikacja bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Mapa powiązań zna 15 przewodników, z których w aplikacji jest dziś 5. Linki do pozostałych pojawią się same, gdy przewodniki dojdą (PR 92). Do tego czasu „Domino” nie pokazuje żadnego linku, bo jego zdania prowadzą tylko do dwóch przewodników o zaimkach.
+
+Różnice względem polecenia:
+- Skąd otwarto ćwiczenie, mówi `guideId` w jego trasie, a nie poprzedni ekran na stosie. Etykieta powrotu jest ta sama, a nie zależy od chwili, w której ekran się rysuje.
+- Przewodnik otwarty z ćwiczenia, do którego weszło się z innego przewodnika, zostaje w sekcji tamtego przewodnika, a nie w „Quizach”. Inaczej pasek zaznaczałby „Quizy”, których pod spodem nie ma, i stuknięcie w nie nic by nie robiło.
+
+Wykonane w chmurze:
+- 447 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów. Kolejność rundy „Sojusznika” bez priorytetu porównano z wynikiem kodu sprzed zmiany.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 57 z 57 testów, w tym układ przy 320 dp z tekstem 200% w obu motywach.
+
+Emulator: jeszcze nie uruchomiono.
+
+Niewykonane: telefon, TalkBack.
 
 ## Odpowiadanie głosem
 

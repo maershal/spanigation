@@ -146,3 +146,4 @@
 - „Suwak czasu” w przewodniku „Indefinido vs imperfecto”: 10 scen, w których przesunięcie zdarzenia na osi zmienia czas zdania. „Odkrywaj” pokazuje zdanie, przekład i wyjaśnienie, a „Ćwicz” prosi o ustawienie paska do podanego zdania.
 - „Poradnik”, nowa zakładka na dolnym pasku: wyszukiwarka tematów i czasów, „Mapa czasów”, lista 20 czasów i przewodniki gramatyczne na kafelkach, według działu lub poziomu. Przeczytany przewodnik można oznaczyć.
 - W „Bibliotece” zamiast menu jest jeden przycisk „Importuj paczkę”.
+- „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania prowadzą do pasującego przewodnika, a w przewodniku karta „Poćwicz w ćwiczeniach” otwiera rundę z kartami lub zdaniami na jego temat.
