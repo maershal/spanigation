@@ -125,7 +125,9 @@ class TenseGuideFlowTest {
             place(tense).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
         }
         assertEquals(VerbCategory.entries, opened)
-        compose.onNodeWithText("hablara odpowiada i hablaba, i hablé").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("hablara odpowiada i hablaba, i hablé. Nie zawsze mówi o przeszłości: ojalá hablara ahora")
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Co by było, gdyby…").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("ćwiczysz teraz").assertDoesNotExist()
         // The stated tenses on the left of the axis, the wished ones on the right, at the same height of the line.
         fun left(tense: VerbCategory) = place(tense).fetchSemanticsNode().boundsInRoot

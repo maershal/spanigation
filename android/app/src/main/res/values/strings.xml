@@ -349,9 +349,9 @@
     <string name="map_past">Przeszłość</string>
     <string name="map_from_now">Teraz i przyszłość</string>
     <string name="map_now">teraz</string>
-    <string name="map_if">Gdyby…</string>
+    <string name="map_if">Co by było, gdyby…</string>
     <string name="map_non_finite">Formy nieosobowe</string>
-    <string name="map_note_hablara">*hablara* odpowiada i *hablaba*, i *hablé*</string>
+    <string name="map_note_hablara">*hablara* odpowiada i *hablaba*, i *hablé*. Nie zawsze mówi o przeszłości: *ojalá hablara ahora*</string>
     <string name="map_note_hable">*hable* mówi też o przyszłości: *ojalá hable mañana*</string>
     <string name="map_present">presente</string>
     <string name="map_preterite">indefinido</string>
