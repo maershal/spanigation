@@ -414,7 +414,11 @@ Wykonane w chmurze:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `QuizFlowTest`, `ReviewRepositoryTest` i `LibraryRepositoryTest` przeszły. W `PracticeFlowTest` pięć testów nie przechodzi tam także bez tej zmiany albo jest tam niestabilnych (klawiatura ekranowa, przełącznik w książce, szybki powrót z książki). `accentCanBeCorrectedOnce` i `unrecognisedAnswerCanBeConfirmedAndTakenBack` nie przechodzą tam czasem pod obciążeniem, pierwszy także na `main`: stuknięcie w trakcie zapisu poprzedniego polecenia jest pomijane.
 - Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
 
-Niewykonane: emulator, telefon, TalkBack.
+Wykonane na emulatorze, bez pominiętych i bez powtórek:
+- `61d0a81`: `PracticeFlowTest`, `QuizFlowTest`, `ReviewRepositoryTest` i `LibraryRepositoryTest`, 197 z 197.
+- `e0f1dea`, po połączeniu z `main`: `PracticeFlowTest` 109 z 109 i `QuizFlowTest` 28 z 28.
+
+Niewykonane: telefon, TalkBack.
 
 ## Odpowiadanie głosem
 
