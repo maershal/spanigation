@@ -2593,10 +2593,12 @@ class PracticeFlowTest {
     @Test
     fun longWordIsScrolledWhileTheOtherKeysStay() {
         ordinaryScreen(411, 860)
+        // The keyboard of the device opens after a random delay, and until the page has followed it may cover the keys.
+        shownKeyboard = 300.dp
         openRound(AnswerMethod.TYPED)
         waitFor("Sprawdź")
         type("esforcemonos")
-        for (key in listOf("ñ", "ü")) assertTrue(isShownWhole(key))
+        compose.waitUntil(TIMEOUT) { isShownWhole("ñ") && isShownWhole("ü") }
         assertTrue("The newest letters are in view", isShownWhole("o, postaw akcent: ó, litera 11 z 12"))
         compose.onNodeWithText("e, postaw akcent: é, litera 1 z 12").performScrollTo().assertIsDisplayed()
         for (key in listOf("ñ", "ü")) assertTrue(isShownWhole(key))
