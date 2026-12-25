@@ -1,0 +1,1002 @@
+{
+ "schemaVersion": 1,
+ "id": "czasowniki-z-przyimkami",
+ "titlePl": "Czasowniki z przyimkami",
+ "summaryPl": "„Myśleć o”, „marzyć o”, „zależeć od” to pensar en, soñar con i depender de. Połączenia, w których polski przyimek nie pomaga.",
+ "level": "B1",
+ "topic": "prepositions",
+ "icon": "arrow",
+ "keywords": [
+  "przyimek",
+  "pensar en",
+  "soñar con",
+  "depender de",
+  "acordarse de",
+  "myśleć o",
+  "marzyć o",
+  "zależeć od"
+ ],
+ "order": 30,
+ "relatedVerbs": [
+  "pensar",
+  "sonnar",
+  "depender",
+  "acordarse",
+  "jugar"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "razem",
+   "titlePl": "Ucz się ich razem",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Przyimek należy do czasownika tak jak w angielskim „depend on”. Nie tłumacz go osobno. Po przyimku stoi rzeczownik, zaimek albo bezokolicznik: "
+      },
+      {
+       "text": "Sueño ",
+       "es": true
+      },
+      {
+       "text": "con",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " una casa",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "Sueño ",
+       "es": true
+      },
+      {
+       "text": "con viajar",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Czasownik"
+       }
+      ],
+      [
+       {
+        "text": "Po polsku"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "pensar ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "myśleć o"
+        }
+       ],
+       [
+        {
+         "text": "Pienso ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " ti.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "confiar ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "ufać komuś"
+        }
+       ],
+       [
+        {
+         "text": "Confío ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " mi equipo.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "fijarse ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "zwracać uwagę na"
+        }
+       ],
+       [
+        {
+         "text": "Fíjate ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " los detalles.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "soñar ",
+         "es": true
+        },
+        {
+         "text": "con",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "marzyć o, śnić o"
+        }
+       ],
+       [
+        {
+         "text": "Sueña ",
+         "es": true
+        },
+        {
+         "text": "con",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " ser médica.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "contar ",
+         "es": true
+        },
+        {
+         "text": "con",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "liczyć na"
+        }
+       ],
+       [
+        {
+         "text": "Cuenta ",
+         "es": true
+        },
+        {
+         "text": "conmigo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "casarse ",
+         "es": true
+        },
+        {
+         "text": "con",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "brać ślub z"
+        }
+       ],
+       [
+        {
+         "text": "Se casa ",
+         "es": true
+        },
+        {
+         "text": "con",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " Pablo.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "depender ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "zależeć od"
+        }
+       ],
+       [
+        {
+         "text": "Depende ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " ti.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "acordarse ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "pamiętać, przypominać sobie"
+        }
+       ],
+       [
+        {
+         "text": "Me acuerdo ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " todo.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "enamorarse ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "zakochać się w"
+        }
+       ],
+       [
+        {
+         "text": "Se ha enamorado ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " Luis.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "quejarse ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "narzekać na"
+        }
+       ],
+       [
+        {
+         "text": "Se quejan ",
+         "es": true
+        },
+        {
+         "text": "del",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " ruido.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "parecerse ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "być podobnym do"
+        }
+       ],
+       [
+        {
+         "text": "Te pareces ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " tu padre.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "jugar ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "grać w"
+        }
+       ],
+       [
+        {
+         "text": "Juegan ",
+         "es": true
+        },
+        {
+         "text": "al",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " tenis.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Recordar i acordarse de",
+     "body": [
+      {
+       "text": "Oba znaczą „pamiętać”: "
+      },
+      {
+       "text": "Recuerdo tu casa",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "Me acuerdo ",
+       "es": true
+      },
+      {
+       "text": "de",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " tu casa",
+       "es": true
+      },
+      {
+       "text": ". "
+      },
+      {
+       "text": "Recordar",
+       "es": true
+      },
+      {
+       "text": " nie potrzebuje ani zaimka, ani przyimka."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bezokolicznik",
+   "titlePl": "Przed drugim czasownikiem",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Po polsku mówisz „zaczynam pracować” bez żadnego łącznika, a po angielsku „I start to work”. Po hiszpańsku niektóre czasowniki wymagają przyimka, inne nie."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Z przyimkiem"
+       }
+      ],
+      [
+       {
+        "text": "Bez przyimka"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Empiezo ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " trabajar.",
+         "es": true
+        },
+        {
+         "text": " Zaczynam pracować."
+        }
+       ],
+       [
+        {
+         "text": "Quiero trabajar.",
+         "es": true
+        },
+        {
+         "text": " Chcę pracować."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Aprendo ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " cocinar.",
+         "es": true
+        },
+        {
+         "text": " Uczę się gotować."
+        }
+       ],
+       [
+        {
+         "text": "Sé cocinar.",
+         "es": true
+        },
+        {
+         "text": " Umiem gotować."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Dejo ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " fumar.",
+         "es": true
+        },
+        {
+         "text": " Rzucam palenie."
+        }
+       ],
+       [
+        {
+         "text": "Necesito dormir.",
+         "es": true
+        },
+        {
+         "text": " Muszę się przespać."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Trato ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " ayudar.",
+         "es": true
+        },
+        {
+         "text": " Próbuję pomóc."
+        }
+       ],
+       [
+        {
+         "text": "Intento ayudar.",
+         "es": true
+        },
+        {
+         "text": " Próbuję pomóc."
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bez",
+   "titlePl": "Polski i angielski mają, hiszpański nie",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Po polsku"
+       }
+      ],
+      [
+       {
+        "text": "Po hiszpańsku"
+       }
+      ],
+      [
+       {
+        "text": "Po angielsku"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Czekam na autobus."
+        }
+       ],
+       [
+        {
+         "text": "Espero",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " el autobús.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "I am waiting for the bus."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Patrzę na mapę."
+        }
+       ],
+       [
+        {
+         "text": "Miro",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " el mapa.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "I am looking at the map."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Proszę o rachunek."
+        }
+       ],
+       [
+        {
+         "text": "Pido",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " la cuenta.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "I am asking for the bill."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Z osobą pojawia się a",
+     "body": [
+      {
+       "text": "Espero el autobús",
+       "es": true
+      },
+      {
+       "text": ", ale "
+      },
+      {
+       "text": "Espero ",
+       "es": true
+      },
+      {
+       "text": "a",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " Ana",
+       "es": true
+      },
+      {
+       "text": ". To zwykłe "
+      },
+      {
+       "text": "a",
+       "es": true
+      },
+      {
+       "text": " przed konkretną osobą, a nie część czasownika."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "przyimki-podstawowe",
+     "text": [
+      {
+       "text": "Kiedy stawiać "
+      },
+      {
+       "text": "a",
+       "es": true
+      },
+      {
+       "text": " przed osobą i do czego poza tym służą "
+      },
+      {
+       "text": "a",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "en",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "de",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "con",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "titlePl": "Na co uważać",
+   "blocks": [
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Pensar en, de i que",
+     "body": [
+      {
+       "text": "Pienso ",
+       "es": true
+      },
+      {
+       "text": "en",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " ti",
+       "es": true
+      },
+      {
+       "text": " to „myślę o tobie”. "
+      },
+      {
+       "text": "¿Qué piensas ",
+       "es": true
+      },
+      {
+       "text": "de",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " mi idea?",
+       "es": true
+      },
+      {
+       "text": " to „co sądzisz o moim pomyśle?”. "
+      },
+      {
+       "text": "Pienso ",
+       "es": true
+      },
+      {
+       "text": "que",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " tienes razón",
+       "es": true
+      },
+      {
+       "text": " to „myślę, że masz rację”."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Pytanie zaczyna się od przyimka",
+     "body": [
+      {
+       "text": "Powiesz "
+      },
+      {
+       "text": "¿",
+       "es": true
+      },
+      {
+       "text": "Con",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " quién hablas?",
+       "es": true
+      },
+      {
+       "text": ", tak jak „z kim rozmawiasz?”. Nie zostawiaj przyimka na końcu, jak w angielskim „who are you talking to?”."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "¿En qué piensas?",
+       "highlightStart": 1,
+       "highlightEnd": 7,
+       "pl": "O czym myślisz?",
+       "whyPl": "Pensar en zachowuje swój przyimek także w pytaniu."
+      },
+      {
+       "es": "Depende del tiempo.",
+       "highlightStart": 0,
+       "highlightEnd": 11,
+       "pl": "To zależy od pogody.",
+       "whyPl": "De łączy się z el w del."
+      },
+      {
+       "es": "¿Te acuerdas de mi primo?",
+       "highlightStart": 1,
+       "highlightEnd": 15,
+       "pl": "Pamiętasz mojego kuzyna?",
+       "whyPl": "Acordarse ma zaimek i de, choć po polsku wystarczy samo „pamiętasz”."
+      },
+      {
+       "es": "Esta noche he soñado con mi abuela.",
+       "highlightStart": 11,
+       "highlightEnd": 24,
+       "pl": "Dziś w nocy śniła mi się babcia.",
+       "whyPl": "Soñar con to i „śnić o”, i „marzyć o”."
+      },
+      {
+       "es": "No te rías de mí.",
+       "highlightStart": 3,
+       "highlightEnd": 13,
+       "pl": "Nie śmiej się ze mnie.",
+       "whyPl": "Reírse de: osoba, z której się śmiejesz, stoi po de."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "por-vs-para",
+     "text": [
+      {
+       "text": "Por",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "para",
+       "es": true
+      },
+      {
+       "text": " też łączą się z czasownikami, ale tam o wyborze decyduje sens."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

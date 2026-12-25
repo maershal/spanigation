@@ -25,7 +25,7 @@ class ExerciseGuideLinksTest {
 
     @Test
     fun everyGuideIsKnownAndNamedOnce() {
-        assertEquals(15, KNOWN_GUIDE_IDS.size)
+        assertEquals(16, KNOWN_GUIDE_IDS.size)
         for ((key, guides) in ALLY_CUES_TO_GUIDES + DOMINO_TEMPLATES_TO_GUIDES) {
             assertTrue(key, guides.isNotEmpty())
             assertEquals(key, guides.distinct(), guides)
@@ -72,6 +72,7 @@ class ExerciseGuideLinksTest {
         }
         assertEquals(setOf("jest-gdzie", "jest-przymiotnik"), ExerciseGuideLinks.allyCuesForGuide("ser-vs-estar"))
         assertEquals(emptySet<String>(), ExerciseGuideLinks.dominoTemplatesForGuide("ser-vs-estar"))
+        assertEquals(setOf("jesli"), ExerciseGuideLinks.allyCuesForGuide("zdania-z-si"))
         assertEquals(emptySet<String>(), ExerciseGuideLinks.allyCuesForGuide("imperativo-zaimki"))
         assertEquals(emptyList<String>(), ExerciseGuideLinks.guidesForAllyCue("miec"))
         assertEquals(emptyList<String>(), ExerciseGuideLinks.guidesForDominoTemplate("acordarse-cumple"))

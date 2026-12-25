@@ -257,11 +257,11 @@ class GuideHubFlowTest {
     @Test
     fun readGuidesAreMarkedAndCounted() {
         open()
-        assertTrue("Przeczytane: 0 z 6" in texts())
+        assertTrue("Przeczytane: 0 z 7" in texts())
         assertFalse("Przeczytane" in texts())
         runBlocking { progress.setRead("subjuntivo", true) }
         compose.waitForIdle()
-        assertTrue("Przeczytane: 1 z 6" in texts())
+        assertTrue("Przeczytane: 1 z 7" in texts())
         compose.onNode(hasText("Subjuntivo vs indicativo") and hasText("Przeczytane")).assertExists()
     }
 

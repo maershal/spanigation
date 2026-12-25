@@ -400,8 +400,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Sprawdzić na dle.rae.es: *constipado* („przeziębiony”), *diván* i *contestar*.
 - [ ] Na telefonie z TalkBackiem: tabela wymowy w „Alfabet, sylaby i akcent”, w której hiszpański głos czyta pojedyncze litery i końcówki.
 
+## Po przewodnikach fali 2
+- [x] Właściciel przyjął treść 5 przewodników (2026-12-25), a ich skróty są w `APPROVED_GUIDES`.
+- [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`, `ScreenColumnTest` i `MainActivityTest` (58 z 58, 2026-12-25).
+
 ## Po połączeniu Poradnika z ćwiczeniami
 - [ ] Testy na emulatorze: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest`, `GrammarNavigationTest`.
 - [ ] Po dodaniu przewodnika `rodzajniki`: dopisać go w `ExerciseGuideLinks` do podpowiedzi `rodzajnik`.
-- [ ] Decyzja właściciela: czy przewodnik o zdaniach z *si*, gdy dojdzie, ma być powiązany z podpowiedzią `jesli`.
+- [x] Decyzja właściciela: przewodnik o zdaniach z *si* jest powiązany z podpowiedzią `jesli` (2026-12-25).
 - [ ] Na telefonie z TalkBackiem: przycisk przewodnika pod oceną karty i powrót z ćwiczenia do przewodnika.

@@ -25,6 +25,7 @@ object ExerciseGuideLinks {
         "rzeczowniki-rodzaj-liczba",
         OBJECT_PRONOUNS,
         PERSONAL_PRONOUNS,
+        "zdania-z-si",
     )
 
     /** By the hint of a card. No guide is about `jest-odczucie`, `miec`, `prosic` and `ze-czas`, so they are left out. */
@@ -33,7 +34,7 @@ object ExerciseGuideLinks {
         "cuando" to listOf("subjuntivo"),
         "desde" to listOf("od-kiedy-hace-desde"),
         "dla" to listOf("por-vs-para"),
-        "jesli" to listOf("subjuntivo"),
+        "jesli" to listOf("zdania-z-si", "subjuntivo"),
         "jest-gdzie" to listOf("ser-vs-estar"),
         "jest-przymiotnik" to listOf("ser-vs-estar"),
         "na" to listOf("przyimki-podstawowe"),

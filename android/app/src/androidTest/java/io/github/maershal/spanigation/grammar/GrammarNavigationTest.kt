@@ -12,6 +12,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -145,7 +146,8 @@ class GrammarNavigationTest {
             if (!isLinked) tap("Umiem")
         } while (!isLinked)
         Thread.sleep(DOUBLE_TAP)
-        compose.onNode(link).performScrollTo().performClick()
+        // A hint may have more than one guide.
+        compose.onAllNodes(link).onFirst().performScrollTo().performClick()
         compose.waitUntilExactlyOneExists(hasContentDescription("Wróć"), TIMEOUT)
         back()
         waitFor("Karta $card z 10")
