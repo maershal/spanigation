@@ -210,7 +210,7 @@ Wykonane w chmurze:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `StatsDaoTest`, `ProgressFlowTest`, `SmartPracticeFlowTest`, `ConfusionFlowTest` i `SessionRepositoryTest` przeszły. W `MainActivityTest` nie przeszedł tylko `turnedPhoneKeepsTheQueryAndTheSections`, czyli znane ograniczenie symulacji. W `VerbFlowTest` nie przeszedł `unfoldingATenseReadsOnlyThatOneUntilTheLibraryChanges`, który nie przechodzi tam także bez tych zmian, a `narrowDarkScreenWithLargeTextReachesEverything` nie przeszedł w długim przebiegu, a osobno przeszedł.
 - Zrzuty obu ekranów w obu motywach na 411 dp oraz na 320 dp z tekstem 200%.
 
-Emulator, na `9ae72f2`: `StatsDaoTest`, `SessionRepositoryTest`, `ProgressFlowTest`, `SmartPracticeFlowTest`, `VerbFlowTest`, `ConfusionFlowTest` i `MainActivityTest`, 124 z 124.
+Emulator, na `9ae72f2`: `StatsDaoTest`, `SessionRepositoryTest`, `ProgressFlowTest`, `SmartPracticeFlowTest`, `VerbFlowTest`, `ConfusionFlowTest` i `MainActivityTest`, 124 z 124. Po połączeniu z odtwarzaniem kopii, na `c95da57`: `MainActivityTest` i `SmartPracticeFlowTest`, 27 z 28. `roundsStartFromTheProgressAndLeadBackToIt` nie przeszedł w 2 z 3 uruchomień, bo stukał „Zakończ rundę”, zanim „Dzisiaj” odczytało nową rundę. Błąd odtworzono w Robolectric z opóźnionym odczytem, a poprawiony test tam przeszedł.
 
 Niewykonane: telefon, TalkBack.
 
