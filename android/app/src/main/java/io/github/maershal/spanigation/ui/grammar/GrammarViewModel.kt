@@ -76,6 +76,9 @@ sealed interface QuizOffer {
 interface GrammarGuideActions {
     fun listen(text: String)
 
+    /** A sentence has been replaced on the screen, so it must not be read any longer. */
+    fun stopListening()
+
     fun startQuiz()
 
     fun retry()
@@ -153,6 +156,8 @@ class GrammarViewModel(
         val guide = (state.value.content as? GrammarContent.Ready)?.guide ?: return
         if (text in guide.audible) speaker.toggle(text)
     }
+
+    override fun stopListening() = speaker.stop()
 
     override fun retry() {
         attempt.value++

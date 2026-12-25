@@ -30,7 +30,13 @@ data class GrammarGuide(
 
     /** The only texts that may be read aloud. */
     val audible: Set<String>
-        get() = blocks.filterIsInstance<GrammarBlock.ExampleList>().flatMapTo(mutableSetOf()) { list -> list.items.map { it.es } }
+        get() = blocks.flatMapTo(mutableSetOf()) { block ->
+            when (block) {
+                is GrammarBlock.ExampleList -> block.items.map { it.es }
+                is GrammarBlock.TimeSlider -> block.scenes.flatMap { scene -> scene.variants.map { it.example.es } }
+                else -> emptyList()
+            }
+        }
 }
 
 data class GrammarSection(val id: String, val titlePl: String, val blocks: List<GrammarBlock>) {
@@ -88,6 +94,13 @@ sealed interface GrammarBlock {
         }
     }
 
+    /** Scenes in which moving an event along a time axis changes the tense of the sentence. */
+    data class TimeSlider(val scenes: List<TimelineScene>) : GrammarBlock {
+        init {
+            require(scenes.isNotEmpty() && scenes.map { it.id }.toSet().size == scenes.size) { "Wrong scenes" }
+        }
+    }
+
     /** The way to another guide, after a sentence saying why. */
     data class CrossLink(val guideId: String, val text: List<TextSpan>) : GrammarBlock
 }
@@ -102,6 +115,43 @@ data class GrammarExample(val es: String, val highlightStart: Int, val highlight
     }
 
     val highlight: String get() = es.substring(highlightStart, highlightEnd)
+}
+
+/** Where an event lies against the moment that a scene refers to. */
+enum class TimePosition { BEFORE, DURING, AFTER }
+
+/** The sentence for one position of the event. */
+data class TimelineVariant(val labelPl: String, val example: GrammarExample) {
+    init {
+        require(labelPl.isNotBlank()) { "No name of a position: ${example.es}" }
+    }
+}
+
+/** One event and one moment. The moment lies half way between the second and the third of the [axisLabels]. */
+data class TimelineScene(
+    val id: String,
+    val titlePl: String,
+    val anchorLabelPl: String,
+    val eventLabelPl: String,
+    val axisLabels: List<String>,
+    val before: TimelineVariant,
+    val during: TimelineVariant,
+    val after: TimelineVariant,
+) {
+    init {
+        require(listOf(id, titlePl, anchorLabelPl, eventLabelPl).all { it.isNotBlank() }) { "Scene $id lacks a text" }
+        require(axisLabels.size == 4 && axisLabels.all { it.isNotBlank() }) { "Scene $id has a wrong axis" }
+        require(variants.map { it.example.es }.toSet().size == variants.size) { "Scene $id repeats a sentence" }
+    }
+
+    /** From the earliest to the latest, as in [TimePosition]. */
+    val variants: List<TimelineVariant> get() = listOf(before, during, after)
+
+    fun variant(position: TimePosition): TimelineVariant = when (position) {
+        TimePosition.BEFORE -> before
+        TimePosition.DURING -> during
+        TimePosition.AFTER -> after
+    }
 }
 
 /**

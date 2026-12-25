@@ -45,6 +45,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 23. **Znaki czasów i Mapa czasów.** Znak dla każdej z 20 kategorii, mapa w Przewodniku i siatka osób 2×3 ([decyzja](DECISIONS.md) 263) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 24. **Siatka pomyłek, mur celu i koniec rundy.** Czasy w siatce „pytanie × wpis”, znaki czasów w murze i nowe podsumowanie ([decyzja](DECISIONS.md) 264) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 25. **Dodatkowe ćwiczenia.** Karta „Ćwiczenia” w „Quizach” i pierwsze z nich, „Sojusznik czy zdrajca?” ([decyzje](DECISIONS.md) 290 i 291), są w kodzie. Treść 40 kart przyjął właściciel.
+26. **Suwak czasu.** Blok `timeline` w przewodniku „Indefinido vs imperfecto” z trybami „Odkrywaj” i „Ćwicz” ([decyzja](DECISIONS.md) 293) jest w kodzie. 10 scen to szkic, który czeka na zgodę właściciela.
 
 ## Przygotowanie treści
 

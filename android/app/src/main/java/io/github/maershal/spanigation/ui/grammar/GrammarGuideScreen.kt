@@ -106,6 +106,7 @@ private fun Guide(
                     is GrammarBlock.ExampleList -> for (example in block.items) {
                         Example(example.es, example.pl, example.whyPl, listen) { Text(highlighted(example)) }
                     }
+                    is GrammarBlock.TimeSlider -> TimeSliderBlock(block, listen, actions::stopListening)
                     is GrammarBlock.InlineQuizRef -> QuizCard(block, content.quiz, state.startFailed, actions, navigation)
                     is GrammarBlock.CrossLink -> {
                         Text(block.text.annotated())
@@ -193,6 +194,7 @@ private fun Quiet(text: String) =
 
 private object NoActions : GrammarGuideActions {
     override fun listen(text: String) = Unit
+    override fun stopListening() = Unit
     override fun startQuiz() = Unit
     override fun retry() = Unit
 }
