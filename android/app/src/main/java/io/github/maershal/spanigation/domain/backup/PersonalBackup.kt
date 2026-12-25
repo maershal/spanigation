@@ -101,7 +101,10 @@ sealed interface StoredPreference {
     data class StringSetValue(val value: Set<String>) : StoredPreference
 }
 
-/** Everything in one file of preferences, by the name of the key. Fails when the file cannot be read. */
-fun interface SettingsSnapshot {
+/** Everything in one file of preferences, by the name of the key. Both calls fail when the file cannot be used. */
+interface SettingsSnapshot {
     suspend fun snapshot(): Map<String, StoredPreference>
+
+    /** Afterwards the file holds [values] and nothing else, each under a key of its type. */
+    suspend fun replaceAll(values: Map<String, StoredPreference>)
 }

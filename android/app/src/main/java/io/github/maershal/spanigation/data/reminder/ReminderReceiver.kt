@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import io.github.maershal.spanigation.SpanigationApplication
+import io.github.maershal.spanigation.domain.backup.StartupRestoreState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -16,6 +17,8 @@ class ReminderReceiver : BroadcastReceiver() {
         val pending = goAsync()
         container.storageScope.launch {
             try {
+                // The stored reminder may still be the one from before a restore. The next start plans it again.
+                if (container.awaitStartupRestore() == StartupRestoreState.FAILED) return@launch
                 if (isTime) container.reminder.onTime() else container.reminder.planAgain()
             } catch (e: CancellationException) {
                 throw e

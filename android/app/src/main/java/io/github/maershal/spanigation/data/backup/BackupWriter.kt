@@ -4,6 +4,7 @@ import io.github.maershal.spanigation.domain.backup.BackupCounts
 import io.github.maershal.spanigation.domain.backup.BackupHeader
 import io.github.maershal.spanigation.domain.backup.StoredPreference
 import java.io.OutputStream
+import java.io.StringWriter
 import java.io.Writer
 import java.security.DigestOutputStream
 import java.security.MessageDigest
@@ -39,9 +40,7 @@ internal class BackupWriter(private val output: OutputStream) {
     }
 
     /** [kind] is [BackupKind.SETTINGS] or [BackupKind.GUIDE_PROGRESS]. */
-    fun preferences(kind: String, values: Map<String, StoredPreference>) = record(kind) {
-        for ((name, preference) in values.toSortedMap()) obj(name) { preference(preference) }
-    }
+    fun preferences(kind: String, values: Map<String, StoredPreference>) = record(kind) { preferences(values) }
 
     /** Names a table before its rows, so that an empty one is counted too. */
     fun table(name: String) {
@@ -77,31 +76,39 @@ internal class BackupWriter(private val output: OutputStream) {
         write("\n")
     }
 
-    private fun JsonObjectWriter.preference(preference: StoredPreference) = when (preference) {
-        is StoredPreference.StringValue -> typed(PreferenceType.STRING) { field(VALUE, preference.value) }
-        is StoredPreference.BooleanValue -> typed(PreferenceType.BOOLEAN) { field(VALUE, preference.value) }
-        is StoredPreference.IntValue -> typed(PreferenceType.INT) { field(VALUE, preference.value) }
-        is StoredPreference.LongValue -> typed(PreferenceType.LONG) { field(VALUE, preference.value) }
-        is StoredPreference.FloatValue -> {
-            check(preference.value.isFinite()) { "JSON has no such number" }
-            typed(PreferenceType.FLOAT) { field(VALUE, preference.value) }
-        }
-        is StoredPreference.DoubleValue -> {
-            check(preference.value.isFinite()) { "JSON has no such number" }
-            typed(PreferenceType.DOUBLE) { field(VALUE, preference.value) }
-        }
-        is StoredPreference.StringSetValue -> typed(PreferenceType.STRING_SET) { field(VALUE, preference.value.sorted()) }
-    }
-
-    private fun JsonObjectWriter.typed(type: String, value: JsonObjectWriter.() -> Unit) {
-        field(TYPE, type)
-        value()
-    }
-
     companion object {
         const val TYPE = "type"
         const val VALUE = "value"
     }
+}
+
+/** The payload of [BackupWriter.preferences] alone. [BackupReader.preferences] reads it. */
+internal fun preferencesJson(values: Map<String, StoredPreference>): String =
+    StringWriter().also { JsonObjectWriter(it).write { preferences(values) } }.toString()
+
+private fun JsonObjectWriter.preferences(values: Map<String, StoredPreference>) {
+    for ((name, preference) in values.toSortedMap()) obj(name) { preference(preference) }
+}
+
+private fun JsonObjectWriter.preference(preference: StoredPreference) = when (preference) {
+    is StoredPreference.StringValue -> typed(PreferenceType.STRING) { field(BackupWriter.VALUE, preference.value) }
+    is StoredPreference.BooleanValue -> typed(PreferenceType.BOOLEAN) { field(BackupWriter.VALUE, preference.value) }
+    is StoredPreference.IntValue -> typed(PreferenceType.INT) { field(BackupWriter.VALUE, preference.value) }
+    is StoredPreference.LongValue -> typed(PreferenceType.LONG) { field(BackupWriter.VALUE, preference.value) }
+    is StoredPreference.FloatValue -> {
+        check(preference.value.isFinite()) { "JSON has no such number" }
+        typed(PreferenceType.FLOAT) { field(BackupWriter.VALUE, preference.value) }
+    }
+    is StoredPreference.DoubleValue -> {
+        check(preference.value.isFinite()) { "JSON has no such number" }
+        typed(PreferenceType.DOUBLE) { field(BackupWriter.VALUE, preference.value) }
+    }
+    is StoredPreference.StringSetValue -> typed(PreferenceType.STRING_SET) { field(BackupWriter.VALUE, preference.value.sorted()) }
+}
+
+private fun JsonObjectWriter.typed(type: String, value: JsonObjectWriter.() -> Unit) {
+    field(BackupWriter.TYPE, type)
+    value()
 }
 
 /** Values of the field `type` of a preference. */

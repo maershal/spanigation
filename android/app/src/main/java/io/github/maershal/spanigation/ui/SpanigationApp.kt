@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.ui
 
 import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -75,6 +76,9 @@ import io.github.maershal.spanigation.ui.quiz.QuizPlayViewModel
 import io.github.maershal.spanigation.ui.quiz.QuizStep
 import io.github.maershal.spanigation.ui.settings.BackupCard
 import io.github.maershal.spanigation.ui.settings.BackupViewModel
+import io.github.maershal.spanigation.ui.settings.RestorePart
+import io.github.maershal.spanigation.ui.settings.RestoreStep
+import io.github.maershal.spanigation.ui.settings.RestoreViewModel
 import io.github.maershal.spanigation.ui.settings.SettingsActions
 import io.github.maershal.spanigation.ui.settings.SettingsScreen
 import io.github.maershal.spanigation.ui.settings.SettingsViewModel
@@ -85,6 +89,7 @@ import io.github.maershal.spanigation.ui.tenses.TenseGuidesScreen
 import io.github.maershal.spanigation.ui.undo.UndoScreen
 import io.github.maershal.spanigation.ui.undo.UndoViewModel
 import kotlin.random.Random
+import kotlin.system.exitProcess
 import kotlinx.coroutines.CancellationException
 
 private val HOME_ROUTE = Section.TODAY.route
@@ -273,7 +278,24 @@ fun SpanigationApp(container: AppContainer) {
                     backup = {
                         val backup = viewModel { BackupViewModel(container.backup) }
                         val backupState by backup.state.collectAsStateWithLifecycle()
-                        BackupCard(backupState, backup)
+                        val restore = viewModel { RestoreViewModel(container.restore, createSavedStateHandle(), container.storageScope) }
+                        val restoreStep by restore.step.collectAsStateWithLifecycle()
+                        val activity = LocalActivity.current
+                        LaunchedEffect(restoreStep) {
+                            // Kept screens of other sections may show what is no longer there.
+                            if (restoreStep == RestoreStep.Done) Section.entries.forEach { navigation.clearBackStack(it.route) }
+                        }
+                        BackupCard(backupState, backup, isRestoring = restoreStep.isBusy) {
+                            RestorePart(
+                                restoreStep, restore,
+                                isSaving = backupState.step.isWorking,
+                                onSaveFirst = backup::prepare,
+                                onCloseApp = {
+                                    activity?.finishAndRemoveTask()
+                                    exitProcess(0)
+                                },
+                            )
+                        }
                     },
                 )
             }

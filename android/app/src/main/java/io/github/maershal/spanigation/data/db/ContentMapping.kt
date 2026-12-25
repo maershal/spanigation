@@ -117,3 +117,6 @@ private const val OP_KEEP = "keep"
 private const val OP_REMOVE = "remove"
 private const val OP_ADD = "add"
 private const val OP_REPLACE = "replace"
+
+/** Everything that `build_blocks.op` may hold. */
+internal val BLOCK_OPERATIONS = setOf(OP_KEEP, OP_REMOVE, OP_ADD, OP_REPLACE)

@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import io.github.maershal.spanigation.data.backup.replaceAllPreferences
 import io.github.maershal.spanigation.data.backup.snapshotPreferences
 import io.github.maershal.spanigation.domain.backup.SettingsSnapshot
 import io.github.maershal.spanigation.domain.backup.StoredPreference
@@ -30,6 +31,8 @@ class DataStoreGuideProgressRepository(
     }
 
     override suspend fun snapshot(): Map<String, StoredPreference> = snapshotPreferences(store)
+
+    override suspend fun replaceAll(values: Map<String, StoredPreference>) = replaceAllPreferences(store, values)
 
     private companion object {
         val READ_IDS = stringSetPreferencesKey("read_ids")
