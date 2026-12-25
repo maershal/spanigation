@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,11 +31,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.Mastery
 import io.github.maershal.spanigation.domain.library.VerbEntry
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
+import io.github.maershal.spanigation.ui.PersonCells
+import io.github.maershal.spanigation.ui.TenseTile
 import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
@@ -87,7 +91,7 @@ internal fun FocusStartRow(lemma: String, focus: VerbFocus) {
     }
 }
 
-/** One row for a tense and one square for each of its forms, in the order of persons. */
+/** One row for a tense and one square for each of its forms, at the place of its person. */
 @Composable
 internal fun MasteryCard(entry: VerbEntry, tenses: List<VerbCategory>, mastery: Map<String, Mastery>) {
     InfoCard {
@@ -97,8 +101,8 @@ internal fun MasteryCard(entry: VerbEntry, tenses: List<VerbCategory>, mastery: 
             modifier = Modifier.semantics { heading() },
         )
         for (tense in tenses) {
-            val levels = entry.forms.filter { it.slot.category == tense }.sortedBy { it.slot.person }
-                .map { mastery[it.id] ?: Mastery.NEW }
+            val levels = entry.forms.filter { it.slot.category == tense }
+                .associate { it.slot.person to (mastery[it.id] ?: Mastery.NEW) }
             if (levels.isNotEmpty()) TenseRow(tense, levels)
         }
         FlowRow(
@@ -124,8 +128,8 @@ private val Mastery.label: Int
     }
 
 @Composable
-private fun TenseRow(tense: VerbCategory, levels: List<Mastery>) {
-    fun count(level: Mastery) = levels.count { it == level }
+private fun TenseRow(tense: VerbCategory, levels: Map<Person, Mastery>) {
+    fun count(level: Mastery) = levels.values.count { it == level }
     val counts = stringResource(R.string.mastery_counts, count(Mastery.SURE), count(Mastery.LEARNING), count(Mastery.NEW))
     val name = spanish(tense.nameEs)
     val sentence = Modifier.fillMaxWidth().clearAndSetSemantics {
@@ -133,20 +137,32 @@ private fun TenseRow(tense: VerbCategory, levels: List<Mastery>) {
         contentDescription = counts
     }
     val squares = @Composable {
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { for (level in levels) Square(level) }
+        val single = levels[Person.NONE]
+        if (single != null) {
+            Square(single)
+        } else {
+            PersonCells(gap = 4.dp) { person ->
+                val level = levels[person]
+                if (level != null) Square(level) else Spacer(Modifier.size(SQUARE))
+            }
+        }
     }
     if (LocalDensity.current.fontScale > STACKING_SCALE) {
         Column(sentence, Arrangement.spacedBy(4.dp)) {
+            TenseTile(tense, 32.dp)
             Text(name, style = MaterialTheme.typography.bodyMedium)
             squares()
         }
     } else {
         Row(sentence, Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            TenseTile(tense, 32.dp)
             Text(name, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             squares()
         }
     }
 }
+
+private val SQUARE = 16.dp
 
 /** Empty, half full or full, so the colour is never the only difference. */
 @Composable
@@ -157,8 +173,8 @@ private fun Square(level: Mastery) {
         Mastery.LEARNING -> palette.help
         Mastery.SURE -> palette.success
     }
-    Canvas(Modifier.size(20.dp)) {
-        val corner = CornerRadius(5.dp.toPx())
+    Canvas(Modifier.size(SQUARE)) {
+        val corner = CornerRadius(4.dp.toPx())
         val line = 1.5.dp.toPx()
         val filledFrom = when (level) {
             Mastery.NEW -> size.height

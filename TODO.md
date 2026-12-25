@@ -333,7 +333,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie: czy rozpoznawanie działa w trybie samolotowym.
 - [ ] Na telefonie: czy usługa rozpoznaje pojedyncze formy, zwłaszcza pary *hablo* i *habló*. Skuteczności nie zmierzono.
 - [ ] Na telefonie: odmowa i cofnięcie zgody na mikrofon, TalkBack w czasie mówienia.
-- [ ] Specyfikacja nadal opisuje przełącznik jako „W myślach / Wpisuję”, choć sposobów jest pięć.
+- [x] Specyfikacja opisuje przełącznik jako jeden przycisk z listą sposobów (decyzja 262).
 
 ## Po przypomnieniach (N01)
 - [x] Testy na emulatorze: `ReminderFlowTest`, `SettingsRepositoryTest`, `MainActivityTest` (2026-12-24).
@@ -346,6 +346,17 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] „Wpisuję” z klawiaturą: w opisie pola podać też czas, bo polecenie jest wtedy przewinięte poza ekran.
 - [ ] „Zmień zestaw”: dolny panel nadal zajmuje około 1/4 ekranu.
 - [ ] Te same ekrany w ciemnym motywie; na emulatorze obejrzano tylko jasny.
+
+## Po wygodzie karty i akcencie na samogłosce
+- [x] Testy na emulatorze: `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`, `GrammarNavigationTest` (2026-12-25).
+- [ ] Na telefonie właściciela (Pixel 8 Pro) z Gboardem, w obu motywach: „Nie wiem” i „Sprawdź” nad klawiaturą, stawianie akcentu, „Wybieram” bez przesuwania opcji.
+- [ ] Na telefonie z TalkBackiem: nazwy samogłosek i przycisk sposobu odpowiadania.
+
+## Po znakach czasów i Mapie czasów
+- [x] Testy na emulatorze (2026-12-25): `TenseGuideFlowTest`, `QuizFlowTest`, `PracticeFlowTest`, `VerbFlowTest`, `ProgressFlowTest`, `MasteryCardTest`, `MainActivityTest`.
+- [ ] Na telefonie właściciela (Pixel 8 Pro), w obu motywach: czy znaki 32–40 dp są czytelne i czy dają się odróżnić.
+- [ ] Decyzja właściciela: nagłówek „Gdyby…” nad *condicional* i notka o *hablara* na mapie.
+- [ ] TalkBack: kolejność czytania dwóch stron mapy.
 
 ## Po „Sojusznik czy zdrajca?”
 - [ ] Zgoda właściciela na treść 40 kart w `content/exercises/ally-or-traitor.json`. Potem dopisać skrót pliku do `APPROVED_EXERCISES`.

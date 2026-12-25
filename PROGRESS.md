@@ -10,6 +10,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
 - „Wybieram” daje najwyżej cztery opcje, a „Ze słuchu” czyta bezokolicznik zamiast go pokazywać. Gdy opcji lub głosu es-ES brakuje, karta jest zadana w myślach i mówi o tym. Z klawiaturą sprzętową działają skróty.
 - „Mówię” rozpoznaje odpowiedź na głos, tylko na telefonie i bez zapisywania nagrania. Zalicza poprawną formę, a po każdym innym wyniku można mówić ponownie albo odkryć odpowiedź i ocenić się samemu. Gdy telefon nie rozpoznaje hiszpańskiego bez internetu, tego sposobu nie ma, a opcje ćwiczeń mówią dlaczego.
+- Sposób odpowiadania wybiera się jednym przyciskiem w nagłówku. W „Wpisuję” stuknięcie samogłoski we wpisanym słowie stawia lub zdejmuje akcent, a *ñ* i *ü* mają osobne przyciski. Po wyborze opcji, trafieniu głosem i odpowiedzi w quizie przyciski nie zmieniają miejsca.
 - „Cofnij ocenę” cofa ostatnią ocenę: samoocenę z następnej karty lub podsumowania, wpisaną odpowiedź przed „Dalej”. Termin wraca do poprzedniego, a cofnięta ocena zostaje w historii.
 - „Podpowiedź” najpierw podaje typ zmiany i grupę czasownika, a za drugim razem początek odpowiedzi. Tylko drugi krok jest pomocą.
 - Ikona nad kartą otwiera opcje: ukryte znaczenie, zasada dla samego akcentu, tempo i samoczynne czytanie odpowiedzi, długość rundy. Bez głosu es-ES jest tam tylko rada, jak go zainstalować.
@@ -41,6 +42,8 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Ćwicz tylko *hacer*” na ekranie czasownika rozpoczyna rundę z jednego czasownika, a „Mapa opanowania” pokazuje dla każdego czasu i osoby, czy forma jest nowa, w nauce czy pewna.
 
 - „Przewodnik po czasach” w Bibliotece opisuje 20 czasów: regułę, końcówki, nieregularności, częste określenia i zdanie z *hablar*. Przykład prowadzi do odmiany czasownika, gdy hasło jest w bibliotece. Czas bez danych mówi, że notki i form jeszcze nie zaimportowano.
+
+- Ikona w nagłówku „Przewodnika po czasach” zamienia listę na „Mapę czasów”: 18 czasów osobowych wokół linii „teraz”, a niżej *gerundio* i *participio*. Czasy wybrane w „Zmień zestaw” mają znacznik. Znak czasu jest też na karcie, w „Postępach” i w „Mapie opanowania”, a osoby stoją tam w siatce 2×3.
 
 - „Gramatyka” w Bibliotece ma pięć przewodników z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
 
@@ -144,6 +147,42 @@ Właściciel przyjął M1 2026-12-22 na podstawie prób na emulatorze, przed pr�
 
 Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość (G02).
 
+## Znaki czasów, Mapa czasów i siatka osób (2026-12-24)
+
+[Decyzja](DECISIONS.md) 263. Baza, uprawnienia, biblioteki i `content/` bez zmian. W `docs/01-Wymagania.md` jedno zdanie w brzmieniu właściciela.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne (366), lint i kompilacja, także testów na emulator | Bez błędów, w tym nowy `TenseSignsTest`: 20 czasów na mapie i formy zgodne z tabelami oraz wbudowanymi paczkami. Lint ma jedno nowe ostrzeżenie: `modifier` stoi w `TenseTile` na końcu, jak w opisie etapu |
+| Testy ekranów na symulowanym Androidzie (Robolectric), poza repozytorium, 183 testy | Nowe przechodzą: mapa i lista, 320 dp z tekstem 200% w obu motywach, zaznaczenie zestawu, brak znaku przy ukrytym czasie, `MasteryCardTest`. Siedem starszych nie przechodzi tam także bez tej zmiany. `permissionGivenAfterAnsweringUnlocksTheSwitch` raz przekroczył czas i dwa razy przeszedł po powtórzeniu |
+| Emulator na `01e91e3`: `TenseGuideFlowTest`, `QuizFlowTest`, `PracticeFlowTest`, `VerbFlowTest`, `ProgressFlowTest`, `MasteryCardTest`, `MainActivityTest`, `GrammarNavigationTest` | 184 ze 185. Nie przeszedł `everythingIsReachableOnSmallScreenWithLargeText`: błąd testu z etapu o wygodzie karty, poprawiony tam w `e52f3f7` |
+| Zrzuty: mapa w obu motywach i przy 320 dp z tekstem 200%, karta, quiz, „Postępy”, „Mapa opanowania” | Obejrzane, nic nie jest ucięte |
+
+- Na ekranie węższym niż 360 dp i przy tekście powyżej 130% karta nie ma znaku ani siatki, bo zasłoniłyby zaimek. Mapa ma wtedy jedną kolumnę.
+- `spanish-checker` potwierdził 20 form z mapy i ich miejsca. Zgłosił nagłówek „Gdyby…” nad *condicional* (po *si* stoi *subjuntivo*) i niepełną notkę o *hablara*. Oba teksty podał właściciel, więc czekają na jego decyzję.
+
+Niewykonane: TalkBack.
+
+Wymagające właściciela: czytelność znaków 32–40 dp na Pixelu 8 Pro w obu motywach.
+
+## Wygoda karty i akcent na samogłosce (2026-12-24)
+
+[Decyzja](DECISIONS.md) 262. Baza zostaje w wersji 7, bez nowych uprawnień i bibliotek. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny. W `docs/01-Wymagania.md` tylko zmiany w brzmieniu właściciela.
+
+| Próba | Wynik |
+|---|---|
+| Testy lokalne, lint i kompilacja, także testów na emulator | Bez błędów, w tym nowy `AccentToggleTest` i kontrast samogłosek w `PaletteContrastTest` |
+| `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`, `GrammarNavigationTest` na symulowanym Androidzie (Robolectric), poza repozytorium | Nowe testy przechodzą. Sześć starszych nie przechodzi tam także bez tej zmiany: trzy czekają na prawdziwą klawiaturę, jeden na obrót telefonu, dwa to `accentCanBeCorrectedOnce` i `bookSwitchesTheFormOffAndMarksTheVerb` |
+| Emulator, commit 99d9f34: `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`, `GrammarNavigationTest` | 134 ze 135. Zawiódł `everythingIsReachableOnSmallScreenWithLargeText`, bo test nie przewijał strony do paska akcentu; po poprawce testu (e52f3f7) 2 z 2 |
+| Emulator, po połączeniu z PR 76 i 77 (na gałęzi PR 80, commit 01e91e3) | Te same klasy: 144 ze 145, zawiódł tylko ten sam test, jeszcze bez poprawki |
+| Zrzuty: 320, 360, 411 i 448 dp, tekst 100–200%, oba motywy | Obejrzane, nic nie jest ucięte |
+
+Niewykonane: TalkBack, prawdziwy telefon.
+
+Wymagające właściciela: Pixel 8 Pro z prawdziwym Gboardem w obu motywach, TalkBack na pasku akcentu.
+
+Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przykład po wyborze opcji stoją pod przyciskami, trzeba do nich przewinąć.
+
 ## Sojusznik czy zdrajca?
 
 2026-12-25 ([decyzje](DECISIONS.md) 290 i 291). Baza zostaje w wersji 7, uprawnienia i schemat paczki bez zmian. `APPROVED_EXERCISES` jest puste.
@@ -154,7 +193,9 @@ Wykonane w chmurze:
 - `spanish-checker` przeczytał 40 kart dwa razy. Jedno objaśnienie poprawiono, trzy uściślono, druga kontrola bez błędów.
 - Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
 
-Niewykonane: testy na emulatorze, telefon, TalkBack, odsłuch prawdziwym głosem.
+Emulator na `fe5269c`: `AllyFlowTest`, `AllyNavigationTest`, `QuizFlowTest` i `PracticeFlowTest`, 125 ze 125 testów. Po późniejszym połączeniu z PR 78 i 80 testów na emulatorze jeszcze nie powtórzono.
+
+Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
 
 ## Odpowiadanie głosem
 

@@ -41,7 +41,9 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 19. **Macierz pomyłek** (C03). Zapis formy podanej zamiast właściwej, ekran pomyłek w „Postępach” i Runda snajperska ([decyzje](DECISIONS.md) 228–236) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 20. **Odpowiadanie głosem.** Sposób „Mówię” z rozpoznawaniem mowy tylko na telefonie ([decyzje](DECISIONS.md) 247–255 i 260) jest w kodzie, po testach na emulatorze i próbie właściciela na jego telefonie (2026-12-24).
 21. **Przypomnienia o nauce** (N01). Jedno powiadomienie dziennie o wybranej porze ([decyzje](DECISIONS.md) 238–243) jest w kodzie, po testach na emulatorze, i czeka na odbiór właściciela.
-22. **Dodatkowe ćwiczenia.** Karta „Ćwiczenia” w „Quizach” i pierwsze z nich, „Sojusznik czy zdrajca?” ([decyzje](DECISIONS.md) 290 i 291), są w kodzie. 40 kart to szkic, który czeka na zgodę właściciela.
+22. **Wygoda karty i akcent na samogłosce.** Sposób odpowiadania w nagłówku, stałe miejsce przycisków i akcent stawiany w wpisanym słowie ([decyzja](DECISIONS.md) 262) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
+23. **Znaki czasów i Mapa czasów.** Znak dla każdej z 20 kategorii, mapa w Przewodniku i siatka osób 2×3 ([decyzja](DECISIONS.md) 263) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
+24. **Dodatkowe ćwiczenia.** Karta „Ćwiczenia” w „Quizach” i pierwsze z nich, „Sojusznik czy zdrajca?” ([decyzje](DECISIONS.md) 290 i 291), są w kodzie. 40 kart to szkic, który czeka na zgodę właściciela.
 
 ## Przygotowanie treści
 
