@@ -508,6 +508,7 @@ private fun ColumnScope.Question(
                     actions = actions,
                     view = fieldView,
                     modifier = field,
+                    tenseLabel = badgeLabel(tense),
                 )
             }
             is CardStage.Revealed -> {
@@ -1308,6 +1309,8 @@ internal fun AnswerField(
     /** Asked by [AboveKeyboard] to show the field together with the notice about it. */
     view: BringIntoViewRequester,
     modifier: Modifier = Modifier,
+    /** Repeats the badge of the card, which the keyboard may push off the screen. Null where the tense must not be told. */
+    tenseLabel: String? = null,
 ) {
     val message = when (problem) {
         null -> null
@@ -1320,6 +1323,13 @@ internal fun AnswerField(
     // Covers the keyboard and pasting; [AccentBar] follows the same limit in the view model.
     val limit = remember(actions) { InputTransformation { if (!keepWithinLimit()) actions.refuseTooLong() } }
     Column(Modifier.bringIntoViewRequester(view), Arrangement.spacedBy(8.dp)) {
+        if (tenseLabel != null) {
+            Text(
+                text = spanishInPolish(R.string.practice_field_tense, tenseLabel),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         WithoutSuggestions {
             OutlinedTextField(
                 state = field,

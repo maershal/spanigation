@@ -13,8 +13,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import io.github.maershal.spanigation.domain.backup.StartupRestoreState
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import io.github.maershal.spanigation.ui.SpanigationApp
+import io.github.maershal.spanigation.ui.restore.UnfinishedRestoreScreen
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -32,6 +34,8 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             // Reading takes a moment; until then the loading screen stays, so the wrong theme never flashes.
             // It happens before Compose starts: a composition that waits for a frame would never get one.
+            // A restore that was interrupted may still have to replace the settings, the theme too.
+            container.awaitStartupRestore()
             val stored = container.settings.settings.first()
             setContent {
                 val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = stored)
@@ -42,7 +46,12 @@ class MainActivity : ComponentActivity() {
                 }
                 LaunchedEffect(darkTheme) { matchSystemBars(darkTheme) }
                 SpanigationTheme(darkTheme) {
-                    SpanigationApp(container)
+                    val restore by container.restoreState.collectAsStateWithLifecycle()
+                    if (restore == StartupRestoreState.READY) {
+                        SpanigationApp(container)
+                    } else {
+                        UnfinishedRestoreScreen(onRetry = container::retryRestore)
+                    }
                 }
             }
             isContentSet = true

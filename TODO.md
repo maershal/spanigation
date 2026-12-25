@@ -182,7 +182,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] „Podobnie” dla form różniących się tylko końcówką: *leyó*, *oíste*, *ten*, *sal*.
 - [ ] Obejrzeć ekran poziomo i z TalkBackiem.
 - [x] Czasowniki 401–430 zatwierdzone przez właściciela na telefonie i wbudowane w aplikację.
-- [ ] Oceny i terminy nadal giną po odinstalowaniu. Ochroni je dopiero kopia prywatna (etap 12).
+- [x] Oceny i terminy giną po odinstalowaniu. Chroni je kopia prywatna, zapisana wcześniej poza aplikacją (etap 12).
 
 ## Po usunięciu wąskich gardeł
 - [x] P05: filtr „bez zwrotnych” ma użyć `FormFilter.NON_PRONOMINAL_OR_UNKNOWN`, nie samego `false` (decyzja 158).
@@ -344,8 +344,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] TalkBack: przełącznik, pora i okno z dwoma polami.
 
 ## Po przeglądzie małych ekranów (PR 73), 320 dp z tekstem 200%
-- [ ] Szeroka tabela końcówek: przypiąć kolumnę osób, żeby po przesunięciu było widać, czyja jest końcówka.
-- [ ] „Wpisuję” z klawiaturą: w opisie pola podać też czas, bo polecenie jest wtedy przewinięte poza ekran.
+- [x] Szeroka tabela końcówek: przypiąć kolumnę osób, żeby po przesunięciu było widać, czyja jest końcówka.
+- [x] „Wpisuję” z klawiaturą: w opisie pola podać też czas, bo polecenie jest wtedy przewinięte poza ekran.
 - [ ] „Zmień zestaw”: dolny panel nadal zajmuje około 1/4 ekranu.
 - [ ] Te same ekrany w ciemnym motywie; na emulatorze obejrzano tylko jasny.
 
@@ -374,20 +374,20 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po „Domino”
 - [x] Zgoda właściciela na treść 25 wzorów w `content/exercises/domino.json` (2026-12-25).
 - [x] Testy na emulatorze: `DominoFlowTest`, `DominoNavigationTest`, `AllyNavigationTest`, `PracticeFlowTest`, `QuizFlowTest` (2026-12-25).
-- [ ] Przy 320 dp po „Wstaw” ekran zostaje przy polu, więc zmieniony kafelek widać dopiero po przewinięciu w górę.
+- [x] Przy 320 dp po „Wstaw” ekran zostaje przy polu, więc zmieniony kafelek widać dopiero po przewinięciu w górę.
 - [ ] Na telefonie z TalkBackiem: odczyt zmienionego kafelka („Os zamiast Me”) i kafelka w przerywanej ramce („wymaga poprawy”).
 - [ ] Na telefonie: wpisywanie formy bez podpowiedzi klawiatury i odsłuch całego zdania.
 
 ## Po Suwaku czasu
 - [x] Zgoda właściciela na 10 scen w `content/grammar/indefinido-vs-imperfecto.json` (2026-12-25).
 - [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` (2026-12-25).
-- [ ] Przy 320 dp z tekstem 200% skrajne godziny dotykają ramki osi, a po przesunięciu paska wyróżnione słowo bywa przy dolnej krawędzi ekranu.
+- [x] Przy 320 dp z tekstem 200% skrajne godziny dotykają ramki osi, a po przesunięciu paska wyróżnione słowo bywa przy dolnej krawędzi ekranu.
 - [ ] Na telefonie z TalkBackiem: czytanie trzech przycisków Suwaka czasu i działanie gestu przeciągania w bok obok przewijania ekranu.
 
 ## Po Poradniku
 - [x] Testy na emulatorze na `70fab60`: 111 ze 111.
 - [x] Poradnik zachowuje przewinięcie po zmianie motywu i obrocie telefonu, sprawdzone na emulatorze na `abd42d0`.
-- [ ] Rozważyć niższy pasek sekcji na 320 dp z tekstem 200%, bo trzy rzędy zajmują ok. 1/3 ekranu.
+- [x] Rozważyć niższy pasek sekcji na 320 dp z tekstem 200%, bo trzy rzędy zajmują ok. 1/3 ekranu.
 - [x] Rozważyć włączenie pliku DataStore `guide_progress` do kopii prywatnej (`04`/`05`).
 - [ ] Na telefonie z TalkBackiem: czytanie kafelków, liczników „X z Y” i pięciu zakładek na dolnym pasku.
 - [x] Oba motywy na 320 dp z tekstem 200% i na 411 dp obejrzane na emulatorze: „Poradnik” i „Biblioteka” nie łamią się w słowie.
@@ -411,6 +411,20 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: odczyt przygotowania, zapisu i wyniku.
 - [ ] Rozważyć inną nazwę niż „Szkice” w wyniku kopii: liczy tylko szkice paczek, więc przy rundzie z wpisanym tekstem pokazuje 0, choć ten tekst jest w kopii.
 
+## Po odtwarzaniu kopii prywatnej
+- [x] Testy na emulatorze: `RestoreTest`, `MigrationTest`, `BackupTest`, `BackupFlowTest`, `MainActivityTest`, `ReminderFlowTest`, `SettingsRepositoryTest`.
+- [x] Ręcznie na emulatorze: próba G03 z odinstalowaniem między zapisem a odtworzeniem i rezygnacja z podglądu.
+- [ ] Ręcznie: ubicie procesu w trakcie zastępowania. Dziś sprawdza to tylko `RestoreTest`.
+- [x] Komunikat o odrzuconym pliku pojawia się na 411 dp pod dolną krawędzią ekranu. Teraz przewija się na widok jak podgląd.
+- [x] Po odtworzeniu na karcie zostawały liczby kopii zapisanej wcześniej. Teraz znikają.
+- [ ] Zmierzyć na telefonie czas sprawdzania i zastępowania. `restoredBackupBringsTheRoundBack` ma limit 30 s i może nie przejść na obciążonym emulatorze.
+- [ ] Odtworzenie na telefonie właściciela: tylko za jego osobną zgodą i po zapisaniu obecnej kopii.
+- [ ] Na telefonie z TalkBackiem: odczyt sprawdzania, porównania „obecnie → po odtworzeniu” i wyniku.
+- [ ] Bazę, która nie jest plikiem SQLite (np. nadpisaną przypadkowymi bajtami), biblioteka androidx.sqlite usuwa i zakłada od nowa, zanim aplikacja to zauważy. Ścieżka ratunkowa chroni tylko plik, którego nie da się otworzyć z innego powodu, np. z nowszej wersji. Zmiana wymaga decyzji właściciela.
+- [ ] Pliki odłożone do `noBackupFilesDir/damaged/` zostają w telefonie. Decyzja właściciela, czy i kiedy je usuwać.
+- [ ] Kopia z wersji próbnej, w której talia startowa ma jeszcze stare oznaczenie przykładu, zostanie odrzucona przez wersję codzienną. Tak każe G01. Nie sprawdzono, czy dotyczy to telefonu właściciela.
+- [ ] Przy dodawaniu „Zdania, które się starzeje” (prompt `15`): nowa tabela może mieć tylko kolumny `INTEGER` i `TEXT`, jej wyliczenia trzeba dopisać do `ENUM_COLUMNS` i dodać test zapisu i odtworzenia kopii.
+
 ## Po nawigacji w Poradniku
 - [x] Testy na emulatorze: `GuideHubFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `ScreenColumnTest` i `MainActivityTest` (72 z 72 na `42d3a57`, 2026-12-25).
 - [ ] Po obrocie do poziomu widać trochę dalszy fragment sekcji, bez jej tytułu.
@@ -424,8 +438,15 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Decyzja właściciela: przewodnik o zdaniach z *si* jest powiązany z podpowiedzią `jesli` (2026-12-25).
 - [ ] Na telefonie z TalkBackiem: przycisk przewodnika pod oceną karty i powrót z ćwiczenia do przewodnika.
 
+## Po szlifach UX i mapie aktywności
+- [x] Testy na emulatorze: `SectionBarTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `DominoFlowTest`, `PracticeFlowTest`, `QuizFlowTest`, `ProgressFlowTest`, `HardestFormTest`, `MainActivityTest`.
+- [ ] Na telefonie właściciela (Pixel 8 Pro): 320 dp z tekstem 200% w obu motywach, czyli tabela końcówek, dolny pasek i Suwak czasu.
+- [ ] Na telefonie z TalkBackiem: „Sprawdź dzień”, „Poprzedni dzień” i „Następny dzień” pod mapą aktywności.
+- [ ] Na telefonie z otwartym Gboardem: nazwa czasu nad polem w „Wpisuję” i w quizie.
+- [ ] Rozważyć: na 320 dp z tekstem 200% linia „Czas: …” zajmuje do trzech wierszy i spycha „Sprawdź” pod klawiaturę. Zatwierdzić można też z klawiatury.
+
 ## Po wyjaśnianiu błędów
 - [ ] Testy na emulatorze: `PracticeFlowTest`, `QuizFlowTest`, `ReviewRepositoryTest` i `LibraryRepositoryTest`.
 - [ ] Właściciel, na Pixelu 8 Pro: „Powiedziałem dobrze” po prawdziwym nierozpoznaniu mowy i „Cofnij ocenę” po nim.
 - [ ] Na telefonie z TalkBackiem: „Poprawna forma” i „Twój wpis” mają być czytane jako całe słowa.
-- [ ] Rozważyć nieosobową kolumnę `mistakeCode` w `attempts`, bez surowego tekstu. Wymaga `AutoMigration` i wpisu w `ENUM_COLUMNS` po PR #97.
+- [ ] Rozważyć nieosobową kolumnę `mistakeCode` w `attempts`, bez surowego tekstu. Wymaga `AutoMigration` i wpisu w `ENUM_COLUMNS`.
