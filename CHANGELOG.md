@@ -134,3 +134,6 @@
 - 2338 przykładów zdań: po jednym do *presente*, *indefinido*, *imperfecto*, *perfecto*, *futuro* i rozkazów 400 czasowników. Widać je na karcie po odpowiedzi i w „Przykładach” przy czasowniku. Nowa instalacja ma je od razu, a istniejąca może je zatwierdzić w imporcie.
 - „Ćwicz”: sposób odpowiadania wybiera się jednym przyciskiem w nagłówku. W „Wybieram” opcje nie przesuwają się po wyborze, a po trafieniu w „Mówię” i po odpowiedzi w quizie przyciski stoją u dołu.
 - „Wpisuję”: „Nie wiem” stoi obok „Sprawdź” nad klawiaturą, a akcent stawia się i zdejmuje stuknięciem samogłoski we wpisanym słowie. *ñ* i *ü* mają osobne przyciski.
+- Każdy z 20 czasów ma własny znak: na karcie, w Przewodniku po czasach, w „Postępach” i w „Mapie opanowania”. W quizie pojawia się tylko wtedy, gdy czas nie jest ukryty.
+- „Mapa czasów” w Przewodniku po czasach: wszystkie czasy wokół linii „teraz”, z formą *hablar* i zaznaczeniem czasów z zestawu. Listę i mapę przełącza ikona w nagłówku.
+- Siatka osób 2×3 w rogu karty i w „Mapie opanowania”: z lewej liczba pojedyncza, z prawej mnoga, każda osoba zawsze w tym samym miejscu.

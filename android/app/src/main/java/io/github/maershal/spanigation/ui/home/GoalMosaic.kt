@@ -36,6 +36,7 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.progress.DailyGoal
+import io.github.maershal.spanigation.ui.setFourPointStar
 import io.github.maershal.spanigation.ui.theme.LocalPalette
 import io.github.maershal.spanigation.ui.theme.Palette
 
@@ -115,15 +116,7 @@ private fun DrawScope.glazedTile(side: Float, palette: Palette, star: Path) {
         drawRect(Color.White, size = Size(side, side))
         for (x in listOf(0f, side)) for (y in listOf(0f, side)) drawCircle(palette.hero, side * 0.375f, Offset(x, y))
         val middle = side / 2
-        val far = side * 0.325f
-        val near = side * 0.0875f
-        star.rewind()
-        star.moveTo(middle, middle - far)
-        star.quadraticTo(middle + near, middle - near, middle + far, middle)
-        star.quadraticTo(middle + near, middle + near, middle, middle + far)
-        star.quadraticTo(middle - near, middle + near, middle - far, middle)
-        star.quadraticTo(middle - near, middle - near, middle, middle - far)
-        star.close()
+        star.setFourPointStar(Offset(middle, middle), far = side * 0.325f)
         drawPath(star, palette.accent)
         drawCircle(palette.hero, side * 0.075f, Offset(middle, middle))
     }

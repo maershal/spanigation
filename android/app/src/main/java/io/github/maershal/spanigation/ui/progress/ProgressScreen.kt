@@ -43,6 +43,7 @@ import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.WithTenseTile
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.practice.Choices
 import io.github.maershal.spanigation.ui.practice.ResultRow
@@ -167,7 +168,7 @@ private fun ScoreRow(label: AnnotatedString, score: Score) = BarRow(label, share
 @Composable
 private fun TensesCard(tenses: Map<VerbCategory, Score>) {
     InfoCard(title = stringResource(R.string.progress_tenses)) {
-        for ((tense, score) in tenses) ScoreRow(spanish(tense.nameEs), score)
+        for ((tense, score) in tenses) WithTenseTile(tense, 32.dp) { ScoreRow(spanish(tense.nameEs), score) }
     }
 }
 

@@ -109,6 +109,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.BuildBlock
 import io.github.maershal.spanigation.domain.content.MAX_ANSWER_LENGTH
+import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
@@ -122,10 +123,12 @@ import io.github.maershal.spanigation.domain.speech.SpeechInput
 import io.github.maershal.spanigation.domain.speech.SpeechSupport
 import io.github.maershal.spanigation.ui.FoldArrow
 import io.github.maershal.spanigation.ui.MainButton
+import io.github.maershal.spanigation.ui.PersonGrid
 import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
+import io.github.maershal.spanigation.ui.TenseTile
 import io.github.maershal.spanigation.ui.badgeLabel
 import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.grammar.GuideLinks
@@ -207,6 +210,7 @@ fun PracticeScreen(
             val room = roomForDetails(maxHeight, hasMethodInHeader)
             val detailsHeight = detailsHeight(room)
             val result = card?.let { resultPlace(it, state, room, width = minOf(maxWidth, 560.dp) - 32.dp) }
+            val hasCorners = hasRoomForCorners(maxWidth)
             // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
             ScreenColumn(
                 modifier = Modifier.shortcuts(shortcuts, state, actions),
@@ -225,8 +229,8 @@ fun PracticeScreen(
                 when (step) {
                     PracticeStep.Loading, PracticeStep.Closed -> if (state.failed) FailureNotice(actions::retry)
                     is PracticeStep.Card -> Question(
-                        step, state, actions, returning, shortcuts, detailsHeight, result, !hasMethodInHeader, withMicrophone,
-                        onOptions = { showsOptions = true },
+                        step, state, actions, returning, shortcuts, detailsHeight, result, !hasMethodInHeader, hasCorners,
+                        withMicrophone, onOptions = { showsOptions = true },
                     )
                     is PracticeStep.Book -> BookContent(step, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
                     is PracticeStep.Finished -> {
@@ -402,6 +406,7 @@ private fun ColumnScope.Question(
     detailsHeight: Dp,
     result: ResultPlace?,
     hasMethodMenu: Boolean,
+    hasCorners: Boolean,
     withMicrophone: (onRefused: () -> Unit, onAllowed: () -> Unit) -> Unit,
     onOptions: () -> Unit,
 ) {
@@ -443,11 +448,14 @@ private fun ColumnScope.Question(
         )
     }
     val reveal = { actions.reveal(card.key) }
+    val (_, tense, person) = card.title.slot
     CardWithBadge(
-        badge = spanish(badgeLabel(card.title.slot.category)),
+        badge = spanish(badgeLabel(tense)),
         onClick = reveal.takeIf { stage.isCovered },
         modifier = if (stage.isRoomy) Modifier.weight(1f) else Modifier,
         arrangement = if (stage.isRoomy) Arrangement.SpaceEvenly else Arrangement.spacedBy(8.dp),
+        leading = tenseCorner(tense.takeIf { hasCorners }),
+        trailing = if (hasCorners && person != Person.NONE) { { PersonGrid(person, tense) } } else null,
     ) {
         if (card.pronoun != null) {
             Text(spanish(card.pronoun), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
@@ -924,6 +932,8 @@ private fun Option(text: String, style: TextStyle, result: OptionsResult?, onCho
 /**
  * A card with a [badge], usually the name of the tense, lying across its top edge, however many lines the name takes.
  * With [onClick] the whole card, badge included, is one button. [arrangement] shares out the height it is given.
+ * [leading] and [trailing] lie in the upper corners and take no height, so the first line of [content] has to leave them
+ * room, see [hasRoomForCorners].
  */
 @Composable
 internal fun CardWithBadge(
@@ -931,6 +941,8 @@ internal fun CardWithBadge(
     onClick: (() -> Unit)?,
     modifier: Modifier,
     arrangement: Arrangement.Vertical,
+    leading: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -968,12 +980,20 @@ internal fun CardWithBadge(
                     content = content,
                 )
             }
+            if (leading != null || trailing != null) {
+                Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth(), Arrangement.SpaceBetween) {
+                    Box { leading?.invoke() }
+                    Box { trailing?.invoke() }
+                }
+            }
         },
-    ) { (background, label, body), constraints ->
+    ) { parts, constraints ->
+        val (background, label, body) = parts
         val width = constraints.maxWidth
         val badgePart = label.measure(Constraints(maxWidth = width))
         val bodyHeight = (constraints.minHeight - badgePart.height).coerceAtLeast(0)
         val bodyPart = body.measure(Constraints(minWidth = width, maxWidth = width, minHeight = bodyHeight))
+        val cornersPart = parts.getOrNull(3)?.measure(Constraints.fixedWidth(width))
         val top = badgePart.height / 2
         val height = badgePart.height + bodyPart.height
         val backgroundPart = background.measure(Constraints.fixed(width, height - top))
@@ -981,9 +1001,21 @@ internal fun CardWithBadge(
             backgroundPart.place(0, top)
             badgePart.place((width - badgePart.width) / 2, 0)
             bodyPart.place(0, badgePart.height)
+            cornersPart?.place(0, badgePart.height)
         }
     }
 }
+
+/** The sign of the tense in the corner of a card. */
+internal val CORNER_TILE = 40.dp
+
+/** On a narrow screen [width] or with enlarged text, a sign in the corner would cover the first line of the card. */
+@Composable
+internal fun hasRoomForCorners(width: Dp): Boolean = width >= 360.dp && LocalDensity.current.fontScale <= STACKING_SCALE
+
+/** The sign of [tense] for the corner of a card, or nothing without it. */
+internal fun tenseCorner(tense: VerbCategory?): (@Composable () -> Unit)? =
+    if (tense == null) null else { { TenseTile(tense, CORNER_TILE, LocalPalette.current.heroDeep) } }
 
 /** A part of the card with ordinary colours, for fields and for results that need colours of their own. */
 @Composable

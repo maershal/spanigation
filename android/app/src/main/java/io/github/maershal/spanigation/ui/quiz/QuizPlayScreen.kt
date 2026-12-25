@@ -6,10 +6,14 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -50,6 +54,7 @@ import io.github.maershal.spanigation.ui.practice.AboveKeyboard
 import io.github.maershal.spanigation.ui.practice.AccentBar
 import io.github.maershal.spanigation.ui.practice.AnswerField
 import io.github.maershal.spanigation.ui.practice.BookContent
+import io.github.maershal.spanigation.ui.practice.CORNER_TILE
 import io.github.maershal.spanigation.ui.practice.CardPanel
 import io.github.maershal.spanigation.ui.practice.CardWithBadge
 import io.github.maershal.spanigation.ui.practice.FailureNotice
@@ -63,8 +68,10 @@ import io.github.maershal.spanigation.ui.practice.SummaryCard
 import io.github.maershal.spanigation.ui.practice.SwitchRow
 import io.github.maershal.spanigation.ui.practice.TypingButtons
 import io.github.maershal.spanigation.ui.practice.UndoButton
+import io.github.maershal.spanigation.ui.practice.hasRoomForCorners
 import io.github.maershal.spanigation.ui.practice.reserved
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
+import io.github.maershal.spanigation.ui.practice.tenseCorner
 import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.LocalPalette
@@ -94,17 +101,20 @@ fun QuizPlayScreen(
     // A new question and the book start at the top of the page.
     val question = step as? QuizStep.Question
     key(question?.key, book?.key) {
-        // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
-        ScreenColumn(modifier, spacing = 8.dp, fillsHeight = question?.stage?.isRoomy == true) {
-            if (step !is QuizStep.Book) ScreenHeader(stringResource(R.string.quiz_title), backLabel, onBack)
-            when (step) {
-                QuizStep.Loading, QuizStep.Closed -> if (state.failed) FailureNotice(actions::retry)
-                is QuizStep.Question -> Question(step, state, actions, returning)
-                is QuizStep.Book -> BookContent(step.book, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
-                is QuizStep.Finished -> {
-                    val overview = step.result.overview
-                    SummaryCard(step.result, actions, repeatSentencesText(overview.toFix, overview.roundSize))
-                    if (state.failed) FailureNotice(actions::retry)
+        BoxWithConstraints(modifier) {
+            val hasCorners = hasRoomForCorners(maxWidth)
+            // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
+            ScreenColumn(spacing = 8.dp, fillsHeight = question?.stage?.isRoomy == true) {
+                if (step !is QuizStep.Book) ScreenHeader(stringResource(R.string.quiz_title), backLabel, onBack)
+                when (step) {
+                    QuizStep.Loading, QuizStep.Closed -> if (state.failed) FailureNotice(actions::retry)
+                    is QuizStep.Question -> Question(step, state, actions, returning, hasCorners)
+                    is QuizStep.Book -> BookContent(step.book, state.marks, state.canListen, state.failed, actions, onAllTenses, guides)
+                    is QuizStep.Finished -> {
+                        val overview = step.result.overview
+                        SummaryCard(step.result, actions, repeatSentencesText(overview.toFix, overview.roundSize))
+                        if (state.failed) FailureNotice(actions::retry)
+                    }
                 }
             }
         }
@@ -121,8 +131,11 @@ private fun ColumnScope.Question(
     state: QuizPlayState,
     actions: QuizPlayActions,
     returning: MutableState<Boolean>,
+    hasCorners: Boolean,
 ) {
     val stage = question.stage
+    // Only a tense that the badge names as well. A hidden one must not be given away by its sign.
+    val shownTense = (question.tense as? Hint.Shown)?.value
     val questionFocus = remember { FocusRequester() }
     val answerFocus = remember { FocusRequester() }
     val fieldView = remember { BringIntoViewRequester() }
@@ -138,11 +151,17 @@ private fun ColumnScope.Question(
         onClick = { actions.reveal(question.key) }.takeIf { stage == QuizStage.InMind },
         modifier = if (stage.isRoomy) Modifier.weight(1f) else Modifier,
         arrangement = if (stage.isRoomy) Arrangement.SpaceEvenly else Arrangement.spacedBy(8.dp),
+        leading = tenseCorner(shownTense.takeIf { hasCorners }),
     ) {
         Text(
             text = question.pl,
             textAlign = TextAlign.Center,
-            modifier = Modifier.focusRequester(questionFocus).focusable(),
+            // The place of the sign is kept also when the tense is hidden, so the text does not move once it appears.
+            modifier = Modifier
+                .then(if (hasCorners) Modifier.padding(horizontal = CORNER_TILE + 8.dp).heightIn(min = CORNER_TILE) else Modifier)
+                .wrapContentHeight()
+                .focusRequester(questionFocus)
+                .focusable(),
         )
         if (stage is QuizStage.Answered) {
             WholeSentence(stage.sentence, Modifier.focusRequester(answerFocus).focusable())
