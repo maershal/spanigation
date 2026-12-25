@@ -239,10 +239,12 @@ Różnica wobec opisu etapu: *el puente* i „ten most” mają ten sam rodzaj, 
 
 Sprawdzone:
 - Testy lokalne: 463 z 463. Lint bez nowych błędów, wersja próbna i release kompilują się.
-- Na symulowanym Androidzie (Robolectric), poza repozytorium: `RestoreTest` 17 z 17, `BackupTest` 16 z 16, `BackupFlowTest` 18 z 18 (także 320 dp z tekstem 200% w obu motywach), `SettingsRepositoryTest`, `ReminderFlowTest`, `GrammarNavigationTest` i testy importu.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `RestoreTest` 18 z 18, `BackupTest` 16 z 16, `BackupFlowTest` 18 z 18 (także 320 dp z tekstem 200% w obu motywach), `SettingsRepositoryTest`, `ReminderFlowTest`, `GrammarNavigationTest` i testy importu.
 - Tam też próba z rozdziału G03 w całej aplikacji (`MainActivityTest.restoredBackupBringsTheRoundBack`): zapis na trzeciej karcie, dalsza nauka, odtworzenie i „Wznów · karta 3/10” z tym samym pytaniem.
 
-Niewykonane: testy na emulatorze, w tym `MigrationTest` z migracją 7 → 8, i ręczna próba G03. Na telefonie właściciela niczego nie odtwarzano.
+- Na emulatorze (`4d4331b`): 93 z 94 testów, w tym migracja 7 → 8. Nie przeszła próba G03 w całej aplikacji, bo sprawdzanie kopii 25 MB trwało ponad 30 s. Od tego czasu plik jest czytany raz zamiast dwa razy, a wiersze trafiają do bazy grupami.
+
+Niewykonane: powtórka na emulatorze po przyspieszeniu, z pomiarem czasu, i ręczna próba G03. Na telefonie właściciela niczego nie odtwarzano.
 
 ## Kopia prywatna: eksport
 

@@ -38,12 +38,12 @@ internal sealed interface BackupReading {
 internal class BackupReader {
     /**
      * Gives every record to [onRecord] as soon as it is read, which is before the hash at the end of the file is known.
-     * So trust them only after [BackupReading.Valid]. Throws [java.io.IOException] when [input] breaks; does not close it.
+     * So trust them only after [BackupReading.Valid]. [onHeader] comes before them all. Throws [java.io.IOException] when [input] breaks; does not close it.
      */
-    fun read(input: InputStream, onRecord: (BackupRecord) -> Unit = {}): BackupReading {
+    fun read(input: InputStream, onHeader: (BackupHeader) -> Unit = {}, onRecord: (BackupRecord) -> Unit = {}): BackupReading {
         val lines = LineReader(input)
         return try {
-            read(lines, onRecord)
+            read(lines, onHeader, onRecord)
         } catch (e: DamagedBackupException) {
             BackupReading.Damaged(e.problem, lines.number)
         }
@@ -53,9 +53,14 @@ internal class BackupReader {
     fun preferences(text: String): Map<String, StoredPreference> =
         (Json.parseToJsonElement(text) as JsonObject).mapValues { preference(it.value) }
 
-    private fun read(lines: LineReader, onRecord: (BackupRecord) -> Unit): BackupReading.Valid {
+    private fun read(
+        lines: LineReader,
+        onHeader: (BackupHeader) -> Unit,
+        onRecord: (BackupRecord) -> Unit,
+    ): BackupReading.Valid {
         if (!lines.next()) damaged(BackupProblem.NOT_A_BACKUP)
         val header = header(lines)
+        onHeader(header)
         val digest = MessageDigest.getInstance("SHA-256")
         lines.addTo(digest)
         val counts = mutableMapOf<String, Int>()

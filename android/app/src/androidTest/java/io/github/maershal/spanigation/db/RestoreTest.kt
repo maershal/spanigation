@@ -196,6 +196,24 @@ class RestoreTest {
         assertEquals(emptyMap<String, StoredPreference>(), guides.snapshot())
     }
 
+    /** A backup names its columns, so their order means nothing. */
+    @Test
+    fun columnsMayComeInAnyOrder() = runBlocking {
+        fillA()
+        save()
+        edit { lines ->
+            lines.mapIndexed { index, line ->
+                if (line.kind != "verbs" || index % 2 == 0) return@mapIndexed line
+                val record = Json.parseToJsonElement(line).jsonObject
+                val row = record.getValue("payload").jsonObject.entries.reversed().associate { it.key to it.value }
+                JsonObject(mapOf("kind" to record.getValue("kind"), "payload" to JsonObject(row))).toString()
+            }
+        }
+        accepted(restore())
+        assertDone()
+        assertSameAsA()
+    }
+
     @Test
     fun settingAddedAfterTheBackupDisappears() = runBlocking {
         fillA()

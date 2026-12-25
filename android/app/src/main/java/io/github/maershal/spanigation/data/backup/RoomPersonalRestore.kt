@@ -61,29 +61,25 @@ class RoomPersonalRestore(
     private val copy = folder.resolve("restore-input.jsonl")
     private val working = Mutex()
 
-    /** What the accepted [copy] says about itself. */
-    private var checked: Checked? = null
+    /** Whether the present database can be opened. Null until a [copy] is accepted. */
+    private var isDatabaseReadable: Boolean? = null
 
     private class Contents(
         val header: BackupHeader,
-        val tables: Set<String>,
         val settings: Map<String, StoredPreference>,
         val guideProgress: Map<String, StoredPreference>,
     )
-
-    private class Checked(val contents: Contents, val isDatabaseReadable: Boolean)
 
     private class RefusedException(val problem: RestoreProblem) : Exception(problem.name)
 
     override suspend fun check(address: String?): RestoreCheck = working.withLock {
         withContext(Dispatchers.IO) {
-            checked = null
+            isDatabaseReadable = null
             try {
                 if (address != null) copyFrom(address)
-                val contents = readWhole()
-                val after = loadAside(contents)
+                val (contents, after) = loadAside()
                 val now = presentCounts()
-                checked = Checked(contents, isDatabaseReadable = now != null)
+                isDatabaseReadable = now != null
                 val header = contents.header
                 RestoreCheck.Accepted(RestorePreview(header.createdAt, header.appVersion, header.isTrial, now, after))
             } catch (e: CancellationException) {
@@ -94,7 +90,7 @@ class RoomPersonalRestore(
             } finally {
                 withContext(NonCancellable) {
                     context.deleteDatabase(ASIDE)
-                    if (checked == null) copy.delete()
+                    if (isDatabaseReadable == null) copy.delete()
                 }
             }
         }
@@ -103,12 +99,11 @@ class RoomPersonalRestore(
     override suspend fun replace(): RestoreResult = scope.async {
         working.withLock {
             withContext(Dispatchers.IO) {
-                val accepted = checked
                 try {
-                    when {
-                        accepted == null -> RestoreResult.FAILED
-                        accepted.isDatabaseReadable -> replaceTables(accepted.contents)
-                        else -> replaceFile(accepted.contents)
+                    when (isDatabaseReadable) {
+                        null -> RestoreResult.FAILED
+                        true -> replaceTables()
+                        false -> replaceFile()
                     }
                 } finally {
                     forget()
@@ -126,7 +121,7 @@ class RoomPersonalRestore(
     }
 
     private fun forget() {
-        checked = null
+        isDatabaseReadable = null
         copy.delete()
     }
 
@@ -149,30 +144,69 @@ class RoomPersonalRestore(
         }
     }
 
-    /** Only a whole and unchanged file gets any further. */
-    private suspend fun readWhole(): Contents {
-        var settings = emptyMap<String, StoredPreference>()
-        // A backup from before this record says nothing about guides, and then none is read.
-        var guideProgress = emptyMap<String, StoredPreference>()
-        val reading = read {
-            when (it) {
-                is BackupRecord.Settings -> settings = it.values
-                is BackupRecord.GuideProgress -> guideProgress = it.values
-                is BackupRecord.Row -> Unit
-            }
+    /**
+     * The file is read once, so its rows are here before its end tells whether it is whole and unchanged. That is safe,
+     * because this database is thrown away.
+     */
+    private suspend fun loadAside(): Pair<Contents, RestoreCounts> {
+        // The rows are written twice: to the log of the transaction and then to the database.
+        if (folder.usableSpace < 2 * copy.length() + KEPT_FREE) throw IOException("No room")
+        context.deleteDatabase(ASIDE)
+        val aside = SpanigationDatabase.open(context, ASIDE)
+        try {
+            val db = aside.openHelper.writableDatabase
+            // The loader compares all relations at the end anyway. Doing it also for every row only takes time.
+            db.setForeignKeyConstraintsEnabled(false)
+            val contents = aside.load(onRow = ::checkRow)
+            checkConsistency(db, aside.learningDao())
+            if (!isTrialBuild && hasActiveExamples(db)) throw RefusedException(RestoreProblem.EXAMPLE)
+            return contents to aside.restoreDao().counts().toDomain(contents.guideProgress)
+        } finally {
+            aside.close()
         }
-        if (reading.header.databaseVersion > SpanigationDatabase.VERSION) throw RefusedException(RestoreProblem.NEWER)
-        if (reading.header.databaseVersion < 1) throw UnfitBackupException("Impossible version")
-        checkPreferences(settings, guideProgress)
-        return Contents(
-            reading.header, reading.counts.perKind.keys - BackupKind.SETTINGS - BackupKind.GUIDE_PROGRESS, settings, guideProgress,
-        )
     }
 
-    private suspend fun read(onRecord: (BackupRecord) -> Unit): BackupReading.Valid {
+    /**
+     * Replaces every table in one transaction, together with whatever [alsoWrite] adds. Nothing stays when the file
+     * turns out to be incomplete, changed or contradictory.
+     */
+    private suspend fun SpanigationDatabase.load(
+        onRow: (String, Map<String, Any?>) -> Unit = { _, _ -> },
+        alsoWrite: suspend (Contents) -> Unit = {},
+    ): Contents = withTransaction {
+        val contents = RowLoader(openHelper.writableDatabase).use { loader ->
+            var settings = emptyMap<String, StoredPreference>()
+            // A backup from before this record says nothing about guides, and then none is read.
+            var guideProgress = emptyMap<String, StoredPreference>()
+            val reading = read(
+                onHeader = {
+                    if (it.databaseVersion > SpanigationDatabase.VERSION) throw RefusedException(RestoreProblem.NEWER)
+                    if (it.databaseVersion < 1) throw UnfitBackupException("Impossible version")
+                    loader.start(isOfThisVersion = it.databaseVersion == SpanigationDatabase.VERSION)
+                },
+                onRecord = {
+                    when (it) {
+                        is BackupRecord.Settings -> settings = it.values
+                        is BackupRecord.GuideProgress -> guideProgress = it.values
+                        is BackupRecord.Row -> {
+                            onRow(it.table, it.values)
+                            loader.insert(it.table, it.values)
+                        }
+                    }
+                },
+            )
+            checkPreferences(settings, guideProgress)
+            loader.finish(reading.counts.perKind.keys - BackupKind.SETTINGS - BackupKind.GUIDE_PROGRESS)
+            Contents(reading.header, settings, guideProgress)
+        }
+        alsoWrite(contents)
+        contents
+    }
+
+    private suspend fun read(onHeader: (BackupHeader) -> Unit, onRecord: (BackupRecord) -> Unit): BackupReading.Valid {
         val context = coroutineContext
         val reading = copy.inputStream().use { input ->
-            BackupReader().read(input) {
+            BackupReader().read(input, onHeader) {
                 context.ensureActive()
                 onRecord(it)
             }
@@ -185,53 +219,17 @@ class RoomPersonalRestore(
         }
     }
 
-    private suspend fun loadAside(contents: Contents): RestoreCounts {
-        // The rows are written twice: to the log of the transaction and then to the database.
-        if (folder.usableSpace < 2 * copy.length() + KEPT_FREE) throw IOException("No room")
-        context.deleteDatabase(ASIDE)
-        val aside = SpanigationDatabase.open(context, ASIDE)
-        try {
-            aside.load(contents, onRow = ::checkRow)
-            val db = aside.openHelper.writableDatabase
-            checkConsistency(db, aside.learningDao())
-            if (!isTrialBuild && hasActiveExamples(db)) throw RefusedException(RestoreProblem.EXAMPLE)
-            return aside.restoreDao().counts().toDomain(contents.guideProgress)
-        } finally {
-            aside.close()
-        }
-    }
-
-    /** Replaces every table in one transaction, together with whatever [alsoWrite] adds. */
-    private suspend fun SpanigationDatabase.load(
-        contents: Contents,
-        onRow: (String, Map<String, Any?>) -> Unit = { _, _ -> },
-        alsoWrite: suspend () -> Unit = {},
-    ) = withTransaction {
-        val isOfThisVersion = contents.header.databaseVersion == SpanigationDatabase.VERSION
-        RowLoader(openHelper.writableDatabase, isOfThisVersion).use { loader ->
-            loader.start(contents.tables)
-            read {
-                if (it is BackupRecord.Row) {
-                    onRow(it.table, it.values)
-                    loader.insert(it.table, it.values)
-                }
-            }
-            loader.finish()
-        }
-        alsoWrite()
-    }
-
-    private suspend fun SpanigationDatabase.loadWithPreferences(contents: Contents) = load(contents) {
+    private suspend fun SpanigationDatabase.loadWithPreferences() = load { contents ->
         restoreDao().insert(
             PendingRestoreEntity(PENDING_ID, preferencesJson(contents.settings), preferencesJson(contents.guideProgress)),
         )
     }
 
-    private suspend fun replaceTables(contents: Contents): RestoreResult {
+    private suspend fun replaceTables(): RestoreResult {
         // Only so that no write is on its way. Whether it succeeds does not matter: the text is about to be replaced.
         drafts.forEach { it.save() }
         try {
-            database.loadWithPreferences(contents)
+            database.loadWithPreferences()
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -245,13 +243,13 @@ class RoomPersonalRestore(
     }
 
     /** The preferences follow at the next start, from the row that waits in the new file. */
-    private suspend fun replaceFile(contents: Contents): RestoreResult {
+    private suspend fun replaceFile(): RestoreResult {
         val files = DatabaseFiles(context, databaseName)
         try {
             context.deleteDatabase(files.newName)
             val restored = SpanigationDatabase.open(context, files.newName)
             try {
-                restored.loadWithPreferences(contents)
+                restored.loadWithPreferences()
             } finally {
                 restored.close()
             }

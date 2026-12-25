@@ -381,7 +381,7 @@ class BackupTest {
 
     private fun readPending(): Pair<BackupReading.Valid, List<BackupRecord>> {
         val records = mutableListOf<BackupRecord>()
-        val reading = pending.inputStream().use { BackupReader().read(it, records::add) }
+        val reading = pending.inputStream().use { BackupReader().read(it, onRecord = records::add) }
         return reading as BackupReading.Valid to records
     }
 
