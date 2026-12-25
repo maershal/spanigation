@@ -2,6 +2,7 @@
 
 ## 0.1.0 — w przygotowaniu
 
+- Pierwsza wersja codzienna (release) podpisana stałym kluczem.
 - Natywny szkielet: Kotlin, Jetpack Compose, Material 3, Android 8.0 i nowsze.
 - Jasny i ciemny motyw według specyfikacji.
 - Ekran startowy z informacją o wersji próbnej.
