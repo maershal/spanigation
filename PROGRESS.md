@@ -198,7 +198,11 @@ Wykonane w chmurze:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `GuideHubFlowTest`, `DataStoreGuideProgressRepositoryTest`, `SectionBarTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `LibraryFlowTest`, `MainActivityTest`, `ConfusionFlowTest` i `AllyNavigationTest`. Nie przechodzi tylko `turnedPhoneKeepsTheQueryAndTheSections`, bo obrotu telefonu nie da się tam sprawdzić.
 - Zrzuty obejrzane na 411 dp w obu motywach, na 360 i 320 dp oraz na 320 dp z tekstem 200%.
 
-Niewykonane: emulator, telefon, TalkBack.
+Emulator na `70fab60`: `SectionBarTest`, `MainActivityTest`, `LibraryFlowTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`, `DataStoreGuideProgressRepositoryTest`, `ConfusionFlowTest`, `AllyNavigationTest` i `DominoNavigationTest`, 111 ze 111 testów bez powtórek i pominięć, razem z obrotem telefonu. Obejrzano tam zakładkę w obu motywach: na 411 dp podpisy paska stoją w jednym rzędzie, a na 320 dp z tekstem 200% w trzech, bez łamania w słowie i ucinania.
+
+Zauważone na emulatorze, niepoprawione: zmiana motywu przy otwartym Poradniku przewija go na górę (2 na 2 próby), a pasek w trzech rzędach zajmuje ok. 1/3 ekranu 320 dp.
+
+Niewykonane: telefon, TalkBack.
 
 Różnice wobec opisu etapu: „Indefinido vs imperfecto” ma sześć sekcji, bo doszedł Suwak czasu. „przesz” znajduje osiem czasów, a nie cztery jak na makiecie, bo opis etapu nadaje słowo „przeszły” ośmiu. Na 360 dp skróty czasów stoją 2 × 2, przyciski jeden pod drugim, a „Przeczytane” pod tytułem kafelka, bo obok siebie by się nie zmieściły.
 

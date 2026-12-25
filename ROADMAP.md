@@ -47,7 +47,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 25. **Dodatkowe ćwiczenia.** Karta „Ćwiczenia” w „Quizach” i pierwsze z nich, „Sojusznik czy zdrajca?” ([decyzje](DECISIONS.md) 290 i 291), są w kodzie. Treść 40 kart przyjął właściciel.
 26. **Domino.** Zmiana osoby w całym zdaniu ([decyzja](DECISIONS.md) 292) jest w kodzie, po testach na emulatorze. Treść 25 wzorów zdań przyjął właściciel.
 27. **Suwak czasu.** Blok `timeline` w przewodniku „Indefinido vs imperfecto” z trybami „Odkrywaj” i „Ćwicz” ([decyzja](DECISIONS.md) 293) jest w kodzie, po testach na emulatorze. Treść 10 scen przyjął właściciel.
-28. **Poradnik.** Piąta zakładka z wyszukiwarką tematów i czasów, kartą „Koniugacje i czasy”, kafelkami przewodników i oznaczaniem przeczytanych ([decyzje](DECISIONS.md) 294–296) jest w kodzie i czeka na testy na emulatorze oraz odbiór właściciela.
+28. **Poradnik.** Piąta zakładka z wyszukiwarką tematów i czasów, kartą „Koniugacje i czasy”, kafelkami przewodników i oznaczaniem przeczytanych ([decyzje](DECISIONS.md) 294–296) jest w kodzie, przeszedł testy na emulatorze i czeka na odbiór właściciela.
 
 ## Przygotowanie treści
 

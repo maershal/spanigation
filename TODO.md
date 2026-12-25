@@ -383,7 +383,10 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: czytanie trzech przycisków Suwaka czasu i działanie gestu przeciągania w bok obok przewijania ekranu.
 
 ## Po Poradniku
-- [ ] Testy na emulatorze: `SectionBarTest`, `MainActivityTest`, `LibraryFlowTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`, `DataStoreGuideProgressRepositoryTest`.
+- [x] Testy na emulatorze na `70fab60`: 111 ze 111.
+- [ ] Zachować przewinięcie Poradnika po zmianie motywu. Z kodu wynika, że po odtworzeniu ekranu przewodniki wczytują się od nowa i strona jest przez chwilę za krótka na zapisaną pozycję. Sprawdzić też obrót telefonu.
+- [ ] Rozważyć niższy pasek sekcji na 320 dp z tekstem 200%, bo trzy rzędy zajmują ok. 1/3 ekranu.
 - [ ] Rozważyć włączenie pliku DataStore `guide_progress` do kopii prywatnej (`04`/`05`).
 - [ ] Na telefonie z TalkBackiem: czytanie kafelków, liczników „X z Y” i pięciu zakładek na dolnym pasku.
-- [ ] Obejrzeć oba motywy na 320 dp z tekstem 200% i sprawdzić, czy „Poradnik” i „Biblioteka” nie zawijają się nieoczekiwanie na 411 dp na prawdziwym silniku czcionek.
+- [x] Oba motywy na 320 dp z tekstem 200% i na 411 dp obejrzane na emulatorze: „Poradnik” i „Biblioteka” nie łamią się w słowie.
+- [ ] Obejrzeć oba motywy na telefonie.
