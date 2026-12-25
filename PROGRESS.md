@@ -151,9 +151,11 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 |---|---|
 | Testy lokalne, lint i kompilacja, także testów na emulator | Bez błędów, w tym nowy `AccentToggleTest` i kontrast samogłosek w `PaletteContrastTest` |
 | `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`, `GrammarNavigationTest` na symulowanym Androidzie (Robolectric), poza repozytorium | Nowe testy przechodzą. Sześć starszych nie przechodzi tam także bez tej zmiany: trzy czekają na prawdziwą klawiaturę, jeden na obrót telefonu, dwa to `accentCanBeCorrectedOnce` i `bookSwitchesTheFormOffAndMarksTheVerb` |
+| Emulator, commit 99d9f34: `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`, `GrammarNavigationTest` | 134 ze 135. Zawiódł `everythingIsReachableOnSmallScreenWithLargeText`, bo test nie przewijał strony do paska akcentu; po poprawce testu (e52f3f7) 2 z 2 |
+| Emulator, po połączeniu z PR 76 i 77 (na gałęzi PR 80, commit 01e91e3) | Te same klasy: 144 ze 145, zawiódł tylko ten sam test, jeszcze bez poprawki |
 | Zrzuty: 320, 360, 411 i 448 dp, tekst 100–200%, oba motywy | Obejrzane, nic nie jest ucięte |
 
-Niewykonane: testy na emulatorze.
+Niewykonane: TalkBack, prawdziwy telefon.
 
 Wymagające właściciela: Pixel 8 Pro z prawdziwym Gboardem w obu motywach, TalkBack na pasku akcentu.
 
