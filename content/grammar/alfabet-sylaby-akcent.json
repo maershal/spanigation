@@ -1,0 +1,1165 @@
+{
+ "schemaVersion": 1,
+ "id": "alfabet-sylaby-akcent",
+ "titlePl": "Alfabet, sylaby i akcent",
+ "summaryPl": "Litery, które czytasz inaczej niż po polsku, i trzy reguły mówiące, gdzie pada akcent i kiedy trzeba go zapisać.",
+ "level": "A1",
+ "topic": "sentence",
+ "icon": "sound",
+ "keywords": [
+  "alfabet",
+  "wymowa",
+  "litery",
+  "sylaby",
+  "akcent",
+  "tilde",
+  "es-ES",
+  "ñ",
+  "ll",
+  "b",
+  "v",
+  "h"
+ ],
+ "order": 20,
+ "relatedVerbs": [
+  "pronunciar",
+  "leer",
+  "escribir",
+  "oir"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "litery",
+   "titlePl": "Litery i ich brzmienie",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Alfabet ma 27 liter. "
+      },
+      {
+       "text": "Ñ",
+       "es": true
+      },
+      {
+       "text": " to osobna litera, po "
+      },
+      {
+       "text": "n",
+       "es": true
+      },
+      {
+       "text": ", i brzmi prawie jak polskie „ń”. "
+      },
+      {
+       "text": "Ch",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "ll",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "rr",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "qu",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "gu",
+       "es": true
+      },
+      {
+       "text": " to dwuznaki, tak jak polskie „sz”. "
+      },
+      {
+       "text": "Ch",
+       "es": true
+      },
+      {
+       "text": " przypomina „cz”."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Pisownia"
+       }
+      ],
+      [
+       {
+        "text": "Jak ją czytać"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "c",
+         "es": true
+        },
+        {
+         "text": " przed "
+        },
+        {
+         "text": "e, i",
+         "es": true
+        },
+        {
+         "text": "; "
+        },
+        {
+         "text": "z",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "jak „th” w angielskim „think”"
+        }
+       ],
+       [
+        {
+         "text": "cero, zapato",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "c",
+         "es": true
+        },
+        {
+         "text": " przed "
+        },
+        {
+         "text": "a, o, u",
+         "es": true
+        },
+        {
+         "text": "; "
+        },
+        {
+         "text": "qu",
+         "es": true
+        },
+        {
+         "text": " przed "
+        },
+        {
+         "text": "e, i",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "„k”"
+        }
+       ],
+       [
+        {
+         "text": "casa, queso",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "j",
+         "es": true
+        },
+        {
+         "text": "; "
+        },
+        {
+         "text": "g",
+         "es": true
+        },
+        {
+         "text": " przed "
+        },
+        {
+         "text": "e, i",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "mocne, gardłowe „ch”"
+        }
+       ],
+       [
+        {
+         "text": "jamón, gente",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "g",
+         "es": true
+        },
+        {
+         "text": " przed "
+        },
+        {
+         "text": "a, o, u",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "„g”"
+        }
+       ],
+       [
+        {
+         "text": "gato, agosto",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "gue, gui",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "„ge”, „gi”; "
+        },
+        {
+         "text": "u",
+         "es": true
+        },
+        {
+         "text": " jest nieme"
+        }
+       ],
+       [
+        {
+         "text": "guerra, guitarra",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "güe, güi",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "u",
+         "es": true
+        },
+        {
+         "text": " słychać"
+        }
+       ],
+       [
+        {
+         "text": "vergüenza, pingüino",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "ll, y",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "w większości Hiszpanii tak samo, blisko „j”"
+        }
+       ],
+       [
+        {
+         "text": "llave, ayer",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "h",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "nieme"
+        }
+       ],
+       [
+        {
+         "text": "hola, ahora",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "b, v",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "obie tak samo, jak „b”"
+        }
+       ],
+       [
+        {
+         "text": "bueno, vino",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "r",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "krótkie, jedno uderzenie języka"
+        }
+       ],
+       [
+        {
+         "text": "pero",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "rr",
+         "es": true
+        },
+        {
+         "text": "; "
+        },
+        {
+         "text": "r",
+         "es": true
+        },
+        {
+         "text": " na początku i po "
+        },
+        {
+         "text": "l, n, s",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "długie, drżące „r”"
+        }
+       ],
+       [
+        {
+         "text": "perro, rosa, Enrique",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "V to nie polskie w",
+     "body": [
+      {
+       "text": "Vino",
+       "es": true
+      },
+      {
+       "text": " zaczyna się tak samo jak "
+      },
+      {
+       "text": "bueno",
+       "es": true
+      },
+      {
+       "text": ". "
+      },
+      {
+       "text": "Vaca",
+       "es": true
+      },
+      {
+       "text": ", „krowa”, i "
+      },
+      {
+       "text": "baca",
+       "es": true
+      },
+      {
+       "text": ", „bagażnik na dachu”, brzmią identycznie. Między samogłoskami oba dźwięki są miększe, ale nadal jednakowe."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Nie wszędzie jak think",
+     "body": [
+      {
+       "text": "W Ameryce, na Wyspach Kanaryjskich i w części Andaluzji "
+      },
+      {
+       "text": "c",
+       "es": true
+      },
+      {
+       "text": " przed "
+      },
+      {
+       "text": "e, i",
+       "es": true
+      },
+      {
+       "text": " oraz "
+      },
+      {
+       "text": "z",
+       "es": true
+      },
+      {
+       "text": " brzmią jak „s”. Tu uczysz się wymowy z większości Hiszpanii."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sylaby",
+   "titlePl": "Sylaby",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "A",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "e",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "o",
+       "es": true
+      },
+      {
+       "text": " to samogłoski mocne, "
+      },
+      {
+       "text": "i",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "u",
+       "es": true
+      },
+      {
+       "text": " słabe. Dwie mocne należą do dwóch sylab. Dwie różne słabe tworzą jedną. Słaba obok mocnej też łączy się z nią w jedną, chyba że to na słabą pada akcent. Wtedy ma znak i tworzy własną sylabę."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Słowo"
+       }
+      ],
+      [
+       {
+        "text": "Sylaby"
+       }
+      ],
+      [
+       {
+        "text": "Dlaczego"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "teatro",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "te-a-tro",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "dwie mocne, osobno"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "bueno",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "bue-no",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "słaba i mocna, razem"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "ciudad",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "ciu-dad",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "dwie słabe, razem"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "país",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "pa-ís",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "akcent na słabej, osobno"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "día, frío",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "dí-a, frí-o",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "akcent na słabej, osobno"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reguly",
+   "titlePl": "Gdzie pada akcent",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Po polsku niemal zawsze akcentujesz przedostatnią sylabę. Po hiszpańsku decyduje koniec słowa, a znak akcentu zwykle ostrzega, że słowo łamie regułę. Może też rozdzielać samogłoski ("
+      },
+      {
+       "text": "día",
+       "es": true
+      },
+      {
+       "text": ") albo odróżniać słowa ("
+      },
+      {
+       "text": "tú",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "tu",
+       "es": true
+      },
+      {
+       "text": ")."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Koniec słowa"
+       }
+      ],
+      [
+       {
+        "text": "Bez znaku"
+       }
+      ],
+      [
+       {
+        "text": "Znak, gdy jest inaczej"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "samogłoska, "
+        },
+        {
+         "text": "-n",
+         "es": true
+        },
+        {
+         "text": " albo "
+        },
+        {
+         "text": "-s",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "akcent na przedostatniej: "
+        },
+        {
+         "text": "casa, hablan, lunes",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "café, canción, después",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "inna spółgłoska"
+        }
+       ],
+       [
+        {
+         "text": "akcent na ostatniej: "
+        },
+        {
+         "text": "hablar, ciudad, reloj",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "árbol, fácil, lápiz",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "dowolny, a akcent na trzeciej od końca lub wcześniej"
+        }
+       ],
+       [
+        {
+         "text": "niemożliwe"
+        }
+       ],
+       [
+        {
+         "text": "zawsze znak: "
+        },
+        {
+         "text": "música, teléfono, sábado",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Jeden znak, inny czas",
+     "body": [
+      {
+       "text": "W czasownikach znak akcentu może zmienić osobę i czas: "
+      },
+      {
+       "text": "canto",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " to „śpiewam”, po angielsku „I sing”, a "
+      },
+      {
+       "text": "cantó",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " to „zaśpiewał” lub „zaśpiewała”, po angielsku „he sang” lub „she sang”."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Mi número de teléfono es nuevo.",
+       "highlightStart": 3,
+       "highlightEnd": 9,
+       "pl": "Mój numer telefonu jest nowy.",
+       "whyPl": "Akcent pada na trzecią sylabę od końca, więc znak jest obowiązkowy."
+      },
+      {
+       "es": "Este árbol tiene cien años.",
+       "highlightStart": 5,
+       "highlightEnd": 10,
+       "pl": "To drzewo ma sto lat.",
+       "whyPl": "Słowo kończy się na -l, a akcent nie pada na ostatnią sylabę, więc potrzebny jest znak."
+      },
+      {
+       "es": "Es un país pequeño, pero muy bonito.",
+       "highlightStart": 6,
+       "highlightEnd": 10,
+       "pl": "To mały, ale bardzo ładny kraj.",
+       "whyPl": "Znak nad í rozdziela samogłoski: pa-ís."
+      },
+      {
+       "es": "Tú tienes razón y yo no.",
+       "highlightStart": 0,
+       "highlightEnd": 2,
+       "pl": "Ty masz rację, a ja nie.",
+       "whyPl": "Tú ze znakiem to „ty”. Bez znaku znaczyłoby „twój”."
+      },
+      {
+       "es": "¿Quieres un té o un café?",
+       "highlightStart": 12,
+       "highlightEnd": 14,
+       "pl": "Chcesz herbatę czy kawę?",
+       "whyPl": "Té ze znakiem to „herbata”. Bez znaku znaczy „cię” albo „ci”."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pary",
+   "titlePl": "Znak, który odróżnia słowa",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Te pary składają się z tych samych głosek. Słowo ze znakiem ma w zdaniu akcent, a słowo bez znaku zwykle go nie ma."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Ze znakiem"
+       }
+      ],
+      [
+       {
+        "text": "Bez znaku"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "tú",
+         "es": true
+        },
+        {
+         "text": " ty"
+        }
+       ],
+       [
+        {
+         "text": "tu",
+         "es": true
+        },
+        {
+         "text": " twój"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "él",
+         "es": true
+        },
+        {
+         "text": " on"
+        }
+       ],
+       [
+        {
+         "text": "el",
+         "es": true
+        },
+        {
+         "text": " rodzajnik"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "mí",
+         "es": true
+        },
+        {
+         "text": " mnie, po przyimku"
+        }
+       ],
+       [
+        {
+         "text": "mi",
+         "es": true
+        },
+        {
+         "text": " mój"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "sí",
+         "es": true
+        },
+        {
+         "text": " tak"
+        }
+       ],
+       [
+        {
+         "text": "si",
+         "es": true
+        },
+        {
+         "text": " jeśli"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "té",
+         "es": true
+        },
+        {
+         "text": " herbata"
+        }
+       ],
+       [
+        {
+         "text": "te",
+         "es": true
+        },
+        {
+         "text": " cię, ci"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "sé",
+         "es": true
+        },
+        {
+         "text": " wiem"
+        }
+       ],
+       [
+        {
+         "text": "se",
+         "es": true
+        },
+        {
+         "text": " się"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "dé",
+         "es": true
+        },
+        {
+         "text": " niech da"
+        }
+       ],
+       [
+        {
+         "text": "de",
+         "es": true
+        },
+        {
+         "text": " z, od"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "más",
+         "es": true
+        },
+        {
+         "text": " więcej, bardziej"
+        }
+       ],
+       [
+        {
+         "text": "mas",
+         "es": true
+        },
+        {
+         "text": " ale, tylko w tekstach literackich"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Ti nigdy nie ma znaku",
+     "body": [
+      {
+       "text": "Mí",
+       "es": true
+      },
+      {
+       "text": " ma znak, bo istnieje też "
+      },
+      {
+       "text": "mi",
+       "es": true
+      },
+      {
+       "text": ". "
+      },
+      {
+       "text": "Ti",
+       "es": true
+      },
+      {
+       "text": " nie ma bliźniaka, więc piszesz "
+      },
+      {
+       "text": "para ",
+       "es": true
+      },
+      {
+       "text": "ti",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Solo i este bez znaku",
+     "body": [
+      {
+       "text": "W starszych tekstach zobaczysz "
+      },
+      {
+       "text": "sólo",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "éste",
+       "es": true
+      },
+      {
+       "text": ". Dziś "
+      },
+      {
+       "text": "solo",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "este",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "ese",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "aquel",
+       "es": true
+      },
+      {
+       "text": " nie potrzebują znaku."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "pytania-i-przeczenia",
+     "text": [
+      {
+       "text": "Znak akcentu mają też wszystkie słowa pytające."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "imperativo-zaimki",
+     "text": [
+      {
+       "text": "Zobacz, dlaczego "
+      },
+      {
+       "text": "di",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "dime",
+       "es": true
+      },
+      {
+       "text": " są bez znaku, a "
+      },
+      {
+       "text": "dímelo",
+       "es": true
+      },
+      {
+       "text": " go ma."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

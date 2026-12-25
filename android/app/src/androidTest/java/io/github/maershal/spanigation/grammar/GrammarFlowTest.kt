@@ -151,10 +151,19 @@ class GrammarFlowTest {
     @Test
     fun largeTextInTheDarkThemeShowsTablesAndTraps() = everythingIsReachable(darkTheme = true)
 
+    /** It has the most tables, and no quiz. */
+    @Test
+    fun guideWithoutAQuizShowsTablesAndTraps() {
+        guideId = "alfabet-sylaby-akcent"
+        everythingIsReachable(darkTheme = false)
+        assertNoQuizButton()
+        compose.onNodeWithText("Importuj paczkę").assertDoesNotExist()
+    }
+
     /** 320 dp with text at 200%. A row of a table is read as one text with the names of its columns. */
     private fun everythingIsReachable(darkTheme: Boolean) {
         open(darkTheme = darkTheme, width = 320, fontScale = 2f)
-        compose.onNodeWithText("Szkic do sprawdzenia").assertDoesNotExist()
+        assertEquals(guide.trust != ContentTrust.APPROVED, "Szkic do sprawdzenia" in texts())
         for (block in guide.blocks) {
             when (block) {
                 is GrammarBlock.ComparisonTable -> for (row in block.rows) {

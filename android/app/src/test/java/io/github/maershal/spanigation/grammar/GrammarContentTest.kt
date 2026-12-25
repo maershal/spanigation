@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
 import io.github.maershal.spanigation.data.grammar.parseGuide
 import io.github.maershal.spanigation.data.library.contentHash
 import io.github.maershal.spanigation.domain.grammar.APPROVED_GUIDES
+import io.github.maershal.spanigation.domain.grammar.CalloutKind
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarExample
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
@@ -19,6 +20,7 @@ import io.github.maershal.spanigation.domain.library.ContentTrust
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -28,13 +30,10 @@ class GrammarContentTest {
     private val guides = Guides.all
 
     @Test
-    fun fiveGuidesHaveTheirFileNamesAsIds() {
-        assertEquals(
-            setOf("ser-vs-estar", "por-vs-para", "subjuntivo", "indefinido-vs-imperfecto", "imperativo-zaimki"),
-            guides.map { it.id }.toSet(),
-        )
+    fun guidesHaveTheirFileNamesAsIds() {
+        assertEquals(WITH_QUIZ + WITHOUT_QUIZ, guides.map { it.id }.toSet())
         assertEquals(Guides.files.map { it.nameWithoutExtension }.toSet(), guides.map { it.id }.toSet())
-        assertEquals("Once each", 5, guides.size)
+        assertEquals("Once each", 15, guides.size)
         assertEquals("The easiest first", guides.sortedBy { it.level }, guides)
     }
 
@@ -99,14 +98,26 @@ class GrammarContentTest {
     private fun GrammarGuide.timeSliders() = blocks.filterIsInstance<GrammarBlock.TimeSlider>()
 
     @Test
-    fun everyGuideComparesWarnsAndAsksFiveQuestions() {
+    fun everyGuideComparesAndWarnsAndTheFirstFiveAskFiveQuestions() {
         for (guide in guides) {
             assertTrue(guide.id, guide.blocks.any { it is GrammarBlock.ComparisonTable })
             assertTrue(guide.id, guide.blocks.any { it is GrammarBlock.Callout })
-            assertEquals(guide.id, 5, guide.quiz?.exerciseIds?.size)
+            if (guide.id in WITHOUT_QUIZ) assertNull(guide.id, guide.quiz)
+            else assertEquals(guide.id, 5, guide.quiz?.exerciseIds?.size)
         }
         val questions = guides.flatMap { it.quiz?.exerciseIds.orEmpty() }
         assertEquals("No sentence serves two guides", questions.size, questions.distinct().size)
+    }
+
+    @Test
+    fun guidesWithoutAQuizWarnShowSentencesAndLeadFurther() {
+        for (guide in guides.filter { it.id in WITHOUT_QUIZ }) {
+            assertTrue(guide.id, guide.blocks.any { it is GrammarBlock.Callout && it.kind == CalloutKind.TRAP })
+            assertTrue(guide.id, guide.blocks.any { it is GrammarBlock.CrossLink })
+            val sentences = guide.blocks.filterIsInstance<GrammarBlock.ExampleList>().map { it.items.size }
+            assertTrue("${guide.id}: $sentences", sentences.isNotEmpty() && sentences.all { it in 4..6 })
+            assertTrue(guide.id, guide.sections.size in 4..5)
+        }
     }
 
     @Test
@@ -201,6 +212,17 @@ class GrammarContentTest {
             is GrammarBlock.InlineQuizRef -> listOf(block.titlePl, block.topic)
             is GrammarBlock.CrossLink -> listOf(whole(block.text))
         }
+    }
+
+    private companion object {
+        val WITH_QUIZ = setOf("ser-vs-estar", "por-vs-para", "subjuntivo", "indefinido-vs-imperfecto", "imperativo-zaimki")
+
+        /** Their topics are not forms of verbs, which are all that a quiz can ask for. */
+        val WITHOUT_QUIZ = setOf(
+            "rzeczowniki-rodzaj-liczba", "zaimki-osobowe-i-ty", "przymiotniki-i-stopniowanie", "pytania-i-przeczenia",
+            "przyimki-podstawowe", "alfabet-sylaby-akcent", "gustar-i-podobne", "zaimki-lo-la-le", "od-kiedy-hace-desde",
+            "falszywi-przyjaciele",
+        )
     }
 }
 
