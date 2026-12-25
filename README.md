@@ -29,6 +29,8 @@ Przewodniki gramatyczne są w [content/grammar/](content/grammar/) w formacie `g
 
 Talię startową kopiuje do APK zadanie Gradle, więc poprawiaj tylko plik w `content/`.
 
+Szkice, których aplikacja nie czyta, są w [drafts/](drafts/README.md).
+
 Nowe czasowniki przygotowuje osobne [narzędzie do treści](tools/content-factory/README.md) w Pythonie.
 
 ## Baza danych
