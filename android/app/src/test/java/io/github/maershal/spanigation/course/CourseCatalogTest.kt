@@ -1,0 +1,133 @@
+package io.github.maershal.spanigation.course
+
+import io.github.maershal.spanigation.content.Packs
+import io.github.maershal.spanigation.content.valid
+import io.github.maershal.spanigation.domain.content.ContentPack
+import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.content.mixedParts
+import io.github.maershal.spanigation.domain.course.CourseCatalog
+import io.github.maershal.spanigation.domain.course.CourseForm
+import io.github.maershal.spanigation.domain.course.CourseStep
+import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
+import io.github.maershal.spanigation.domain.library.PackJoiner
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Runs on the whole library that comes with the app. */
+class CourseCatalogTest {
+    @Test
+    fun thereAre32LevelsAnd7MilestonesWithTheirOwnIds() {
+        assertEquals((1..32).toList(), CourseCatalog.levels.map { it.number })
+        assertEquals((1..7).toList(), CourseCatalog.milestones.map { it.number })
+        assertEquals(39, CourseCatalog.steps.map { it.id }.toSet().size)
+        assertEquals("L01", CourseCatalog.steps.first().id)
+        assertEquals("M7", CourseCatalog.steps.last().id)
+        assertEquals(
+            listOf("L09" to "M1", "L16" to "M2", "L18" to "M3", "L20" to "M4", "L23" to "M5", "L27" to "M6", "L32" to "M7"),
+            CourseCatalog.milestones.map { CourseCatalog.steps[CourseCatalog.steps.indexOf(it) - 1].id to it.id },
+        )
+    }
+
+    /** An older library without the four later tenses has no gap before them. */
+    @Test
+    fun laterTensesStandAtTheEnd() {
+        val later = setOf(VerbCategory.CONDITIONAL, VerbCategory.PROHIBITION, VerbCategory.SUBJUNCTIVE_PRESENT, VerbCategory.PLUPERFECT)
+        val first = CourseCatalog.steps.indexOfFirst { step -> step.categories.any { it in later } }
+        assertEquals("L24", CourseCatalog.steps[first].id)
+        assertTrue(CourseCatalog.steps.drop(first).all { step -> step.categories.all { it in later } })
+    }
+
+    @Test
+    fun everyGuideExists() {
+        val named = CourseCatalog.steps.mapNotNull { it.guideId }.toSet()
+        assertEquals(emptySet<String>(), named - Packs.guideIds)
+    }
+
+    @Test
+    fun everyLevelHasItsForms() {
+        val expected = listOf(
+            550, 318, 242, 242, 28, 40, 142, 115, 131, 1096, 174, 646, 359, 105, 50, 186,
+            1192, 24, 1114, 150, 527, 220, 455, 1096, 120, 498, 672, 668, 526, 416, 1078, 156,
+        )
+        val verbs = listOf(
+            102, 73, 61, 53, 9, 40, 38, 30, 40, 184, 29, 111, 70, 68, 25, 31,
+            200, 4, 187, 25, 151, 44, 138, 184, 20, 111, 150, 128, 93, 89, 181, 26,
+        )
+        val found = CourseCatalog.levels.associateWith { formsOf(it) }
+        assertEquals(expected, found.values.map { it.size })
+        assertEquals(verbs, found.values.map { forms -> forms.distinctBy { it.slot.verbId }.size })
+        assertTrue(found.values.all { it.size >= 24 })
+    }
+
+    @Test
+    fun noFormBelongsToTwoLevels() {
+        val all = CourseCatalog.levels.flatMap { formsOf(it) }
+        assertEquals(all.size, all.distinctBy { it.slot }.size)
+    }
+
+    @Test
+    fun formsWithoutAnExplanationAreNotLost() {
+        val categories = CourseCatalog.steps.flatMap { it.categories }.toSet()
+        val unexplained = library.filter { !it.hasBuild && it.slot.category in categories }
+        assertEquals(61, unexplained.size)
+        val byLevel = CourseCatalog.levels.associate { level -> level.id to formsOf(level).count { !it.hasBuild } }.filterValues { it > 0 }
+        assertEquals(mapOf("L27" to 25, "L30" to 36), byLevel)
+    }
+
+    @Test
+    fun milestonesHaveTheirSentencesOrForms() {
+        val categoryOf = library.associate { it.slot.formId to it.slot.category }
+        val sentences = CourseCatalog.milestones.filter { it.itemKind == ItemKind.EXERCISE }.map { step ->
+            packs.flatMap { it.exercises }
+                .count { categoryOf[it.formIds.first()] in step.categories && it.topic !in CourseCatalog.OTHER_TOPICS }
+        }
+        assertEquals(listOf(30, 34, 17, 8, 13), sentences)
+        val forms = CourseCatalog.milestones.filter { it.itemKind == ItemKind.FORM }.map { step ->
+            library.count { it.slot.category in step.categories }
+        }
+        assertEquals(listOf(4162, 4744), forms)
+    }
+
+    /** What the path shows under the name of a level is asked for in that level. */
+    @Test
+    fun examplesBelongToTheirLevels() {
+        for (level in CourseCatalog.levels) {
+            val answers = formsOf(level).flatMap { answers.getValue(it.slot.formId) }.toSet()
+            assertEquals(level.id, emptyList<String>(), level.examplesEs.split(", ") - answers)
+        }
+    }
+
+    @Test
+    fun lessonsAreShortAndMarkTheirSpanish() {
+        for (step in CourseCatalog.steps) {
+            assertEquals(step.id, 0, step.lessonPl.count { it == '*' } % 2)
+            assertTrue(step.id, mixedParts(step.lessonPl).any { it.isSpanish } && step.lessonPl.length in 60..330)
+        }
+    }
+
+    private fun formsOf(level: CourseStep.Level) = library.filter { it.slot.category == level.category && level.rule.accepts(it) }
+
+    private companion object {
+        lateinit var verbs: Map<String, Verb>
+
+        val packs: List<ContentPack> = PackJoiner().let { joiner ->
+            joiner.add(valid(Packs.starter))
+            // Places in the ranking of the first verbs come from a later pack.
+            val additions = APPROVED_LIBRARY.map { joiner.add(valid(Packs.bundled(it.packId), joiner.known)).content }
+            verbs = joiner.known.verbs
+            listOf(valid(Packs.starter)) + additions
+        }
+
+        val answers: Map<String, List<String>> = packs.flatMap { it.forms }.associate { it.id to it.answers }
+
+        val library: List<CourseForm> = packs.flatMap { it.builds }.groupBy { it.formId }.let { builds ->
+            packs.flatMap { it.forms }.map { form ->
+                val verb = verbs.getValue(form.slot.verbId)
+                CourseForm.of(form, verb.lemma, verb.pronominal == true, verb.rank, builds[form.id].orEmpty())
+            }
+        }
+    }
+}

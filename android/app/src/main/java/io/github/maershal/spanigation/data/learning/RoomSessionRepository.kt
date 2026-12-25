@@ -105,10 +105,7 @@ class RoomSessionRepository(
             val open = openSession(ItemKind.FORM)
             if (open?.current != null) return@withTransaction StartResult.AlreadyOpen(open)
 
-            val states = dao.statesForPlanning(ItemKind.FORM).associateBy { it.itemId }
-            val candidates = dao.activeForms(ids).map {
-                candidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision, FormFilter(), states[it.id])
-            }
+            val candidates = namedForms(ids)
             if (candidates.isEmpty()) return@withTransaction StartResult.NothingToAsk(null)
             val seed = newSeed()
             // Advanced tenses too, so that "Powtórz błędy" after the round finds every form of it.
@@ -118,6 +115,36 @@ class RoomSessionRepository(
         }
     }
 
+    override suspend fun startCourse(
+        kind: ItemKind,
+        itemIds: List<String>,
+        stepId: String,
+        answerMethod: AnswerMethod,
+        isCheck: Boolean,
+    ): StartResult {
+        val ids = itemIds.toSet()
+        require(ids.size in 1..SessionPlanner.MAX_QUESTIONS) { "A round of the path with ${ids.size} questions" }
+        return database.withTransaction {
+            val open = openSession(SessionKind.COURSE)
+            if (open?.current != null) return@withTransaction StartResult.AlreadyOpen(open)
+
+            val filter = SessionFilter(
+                forms = FormFilter(withAdvanced = true),
+                formIds = if (kind == ItemKind.FORM) ids else emptySet(),
+                exerciseIds = if (kind == ItemKind.EXERCISE) ids else emptySet(),
+                courseStepId = stepId,
+                isCourseCheck = isCheck,
+            )
+            val candidates = if (kind == ItemKind.FORM) namedForms(ids) else candidates(kind, filter)
+            if (candidates.isEmpty()) return@withTransaction StartResult.NothingToAsk(null)
+            val seed = newSeed()
+            val request = SessionRequest(kind, filter, answerMethod = answerMethod)
+            store(request, SessionPlanner.planAll(candidates, seed), seed, clock.instant(), open, SessionKind.COURSE)
+        }
+    }
+
+    override suspend fun resumeCourse(): Session? = database.withTransaction { openSession(SessionKind.COURSE) }
+
     /** Call it in a transaction. [finished] is an open round without any question left. */
     private suspend fun store(
         request: SessionRequest,
@@ -125,13 +152,14 @@ class RoomSessionRepository(
         seed: Long,
         now: Instant,
         finished: Session?,
+        sessionKind: SessionKind = request.kind.toSessionKind(),
     ): StartResult.Started {
         // A round whose summary was never dismissed must not block a new one.
         finished?.let { closeAndClear(it.id) }
         val row = SessionEntity(
             id = UUID.randomUUID().toString(),
-            kind = request.kind.toSessionKind(),
-            openKind = request.kind.toSessionKind(),
+            kind = sessionKind,
+            openKind = sessionKind,
             correctionsOnly = request.correctionsOnly,
             filters = FilterSnapshot.encode(request.filter),
             seed = seed,
@@ -143,7 +171,7 @@ class RoomSessionRepository(
         )
         dao.insertSession(row)
         dao.insertOccurrences(plan.mapIndexed { position, question -> question.toEntity(row, position, request.filter) })
-        return StartResult.Started(checkNotNull(openSession(request.kind)))
+        return StartResult.Started(checkNotNull(openSession(sessionKind)))
     }
 
     override suspend fun resume(kind: ItemKind): Session? = database.withTransaction { openSession(kind) }
@@ -229,9 +257,11 @@ class RoomSessionRepository(
     private suspend fun askedForm(row: OccurrenceEntity): String? =
         if (row.kind == ItemKind.FORM) row.itemId else dao.targetForm(row.itemId)
 
+    private suspend fun openSession(kind: ItemKind): Session? = openSession(kind.toSessionKind())
+
     /** Reads the open round after skipping every current question that can no longer be asked as planned. */
-    private suspend fun openSession(kind: ItemKind): Session? {
-        val row = dao.openSession(kind.toSessionKind()) ?: return null
+    private suspend fun openSession(kind: SessionKind): Session? {
+        val row = dao.openSession(kind) ?: return null
         val questions = dao.occurrences(row.id).toMutableList()
         val filter = FilterSnapshot.decodeOrNull(row.filters) ?: SessionFilter()
         var position = row.currentPosition
@@ -250,6 +280,14 @@ class RoomSessionRepository(
         }
         if (position != row.currentPosition) dao.moveTo(row.id, position)
         return row.toDomain(questions, position)
+    }
+
+    /** Active forms with these IDs, also those switched off in practice. */
+    private suspend fun namedForms(ids: Set<String>): List<PlanCandidate> {
+        val states = dao.statesForPlanning(ItemKind.FORM).associateBy { it.itemId }
+        return dao.activeForms(ids).map {
+            candidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision, FormFilter(), states[it.id])
+        }
     }
 
     private suspend fun candidates(kind: ItemKind, filter: SessionFilter): List<PlanCandidate> {

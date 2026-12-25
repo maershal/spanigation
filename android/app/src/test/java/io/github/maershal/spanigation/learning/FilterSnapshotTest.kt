@@ -62,6 +62,18 @@ class FilterSnapshotTest {
     }
 
     @Test
+    fun roundOfThePathIsNotASniperRoundAndAnOldFilterNamesNoStep() {
+        val filter = SessionFilter(FormFilter(withAdvanced = true), formIds = setOf("hablar.pres.1sg"), courseStepId = "L01", isCourseCheck = true)
+        val decoded = FilterSnapshot.decodeOrNull(FilterSnapshot.encode(filter))
+        assertEquals(filter, decoded)
+        assertEquals(false, decoded?.isSniper)
+        val old = FilterSnapshot.decodeOrNull("""{"withAdvanced":true,"formIds":["ser.impf.1sg"]}""")
+        assertNull(old?.courseStepId)
+        assertEquals(false, old?.isCourseCheck)
+        assertEquals(true, old?.isSniper)
+    }
+
+    @Test
     fun unreadableFiltersAreNull() {
         assertEquals(SessionFilter(), FilterSnapshot.decodeOrNull("{}"))
         val unreadable = listOf(

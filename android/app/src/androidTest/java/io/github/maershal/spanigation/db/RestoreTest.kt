@@ -316,6 +316,23 @@ class RestoreTest {
         assertEquals(a.dump().getValue("review_states"), b.dump().getValue("review_states"))
     }
 
+    /** The version before the path had neither its table nor its rounds. */
+    @Test
+    fun backupFromBeforeThePathLeavesItEmpty() = runBlocking {
+        fillA()
+        a.execute("DELETE FROM sessions WHERE kind = 'COURSE'")
+        save()
+        documents.content = edited(documents.content!!, dropped = "course_progress") { lines ->
+            lines.filterNot { it.kind == "course_progress" }.map { line ->
+                if (line.kind == "personal-backup") line.replace(VERSION, "\"databaseVersion\":${SpanigationDatabase.VERSION - 1}") else line
+            }
+        }
+        accepted(restore())
+        assertDone()
+        assertEquals(0, b.long("SELECT COUNT(*) FROM course_progress"))
+        assertEquals(a.dump().getValue("attempts"), b.dump().getValue("attempts"))
+    }
+
     @Test
     fun everydayBuildRefusesExamples() = runBlocking {
         a.loadStarterDeck()

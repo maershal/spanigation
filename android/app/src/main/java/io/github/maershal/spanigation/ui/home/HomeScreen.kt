@@ -51,6 +51,9 @@ import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.course.CourseCatalog
+import io.github.maershal.spanigation.domain.course.CourseStep
+import io.github.maershal.spanigation.domain.course.CourseSummary
 import io.github.maershal.spanigation.domain.learning.HardForm
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.Score
@@ -62,12 +65,14 @@ import io.github.maershal.spanigation.ui.CardIconButton
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
+import io.github.maershal.spanigation.ui.course.titleOf
 import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.polishWeekday
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.progress.DailyGoal
 import io.github.maershal.spanigation.ui.progress.GoalWall
+import io.github.maershal.spanigation.ui.progress.ShareBar
 import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.repeatMistakesText
 import io.github.maershal.spanigation.ui.slotLabel
@@ -90,6 +95,7 @@ class HomeActions(
     val onOpenForm: (FormSlot) -> Unit = {},
     /** Opens the library at what is switched off in practice. */
     val onShowSwitchedOff: () -> Unit = {},
+    val onCoursePath: () -> Unit = {},
 )
 
 /** "Dzisiaj": the goal of the day with the main action, the set, and short ways to what is worth repeating. */
@@ -114,6 +120,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
                     )
                 }
                 SetCard(practice, actions.onChangeSet)
+                if (state.deck is StarterDeckState.Ready) state.course?.let { CourseCard(it, actions.onCoursePath) }
                 Shortcuts(practice.overview, actions)
                 state.recent?.hardest?.let { HardestForm(it, actions.onOpenForm) }
             }
@@ -250,6 +257,42 @@ private fun SetCard(practice: PracticeInfo.Ready, onChange: () -> Unit) {
                     SecondaryText(AnnotatedString(stringResource(note)))
                 }
             }
+        }
+    }
+}
+
+/** The way to the path, which is optional: nothing on this screen depends on it. */
+@Composable
+private fun CourseCard(course: CourseSummary, onOpen: () -> Unit) {
+    val total = CourseCatalog.levels.size
+    Surface(
+        onClick = onOpen,
+        modifier = Modifier.fillMaxWidth().semantics { role = Role.Button },
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surface,
+    ) {
+        Row(Modifier.padding(start = 20.dp, end = 12.dp, top = 16.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(R.string.course_title), style = MaterialTheme.typography.titleLarge)
+                SecondaryText(
+                    when (val current = course.current) {
+                        null -> AnnotatedString(stringResource(R.string.course_all_passed, total))
+                        is CourseStep.Milestone -> titleOf(current)
+                        is CourseStep.Level -> buildAnnotatedString {
+                            append(stringResource(R.string.course_level_of, current.number, total))
+                            append(" · ")
+                            append(titleOf(current))
+                        }
+                    },
+                )
+                ShareBar(course.passedLevels, total)
+            }
+            Icon(
+                painter = painterResource(R.drawable.ic_chevron_right),
+                contentDescription = null,
+                modifier = Modifier.padding(start = 8.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -406,6 +449,7 @@ private val PreviewState = HomeState(
         ),
     ),
     wall = DailyGoal(answers = 12, goal = 20).let { GoalWall(it, it.tileCategories(VerbCategory.entries.take(4))) },
+    course = CourseSummary(passedLevels = 9, current = CourseCatalog.step("L10")),
     recent = Recent(3, HardForm(FormSlot("hacer", VerbCategory.PRETERITE, Person.THIRD_SINGULAR), "hacer", Score(1, 5))),
 )
 

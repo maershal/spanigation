@@ -1080,7 +1080,7 @@ private fun Gap() {
 }
 
 @Composable
-private fun Solution(answers: List<String>, modifier: Modifier = Modifier) {
+internal fun Solution(answers: List<String>, modifier: Modifier = Modifier) {
     Text(
         text = spanish(answers.first()),
         style = MaterialTheme.typography.headlineMedium,

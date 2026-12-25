@@ -28,8 +28,14 @@ enum class ChangeKind {
  * What an explanation shows, worked out from its blocks alone, so nothing is claimed that they do not say.
  * [parts] are the blocks with every replacement cut down to the letters that differ: *ten → tuv* is *t*, *en → uv*.
  * [changed] are the indexes of parts that depart from the regular pattern.
+ * [stemTags] name the frequent changes of the stem without accents, e.g. *e->ie* in *pienso* and *+g* in *tengo*.
  */
-data class FormChange(val kind: ChangeKind, val parts: List<BuildBlock>, val changed: Set<Int>) {
+data class FormChange(
+    val kind: ChangeKind,
+    val parts: List<BuildBlock>,
+    val changed: Set<Int>,
+    val stemTags: Set<String> = emptySet(),
+) {
     /**
      * Equal for forms of one person and tense that are built in the same way, e.g. *tengo* and *salgo*. What is taken
      * off the infinitive does not count, because *-er* and *-ir* often lead to the same ending.
@@ -80,13 +86,20 @@ data class FormChange(val kind: ChangeKind, val parts: List<BuildBlock>, val cha
                     if (kind != null) put(index, kind)
                 }
             }
+            val stemTags = changes.filterValues { it == ChangeKind.STEM }.keys.mapNotNullTo(mutableSetOf()) { index ->
+                when (val part = parts[index]) {
+                    is BuildBlock.Replace -> "${plain(part.from)}->${plain(part.to)}"
+                    is BuildBlock.Add -> "+${part.text}"
+                    is BuildBlock.Keep, is BuildBlock.Remove -> null
+                }
+            }
             // An unusual ending of an unusual stem, as in *tuve*, belongs to that stem and is not marked on its own.
             if (changes.values.any { it == ChangeKind.IRREGULAR }) {
-                return FormChange(ChangeKind.IRREGULAR, parts, changes.keys)
+                return FormChange(ChangeKind.IRREGULAR, parts, changes.keys, stemTags)
             }
             val ending = endingKind(slot, build.input, parts.take(endingStart), parts.drop(endingStart), hasEnclitic)
             val endingParts = if (ending == ChangeKind.REGULAR) emptySet() else (endingStart..<parts.size).toSet()
-            return FormChange((changes.values + ending).max(), parts, changes.keys + endingParts)
+            return FormChange((changes.values + ending).max(), parts, changes.keys + endingParts, stemTags)
         }
 
         /** The whole infinitive is replaced and at most a pronoun is added: *ser → soy*, *me + ir → voy − se*. */

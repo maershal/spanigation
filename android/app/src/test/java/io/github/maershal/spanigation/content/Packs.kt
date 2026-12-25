@@ -58,6 +58,9 @@ object Packs {
     /** One of the packs that come with the app. */
     fun bundled(packId: String) = text("content/$packId.json")
 
+    /** Files of the guides are named after their IDs. */
+    val guideIds: Set<String> = checkNotNull(repository.resolve("content/grammar").list()).mapTo(mutableSetOf()) { it.removeSuffix(".json") }
+
     /** Small valid pack that uses every list and every optional field. */
     val complete = small(
         """, "examples": [

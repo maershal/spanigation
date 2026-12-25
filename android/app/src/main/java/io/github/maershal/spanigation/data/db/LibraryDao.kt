@@ -176,6 +176,51 @@ interface LibraryDao {
     @Query("SELECT * FROM build_blocks WHERE formId IN (:formIds) ORDER BY formId, answer, position")
     suspend fun buildBlocksForForms(formIds: Collection<String>): List<BuildBlockEntity>
 
+    @Query(
+        """
+        SELECT b.* FROM builds b JOIN forms f ON f.id = b.formId
+        WHERE b.active AND f.active AND f.category = :category ORDER BY b.formId, b.answer
+        """,
+    )
+    suspend fun buildsForCategory(category: String): List<BuildEntity>
+
+    @Query(
+        """
+        SELECT k.* FROM build_blocks k JOIN forms f ON f.id = k.formId
+        WHERE f.active AND f.category = :category ORDER BY k.formId, k.answer, k.position
+        """,
+    )
+    suspend fun buildBlocksForCategory(category: String): List<BuildBlockEntity>
+
+    /** Every form of one tense with its first answer and what the path needs to know about its verb. */
+    @Query(
+        """
+        SELECT f.id, f.verbId, f.person, a.text AS answer, v.lemma, v.pronominal, v.rank
+        FROM forms f JOIN verbs v ON v.id = f.verbId JOIN answers a ON a.formId = f.id AND a.position = 0
+        WHERE f.active AND v.active AND f.category = :category
+        """,
+    )
+    suspend fun courseForms(category: String): List<CourseFormRow>
+
+    @Query(
+        """
+        SELECT f.category, COUNT(*) AS count FROM forms f JOIN verbs v ON v.id = f.verbId
+        WHERE f.active AND v.active GROUP BY f.category
+        """,
+    )
+    suspend fun countFormsByCategory(): List<CategoryCountRow>
+
+    /** By the tense of the target form, without sentences of [otherTopics]. */
+    @Query(
+        """
+        SELECT f.category, COUNT(*) AS count
+        FROM exercises e JOIN exercise_forms ef ON ef.exerciseId = e.id AND ef.position = 0
+            JOIN forms f ON f.id = ef.formId JOIN verbs v ON v.id = f.verbId
+        WHERE e.active AND f.active AND v.active AND e.topic NOT IN (:otherTopics) GROUP BY f.category
+        """,
+    )
+    suspend fun countSentencesByCategory(otherTopics: Collection<String>): List<CategoryCountRow>
+
     /**
      * Blocks of all forms of one tense, except of [verbId], that change something besides the ending. The most frequent
      * verbs come first. Words before a form, such as *he* or *me*, end with a space and are no change.
@@ -394,6 +439,18 @@ data class ExerciseGroupRow(
 data class ChangedFormRow(val verbId: String, val person: String, @Embedded val block: BuildBlockEntity)
 
 data class VerbFormRow(val id: String, val verbId: String, val lemma: String, val rank: Int?)
+
+data class CourseFormRow(
+    val id: String,
+    val verbId: String,
+    val person: String,
+    val answer: String,
+    val lemma: String,
+    val pronominal: Boolean?,
+    val rank: Int?,
+)
+
+data class CategoryCountRow(val category: String, val count: Int)
 
 data class CandidateRow(
     val id: String,

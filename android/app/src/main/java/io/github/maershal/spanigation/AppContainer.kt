@@ -11,6 +11,8 @@ import io.github.maershal.spanigation.data.backup.RoomPersonalBackup
 import io.github.maershal.spanigation.data.backup.RoomPersonalRestore
 import io.github.maershal.spanigation.data.content.AndroidPackFiles
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
+import io.github.maershal.spanigation.data.course.RoomCoursePool
+import io.github.maershal.spanigation.data.course.RoomCourseProgressRepository
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.domino.AssetDominoRepository
 import io.github.maershal.spanigation.data.exercises.FOLDER
@@ -37,6 +39,8 @@ import io.github.maershal.spanigation.domain.backup.PersonalBackup
 import io.github.maershal.spanigation.domain.backup.PersonalRestore
 import io.github.maershal.spanigation.domain.backup.StartupRestoreState
 import io.github.maershal.spanigation.domain.content.ContentPackReader
+import io.github.maershal.spanigation.domain.course.CoursePool
+import io.github.maershal.spanigation.domain.course.CourseProgressRepository
 import io.github.maershal.spanigation.domain.domino.DominoRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
@@ -112,8 +116,11 @@ class AppContainer(context: Context) {
         RoomProgressRepository(database, Clock.systemUTC(), ZoneId::systemDefault, timeSignals)
     val drafts = DraftKeeper(sessions::saveDraft, storageScope)
 
-    /** Separate, because an open quiz and an open practice round may both have a text on its way. */
+    /** Separate, because an open quiz, a step of the path and a practice round may all have a text on its way. */
     val quizDrafts = DraftKeeper(sessions::saveDraft, storageScope)
+    val courseDrafts = DraftKeeper(sessions::saveDraft, storageScope)
+    val coursePool: CoursePool = RoomCoursePool(database, library, storageScope)
+    val courseProgress: CourseProgressRepository = RoomCourseProgressRepository(database, sessions, Clock.systemUTC())
     private val dataStoreSettings = DataStoreSettingsRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("settings") },
     )
@@ -125,7 +132,7 @@ class AppContainer(context: Context) {
     )
     val guideProgress: GuideProgressRepository = dataStoreGuideProgress
     private val roomBackup = RoomPersonalBackup(
-        database, dataStoreSettings, dataStoreGuideProgress, listOf(drafts, quizDrafts),
+        database, dataStoreSettings, dataStoreGuideProgress, listOf(drafts, quizDrafts, courseDrafts),
         AndroidBackupDocuments(appContext.contentResolver), appContext.cacheDir.resolve("backup"),
         appInfo, Clock.systemUTC(), ZoneId::systemDefault,
     )
@@ -135,8 +142,8 @@ class AppContainer(context: Context) {
     /** Until it is [StartupRestoreState.READY], the preferences may not belong to what is in the database. */
     val restoreState: StateFlow<StartupRestoreState> = pendingRestore.state
     private val roomRestore = RoomPersonalRestore(
-        appContext, database, SpanigationDatabase.FILE_NAME, dataStoreSettings, dataStoreGuideProgress, listOf(drafts, quizDrafts),
-        pendingRestore, AndroidBackupDocuments(appContext.contentResolver), appContext.cacheDir.resolve("backup"),
+        appContext, database, SpanigationDatabase.FILE_NAME, dataStoreSettings, dataStoreGuideProgress,
+        listOf(drafts, quizDrafts, courseDrafts), pendingRestore, AndroidBackupDocuments(appContext.contentResolver), appContext.cacheDir.resolve("backup"),
         appInfo.isTrialBuild, Clock.systemUTC(), storageScope,
     )
     val restore: PersonalRestore = roomRestore

@@ -24,6 +24,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
@@ -36,6 +37,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
@@ -354,6 +356,34 @@ class MainActivityTest {
         openSection("Quizy")
         tap("Zakończ rundę")
         composeRule.waitUntilExactlyOneExists(start, TIMEOUT)
+        assertEquals(before, storedAttempts())
+    }
+
+    /** Dzisiaj → the path → a step far ahead → a round, and the same way back. Nothing is answered. */
+    @Test
+    fun pathLeadsToAnyStepAndHidesTheSectionsOnlyThere() {
+        waitFor("Zestaw")
+        val before = storedAttempts()
+        val card = hasText("Ścieżka nauki") and hasClickAction()
+        composeRule.waitUntilExactlyOneExists(card, TIMEOUT)
+        composeRule.onNode(card).performScrollTo().performClick()
+        composeRule.waitUntilExactlyOneExists(section("Dzisiaj") and isSelected(), TIMEOUT)
+        val step = hasText("Poziom 32", substring = true) and hasClickAction()
+        composeRule.waitUntilExactlyOneExists(hasScrollToNodeAction(), TIMEOUT)
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(step)
+        composeRule.onNode(step).performClick()
+        waitFor("Zacznij quiz (5 pytań)")
+        composeRule.onNode(section("Dzisiaj")).assertDoesNotExist()
+        composeRule.onNodeWithText("Zacznij quiz (5 pytań)").performClick()
+        waitFor("Pytanie 1 z 5")
+        tap("Zakończ i zobacz błędy")
+        waitFor("Jeszcze bez odpowiedzi")
+        back()
+        waitFor("Zacznij quiz (5 pytań)")
+        back()
+        composeRule.waitUntilExactlyOneExists(section("Dzisiaj") and isSelected(), TIMEOUT)
+        back()
+        waitFor("Zestaw")
         assertEquals(before, storedAttempts())
     }
 

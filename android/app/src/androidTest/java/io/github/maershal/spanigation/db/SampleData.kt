@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.db
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
+import io.github.maershal.spanigation.data.course.RoomCourseProgressRepository
 import io.github.maershal.spanigation.data.grammar.DataStoreGuideProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
@@ -14,6 +15,8 @@ import io.github.maershal.spanigation.domain.backup.StoredPreference.BooleanValu
 import io.github.maershal.spanigation.domain.backup.StoredPreference.FloatValue
 import io.github.maershal.spanigation.domain.backup.StoredPreference.IntValue
 import io.github.maershal.spanigation.domain.backup.StoredPreference.StringValue
+import io.github.maershal.spanigation.domain.course.CourseMode
+import io.github.maershal.spanigation.domain.course.CourseScore
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.Draft
 import io.github.maershal.spanigation.domain.learning.GradingResult
@@ -94,6 +97,14 @@ class SampleData(private val db: TestDatabase) {
         assertTrue(sessions.saveDraft(typed.key, Draft("ha\"b", cursor = 2, version = 3)))
         val quiz = start(SessionRequest(ItemKind.EXERCISE, answerMethod = AnswerMethod.TYPED))
         assertTrue(sessions.saveDraft(quiz.current!!.key, Draft("fui", cursor = 1, version = 1)))
+        val course = RoomCourseProgressRepository(db.database, sessions, TestDatabase.clock)
+        assertTrue(course.finish(startCourse("L12").id, "L12", CourseMode.CHECK, CourseScore(9, 10)))
+        startCourse("L12")
+    }
+
+    private suspend fun startCourse(stepId: String): Session {
+        val result = sessions.startCourse(ItemKind.FORM, listOf("hablar.pret.1sg", "hablar.pret.3sg"), stepId, AnswerMethod.TYPED)
+        return (result as StartResult.Started).session
     }
 
     /** Another form of the same verb, so that the grade names the forms that were mistaken. */
@@ -129,7 +140,7 @@ class SampleData(private val db: TestDatabase) {
 
     companion object {
         val TABLES = setOf(
-            "answers", "attempts", "build_blocks", "builds", "categories", "changes", "drafts", "exercise_forms", "exercises",
+            "answers", "attempts", "build_blocks", "builds", "categories", "changes", "course_progress", "drafts", "exercise_forms", "exercises",
             "favorites", "forms", "hint_permissions", "import_batches", "not_applicable", "note_examples", "notes",
             "practice_exclusions", "review_states", "session_occurrences", "sessions", "verb_examples", "verbs",
         )
