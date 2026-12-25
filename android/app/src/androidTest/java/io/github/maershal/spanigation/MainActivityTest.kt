@@ -245,7 +245,7 @@ class MainActivityTest {
         openSettings()
         withPickerAnswering(Intent.ACTION_CREATE_DOCUMENT, copy) {
             tap("Zapisz kopię")
-            composeRule.waitUntilExactlyOneExists(hasText("Kopia zapisana i sprawdzona", substring = true), TIMEOUT)
+            composeRule.waitUntilExactlyOneExists(hasText("Kopia zapisana i sprawdzona", substring = true), COPY_TIMEOUT)
         }
         back()
         // Today differs from the copy: the round goes on and ends.
@@ -260,14 +260,14 @@ class MainActivityTest {
         openSettings()
         withPickerAnswering(Intent.ACTION_OPEN_DOCUMENT, copy) {
             tap("Odtwórz kopię")
-            waitFor("Co się zmieni")
+            waitFor("Co się zmieni", COPY_TIMEOUT)
         }
         waitFor("Oceny: ${before + 1} → $before")
         waitFor("Trwająca runda: Nie → Tak")
         tap("Zastąp moje dane")
         waitFor("Zastąp")
         composeRule.onNodeWithText("Zastąp").performClick()
-        waitFor("Dane odtworzone z kopii.")
+        waitFor("Dane odtworzone z kopii.", COPY_TIMEOUT)
         assertEquals(before, storedAttempts())
         back()
         tap("Wznów · karta 3/10")
@@ -795,10 +795,13 @@ class MainActivityTest {
     }
 
     /** Settings and the library are read from disk, which the Compose test clock does not wait for. */
-    private fun waitFor(text: String) = composeRule.waitUntilExactlyOneExists(hasText(text), TIMEOUT)
+    private fun waitFor(text: String, timeout: Long = TIMEOUT) = composeRule.waitUntilExactlyOneExists(hasText(text), timeout)
 
     private companion object {
         const val TIMEOUT = 30_000L
+
+        /** The whole library is written or read, which alone takes from 26 to 30 s on an emulator. */
+        const val COPY_TIMEOUT = 90_000L
         const val OPEN_QUESTIONS = "SELECT COUNT(*) FROM session_occurrences WHERE sessionId IN (SELECT id FROM sessions WHERE openKind = 'PRACTICE')"
         const val PRETERITE = "Pretérito perfecto simple (indefinido)"
     }
