@@ -41,7 +41,9 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Ćwicz tylko *hacer*” na ekranie czasownika rozpoczyna rundę z jednego czasownika, a „Mapa opanowania” pokazuje dla każdego czasu i osoby, czy forma jest nowa, w nauce czy pewna.
 
-- „Poradnik” na dolnym pasku zbiera wszystkie przewodniki. Wyszukiwarka szuka naraz w tematach i w 20 czasach, bez polskich znaków i akcentów. Kobaltowa karta „Koniugacje i czasy” otwiera „Mapę czasów”, listę czasów i cztery najczęstsze czasy. Tematy stoją na kafelkach według działu lub poziomu, a przeczytane oznacza się przełącznikiem na końcu przewodnika.
+- „Poradnik” na dolnym pasku zbiera wszystkie przewodniki. Wyszukiwarka szuka naraz w tematach i w 20 czasach, bez polskich znaków i akcentów. Kobaltowa karta „Koniugacje i czasy” otwiera „Mapę czasów”, listę czasów i cztery najczęstsze czasy. Szuka też w ramkach i tabelach, od trzech znaków, i otwiera przewodnik na znalezionej sekcji. Tematy stoją na kafelkach według działu lub poziomu, a przeczytane oznacza się przełącznikiem na końcu przewodnika. Nad nimi widać, ile przewodników jest przeczytanych, a „Tylko nieprzeczytane” ukrywa resztę.
+
+- Przewodnik gramatyczny ma u góry przyciski sekcji i cienki pasek postępu czytania, a na końcu kartę „Dalej w dziale” z następnym nieprzeczytanym przewodnikiem.
 
 - „Przewodnik po czasach” w Poradniku opisuje 20 czasów: regułę, końcówki, nieregularności, częste określenia i zdanie z *hablar*. Przykład prowadzi do odmiany czasownika, gdy hasło jest w bibliotece. Czas bez danych mówi, że notki i form jeszcze nie zaimportowano.
 
@@ -267,6 +269,21 @@ Zauważone na emulatorze: pasek w trzech rzędach zajmuje ok. 1/3 ekranu 320 dp 
 Niewykonane: telefon, TalkBack.
 
 Różnice wobec opisu etapu: „Indefinido vs imperfecto” ma sześć sekcji, bo doszedł Suwak czasu. „przesz” znajduje osiem czasów, a nie cztery jak na makiecie, bo opis etapu nadaje słowo „przeszły” ośmiu. Na 360 dp skróty czasów stoją 2 × 2, przyciski jeden pod drugim, a „Przeczytane” pod tytułem kafelka, bo obok siebie by się nie zmieściły.
+
+## Nawigacja w Poradniku
+
+2026-12-25 ([decyzja](DECISIONS.md) 310). Zbiorczy postęp i filtr nieprzeczytanych, szukanie w ramkach i tabelach ze skokiem do sekcji, przyciski sekcji, pasek czytania i „Dalej w dziale”. Baza zostaje w wersji 7, a uprawnienia, biblioteki, `guide_progress`, `content/` i `APPROVED_GUIDES` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny. W `docs/01-Wymagania.md` zmieniono tylko wiersz „Poradnik”, w brzmieniu właściciela.
+
+Wykonane w chmurze:
+- Testy lokalne, lint i kompilacja, także testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `GuideHubFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `ScreenColumnTest` i `MainActivityTest`. Nie przechodzi tylko `turnedPhoneKeepsTheQueryAndTheSections`, bo obrotu telefonu nie da się tam sprawdzić.
+- Zrzuty obejrzane na 411 dp w obu motywach i na 320 dp z tekstem 200%.
+
+Emulator na `42d3a57`, z 15 przewodnikami: te same pięć klas, 72 z 72 bez powtórek i pominięć. Ręcznie na 411 dp: „aburrido” otwiera „Ser vs estar” na sekcji z przymiotnikami, obrót tam i z powrotem zachowuje miejsce, a pasek czytania stoi tuż pod paskiem stanu w obu motywach. Po wciągnięciu 5 przewodników fali 2 i eksportu kopii powtórzono tylko testy lokalne i Robolectric.
+
+Niewykonane: telefon, TalkBack.
+
+Różnice wobec opisu etapu: przywracanie przewinięcia pyta o zgodę przy każdym ruchu (`canRestore`), a nie dostaje jej raz jako wartość, bo inaczej mogłoby cofnąć skok, zanim ekran się przerysuje. Filtr czyści się też po odznaczeniu jedynego przeczytanego przewodnika. Liczniki działów liczą również przewodniki ukryte filtrem.
 
 ## Suwak czasu
 

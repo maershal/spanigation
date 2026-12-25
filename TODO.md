@@ -410,3 +410,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie właściciela: zapis do pamięci telefonu i na dysk w chmurze.
 - [ ] Na telefonie z TalkBackiem: odczyt przygotowania, zapisu i wyniku.
 - [ ] Rozważyć inną nazwę niż „Szkice” w wyniku kopii: liczy tylko szkice paczek, więc przy rundzie z wpisanym tekstem pokazuje 0, choć ten tekst jest w kopii.
+
+## Po nawigacji w Poradniku
+- [x] Testy na emulatorze: `GuideHubFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `ScreenColumnTest` i `MainActivityTest` (72 z 72 na `42d3a57`, 2026-12-25).
+- [ ] Po obrocie do poziomu widać trochę dalszy fragment sekcji, bez jej tytułu.
+- [ ] Właściciel, na Pixelu 8 Pro w obu motywach: wygoda przycisków sekcji i widoczność paska czytania (3 dp).
+- [ ] Na telefonie z TalkBackiem: po „Przejdź do sekcji” strona się przewija, ale czytnik zostaje przy przycisku.

@@ -107,7 +107,7 @@ Docelowo dolny pasek ma pięć pozycji z ikoną i podpisem. Pojawia się dopiero
 |---|---|
 | **Dzisiaj** | Ćwicz → karta ↔ Książka → powrót do tej samej karty. Po ostatniej ocenie: podsumowanie. Osobno: Powtórz błędy, Zmień zestaw, Ustawienia. |
 | **Quizy** | Zdania z lukami → poziom i zestaw → pytanie → wyjaśnienie → następne pytanie lub podsumowanie. Osobno: lista dodatkowych ćwiczeń offline. |
-| **Poradnik** | Wyszukiwarka tematów i 20 czasów, wyróżniona karta „Koniugacje i czasy” (Mapa czasów i lista czasów), przewodniki gramatyczne według działu lub poziomu oraz oznaczanie przeczytanych. |
+| **Poradnik** | Wyszukiwarka tematów (także ramek i tabel od 3 znaków, ze skokiem do sekcji) i 20 czasów, wyróżniona karta „Koniugacje i czasy” (Mapa czasów i lista czasów), zbiorczy postęp czytania i filtr nieprzeczytanych, przewodniki gramatyczne według działu lub poziomu (ze skokiem do sekcji, paskiem czytania i kartą „Dalej w dziale”) oraz oznaczanie przeczytanych. |
 | **Biblioteka** | Szukaj → hasło → wszystkie czasy lub przykłady → powrót do tej samej listy. Dodaj → ręcznie lub z paczki → podgląd → szkic → zatwierdzenie. |
 | **Postępy** | Okres → wyniki według sposobu odpowiedzi → lista trudnych form → powtórka lub podgląd w bibliotece. |
 
