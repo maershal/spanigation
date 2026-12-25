@@ -352,7 +352,7 @@ Wykonane w chmurze:
 - 469 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów. Kolejność rundy „Sojusznika” bez priorytetu porównano z wynikiem kodu sprzed zmiany.
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 66 z 66 testów, w tym układ przy 320 dp z tekstem 200% w obu motywach.
 
-Emulator: jeszcze nie uruchomiono.
+Emulator, sześć tych samych klas na `588e053`: 57 z 58 testów. `DominoFlowTest.formCanBeTypedAndItsAccentPutWithTheBar` raz nie doczekał się „Dobrze!”, a w dwóch powtórkach przeszedł. Był niestabilny już wcześniej, a przyczyny nie ustalono. Po połączeniu z nawigacją Poradnika, na `d476819`: `GrammarFlowTest` i `GrammarNavigationTest`, 35 z 35. Pozostałych czterech klas na `d476819` nie powtórzono. Ręcznie na `d476819`, przy 411 dp: z przewodnika do „Domina”, stamtąd do obu przewodników i z powrotem do tego samego zdania oraz do tego samego miejsca przewodnika.
 
 Niewykonane: telefon, TalkBack.
 
