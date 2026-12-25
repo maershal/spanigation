@@ -68,8 +68,9 @@ class GuideSearchTest {
         assertEquals(
             "A title or a keyword, in the usual order",
             listOf(
-                "indefinido-vs-imperfecto", "gustar-i-podobne", "zaimki-osobowe-i-ty", "przymiotniki-i-stopniowanie",
-                "przyimki-podstawowe", "por-vs-para", "pytania-i-przeczenia", "falszywi-przyjaciele", "rzeczowniki-rodzaj-liczba",
+                "indefinido-vs-imperfecto", "gustar-i-podobne", "saber-vs-conocer", "zaimki-osobowe-i-ty",
+                "przymiotniki-i-stopniowanie", "muy-czy-mucho", "przyimki-podstawowe", "por-vs-para", "czasowniki-z-przyimkami",
+                "pytania-i-przeczenia", "falszywi-przyjaciele", "rzeczowniki-rodzaj-liczba",
             ),
             ids("p"),
         )

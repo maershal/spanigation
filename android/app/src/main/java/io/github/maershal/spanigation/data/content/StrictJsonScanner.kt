@@ -12,8 +12,11 @@ internal class JsonSyntaxException(
  *
  * kotlinx.serialization alone is not enough: when reading a JSON tree it keeps the last of
  * two equal keys and accepts some unquoted text.
+ *
+ * [allowsLoneSurrogates] accepts half of a Unicode pair written as an escape: a pack must not have it, but a backup
+ * has to repeat whatever is stored.
  */
-internal class StrictJsonScanner(private val text: String) {
+internal class StrictJsonScanner(private val text: String, private val allowsLoneSurrogates: Boolean = false) {
     private var position = 0
     private val repeatedKeys = mutableListOf<JsonPath>()
 
@@ -83,7 +86,7 @@ internal class StrictJsonScanner(private val text: String) {
             position++
             when {
                 char == '"' -> {
-                    if (hasLoneSurrogate(decoded)) fail(path, "Niepełny znak Unicode")
+                    if (!allowsLoneSurrogates && hasLoneSurrogate(decoded)) fail(path, "Niepełny znak Unicode")
                     return decoded.toString()
                 }
                 char < ' ' -> fail(path, "Znak sterujący wewnątrz tekstu")

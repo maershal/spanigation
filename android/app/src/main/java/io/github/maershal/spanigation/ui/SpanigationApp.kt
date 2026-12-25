@@ -73,6 +73,8 @@ import io.github.maershal.spanigation.ui.quiz.QuizHomeViewModel
 import io.github.maershal.spanigation.ui.quiz.QuizPlayScreen
 import io.github.maershal.spanigation.ui.quiz.QuizPlayViewModel
 import io.github.maershal.spanigation.ui.quiz.QuizStep
+import io.github.maershal.spanigation.ui.settings.BackupCard
+import io.github.maershal.spanigation.ui.settings.BackupViewModel
 import io.github.maershal.spanigation.ui.settings.SettingsActions
 import io.github.maershal.spanigation.ui.settings.SettingsScreen
 import io.github.maershal.spanigation.ui.settings.SettingsViewModel
@@ -256,6 +258,11 @@ fun SpanigationApp(container: AppContainer) {
                         onUndo = { navigation.navigate(UNDO_ROUTE) { launchSingleTop = true } },
                     ),
                     onBack = { navigation.popBackStack(SETTINGS_ROUTE, inclusive = true) },
+                    backup = {
+                        val backup = viewModel { BackupViewModel(container.backup) }
+                        val backupState by backup.state.collectAsStateWithLifecycle()
+                        BackupCard(backupState, backup)
+                    },
                 )
             }
             composable(Section.QUIZZES.route) {
