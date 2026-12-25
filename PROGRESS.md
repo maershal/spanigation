@@ -61,7 +61,7 @@ Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania 
 
 ## Przygotowanie treści
 
-Szkice w repozytorium, 2026-12-25: dziesięć paczek czasów z fal B i C oraz 34 partie zdań są w [drafts/](drafts/README.md). Aplikacja i `content/` są bez zmian, więc testów Androida nie uruchamiano.
+Szkice w repozytorium, 2026-12-25: dziesięć paczek czasów z fal B i C oraz 37 plików z partiami zdań są w [drafts/](drafts/README.md). Aplikacja i `content/` są bez zmian, więc testów Androida nie uruchamiano.
 
 Krok CF-0, 2026-12-22: przyjęte decyzje po raporcie o źródłach danych są w rozdziale F specyfikacji i w [DECISIONS](DECISIONS.md) 116–120. Zmieniły się tylko dokumenty, instrukcja `spanish-checker` i `.gitignore`; kod, schemat paczki i `content/` są bez zmian. Testów aplikacji nie uruchamiano, narzędzia do treści jeszcze nie ma. Kolejność kroków: [ROADMAP](ROADMAP.md).
 
