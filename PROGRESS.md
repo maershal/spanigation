@@ -193,7 +193,7 @@ Wykonane w chmurze:
 - `spanish-checker` przeczytał 40 kart dwa razy. Jedno objaśnienie poprawiono, trzy uściślono, druga kontrola bez błędów.
 - Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
 
-Emulator na `fe5269c`: `AllyFlowTest`, `AllyNavigationTest`, `QuizFlowTest` i `PracticeFlowTest`, 125 ze 125 testów. Po późniejszym połączeniu z PR 78, 80 i 81 testów na emulatorze jeszcze nie powtórzono.
+Emulator na `fe5269c`: `AllyFlowTest`, `AllyNavigationTest`, `QuizFlowTest` i `PracticeFlowTest`, 125 ze 125 testów. Pełny zestaw na `bd2894a`, po połączeniu z PR 78, 80 i 81: 478 z 480 przeszło. Pominięty `InstalledVoiceTest`, bo emulator nie ma głosu es-ES. Nie przeszedł `ReminderFlowTest.notificationSpeaksAboutTodayAndDisappearsWhenHidden`: według wątku prowadzącego emulator to wyścig w teście, poprawiany w PR 83.
 
 Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
 
