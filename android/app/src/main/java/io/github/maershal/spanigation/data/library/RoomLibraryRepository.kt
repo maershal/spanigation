@@ -48,10 +48,12 @@ import io.github.maershal.spanigation.domain.library.VerbEntry
 import io.github.maershal.spanigation.domain.library.VerbFilter
 import io.github.maershal.spanigation.domain.library.VerbLikeness
 import io.github.maershal.spanigation.domain.library.VerbMatch
+import io.github.maershal.spanigation.domain.library.VerbName
 import io.github.maershal.spanigation.domain.library.VerbOrder
 import io.github.maershal.spanigation.domain.library.VerbSearch
 import io.github.maershal.spanigation.domain.library.VerbSearchPage
 import java.time.Clock
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -61,6 +63,9 @@ class RoomLibraryRepository(
     private val clock: Clock = Clock.systemUTC(),
 ) : LibraryRepository {
     private val dao = database.libraryDao()
+
+    @Volatile
+    private var keptChanges: KnownChanges? = null
 
     override val summary: Flow<LibrarySummary> = dao.summary().map {
         LibrarySummary(it.verbs, it.forms, it.builds, it.notes, it.exercises, it.hasExamples, it.canUndo, it.examples)
@@ -250,11 +255,13 @@ class RoomLibraryRepository(
             favoritesOnly = filter.favoritesOnly,
             verbId = filter.verbId,
         ).map { FormCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
-            .filter { filter.allowedPronouns(it.slot) != null && exclusions.allows(it.slot) }
+            .filter { filter.allowedPronouns(it.slot) != null && filter.allowsVerb(it.slot) && exclusions.allows(it.slot) }
+            .withChangeKinds(filter.changeKinds) { it.slot }
 
     override suspend fun countFormPool(filter: FormFilter, ignoresExclusions: Boolean): PoolSize {
-        // Only the registry knows which pronouns a tense uses, so SQL cannot tell what they leave out.
-        if (filter.pronouns.isNotEmpty()) {
+        // Only the registry knows which pronouns a tense uses, so SQL cannot tell what they leave out. Kinds of changes are
+        // worked out here too, and a list of verbs may be longer than a query can take.
+        if (filter.pronouns.isNotEmpty() || filter.verbIds.isNotEmpty() || filter.changeKinds.isNotEmpty()) {
             return PoolSize.of(if (ignoresExclusions) formCandidates(filter, PracticeExclusions()) else formCandidates(filter))
         }
         return dao.countFormPool(
@@ -302,8 +309,46 @@ class RoomLibraryRepository(
             anyTopic = topics.isEmpty(),
             topics = topics.toList(),
         ).map { ExerciseCandidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision) }
-            .filter { filter.allowsSentence(it.target) && exclusions.allows(it.target) }
+            .filter { filter.allowsSentence(it.target) && filter.allowsVerb(it.target) && exclusions.allows(it.target) }
+            .withChangeKinds(filter.changeKinds) { it.target }
     }
+
+    private fun FormFilter.allowsVerb(slot: FormSlot) = verbIds.isEmpty() || slot.verbId in verbIds
+
+    /** Reads explanations only when [kinds] ask for them, and then only of the tenses left. Call it in a transaction. */
+    private suspend fun <T> List<T>.withChangeKinds(kinds: Set<ChangeKind>, slotOf: (T) -> FormSlot): List<T> {
+        if (kinds.isEmpty() || isEmpty()) return this
+        val known = knownChanges()
+        val byTense = map { slotOf(it).category }.distinct()
+            .associateWith { tense -> known[tense] ?: changeKindsOf(tense).also { known[tense] = it } }
+        return filter { item ->
+            val slot = slotOf(item)
+            byTense.getValue(slot.category)[slot].orEmpty().any { it in kinds }
+        }
+    }
+
+    /**
+     * Compared within the transaction that reads the candidates. An observer of the tables would be told of a change at the
+     * same time as the screens that count again because of it, and they could still find the old kinds here.
+     */
+    private suspend fun knownChanges(): ConcurrentHashMap<VerbCategory, Map<FormSlot, Set<ChangeKind>>> {
+        val stamp = dao.contentStamp()
+        val kept = keptChanges
+        return if (kept?.stamp == stamp) kept.kinds else KnownChanges(stamp).also { keptChanges = it }.kinds
+    }
+
+    /** A form with two answers has a kind for each of them. */
+    private suspend fun changeKindsOf(category: VerbCategory): Map<FormSlot, Set<ChangeKind>> {
+        val kinds = mutableMapOf<FormSlot, Set<ChangeKind>>()
+        for ((key, rows) in dao.buildBlocksOf(category.code).groupBy { it.block.formId to it.block.answer }) {
+            val slot = slotOf(rows.first().verbId, category.code, rows.first().person)
+            val kind = FormChange.of(slot, FormBuild(key.first, key.second, rulePl = "", rows.map { it.block.toDomain() })).kind
+            kinds[slot] = kinds[slot]?.plus(kind) ?: SINGLE_KINDS.getValue(kind)
+        }
+        return kinds
+    }
+
+    override suspend fun verbNames(): List<VerbName> = dao.verbNames()
 
     override suspend fun formsLike(slot: FormSlot, limit: Int): List<VerbForm> = database.withTransaction {
         val rows = dao.formsAt(slot.category.code, slot.person.code)
@@ -360,7 +405,15 @@ class RoomLibraryRepository(
             .read(parsed.content, knownContent(PackValidator.missingFrom(parsed)))
     }
 
+    /** Kinds of changes by tense, as they were when the content had this [stamp]. */
+    private class KnownChanges(val stamp: String) {
+        val kinds = ConcurrentHashMap<VerbCategory, Map<FormSlot, Set<ChangeKind>>>()
+    }
+
     private companion object {
+        /** Shared, because nearly every form has one kind. */
+        val SINGLE_KINDS = ChangeKind.entries.associateWith { setOf(it) }
+
         /** Sorts after every letter, so `key..key + RANGE_END` covers all texts starting with `key`. */
         const val RANGE_END = "\uFFFF"
     }

@@ -51,6 +51,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         FavoriteEntity::class,
         VerbExampleEntity::class,
         PendingRestoreEntity::class,
+        SavedSetEntity::class,
+        VerbListEntity::class,
     ],
     autoMigrations = [
         AutoMigration(from = 1, to = 2, spec = SeveralFormsInBook::class),
@@ -64,6 +66,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         AutoMigration(from = 6, to = 7),
         // Only adds the empty table of unfinished restores.
         AutoMigration(from = 7, to = 8),
+        // Only adds the empty tables of saved sets and of lists of verbs.
+        AutoMigration(from = 8, to = 9),
     ],
 )
 abstract class SpanigationDatabase : RoomDatabase() {
@@ -85,8 +89,10 @@ abstract class SpanigationDatabase : RoomDatabase() {
 
     abstract fun restoreDao(): RestoreDao
 
+    abstract fun savedSetsDao(): SavedSetsDao
+
     companion object {
-        const val VERSION = 8
+        const val VERSION = 9
         const val FILE_NAME = "spanigation.db"
 
         /** A voided grade no longer takes the place of a new one. No row changes. */

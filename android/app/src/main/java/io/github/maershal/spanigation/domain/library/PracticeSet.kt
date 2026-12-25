@@ -51,6 +51,13 @@ data class PracticeSetDraft(
      * [persons], and it needs no choice while all of them are selected.
      */
     val includeNoPerson: Boolean = false,
+    /** Empty means every verb. */
+    val verbIds: Set<String> = emptySet(),
+    /**
+     * Empty means every form, also one without an explanation. All kinds together still leave such forms out, so unlike
+     * other choices they are never the same as none.
+     */
+    val changeKinds: Set<ChangeKind> = emptySet(),
 ) {
     /** Also tenses of the stored set that have left the library, so that they can be switched off. */
     val offeredCategories: List<VerbCategory> = (choices.categories + categories).distinct().sorted()
@@ -119,6 +126,12 @@ data class PracticeSetDraft(
     fun withEnding(changed: String, isSelected: Boolean) =
         copy(endings = if (isSelected) endings + changed else endings - changed)
 
+    fun withVerbs(changed: Collection<String>, isSelected: Boolean) =
+        copy(verbIds = if (isSelected) verbIds + changed else verbIds - changed.toSet())
+
+    fun withChangeKind(changed: ChangeKind, isSelected: Boolean) =
+        copy(changeKinds = if (isSelected) changeKinds + changed else changeKinds - changed)
+
     fun cleared() = of(FormFilter(), choices)
 
     /**
@@ -149,6 +162,8 @@ data class PracticeSetDraft(
             endings = if (endings.containsAll(INFINITIVE_ENDINGS)) emptySet() else endings,
             favoritesOnly = favoritesOnly,
             withAdvanced = areAllTenses && advanced.isNotEmpty(),
+            verbIds = verbIds,
+            changeKinds = changeKinds,
         )
     }
 
@@ -186,6 +201,8 @@ data class PracticeSetDraft(
                 pronominal = filter.pronominal,
                 favoritesOnly = filter.favoritesOnly,
                 includeNoPerson = Person.NONE in filter.persons && !persons.containsAll(ALL_PERSONS),
+                verbIds = filter.verbIds,
+                changeKinds = filter.changeKinds,
             )
         }
     }

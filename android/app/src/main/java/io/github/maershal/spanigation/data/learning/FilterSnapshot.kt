@@ -5,6 +5,7 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.SessionFilter
+import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.INFINITIVE_ENDINGS
 import kotlinx.serialization.Serializable
@@ -34,6 +35,8 @@ internal data class FilterSnapshot(
     val verbChoice: List<String> = emptyList(),
     val verbId: String? = null,
     val formIds: List<String> = emptyList(),
+    val verbIds: List<String> = emptyList(),
+    val changeKinds: List<String> = emptyList(),
 ) {
     fun toDomain() = SessionFilter(
         forms = FormFilter(
@@ -48,6 +51,8 @@ internal data class FilterSnapshot(
             favoritesOnly = favoritesOnly,
             withAdvanced = withAdvanced,
             verbId = verbId,
+            verbIds = verbIds.toSet(),
+            changeKinds = changeKinds.mapTo(mutableSetOf()) { code -> known(code, ChangeKind.entries.find { it.name == code }) },
         ),
         levels = levels.mapTo(mutableSetOf()) { Level.valueOf(it) },
         topics = topics.toSet(),
@@ -81,6 +86,8 @@ internal data class FilterSnapshot(
                 verbChoice = filter.verbChoice.toList(),
                 verbId = filter.forms.verbId,
                 formIds = filter.formIds.toList(),
+                verbIds = filter.forms.verbIds.sorted(),
+                changeKinds = filter.forms.changeKinds.map { it.name }.sorted(),
             ),
         )
 

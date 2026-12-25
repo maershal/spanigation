@@ -10,6 +10,7 @@ import androidx.room.Transaction
 import androidx.room.Upsert
 import io.github.maershal.spanigation.domain.library.PoolSize
 import io.github.maershal.spanigation.domain.library.PracticeTarget
+import io.github.maershal.spanigation.domain.library.VerbName
 import io.github.maershal.spanigation.domain.library.VerbSearchEntry
 import kotlinx.coroutines.flow.Flow
 
@@ -194,6 +195,36 @@ interface LibraryDao {
         """,
     )
     suspend fun changedForms(category: String, persons: Collection<String>, verbId: String): List<ChangedFormRow>
+
+    /**
+     * Blocks of every explained form of one tense, also of a regular one and of one that differs only in its ending. The
+     * rules are left out, because they take most of the memory.
+     */
+    @Query(
+        """
+        SELECT f.verbId, f.person, k.*
+        FROM forms f JOIN builds b ON b.formId = f.id JOIN build_blocks k ON k.formId = b.formId AND k.answer = b.answer
+        WHERE f.active AND b.active AND f.category = :category
+        ORDER BY f.id, k.answer, k.position
+        """,
+    )
+    suspend fun buildBlocksOf(category: String): List<ChangedFormRow>
+
+    /**
+     * Changes whenever explanations do: a pack, an edit and an undo all leave a trace in the batches, and a restored
+     * backup brings batches of its own.
+     */
+    @Query(
+        """
+        SELECT COUNT(*) || '/' || COALESCE(MAX(id), 0) || '/' || COUNT(revertedAt) || '/' || COALESCE(SUM(createdAt), 0)
+            || '/' || COALESCE(SUM(revertedAt), 0)
+        FROM import_batches
+        """,
+    )
+    suspend fun contentStamp(): String
+
+    @Query("SELECT id, lemma, searchKey, pl FROM verbs WHERE active ORDER BY searchKey, id")
+    suspend fun verbNames(): List<VerbName>
 
     /** One row for every verb that has a form in this tense and person. */
     @Query(

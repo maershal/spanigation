@@ -339,6 +339,8 @@ class RoomSessionRepository(
         val OVERVIEW_TABLES = arrayOf(
             "verbs", "forms", "answers", "exercises", "exercise_forms",
             "sessions", "session_occurrences", "attempts", "review_states", "practice_exclusions", "favorites",
+            // A set may be narrowed to kinds of changes.
+            "builds", "build_blocks",
         )
     }
 }
