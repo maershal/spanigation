@@ -384,7 +384,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Po Poradniku
 - [x] Testy na emulatorze na `70fab60`: 111 ze 111.
-- [ ] Sprawdzić na emulatorze, że Poradnik zachowuje przewinięcie po zmianie motywu i obrocie telefonu (poprawka jest w kodzie).
+- [x] Poradnik zachowuje przewinięcie po zmianie motywu i obrocie telefonu, sprawdzone na emulatorze na `abd42d0`.
 - [ ] Rozważyć niższy pasek sekcji na 320 dp z tekstem 200%, bo trzy rzędy zajmują ok. 1/3 ekranu.
 - [ ] Rozważyć włączenie pliku DataStore `guide_progress` do kopii prywatnej (`04`/`05`).
 - [ ] Na telefonie z TalkBackiem: czytanie kafelków, liczników „X z Y” i pięciu zakładek na dolnym pasku.
