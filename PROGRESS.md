@@ -41,7 +41,9 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Ćwicz tylko *hacer*” na ekranie czasownika rozpoczyna rundę z jednego czasownika, a „Mapa opanowania” pokazuje dla każdego czasu i osoby, czy forma jest nowa, w nauce czy pewna.
 
-- „Poradnik” na dolnym pasku zbiera wszystkie przewodniki. Wyszukiwarka szuka naraz w tematach i w 20 czasach, bez polskich znaków i akcentów. Kobaltowa karta „Koniugacje i czasy” otwiera „Mapę czasów”, listę czasów i cztery najczęstsze czasy. Tematy stoją na kafelkach według działu lub poziomu, a przeczytane oznacza się przełącznikiem na końcu przewodnika.
+- „Poradnik” na dolnym pasku zbiera wszystkie przewodniki. Wyszukiwarka szuka naraz w tematach i w 20 czasach, bez polskich znaków i akcentów. Kobaltowa karta „Koniugacje i czasy” otwiera „Mapę czasów”, listę czasów i cztery najczęstsze czasy. Szuka też w ramkach i tabelach, od trzech znaków, i otwiera przewodnik na znalezionej sekcji. Tematy stoją na kafelkach według działu lub poziomu, a przeczytane oznacza się przełącznikiem na końcu przewodnika. Nad nimi widać, ile przewodników jest przeczytanych, a „Tylko nieprzeczytane” ukrywa resztę.
+
+- Przewodnik gramatyczny ma u góry przyciski sekcji i cienki pasek postępu czytania, a na końcu kartę „Dalej w dziale” z następnym nieprzeczytanym przewodnikiem.
 
 - „Przewodnik po czasach” w Poradniku opisuje 20 czasów: regułę, końcówki, nieregularności, częste określenia i zdanie z *hablar*. Przykład prowadzi do odmiany czasownika, gdy hasło jest w bibliotece. Czas bez danych mówi, że notki i form jeszcze nie zaimportowano.
 
@@ -58,6 +60,8 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Ćwiczenia i Poradnik prowadzą do siebie nawzajem. „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania pokazują pasujący przewodnik, a przewodnik ma kartę „Poćwicz w ćwiczeniach”. Runda otwarta z przewodnika bierze najpierw jego karty lub zdania i dopełnia się pozostałymi, a „Nowa runda” losuje już ze wszystkich.
 
 - „Suwak czasu” w przewodniku „Indefinido vs imperfecto” zmienia czas zdania razem z położeniem zdarzenia na osi. W „Ćwicz” użytkownik ustawia pasek do podanego zdania. Wynik zostaje tylko na ekranie.
+
+- „Kopia zapasowa” w „Ustawieniach” zapisuje całą bazę, ustawienia i przeczytane przewodniki do jednego pliku w wybranym miejscu. Sukces ogłasza dopiero po ponownym odczytaniu tego pliku i porównaniu sumy SHA-256. Plik nie jest zaszyfrowany. Odtwarzania jeszcze nie ma.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
@@ -231,6 +235,26 @@ Niewykonane: ciemny motyw, telefon, TalkBack.
 
 Różnica wobec opisu etapu: *el puente* i „ten most” mają ten sam rodzaj, więc w tabeli różnic z polskim stoi jako wyjątek, a zamiast „ten samochód” jest „to auto”.
 
+## Kopia prywatna: eksport
+
+2026-12-25 ([decyzje](DECISIONS.md) 301 i 302). Baza, uprawnienia, biblioteki i `content/` bez zmian. W `docs/01-Wymagania.md` jedno zdanie w brzmieniu właściciela.
+
+Format: nagłówek, `settings`, `guide_progress`, wiersze 22 tabel i `end`. Długie teksty są czytane porcjami, bo Android nie czyta naraz wiersza większego niż ok. 2 MB.
+
+Reguła na przyszłość: nowa tabela i nowy klucz w obu plikach DataStore wchodzą do kopii same. Zmiany eksportu wymaga kolumna innego typu niż `INTEGER` i `TEXT`, nowy typ ustawienia oraz nowy plik DataStore. Tabela z niedozwoloną kolumną przerywa eksport błędem.
+
+Wykonane w chmurze:
+- 452 testy lokalne, lint bez nowych ostrzeżeń, kompilacja debug, release i testów na emulator.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `BackupTest` i `BackupFlowTest`, 26 z 26. Kopia całej wbudowanej biblioteki ma tam 25 MB i powstaje w ok. 2 s.
+- Na tym samym Androidzie 55 starszych testów (`MainActivityTest`, `ReminderFlowTest`, `ImportFlowTest`, `PackImportTest`, repozytoria ustawień i przewodników): 53 przeszły. Obrotu telefonu nie da się tam sprawdzić, a `startScreenShowsPracticeAndTrialBuild` przekroczył czas przy obciążonej maszynie i przeszedł po powtórzeniu.
+- Zrzuty karty w obu motywach na 411 dp i na 320 dp z tekstem 200%.
+
+Emulator na `b90efdb`: `BackupTest`, `BackupFlowTest`, `MainActivityTest`, `ReminderFlowTest`, `SettingsRepositoryTest`, `DataStoreGuideProgressRepositoryTest` i `ImportFlowTest`, 74 z 74 bez powtórek. Ręcznie: zapis przez systemowe okno do Pobranych, rezygnacja, obrót i zmiana motywu przy otwartym oknie, ubicie procesu pod oknem, runda z wpisanym tekstem i wersja release podpisana kluczem debug, wszystko poprawnie. W sprawdzonym dzienniku aplikacji nie ma treści, nazwy pliku ani adresu; dziennika z pierwszego zapisu nie sprawdzono.
+
+Od stuknięcia do okna wyboru mijało na emulatorze 12,5–13,8 s w wersji debug i 4,4 s w release (jeden pomiar), przy kopii 25 MB.
+
+Wymagające właściciela: zapis na telefonie do jego pamięci i na dysk w chmurze, TalkBack.
+
 ## Poradnik
 
 2026-12-25 ([decyzje](DECISIONS.md) 294–296). Piąta zakładka zastępuje listę „Gramatyka” i menu „Przewodniki i import” w Bibliotece. Baza zostaje w wersji 7, a uprawnienia, plik `settings`, `content/` i `APPROVED_GUIDES` bez zmian. W `docs/01-Wymagania.md` zmieniono tylko pięć miejsc wskazanych przez właściciela.
@@ -247,6 +271,21 @@ Zauważone na emulatorze: pasek w trzech rzędach zajmuje ok. 1/3 ekranu 320 dp 
 Niewykonane: telefon, TalkBack.
 
 Różnice wobec opisu etapu: „Indefinido vs imperfecto” ma sześć sekcji, bo doszedł Suwak czasu. „przesz” znajduje osiem czasów, a nie cztery jak na makiecie, bo opis etapu nadaje słowo „przeszły” ośmiu. Na 360 dp skróty czasów stoją 2 × 2, przyciski jeden pod drugim, a „Przeczytane” pod tytułem kafelka, bo obok siebie by się nie zmieściły.
+
+## Nawigacja w Poradniku
+
+2026-12-25 ([decyzja](DECISIONS.md) 310). Zbiorczy postęp i filtr nieprzeczytanych, szukanie w ramkach i tabelach ze skokiem do sekcji, przyciski sekcji, pasek czytania i „Dalej w dziale”. Baza zostaje w wersji 7, a uprawnienia, biblioteki, `guide_progress`, `content/` i `APPROVED_GUIDES` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny. W `docs/01-Wymagania.md` zmieniono tylko wiersz „Poradnik”, w brzmieniu właściciela.
+
+Wykonane w chmurze:
+- Testy lokalne, lint i kompilacja, także testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `GuideHubFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `ScreenColumnTest` i `MainActivityTest`. Nie przechodzi tylko `turnedPhoneKeepsTheQueryAndTheSections`, bo obrotu telefonu nie da się tam sprawdzić.
+- Zrzuty obejrzane na 411 dp w obu motywach i na 320 dp z tekstem 200%.
+
+Emulator na `42d3a57`, z 15 przewodnikami: te same pięć klas, 72 z 72 bez powtórek i pominięć. Ręcznie na 411 dp: „aburrido” otwiera „Ser vs estar” na sekcji z przymiotnikami, obrót tam i z powrotem zachowuje miejsce, a pasek czytania stoi tuż pod paskiem stanu w obu motywach. Po wciągnięciu 5 przewodników fali 2 i eksportu kopii powtórzono tylko testy lokalne i Robolectric.
+
+Niewykonane: telefon, TalkBack.
+
+Różnice wobec opisu etapu: przywracanie przewinięcia pyta o zgodę przy każdym ruchu (`canRestore`), a nie dostaje jej raz jako wartość, bo inaczej mogłoby cofnąć skok, zanim ekran się przerysuje. Filtr czyści się też po odznaczeniu jedynego przeczytanego przewodnika. Liczniki działów liczą również przewodniki ukryte filtrem.
 
 ## Suwak czasu
 
@@ -310,8 +349,8 @@ Różnice względem polecenia:
 - Przewodnik otwarty z ćwiczenia, do którego weszło się z innego przewodnika, zostaje w sekcji tamtego przewodnika, a nie w „Quizach”. Inaczej pasek zaznaczałby „Quizy”, których pod spodem nie ma, i stuknięcie w nie nic by nie robiło.
 
 Wykonane w chmurze:
-- 450 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów. Kolejność rundy „Sojusznika” bez priorytetu porównano z wynikiem kodu sprzed zmiany.
-- Na symulowanym Androidzie (Robolectric), poza repozytorium: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 58 z 58 testów, w tym układ przy 320 dp z tekstem 200% w obu motywach.
+- 469 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów. Kolejność rundy „Sojusznika” bez priorytetu porównano z wynikiem kodu sprzed zmiany.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 66 z 66 testów, w tym układ przy 320 dp z tekstem 200% w obu motywach.
 
 Emulator: jeszcze nie uruchomiono.
 

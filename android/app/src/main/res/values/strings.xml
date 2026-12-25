@@ -76,6 +76,19 @@
     <string name="reminder_notification">Pora na hiszpański</string>
     <string name="reminder_no_answers">Dzisiaj jeszcze bez odpowiedzi. Cel dzienny: %1$d.</string>
 
+    <string name="backup_title">Kopia zapasowa</string>
+    <string name="backup_body">Jeden plik z biblioteką, przykładami, szkicami, ocenami, terminami powtórek, ulubionymi, wyłączeniami, przeczytanymi przewodnikami, trwającą rundą i ustawieniami.</string>
+    <string name="backup_private">Ta kopia zawiera Twoją historię. Zapisz ją w prywatnym miejscu. Nie udostępniaj jej agentowi. Plik nie jest zaszyfrowany, a w oknie wyboru możesz wskazać także dysk w chmurze.</string>
+    <string name="backup_save">Zapisz kopię</string>
+    <string name="backup_preparing">Przygotowuję kopię…</string>
+    <string name="backup_copying">Zapisuję i sprawdzam plik…</string>
+    <string name="backup_done">Kopia zapisana i sprawdzona, %1$s.</string>
+    <string name="backup_counts">Hasła: %1$d\nFormy: %2$d\nZdania z luką: %3$d\nOceny: %4$d\nSzkice: %5$d</string>
+    <string name="backup_unchecked">Nie udało się odczytać i sprawdzić zapisanego pliku. Zapisz kopię jeszcze raz w innym miejscu.</string>
+    <string name="backup_failed">Kopia nie powstała. Sprawdź wolne miejsce i dostęp do wybranego folderu, a potem spróbuj ponownie.</string>
+    <string name="backup_partial">W wybranym miejscu mógł zostać niepełny plik. Usuń go.</string>
+    <string name="backup_draft_failed">Kopia nie powstała, bo nie udało się zapisać wpisywanego tekstu. Wróć do karty i ponów zapis.</string>
+
     <string name="unfolded">rozwinięta</string>
     <string name="folded">zwinięta</string>
 
@@ -358,6 +371,11 @@
     <string name="guide_topic_sentence">Zdanie i wymowa</string>
     <string name="guide_hub_count">%1$d z %2$d</string>
     <string name="guide_hub_count_spoken">Przeczytane: %1$d z %2$d</string>
+    <string name="guide_hub_total_read">Przeczytane: %1$d z %2$d przewodników</string>
+    <string name="guide_hub_all_read">Wszystkie przewodniki przeczytane</string>
+    <string name="guide_hub_only_unread">Tylko nieprzeczytane</string>
+    <string name="guide_hub_all_read_filtered">Na tym poziomie wszystkie przewodniki są już przeczytane.</string>
+    <string name="guide_hub_show_all">Pokaż wszystkie</string>
     <string name="guide_hub_read">Przeczytane</string>
     <string name="guide_hub_sections_one">%1$d sekcja</string>
     <string name="guide_hub_sections_few">%1$d sekcje</string>
@@ -478,6 +496,8 @@
     <string name="grammar_contrast">Kontrast</string>
     <string name="grammar_practice_exercises">Poćwicz w ćwiczeniach</string>
     <string name="grammar_mark_read">Oznacz jako przeczytany</string>
+    <string name="grammar_jump_to_section">Przejdź do sekcji: %1$s</string>
+    <string name="grammar_next_in_topic">Dalej w dziale</string>
     <string name="grammar_verbs">Powiązane czasowniki</string>
     <string name="grammar_tenses">Powiązane czasy</string>
     <string name="grammar_open_verb">Otwórz odmianę: %1$s</string>
