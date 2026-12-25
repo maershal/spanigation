@@ -3,9 +3,13 @@ package io.github.maershal.spanigation.grammar
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.VerbCategory.*
 import io.github.maershal.spanigation.domain.content.meaningKey
+import io.github.maershal.spanigation.domain.grammar.CalloutKind
+import io.github.maershal.spanigation.domain.grammar.GrammarBlock
+import io.github.maershal.spanigation.domain.grammar.GrammarSection
 import io.github.maershal.spanigation.domain.grammar.GuideSearch
 import io.github.maershal.spanigation.domain.grammar.GuideSearchResult
 import io.github.maershal.spanigation.domain.grammar.GuideSnippet
+import io.github.maershal.spanigation.domain.grammar.TextSpan
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -27,7 +31,7 @@ class GuideSearchTest {
         assertEquals(past, tenses("przeszly"))
         assertEquals(past, tenses("  PRZESZŁY "))
         assertEquals(listOf("indefinido-vs-imperfecto"), ids("przeszly"))
-        assertEquals("A keyword counts more than a section", listOf("indefinido-vs-imperfecto", "ser-vs-estar"), ids("przesz"))
+        assertEquals("A keyword counts more than a section, and that more than a table", listOf("indefinido-vs-imperfecto", "ser-vs-estar", "subjuntivo"), ids("przesz"))
         assertEquals(past, tenses("przesz"))
         assertEquals("subjuntivo", ids("laczacy").first())
         assertEquals(listOf(SUBJUNCTIVE_PRESENT, SUBJUNCTIVE_PERFECT, SUBJUNCTIVE_IMPERFECT, SUBJUNCTIVE_PLUPERFECT), tenses("laczacy"))
@@ -87,6 +91,55 @@ class GuideSearchTest {
         assertNull("The title says it", snippet("ser-vs-estar", "ESTAR"))
         assertNull(snippet("ser-vs-estar", "qqqq"))
         assertNull(snippet("ser-vs-estar", " "))
+    }
+
+    @Test
+    fun tablesAndCalloutsAreSearchedAndLeadToTheirSection() {
+        val ser = guides.single { it.id == "ser-vs-estar" }
+        val table = checkNotNull(GuideSearch.snippet(ser, "aburrido"))
+        assertEquals(GuideSnippet.Source.CONTENT to "przymiotniki", table.source to table.sectionId)
+        assertTrue(ser.id in ids("aburrido"))
+
+        for (guide in guides) for (section in guide.sections) {
+            for (callout in section.blocks.filterIsInstance<GrammarBlock.Callout>()) {
+                assertTrue(callout.titlePl, guide.id in ids(callout.titlePl))
+                val snippet = GuideSearch.snippet(guide, callout.titlePl)
+                assertTrue(callout.titlePl, snippet == null || snippet.source != GuideSnippet.Source.CONTENT || snippet.sectionId != null)
+            }
+        }
+        val building = checkNotNull(GuideSearch.snippet(ser, "miejsce budynku"))
+        assertEquals(GuideSnippet.Source.CONTENT, building.source)
+        assertEquals("Na co uważać", ser.sections.single { it.id == building.sectionId }.titlePl)
+    }
+
+    /** Only the callout has the letters, so nothing else can find the guide. */
+    @Test
+    fun contentNeedsThreeLettersAndComesLast() {
+        val ser = guides.single { it.id == "ser-vs-estar" }
+        val callout = GrammarBlock.Callout(CalloutKind.TIP, "Ramka", listOf(TextSpan("Tu stoi "), TextSpan("xyzzy", isSpanish = true)))
+        val inCallout = ser.copy(id = "ramka", sections = listOf(GrammarSection("tresc", "Treść", listOf(callout))))
+        val inKeyword = ser.copy(id = "slowo", keywords = listOf("xyzzy"), order = 99)
+        val inSection = ser.copy(id = "sekcja", order = 98, sections = listOf(ser.sections.first().copy(titlePl = "O xyzzy")))
+        val all = listOf(inCallout, inSection, inKeyword)
+        fun found(query: String) = GuideSearch.find(all, query).guides.map { it.id }
+        assertEquals("Not in the callout", listOf("sekcja", "slowo"), found("xy").sorted())
+        assertNull(GuideSearch.snippet(inCallout, "xy"))
+        assertEquals(listOf("slowo", "sekcja", "ramka"), found("xyz"))
+        val snippet = checkNotNull(GuideSearch.snippet(inCallout, "stoi xyz"))
+        assertEquals("The pieces of a text are joined", "stoi xyz", snippet.text.substring(snippet.start, snippet.end))
+        val inProse = ser.copy(sections = listOf(GrammarSection("a", "A", listOf(GrammarBlock.Prose(listOf(TextSpan("xyzzy")))))))
+        assertTrue("A paragraph is not searched", GuideSearch.find(listOf(inProse), "xyzzy").guides.isEmpty())
+    }
+
+    @Test
+    fun matchingSectionIsKnownOnlyWhenTheTextStandsInOne() {
+        val ser = guides.single { it.id == "ser-vs-estar" }
+        val past = ser.sections.single { it.titlePl == "Ser i estar w przeszłości" }.id
+        assertEquals("The title of a section", past, GuideSearch.matchingSectionId(ser, "przeszlosci"))
+        assertEquals("A table", "przymiotniki", GuideSearch.matchingSectionId(ser, "aburrido"))
+        assertNull("The title of the guide", GuideSearch.matchingSectionId(ser, "estar"))
+        assertNull("A keyword", GuideSearch.matchingSectionId(ser, "zawód"))
+        assertNull(GuideSearch.matchingSectionId(ser, "qqqq"))
     }
 
     /** Whatever finds a guide can be shown on its tile. */

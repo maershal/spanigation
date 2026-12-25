@@ -75,6 +75,19 @@ class GuideCatalogTest {
     }
 
     @Test
+    fun nextGuideIsTheNearestUnreadOneOfTheTopic() {
+        val some = listOf("ser-vs-estar", "indefinido-vs-imperfecto", "subjuntivo", "imperativo-zaimki", "por-vs-para").map(::guide)
+        fun next(id: String, vararg read: String) = GuideCatalog.nextUnreadInTopic(some.reversed(), id, read.toSet())?.id
+        assertEquals("indefinido-vs-imperfecto", next("ser-vs-estar"))
+        assertEquals("subjuntivo", next("ser-vs-estar", "ser-vs-estar", "indefinido-vs-imperfecto"))
+        assertEquals("Back to an earlier one", "ser-vs-estar", next("imperativo-zaimki"))
+        assertEquals("indefinido-vs-imperfecto", next("imperativo-zaimki", "ser-vs-estar"))
+        assertEquals("Only this one is left", null, next("subjuntivo", "ser-vs-estar", "indefinido-vs-imperfecto", "imperativo-zaimki"))
+        assertEquals("Another topic is never offered", null, next("por-vs-para"))
+        assertEquals(null, next("nie-istnieje"))
+    }
+
+    @Test
     fun sectionsAreCounted() {
         assertEquals(5, GuideCatalog.sectionCount(ser))
         assertEquals(6, GuideCatalog.sectionCount(guide("imperativo-zaimki")))

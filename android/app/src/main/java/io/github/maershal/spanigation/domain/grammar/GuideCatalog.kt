@@ -117,6 +117,17 @@ object GuideCatalog {
     fun groupByLevel(guides: List<GrammarGuide>): Map<Level, List<GrammarGuide>> =
         guides.sortedWith(compareBy<GrammarGuide> { it.level }.then(NATURAL_ORDER)).groupBy { it.level }
 
+    /**
+     * The next guide to read in the topic of the one with [currentId]: the first unread one after it, or else the first one
+     * before it. Null when everything else in the topic has been read.
+     */
+    fun nextUnreadInTopic(guides: List<GrammarGuide>, currentId: String, readIds: Set<String>): GrammarGuide? {
+        val current = guides.find { it.id == currentId } ?: return null
+        val group = groupByTopic(guides).getValue(metaOf(current).topic)
+        val place = group.indexOfFirst { it.id == currentId }
+        return (group.drop(place + 1) + group.take(place)).firstOrNull { it.id !in readIds }
+    }
+
     /** [GuideLevelBand.ALL] and the bands with at least one guide. */
     fun availableBands(guides: List<GrammarGuide>): List<GuideLevelBand> =
         GuideLevelBand.entries.filter { band -> band == GuideLevelBand.ALL || guides.any { band.matches(it.level) } }

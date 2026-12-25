@@ -5,6 +5,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -27,6 +29,7 @@ import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.waitForFirstLoad
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -91,6 +94,36 @@ class GrammarNavigationTest {
         waitFor("Wznów quiz · zdanie 1 z 5")
         closeQuiz()
         waitFor("Sprawdź się · 5 zdań")
+    }
+
+    /** From a word in a table straight to its section, then on through the topic, and back to the same search. */
+    @Test
+    fun foundGuideOpensAtItsSectionAndLeadsToTheNextOne() {
+        waitFor("Zestaw")
+        val progress = (compose.activity.application as SpanigationApplication).container.guideProgress
+        val before = runBlocking { progress.readIds.first() }
+        runBlocking { for (id in before) progress.setRead(id, false) }
+        try {
+            openSection("Poradnik")
+            waitForTitle("Poradnik")
+            compose.onNode(hasSetTextAction()).performTextInput("aburrido")
+            val tile = hasText("Ser vs estar", substring = true) and hasClickAction()
+            compose.waitUntilExactlyOneExists(tile, TIMEOUT)
+            compose.onNode(tile).performScrollTo().performClick()
+            waitForTitle("Przymiotniki, które zmieniają znaczenie")
+            compose.waitUntil(TIMEOUT) {
+                runCatching { compose.onNode(hasText("Przymiotniki, które zmieniają znaczenie") and isHeading()).assertIsDisplayed() }.isSuccess
+            }
+            compose.onNode(hasText("Ser vs estar") and isHeading()).assertIsNotDisplayed()
+            waitFor("Dalej w dziale")
+            tap("Indefinido vs imperfecto")
+            waitForTitle("Indefinido vs imperfecto")
+            compose.onNode(hasText("Indefinido vs imperfecto") and isHeading()).assertIsDisplayed()
+            back()
+            compose.waitUntilExactlyOneExists(hasSetTextAction() and hasText("aburrido"), TIMEOUT)
+        } finally {
+            runBlocking { for (id in before) progress.setRead(id, true) }
+        }
     }
 
     @Test

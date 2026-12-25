@@ -392,3 +392,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: czytanie kafelków, liczników „X z Y” i pięciu zakładek na dolnym pasku.
 - [x] Oba motywy na 320 dp z tekstem 200% i na 411 dp obejrzane na emulatorze: „Poradnik” i „Biblioteka” nie łamią się w słowie.
 - [ ] Obejrzeć oba motywy na telefonie.
+
+## Po nawigacji w Poradniku
+- [ ] Testy na emulatorze: `GuideHubFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `ScreenColumnTest`, `MainActivityTest`.
+- [ ] Właściciel, na Pixelu 8 Pro w obu motywach: wygoda przycisków sekcji i widoczność paska czytania (3 dp).
+- [ ] Na telefonie z TalkBackiem: po „Przejdź do sekcji” strona się przewija, ale czytnik zostaje przy przycisku.
