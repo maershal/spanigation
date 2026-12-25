@@ -293,7 +293,7 @@ Różnice względem polecenia:
 
 Wykonane w chmurze:
 - 450 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów. Kolejność rundy „Sojusznika” bez priorytetu porównano z wynikiem kodu sprzed zmiany.
-- Na symulowanym Androidzie (Robolectric), poza repozytorium: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 57 z 57 testów, w tym układ przy 320 dp z tekstem 200% w obu motywach.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 58 z 58 testów, w tym układ przy 320 dp z tekstem 200% w obu motywach.
 
 Emulator: jeszcze nie uruchomiono.
 

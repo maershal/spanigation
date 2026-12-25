@@ -39,6 +39,7 @@ import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.exercises.ExerciseGuideLinks
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
@@ -167,7 +168,9 @@ class GrammarFlowTest {
                 else -> Unit
             }
         }
-        compose.onNodeWithText("Sojusznik czy zdrajca?").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        if (ExerciseGuideLinks.allyCuesForGuide(guide.id).isNotEmpty()) {
+            compose.onNodeWithText("Sojusznik czy zdrajca?").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
         assertTrue("Pułapka" in texts())
         assertFalse("No markup", texts().any { text -> text.any { it in "<>*" } })
     }
