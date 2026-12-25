@@ -113,11 +113,17 @@ val copyGrammarGuides = tasks.register<CopyPacksTask>("copyGrammarGuides") {
     folder = "grammar"
     packs.from(fileTree(repositoryDir.resolve("content/grammar")) { include("*.json") })
 }
+// All of them, because an unapproved exercise is shown as a draft. See APPROVED_EXERCISES.
+val copyExercises = tasks.register<CopyPacksTask>("copyExercises") {
+    folder = "exercises"
+    packs.from(fileTree(repositoryDir.resolve("content/exercises")) { include("*.json") })
+}
 
 androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(copyBundledPacks, CopyPacksTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(copyGrammarGuides, CopyPacksTask::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(copyExercises, CopyPacksTask::outputDir)
         // Madrid, Valencia and packs that wait for approval are for tests only and must not reach the app.
         variant.androidTest?.sources?.assets?.addGeneratedSourceDirectory(copySamplePacks, CopyPacksTask::outputDir)
     }

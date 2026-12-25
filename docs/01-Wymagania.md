@@ -106,7 +106,7 @@ Docelowo dolny pasek ma cztery pozycje z ikoną i podpisem. Pojawia się dopiero
 | Sekcja | Co użytkownik może zrobić |
 |---|---|
 | **Dzisiaj** | Ćwicz → karta ↔ Książka → powrót do tej samej karty. Po ostatniej ocenie: podsumowanie. Osobno: Powtórz błędy, Zmień zestaw, Ustawienia. |
-| **Quizy** | Zdania z lukami → poziom i zestaw → pytanie → wyjaśnienie → następne pytanie lub podsumowanie. |
+| **Quizy** | Zdania z lukami → poziom i zestaw → pytanie → wyjaśnienie → następne pytanie lub podsumowanie. Osobno: lista dodatkowych ćwiczeń offline. |
 | **Biblioteka** | Szukaj → hasło → wszystkie czasy lub przykłady → powrót do tej samej listy. Dodaj → ręcznie lub z paczki → podgląd → szkic → zatwierdzenie. |
 | **Postępy** | Okres → wyniki według sposobu odpowiedzi → lista trudnych form → powtórka lub podgląd w bibliotece. |
 
@@ -296,6 +296,8 @@ jeździłeś do pracy?
 ```
 
 Przed sprawdzeniem zamiast wyjaśnienia widać pole i pasek znaków. Łatwy wariant podaje bezokolicznik, osobę i czas tylko w pytaniach sprawdzonych pod kątem jednoznaczności. Standardowy pomija czas, trudny także osobę. Wskazówki znikają. Po pomyłce aplikacja może raz podstawić inne zatwierdzone zdanie z tą formą zgodnie z regułami D. Zgłoszenie pozwala wyłączyć niejasne zadanie bez kary. Jeśli brak zatwierdzonych zdań, ekran proponuje zmianę filtrów lub przejście do Ćwicz.
+
+Dodatkowe ćwiczenia. Poniżej filtrów quizu stoi karta «Ćwiczenia» z działającymi trybami (np. «Sojusznik czy zdrajca?»). Ich zasoby leżą w `content/exercises/` poza paczkami v1 i wymagają tej samej zgody właściciela co przewodniki gramatyczne; do czasu zgody pokazują napis «Szkic do sprawdzenia». W pierwszej wersji nie zmieniają powtórek ani celu dziennego.
 
 ### Wyniki, biblioteka i bezpieczny import
 

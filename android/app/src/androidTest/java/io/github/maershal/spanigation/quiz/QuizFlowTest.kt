@@ -44,6 +44,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.MemorySettings
+import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
@@ -62,6 +63,7 @@ import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.HintPermission
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.ui.quiz.ExerciseEntry
 import io.github.maershal.spanigation.ui.quiz.QuizHomeActions
 import io.github.maershal.spanigation.ui.quiz.QuizHomeScreen
 import io.github.maershal.spanigation.ui.quiz.QuizHomeViewModel
@@ -117,6 +119,8 @@ class QuizFlowTest {
     private var isPlaying by mutableStateOf(false)
     private var imports = 0
     private var openedForm: String? = null
+    private var exercises = emptyList<ExerciseEntry>()
+    private var openedExercises = 0
     private var grammar = GrammarRepository { emptyList() }
     private val realGuides = AssetGrammarRepository(
         list = { db.context.assets.list(AssetGrammarRepository.FOLDER).orEmpty().toList() },
@@ -370,6 +374,41 @@ class QuizFlowTest {
     }
 
     @Test
+    fun exercisesAreOfferedBelowTheQuiz() {
+        exercises = listOf(ExerciseEntry("ally-or-traitor", R.string.ally_title, R.string.ally_summary) { openedExercises++ })
+        import("madryt-demo.json")
+        show()
+        waitFor("Dostępne zdania: 10")
+        waitFor("Ćwiczenia")
+        openExercise()
+        assertEquals(1, openedExercises)
+    }
+
+    @Test
+    fun exercisesNeedNoSentencesInTheLibrary() {
+        exercises = listOf(ExerciseEntry("ally-or-traitor", R.string.ally_title, R.string.ally_summary) { openedExercises++ })
+        show()
+        waitFor("Brak zdań")
+        waitFor("Ćwiczenia")
+        openExercise()
+        assertEquals(1, openedExercises)
+    }
+
+    @Test
+    fun withoutExercisesThereIsNoCardForThem() {
+        import("madryt-demo.json")
+        show()
+        waitFor("Dostępne zdania: 10")
+        compose.onNodeWithText("Ćwiczenia").assertDoesNotExist()
+    }
+
+    /** The title and the summary are one button. */
+    private fun openExercise() {
+        compose.onNodeWithText("Sojusznik czy zdrajca?", substring = true).performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
+    @Test
     fun setOfUstedesAloneExplainsWhyNothingIsLeft() {
         import("madryt-demo.json")
         settings.settings.update { it.copy(practiceSet = FormFilter(pronouns = setOf("ustedes"))) }
@@ -547,6 +586,7 @@ class QuizFlowTest {
                 onChoose = model::choose,
                 onImport = { imports++ },
             ),
+            exercises = exercises,
         )
     }
 

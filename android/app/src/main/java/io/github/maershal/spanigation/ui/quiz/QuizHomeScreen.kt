@@ -41,9 +41,14 @@ class QuizHomeActions(
     val onImport: () -> Unit = {},
 )
 
-/** "Quizy": what the next quiz should ask, or the way back to the one left open. */
+/** "Quizy": what the next quiz should ask, or the way back to the one left open. Below it stand other [exercises]. */
 @Composable
-fun QuizHomeScreen(state: QuizHomeState, actions: QuizHomeActions, modifier: Modifier = Modifier) {
+fun QuizHomeScreen(
+    state: QuizHomeState,
+    actions: QuizHomeActions,
+    modifier: Modifier = Modifier,
+    exercises: List<ExerciseEntry> = emptyList(),
+) {
     ScreenColumn(modifier) {
         Text(
             text = stringResource(R.string.quiz_title),
@@ -58,13 +63,17 @@ fun QuizHomeScreen(state: QuizHomeState, actions: QuizHomeActions, modifier: Mod
                 text = stringResource(R.string.today_read_failed),
                 color = MaterialTheme.colorScheme.error,
             )
-            QuizContent.Empty -> InfoCard(title = stringResource(R.string.quiz_empty_title)) {
-                Text(stringResource(R.string.quiz_empty))
-                MainButton(stringResource(R.string.library_import), actions.onImport)
+            QuizContent.Empty -> {
+                InfoCard(title = stringResource(R.string.quiz_empty_title)) {
+                    Text(stringResource(R.string.quiz_empty))
+                    MainButton(stringResource(R.string.library_import), actions.onImport)
+                }
+                if (exercises.isNotEmpty()) ExercisesCard(exercises)
             }
             is QuizContent.Ready -> {
                 RoundCard(content, state.failed, actions)
                 PicksCard(content, state.picks, actions.onChoose)
+                if (exercises.isNotEmpty()) ExercisesCard(exercises)
             }
         }
     }

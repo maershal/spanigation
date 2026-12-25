@@ -3,9 +3,11 @@ package io.github.maershal.spanigation
 import android.content.Context
 import android.os.Build
 import androidx.datastore.preferences.preferencesDataStoreFile
+import io.github.maershal.spanigation.data.ally.AssetAllyRepository
 import io.github.maershal.spanigation.data.content.AndroidPackFiles
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.data.exercises.FOLDER
 import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
@@ -23,6 +25,7 @@ import io.github.maershal.spanigation.data.speech.OfflineSpeaker
 import io.github.maershal.spanigation.data.speech.OnDeviceSpeechInput
 import io.github.maershal.spanigation.data.timeChanges
 import io.github.maershal.spanigation.domain.AppInfo
+import io.github.maershal.spanigation.domain.ally.AllyRepository
 import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
@@ -75,6 +78,7 @@ class AppContainer(context: Context) {
         list = { appContext.assets.list(AssetGrammarRepository.FOLDER).orEmpty().toList() },
         open = { appContext.assets.open("${AssetGrammarRepository.FOLDER}/$it") },
     )
+    val allyDeck: AllyRepository = AssetAllyRepository { appContext.assets.open("$FOLDER/${AssetAllyRepository.FILE_NAME}") }
     val packFiles: PackFiles = AndroidPackFiles(appContext.contentResolver, packReader)
     val packImport: PackImport = RoomPackImport(database, library, packReader, Clock.systemUTC())
     val changeHistory: ChangeHistory = RoomChangeHistory(database, Clock.systemUTC())
