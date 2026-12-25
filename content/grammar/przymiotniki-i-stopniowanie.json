@@ -1,0 +1,1145 @@
+{
+ "schemaVersion": 1,
+ "id": "przymiotniki-i-stopniowanie",
+ "titlePl": "Przymiotniki i stopniowanie",
+ "summaryPl": "Końcówki przymiotnika, jego miejsce w zdaniu i porównywanie. Także buen, gran i przymiotniki, które po zmianie miejsca zmieniają sens.",
+ "level": "A2",
+ "topic": "adjectives",
+ "icon": "scale",
+ "keywords": [
+  "przymiotnik",
+  "stopniowanie",
+  "porównanie",
+  "szyk",
+  "gran",
+  "buen",
+  "mejor",
+  "peor",
+  "más",
+  "tan"
+ ],
+ "order": 10,
+ "relatedVerbs": [
+  "parecer",
+  "quedar"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "zgoda",
+   "titlePl": "Końcówki",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Jak po polsku, przymiotnik dopasowuje się do rzeczownika, tylko bez przypadków. Angielskie „red” nigdy się nie zmienia, a "
+      },
+      {
+       "text": "rojo",
+       "es": true
+      },
+      {
+       "text": " ma cztery formy."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Typ"
+       }
+      ],
+      [
+       {
+        "text": "Jeden"
+       }
+      ],
+      [
+       {
+        "text": "Kilka"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "-o, -a",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "rojo, roja",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "rojos, rojas",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "-e",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "grande",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "grandes",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "większość na spółgłoskę"
+        }
+       ],
+       [
+        {
+         "text": "fácil",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "fáciles",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "-or, -ora",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "trabajador, trabajadora",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "trabajadores, trabajadoras",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "narodowość na spółgłoskę"
+        }
+       ],
+       [
+        {
+         "text": "español, española",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "españoles, españolas",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Narodowości małą literą",
+     "body": [
+      {
+       "text": "„Polak” i „Polka” to "
+      },
+      {
+       "text": "un ",
+       "es": true
+      },
+      {
+       "text": "polaco",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "una ",
+       "es": true
+      },
+      {
+       "text": "polaca",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", zawsze małą literą. "
+      },
+      {
+       "text": "Francés",
+       "es": true
+      },
+      {
+       "text": " w rodzaju żeńskim traci znak akcentu: "
+      },
+      {
+       "text": "francesa",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Mejor",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "peor",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "mayor",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "menor",
+       "es": true
+      },
+      {
+       "text": " też kończą się na "
+      },
+      {
+       "text": "-or",
+       "es": true
+      },
+      {
+       "text": ", ale mają jedną formę dla obu rodzajów: "
+      },
+      {
+       "text": "mi hermana ",
+       "es": true
+      },
+      {
+       "text": "mayor",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "miejsce",
+   "titlePl": "Przed rzeczownikiem czy po nim",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Przymiotnik zwykle stoi po rzeczowniku: „biały dom” to "
+      },
+      {
+       "text": "una casa ",
+       "es": true
+      },
+      {
+       "text": "blanca",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". Po angielsku „white house” ma polską kolejność, więc hiszpańską trzeba przećwiczyć. Kilka częstych słów staje jednak chętnie z przodu i wtedy się skraca."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Pełna forma"
+       }
+      ],
+      [
+       {
+        "text": "Skrócona"
+       }
+      ],
+      [
+       {
+        "text": "Kiedy"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "bueno, malo",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "un ",
+         "es": true
+        },
+        {
+         "text": "buen",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " día, un ",
+         "es": true
+        },
+        {
+         "text": "mal",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " día",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "rodzaj męski, liczba pojedyncza"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "primero, tercero",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "el ",
+         "es": true
+        },
+        {
+         "text": "primer",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " piso, el ",
+         "es": true
+        },
+        {
+         "text": "tercer",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " piso",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "rodzaj męski, liczba pojedyncza"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "alguno, ninguno",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "algún",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " día, ",
+         "es": true
+        },
+        {
+         "text": "ningún",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " problema",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "rodzaj męski, liczba pojedyncza"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "grande",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "un ",
+         "es": true
+        },
+        {
+         "text": "gran",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " amigo, una ",
+         "es": true
+        },
+        {
+         "text": "gran",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " idea",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "oba rodzaje, liczba pojedyncza"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "W innych formach nic nie znika: "
+      },
+      {
+       "text": "una ",
+       "es": true
+      },
+      {
+       "text": "buena",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " idea",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "buenos",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " amigos",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "grandes",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " ideas",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Przed rzeczownikiem"
+       }
+      ],
+      [
+       {
+        "text": "Po rzeczowniku"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "un ",
+         "es": true
+        },
+        {
+         "text": "gran",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " amigo",
+         "es": true
+        },
+        {
+         "text": " świetny przyjaciel"
+        }
+       ],
+       [
+        {
+         "text": "un amigo ",
+         "es": true
+        },
+        {
+         "text": "grande",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " duży, wysoki przyjaciel"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "un ",
+         "es": true
+        },
+        {
+         "text": "viejo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " amigo",
+         "es": true
+        },
+        {
+         "text": " przyjaciel od dawna"
+        }
+       ],
+       [
+        {
+         "text": "un amigo ",
+         "es": true
+        },
+        {
+         "text": "viejo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " przyjaciel w podeszłym wieku"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "un ",
+         "es": true
+        },
+        {
+         "text": "pobre",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " hombre",
+         "es": true
+        },
+        {
+         "text": " człowiek, któremu współczujesz"
+        }
+       ],
+       [
+        {
+         "text": "un hombre ",
+         "es": true
+        },
+        {
+         "text": "pobre",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " człowiek bez pieniędzy"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "ser-vs-estar",
+     "text": [
+      {
+       "text": "Sens przymiotnika może zmienić także czasownik. Zobacz pary takie jak "
+      },
+      {
+       "text": "ser listo",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "estar listo",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "porownania",
+   "titlePl": "Porównywanie",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Jedno słowo "
+      },
+      {
+       "text": "más",
+       "es": true
+      },
+      {
+       "text": " zastępuje polskie „-szy” i „bardziej”, a także angielskie „-er” i „more”."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Co mówisz"
+       }
+      ],
+      [
+       {
+        "text": "Wzór"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "więcej cechy"
+        }
+       ],
+       [
+        {
+         "text": "más … que",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Ana es ",
+         "es": true
+        },
+        {
+         "text": "más",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " alta ",
+         "es": true
+        },
+        {
+         "text": "que",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " Luis.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "mniej cechy"
+        }
+       ],
+       [
+        {
+         "text": "menos … que",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Este bar es ",
+         "es": true
+        },
+        {
+         "text": "menos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " caro ",
+         "es": true
+        },
+        {
+         "text": "que",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " el otro.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "tyle samo cechy"
+        }
+       ],
+       [
+        {
+         "text": "tan … como",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Tu maleta es ",
+         "es": true
+        },
+        {
+         "text": "tan",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " grande ",
+         "es": true
+        },
+        {
+         "text": "como",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " la mía.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "tyle samo rzeczy"
+        }
+       ],
+       [
+        {
+         "text": "tanto, tanta, tantos, tantas … como",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Tengo ",
+         "es": true
+        },
+        {
+         "text": "tantos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " libros ",
+         "es": true
+        },
+        {
+         "text": "como",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " tú.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Przed liczbą de zamiast que",
+     "body": [
+      {
+       "text": "„Więcej niż dziesięć osób” to "
+      },
+      {
+       "text": "más ",
+       "es": true
+      },
+      {
+       "text": "de",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " diez personas",
+       "es": true
+      },
+      {
+       "text": ". "
+      },
+      {
+       "text": "Que",
+       "es": true
+      },
+      {
+       "text": " porównuje dwie osoby lub rzeczy, a "
+      },
+      {
+       "text": "de",
+       "es": true
+      },
+      {
+       "text": " podaje przekroczoną liczbę."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "najwyzszy",
+   "titlePl": "Stopień najwyższy",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Dodajesz rodzajnik: "
+      },
+      {
+       "text": "la ciudad ",
+       "es": true
+      },
+      {
+       "text": "más bonita de",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " España",
+       "es": true
+      },
+      {
+       "text": ". Po polsku powiesz „w Hiszpanii”, po angielsku „in Spain”, ale tu stoi "
+      },
+      {
+       "text": "de",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", nie "
+      },
+      {
+       "text": "en",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Od czego"
+       }
+      ],
+      [
+       {
+        "text": "Wyższy"
+       }
+      ],
+      [
+       {
+        "text": "Najwyższy"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "bueno",
+         "es": true
+        },
+        {
+         "text": " dobry"
+        }
+       ],
+       [
+        {
+         "text": "mejor",
+         "es": true
+        },
+        {
+         "text": " lepszy"
+        }
+       ],
+       [
+        {
+         "text": "el mejor, la mejor",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "malo",
+         "es": true
+        },
+        {
+         "text": " zły"
+        }
+       ],
+       [
+        {
+         "text": "peor",
+         "es": true
+        },
+        {
+         "text": " gorszy"
+        }
+       ],
+       [
+        {
+         "text": "el peor, la peor",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "grande",
+         "es": true
+        },
+        {
+         "text": ", o wieku"
+        }
+       ],
+       [
+        {
+         "text": "mayor",
+         "es": true
+        },
+        {
+         "text": " starszy"
+        }
+       ],
+       [
+        {
+         "text": "el mayor, la mayor",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "pequeño",
+         "es": true
+        },
+        {
+         "text": ", o wieku"
+        }
+       ],
+       [
+        {
+         "text": "menor",
+         "es": true
+        },
+        {
+         "text": " młodszy"
+        }
+       ],
+       [
+        {
+         "text": "el menor, la menor",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Nigdy más mejor",
+     "body": [
+      {
+       "text": "Mejor",
+       "es": true
+      },
+      {
+       "text": " już znaczy „lepszy”. "
+      },
+      {
+       "text": "Más mejor",
+       "es": true
+      },
+      {
+       "text": " brzmi jak „bardziej lepszy”. Tak samo nie łącz "
+      },
+      {
+       "text": "más",
+       "es": true
+      },
+      {
+       "text": " z "
+      },
+      {
+       "text": "peor",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Es una gran idea.",
+       "highlightStart": 7,
+       "highlightEnd": 16,
+       "pl": "To świetny pomysł.",
+       "whyPl": "Przed rzeczownikiem grande skraca się do gran, także w rodzaju żeńskim."
+      },
+      {
+       "es": "Mi hermana mayor vive en Bilbao.",
+       "highlightStart": 11,
+       "highlightEnd": 16,
+       "pl": "Moja starsza siostra mieszka w Bilbao.",
+       "whyPl": "O wieku rodzeństwa mówi mayor. O wzroście powiesz más alta."
+      },
+      {
+       "es": "Este camino es más corto que el otro.",
+       "highlightStart": 15,
+       "highlightEnd": 28,
+       "pl": "Ta droga jest krótsza niż tamta.",
+       "whyPl": "Corto nie ma osobnej formy, więc wystarczy más."
+      },
+      {
+       "es": "No soy tan paciente como tú.",
+       "highlightStart": 7,
+       "highlightEnd": 24,
+       "pl": "Nie jestem tak cierpliwy/cierpliwa jak ty.",
+       "whyPl": "Równość to tan … como. Paciente kończy się na -e, więc ma jedną formę dla obu rodzajów."
+      },
+      {
+       "es": "Es el mejor restaurante del barrio.",
+       "highlightStart": 3,
+       "highlightEnd": 27,
+       "pl": "To najlepsza restauracja w dzielnicy.",
+       "whyPl": "Po stopniu najwyższym stoi de. Tu de + el daje del."
+      },
+      {
+       "es": "Vivimos en el tercer piso.",
+       "highlightStart": 14,
+       "highlightEnd": 25,
+       "pl": "Mieszkamy na trzecim piętrze.",
+       "whyPl": "Tercero traci -o przed rzeczownikiem męskim."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "rzeczowniki-rodzaj-liczba",
+     "text": [
+      {
+       "text": "Żeby dobrać końcówkę, trzeba znać rodzaj rzeczownika."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

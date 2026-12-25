@@ -28,6 +28,20 @@ class GrammarLinksTest {
     }
 
     @Test
+    fun verbsLeadToGuidesOutsideConjugation() {
+        val expected = mapOf(
+            "preguntar" to "pytania-i-przeczenia",
+            "pronunciar" to "alfabet-sylaby-akcent",
+            "ir" to "przyimki-podstawowe",
+            "gustar" to "gustar-i-podobne",
+            "ver" to "zaimki-lo-la-le",
+            "llevar" to "od-kiedy-hace-desde",
+            "molestar" to "falszywi-przyjaciele",
+        )
+        for ((verb, guide) in expected) assertTrue("$verb → $guide", links.of(verb).any { it.id == guide })
+    }
+
+    @Test
     fun guidesOfTheVerbComeFirstAndOnlyOnce() {
         assertEquals(listOf("ser-vs-estar", "indefinido-vs-imperfecto"), links.of("ser", VerbCategory.IMPERFECT).map { it.id })
         assertEquals(listOf("indefinido-vs-imperfecto", "ser-vs-estar"), links.of("saber", VerbCategory.IMPERFECT).map { it.id })

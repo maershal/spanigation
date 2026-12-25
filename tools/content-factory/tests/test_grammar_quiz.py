@@ -23,14 +23,23 @@ def test_the_pack_fits_the_approved_packs():
     assert problems(json.dumps(build(), ensure_ascii=False).encode(), library()) == []
 
 
-def test_every_guide_has_five_sentences_of_its_own_topic():
+WITH_QUIZ = {"ser-vs-estar", "por-vs-para", "subjuntivo", "indefinido-vs-imperfecto", "imperativo-zaimki"}
+
+
+def test_every_guide_with_a_quiz_has_five_sentences_of_its_own_topic():
     topics = {e["id"]: e["topic"] for e in build()["exercises"]}
-    used = []
+    used, with_quiz = [], set()
     for path in sorted((CONTENT / "grammar").glob("*.json")):
         guide = json.loads(path.read_text("utf-8"))
-        [quiz] = [b for s in guide["sections"] for b in s["blocks"] if b["type"] == "quiz"]
+        quizzes = [b for s in guide["sections"] for b in s["blocks"] if b["type"] == "quiz"]
+        assert len(quizzes) <= 1, path.name
+        if not quizzes:
+            continue
+        [quiz] = quizzes
+        with_quiz.add(guide["id"])
         assert [topics[i] for i in quiz["exerciseIds"]] == [quiz["topic"]] * 5, path.name
         used += quiz["exerciseIds"]
+    assert with_quiz == WITH_QUIZ
     assert sorted(used) == sorted(topics)
 
 

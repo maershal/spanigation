@@ -1,0 +1,885 @@
+{
+ "schemaVersion": 1,
+ "id": "rzeczowniki-rodzaj-liczba",
+ "titlePl": "Rzeczowniki: rodzaj i liczba",
+ "summaryPl": "Dwa rodzaje zamiast trzech, końcówki, które zwykle podpowiadają rodzaj, i liczba mnoga. Także el problema i el agua, które łamią prostą regułę.",
+ "level": "A1",
+ "topic": "nouns",
+ "icon": "tag",
+ "keywords": [
+  "rzeczownik",
+  "rodzaj",
+  "męski",
+  "żeński",
+  "liczba mnoga",
+  "el agua",
+  "el problema"
+ ],
+ "order": 10,
+ "relatedVerbs": [
+  "tener",
+  "comprar"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "rodzaj",
+   "titlePl": "Dwa rodzaje",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Po polsku masz „ten stół”, „ta lampa” i „to okno”. Hiszpański rzeczownik jest męski albo żeński, nijakich nie ma. Ucz się go od razu z rodzajnikiem: "
+      },
+      {
+       "text": "el libro",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "la casa",
+       "es": true
+      },
+      {
+       "text": ". Angielski ma dla wszystkich jedno „the”, więc tu nie pomoże."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Końcówka"
+       }
+      ],
+      [
+       {
+        "text": "Zwykle rodzaj"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "-o",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "męski"
+        }
+       ],
+       [
+        {
+         "text": "el libro, el vaso",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "-a",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "żeński"
+        }
+       ],
+       [
+        {
+         "text": "la casa, la ventana",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "-ción, -sión",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "żeński"
+        }
+       ],
+       [
+        {
+         "text": "la canción, la televisión",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "-dad, -tad",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "żeński"
+        }
+       ],
+       [
+        {
+         "text": "la ciudad, la libertad",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "-e",
+         "es": true
+        },
+        {
+         "text": " oraz pozostałe spółgłoski"
+        }
+       ],
+       [
+        {
+         "text": "bywa różnie"
+        }
+       ],
+       [
+        {
+         "text": "el coche, la noche, el sol, la sal",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Jedna forma dla kobiety i mężczyzny",
+     "body": [
+      {
+       "text": "Nazwy osób na "
+      },
+      {
+       "text": "-ista",
+       "es": true
+      },
+      {
+       "text": " się nie zmieniają. O płci mówi rodzajnik: "
+      },
+      {
+       "text": "el",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " dentista",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "la",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " dentista",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wyjatki",
+   "titlePl": "Gdy końcówka albo polski myli",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Końcówka to wskazówka, nie gwarancja. Tych słów naucz się osobno."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Grupa"
+       }
+      ],
+      [
+       {
+        "text": "Słowa"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Męskie mimo "
+        },
+        {
+         "text": "-a",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "el problema, el tema, el día, el mapa",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Żeńskie mimo "
+        },
+        {
+         "text": "-o",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "la mano, la foto, la radio",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Tu polski pomaga",
+     "body": [
+      {
+       "text": "„Ten problem”, „ten temat”, „ten dzień” i „ta ręka” mają po polsku ten sam rodzaj co "
+      },
+      {
+       "text": "el problema",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "el tema",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "el día",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "la mano",
+       "es": true
+      },
+      {
+       "text": ". "
+      },
+      {
+       "text": "La foto",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "la moto",
+       "es": true
+      },
+      {
+       "text": " są żeńskie, bo to skróty od "
+      },
+      {
+       "text": "fotografía",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "motocicleta",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Częściej jednak polski rodzaj niczego nie mówi o hiszpańskim:"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Po polsku"
+       }
+      ],
+      [
+       {
+        "text": "Po hiszpańsku"
+       }
+      ],
+      [
+       {
+        "text": "Rodzaj"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "to słońce"
+        }
+       ],
+       [
+        {
+         "text": "el sol",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "nijaki, a tu męski"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "ten księżyc"
+        }
+       ],
+       [
+        {
+         "text": "la luna",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "męski, a tu żeński"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "to auto"
+        }
+       ],
+       [
+        {
+         "text": "el coche",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "nijaki, a tu męski"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "ten stół"
+        }
+       ],
+       [
+        {
+         "text": "la mesa",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "męski, a tu żeński"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "ten most"
+        }
+       ],
+       [
+        {
+         "text": "el puente",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "akurat ten sam, męski"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agua",
+   "titlePl": "El agua i podobne",
+   "blocks": [
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "El agua jest rodzaju żeńskiego",
+     "body": [
+      {
+       "text": "Bezpośrednio przed żeńskim rzeczownikiem, który zaczyna się od akcentowanego "
+      },
+      {
+       "text": "a-",
+       "es": true
+      },
+      {
+       "text": " lub "
+      },
+      {
+       "text": "ha-",
+       "es": true
+      },
+      {
+       "text": ", w liczbie pojedynczej stoi "
+      },
+      {
+       "text": "el",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " zamiast "
+      },
+      {
+       "text": "la",
+       "es": true
+      },
+      {
+       "text": ". Dzięki temu dwa „a” nie zlewają się w wymowie. Rodzaj się nie zmienia, dlatego przymiotnik i liczba mnoga są żeńskie."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Jedna rzecz"
+       }
+      ],
+      [
+       {
+        "text": "Kilka rzeczy"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "el",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " agua fría",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "las",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " aguas frías",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "el",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " alma buena",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "las",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " almas buenas",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "el",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " arma peligrosa",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "las",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " armas peligrosas",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Tak samo "
+      },
+      {
+       "text": "el hambre",
+       "es": true
+      },
+      {
+       "text": ": powiesz "
+      },
+      {
+       "text": "Tengo ",
+       "es": true
+      },
+      {
+       "text": "mucha",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " hambre",
+       "es": true
+      },
+      {
+       "text": ", nie "
+      },
+      {
+       "text": "mucho",
+       "es": true
+      },
+      {
+       "text": ". Gdy akcent pada dalej, zostaje zwykłe "
+      },
+      {
+       "text": "la",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "la",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " amiga",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "la",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " harina",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "liczba",
+   "titlePl": "Liczba mnoga",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Na co kończy się słowo"
+       }
+      ],
+      [
+       {
+        "text": "Jeden"
+       }
+      ],
+      [
+       {
+        "text": "Kilka"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "samogłoska: dodajesz "
+        },
+        {
+         "text": "-s",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "el libro, la noche",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "los libros, las noches",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "spółgłoska: dodajesz "
+        },
+        {
+         "text": "-es",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "el hotel, la ciudad",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "los hoteles, las ciudades",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "-z",
+         "es": true
+        },
+        {
+         "text": " zmienia się w "
+        },
+        {
+         "text": "-ces",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "el lápiz, la luz",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "los lápices, las luces",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "-s",
+         "es": true
+        },
+        {
+         "text": " po nieakcentowanej samogłosce: bez zmian"
+        }
+       ],
+       [
+        {
+         "text": "el lunes",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "los lunes",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Akcent zwykle zostaje na tej samej sylabie, ale słowo jest dłuższe. Dlatego znak akcentu raz znika, a raz się pojawia: "
+      },
+      {
+       "text": "canción",
+       "es": true
+      },
+      {
+       "text": ", ale "
+      },
+      {
+       "text": "canciones",
+       "es": true
+      },
+      {
+       "text": "; "
+      },
+      {
+       "text": "joven",
+       "es": true
+      },
+      {
+       "text": ", ale "
+      },
+      {
+       "text": "jóvenes",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "El problema es muy sencillo.",
+       "highlightStart": 0,
+       "highlightEnd": 11,
+       "pl": "Problem jest bardzo prosty.",
+       "whyPl": "Problema to słowo męskie mimo końcówki -a, więc el i sencillo."
+      },
+      {
+       "es": "Tengo las manos frías.",
+       "highlightStart": 10,
+       "highlightEnd": 21,
+       "pl": "Mam zimne ręce.",
+       "whyPl": "Mano jest żeńskie mimo końcówki -o, więc las i frías."
+      },
+      {
+       "es": "El agua de la piscina está fría.",
+       "highlightStart": 27,
+       "highlightEnd": 31,
+       "pl": "Woda w basenie jest zimna.",
+       "whyPl": "Agua jest rodzaju żeńskiego, więc fría, choć stoi przy nim el."
+      },
+      {
+       "es": "Necesito dos lápices para la clase.",
+       "highlightStart": 13,
+       "highlightEnd": 20,
+       "pl": "Potrzebuję dwóch ołówków na lekcję.",
+       "whyPl": "Lápiz kończy się na -z, a w liczbie mnogiej z zmienia się w c."
+      },
+      {
+       "es": "Los lunes no trabajo.",
+       "highlightStart": 0,
+       "highlightEnd": 9,
+       "pl": "W poniedziałki nie pracuję.",
+       "whyPl": "Lunes się nie zmienia, więc liczbę mnogą pokazuje tylko los."
+      },
+      {
+       "es": "Estas canciones son muy antiguas.",
+       "highlightStart": 6,
+       "highlightEnd": 15,
+       "pl": "Te piosenki są bardzo stare.",
+       "whyPl": "Canción traci znak akcentu, bo po dodaniu -es akcent pada na przedostatnią sylabę, a słowo kończy się na -s."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "przymiotniki-i-stopniowanie",
+     "text": [
+      {
+       "text": "Przymiotnik przejmuje rodzaj i liczbę rzeczownika. Zobacz, jak zmienia końcówkę i gdzie stoi."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

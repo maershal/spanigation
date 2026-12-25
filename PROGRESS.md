@@ -47,7 +47,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - Ikona w nagłówku „Przewodnika po czasach” zamienia listę na „Mapę czasów”: 18 czasów osobowych wokół linii „teraz”, a niżej *gerundio* i *participio*. Czasy wybrane w „Zmień zestaw” mają znacznik. Znak czasu jest też na karcie, w „Postępach” i w „Mapie opanowania”, a osoby stoją tam w siatce 2×3.
 
-- Poradnik ma pięć przewodników gramatycznych z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
+- Poradnik ma pięć przewodników gramatycznych z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Obok nich stoi dziesięć szkiców z napisem „Szkic do sprawdzenia”, bez quizu. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
 
 - „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
 
@@ -190,6 +190,21 @@ Niewykonane: TalkBack, prawdziwy telefon.
 Wymagające właściciela: Pixel 8 Pro z prawdziwym Gboardem w obu motywach, TalkBack na pasku akcentu.
 
 Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przykład po wyborze opcji stoją pod przyciskami, trzeba do nich przewinąć.
+
+## Przewodniki gramatyczne, fala 1
+
+2026-12-25 ([decyzja](DECISIONS.md) 299). Dziesięć nowych plików w `content/grammar/`, napisanych od zera. Z serwisu SpanishDict przeczytano tylko listę tytułów tematów, bez treści przewodników. Pięć dotychczasowych przewodników, `APPROVED_GUIDES`, `docs/`, baza (wersja 7), uprawnienia i kod aplikacji są bez zmian.
+
+Wykonane w chmurze:
+- 436 z 437 testów lokalnych, lint i kompilacja, także testów na emulator. Nie przechodzi tylko `everyGuideOfTheAppIsApproved`, celowo: szkice czekają na zgodę właściciela.
+- 880 testów narzędzia do treści, bez błędów.
+- Formy czasowników sprawdzone przez `factory show`.
+- `spanish-checker`: 7 błędów i 19 uwag w pierwszej kontroli. Błędy poprawiono, uwagi uwzględniono; ponowna kontrola i kontrola trzech ostatnich zdań bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `GrammarFlowTest`, `GrammarNavigationTest` i `GuideHubFlowTest`, bez błędów, także na 320 dp z tekstem 200%.
+
+Niewykonane: emulator, telefon, TalkBack.
+
+Różnica wobec opisu etapu: *el puente* i „ten most” mają ten sam rodzaj, więc w tabeli różnic z polskim stoi jako wyjątek, a zamiast „ten samochód” jest „to auto”.
 
 ## Poradnik
 

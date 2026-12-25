@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
+import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.library.ContentTrust
@@ -122,7 +123,7 @@ class GuideHubFlowTest {
         compose.waitForIdle()
     }
 
-    private fun tile(title: String) = compose.onNode(hasText(title) and hasClickAction() and hasText("sekcji", substring = true))
+    private fun tile(title: String) = compose.onNode(hasText(title) and hasClickAction() and hasText(" sekcj", substring = true))
 
     private fun nodes(): List<SemanticsNode> {
         fun all(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::all)
@@ -140,16 +141,28 @@ class GuideHubFlowTest {
     fun onlyTopicsAndLevelsWithGuidesAreShown() {
         open()
         assertEquals(
-            listOf("Poradnik", "Koniugacje i czasy", "Czasowniki i koniugacja", "Przyimki i spójniki"), headings(),
+            listOf(
+                "Poradnik", "Koniugacje i czasy", "Czasowniki i koniugacja", "Rzeczowniki i rodzajniki", "Zaimki",
+                "Przymiotniki i przysłówki", "Przyimki i spójniki", "Zdanie i wymowa",
+            ),
+            headings(),
         )
         assertEquals(titles.toSet(), shownGuides())
         assertFalse(texts().any { "wkrótce" in it.lowercase() })
         for (band in listOf("Wszystkie", "A1–A2", "B1")) compose.onNode(isSelectable() and hasText(band)).assertExists()
         compose.onNodeWithText("B2").assertDoesNotExist()
         assertTrue("A2 · 5 sekcji · quiz" in texts())
-        compose.onNodeWithText("Szkic do sprawdzenia").assertDoesNotExist()
+        val drafts = all.filter { it.trust != ContentTrust.APPROVED }.map { it.titlePl }
+        assertEquals("Only drafts are labelled", drafts.size, texts().count { it == "Szkic do sprawdzenia" })
+        for (title in drafts) compose.onNode(hasText(title) and hasText("Szkic do sprawdzenia")).assertExists()
         for (guide in all) tile(guide.titlePl).performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
         assertEquals(all.map { it.id }, opened)
+    }
+
+    @Test
+    fun topicsWithoutGuidesAreLeftOut() {
+        open(guides = all.filter { it.id in setOf("ser-vs-estar", "por-vs-para") })
+        assertEquals(listOf("Poradnik", "Koniugacje i czasy", "Czasowniki i koniugacja", "Przyimki i spójniki"), headings())
     }
 
     @Test
@@ -168,15 +181,15 @@ class GuideHubFlowTest {
     fun groupingAndFilterSurviveARestart() {
         open()
         choose("A1–A2")
-        val easy = setOf("Ser vs estar", "Indefinido vs imperfecto")
+        val easy = all.filter { it.level <= Level.A2 }.map { it.titlePl }.toSet()
+        assertFalse("Por vs para" in easy)
         assertEquals(easy, shownGuides())
-        assertFalse("An empty group", "Przyimki i spójniki" in headings())
         restart()
         compose.onNode(isSelectable() and hasText("A1–A2")).assertIsSelected()
         assertEquals(easy, shownGuides())
 
         choose("Według poziomu")
-        assertEquals(listOf("Poradnik", "Koniugacje i czasy", "Poziom A2", "Poziom B1"), headings())
+        assertEquals(listOf("Poradnik", "Koniugacje i czasy", "Poziom A1", "Poziom A2", "Poziom B1"), headings())
         assertEquals("The hidden filter does nothing", titles.toSet(), shownGuides())
         compose.onNodeWithText("A1–A2").assertDoesNotExist()
         restart()
@@ -230,11 +243,11 @@ class GuideHubFlowTest {
     @Test
     fun readGuidesAreMarkedAndCounted() {
         open()
-        assertTrue("Przeczytane: 0 z 4" in texts())
+        assertTrue("Przeczytane: 0 z 6" in texts())
         assertFalse("Przeczytane" in texts())
         runBlocking { progress.setRead("subjuntivo", true) }
         compose.waitForIdle()
-        assertTrue("Przeczytane: 1 z 4" in texts())
+        assertTrue("Przeczytane: 1 z 6" in texts())
         compose.onNode(hasText("Subjuntivo vs indicativo") and hasText("Przeczytane")).assertExists()
     }
 
