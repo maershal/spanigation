@@ -8,6 +8,9 @@ interface ProgressRepository {
     /** Emits again after every change of grades, content, exclusions from practice or the local date. */
     fun progress(period: ProgressPeriod): Flow<ProgressStats>
 
+    /** The first of [PeriodResults.hardForms] alone, without reading the rest of [progress]. Emits again as [progress]. */
+    fun hardestForm(period: ProgressPeriod): Flow<HardForm?>
+
     /** Only the number of answers graded today, for the daily goal. */
     val answersToday: Flow<Int>
 

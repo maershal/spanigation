@@ -54,6 +54,9 @@ class RoomProgressRepository(
 
     override fun progress(period: ProgressPeriod): Flow<ProgressStats> = updates(*PROGRESS_TABLES).map { database.withTransaction { read(period, today()) } }.distinctUntilChanged()
 
+    override fun hardestForm(period: ProgressPeriod): Flow<HardForm?> =
+        updates(*PROGRESS_TABLES).map { hardForms(period.range(today()), limit = 1).firstOrNull() }.distinctUntilChanged()
+
     override fun mastery(verbId: String): Flow<Map<String, Mastery>> =
         database.invalidationTracker.createFlow("review_states", "forms")
             .map { dao.stepsOf(verbId).associate { it.id to Mastery.of(it.step) } }.distinctUntilChanged()
@@ -125,7 +128,7 @@ class RoomProgressRepository(
             isEmpty = days.isEmpty(),
             streak = Streak.of(days.keys, today),
             activity = ActivityMap(today, days.filterKeys { it > today.minusDays(ActivityMap.DAYS.toLong()) }),
-            results = results(range?.start?.toEpochDay() ?: Long.MIN_VALUE, range?.endInclusive?.toEpochDay() ?: Long.MAX_VALUE),
+            results = results(range),
             queue = queue(),
             completedRounds = dao.completedRounds(),
             totalAnswers = days.values.sum(),
@@ -135,7 +138,9 @@ class RoomProgressRepository(
         )
     }
 
-    private suspend fun results(from: Long, to: Long): PeriodResults {
+    /** No range means the whole history. */
+    private suspend fun results(range: ClosedRange<LocalDate>?): PeriodResults {
+        val (from, to) = daysOf(range)
         val methods = dao.resultsByMethod(from, to)
         val bySource = methods.groupBy { sourceOf(it.kind, it.answerMethod) }.toSortedMap()
             .mapValues { (_, rows) -> rows.map { Score(it.independent, it.total) }.reduce(Score::plus) }
@@ -147,11 +152,19 @@ class RoomProgressRepository(
             byTense = dao.resultsByTense(from, to)
                 .associate { tenseOf(it.category) to Score(it.independent, it.total) }
                 .toSortedMap(),
-            hardForms = dao.hardForms(from, to, HARD_FORMS).map {
-                HardForm(slotOf(it.verbId, it.category, it.person), it.lemma, Score(it.independent, it.total))
-            },
+            hardForms = hardForms(range, HARD_FORMS),
         )
     }
+
+    private suspend fun hardForms(range: ClosedRange<LocalDate>?, limit: Int): List<HardForm> {
+        val (from, to) = daysOf(range)
+        return dao.hardForms(from, to, limit).map {
+            HardForm(slotOf(it.verbId, it.category, it.person), it.lemma, Score(it.independent, it.total))
+        }
+    }
+
+    private fun daysOf(range: ClosedRange<LocalDate>?): Pair<Long, Long> =
+        (range?.start?.toEpochDay() ?: Long.MIN_VALUE) to (range?.endInclusive?.toEpochDay() ?: Long.MAX_VALUE)
 
     private suspend fun queue(): ReviewQueue {
         val forms = dao.formsByStep().associate { it.step to it.forms }

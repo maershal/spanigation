@@ -159,6 +159,7 @@ class StatsDaoTest {
             hard(),
         )
         assertEquals("ir", stats().results.hardForms.first().lemma)
+        assertEquals("Read alone", stats().results.hardForms.first(), runBlocking { progress.hardestForm(ProgressPeriod.TODAY).first() })
 
         db.repository.setInPractice(PracticeTarget.VERB, "ser", false)
         db.execute("UPDATE forms SET active = 0 WHERE id = 'ir.pret.1sg'")
