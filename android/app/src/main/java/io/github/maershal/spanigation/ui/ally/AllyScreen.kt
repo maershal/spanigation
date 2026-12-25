@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.ui.ally
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
@@ -43,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.ally.AllyCard
 import io.github.maershal.spanigation.domain.ally.AllyVerdict
+import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
@@ -50,7 +52,9 @@ import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.grammar.DraftLabel
+import io.github.maershal.spanigation.ui.grammar.RelatedGuides
 import io.github.maershal.spanigation.ui.grammar.annotated
+import io.github.maershal.spanigation.ui.grammar.withIds
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.practice.CardPanel
 import io.github.maershal.spanigation.ui.practice.CardWithBadge
@@ -64,14 +68,25 @@ import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.LocalPalette
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 
-/** "Sojusznik czy zdrajca?": is the hint that Polish gives a good one, and how does the sentence really go. */
+/**
+ * "Sojusznik czy zdrajca?": is the hint that Polish gives a good one, and how does the sentence really go. A solution
+ * links to those of its guides that are among [guides].
+ */
 @Composable
-fun AllyScreen(state: AllyState, actions: AllyActions, onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun AllyScreen(
+    state: AllyState,
+    actions: AllyActions,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    guides: List<GrammarGuideRef> = emptyList(),
+    onOpenGuide: (guideId: String) -> Unit = {},
+    @StringRes backLabel: Int = R.string.quiz_back,
+) {
     val step = state.step
     // A new card and the summary start at the top of the page.
     key((step as? AllyStep.Card)?.position, step is AllyStep.Finished) {
         ScreenColumn(modifier, spacing = 12.dp) {
-            ScreenHeader(stringResource(R.string.ally_title), R.string.quiz_back, onBack)
+            ScreenHeader(stringResource(R.string.ally_title), backLabel, onBack)
             if (state.isDraft) DraftLabel()
             when (step) {
                 AllyStep.Loading -> Unit
@@ -83,7 +98,7 @@ fun AllyScreen(state: AllyState, actions: AllyActions, onBack: () -> Unit, modif
                     )
                     SideButton(stringResource(R.string.practice_retry), actions::retry)
                 }
-                is AllyStep.Card -> Card(step, state.canListen, actions)
+                is AllyStep.Card -> Card(step, state.canListen, actions, guides, onOpenGuide)
                 is AllyStep.Finished -> Summary(step, actions, onBack)
             }
         }
@@ -91,7 +106,13 @@ fun AllyScreen(state: AllyState, actions: AllyActions, onBack: () -> Unit, modif
 }
 
 @Composable
-private fun Card(card: AllyStep.Card, canListen: Boolean, actions: AllyActions) {
+private fun Card(
+    card: AllyStep.Card,
+    canListen: Boolean,
+    actions: AllyActions,
+    guides: List<GrammarGuideRef>,
+    onOpenGuide: (guideId: String) -> Unit,
+) {
     val stage = card.stage
     val questionFocus = remember { FocusRequester() }
     val answerFocus = remember { FocusRequester() }
@@ -147,6 +168,8 @@ private fun Card(card: AllyStep.Card, canListen: Boolean, actions: AllyActions) 
             val number = stage.previousSameCueNumber
             if (earlier != null && number != null) Comparison(earlier, number)
             SelfAssessment(question = R.string.ally_judge, onRate = { actions.rate(card.id, it) })
+            // Below the buttons, which stay where they are whether there is a guide or not.
+            RelatedGuides(guides.withIds(stage.guideIds), onOpenGuide)
         }
     }
 

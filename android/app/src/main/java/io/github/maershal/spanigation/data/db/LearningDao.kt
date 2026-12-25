@@ -215,6 +215,9 @@ interface LearningDao {
     @Query("SELECT * FROM review_states WHERE kind = :kind AND itemId = :itemId")
     suspend fun state(kind: ItemKind, itemId: String): ReviewStateEntity?
 
+    @Query("SELECT * FROM review_states")
+    suspend fun allStates(): List<ReviewStateEntity>
+
     @Upsert
     suspend fun putState(row: ReviewStateEntity)
 

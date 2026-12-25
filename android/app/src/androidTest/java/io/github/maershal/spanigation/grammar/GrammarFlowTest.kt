@@ -40,6 +40,7 @@ import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.exercises.ExerciseGuideLinks
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
@@ -127,6 +128,8 @@ class GrammarFlowTest {
             onImport = { opened += "import" },
             onResumeQuiz = { opened += "quiz" },
             onOpenGuide = { opened += it },
+            onOpenAlly = { opened += "ally $it" },
+            onOpenDomino = { opened += "domino $it" },
         )
         restoration = StateRestorationTester(compose)
         restoration.setContent {
@@ -170,6 +173,9 @@ class GrammarFlowTest {
                 is GrammarBlock.Callout -> compose.onNode(hasText(block.titlePl)).performScrollTo().assertIsDisplayed()
                 else -> Unit
             }
+        }
+        if (ExerciseGuideLinks.allyCuesForGuide(guide.id).isNotEmpty()) {
+            compose.onNodeWithText("Sojusznik czy zdrajca?").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         }
         assertTrue("Pułapka" in texts())
         assertFalse("No markup", texts().any { text -> text.any { it in "<>*" } })
@@ -332,6 +338,23 @@ class GrammarFlowTest {
     fun withoutANextGuideThereIsNoCard() {
         open()
         compose.onNodeWithText("Dalej w dziale").assertDoesNotExist()
+    }
+
+    @Test
+    fun exercisesWithCardsAboutTheGuideAreOffered() {
+        open()
+        compose.onNodeWithText("Poćwicz w ćwiczeniach").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Domino").assertDoesNotExist()
+        tap("Sojusznik czy zdrajca?")
+        assertEquals(listOf("ally ser-vs-estar"), opened)
+    }
+
+    @Test
+    fun guideWithoutCardsOffersNoExercises() {
+        guideId = "imperativo-zaimki"
+        open()
+        compose.onNodeWithText(MARK).performScrollTo()
+        for (text in listOf("Poćwicz w ćwiczeniach", "Sojusznik czy zdrajca?", "Domino")) assertFalse(text, text in texts())
     }
 
     @Test

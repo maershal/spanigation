@@ -23,7 +23,7 @@ import java.time.ZoneOffset
 import org.junit.rules.ExternalResource
 
 /** A real database file, separate from the one used by the app. [reopen] closes it and opens it from disk. */
-class TestDatabase : ExternalResource() {
+class TestDatabase(private val fileName: String = FILE_NAME) : ExternalResource() {
     val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
 
     lateinit var database: SpanigationDatabase
@@ -32,13 +32,13 @@ class TestDatabase : ExternalResource() {
     val repository get() = RoomLibraryRepository(database)
 
     override fun before() {
-        context.deleteDatabase(FILE_NAME)
+        context.deleteDatabase(fileName)
         open()
     }
 
     override fun after() {
         database.close()
-        context.deleteDatabase(FILE_NAME)
+        context.deleteDatabase(fileName)
     }
 
     fun reopen() {
@@ -112,7 +112,7 @@ class TestDatabase : ExternalResource() {
     }
 
     private fun open() {
-        database = SpanigationDatabase.open(context, FILE_NAME)
+        database = SpanigationDatabase.open(context, fileName)
     }
 
     companion object {

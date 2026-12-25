@@ -494,6 +494,7 @@
     <string name="grammar_trap">Pułapka</string>
     <string name="grammar_tip">Wskazówka</string>
     <string name="grammar_contrast">Kontrast</string>
+    <string name="grammar_practice_exercises">Poćwicz w ćwiczeniach</string>
     <string name="grammar_mark_read">Oznacz jako przeczytany</string>
     <string name="grammar_jump_to_section">Przejdź do sekcji: %1$s</string>
     <string name="grammar_next_in_topic">Dalej w dziale</string>
@@ -889,4 +890,34 @@
     <string name="conflict_later_correction">Ten wpis zmieniono już po zapisaniu szkicu: %1$s.</string>
     <string name="conflict_form_exception">W bibliotece ta forma jest wyłączona: %1$s</string>
     <string name="conflict_exception_form">W bibliotece ta forma istnieje: %1$s</string>
+
+    <string name="restore_open">Odtwórz kopię</string>
+    <string name="restore_checking">Sprawdzam kopię…</string>
+    <string name="restore_title">Co się zmieni</string>
+    <string name="restore_made">Kopia z %1$s, wersja aplikacji %2$s</string>
+    <string name="restore_trial">Kopia pochodzi z wersji próbnej.</string>
+    <string name="restore_row">%1$s: %2$s → %3$s</string>
+    <string name="restore_row_after">%1$s: %2$s</string>
+    <string name="restore_grades">Oceny</string>
+    <string name="restore_schedules">Terminy powtórek</string>
+    <string name="restore_guides">Przeczytane przewodniki</string>
+    <string name="restore_open_round">Trwająca runda</string>
+    <string name="restore_yes">Tak</string>
+    <string name="restore_no">Nie</string>
+    <string name="restore_warning">Odtworzenie zastąpi całą bibliotekę, oceny, terminy, przeczytane przewodniki, szkice i ustawienia w tym telefonie. Danych z obu miejsc nie da się połączyć.</string>
+    <string name="restore_save_first">Najpierw zapisz obecną kopię</string>
+    <string name="restore_replace">Zastąp moje dane</string>
+    <string name="restore_question">Zastąpić wszystkie dane?</string>
+    <string name="restore_confirm">Zastąp</string>
+    <string name="restore_dismiss">Zostaw obecne</string>
+    <string name="restore_replacing">Zastępuję dane…</string>
+    <string name="restore_done">Dane odtworzone z kopii.</string>
+    <string name="restore_restart">Dane odtworzone z kopii. Zamknij aplikację i otwórz ją ponownie.</string>
+    <string name="restore_close">Zamknij aplikację</string>
+    <string name="restore_newer">Ta kopia pochodzi z nowszej wersji aplikacji. Zaktualizuj aplikację i spróbuj ponownie. Twoje dane są bez zmian.</string>
+    <string name="restore_unreadable">Obecnych danych nie da się odczytać. Po odtworzeniu ich plik zostanie w telefonie, ale aplikacja nie będzie go używać.</string>
+    <string name="restore_damaged">Plik jest niepełny, uszkodzony albo nie jest kopią Spanigation. Twoje dane są bez zmian.</string>
+    <string name="restore_example">Kopia zawiera niesprawdzone przykłady, których ta wersja nie przyjmuje. Twoje dane są bez zmian.</string>
+    <string name="restore_failed">Nie udało się odtworzyć kopii. Sprawdź wolne miejsce. Twoje dane są bez zmian.</string>
+    <string name="restore_unfinished">Dane są już odtworzone, ale nie udało się przywrócić ustawień. Spróbuj ponownie, zanim zaczniesz ćwiczyć.</string>
 </resources>

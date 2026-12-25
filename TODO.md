@@ -182,7 +182,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] „Podobnie” dla form różniących się tylko końcówką: *leyó*, *oíste*, *ten*, *sal*.
 - [ ] Obejrzeć ekran poziomo i z TalkBackiem.
 - [x] Czasowniki 401–430 zatwierdzone przez właściciela na telefonie i wbudowane w aplikację.
-- [ ] Oceny i terminy nadal giną po odinstalowaniu. Ochroni je dopiero kopia prywatna (etap 12).
+- [x] Oceny i terminy giną po odinstalowaniu. Chroni je kopia prywatna, zapisana wcześniej poza aplikacją (etap 12).
 
 ## Po usunięciu wąskich gardeł
 - [x] P05: filtr „bez zwrotnych” ma użyć `FormFilter.NON_PRONOMINAL_OR_UNKNOWN`, nie samego `false` (decyzja 158).
@@ -411,8 +411,29 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: odczyt przygotowania, zapisu i wyniku.
 - [ ] Rozważyć inną nazwę niż „Szkice” w wyniku kopii: liczy tylko szkice paczek, więc przy rundzie z wpisanym tekstem pokazuje 0, choć ten tekst jest w kopii.
 
+## Po odtwarzaniu kopii prywatnej
+- [x] Testy na emulatorze: `RestoreTest`, `MigrationTest`, `BackupTest`, `BackupFlowTest`, `MainActivityTest`, `ReminderFlowTest`, `SettingsRepositoryTest`.
+- [x] Ręcznie na emulatorze: próba G03 z odinstalowaniem między zapisem a odtworzeniem i rezygnacja z podglądu.
+- [ ] Ręcznie: ubicie procesu w trakcie zastępowania. Dziś sprawdza to tylko `RestoreTest`.
+- [ ] Komunikat o odrzuconym pliku pojawia się na 411 dp pod dolną krawędzią ekranu. Ma się przewinąć na widok jak podgląd.
+- [ ] Po odtworzeniu na karcie zostają liczby kopii zapisanej wcześniej. Schować je.
+- [ ] Zmierzyć na telefonie czas sprawdzania i zastępowania. `restoredBackupBringsTheRoundBack` ma limit 30 s i może nie przejść na obciążonym emulatorze.
+- [ ] Odtworzenie na telefonie właściciela: tylko za jego osobną zgodą i po zapisaniu obecnej kopii.
+- [ ] Na telefonie z TalkBackiem: odczyt sprawdzania, porównania „obecnie → po odtworzeniu” i wyniku.
+- [ ] Bazę, która nie jest plikiem SQLite (np. nadpisaną przypadkowymi bajtami), biblioteka androidx.sqlite usuwa i zakłada od nowa, zanim aplikacja to zauważy. Ścieżka ratunkowa chroni tylko plik, którego nie da się otworzyć z innego powodu, np. z nowszej wersji. Zmiana wymaga decyzji właściciela.
+- [ ] Pliki odłożone do `noBackupFilesDir/damaged/` zostają w telefonie. Decyzja właściciela, czy i kiedy je usuwać.
+- [ ] Kopia z wersji próbnej, w której talia startowa ma jeszcze stare oznaczenie przykładu, zostanie odrzucona przez wersję codzienną. Tak każe G01. Nie sprawdzono, czy dotyczy to telefonu właściciela.
+- [ ] Przy dodawaniu „Zdania, które się starzeje” (prompt `15`): nowa tabela może mieć tylko kolumny `INTEGER` i `TEXT`, jej wyliczenia trzeba dopisać do `ENUM_COLUMNS` i dodać test zapisu i odtworzenia kopii.
+
 ## Po nawigacji w Poradniku
 - [x] Testy na emulatorze: `GuideHubFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `ScreenColumnTest` i `MainActivityTest` (72 z 72 na `42d3a57`, 2026-12-25).
 - [ ] Po obrocie do poziomu widać trochę dalszy fragment sekcji, bez jej tytułu.
 - [ ] Właściciel, na Pixelu 8 Pro w obu motywach: wygoda przycisków sekcji i widoczność paska czytania (3 dp).
 - [ ] Na telefonie z TalkBackiem: po „Przejdź do sekcji” strona się przewija, ale czytnik zostaje przy przycisku.
+
+## Po połączeniu Poradnika z ćwiczeniami
+- [x] Testy na emulatorze: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest`, `GrammarNavigationTest` (2026-12-25).
+- [ ] `DominoFlowTest.formCanBeTypedAndItsAccentPutWithTheBar` bywa niestabilny na emulatorze.
+- [ ] Po dodaniu przewodnika `rodzajniki`: dopisać go w `ExerciseGuideLinks` do podpowiedzi `rodzajnik`.
+- [x] Decyzja właściciela: przewodnik o zdaniach z *si* jest powiązany z podpowiedzią `jesli` (2026-12-25).
+- [ ] Na telefonie z TalkBackiem: przycisk przewodnika pod oceną karty i powrót z ćwiczenia do przewodnika.
