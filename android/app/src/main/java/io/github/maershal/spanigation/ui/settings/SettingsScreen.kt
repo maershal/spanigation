@@ -41,14 +41,24 @@ class SettingsActions(
     val onUndo: () -> Unit = {},
 )
 
-/** What is not needed every day: the theme, the reminder, the content of the library and the version. Opened from "Dzisiaj". */
+/**
+ * What is not needed every day: the theme, the reminder, the content of the library, the backup and the version.
+ * Opened from "Dzisiaj". [backup] is the [BackupCard], which has a state of its own.
+ */
 @Composable
-fun SettingsScreen(state: SettingsState, actions: SettingsActions, onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun SettingsScreen(
+    state: SettingsState,
+    actions: SettingsActions,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    backup: @Composable () -> Unit = {},
+) {
     ScreenColumn(modifier) {
         ScreenHeader(stringResource(R.string.settings_title), R.string.practice_back, onBack)
         ThemeCard(state.theme, state.unsavedTheme, actions.onThemeChange)
         ReminderCard(state.reminder, actions.onReminderChange, actions.onNotificationSettings)
         LibraryCard(state.deck, state.areUpdatesOffered, state.summary, actions)
+        backup()
         BuildStatusCard(state.appInfo)
     }
 }
