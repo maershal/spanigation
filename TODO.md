@@ -415,8 +415,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Testy na emulatorze: `RestoreTest`, `MigrationTest`, `BackupTest`, `BackupFlowTest`, `MainActivityTest`, `ReminderFlowTest`, `SettingsRepositoryTest`.
 - [x] Ręcznie na emulatorze: próba G03 z odinstalowaniem między zapisem a odtworzeniem i rezygnacja z podglądu.
 - [ ] Ręcznie: ubicie procesu w trakcie zastępowania. Dziś sprawdza to tylko `RestoreTest`.
-- [ ] Komunikat o odrzuconym pliku pojawia się na 411 dp pod dolną krawędzią ekranu. Ma się przewinąć na widok jak podgląd.
-- [ ] Po odtworzeniu na karcie zostają liczby kopii zapisanej wcześniej. Schować je.
+- [x] Komunikat o odrzuconym pliku pojawia się na 411 dp pod dolną krawędzią ekranu. Teraz przewija się na widok jak podgląd.
+- [x] Po odtworzeniu na karcie zostawały liczby kopii zapisanej wcześniej. Teraz znikają.
 - [ ] Zmierzyć na telefonie czas sprawdzania i zastępowania. `restoredBackupBringsTheRoundBack` ma limit 30 s i może nie przejść na obciążonym emulatorze.
 - [ ] Odtworzenie na telefonie właściciela: tylko za jego osobną zgodą i po zapisaniu obecnej kopii.
 - [ ] Na telefonie z TalkBackiem: odczyt sprawdzania, porównania „obecnie → po odtworzeniu” i wyniku.
