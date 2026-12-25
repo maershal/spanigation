@@ -57,6 +57,8 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Suwak czasu” w przewodniku „Indefinido vs imperfecto” zmienia czas zdania razem z położeniem zdarzenia na osi. W „Ćwicz” użytkownik ustawia pasek do podanego zdania. Wynik zostaje tylko na ekranie.
 
+- „Kopia zapasowa” w „Ustawieniach” zapisuje całą bazę, ustawienia i przeczytane przewodniki do jednego pliku w wybranym miejscu. Sukces ogłasza dopiero po ponownym odczytaniu tego pliku i porównaniu sumy SHA-256. Plik nie jest zaszyfrowany. Odtwarzania jeszcze nie ma.
+
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
 ## Przygotowanie treści
@@ -190,6 +192,24 @@ Niewykonane: TalkBack, prawdziwy telefon.
 Wymagające właściciela: Pixel 8 Pro z prawdziwym Gboardem w obu motywach, TalkBack na pasku akcentu.
 
 Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przykład po wyborze opcji stoją pod przyciskami, trzeba do nich przewinąć.
+
+## Kopia prywatna: eksport
+
+2026-12-25 ([decyzje](DECISIONS.md) 300 i 301). Baza, uprawnienia, biblioteki i `content/` bez zmian. W `docs/01-Wymagania.md` jedno zdanie w brzmieniu właściciela.
+
+Format: nagłówek, `settings`, `guide_progress`, wiersze 22 tabel i `end`. Długie teksty są czytane porcjami, bo Android nie czyta naraz wiersza większego niż ok. 2 MB.
+
+Reguła na przyszłość: nowa tabela i nowy klucz w obu plikach DataStore wchodzą do kopii same. Zmiany eksportu wymaga kolumna innego typu niż `INTEGER` i `TEXT`, nowy typ ustawienia oraz nowy plik DataStore. Tabela z niedozwoloną kolumną przerywa eksport błędem.
+
+Wykonane w chmurze:
+- 450 testów lokalnych, lint bez nowych ostrzeżeń, kompilacja debug, release i testów na emulator.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `BackupTest` i `BackupFlowTest`, 26 z 26. Kopia całej wbudowanej biblioteki ma tam 25 MB i powstaje w ok. 2 s.
+- Na tym samym Androidzie 55 starszych testów (`MainActivityTest`, `ReminderFlowTest`, `ImportFlowTest`, `PackImportTest`, repozytoria ustawień i przewodników): 53 przeszły. Obrotu telefonu nie da się tam sprawdzić, a `startScreenShowsPracticeAndTrialBuild` przekroczył czas przy obciążonej maszynie i przeszedł po powtórzeniu.
+- Zrzuty karty w obu motywach na 411 dp i na 320 dp z tekstem 200%.
+
+Niewykonane: testy na emulatorze, systemowe okno wyboru pliku, działanie wersji release.
+
+Wymagające właściciela: zapis na telefonie do jego pamięci i na dysk w chmurze, TalkBack.
 
 ## Poradnik
 
