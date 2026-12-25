@@ -437,3 +437,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Po dodaniu przewodnika `rodzajniki`: dopisać go w `ExerciseGuideLinks` do podpowiedzi `rodzajnik`.
 - [x] Decyzja właściciela: przewodnik o zdaniach z *si* jest powiązany z podpowiedzią `jesli` (2026-12-25).
 - [ ] Na telefonie z TalkBackiem: przycisk przewodnika pod oceną karty i powrót z ćwiczenia do przewodnika.
+
+## Po Ścieżce nauki
+- [ ] Testy na emulatorze: `MigrationTest`, `SessionRepositoryTest`, `ReviewRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest`, `CourseFlowTest`, `MainActivityTest`, `PracticeFlowTest`.
+- [ ] Na telefonie z TalkBackiem: lista poziomów (stan „Ukończony” i „Bieżący”), pytanie, wynik i okno o otwartej rundzie.
+- [ ] Kamienie 6 i 7 pytają o formy, bo zdań dla tych czasów jest za mało. Gdy ich przybędzie, zmienić `itemKind` w `CourseCatalog` i usunąć notkę z liczbami.
+- [ ] Po zatwierdzeniu fal B i C dopisać poziomy na końcu `CourseCatalog`. Identyfikatory obecnych nie mogą się zmienić, bo są zapisane w bazie.

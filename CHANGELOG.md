@@ -154,3 +154,5 @@
 - Poradnik pokazuje, ile przewodników jest przeczytanych, i potrafi ukryć przeczytane. Szuka też w ramkach i tabelach i otwiera przewodnik na znalezionej sekcji.
 - W przewodniku gramatycznym: przyciski sekcji, pasek postępu czytania i „Dalej w dziale” z następnym nieprzeczytanym przewodnikiem.
 - „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania prowadzą do pasującego przewodnika, a w przewodniku karta „Poćwicz w ćwiczeniach” otwiera rundę z kartami lub zdaniami na jego temat.
+- „Ścieżka nauki” na ekranie „Dzisiaj”: 32 poziomy i 7 kamieni milowych od *presente* do *pluscuamperfecto*, każdy z krótką lekcją, quizem po 5 pytań i zaliczeniem od 80%. Jest opcjonalna, nic nie jest zablokowane, a „Ćwicz” działa jak dotąd.
+- Baza przechodzi do wersji 9 z tabelą postępu ścieżki. Postęp wchodzi do kopii prywatnej.

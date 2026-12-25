@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 8) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 9) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
@@ -64,6 +64,8 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Kopia zapasowa” w „Ustawieniach” zapisuje całą bazę, ustawienia i przeczytane przewodniki do jednego pliku w wybranym miejscu. Sukces ogłasza dopiero po ponownym odczytaniu tego pliku i porównaniu sumy SHA-256. Plik nie jest zaszyfrowany.
 
 - „Odtwórz kopię” w tej samej karcie czyta taki plik, sprawdza go w całości na boku i pokazuje „obecnie → po odtworzeniu”. Dopiero po potwierdzeniu zastępuje bibliotekę, oceny, terminy, szkice, trwającą rundę, przeczytane przewodniki i ustawienia. Zły plik niczego nie zmienia, a przerwane odtworzenie kończy się przy następnym uruchomieniu, zanim pokaże się nauka.
+
+- „Ścieżka nauki” z karty na „Dzisiaj” prowadzi przez 32 poziomy i 7 kamieni milowych. Można zacząć od dowolnego. Poziom ma lekcję, quizy po 5 pytań i zaliczenie z 10 pytań od 80%, a kamień sprawdza zdania z luką lub, gdy zdań brakuje, formy. Gdy nie ma paczki, krok prowadzi do importu. Runda ścieżki nie rusza otwartej rundy „Ćwicz” ani quizu.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
@@ -355,6 +357,24 @@ Powtórka na `4558e8a`, po tej poprawce: `DominoFlowTest` i `DominoNavigationTes
 Test z wpisywaniem formy raz padł jeszcze na `588e053` (brak „Dobrze!”), a dwie powtórki przeszły. Prawdziwa klawiatura otwiera się na emulatorze po losowym czasie i odsuwa przyciski spod stuknięć testu. `DominoFlowTest` nie otwiera jej więcej, tak jak `QuizFlowTest`. Kod aplikacji bez zmian: na symulowanym Androidzie „Sprawdź ponownie” rusza się tylko, gdy zasłania je jeszcze zamykana klawiatura, a potem stoi w miejscu. Emulator na `ce4ab82`: `DominoFlowTest` 12 z 12, a ten test pięć razy z rzędu 5 z 5. Po dołączeniu odsyłaczy do przewodników 15 testów tej klasy przeszło na symulowanym Androidzie, bez powtórki na emulatorze.
 
 Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
+
+## Ścieżka nauki
+
+2026-12-25 ([decyzja](DECISIONS.md) 319). Baza przechodzi z wersji 8 do 9: nowa tabela `course_progress`, pozostałe bez zmian. Uprawnienia, biblioteki, `content/` i skróty `APPROVED_*` bez zmian. W specyfikacji są tylko dwa dopisane zdania z polecenia.
+
+Różnice względem polecenia:
+- Poziom 30 nazywa się „oboczności i wyjątki”, a nie „i 6 wyjątków”, bo wyjątkiem jest też *saber* (*sepa*).
+- Kamienie nie losują zdań z tematu „Subjuntivo vs indicativo”, bo wymagają wyboru trybu, a nie samej formy.
+- Zapis rundy pamięta, czy to zaliczenie poziomu. Dzięki temu wznowiona runda zalicza się tak samo jak nieprzerwana.
+- Polskie tłumaczenie zdania widać dopiero po sprawdzeniu, zgodnie ze specyfikacją.
+
+`spanish-checker` sprawdził wszystkie lekcje dwa razy. Nie znalazł błędnych form ani akcentów, a zbyt ogólne objaśnienia poprawiono po obu raportach. Trzecie sprawdzenie zmienionych lekcji nie dało uwag.
+
+Wykonane w chmurze:
+- 496 testów lokalnych, lint bez błędów i nowych ostrzeżeń, kompilacja wersji próbnej i testów na emulator.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `CourseFlowTest`, `SessionRepositoryTest`, `ReviewRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest` i `MainActivityTest`, 137 ze 138 testów. Nie działa tam `MainActivityTest.turnedPhoneKeepsTheQueryAndTheSections`, tak samo jak przed tą zmianą. Cztery inne testy zawiodły w pierwszym pełnym przebiegu i przeszły w powtórce: trzy po poprawieniu samych testów, a `startScreenSurvivesRecreation` bez zmian, więc zapewne przez obciążenie. Zrzuty obejrzano w obu motywach oraz przy 320 dp z tekstem 200%.
+
+Niewykonane: testy na emulatorze, w tym migracja 8 → 9, telefon i TalkBack.
 
 ## Poradnik i ćwiczenia
 

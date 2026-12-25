@@ -320,6 +320,7 @@ class RestoreTest {
     @Test
     fun backupFromBeforeThePathLeavesItEmpty() = runBlocking {
         fillA()
+        a.execute("DELETE FROM session_occurrences WHERE sessionId IN (SELECT id FROM sessions WHERE kind = 'COURSE')")
         a.execute("DELETE FROM sessions WHERE kind = 'COURSE'")
         save()
         documents.content = edited(documents.content!!, dropped = "course_progress") { lines ->

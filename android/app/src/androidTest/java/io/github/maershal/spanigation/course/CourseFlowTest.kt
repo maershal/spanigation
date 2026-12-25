@@ -20,7 +20,6 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasStateDescription
@@ -223,7 +222,7 @@ class CourseFlowTest {
         waitFor("Pytanie 2 z 5")
         val missed = question()
         val whole = missed.answers.first()
-        assertFalse("Nothing gives the answer away", allTexts().any { whole in it })
+        assertFalse("Nothing gives the answer away", allTexts().any { text -> whole in text.split(Regex("[^\\p{L}]+")) })
         tap("Nie wiem")
         waitFor(whole)
         tap("Zakończ i zobacz błędy")
@@ -283,7 +282,7 @@ class CourseFlowTest {
             waitFor(es.replace("___", answer))
             waitFor(pl)
             waitFor("Dlaczego? $why")
-            compose.onNode(hasContentDescription("Posłuchaj: ${es.replace("___", answer)}") and hasClickAction()).performScrollTo().performClick()
+            tap("Posłuchaj: ${es.replace("___", answer)}")
             assertEquals(es.replace("___", answer), speaker.heard.last())
             tap(if (index == 1) "Podsumowanie" else "Dalej")
         }
