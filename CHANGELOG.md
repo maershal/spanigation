@@ -159,6 +159,8 @@
 - „Wpisuję” podaje nazwę czasu tuż nad polem, więc widać ją także przy otwartej klawiaturze. W quizie tylko wtedy, gdy czas nie jest ukryty.
 - Na małym ekranie z dużym tekstem: osoby w szerokiej tabeli końcówek zostają na miejscu przy przesuwaniu, a dolny pasek jest niższy i bez ikon.
 - Suwak czasu po przesunięciu przewija do zdania, a „Domino” po zmianie wraca do zmienionego kafelka.
+- Po błędnym wpisie w ćwiczeniach i quizach widać różnicę litera pod literą, przyczynę błędu i „Krok po kroku” do budowy formy.
+- W „Mówię”, gdy telefon nie rozpozna formy, można wybrać „Powiedziałem dobrze”.
 - „Postępy” zaczynają się od serii dni, skuteczności i liczby ukończonych rund. Pasek A1–C2 orientacyjnie szacuje pokrycie materiału i zaznacza, czego jeszcze nie ma w aplikacji. To nie egzamin CEFR.
 - „Skuteczność według czasu” podaje, kiedy ostatnio ćwiczono dany czas, zaznacza próg 80% i pozwala zmienić kolejność. Stuknięcie czasu rozpoczyna jego rundę.
 - „Mądre powtórki” w „Postępach”: poprawianie błędów, odświeżanie dawno niećwiczonych czasów oraz rundy z wzorców zmian, np. *e → ie*. Gdy trwa inna runda, aplikacja najpierw pyta, czy ją zakończyć.

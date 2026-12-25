@@ -308,6 +308,27 @@ class ReviewRepositoryTest {
     }
 
     @Test
+    fun confirmedSpokenAnswerIsStoredOnceWithoutAnyText() = runBlocking {
+        val question = question(typed = true)
+        assertEquals(GradingResult.Refused(RefusalReason.WRONG_PHASE), reviews.grade(question, Answer.SpokenConfirmed))
+        db.execute("UPDATE session_occurrences SET answerMethod = 'SPOKEN' WHERE sessionId = '${question.sessionId}'")
+        assertEquals(GradingResult.NotHeard, reviews.grade(question, Answer.Spoken(listOf("fuera"))))
+
+        val hit = reviews.grade(question, Answer.SpokenConfirmed) as GradingResult.Recorded
+        assertEquals(Grade.Hit, hit.attempt.grade)
+        assertEquals(AnswerSource.SPOKEN, hit.attempt.source)
+        assertFalse(hit.attempt.helped)
+        assertTrue(reviews.grade(question, Answer.SpokenConfirmed) is GradingResult.AlreadyRecorded)
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts"))
+        assertEquals(1, db.long("SELECT COUNT(*) FROM session_occurrences WHERE phase = 'CHECKED' AND draftText = ''"))
+
+        assertTrue(reviews.undoLast(question))
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE voidedAt IS NOT NULL"))
+        assertEquals(1, db.long("SELECT COUNT(*) FROM session_occurrences WHERE phase = 'REVEALED'"))
+        assertEquals("Now only a judgement", GradingResult.Refused(RefusalReason.WRONG_PHASE), reviews.grade(question, Answer.SpokenConfirmed))
+    }
+
+    @Test
     fun chosenOptionIsGradedStrictlyAndLeavesNoTextWhenUndone() = runBlocking {
         val question = question(typed = true)
         db.execute("UPDATE session_occurrences SET answerMethod = 'MULTIPLE_CHOICE' WHERE sessionId = '${question.sessionId}'")

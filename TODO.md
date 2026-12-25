@@ -445,6 +445,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z otwartym Gboardem: nazwa czasu nad polem w „Wpisuję” i w quizie.
 - [ ] Rozważyć: na 320 dp z tekstem 200% linia „Czas: …” zajmuje do trzech wierszy i spycha „Sprawdź” pod klawiaturę. Zatwierdzić można też z klawiatury.
 
+## Po wyjaśnianiu błędów
+- [x] Testy na emulatorze: `PracticeFlowTest`, `QuizFlowTest`, `ReviewRepositoryTest` i `LibraryRepositoryTest` (2026-12-25).
+- [ ] Właściciel, na Pixelu 8 Pro: „Powiedziałem dobrze” po prawdziwym nierozpoznaniu mowy i „Cofnij ocenę” po nim.
+- [ ] Na telefonie z TalkBackiem: „Poprawna forma” i „Twój wpis” mają być czytane jako całe słowa.
+- [ ] Rozważyć nieosobową kolumnę `mistakeCode` w `attempts`, bez surowego tekstu. Wymaga `AutoMigration` i wpisu w `ENUM_COLUMNS`.
+
 ## Po Postępach i „Mądrych powtórkach”
 - [x] Testy na emulatorze: `StatsDaoTest`, `ProgressFlowTest`, `SmartPracticeFlowTest`, `VerbFlowTest`, `ConfusionFlowTest`, `SessionRepositoryTest`, `MainActivityTest` (124 z 124 na `9ae72f2`, 2026-12-25).
 - [ ] Właściciel, na Pixelu 8 Pro w obu motywach: czytelność trzech wskaźników, paska A1–C2 i trzyczęściowego paska błędów.

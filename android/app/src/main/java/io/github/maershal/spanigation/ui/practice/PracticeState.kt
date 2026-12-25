@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.ui.practice
 import androidx.compose.foundation.text.input.TextFieldState
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.learning.AnswerDiagnosis
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
@@ -282,18 +283,39 @@ sealed interface CardStage {
 data class Choice(val options: List<String>, val picked: String)
 
 sealed interface Feedback {
+    /** Why the answer was wrong, when that is certain. */
+    val diagnosis: AnswerDiagnosis? get() = null
+
     /**
      * [typedVariant] is what was typed when it does not look like the answer shown, otherwise null.
      * [spelling] is the proper form of an answer that was accepted in spite of its accent.
      */
     data class Right(val helped: Boolean, val typedVariant: String?, val spelling: String? = null) : Feedback
 
-    data class Accent(val typed: String, val expected: String) : Feedback
+    data class Accent(
+        val typed: String,
+        val expected: String,
+        override val diagnosis: AnswerDiagnosis? = null,
+    ) : Feedback
 
-    /** [matches] is empty when the typed form has left the library since. */
-    data class OtherForm(val typed: String, val matches: List<FormSlot>) : Feedback
+    /**
+     * [matches] is empty when the typed form has left the library since. [expected] is the accepted answer nearest to
+     * what was typed, null after a choice, where letters are not compared.
+     */
+    data class OtherForm(
+        val typed: String,
+        val matches: List<FormSlot>,
+        val expected: String? = null,
+        override val diagnosis: AnswerDiagnosis? = null,
+    ) : Feedback
 
-    data class Wrong(val typed: String, val difference: AnswerDifference?) : Feedback
+    /** [expected] as in [OtherForm]. */
+    data class Wrong(
+        val typed: String,
+        val difference: AnswerDifference?,
+        val expected: String? = null,
+        override val diagnosis: AnswerDiagnosis? = null,
+    ) : Feedback
 
     data object DontKnow : Feedback
 }
@@ -360,6 +382,9 @@ interface PracticeActions : OptionActions, BookActions, SummaryActions, TypingAc
 
     /** Turns the microphone on for one answer, or ends that answer when it is on already. Needs the permission. */
     fun speak(question: OccurrenceKey)
+
+    /** The phone has not recognised the answer, but the user is sure of it. Does nothing in any other situation. */
+    fun confirmSpoken(question: OccurrenceKey)
 
     /** The user has not allowed the microphone. */
     fun refuseMicrophone(question: OccurrenceKey)

@@ -267,7 +267,7 @@ W sposobie „Mówię” użytkownik wypowiada formę, a telefon rozpoznaje sło
 - Mikrofon włącza się tylko po stuknięciu przycisku i wyłącza po jednej odpowiedzi, a także po wyjściu z ekranu lub zmianie karty.
 - Mowę rozpoznaje wyłącznie systemowa usługa działająca na urządzeniu, z zainstalowanym językiem `es-ES`. Aplikacja nigdy nie przełącza się na rozpoznawanie przez internet i nadal nie ma uprawnienia `INTERNET`. Bez takiej usługi sposobu „Mówię” nie ma na liście. Gdy brakuje tylko języka, opcje ćwiczeń pozwalają zlecić systemowi jego pobranie.
 - Aplikacja nie zapisuje nagrania ani rozpoznanego tekstu, także w dzienniku.
-- Rozpoznana poprawna forma jest trafieniem. Każdy inny wynik niczego nie ocenia, bo mógł zawinić telefon: widać usłyszany tekst i można powiedzieć formę jeszcze raz albo odkryć odpowiedź i ocenić się samemu.
+- Rozpoznana poprawna forma jest trafieniem. Każdy inny wynik niczego nie ocenia, bo mógł zawinić telefon: widać usłyszany tekst i można powiedzieć formę jeszcze raz albo odkryć odpowiedź i ocenić się samemu. Po komunikacie o nierozpoznanej formie można też jednorazowo wybrać «Powiedziałem dobrze», co zapisuje pojedyncze trafienie ze sposobem `SPOKEN` i zatrzymuje kartę na widocznej wzorcowej odpowiedzi z możliwością użycia «Cofnij ocenę».
 - Zaimek osobowy przed formą jest pomijany, a zapisy, które brzmią tak samo, są równe, np. *tuvo* i *tubo*. *Hablo* zamiast *habló* nie jest trafieniem.
 - Podsumowanie i „Postępy” liczą te odpowiedzi osobno.
 

@@ -51,11 +51,11 @@ data class FormChange(val kind: ChangeKind, val parts: List<BuildBlock>, val cha
     companion object {
         const val HIDDEN = "?"
 
-        private val SPELLINGS =
+        internal val SPELLINGS =
             setOf("c" to "qu", "g" to "gu", "z" to "c", "g" to "j", "gu" to "g", "gu" to "gü", "c" to "z", "qu" to "c")
-        private val STEM_CHANGES =
+        internal val STEM_CHANGES =
             setOf("e" to "ie", "o" to "ue", "e" to "i", "u" to "ue", "o" to "u", "o" to "hue", "i" to "ie", "c" to "zc", "c" to "g")
-        private val STEM_ADDITIONS = setOf("g", "ig", "y", "e")
+        internal val STEM_ADDITIONS = setOf("g", "ig", "y", "e")
 
         fun of(slot: FormSlot, build: FormBuild): FormChange {
             val hasEnclitic = slot.category == VerbCategory.COMMAND && build.input.endsWith("se")
@@ -156,9 +156,9 @@ data class FormChange(val kind: ChangeKind, val parts: List<BuildBlock>, val cha
             }
         }
 
-        private val SHORTENED = setOf(Person.FIRST_PLURAL, Person.SECOND_PLURAL)
+        internal val SHORTENED = setOf(Person.FIRST_PLURAL, Person.SECOND_PLURAL)
 
-        private fun enclitic(person: Person) = when (person) {
+        internal fun enclitic(person: Person) = when (person) {
             Person.SECOND_SINGULAR -> "te"
             Person.FIRST_PLURAL -> "nos"
             Person.SECOND_PLURAL -> "os"
@@ -166,7 +166,7 @@ data class FormChange(val kind: ChangeKind, val parts: List<BuildBlock>, val cha
         }
 
         /** Empty for constructions that end with a whole infinitive. */
-        private fun regularEndings(slot: FormSlot, group: String): List<String> {
+        internal fun regularEndings(slot: FormSlot, group: String): List<String> {
             fun six(ar: String, er: String, ir: String = er): List<String> {
                 val endings = when (group) {
                     "ar" -> ar
