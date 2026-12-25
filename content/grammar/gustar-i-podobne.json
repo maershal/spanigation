@@ -1,0 +1,881 @@
+{
+ "schemaVersion": 1,
+ "id": "gustar-i-podobne",
+ "titlePl": "Gustar i podobne",
+ "summaryPl": "Me gusta działa jak „podoba mi się”, a nie jak „lubię”. Ten sam wzór mają encantar, doler, interesar i kilka innych.",
+ "level": "A2",
+ "topic": "verbs",
+ "icon": "balance",
+ "keywords": [
+  "lubić",
+  "podobać się",
+  "boleć",
+  "uwielbiać",
+  "smakować",
+  "me gusta",
+  "me gustaría"
+ ],
+ "order": 60,
+ "relatedVerbs": [
+  "gustar",
+  "encantar",
+  "interesar",
+  "doler",
+  "faltar"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "wzor",
+   "titlePl": "Podoba mi się",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "„Lubię kawę” i angielskie „I like coffee” prowadzą na manowce, bo podmiotem jest w nich „ja”. Oprzyj się na innym polskim zdaniu: „Smakuje mi kawa”. Tak samo jest zbudowane "
+      },
+      {
+       "text": "Me gusta",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " el café",
+       "es": true
+      },
+      {
+       "text": ". Podmiotem jest kawa, a osoba tylko odbiera wrażenie."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Co się podoba"
+       }
+      ],
+      [
+       {
+        "text": "Forma"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "jedna rzecz"
+        }
+       ],
+       [
+        {
+         "text": "gusta",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Me ",
+         "es": true
+        },
+        {
+         "text": "gusta",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " esta casa.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "kilka rzeczy"
+        }
+       ],
+       [
+        {
+         "text": "gustan",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Me ",
+         "es": true
+        },
+        {
+         "text": "gustan",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " estas casas.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "czynność"
+        }
+       ],
+       [
+        {
+         "text": "gusta",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Me ",
+         "es": true
+        },
+        {
+         "text": "gusta",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " leer.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "kilka czynności"
+        }
+       ],
+       [
+        {
+         "text": "gusta",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Me ",
+         "es": true
+        },
+        {
+         "text": "gusta",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " leer y escribir.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "komu",
+   "titlePl": "Komu się podoba",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Komu"
+       }
+      ],
+      [
+       {
+        "text": "Zaimek"
+       }
+      ],
+      [
+       {
+        "text": "Z naciskiem"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "mnie"
+        }
+       ],
+       [
+        {
+         "text": "me",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "A mí me",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " gusta.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "tobie"
+        }
+       ],
+       [
+        {
+         "text": "te",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "A ti te",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " gusta.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "jemu, jej, panu, pani"
+        }
+       ],
+       [
+        {
+         "text": "le",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "A Ana le",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " gusta.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "nam"
+        }
+       ],
+       [
+        {
+         "text": "nos",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "A nosotros nos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " gusta.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "wam"
+        }
+       ],
+       [
+        {
+         "text": "os",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "A vosotros os",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " gusta.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "im, państwu"
+        }
+       ],
+       [
+        {
+         "text": "les",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "A mis padres les",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " gusta.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Imię nie zastępuje zaimka",
+     "body": [
+      {
+       "text": "Po polsku wystarczy „Anie się podoba”. Po hiszpańsku "
+      },
+      {
+       "text": "le",
+       "es": true
+      },
+      {
+       "text": " zostaje, choć osoba jest już nazwana: "
+      },
+      {
+       "text": "A Ana ",
+       "es": true
+      },
+      {
+       "text": "le",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " gusta",
+       "es": true
+      },
+      {
+       "text": ". Opuścić możesz "
+      },
+      {
+       "text": "a Ana",
+       "es": true
+      },
+      {
+       "text": ", ale nie "
+      },
+      {
+       "text": "le",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "zaimki-lo-la-le",
+     "text": [
+      {
+       "text": "Skąd się biorą "
+      },
+      {
+       "text": "le",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "les",
+       "es": true
+      },
+      {
+       "text": " i czym różnią się od "
+      },
+      {
+       "text": "lo",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "la",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inne",
+   "titlePl": "Ten sam wzór, inne czasowniki",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Czasownik"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ],
+      [
+       {
+        "text": "Po polsku"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "encantar",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Me ",
+         "es": true
+        },
+        {
+         "text": "encanta",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " esta canción.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Uwielbiam tę piosenkę."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "interesar",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Nos ",
+         "es": true
+        },
+        {
+         "text": "interesa",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " la historia.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Interesuje nas historia."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "doler",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Me ",
+         "es": true
+        },
+        {
+         "text": "duelen",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " los pies.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Bolą mnie stopy."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "faltar",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Me ",
+         "es": true
+        },
+        {
+         "text": "faltan",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " dos euros.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Brakuje mi dwóch euro."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "parecer",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Me ",
+         "es": true
+        },
+        {
+         "text": "parece",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " caro.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Wydaje mi się drogie."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "quedar",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Te ",
+         "es": true
+        },
+        {
+         "text": "queda",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " bien esa chaqueta.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Dobrze ci w tej kurtce."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "„Bolą mnie stopy” i „brakuje mi dwóch euro” też mają osobę poza podmiotem. Hiszpański wzór jest więc bliższy polskiemu niż angielskiemu „my feet hurt”."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "¿Te gustan las aceitunas?",
+       "highlightStart": 4,
+       "highlightEnd": 10,
+       "pl": "Lubisz oliwki?",
+       "whyPl": "Oliwek jest wiele i to one są podmiotem, więc gustan."
+      },
+      {
+       "es": "A mi padre le encanta cocinar.",
+       "highlightStart": 11,
+       "highlightEnd": 21,
+       "pl": "Mój tata uwielbia gotować.",
+       "whyPl": "Czynność w bezokoliczniku łączy się z formą pojedynczą. Le zostaje mimo a mi padre."
+      },
+      {
+       "es": "Me duele la cabeza.",
+       "highlightStart": 3,
+       "highlightEnd": 8,
+       "pl": "Boli mnie głowa.",
+       "whyPl": "Mówisz la cabeza, nie mi cabeza. Czyja to głowa, wiadomo z me."
+      },
+      {
+       "es": "¿Os apetece un café?",
+       "highlightStart": 4,
+       "highlightEnd": 11,
+       "pl": "Macie ochotę na kawę?",
+       "whyPl": "Apetecer działa tak samo i w Hiszpanii często służy do zapraszania."
+      },
+      {
+       "es": "Me gustaría reservar una mesa.",
+       "highlightStart": 3,
+       "highlightEnd": 11,
+       "pl": "Chciałbym/chciałabym zarezerwować stolik.",
+       "whyPl": "Condicional łagodzi prośbę, jak angielskie „I would like”."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "czasy",
+   "titlePl": "Gustar w innych czasach",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Forma"
+       }
+      ],
+      [
+       {
+        "text": "Po polsku"
+       }
+      ],
+      [
+       {
+        "text": "Po angielsku"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "me ",
+         "es": true
+        },
+        {
+         "text": "gusta",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "podoba mi się"
+        }
+       ],
+       [
+        {
+         "text": "I like it"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "me ",
+         "es": true
+        },
+        {
+         "text": "gustaba",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "podobało mi się, wtedy to lubiłem/lubiłam"
+        }
+       ],
+       [
+        {
+         "text": "I used to like it"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "me ",
+         "es": true
+        },
+        {
+         "text": "gustó",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "spodobało mi się; podobało mi się, np. film po seansie"
+        }
+       ],
+       [
+        {
+         "text": "I liked it"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "me ",
+         "es": true
+        },
+        {
+         "text": "gustaría",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "chciałbym/chciałabym"
+        }
+       ],
+       [
+        {
+         "text": "I would like"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "titlePl": "Na co uważać",
+   "blocks": [
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Nie mów yo gusto",
+     "body": [
+      {
+       "text": "Yo gusto el café",
+       "es": true
+      },
+      {
+       "text": " jest błędne. Uważaj też na ludzi: "
+      },
+      {
+       "text": "Me gustas",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " znaczy „podobasz mi się” i zwykle brzmi jak wyznanie. Zwykłą sympatię wyrazi "
+      },
+      {
+       "text": "Me caes bien",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Mucho przy gustar, nic przy encantar",
+     "body": [
+      {
+       "text": "Powiesz "
+      },
+      {
+       "text": "Me gusta ",
+       "es": true
+      },
+      {
+       "text": "mucho",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". "
+      },
+      {
+       "text": "Encantar",
+       "es": true
+      },
+      {
+       "text": " już znaczy „bardzo się podobać”, więc "
+      },
+      {
+       "text": "mucho",
+       "es": true
+      },
+      {
+       "text": " do niego nie dodajesz."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

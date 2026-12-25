@@ -1,0 +1,1248 @@
+{
+ "schemaVersion": 1,
+ "id": "przyimki-podstawowe",
+ "titlePl": "Przyimki: a, en, de i con",
+ "summaryPl": "Cztery krótkie słowa do kierunku, miejsca, przynależności i towarzystwa. Także al i del oraz a przed osobą, którego po polsku nie słychać.",
+ "level": "A2",
+ "topic": "prepositions",
+ "icon": "arrow",
+ "keywords": [
+  "przyimek",
+  "przyimki",
+  "al",
+  "del",
+  "conmigo",
+  "contigo",
+  "a",
+  "en",
+  "de",
+  "con",
+  "osoba"
+ ],
+ "order": 10,
+ "relatedVerbs": [
+  "ir",
+  "llegar",
+  "buscar",
+  "entrar",
+  "visitar"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "cztery",
+   "titlePl": "Do czego służy każdy z nich",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Tam, gdzie polski zmienia końcówkę, hiszpański często dodaje przyimek: „dom Any” to "
+      },
+      {
+       "text": "la casa ",
+       "es": true
+      },
+      {
+       "text": "de",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " Ana",
+       "es": true
+      },
+      {
+       "text": ", a „kroję nożem” to "
+      },
+      {
+       "text": "corto ",
+       "es": true
+      },
+      {
+       "text": "con",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " un cuchillo",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Znaczenie"
+       }
+      ],
+      [
+       {
+        "text": "Przyimek"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Kierunek"
+        }
+       ],
+       [
+        {
+         "text": "a",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Voy ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " la playa.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Godzina"
+        }
+       ],
+       [
+        {
+         "text": "a",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "La clase empieza ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " las ocho.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Odbiorca"
+        }
+       ],
+       [
+        {
+         "text": "a",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Le escribo ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " Marta.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Miejsce: w, na"
+        }
+       ],
+       [
+        {
+         "text": "en",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Las llaves están ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " la mesa.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Środek transportu"
+        }
+       ],
+       [
+        {
+         "text": "en",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Vamos ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " metro.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Miesiąc, rok"
+        }
+       ],
+       [
+        {
+         "text": "en",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Viajamos ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " julio.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Przynależność"
+        }
+       ],
+       [
+        {
+         "text": "de",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Es la casa ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " Ana.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Pochodzenie"
+        }
+       ],
+       [
+        {
+         "text": "de",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Luis es ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " Cádiz.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Materiał"
+        }
+       ],
+       [
+        {
+         "text": "de",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Es una mesa ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " madera.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Temat"
+        }
+       ],
+       [
+        {
+         "text": "de",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Hablamos ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " fútbol.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Towarzystwo"
+        }
+       ],
+       [
+        {
+         "text": "con",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Ceno ",
+         "es": true
+        },
+        {
+         "text": "con",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " mis padres.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Narzędzie"
+        }
+       ],
+       [
+        {
+         "text": "con",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Escribo ",
+         "es": true
+        },
+        {
+         "text": "con",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " un lápiz.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Pieszo inaczej niż metrem",
+     "body": [
+      {
+       "text": "Powiesz "
+      },
+      {
+       "text": "en metro",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "en tren",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "en coche",
+       "es": true
+      },
+      {
+       "text": ", ale "
+      },
+      {
+       "text": "a",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " pie",
+       "es": true
+      },
+      {
+       "text": ". Angielski robi podobnie: „by train”, ale „on foot”."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Ze mną i z tobą",
+     "body": [
+      {
+       "text": "„Ze mną” to "
+      },
+      {
+       "text": "conmigo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", a „z tobą” to "
+      },
+      {
+       "text": "contigo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". Form "
+      },
+      {
+       "text": "con mí",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "con ti",
+       "es": true
+      },
+      {
+       "text": " się nie używa. Z innymi osobami "
+      },
+      {
+       "text": "con",
+       "es": true
+      },
+      {
+       "text": " stoi osobno: "
+      },
+      {
+       "text": "con él",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "con nosotros",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sciagniecia",
+   "titlePl": "Al i del",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Z czego"
+       }
+      ],
+      [
+       {
+        "text": "Wynik"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "a",
+         "es": true
+        },
+        {
+         "text": " + "
+        },
+        {
+         "text": "el",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "al",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Vamos ",
+         "es": true
+        },
+        {
+         "text": "al",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " cine.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "de",
+         "es": true
+        },
+        {
+         "text": " + "
+        },
+        {
+         "text": "el",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "del",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Vengo ",
+         "es": true
+        },
+        {
+         "text": "del",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " trabajo.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Tylko z rodzajnikiem el",
+     "body": [
+      {
+       "text": "Z "
+      },
+      {
+       "text": "la",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "los",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "las",
+       "es": true
+      },
+      {
+       "text": " nic się nie łączy: "
+      },
+      {
+       "text": "a la",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " playa",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "de los",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " niños",
+       "es": true
+      },
+      {
+       "text": ". Osobno zostaje też zaimek "
+      },
+      {
+       "text": "él",
+       "es": true
+      },
+      {
+       "text": ", „on”: "
+      },
+      {
+       "text": "Hablo ",
+       "es": true
+      },
+      {
+       "text": "de él",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". To inne słowo, na co wskazuje znak akcentu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gdzie-dokad",
+   "titlePl": "Gdzie i dokąd",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Polski rozróżnia „w domu” i „do domu”, a angielski „at” i „to”. Hiszpański ma "
+      },
+      {
+       "text": "en",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " dla miejsca i "
+      },
+      {
+       "text": "a",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " dla kierunku."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Gdzie?"
+       }
+      ],
+      [
+       {
+        "text": "Dokąd?"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Estoy ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " casa.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Voy ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " casa.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Vivo ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " Madrid.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Viajo ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " Madrid.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Comemos ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " el centro.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Vamos ",
+         "es": true
+        },
+        {
+         "text": "al",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " centro.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Entrar en, ale llegar a",
+     "body": [
+      {
+       "text": "W Hiszpanii wchodzi się "
+      },
+      {
+       "text": "en",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Entró en",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " la tienda",
+       "es": true
+      },
+      {
+       "text": ". "
+      },
+      {
+       "text": "Entrar a",
+       "es": true
+      },
+      {
+       "text": " też jest poprawne, a częstsze w Ameryce. Przy "
+      },
+      {
+       "text": "llegar",
+       "es": true
+      },
+      {
+       "text": " zostaje "
+      },
+      {
+       "text": "a",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Llego a",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " casa tarde",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "osoba",
+   "titlePl": "A przed osobą",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Gdy widzisz, szukasz albo odwiedzasz konkretną osobę, stawiasz przed nią "
+      },
+      {
+       "text": "a",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Veo ",
+       "es": true
+      },
+      {
+       "text": "a",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " Marta",
+       "es": true
+      },
+      {
+       "text": ". Polski pokazuje to samo końcówką: „widzę Martę”. Angielski nie dodaje niczego: „I see Marta”."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Z "
+       },
+       {
+        "text": "a",
+        "es": true
+       }
+      ],
+      [
+       {
+        "text": "Bez "
+       },
+       {
+        "text": "a",
+        "es": true
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Busco ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " mi hermano.",
+         "es": true
+        },
+        {
+         "text": " Konkretna osoba."
+        }
+       ],
+       [
+        {
+         "text": "Busco un médico.",
+         "es": true
+        },
+        {
+         "text": " Dowolna osoba w tym zawodzie."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Veo ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " Marta.",
+         "es": true
+        },
+        {
+         "text": " Osoba."
+        }
+       ],
+       [
+        {
+         "text": "Veo la película.",
+         "es": true
+        },
+        {
+         "text": " Rzecz."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Quiero mucho ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " mi perro.",
+         "es": true
+        },
+        {
+         "text": " Znane zwierzę."
+        }
+       ],
+       [
+        {
+         "text": "No hay nadie.",
+         "es": true
+        },
+        {
+         "text": " Po "
+        },
+        {
+         "text": "hay",
+         "es": true
+        },
+        {
+         "text": " nie stawiasz "
+        },
+        {
+         "text": "a",
+         "es": true
+        },
+        {
+         "text": " przed osobą."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Tener zwykle bez a",
+     "body": [
+      {
+       "text": "Powiesz "
+      },
+      {
+       "text": "Tengo dos hermanos",
+       "es": true
+      },
+      {
+       "text": ". Przy "
+      },
+      {
+       "text": "nadie",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "alguien",
+       "es": true
+      },
+      {
+       "text": " zwykle jednak wraca "
+      },
+      {
+       "text": "a",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "No tengo ",
+       "es": true
+      },
+      {
+       "text": "a",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " nadie",
+       "es": true
+      },
+      {
+       "text": ". Tak samo, gdy mówisz, gdzie ktoś jest albo w jakim jest stanie: "
+      },
+      {
+       "text": "Tengo ",
+       "es": true
+      },
+      {
+       "text": "a",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " mi madre en el hospital",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Llamo a mi madre todos los domingos.",
+       "highlightStart": 0,
+       "highlightEnd": 16,
+       "pl": "Dzwonię do mamy w każdą niedzielę.",
+       "whyPl": "Mama to konkretna osoba, więc a. To nie jest a kierunku, choć po polsku dzwonisz „do mamy”."
+      },
+      {
+       "es": "¿A quién buscas?",
+       "highlightStart": 1,
+       "highlightEnd": 8,
+       "pl": "Kogo szukasz?",
+       "whyPl": "Pytasz o osobę, więc a stoi także przed quién."
+      },
+      {
+       "es": "La farmacia está al lado del banco.",
+       "highlightStart": 25,
+       "highlightEnd": 34,
+       "pl": "Apteka jest obok banku.",
+       "whyPl": "Al lado de + el banco: de i el łączą się w del."
+      },
+      {
+       "es": "¿Vienes al cine conmigo?",
+       "highlightStart": 16,
+       "highlightEnd": 23,
+       "pl": "Idziesz ze mną do kina?",
+       "whyPl": "„Ze mną” to jedno słowo, conmigo."
+      },
+      {
+       "es": "El tren llega a Granada a las nueve.",
+       "highlightStart": 14,
+       "highlightEnd": 23,
+       "pl": "Pociąg przyjeżdża do Grenady o dziewiątej.",
+       "whyPl": "Pierwsze a wskazuje cel podróży, drugie godzinę."
+      },
+      {
+       "es": "El reloj está en la pared.",
+       "highlightStart": 14,
+       "highlightEnd": 25,
+       "pl": "Zegar wisi na ścianie.",
+       "whyPl": "En to nie tylko „w”, ale i „na”."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "por-vs-para",
+     "text": [
+      {
+       "text": "Osobny przewodnik porównuje "
+      },
+      {
+       "text": "por",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "para",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "pytania-i-przeczenia",
+     "text": [
+      {
+       "text": "Więcej o "
+      },
+      {
+       "text": "nadie",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "quién",
+       "es": true
+      },
+      {
+       "text": " i pytaniach."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
