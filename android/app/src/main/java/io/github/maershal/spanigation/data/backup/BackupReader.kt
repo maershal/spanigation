@@ -49,6 +49,10 @@ internal class BackupReader {
         }
     }
 
+    /** Reads what [preferencesJson] has written. */
+    fun preferences(text: String): Map<String, StoredPreference> =
+        (Json.parseToJsonElement(text) as JsonObject).mapValues { preference(it.value) }
+
     private fun read(lines: LineReader, onRecord: (BackupRecord) -> Unit): BackupReading.Valid {
         if (!lines.next()) damaged(BackupProblem.NOT_A_BACKUP)
         val header = header(lines)

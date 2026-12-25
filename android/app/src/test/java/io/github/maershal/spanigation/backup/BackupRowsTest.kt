@@ -1,19 +1,27 @@
 package io.github.maershal.spanigation.backup
 
-import io.github.maershal.spanigation.data.backup.DamagedBackupException
+import io.github.maershal.spanigation.data.backup.BackupReader
 import io.github.maershal.spanigation.data.backup.ENUM_COLUMNS
-import io.github.maershal.spanigation.data.backup.TABLES_OUTSIDE_BACKUP
+import io.github.maershal.spanigation.data.backup.UnfitBackupException
+import io.github.maershal.spanigation.data.backup.checkPreferences
 import io.github.maershal.spanigation.data.backup.checkRow
-import io.github.maershal.spanigation.data.backup.wholeNumberOrNull
+import io.github.maershal.spanigation.data.backup.preferencesJson
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.domain.backup.StoredPreference.BooleanValue
+import io.github.maershal.spanigation.domain.backup.StoredPreference.DoubleValue
+import io.github.maershal.spanigation.domain.backup.StoredPreference.FloatValue
+import io.github.maershal.spanigation.domain.backup.StoredPreference.IntValue
+import io.github.maershal.spanigation.domain.backup.StoredPreference.LongValue
+import io.github.maershal.spanigation.domain.backup.StoredPreference.StringSetValue
+import io.github.maershal.spanigation.domain.backup.StoredPreference.StringValue
 import java.io.File
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.longOrNull
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -97,14 +105,6 @@ class BackupRowsTest {
         refuses("changes", """{"recordType": "VERB", "before": null, "after": null}""")
     }
 
-    @Test
-    fun onlyPlainWholeNumbersCount() {
-        fun read(text: String) = Json.parseToJsonElement(text).wholeNumberOrNull()
-        assertEquals(-12L, read("-12"))
-        assertEquals(Long.MAX_VALUE, read("9223372036854775807"))
-        for (other in listOf("1.0", "1e3", "true", "\"1\"", "null", "[1]", "9223372036854775808")) assertEquals(null, read(other))
-    }
-
     /** Catches a renamed column and a list entry with a typing mistake, which would silently check nothing. */
     @Test
     fun everyListedColumnIsInTheSchema() {
@@ -112,7 +112,6 @@ class BackupRowsTest {
         assertEquals(emptySet<Any>(), ENUM_COLUMNS.keys - columns.keys)
         for (column in ENUM_COLUMNS.keys) assertEquals("$column", "TEXT", columns[column])
         assertTrue("The backup handles these two types", columns.values.toSet() == setOf("INTEGER", "TEXT"))
-        assertFalse(columns.keys.any { (table, _) -> table in TABLES_OUTSIDE_BACKUP && table != "pending_restore" })
     }
 
     /** A new column named like one with an enum is most likely one too. */
@@ -120,6 +119,32 @@ class BackupRowsTest {
     fun columnsWithUsualNamesOfEnumsAreListed() {
         val names = ENUM_COLUMNS.keys.mapTo(mutableSetOf()) { it.second }
         assertEquals(emptySet<Any>(), schemaColumns().keys.filterTo(mutableSetOf()) { it.second in names } - ENUM_COLUMNS.keys - NOT_ENUMS)
+    }
+
+    @Test
+    fun knownPreferencesKeepTheirTypes() {
+        checkPreferences(emptyMap(), emptyMap())
+        checkPreferences(
+            mapOf("round_size" to IntValue(15), "speech_rate" to FloatValue(1f), "key_of_the_future" to LongValue(1)),
+            mapOf("read_ids" to StringSetValue(setOf("ser-vs-estar"))),
+        )
+        for (settings in listOf("round_size" to StringValue("15"), "practice_set" to IntValue(1), "speech_rate" to DoubleValue(1.0))) {
+            assertThrows("$settings", UnfitBackupException::class.java) { checkPreferences(mapOf(settings), emptyMap()) }
+        }
+        assertThrows(UnfitBackupException::class.java) {
+            checkPreferences(emptyMap(), mapOf("read_ids" to StringValue("ser-vs-estar")))
+        }
+    }
+
+    /** The text that waits in the database between the two halves of a restore. */
+    @Test
+    fun waitingPreferencesComeBackWithTheirTypes() {
+        val values = mapOf(
+            "a" to StringValue("\"ż\\\n\u2028"), "b" to BooleanValue(true), "c" to IntValue(-1), "d" to LongValue(Long.MAX_VALUE),
+            "e" to FloatValue(0.75f), "f" to DoubleValue(0.1), "g" to StringSetValue(setOf("y", "x")), "h" to StringSetValue(emptySet()),
+        )
+        assertEquals(values, BackupReader().preferences(preferencesJson(values)))
+        assertEquals(emptyMap<String, Any>(), BackupReader().preferences(preferencesJson(emptyMap())))
     }
 
     private fun schemaColumns(): Map<Pair<String, String>, String> {
@@ -150,10 +175,15 @@ class BackupRowsTest {
             changes.map { (name, text) -> name to Json.parseToJsonElement(Json.encodeToString(text)) },
     ).toString()
 
-    private fun accepts(table: String, row: String) = checkRow(table, Json.parseToJsonElement(row).jsonObject)
+    private fun accepts(table: String, row: String) = checkRow(
+        table,
+        Json.parseToJsonElement(row).jsonObject.mapValues { (_, value) ->
+            value.jsonPrimitive.let { if (it.isString) it.content else it.longOrNull }
+        },
+    )
 
     private fun refuses(table: String, row: String) {
-        assertThrows("$table: $row", DamagedBackupException::class.java) { accepts(table, row) }
+        assertThrows("$table: $row", UnfitBackupException::class.java) { accepts(table, row) }
     }
 
     private companion object {

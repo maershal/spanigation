@@ -22,9 +22,17 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.SideButton
 
-/** Makes the private copy. The system picker opens by itself once the copy is ready. */
+/**
+ * Makes the private copy. The system picker opens by itself once the copy is ready. [restore] is the [RestorePart]
+ * below; while [isRestoring] it takes over the button that makes a copy.
+ */
 @Composable
-internal fun BackupCard(state: BackupState, actions: BackupActions) {
+internal fun BackupCard(
+    state: BackupState,
+    actions: BackupActions,
+    isRestoring: Boolean = false,
+    restore: @Composable () -> Unit = {},
+) {
     val step = state.step
     // The type of a file that nothing is known about. With any other one, some apps add an ending to the name.
     val contract = remember { ActivityResultContracts.CreateDocument("application/octet-stream") }
@@ -49,9 +57,10 @@ internal fun BackupCard(state: BackupState, actions: BackupActions) {
         if (step != BackupStep.Ready || state.mayHaveLeftPartialFile) Status(step, state.mayHaveLeftPartialFile)
         if (step.isWorking) {
             SideButton(stringResource(R.string.import_cancel), actions::cancel)
-        } else {
+        } else if (!isRestoring) {
             SideButton(stringResource(R.string.backup_save), actions::prepare)
         }
+        restore()
     }
 }
 

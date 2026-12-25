@@ -16,6 +16,7 @@ import io.github.maershal.spanigation.data.backup.BackupRecord
 import io.github.maershal.spanigation.data.backup.RoomPersonalBackup
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.DraftEntity
+import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.grammar.DataStoreGuideProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
@@ -132,7 +133,7 @@ class BackupTest {
         assertEquals("Nothing in the database changes, also not the open round", before, db.dump())
 
         val (valid, records) = readPending()
-        assertEquals(BackupHeader(Instant.parse("2026-12-20T10:00:00Z"), "test", true, 7, 2, 1), valid.header)
+        assertEquals(BackupHeader(Instant.parse("2026-12-20T10:00:00Z"), "test", true, SpanigationDatabase.VERSION, 2, 1), valid.header)
         assertEquals(TABLES + "settings" + "guide_progress", valid.counts.perKind.keys)
         assertEquals(22, TABLES.size)
         for (table in TABLES) {
@@ -197,7 +198,7 @@ class BackupTest {
 
     @Test
     fun tableOfARestoreUnderWayIsLeftOut() = runBlocking {
-        db.execute("CREATE TABLE pending_restore (id INTEGER PRIMARY KEY, content BLOB)")
+        db.execute("INSERT INTO pending_restore VALUES ('current', '{}', '{}')")
         db.execute("CREATE TABLE later (id INTEGER PRIMARY KEY, note TEXT)")
         db.execute("INSERT INTO later (note) VALUES ('new')")
         assertNotNull(backup().prepare() as? BackupResult.Prepared)

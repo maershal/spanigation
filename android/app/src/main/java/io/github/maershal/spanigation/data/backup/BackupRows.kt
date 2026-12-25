@@ -24,16 +24,13 @@ import java.time.DateTimeException
 import java.time.ZoneId
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonNull
-import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
 /**
- * A backup that must not be restored. [problem] names a table and a rule at most: the content of a backup is private
+ * A complete and unchanged backup that still must not be restored. [problem] names a table and a rule at most: the content of a backup is private
  * and may reach neither the screen nor a log.
  */
-internal class DamagedBackupException(problem: String) : Exception(problem)
+internal class UnfitBackupException(problem: String) : Exception(problem)
 
 /**
  * What the columns that store an enum may hold. Some store the name of the constant and some its code, exactly as the
@@ -80,56 +77,49 @@ private fun <T> List<T>.codes(code: (T) -> String): Set<String> = mapTo(mutableS
  * Checks everything about one row that SQLite would accept and the app could not read. Types, keys and relations are
  * left to `RowLoader` and the database.
  */
-internal fun checkRow(table: String, row: JsonObject) {
+internal fun checkRow(table: String, row: Map<String, Any?>) {
     for ((column, value) in row) {
         val known = ENUM_COLUMNS[table to column] ?: continue
-        if (value != JsonNull && value.textOrNull() !in known) damaged(table, "unknown value in $column")
+        if (value != null && value !in known) unfit(table, "unknown value in $column")
     }
     when (table) {
         "build_blocks" ->
-            if (row.text("op") == "replace" && row.text("replacement") == null) damaged(table, "no replacement")
+            if (row.text("op") == "replace" && row.text("replacement") == null) unfit(table, "no replacement")
         "sessions" -> {
-            if (row.text("filters")?.let(FilterSnapshot::decodeOrNull) == null) damaged(table, "unreadable filters")
+            if (row.text("filters")?.let(FilterSnapshot::decodeOrNull) == null) unfit(table, "unreadable filters")
             val openKind = row.text("openKind")
             if (openKind != null && (openKind != row.text("kind") || row.long("endedAt") != null)) {
-                damaged(table, "open and ended at once")
+                unfit(table, "open and ended at once")
             }
         }
         "session_occurrences" -> {
-            if (!isListOfTexts(row.text("answerSnapshot"))) damaged(table, "unreadable answers")
-            row.text("openBookForms")?.let { if (!isListOfTexts(it)) damaged(table, "unreadable book") }
+            if (!isListOfTexts(row.text("answerSnapshot"))) unfit(table, "unreadable answers")
+            row.text("openBookForms")?.let { if (!isListOfTexts(it)) unfit(table, "unreadable book") }
         }
         "attempts" -> {
-            row.text("matchedFormIds")?.let { if (!isListOfTexts(it)) damaged(table, "unreadable forms") }
-            if (!isZone(row.text("zoneId"))) damaged(table, "unknown time zone")
+            row.text("matchedFormIds")?.let { if (!isListOfTexts(it)) unfit(table, "unreadable forms") }
+            if (!isZone(row.text("zoneId"))) unfit(table, "unknown time zone")
             val previous = row.long("previousSeq")
-            if (previous != null && previous >= (row.long("seq") ?: 0)) damaged(table, "wrong order")
+            if (previous != null && previous >= (row.long("seq") ?: 0)) unfit(table, "wrong order")
         }
         "changes" -> if (row.text("recordType") != ChangeEntity.DECISION) {
-            val type = RecordType.valueOf(row.text("recordType") ?: damaged(table, "no type"))
-            if (row.text("after") == null) damaged(table, "no new version")
+            val type = RecordType.valueOf(row.text("recordType") ?: unfit(table, "no type"))
+            if (row.text("after") == null) unfit(table, "no new version")
             for (column in listOf("before", "after")) {
-                row.text(column)?.let { if (!isSnapshot(type, it)) damaged(table, "unreadable version") }
+                row.text(column)?.let { if (!isSnapshot(type, it)) unfit(table, "unreadable version") }
             }
         }
     }
 }
 
-internal fun damaged(table: String, problem: String): Nothing = throw DamagedBackupException("$table: $problem")
+internal fun unfit(table: String, problem: String): Nothing = throw UnfitBackupException("$table: $problem")
 
-/** The text itself, or null for anything else, also for a number. */
-internal fun JsonElement?.textOrNull(): String? = (this as? JsonPrimitive)?.takeIf { it.isString }?.content
+private fun Map<String, Any?>.text(column: String) = this[column] as? String
 
-/** A whole number written as one. `1.0`, `1e3`, `true` and `"1"` are none. */
-internal fun JsonElement?.wholeNumberOrNull(): Long? =
-    (this as? JsonPrimitive)?.takeIf { !it.isString }?.content?.toLongOrNull()
-
-private fun JsonObject.text(column: String) = this[column].textOrNull()
-
-private fun JsonObject.long(column: String) = this[column].wholeNumberOrNull()
+private fun Map<String, Any?>.long(column: String) = this[column] as? Long
 
 private fun isListOfTexts(text: String?): Boolean = text != null && try {
-    (Json.parseToJsonElement(text) as? JsonArray)?.all { it.textOrNull() != null } == true
+    (Json.parseToJsonElement(text) as? JsonArray)?.all { it is JsonPrimitive && it.isString } == true
 } catch (_: IllegalArgumentException) {
     false
 }

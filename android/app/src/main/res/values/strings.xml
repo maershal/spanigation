@@ -889,6 +889,7 @@
     <string name="restore_made">Kopia z %1$s, wersja aplikacji %2$s</string>
     <string name="restore_trial">Kopia pochodzi z wersji próbnej.</string>
     <string name="restore_row">%1$s: %2$s → %3$s</string>
+    <string name="restore_row_after">%1$s: %2$s</string>
     <string name="restore_grades">Oceny</string>
     <string name="restore_schedules">Terminy powtórek</string>
     <string name="restore_guides">Przeczytane przewodniki</string>
@@ -901,6 +902,7 @@
     <string name="restore_question">Zastąpić wszystkie dane?</string>
     <string name="restore_confirm">Zastąp</string>
     <string name="restore_dismiss">Zostaw obecne</string>
+    <string name="restore_replacing">Zastępuję dane…</string>
     <string name="restore_done">Dane odtworzone z kopii.</string>
     <string name="restore_restart">Dane odtworzone z kopii. Zamknij aplikację i otwórz ją ponownie.</string>
     <string name="restore_close">Zamknij aplikację</string>

@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.data.backup
 
 import android.content.Context
+import android.util.Log
 import java.io.File
 import java.io.IOException
 
@@ -20,10 +21,15 @@ internal class DatabaseFiles(private val context: Context, private val name: Str
         if (!file(newName).exists()) return
         if (file(name).exists()) {
             context.deleteDatabase(newName)
-        } else {
+            return
+        }
+        try {
             // The old log may still be here, and SQLite would mix it into the new file.
             damaged.list()?.maxOrNull()?.let { moveOld(File(damaged, it)) }
             putInPlace()
+        } catch (e: IOException) {
+            // The app then starts with an empty library, which is still better than not starting at all.
+            Log.e("DatabaseFiles", "Not put in place: ${e.javaClass.simpleName}")
         }
     }
 
