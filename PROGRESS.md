@@ -153,12 +153,13 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 |---|---|
 | Testy lokalne (366), lint i kompilacja, także testów na emulator | Bez błędów, w tym nowy `TenseSignsTest`: 20 czasów na mapie i formy zgodne z tabelami oraz wbudowanymi paczkami. Lint ma jedno nowe ostrzeżenie: `modifier` stoi w `TenseTile` na końcu, jak w opisie etapu |
 | Testy ekranów na symulowanym Androidzie (Robolectric), poza repozytorium, 183 testy | Nowe przechodzą: mapa i lista, 320 dp z tekstem 200% w obu motywach, zaznaczenie zestawu, brak znaku przy ukrytym czasie, `MasteryCardTest`. Siedem starszych nie przechodzi tam także bez tej zmiany. `permissionGivenAfterAnsweringUnlocksTheSwitch` raz przekroczył czas i dwa razy przeszedł po powtórzeniu |
+| Emulator na `01e91e3`: `TenseGuideFlowTest`, `QuizFlowTest`, `PracticeFlowTest`, `VerbFlowTest`, `ProgressFlowTest`, `MasteryCardTest`, `MainActivityTest`, `GrammarNavigationTest` | 184 ze 185. Nie przeszedł `everythingIsReachableOnSmallScreenWithLargeText`: błąd testu z etapu o wygodzie karty, poprawiony tam w `e52f3f7` |
 | Zrzuty: mapa w obu motywach i przy 320 dp z tekstem 200%, karta, quiz, „Postępy”, „Mapa opanowania” | Obejrzane, nic nie jest ucięte |
 
 - Na ekranie węższym niż 360 dp i przy tekście powyżej 130% karta nie ma znaku ani siatki, bo zasłoniłyby zaimek. Mapa ma wtedy jedną kolumnę.
 - `spanish-checker` potwierdził 20 form z mapy i ich miejsca. Zgłosił nagłówek „Gdyby…” nad *condicional* (po *si* stoi *subjuntivo*) i niepełną notkę o *hablara*. Oba teksty podał właściciel, więc czekają na jego decyzję.
 
-Niewykonane: testy na emulatorze, TalkBack.
+Niewykonane: TalkBack.
 
 Wymagające właściciela: czytelność znaków 32–40 dp na Pixelu 8 Pro w obu motywach.
 
