@@ -185,6 +185,8 @@ private fun ColumnScope.Question(
                     actions = actions,
                     view = fieldView,
                     modifier = Modifier.focusRequester(answerFocus),
+                    // Never the hidden tense, nor the two to choose from.
+                    tenseLabel = shownTense?.let(::badgeLabel),
                 )
             }
             is QuizStage.Answered -> {

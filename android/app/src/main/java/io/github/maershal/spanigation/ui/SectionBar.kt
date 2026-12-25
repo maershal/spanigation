@@ -60,6 +60,7 @@ private val MAX_BAR_WIDTH = 560.dp
 private val COLUMN_WIDTH = 88.dp
 private val ITEM_PADDING = 4.dp
 private val ITEM_SIDE = 2.dp
+private val COMPACT_PADDING = 2.dp
 
 /**
  * The sections below the [screen], or on a phone held sideways to the left of it, where a bar would take too much of
@@ -90,7 +91,10 @@ fun WithSections(selected: Section?, onSelect: (Section) -> Unit, screen: @Compo
 @Composable
 private fun sectionInsets(sides: WindowInsetsSides) = WindowInsets.systemBars.union(WindowInsets.displayCutout).only(sides)
 
-/** Unlike the bar of Material it grows with the text: into more rows once a label would not fit in one line. */
+/**
+ * Unlike the bar of Material it grows with the text: into more rows once a label would not fit in one line. Three rows
+ * would take a third of a small screen, so they are lower and without icons.
+ */
 @Composable
 fun SectionBar(selected: Section, sections: List<Section>, onSelect: (Section) -> Unit) {
     Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.Center) {
@@ -113,10 +117,12 @@ fun SectionBar(selected: Section, sections: List<Section>, onSelect: (Section) -
                 else -> 2
             }
             Column(Modifier.widthIn(max = MAX_BAR_WIDTH).selectableGroup()) {
-                for (row in sections.chunked(perRow)) {
+                val rows = sections.chunked(perRow)
+                val isCompact = rows.size >= 3
+                for (row in rows) {
                     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                         for (section in row) {
-                            SectionItem(section, section == selected, Modifier.weight(1f).fillMaxHeight()) { onSelect(section) }
+                            SectionItem(section, section == selected, Modifier.weight(1f).fillMaxHeight(), isCompact) { onSelect(section) }
                         }
                     }
                 }
@@ -147,21 +153,23 @@ fun SectionColumn(selected: Section, sections: List<Section>, onSelect: (Section
 
 /** The selected section is a filled shape with a bold label, so it stands out without its colour too. */
 @Composable
-private fun SectionItem(section: Section, isSelected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun SectionItem(section: Section, isSelected: Boolean, modifier: Modifier, isCompact: Boolean = false, onClick: () -> Unit) {
     val palette = LocalPalette.current
     val color = if (isSelected) palette.onHero else palette.secondaryText
+    val verticalPadding = if (isCompact) COMPACT_PADDING else ITEM_PADDING
     Column(
         modifier = modifier
-            .heightIn(min = 64.dp)
-            .padding(horizontal = ITEM_SIDE, vertical = ITEM_PADDING)
+            .padding(horizontal = ITEM_SIDE, vertical = verticalPadding)
+            // After the padding around it, so that all of this height can be tapped.
+            .heightIn(min = if (isCompact) 48.dp else 56.dp)
             .clip(MaterialTheme.shapes.medium)
             .background(if (isSelected) palette.hero else palette.card)
             .selectable(isSelected, role = Role.Tab, onClick = onClick)
-            .padding(horizontal = ITEM_SIDE, vertical = ITEM_PADDING),
+            .padding(horizontal = ITEM_SIDE, vertical = verticalPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(painterResource(section.icon), contentDescription = null, tint = color)
+        if (!isCompact) Icon(painterResource(section.icon), contentDescription = null, tint = color)
         Text(
             text = stringResource(section.label),
             style = MaterialTheme.typography.labelMedium,

@@ -35,7 +35,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - Na ekranie czasownika i w książce przełącznik „W ćwiczeniach” wyłącza całe hasło albo jedną formę, a gwiazdka dodaje hasło do ulubionych. Lista ma filtry „Wszystkie”, „W ćwiczeniach”, „Wyłączone” i „Ulubione” oraz „Włącz wszystko”. Wyłączone hasło zostaje na liście i w wyszukiwarce. Gdy z powodu wyłączeń nie ma czego ćwiczyć, „Dzisiaj” mówi o tym i prowadzi do ich listy.
 
-- „Postępy” na dolnym pasku pokazują cel dzienny, serię dni, mapę ostatnich 12 tygodni, samodzielne odpowiedzi według sposobu i czasu dla wybranego okresu, trudne formy oraz to, ile form stoi na każdym kroku powtórek. Trudna forma otwiera się od razu w swojej odmianie. „Dzisiaj” ma cel ułożony z 20 płytek ze znakami ćwiczonych czasów i liczby w skrótach. Ten sam mur, wynik według czasu i klikalna lista „Do powtórki” są na końcu rundy i quizu.
+- „Postępy” na dolnym pasku pokazują cel dzienny, serię dni, mapę ostatnich 12 tygodni z liczbą odpowiedzi w wybranym dniu, samodzielne odpowiedzi według sposobu i czasu dla wybranego okresu, trudne formy oraz to, ile form stoi na każdym kroku powtórek. Trudna forma otwiera się od razu w swojej odmianie. „Dzisiaj” ma cel ułożony z 20 płytek ze znakami ćwiczonych czasów i liczby w skrótach. Ten sam mur, wynik według czasu i klikalna lista „Do powtórki” są na końcu rundy i quizu.
 
 - „Macierz pomyłek” w „Postępach” pokazuje, które czasy, osoby i konkretne formy są podawane zamiast innych, z ostatnich 30 dni albo z całej historii. Czasy tworzą siatkę „pytanie × Twój wpis”; stuknięte pole pokazuje mylone formy, rundę z tej pary i przewodnik. „Runda snajperska” ćwiczy do 10 form z najczęściej mylonych par, a „Ćwicz tę parę” jedną parę. Pomyłki sprzed wersji 7 bazy są w osobnej sekcji.
 
@@ -198,6 +198,31 @@ Niewykonane: TalkBack, prawdziwy telefon.
 Wymagające właściciela: Pixel 8 Pro z prawdziwym Gboardem w obu motywach, TalkBack na pasku akcentu.
 
 Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przykład po wyborze opcji stoją pod przyciskami, trzeba do nich przewinąć.
+
+## Szlify UX i podgląd dnia na mapie aktywności
+
+2026-12-25 ([decyzja](DECISIONS.md) 312). Pięć pozycji z TODO, trzy brakujące znaki czasów i wybór dnia na mapie aktywności. Wersja bazy się nie zmienia. Uprawnienia, `docs/`, `content/` i `APPROVED_*` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Wykonane w chmurze:
+- 485 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów, po połączeniu z PR 93–97, 99 i 104.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `SectionBarTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `DominoFlowTest`, `QuizFlowTest`, `ProgressFlowTest` i nowy `HardestFormTest` przeszły. W `PracticeFlowTest` nie przeszły cztery testy, które nie przechodzą tam także bez tych zmian: trzy czekają na prawdziwą klawiaturę, czwarty to `bookSwitchesTheFormOffAndMarksTheVerb`. Trzy inne nie przeszły tylko w długim przebiegu, a osobno przeszły.
+- Zrzuty: tabela końcówek, dolny pasek i mapa aktywności na 320 dp z tekstem 200% oraz na 411 dp, każdy ekran w jednym lub dwóch motywach.
+
+Wykonane na emulatorze, na `3031090` (przed połączeniem z PR 97): `SectionBarTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `DominoFlowTest`, `PracticeFlowTest`, `QuizFlowTest`, `ProgressFlowTest`, `HardestFormTest` i `MainActivityTest`, 228 z 229.
+- `PracticeFlowTest.longWordIsScrolledWhileTheOtherKeysStay` nie przeszedł, a w dwóch powtórkach raz przeszedł i raz nie. Po ustaniu przewijania układ jest dobry przy klawiaturach od 340 do 460 dp (sprawdzone w Robolectric). Prawdopodobnie test ścigał się z otwieraną klawiaturą, bo linia „Czas” obniżyła klawisze. Test używa teraz klawiatury o stałej wysokości, jak sąsiednie. Powtórka na `3182c92`, po połączeniu z PR 97: ten test 5 z 5 z rzędu, a całe `PracticeFlowTest` i `MainActivityTest` 124 z 124, bez pominiętych. Na `9ee6089`, po połączeniu z PR 99 i 104: `DominoFlowTest` 16 z 16, a `changedTileComesBackIntoView` 3 z 3 z rzędu.
+- „Wpisuję” na 320 dp z tekstem 200%, oba motywy: „Czas: …”, pole, znaki i komunikat widać razem, a z „Sprawdź” tylko górną krawędź. Wcześniej „Sprawdź” było widać od razu. Zostaje do oceny właściciela.
+- Suwak czasu na 320 dp z tekstem 200%, oba motywy: skrajne godziny mają odstęp od ramki.
+
+Niewykonane: telefon, TalkBack.
+
+Różnice wobec opisu etapu:
+- W przypiętej kolumnie zaimki są mniejsze, gdy najdłuższy nie mieści się w 42% szerokości. Inaczej *nosotros* i *ustedes* łamały się w środku słowa.
+- Wysokość wierszy mierzy `onSizeChanged` zamiast `onGloballyPositioned`, bo to drugie działa przy każdym przesunięciu tabeli.
+- Przy tekście powyżej 130% liczba odpowiedzi stoi nad przyciskami dni, a nie między nimi.
+- Skrajne godziny w Suwaku czasu są dosunięte do brzegów tylko wtedy, gdy podpisy nie mieszczą się w jednym rzędzie. Przy zwykłym tekście nie dotykają ramki, a dosunięte nie stałyby pod swoimi kreskami.
+- Test przeciągania w Suwaku czasu szuka osi przed każdym gestem, bo ekran przewija się teraz do zdania.
+
+Wymagające właściciela: wygoda na 320 dp z tekstem 200% w obu motywach, mapa aktywności z TalkBackiem i pole „Wpisuję” z otwartym Gboardem na Pixelu 8 Pro.
 
 ## Przewodniki gramatyczne, fala 2
 

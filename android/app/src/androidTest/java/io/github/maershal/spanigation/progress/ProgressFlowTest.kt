@@ -2,18 +2,28 @@ package io.github.maershal.spanigation.progress
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.then
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -129,6 +139,59 @@ class ProgressFlowTest {
         val row = compose.onAllNodes(hasText("Samodzielnie 0 z 1") and hasClickAction())
         assertEquals(2, row.fetchSemanticsNodes().size)
         row[0].performScrollTo().assertHeightIsAtLeast(48.dp)
+    }
+
+    /** The days of the map are too small for some fingers and silent for a screen reader, so the buttons lead everywhere. */
+    @Test
+    fun dayOfTheMapIsCheckedWithButtons() = checkDays(isSmall = false)
+
+    /** 320 dp with text at 200%. */
+    @Test
+    fun dayOfTheMapIsCheckedWithLargeTextOnASmallScreen() = checkDays(isSmall = true)
+
+    private fun checkDays(isSmall: Boolean) {
+        playRound()
+        show(isSmall)
+        val inspect = compose.onNode(hasText("Sprawdź dzień") and hasClickAction())
+        compose.waitUntilExactlyOneExists(hasText("Sprawdź dzień"), TIMEOUT)
+        inspect.performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        waitFor("20 grudnia: 10 odpowiedzi")
+        val live = SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite)
+        compose.onNode(hasText("20 grudnia: 10 odpowiedzi")).performScrollTo().assertIsDisplayed().assert(live)
+        inspect.assertDoesNotExist()
+        compose.onNodeWithContentDescription("Następny dzień").assertDoesNotExist()
+        dayButton("Poprzedni dzień").performClick()
+        waitFor("19 grudnia: 0 odpowiedzi")
+        dayButton("Następny dzień").performClick()
+        waitFor("20 grudnia: 10 odpowiedzi")
+    }
+
+    private fun dayButton(name: String) =
+        compose.onNodeWithContentDescription(name).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
+
+    /** The grid is right above the button. Today, a Sunday, is the last day of its last week. */
+    @Test
+    fun tapOnADayOfTheMapShowsItAndTheSecondTapHidesIt() {
+        playRound()
+        show()
+        compose.waitUntilExactlyOneExists(hasText("Sprawdź dzień"), TIMEOUT)
+        compose.onNodeWithText("Sprawdź dzień").performScrollTo()
+        val summary = compose.onNodeWithText("Dni z ćwiczeniami", substring = true).fetchSemanticsNode().boundsInRoot
+        val (inset, step) = with(compose.density) { 3.dp.toPx() to 27.dp.toPx() }
+        val top = summary.bottom + with(compose.density) { 8.dp.toPx() }
+        // The first Monday of the map, 84 days back from a Sunday, and the Wednesday below it.
+        val monday = Offset(summary.left + inset + step / 3, top + inset + step / 3)
+        fun tapAt(place: Offset) {
+            compose.onNode(isRoot()).performTouchInput { click(place) }
+            compose.waitForIdle()
+        }
+        tapAt(monday)
+        waitFor("28 września: 0 odpowiedzi")
+        compose.onNodeWithContentDescription("Poprzedni dzień").assertDoesNotExist()
+        tapAt(monday + Offset(0f, step * 2))
+        waitFor("30 września: 0 odpowiedzi")
+        tapAt(monday + Offset(0f, step * 2))
+        waitFor("Sprawdź dzień")
     }
 
     private fun playRound(mistakes: Int = 0) = runBlocking {

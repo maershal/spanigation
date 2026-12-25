@@ -201,6 +201,7 @@ class QuizFlowTest {
     fun shownTenseRefusesTheOtherForm() {
         startMixed()
         waitFor("Indicativo · Pretérito indefinido")
+        waitFor("Czas: Indicativo · Pretérito indefinido")
         type("iba")
         tap("Sprawdź")
         waitFor("Twój wpis: iba")
@@ -233,6 +234,7 @@ class QuizFlowTest {
         )
         waitFor("Czas ukryty")
         assertFalse(allTexts().any { "Pretérito" in it })
+        assertNoTenseAtTheField()
         assertFalse("The sign would give the tense away", hasSign("Czas ukryty"))
         type("iba")
         tap("Sprawdź")
@@ -437,6 +439,7 @@ class QuizFlowTest {
     fun contrastOfTensesHidesTheRightOneWithoutPermission() {
         startContrast("Indefinido vs imperfecto")
         assertHint(shown = "Indefinido / Imperfecto", hidden = "Pretérito")
+        assertNoTenseAtTheField()
         type("veía")
         tap("Sprawdź")
         waitFor("Indicativo · Pretérito indefinido")
@@ -502,6 +505,12 @@ class QuizFlowTest {
         assertFalse("Cut off", text.hasVisualOverflow)
         // A line may end only after a space, never inside a word.
         for (line in 0 until text.lineCount - 1) assertEquals(' ', label[text.getLineEnd(line) - 1])
+    }
+
+    /** The keyboard may cover the badge, but the field must not say what the badge does not. */
+    private fun assertNoTenseAtTheField() {
+        compose.onNode(hasSetTextAction()).assertExists()
+        assertFalse(allTexts().any { it.startsWith("Czas:") })
     }
 
     /** Before the answer. No text for the eye or for a screen reader may give away the [hidden] hint. */

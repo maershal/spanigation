@@ -154,3 +154,8 @@
 - Poradnik pokazuje, ile przewodników jest przeczytanych, i potrafi ukryć przeczytane. Szuka też w ramkach i tabelach i otwiera przewodnik na znalezionej sekcji.
 - W przewodniku gramatycznym: przyciski sekcji, pasek postępu czytania i „Dalej w dziale” z następnym nieprzeczytanym przewodnikiem.
 - „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania prowadzą do pasującego przewodnika, a w przewodniku karta „Poćwicz w ćwiczeniach” otwiera rundę z kartami lub zdaniami na jego temat.
+- Mapa aktywności pokazuje liczbę odpowiedzi z wybranego dnia, np. „18 grudnia: 14 odpowiedzi”: po stuknięciu kratki albo przyciskami „Sprawdź dzień”, „Poprzedni dzień” i „Następny dzień”.
+- Znak czasu stoi też przy najtrudniejszej formie na „Dzisiaj”, przy trudnych formach w „Postępach” i w nagłówku przewodnika po czasie.
+- „Wpisuję” podaje nazwę czasu tuż nad polem, więc widać ją także przy otwartej klawiaturze. W quizie tylko wtedy, gdy czas nie jest ukryty.
+- Na małym ekranie z dużym tekstem: osoby w szerokiej tabeli końcówek zostają na miejscu przy przesuwaniu, a dolny pasek jest niższy i bez ikon.
+- Suwak czasu po przesunięciu przewija do zdania, a „Domino” po zmianie wraca do zmienionego kafelka.
