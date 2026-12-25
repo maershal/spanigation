@@ -187,9 +187,9 @@ class ReminderFlowTest {
         allowNotifications()
         assertTrue(alarm.canNotify())
         alarm.show(answersToday = 0, dailyGoal = 20)
-        assertEquals("Dzisiaj jeszcze bez odpowiedzi. Cel dzienny: 20.", shownText())
+        waitForNotification("Dzisiaj jeszcze bez odpowiedzi. Cel dzienny: 20.")
         alarm.show(answersToday = 5, dailyGoal = 20)
-        assertEquals("Dzisiaj: 5 z 20 odpowiedzi", shownText())
+        waitForNotification("Dzisiaj: 5 z 20 odpowiedzi")
         val shown = checkNotNull(shownNotification())
         assertEquals("Pora na hiszpański", shown.extras.getString(Notification.EXTRA_TITLE))
         assertTrue(shown.timeoutAfter in 1..25 * 60 * 60 * 1000L)
@@ -244,12 +244,15 @@ class ReminderFlowTest {
     private fun shownNotification(): Notification? =
         notifications.activeNotifications.find { it.id == AndroidReminderAlarm.NOTIFICATION_ID }?.notification
 
-    private fun shownText(): String? {
-        compose.waitUntil(TIMEOUT) { shownNotification() != null }
-        return shownNotification()?.extras?.getString(Notification.EXTRA_TEXT)
+    /** The system posts and replaces notifications in the background, so the previous text may still be there for a while. */
+    private fun waitForNotification(text: String) = compose.waitUntil("a notification that says: $text", SYSTEM_TIMEOUT) {
+        shownNotification()?.extras?.getString(Notification.EXTRA_TEXT) == text
     }
 
     private companion object {
         const val TIMEOUT = 5_000L
+
+        /** A busy emulator has been seen to stand still for more than five seconds. */
+        const val SYSTEM_TIMEOUT = 20_000L
     }
 }
