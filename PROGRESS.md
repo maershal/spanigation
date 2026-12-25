@@ -246,11 +246,10 @@ Sprawdzone:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `RestoreTest` 18 z 18, `BackupTest` 16 z 16, `BackupFlowTest` 19 z 19 (także 320 dp z tekstem 200% w obu motywach), `SettingsRepositoryTest`, `ReminderFlowTest`, `GrammarNavigationTest` i testy importu.
 - Tam też próba z rozdziału G03 w całej aplikacji (`MainActivityTest.restoredBackupBringsTheRoundBack`): zapis na trzeciej karcie, dalsza nauka, odtworzenie i „Wznów · karta 3/10” z tym samym pytaniem.
 - Na emulatorze (`2d829ae`): 82 z 82, w tym migracja 7 → 8 i próba G03 w całej aplikacji. Wcześniej próba G03 nie przeszła, bo sprawdzanie trwało ponad 30 s; teraz plik jest czytany raz zamiast dwa razy, a wiersze trafiają do bazy grupami.
-- Czas na emulatorze, kopia 25 MB, wersja próbna: od wyboru pliku do podglądu 19–24 s (wcześniej 48–54 s), od „Zastąp” do końca 14–20 s (wcześniej 27–32 s).
+- Na emulatorze (`fe365a7`), po zmianie przewijania podglądu: `BackupFlowTest` i próba G03, 20 z 20. Ręcznie: odtworzenie po odinstalowaniu z „Wznów · karta 3/10” i tą samą kartą, motywem i przewodnikiem, rezygnacja, zapis obecnej kopii z podglądu, odmowa przy uciętym pliku oraz 411 i 320 dp w obu motywach.
+- Czas na emulatorze, kopia 25 MB: sprawdzanie 16–25 s w wersji próbnej i 13–30 s w codziennej, zastępowanie 14–25 s i 6–20 s. Komputer był obciążony, stąd rozrzut. Przed przyspieszeniem wersja próbna potrzebowała 48–54 s i 27–32 s.
 
-Podgląd sam przewija się na widok; tę poprawkę sprawdzono tylko w Robolectric.
-
-Niewykonane: czasy w wersji codziennej i ręczna próba G03. Na telefonie właściciela niczego nie odtwarzano.
+Niewykonane: pomiar i odsłuch z TalkBackiem na telefonie. Na telefonie właściciela niczego nie odtwarzano.
 
 ## Kopia prywatna: eksport
 
