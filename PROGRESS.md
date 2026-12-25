@@ -197,7 +197,9 @@ Wykonane w chmurze:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `GrammarFlowTest` (17, w tym usunięty potem test napisu „Szkic do sprawdzenia”) i `GrammarNavigationTest` (4), w tym przeciąganie, odtworzenie stanu i 320 dp z tekstem 200% w obu motywach.
 - Zrzuty obejrzane w obu motywach.
 
-Niewykonane: emulator, telefon, TalkBack, odsłuch prawdziwym głosem.
+Emulator na `4027054`, przed wpisaniem skrótu: `GrammarFlowTest` i `GrammarNavigationTest`, 21 z 21. Ręcznie: przeciąganie w bok i przewijanie strony nie przeszkadzają sobie, także przy 320 dp z tekstem 200%.
+
+Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
 
 ## Sojusznik czy zdrajca?
 

@@ -371,5 +371,6 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Po Suwaku czasu
 - [x] Zgoda właściciela na 10 scen w `content/grammar/indefinido-vs-imperfecto.json` (2026-12-25).
-- [ ] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest`.
+- [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` (2026-12-25).
+- [ ] Przy 320 dp z tekstem 200% skrajne godziny dotykają ramki osi, a po przesunięciu paska wyróżnione słowo bywa przy dolnej krawędzi ekranu.
 - [ ] Na telefonie z TalkBackiem: czytanie trzech przycisków Suwaka czasu i działanie gestu przeciągania w bok obok przewijania ekranu.
