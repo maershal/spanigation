@@ -165,6 +165,7 @@
     <string name="set_unranked">Także czasowniki spoza rankingu (%1$d)</string>
     <string name="set_clear">Wyczyść ograniczenia</string>
     <string name="set_size">W zestawie: %1$s · %2$s</string>
+    <string name="set_size_cards">W zestawie: %1$s</string>
     <string name="set_counting">Liczę karty…</string>
     <string name="set_empty">Brak pasujących kart.</string>
     <string name="set_nothing_selected">Wybierz co najmniej jeden czas i jedną osobę.</string>

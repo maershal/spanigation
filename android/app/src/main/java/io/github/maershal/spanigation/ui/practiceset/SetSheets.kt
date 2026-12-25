@@ -46,6 +46,7 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.meaningKey
 import io.github.maershal.spanigation.domain.content.searchKey
 import io.github.maershal.spanigation.domain.library.MAX_SAVED_NAME
 import io.github.maershal.spanigation.domain.library.PracticeSetDraft
@@ -257,7 +258,8 @@ private fun Picked(state: PracticeSetState, draft: PracticeSetDraft, actions: Pr
 private fun List<VerbName>.matching(query: String): List<VerbName> {
     val key = searchKey(query)
     if (key.isEmpty()) return this
-    return filter { key in it.searchKey || key in searchKey(it.pl) }.sortedBy { !it.searchKey.startsWith(key) }
+    val meaning = meaningKey(query)
+    return filter { key in it.searchKey || meaning in meaningKey(it.pl) }.sortedBy { !it.searchKey.startsWith(key) }
 }
 
 private fun LazyListScope.verbRows(verbs: List<VerbName>, query: String, chosen: Set<String>, onChange: (String, Boolean) -> Unit) {

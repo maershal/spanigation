@@ -433,3 +433,10 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Po dodaniu przewodnika `rodzajniki`: dopisać go w `ExerciseGuideLinks` do podpowiedzi `rodzajnik`.
 - [x] Decyzja właściciela: przewodnik o zdaniach z *si* jest powiązany z podpowiedzią `jesli` (2026-12-25).
 - [ ] Na telefonie z TalkBackiem: przycisk przewodnika pod oceną karty i powrót z ćwiczenia do przewodnika.
+
+## Po kreatorze i zapisanych zestawach
+- [ ] Testy na emulatorze: `MigrationTest`, `LibraryRepositoryTest`, `SavedSetsRepositoryTest`, `BackupTest`, `RestoreTest`, `PracticeSetFlowTest`, `MainActivityTest`, `VerbFlowTest`, `PracticeFlowTest`.
+- [ ] Na emulatorze, 320 dp z tekstem 200%: potwierdzić niski dolny pasek i odhaczyć punkt „Zmień zestaw” w części „Po przeglądzie małych ekranów”. W próbie bez emulatora pasek zajmował niecałą 1/4 ekranu 640 dp.
+- [ ] Ciemny motyw przy 320 dp i tekście 200%: arkusze wyboru, okno nazwy i pytanie przed usunięciem.
+- [ ] Na telefonie z TalkBackiem: wiersze „Zmień”, arkusze, przyciski „Edytuj”, „Zmień nazwę” i „Usuń” z nazwą zestawu lub listy.
+- [ ] Na telefonie właściciela (Pixel 8 Pro): szukanie czasownika z klawiaturą w arkuszu.

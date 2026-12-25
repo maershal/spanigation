@@ -302,7 +302,7 @@ private fun ApplyBar(
                 .padding(horizontal = 16.dp, vertical = if (isEnlarged) 4.dp else 8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            SizeText(state, draft)
+            SizeText(state, draft, isShort = isEnlarged)
             startNotice(state.start)?.let { Announcement(it, MaterialTheme.colorScheme.onSurfaceVariant) }
             val failure = when {
                 state.saveFailed -> R.string.set_save_failed
@@ -338,9 +338,9 @@ private fun Announcement(text: String, color: Color) = Text(
     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
 )
 
-/** How much the set holds, or what is still missing in it. */
+/** How much the set holds, or what is still missing in it. With [isShort] only the cards, to keep to one line. */
 @Composable
-internal fun SizeText(state: PracticeSetState, draft: PracticeSetDraft) {
+internal fun SizeText(state: PracticeSetState, draft: PracticeSetDraft, isShort: Boolean = false) {
     val size = state.size
     val missing = draft.missing
     Text(
@@ -348,7 +348,7 @@ internal fun SizeText(state: PracticeSetState, draft: PracticeSetDraft) {
             missing != null -> stringResource(missing.message)
             size == null -> stringResource(R.string.set_counting)
             size.cards == 0 -> stringResource(R.string.set_empty)
-            else -> sizeText(size)
+            else -> sizeText(size, isShort)
         },
         style = MaterialTheme.typography.bodyMedium,
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
@@ -410,8 +410,9 @@ private fun BarButton(text: String, style: TextStyle, modifier: Modifier, onClic
 }
 
 @Composable
-private fun sizeText(size: PoolSize): String {
+private fun sizeText(size: PoolSize, isShort: Boolean): String {
     val cards = polishPlural(size.cards, R.string.cards_one, R.string.cards_few, R.string.cards_many)
+    if (isShort) return stringResource(R.string.set_size_cards, stringResource(cards, size.cards))
     val verbs = polishPlural(size.verbs, R.string.verbs_one, R.string.verbs_few, R.string.verbs_many)
     return stringResource(R.string.set_size, stringResource(cards, size.cards), stringResource(verbs, size.verbs))
 }

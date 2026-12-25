@@ -154,3 +154,7 @@
 - Poradnik pokazuje, ile przewodników jest przeczytanych, i potrafi ukryć przeczytane. Szuka też w ramkach i tabelach i otwiera przewodnik na znalezionej sekcji.
 - W przewodniku gramatycznym: przyciski sekcji, pasek postępu czytania i „Dalej w dziale” z następnym nieprzeczytanym przewodnikiem.
 - „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania prowadzą do pasującego przewodnika, a w przewodniku karta „Poćwicz w ćwiczeniach” otwiera rundę z kartami lub zdaniami na jego temat.
+- „Zmień zestaw” ma dwa kroki: „Co ćwiczyć” z krótkim opisem każdego wyboru i „Jak ćwiczyć” ze sposobem odpowiadania. Liczba pytań i sposób wybrane tutaj dotyczą jednej rundy.
+- Do zestawu można wybrać kilka czasowników, własną listę albo typ zmiany formy, np. samą zmianę pisowni.
+- Zestawy można zapisać pod nazwą, wczytać, nadpisać, usunąć i od razu ćwiczyć. Własne listy czasowników zmienia się w kreatorze i na ekranie czasownika.
+- Baza przechodzi z wersji 8 do 9 bez utraty danych. Zapisane zestawy i listy wchodzą do kopii prywatnej, a starsze kopie nadal dają się odtworzyć.

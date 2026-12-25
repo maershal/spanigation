@@ -161,6 +161,11 @@ class PracticeSetFlowTest {
         compose.waitUntil(TIMEOUT) { closed == 1 }
     }
 
+    private fun waitForPractice() = compose.waitUntil(TIMEOUT) {
+        compose.waitForIdle()
+        practiceOpened == 1
+    }
+
     private fun openRound(): Session? = runBlocking { sessions.resume(ItemKind.FORM) }
 
     @Test
@@ -424,7 +429,7 @@ class PracticeSetFlowTest {
         reach("ir").assertIsOff().performClick().assertIsOn()
         sheetList().performScrollToNode(hasText("Anuluj"))
         button("Zapisz", inSheet = true).performClick()
-        waitFor("Ruch")
+        waitFor("Edytuj: Ruch")
         row("Ruch").assertIsOn()
         assertEquals(setOf("ser", "ir"), lists().single().verbIds)
         waitFor("W zestawie: 4 karty · 2 czasowniki")
@@ -459,7 +464,7 @@ class PracticeSetFlowTest {
         inSheet("Liczba pytań") { row("5").performClick().assertIsSelected() }
         button("Liczba pytań").assert(hasText("5 (jednorazowo)"))
         button("Ćwicz").performClick()
-        compose.waitUntil(TIMEOUT) { practiceOpened == 1 }
+        waitForPractice()
         val round = checkNotNull(openRound())
         assertEquals(AnswerMethod.TYPED to 5, round.answerMethod to round.questions.size)
         assertEquals(before, settings.settings.value)
@@ -490,8 +495,9 @@ class PracticeSetFlowTest {
         open(forPractice = true)
         val old = runBlocking { sessions.start(SessionRequest(ItemKind.FORM)) as StartResult.Started }.session
         waitFor("W zestawie: 6 kart")
+        // The gerund goes too, because it has no person.
         inSheet("Osoby i zaimki") { row("vosotros/as").performClick() }
-        waitFor("W zestawie: 5 kart")
+        waitFor("W zestawie: 4 karty")
         button("Ćwicz").performClick()
         waitFor("Zakończyć otwartą rundę?")
         button("Anuluj").performClick()
@@ -501,9 +507,9 @@ class PracticeSetFlowTest {
         button("Ćwicz").performClick()
         waitFor("Zakończyć otwartą rundę?")
         button("Zakończ i ćwicz").performClick()
-        compose.waitUntil(TIMEOUT) { practiceOpened == 1 }
+        waitForPractice()
         assertNotEquals(old.id, openRound()?.id)
-        assertEquals(5, stored.persons.size - 1)
+        assertEquals(PracticeSetDraft.ALL_PERSONS.toSet() - Person.SECOND_PLURAL, stored.persons)
     }
 
     /** Everything has been learned today, so neither the stored set nor the open round may change. */
@@ -568,7 +574,7 @@ class PracticeSetFlowTest {
         waitFor("W zestawie: 6 kart")
         button("Zapisane (1)").performClick()
         named("Ćwicz: Tylko ser").performClick()
-        compose.waitUntil(TIMEOUT) { practiceOpened == 1 }
+        waitForPractice()
         assertEquals(AnswerMethod.MULTIPLE_CHOICE to 2, openRound()!!.run { answerMethod to questions.size })
         assertEquals(FormFilter(maxRank = 10), stored)
         assertEquals("The setting stays", AnswerMethod.IN_MIND, settings.settings.value.answerMethod)
@@ -630,7 +636,7 @@ class PracticeSetFlowTest {
         for (text in listOf("Zapisane (0)", "Zapisz", "Ćwicz")) button(text).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         // The bar must leave most of the screen to the choices.
         val list = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy))
-        list.assertHeightIsAtLeast(440.dp)
+        list.assertHeightIsAtLeast(480.dp)
     }
 
     private fun tile(text: String) = compose.onNode(hasText(text) and isSelectable()).performScrollTo()
