@@ -4,13 +4,19 @@ import android.content.ActivityNotFoundException
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -19,6 +25,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.backup.RestoreCounts
 import io.github.maershal.spanigation.domain.backup.RestorePreview
@@ -70,32 +77,42 @@ internal fun RestorePart(
 @Composable
 private fun Preview(preview: RestorePreview, actions: RestoreActions, isSaving: Boolean, onSaveFirst: () -> Unit) {
     var isAsking by rememberSaveable { mutableStateOf(false) }
-    Text(
-        text = stringResource(R.string.restore_title),
-        style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.semantics {
-            heading()
-            liveRegion = LiveRegionMode.Polite
-        },
-    )
-    Text(stringResource(R.string.restore_made, polishTime(preview.createdAt), preview.appVersion))
-    if (preview.isTrial) Text(stringResource(R.string.restore_trial))
-    val now = preview.now
-    if (now == null) Text(stringResource(R.string.restore_unreadable), color = MaterialTheme.colorScheme.error)
-    for ((label, value) in ROWS) {
-        val name = stringResource(label)
-        val after = value(preview.after).shown()
-        Text(
-            if (now == null) stringResource(R.string.restore_row_after, name, after)
-            else stringResource(R.string.restore_row, name, value(now).shown(), after),
-        )
+    val view = remember { BringIntoViewRequester() }
+    var isShown by rememberSaveable { mutableStateOf(false) }
+    // It opens at the lower edge of the screen, below the button that was tapped.
+    LaunchedEffect(Unit) {
+        if (!isShown) view.bringIntoView()
+        isShown = true
     }
-    Text(stringResource(R.string.restore_warning))
-    if (isSaving) return
-    if (now != null) SideButton(stringResource(R.string.restore_save_first), onSaveFirst)
-    SideButton(stringResource(R.string.restore_replace), onClick = { isAsking = true })
-    SideButton(stringResource(R.string.restore_dismiss), actions::cancel)
-    if (isAsking) {
+    Column(Modifier.bringIntoViewRequester(view), Arrangement.spacedBy(8.dp)) {
+        Text(
+            text = stringResource(R.string.restore_title),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics {
+                heading()
+                liveRegion = LiveRegionMode.Polite
+            },
+        )
+        Text(stringResource(R.string.restore_made, polishTime(preview.createdAt), preview.appVersion))
+        if (preview.isTrial) Text(stringResource(R.string.restore_trial))
+        val now = preview.now
+        if (now == null) Text(stringResource(R.string.restore_unreadable), color = MaterialTheme.colorScheme.error)
+        for ((label, value) in ROWS) {
+            val name = stringResource(label)
+            val after = value(preview.after).shown()
+            Text(
+                if (now == null) stringResource(R.string.restore_row_after, name, after)
+                else stringResource(R.string.restore_row, name, value(now).shown(), after),
+            )
+        }
+        Text(stringResource(R.string.restore_warning))
+        if (!isSaving) {
+            if (now != null) SideButton(stringResource(R.string.restore_save_first), onSaveFirst)
+            SideButton(stringResource(R.string.restore_replace), onClick = { isAsking = true })
+            SideButton(stringResource(R.string.restore_dismiss), actions::cancel)
+        }
+    }
+    if (isAsking && !isSaving) {
         AlertDialog(
             onDismissRequest = { isAsking = false },
             title = { Text(stringResource(R.string.restore_question)) },

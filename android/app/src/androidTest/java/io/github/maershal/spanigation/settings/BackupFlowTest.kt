@@ -393,6 +393,17 @@ class BackupFlowTest {
     }
 
     @Test
+    fun previewScrollsIntoViewByItself() {
+        compose.setContent {
+            DeviceConfigurationOverride(DeviceConfigurationOverride.ForcedSize(DpSize(411.dp, 890.dp))) { Content() }
+        }
+        openCopy()
+        waitFor("Co się zmieni")
+        compose.waitForIdle()
+        for (text in listOf("Co się zmieni", "Oceny: 7 → 45", "Trwająca runda: Nie → Tak")) compose.onNodeWithText(text).assertIsDisplayed()
+    }
+
+    @Test
     fun presentDataCanBeSavedFirst() {
         compose.setContent { Content() }
         openCopy()
