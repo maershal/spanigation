@@ -141,3 +141,4 @@
 - Mur celu dnia pokazuje, jakie czasy dziś ćwiczysz, a po osiągnięciu celu mówi „Cel na dziś osiągnięty”.
 - Koniec rundy i quizu: mur celu, seria dni i wynik według czasu. Pozycja z „Do powtórki” otwiera czasownik na danym czasie, a „Wstecz” wraca do podsumowania.
 - „Sojusznik czy zdrajca?” w „Quizach”, na nowej karcie „Ćwiczenia”: czy polska podpowiedź prowadzi do dobrego zdania po hiszpańsku. Runda ma do 10 kart i nie zmienia powtórek ani celu dziennego.
+- „Domino” w „Ćwiczeniach”: zmiana osoby w całym zdaniu. Kafelki, które muszą się zmienić, trzeba znaleźć samemu, a nową formę wybrać z trzech albo wpisać. Runda ma 5 zdań i nie zmienia powtórek ani celu dziennego. 25 wzorów zdań czeka na zgodę właściciela.

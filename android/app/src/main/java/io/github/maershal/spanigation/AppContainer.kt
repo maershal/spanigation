@@ -7,6 +7,7 @@ import io.github.maershal.spanigation.data.ally.AssetAllyRepository
 import io.github.maershal.spanigation.data.content.AndroidPackFiles
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.data.domino.AssetDominoRepository
 import io.github.maershal.spanigation.data.exercises.FOLDER
 import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
@@ -27,6 +28,7 @@ import io.github.maershal.spanigation.data.timeChanges
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.ally.AllyRepository
 import io.github.maershal.spanigation.domain.content.ContentPackReader
+import io.github.maershal.spanigation.domain.domino.DominoRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ProgressRepository
@@ -79,6 +81,7 @@ class AppContainer(context: Context) {
         open = { appContext.assets.open("${AssetGrammarRepository.FOLDER}/$it") },
     )
     val allyDeck: AllyRepository = AssetAllyRepository { appContext.assets.open("$FOLDER/${AssetAllyRepository.FILE_NAME}") }
+    val domino: DominoRepository = AssetDominoRepository { appContext.assets.open("$FOLDER/${AssetDominoRepository.FILE_NAME}") }
     val packFiles: PackFiles = AndroidPackFiles(appContext.contentResolver, packReader)
     val packImport: PackImport = RoomPackImport(database, library, packReader, Clock.systemUTC())
     val changeHistory: ChangeHistory = RoomChangeHistory(database, Clock.systemUTC())

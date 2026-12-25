@@ -1338,7 +1338,7 @@ internal fun AnswerField(
  * Another keyboard may still ignore both.
  */
 @Composable
-private fun WithoutSuggestions(content: @Composable () -> Unit) {
+internal fun WithoutSuggestions(content: @Composable () -> Unit) {
     InterceptPlatformTextInput(
         interceptor = { request, next ->
             next.startInputMethod { info ->

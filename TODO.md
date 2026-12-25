@@ -368,3 +368,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Zgoda właściciela na treść 40 kart w `content/exercises/ally-or-traitor.json` (2026-12-25).
 - [ ] Na telefonie z TalkBackiem: przełączanie głosu PL/ES na karcie i odsłuch po odsłonięciu.
 - [ ] Opcjonalna uwaga subagenta do karty `w-02`: „w jaki dzień tygodnia” zamiast „w jaki dzień”.
+
+## Po „Domino”
+- [ ] Zgoda właściciela na treść 25 wzorów w `content/exercises/domino.json`. Dopiero potem skrót w `APPROVED_EXERCISES`.
+- [ ] Testy na emulatorze: `DominoFlowTest`, `DominoNavigationTest`, `AllyNavigationTest`, `PracticeFlowTest`, `QuizFlowTest`.
+- [ ] Na telefonie z TalkBackiem: odczyt zmienionego kafelka („Os zamiast Me”) i kafelka w przerywanej ramce („wymaga poprawy”).
+- [ ] Na telefonie: wpisywanie formy bez podpowiedzi klawiatury i odsłuch całego zdania.

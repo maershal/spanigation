@@ -51,6 +51,8 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Ćwiczenia” w „Quizach” mają pierwszą pozycję, „Sojusznik czy zdrajca?”. Karta pokazuje polską podpowiedź i zdanie, a użytkownik decyduje, czy jej ufa, mówi zdanie i dopiero potem je odsłania. Wynik rundy nie zmienia powtórek ani celu dziennego.
 
+- „Domino”, druga pozycja w „Ćwiczeniach”, prosi o zmianę osoby w całym zdaniu, np. *yo* na *vosotros*. Użytkownik sam znajduje kafelki do zmiany. Sprawdzenie i podpowiedź wskazują kafelek, a nie właściwą formę. Zdania są szkicem i ekran o tym mówi.
+
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
 ## Przygotowanie treści
@@ -196,6 +198,23 @@ Wykonane w chmurze:
 Emulator na `fe5269c`: `AllyFlowTest`, `AllyNavigationTest`, `QuizFlowTest` i `PracticeFlowTest`, 125 ze 125 testów. Pełny zestaw na `bd2894a`, po połączeniu z PR 78, 80 i 81: 478 z 480 przeszło. Pominięty `InstalledVoiceTest`, bo emulator nie ma głosu es-ES. Nie przeszedł `ReminderFlowTest.notificationSpeaksAboutTodayAndDisappearsWhenHidden`: według wątku prowadzącego emulator to wyścig w teście, poprawiany w PR 83.
 
 Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
+
+## Domino
+
+2026-12-25 ([decyzja](DECISIONS.md) 292). Baza zostaje w wersji 7, uprawnienia, biblioteki i schemat paczki bez zmian. Formy czasowników pochodzą z `LibraryRepository.verbEntry`; zdanie, do którego brakuje czasownika lub formy, jest pomijane. Treść to szkic: skrótu nie ma w `APPROVED_EXERCISES`.
+
+Różnice względem polecenia:
+- Zamiast `SpanishKeys`, którego już nie ma (decyzja 262), pod polem stoi pasek akcentu z ekranu „Ćwicz”.
+- Siatki osób z makiety są użyte, bo są już w aplikacji (decyzja 263).
+- „Dlaczego?” widać dopiero po rozwiązaniu, a nie po pierwszym sprawdzeniu jak na makiecie. Wcześniej zdradzałoby pułapki.
+
+Wykonane w chmurze:
+- 408 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `DominoFlowTest`, `DominoNavigationTest`, `AllyNavigationTest` i `QuizFlowTest` przeszły.
+- `spanish-checker` przeczytał 25 wzorów i 125 par zdań. Błędów nie znalazł, uwagi naniesiono. Druga kontrola całości i trzecia, dwóch ostatnio zmienionych wzorów, bez błędów.
+- Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
+
+Niewykonane: emulator, telefon, TalkBack, odsłuch prawdziwym głosem.
 
 ## Odpowiadanie głosem
 
