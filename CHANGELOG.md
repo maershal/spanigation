@@ -148,3 +148,5 @@
 - W „Bibliotece” zamiast menu jest jeden przycisk „Importuj paczkę”.
 - Dziesięć nowych przewodników w „Poradniku”: rzeczowniki, zaimki osobowe i *usted*, przymiotniki, pytania i przeczenia, przyimki, wymowa i akcent, *gustar*, *lo, la, le*, *hace* i *desde* oraz fałszywi przyjaciele. Porównują hiszpański z polskim, a tam, gdzie to pomaga, także z angielskim.
 - „Zapisz kopię” w „Ustawieniach” zapisuje bibliotekę, wyniki, szkice, trwającą rundę i ustawienia do jednego pliku i sprawdza go po zapisie.
+- „Odtwórz kopię” w „Ustawieniach” sprawdza taki plik, porównuje go z obecnymi danymi i po potwierdzeniu zastępuje nim wszystko w aplikacji. Zły plik niczego nie zmienia.
+- Baza przechodzi z wersji 7 do 8 bez utraty danych. Starsza wersja aplikacji nie otworzy już takiej bazy.

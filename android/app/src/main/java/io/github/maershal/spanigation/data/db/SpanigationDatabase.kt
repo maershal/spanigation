@@ -20,7 +20,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  * 4. Never allow a destructive fallback. Without a migration the app must refuse to open the file.
  * 5. A backup of an older version is loaded straight into the current tables, without the migrations. A table it lacks
  *    stays empty and a column it lacks gets its default value or null, so a new `NOT NULL` column without a default needs
- *    a rule of its own in `BackupRestore`. So does a migration that renames or rewrites something. Every migration
+ *    a rule of its own in `RowLoader`. So does a migration that renames or rewrites something. Every migration
  *    needs a test that restores a made-up backup of the version before it.
  * 6. Every new column that stores an enum, by name or by code, has to be added to `ENUM_COLUMNS`. Otherwise a restore
  *    does not notice a value that the app cannot read.
