@@ -55,7 +55,8 @@ class SectionBarTest {
 
     private val two = listOf(Section.TODAY, Section.LIBRARY)
     private val three = listOf(Section.TODAY, Section.QUIZZES, Section.LIBRARY)
-    private val four = Section.entries.toList()
+    private val four = listOf(Section.TODAY, Section.QUIZZES, Section.LIBRARY, Section.PROGRESS)
+    private val five = Section.entries.toList()
     private val isTab = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
 
     private fun show(size: DpSize, fontScale: Float, content: @Composable () -> Unit) = compose.setContent {
@@ -87,7 +88,8 @@ class SectionBarTest {
         return results.single().lineCount
     }
 
-    private val hasAnyLabel = hasText("Dzisiaj") or hasText("Quizy") or hasText("Biblioteka") or hasText("Postępy")
+    private val hasAnyLabel =
+        hasText("Dzisiaj") or hasText("Quizy") or hasText("Poradnik") or hasText("Biblioteka") or hasText("Postępy")
 
     @Test
     fun twoSectionsStayInOneRowWithLargeText() {
@@ -120,6 +122,31 @@ class SectionBarTest {
     }
 
     @Test
+    fun fiveSectionsFitInOneRowOnAnOrdinaryPhone() {
+        showBar(five, fontScale = 1f, width = 411)
+        assertEquals(listOf(5), rows(5))
+    }
+
+    @Test
+    fun fiveSectionsTakeTwoRowsOnANarrowPhone() {
+        showBar(five, fontScale = 1f)
+        assertEquals(listOf(3, 2), rows(5))
+    }
+
+    @Test
+    fun fiveSectionsTakeTwoRowsWithEnlargedText() {
+        showBar(five, fontScale = 1.5f, width = 411)
+        assertEquals(listOf(3, 2), rows(5))
+    }
+
+    /** Three in a row would break "Biblioteka" inside the word. */
+    @Test
+    fun fiveSectionsTakeThreeRowsOnANarrowPhoneWithLargeText() {
+        showBar(five, fontScale = 2f)
+        assertEquals(listOf(2, 2, 1), rows(5))
+    }
+
+    @Test
     fun rowIsCentredOnAWideScreen() {
         showBar(two, fontScale = 1f, width = 800)
         val items = compose.onAllNodes(isTab).fetchSemanticsNodes()
@@ -132,11 +159,11 @@ class SectionBarTest {
 
     @Test
     fun everySectionOfAColumnCanBeReached() {
-        show(DpSize(800.dp, 360.dp), fontScale = 2f) { SectionColumn(Section.TODAY, four, onSelect = {}) }
-        val tabs = compose.onAllNodes(isTab).assertCountEquals(4)
-        for (index in 0 until 4) tabs[index].performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        show(DpSize(800.dp, 360.dp), fontScale = 2f) { SectionColumn(Section.TODAY, five, onSelect = {}) }
+        val tabs = compose.onAllNodes(isTab).assertCountEquals(5)
+        for (index in 0 until 5) tabs[index].performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         val labels = compose.onAllNodes(hasAnyAncestor(isTab) and hasAnyLabel, useUnmergedTree = true)
-        for (index in 0 until 4) assertEquals(1, lines(labels[index]))
+        for (index in 0 until 5) assertEquals(1, lines(labels[index]))
         assertEquals("One under another", 1, tabs.fetchSemanticsNodes().map { it.positionInRoot.x }.distinct().size)
     }
 
@@ -146,13 +173,13 @@ class SectionBarTest {
         var density by mutableFloatStateOf(1f)
         compose.setContent {
             CompositionLocalProvider(LocalDensity provides Density(density, fontScale = 2f)) {
-                SpanigationTheme(darkTheme = false) { SectionColumn(Section.LIBRARY, four, onSelect = {}) }
+                SpanigationTheme(darkTheme = false) { SectionColumn(Section.LIBRARY, five, onSelect = {}) }
             }
         }
         for (tested in listOf(1.5f, 1.875f, 2.125f, 2.625f, 2.8125f, 3.375f)) {
             density = tested
-            val labels = compose.onAllNodes(hasAnyAncestor(isTab) and hasAnyLabel, useUnmergedTree = true).assertCountEquals(4)
-            for (index in 0 until 4) assertEquals("$tested", 1, lines(labels[index]))
+            val labels = compose.onAllNodes(hasAnyAncestor(isTab) and hasAnyLabel, useUnmergedTree = true).assertCountEquals(5)
+            for (index in 0 until 5) assertEquals("$tested", 1, lines(labels[index]))
         }
     }
 

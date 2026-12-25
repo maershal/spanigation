@@ -1,0 +1,317 @@
+package io.github.maershal.spanigation.grammar
+
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.FontScale
+import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.junit4.StateRestorationTester
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.then
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.grammar.GrammarGuide
+import io.github.maershal.spanigation.domain.library.ContentTrust
+import io.github.maershal.spanigation.ui.grammar.GuideHubNavigation
+import io.github.maershal.spanigation.ui.grammar.GuideHubScreen
+import io.github.maershal.spanigation.ui.grammar.GuideHubViewModel
+import io.github.maershal.spanigation.ui.theme.SpanigationTheme
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** "Poradnik" with the real guides and view model. The way through the whole app is in [GrammarNavigationTest]. */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(AndroidJUnit4::class)
+class GuideHubFlowTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val assets = InstrumentationRegistry.getInstrumentation().targetContext.assets
+    private val all: List<GrammarGuide> = runBlocking {
+        AssetGrammarRepository(
+            list = { assets.list(AssetGrammarRepository.FOLDER).orEmpty().toList() },
+            open = { assets.open("${AssetGrammarRepository.FOLDER}/$it") },
+        ).guides()
+    }
+    private val titles = all.map { it.titlePl }
+    private val progress = MemoryGuideProgress()
+    private var saved = SavedStateHandle()
+    private val opened = mutableListOf<String>()
+    private lateinit var viewModel: GuideHubViewModel
+    private val restoration by lazy { StateRestorationTester(compose) }
+
+    private fun open(
+        guides: List<GrammarGuide>? = all,
+        failed: Boolean = false,
+        width: Int = 411,
+        fontScale: Float = 1f,
+        darkTheme: Boolean = false,
+    ) {
+        viewModel = GuideHubViewModel(progress, saved)
+        val navigation = GuideHubNavigation(
+            onOpenGuide = { opened += it },
+            onOpenMap = { opened += "map" },
+            onOpenTenses = { opened += "tenses" },
+            onOpenTense = { opened += it.code },
+            onOpenLibrary = { opened += "library" },
+        )
+        restoration.setContent {
+            DeviceConfigurationOverride(
+                DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, 640.dp)) then DeviceConfigurationOverride.FontScale(fontScale),
+            ) {
+                SpanigationTheme(darkTheme) {
+                    val state by viewModel.state.collectAsStateWithLifecycle()
+                    GuideHubScreen(state, viewModel, guides, failed, navigation)
+                }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    /** The process ends and the app starts again: only the saved state is left. */
+    private fun restart() {
+        saved = SavedStateHandle(saved.keys().associateWith { saved.get<Any>(it) })
+        viewModel = GuideHubViewModel(progress, saved)
+        restoration.emulateSavedInstanceStateRestore()
+    }
+
+    private fun type(text: String) {
+        compose.onNode(hasSetTextAction()).performTextReplacement(text)
+        compose.waitForIdle()
+    }
+
+    private fun tap(text: String) {
+        compose.onNodeWithText(text).performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
+    private fun choose(name: String) {
+        compose.onNode(isSelectable() and hasText(name)).performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
+    private fun tile(title: String) = compose.onNode(hasText(title) and hasClickAction() and hasText("sekcji", substring = true))
+
+    private fun nodes(): List<SemanticsNode> {
+        fun all(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::all)
+        return all(compose.onNode(isRoot()).fetchSemanticsNode())
+    }
+
+    private fun texts() = nodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
+
+    private fun headings() = nodes().filter { SemanticsProperties.Heading in it.config }
+        .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
+
+    private fun shownGuides() = titles.filter { it in texts() }.toSet()
+
+    @Test
+    fun onlyTopicsAndLevelsWithGuidesAreShown() {
+        open()
+        assertEquals(
+            listOf("Poradnik", "Koniugacje i czasy", "Czasowniki i koniugacja", "Przyimki i spójniki"), headings(),
+        )
+        assertEquals(titles.toSet(), shownGuides())
+        assertFalse(texts().any { "wkrótce" in it.lowercase() })
+        for (band in listOf("Wszystkie", "A1–A2", "B1")) compose.onNode(isSelectable() and hasText(band)).assertExists()
+        compose.onNodeWithText("B2").assertDoesNotExist()
+        assertTrue("A2 · 5 sekcji · quiz" in texts())
+        compose.onNodeWithText("Szkic do sprawdzenia").assertDoesNotExist()
+        for (guide in all) tile(guide.titlePl).performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals(all.map { it.id }, opened)
+    }
+
+    @Test
+    fun cardWithTensesOpensTheMapTheListAndSingleTenses() {
+        open()
+        tap("Mapa czasów")
+        tap("20 czasów")
+        val shortcuts = listOf(
+            VerbCategory.PRESENT, VerbCategory.PRETERITE, VerbCategory.IMPERFECT, VerbCategory.SUBJUNCTIVE_PRESENT,
+        )
+        for (tense in shortcuts) tap("Otwórz przewodnik po czasie: ${tense.nameEs}")
+        assertEquals(listOf("map", "tenses") + shortcuts.map { it.code }, opened)
+    }
+
+    @Test
+    fun groupingAndFilterSurviveARestart() {
+        open()
+        choose("A1–A2")
+        val easy = setOf("Ser vs estar", "Indefinido vs imperfecto")
+        assertEquals(easy, shownGuides())
+        assertFalse("An empty group", "Przyimki i spójniki" in headings())
+        restart()
+        compose.onNode(isSelectable() and hasText("A1–A2")).assertIsSelected()
+        assertEquals(easy, shownGuides())
+
+        choose("Według poziomu")
+        assertEquals(listOf("Poradnik", "Koniugacje i czasy", "Poziom A2", "Poziom B1"), headings())
+        assertEquals("The hidden filter does nothing", titles.toSet(), shownGuides())
+        compose.onNodeWithText("A1–A2").assertDoesNotExist()
+        restart()
+        compose.onNode(isSelectable() and hasText("Według poziomu")).assertIsSelected()
+        choose("Według działu")
+        assertEquals("The filter is back", easy, shownGuides())
+    }
+
+    @Test
+    fun searchFindsTensesAndGuidesAndClearingBringsEverythingBack() {
+        open()
+        choose("A1–A2")
+        type("przeszly")
+        assertTrue("Znaleziono: 8 czasów i 1 przewodnik" in texts())
+        assertEquals(listOf("Poradnik", "Czasy", "Przewodniki", "Inne częste tematy"), headings())
+        compose.onNodeWithText("Według działu").assertDoesNotExist()
+        compose.onNode(hasText(VerbCategory.PLUPERFECT.nameEs) and hasClickAction()).performScrollTo().performClick()
+        tile("Indefinido vs imperfecto").performScrollTo().performClick()
+        tap("Szukaj czasownika w Bibliotece")
+        assertEquals(listOf(VerbCategory.PLUPERFECT.code, "indefinido-vs-imperfecto", "library"), opened)
+
+        restart()
+        assertTrue("Znaleziono: 8 czasów i 1 przewodnik" in texts())
+        type("por")
+        assertTrue("Every level is searched", "Por vs para" in shownGuides())
+        compose.onNodeWithContentDescription("Wyczyść wyszukiwanie").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue("Koniugacje i czasy" in headings())
+        compose.onNode(isSelectable() and hasText("A1–A2")).assertIsSelected()
+    }
+
+    @Test
+    fun hintsLeadOnlyToSomething() {
+        open()
+        type("qqqq")
+        assertTrue(texts().any { it.startsWith("Nic nie pasuje do „qqqq”") })
+        compose.onNodeWithText("rodzajniki").assertDoesNotExist()
+        for (hint in listOf("por vs para", "subjuntivo", "ser vs estar", "rozkazy", "akcent")) {
+            type("qqqq")
+            tap(hint)
+            assertEquals(hint, viewModel.state.value.query)
+            compose.onNode(hasSetTextAction() and hasText(hint)).assertExists()
+            assertTrue(hint, texts().any { it.startsWith("Znaleziono: ") })
+            compose.onNode(hasText(hint) and hasClickAction() and !hasSetTextAction()).assertDoesNotExist()
+        }
+        type("qqqq")
+        tap("Wyczyść wyszukiwanie")
+        assertTrue("Koniugacje i czasy" in headings())
+    }
+
+    @Test
+    fun readGuidesAreMarkedAndCounted() {
+        open()
+        assertTrue("Przeczytane: 0 z 4" in texts())
+        assertFalse("Przeczytane" in texts())
+        runBlocking { progress.setRead("subjuntivo", true) }
+        compose.waitForIdle()
+        assertTrue("Przeczytane: 1 z 4" in texts())
+        compose.onNode(hasText("Subjuntivo vs indicativo") and hasText("Przeczytane")).assertExists()
+    }
+
+    /** Two columns leave little room next to the sign. */
+    @Test
+    fun readMarkIsNeverCut() {
+        runBlocking { progress.setRead("ser-vs-estar", true) }
+        open(width = 360)
+        val layouts = mutableListOf<TextLayoutResult>()
+        compose.onNode(hasText("Przeczytane"), useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        val layout = layouts.single()
+        assertTrue("${layout.getLineRight(0)} in ${layout.size}", layout.getLineRight(0) <= layout.size.width + 1)
+    }
+
+    @Test
+    fun withoutGuidesTheTensesStillWork() {
+        open(guides = null, failed = true)
+        compose.onNodeWithText("Nie udało się wczytać przewodników.").performScrollTo().assertIsDisplayed()
+        tap("Mapa czasów")
+        assertEquals(listOf("map"), opened)
+        type("przeszly")
+        assertTrue("Znaleziono: 8 czasów" in texts())
+    }
+
+    @Test
+    fun unapprovedGuideIsLabelled() {
+        open(guides = all.map { if (it.id == "por-vs-para") it.copy(trust = ContentTrust.EXAMPLE) else it })
+        compose.onNode(hasText("Por vs para") and hasText("Szkic do sprawdzenia")).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun ordinaryPhoneHasTwoColumns() {
+        open()
+        val (first, second) = listOf("Ser vs estar", "Indefinido vs imperfecto").map { tile(it).fetchSemanticsNode() }
+        assertEquals(first.positionInRoot.y, second.positionInRoot.y, 0.5f)
+        assertEquals("Equal heights", first.size.height, second.size.height)
+        assertTrue(second.positionInRoot.x > first.positionInRoot.x)
+    }
+
+    @Test
+    fun largeTextInTheLightThemeKeepsEverythingInOneColumn() = narrowScreen(darkTheme = false)
+
+    @Test
+    fun largeTextInTheDarkThemeKeepsEverythingInOneColumn() = narrowScreen(darkTheme = true)
+
+    /** 320 dp with text at 200%. */
+    private fun narrowScreen(darkTheme: Boolean) {
+        runBlocking { progress.setRead("ser-vs-estar", true) }
+        open(width = 320, fontScale = 2f, darkTheme = darkTheme)
+        val places = titles.map { tile(it).fetchSemanticsNode().positionInRoot }
+        assertEquals("One column", 1, places.map { it.x }.distinct().size)
+        assertEquals(titles.size, places.map { it.y }.distinct().size)
+        compose.onNode(hasText("Ser vs estar") and hasText("Przeczytane")).assertExists()
+        assertEverythingFits()
+        type("przesz")
+        assertEverythingFits()
+        compose.onNode(hasText("Czasy") and isHeading()).performScrollTo().assertIsDisplayed()
+    }
+
+    /** No button is too small, nothing sticks out at a side, and no word is broken without a hyphen. */
+    private fun assertEverythingFits() {
+        val density = compose.density
+        val width = with(density) { 320.dp.toPx() }
+        val left = compose.onNode(hasSetTextAction()).fetchSemanticsNode().positionInRoot.x - with(density) { 16.dp.toPx() }
+        for (node in nodes()) {
+            val name = node.config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }.orEmpty()
+            assertTrue(name, node.positionInRoot.x >= left - 1 && node.positionInRoot.x + node.size.width <= left + width + 1 || node.isRoot)
+            if (SemanticsActions.OnClick in node.config) assertTrue(name, node.size.height >= with(density) { 48.dp.toPx() } - 1)
+            val layouts = mutableListOf<TextLayoutResult>()
+            node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
+            for (layout in layouts.filter { it.layoutInput.style.hyphens != Hyphens.Auto }) {
+                val text = layout.layoutInput.text.text
+                for (line in 0 until layout.lineCount - 1) {
+                    val end = layout.getLineEnd(line)
+                    assertFalse("$text breaks at $end", text[end - 1].isLetter() && text.getOrNull(end)?.isLetter() == true)
+                }
+            }
+        }
+    }
+}

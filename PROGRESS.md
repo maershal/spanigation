@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 7) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 7) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
@@ -19,7 +19,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Każda odpowiedź i wpisywany tekst są na bieżąco zapisywane w bazie, więc przerwana runda wraca w to samo miejsce. Tekst znika z bazy, gdy przestaje być potrzebny; nieudany zapis widać na karcie i można go ponowić.
 - Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Zgoda dotyczy tylko tego wydania; nowsze zatwierdzone aplikacja proponuje w imporcie, a sama niczego nie podmienia. Walencja i Madryt nie są wczytywane.
 - Aplikacja umie ocenić odpowiedź, zapisać ją raz i wyliczyć termin powtórki. Potrafi też ułożyć rundę do 30 pytań, zapisać ją i wznowić.
-- „Importuj paczkę” w „Ustawieniach” i w menu „Przewodniki i import” Biblioteki przyjmuje JSON ze schowka lub z pliku i pokazuje różnice albo usterki. Poprawną paczkę można zapisać jako szkic, wznowić po restarcie i odrzucić. Szkic nie zmienia biblioteki ani nauki.
+- „Importuj paczkę” w „Ustawieniach” i w nagłówku Biblioteki przyjmuje JSON ze schowka lub z pliku i pokazuje różnice albo usterki. Poprawną paczkę można zapisać jako szkic, wznowić po restarcie i odrzucić. Szkic nie zmienia biblioteki ani nauki.
 - Szkic można zatwierdzić na końcu podglądu, po decyzji przy każdym konflikcie i potwierdzeniu. Nowe karty odmiany wchodzą wtedy do nauki; zdania trafiają do quizów.
 - „Cofnij zmianę treści” w „Ustawieniach” pojawia się, gdy jest co cofnąć. Pokazuje skutki i po potwierdzeniu cofa tylko najnowszą zmianę. Przy starszej podaje, co ją blokuje i w jakiej kolejności cofać. Oceny, terminy i dziennik zmian zostają.
 
@@ -41,11 +41,13 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Ćwicz tylko *hacer*” na ekranie czasownika rozpoczyna rundę z jednego czasownika, a „Mapa opanowania” pokazuje dla każdego czasu i osoby, czy forma jest nowa, w nauce czy pewna.
 
-- „Przewodnik po czasach” w Bibliotece opisuje 20 czasów: regułę, końcówki, nieregularności, częste określenia i zdanie z *hablar*. Przykład prowadzi do odmiany czasownika, gdy hasło jest w bibliotece. Czas bez danych mówi, że notki i form jeszcze nie zaimportowano.
+- „Poradnik” na dolnym pasku zbiera wszystkie przewodniki. Wyszukiwarka szuka naraz w tematach i w 20 czasach, bez polskich znaków i akcentów. Kobaltowa karta „Koniugacje i czasy” otwiera „Mapę czasów”, listę czasów i cztery najczęstsze czasy. Tematy stoją na kafelkach według działu lub poziomu, a przeczytane oznacza się przełącznikiem na końcu przewodnika.
+
+- „Przewodnik po czasach” w Poradniku opisuje 20 czasów: regułę, końcówki, nieregularności, częste określenia i zdanie z *hablar*. Przykład prowadzi do odmiany czasownika, gdy hasło jest w bibliotece. Czas bez danych mówi, że notki i form jeszcze nie zaimportowano.
 
 - Ikona w nagłówku „Przewodnika po czasach” zamienia listę na „Mapę czasów”: 18 czasów osobowych wokół linii „teraz”, a niżej *gerundio* i *participio*. Czasy wybrane w „Zmień zestaw” mają znacznik. Znak czasu jest też na karcie, w „Postępach” i w „Mapie opanowania”, a osoby stoją tam w siatce 2×3.
 
-- „Gramatyka” w Bibliotece ma pięć przewodników z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
+- Poradnik ma pięć przewodników gramatycznych z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
 
 - „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
 
@@ -186,6 +188,23 @@ Niewykonane: TalkBack, prawdziwy telefon.
 Wymagające właściciela: Pixel 8 Pro z prawdziwym Gboardem w obu motywach, TalkBack na pasku akcentu.
 
 Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przykład po wyborze opcji stoją pod przyciskami, trzeba do nich przewinąć.
+
+## Poradnik
+
+2026-12-25 ([decyzje](DECISIONS.md) 294–296). Piąta zakładka zastępuje listę „Gramatyka” i menu „Przewodniki i import” w Bibliotece. Baza zostaje w wersji 7, a uprawnienia, plik `settings`, `content/` i `APPROVED_GUIDES` bez zmian. W `docs/01-Wymagania.md` zmieniono tylko pięć miejsc wskazanych przez właściciela.
+
+Wykonane w chmurze:
+- 435 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów. Lint nie ma nowych ostrzeżeń.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `GuideHubFlowTest`, `DataStoreGuideProgressRepositoryTest`, `SectionBarTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `LibraryFlowTest`, `MainActivityTest`, `ConfusionFlowTest` i `AllyNavigationTest`. Nie przechodzi tylko `turnedPhoneKeepsTheQueryAndTheSections`, bo obrotu telefonu nie da się tam sprawdzić.
+- Zrzuty obejrzane na 411 dp w obu motywach, na 360 i 320 dp oraz na 320 dp z tekstem 200%.
+
+Emulator na `70fab60`: `SectionBarTest`, `MainActivityTest`, `LibraryFlowTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`, `DataStoreGuideProgressRepositoryTest`, `ConfusionFlowTest`, `AllyNavigationTest` i `DominoNavigationTest`, 111 ze 111 testów bez powtórek i pominięć, razem z obrotem telefonu. Obejrzano tam zakładkę w obu motywach: na 411 dp podpisy paska stoją w jednym rzędzie, a na 320 dp z tekstem 200% w trzech, bez łamania w słowie i ucinania.
+
+Zauważone na emulatorze, niepoprawione: zmiana motywu przy otwartym Poradniku przewija go na górę (2 na 2 próby), a pasek w trzech rzędach zajmuje ok. 1/3 ekranu 320 dp.
+
+Niewykonane: telefon, TalkBack.
+
+Różnice wobec opisu etapu: „Indefinido vs imperfecto” ma sześć sekcji, bo doszedł Suwak czasu. „przesz” znajduje osiem czasów, a nie cztery jak na makiecie, bo opis etapu nadaje słowo „przeszły” ośmiu. Na 360 dp skróty czasów stoją 2 × 2, przyciski jeden pod drugim, a „Przeczytane” pod tytułem kafelka, bo obok siebie by się nie zmieściły.
 
 ## Suwak czasu
 

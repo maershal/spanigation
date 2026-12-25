@@ -10,6 +10,7 @@ import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.domino.AssetDominoRepository
 import io.github.maershal.spanigation.data.exercises.FOLDER
 import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
+import io.github.maershal.spanigation.data.grammar.DataStoreGuideProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
@@ -30,6 +31,7 @@ import io.github.maershal.spanigation.domain.ally.AllyRepository
 import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.domino.DominoRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
+import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ProgressRepository
 import io.github.maershal.spanigation.domain.learning.ReviewRepository
@@ -100,6 +102,11 @@ class AppContainer(context: Context) {
     val quizDrafts = DraftKeeper(sessions::saveDraft, storageScope)
     val settings: SettingsRepository = DataStoreSettingsRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("settings") },
+    )
+
+    /** A file of its own, because the one with settings holds only the few types that they need. */
+    val guideProgress: GuideProgressRepository = DataStoreGuideProgressRepository(
+        DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("guide_progress") },
     )
     val reminderAlarm: ReminderAlarm = AndroidReminderAlarm(appContext, Clock.systemUTC(), ZoneId::systemDefault)
 

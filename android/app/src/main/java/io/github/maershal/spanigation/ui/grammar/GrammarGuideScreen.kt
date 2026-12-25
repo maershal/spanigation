@@ -39,6 +39,7 @@ import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.practice.Example
+import io.github.maershal.spanigation.ui.practice.SwitchRow
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
@@ -119,6 +120,10 @@ private fun Guide(
             }
         }
     }
+    InfoCard {
+        SwitchRow(R.string.grammar_mark_read, state.isRead, actions::setRead)
+        if (state.readSaveFailed) SaveFailed()
+    }
     if (content.verbs.isNotEmpty()) {
         InfoCard(stringResource(R.string.grammar_verbs)) {
             Chips(content.verbs.map { it.lemma }, R.string.grammar_open_verb) { navigation.onOpenVerb(content.verbs[it].id) }
@@ -179,14 +184,15 @@ private fun QuizCard(
             SideButton(stringResource(R.string.quiz_resume, offer.question, offer.questions), navigation.onResumeQuiz)
         }
     }
-    if (failed) {
-        Text(
-            text = stringResource(R.string.today_save_failed),
-            color = MaterialTheme.colorScheme.error,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-    }
+    if (failed) SaveFailed()
 }
+
+@Composable
+private fun SaveFailed() = Text(
+    text = stringResource(R.string.today_save_failed),
+    color = MaterialTheme.colorScheme.error,
+    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+)
 
 @Composable
 private fun Quiet(text: String) =
@@ -196,6 +202,7 @@ private object NoActions : GrammarGuideActions {
     override fun listen(text: String) = Unit
     override fun stopListening() = Unit
     override fun startQuiz() = Unit
+    override fun setRead(isRead: Boolean) = Unit
     override fun retry() = Unit
 }
 

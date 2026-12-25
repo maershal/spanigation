@@ -12,7 +12,6 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -48,7 +47,7 @@ class GrammarNavigationTest {
     @Test
     fun verbsAndGuidesLeadToEachOtherWithoutPilingUp() {
         waitFor("Zestaw")
-        openLibrary()
+        openSection("Biblioteka")
         compose.waitUntilExactlyOneExists(hasSetTextAction(), TIMEOUT)
         compose.onNode(hasSetTextAction()).performTextInput("ser")
         val row = hasText("ser") and hasClickAction() and !hasSetTextAction()
@@ -80,10 +79,8 @@ class GrammarNavigationTest {
     fun quizOpensFromItsGuideAndReturnsThere() {
         waitFor("Zestaw")
         closeQuiz()
-        openLibrary()
-        compose.onNodeWithContentDescription("Przewodniki i import").performClick()
-        tap("Gramatyka")
-        waitForTitle("Gramatyka")
+        openSection("Poradnik")
+        waitForTitle("Poradnik")
         compose.onNode(hasText("Ser vs estar", substring = true) and hasClickAction()).performScrollTo().performClick()
         waitForTitle("Ser vs estar")
         tap("Sprawdź się · 5 zdań")
@@ -99,10 +96,8 @@ class GrammarNavigationTest {
     @Test
     fun listOfTopicsLeadsToATenseAndBack() {
         waitFor("Zestaw")
-        openLibrary()
-        compose.onNodeWithContentDescription("Przewodniki i import").performClick()
-        tap("Gramatyka")
-        waitForTitle("Gramatyka")
+        openSection("Poradnik")
+        waitForTitle("Poradnik")
         compose.onNode(hasText("Subjuntivo vs indicativo", substring = true) and hasClickAction()).performScrollTo().performClick()
         waitForTitle("Subjuntivo vs indicativo")
         tap("Otwórz przewodnik po czasie: ${VerbCategory.SUBJUNCTIVE_PRESENT.nameEs}")
@@ -110,9 +105,9 @@ class GrammarNavigationTest {
         tap("Zobacz przewodnik gramatyczny: Subjuntivo vs indicativo")
         waitForTitle("Subjuntivo vs indicativo")
         back()
-        waitForTitle("Gramatyka")
+        waitForTitle("Poradnik")
         back()
-        compose.waitUntilExactlyOneExists(hasSetTextAction(), TIMEOUT)
+        waitFor("Zestaw")
     }
 
     /** From an answered card to the guide, on to a verb, and back to the same card, which still counts as unaided. */
@@ -136,6 +131,7 @@ class GrammarNavigationTest {
         waitForTitle("Indefinido vs imperfecto")
         waitFor("Quiz do tego tematu otworzysz po zakończeniu rundy", substring = true)
         compose.onNode(section("Biblioteka")).assertDoesNotExist()
+        compose.onNode(section("Poradnik")).assertDoesNotExist()
         tap("Otwórz odmianę: saber")
         waitForVerb("saber")
         back()
@@ -156,9 +152,9 @@ class GrammarNavigationTest {
         sessions.resume(ItemKind.EXERCISE)?.let { sessions.close(it.id) }
     }
 
-    private fun openLibrary() {
-        compose.waitUntilExactlyOneExists(section("Biblioteka"), TIMEOUT)
-        compose.onNode(section("Biblioteka")).performClick()
+    private fun openSection(name: String) {
+        compose.waitUntilExactlyOneExists(section(name), TIMEOUT)
+        compose.onNode(section(name)).performClick()
     }
 
     /** The link stands below the tables of tenses, in a list that builds only what is visible. */

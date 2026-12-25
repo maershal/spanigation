@@ -106,7 +106,7 @@ class TenseGuideFlowTest {
         val (rare, basic) = VerbCategory.entries.partition { it.isAdvanced }
         assertTrue(rare.minOf(places::getValue) > basic.maxOf(places::getValue))
         compose.onNodeWithText("Zaawansowane / rzadsze").assert(isHeading())
-        compose.onNodeWithContentDescription("Wróć do biblioteki").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Wróć do poradnika").performScrollTo().performClick()
         assertEquals(1, backs)
     }
 
@@ -115,6 +115,16 @@ class TenseGuideFlowTest {
 
     private fun place(tense: VerbCategory) =
         compose.onNode(hasText("${TenseMapPlaces.all.single { it.tense == tense }.example}, ${tense.nameEs}") and hasClickAction())
+
+    @Test
+    fun screenMayStartWithTheMap() {
+        show { TenseGuidesScreen(onOpen = { opened += it }, onBack = { backs++ }, startsWithMap = true) }
+        compose.onNodeWithText("Mapa czasów").assert(isHeading())
+        compose.onNodeWithContentDescription("Pokaż listę czasów").performClick()
+        compose.onNodeWithText("Przewodnik po czasach").assert(isHeading())
+        compose.onNodeWithContentDescription("Wróć do poradnika").performClick()
+        assertEquals(1, backs)
+    }
 
     @Test
     fun mapShowsEveryTenseAndOpensItsGuide() {

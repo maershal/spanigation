@@ -79,8 +79,6 @@ class LibraryFlowTest {
     private val deck = MutableStateFlow<StarterDeckState>(StarterDeckState.Ready(loadedNow = true))
     private lateinit var viewModel: LibraryViewModel
     private var imports = 0
-    private var guides = 0
-    private var grammar = 0
     private val opened = mutableListOf<String>()
     private var windowHeight by mutableStateOf<Int?>(null)
 
@@ -95,8 +93,6 @@ class LibraryFlowTest {
                     LibraryScreen(
                         state, viewModel,
                         onImport = { imports++ },
-                        onTenseGuides = { guides++ },
-                        onGrammar = { grammar++ },
                         onOpenVerb = { verbId, tense, formId -> opened += listOfNotNull(verbId, tense?.name, formId).joinToString(" ") },
                     )
                 }
@@ -153,13 +149,9 @@ class LibraryFlowTest {
         }
         assertEquals(deck, opened)
         compose.onNodeWithText("Wczytuję kolejne…").assertDoesNotExist()
-        scrollTo(hasContentDescription(MENU))
-        for (item in MENU_ITEMS) {
-            compose.onNodeWithText(item).assertDoesNotExist()
-            compose.onNodeWithContentDescription(MENU).performClick()
-            compose.onNodeWithText(item).assertHeightIsAtLeast(48.dp).performClick()
-        }
-        assertEquals(listOf(1, 1, 1), listOf(guides, grammar, imports))
+        scrollTo(hasContentDescription(IMPORT))
+        compose.onNodeWithContentDescription(IMPORT).assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals("Straight to the import", 1, imports)
     }
 
     private fun importRanked() = runBlocking {
@@ -499,7 +491,7 @@ class LibraryFlowTest {
         open(width = 320, height = 300, fontScale = 2f)
         // The title and the field fill the screen, so the number of verbs is still below it.
         compose.waitUntil(TIMEOUT) { runCatching { scrollTo(hasText("6 haseł")) }.isSuccess }
-        scrollTo(hasContentDescription(MENU))
+        scrollTo(hasContentDescription(IMPORT))
         type("zurc")
         waitFor("1 hasło")
         waitFor("zurcir")
@@ -546,9 +538,8 @@ class LibraryFlowTest {
         runBlocking { db.loadStarterDeck() }
         open(width = 320, fontScale = 2f, darkTheme = darkTheme)
         waitFor("12 haseł")
-        compose.onNodeWithContentDescription(MENU).assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
-        for (item in MENU_ITEMS) compose.onNodeWithText(item).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
-        compose.onNodeWithText(MENU_ITEMS.last()).performClick()
+        compose.onNodeWithContentDescription(IMPORT).assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals(1, imports)
         compose.onNodeWithText("Ulubione").performScrollTo().assertIsDisplayed()
         scrollTo(hasText("vivir"))
         compose.onNodeWithText("vivir").assertIsDisplayed()
@@ -563,8 +554,7 @@ class LibraryFlowTest {
 
     private companion object {
         const val TIMEOUT = 15_000L
-        const val MENU = "Przewodniki i import"
-        val MENU_ITEMS = listOf("Przewodnik po czasach", "Gramatyka", "Importuj paczkę")
+        const val IMPORT = "Importuj paczkę"
         const val NOT_SAVED = "Nie udało się zapisać. Spróbuj ponownie."
     }
 }

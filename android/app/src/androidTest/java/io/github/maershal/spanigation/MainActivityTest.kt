@@ -247,7 +247,8 @@ class MainActivityTest {
         back()
         waitFor("Wznów · karta 2/10")
         openSection("Biblioteka")
-        openFromLibraryMenu("Importuj paczkę")
+        waitForTitle("Biblioteka")
+        composeRule.onNodeWithContentDescription("Importuj paczkę").performClick()
         waitFor("Nowa paczka")
         composeRule.onNode(section("Dzisiaj")).assertDoesNotExist()
         back()
@@ -287,28 +288,54 @@ class MainActivityTest {
         assertEquals(before, storedAttempts())
     }
 
-    /** Library → guides → one tense → a verb of its table, and back the same way. */
+    /** Guides → the list of tenses → one tense → a verb of its table, and back the same way. */
     @Test
-    fun tenseGuidesBelongToTheLibrary() {
-        openSection("Biblioteka")
-        waitFor("430 haseł")
-        openFromLibraryMenu("Przewodnik po czasach")
-        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do biblioteki"), TIMEOUT)
+    fun tenseGuidesBelongToTheirSection() {
+        openSection("Poradnik")
+        waitForTitle("Poradnik")
+        composeRule.onNodeWithText("20 czasów").performScrollTo().performClick()
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do poradnika"), TIMEOUT)
         composeRule.onNode(hasText("Presente") and hasClickAction()).performScrollTo().performClick()
         waitFor("Otwórz odmianę: tener, tengo")
         composeRule.onNodeWithText("Otwórz odmianę: tener, tengo").performScrollTo().performClick()
         composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do przewodnika"), TIMEOUT)
         waitFor("tenemos")
+        composeRule.onNode(section("Poradnik")).assertIsSelected()
         back()
         composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do listy czasów"), TIMEOUT)
         openSection("Dzisiaj")
         waitFor("Zestaw")
-        openSection("Biblioteka")
+        openSection("Poradnik")
         composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do listy czasów"), TIMEOUT)
         back()
-        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do biblioteki"), TIMEOUT)
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do poradnika"), TIMEOUT)
         back()
+        waitForTitle("Poradnik")
+    }
+
+    /** The map and a single tense open straight from the section, and the query waits for the return. */
+    @Test
+    fun mapShortcutsAndSearchOpenFromTheGuides() {
+        openSection("Poradnik")
+        waitForTitle("Poradnik")
+        composeRule.onNodeWithText("Mapa czasów").performScrollTo().performClick()
+        waitForTitle("Mapa czasów")
+        back()
+        waitForTitle("Poradnik")
+        composeRule.onNodeWithText("Otwórz przewodnik po czasie: Pretérito imperfecto").performScrollTo().performClick()
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Wróć do poradnika"), TIMEOUT)
+        waitForTitle("Indicativo · Pretérito imperfecto")
+        back()
+        waitForTitle("Poradnik")
+        composeRule.onNode(hasSetTextAction()).performTextInput("przeszly")
+        waitFor("Znaleziono: 8 czasów i 1 przewodnik")
+        composeRule.onNodeWithText("Szukaj czasownika w Bibliotece").performScrollTo().performClick()
         waitFor("430 haseł")
+        composeRule.onNode(section("Biblioteka")).assertIsSelected()
+        openSection("Poradnik")
+        waitFor("Znaleziono: 8 czasów i 1 przewodnik")
+        composeRule.activityRule.scenario.recreate()
+        waitFor("Znaleziono: 8 czasów i 1 przewodnik")
     }
 
     /** Whether there are answers yet depends on the tests run before, so only the way there and back is checked. */
@@ -494,12 +521,6 @@ class MainActivityTest {
         waitForTitle("Dzisiaj")
         openSettings()
         choose("Jak w systemie")
-    }
-
-    private fun openFromLibraryMenu(item: String) {
-        waitForTitle("Biblioteka")
-        composeRule.onNodeWithContentDescription("Przewodniki i import").performClick()
-        composeRule.onNodeWithText(item).performClick()
     }
 
     private fun turn(request: Int, expected: Int) {

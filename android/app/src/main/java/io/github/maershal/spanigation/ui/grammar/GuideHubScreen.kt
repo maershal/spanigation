@@ -1,0 +1,606 @@
+package io.github.maershal.spanigation.ui.grammar
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.domain.content.Level
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.grammar.GrammarBlock
+import io.github.maershal.spanigation.domain.grammar.GrammarGuide
+import io.github.maershal.spanigation.domain.grammar.GrammarSection
+import io.github.maershal.spanigation.domain.grammar.GuideCatalog
+import io.github.maershal.spanigation.domain.grammar.GuideGrouping
+import io.github.maershal.spanigation.domain.grammar.GuideLevelBand
+import io.github.maershal.spanigation.domain.grammar.GuideSearch
+import io.github.maershal.spanigation.domain.grammar.GuideSnippet
+import io.github.maershal.spanigation.domain.grammar.TextSpan
+import io.github.maershal.spanigation.domain.library.ContentTrust
+import io.github.maershal.spanigation.ui.InfoCard
+import io.github.maershal.spanigation.ui.ScreenColumn
+import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.SpanishLocale
+import io.github.maershal.spanigation.ui.TenseTile
+import io.github.maershal.spanigation.ui.fitInOneRow
+import io.github.maershal.spanigation.ui.polishPlural
+import io.github.maershal.spanigation.ui.practice.Choices
+import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
+import io.github.maershal.spanigation.ui.practice.spanishInPolish
+import io.github.maershal.spanigation.ui.spanish
+import io.github.maershal.spanigation.ui.tenses.TenseRow
+import io.github.maershal.spanigation.ui.textWidth
+import io.github.maershal.spanigation.ui.theme.LocalPalette
+import io.github.maershal.spanigation.ui.theme.SpanigationTheme
+
+private const val MAX_QUERY_LENGTH = 120
+private val TILE_GAP = 12.dp
+private val SHORTCUT_GAP = 6.dp
+private val SHORTCUT_PADDING = 2.dp
+private val HERO_BUTTON_GAP = 8.dp
+private val HERO_BUTTON_PADDING = 10.dp
+private val HERO_ICON = 20.dp
+private val HERO_ICON_GAP = 6.dp
+
+/** The sign, the paddings and the check mark, all that stands next to "Przeczytane" at the top of a tile. */
+private val AROUND_READ_MARK = 92.dp
+
+/** A match further than this from the start of its text would be cut off at the end of a narrow line. */
+private const val LETTERS_BEFORE_MATCH = 10
+private const val LETTERS_BEFORE_MATCH_IN_SECTION = 3
+
+/** Where "Poradnik" leads. */
+class GuideHubNavigation(
+    val onOpenGuide: (guideId: String) -> Unit = {},
+    val onOpenMap: () -> Unit = {},
+    val onOpenTenses: () -> Unit = {},
+    val onOpenTense: (VerbCategory) -> Unit = {},
+    val onOpenLibrary: () -> Unit = {},
+)
+
+/**
+ * "Poradnik": all guides to grammar and to the tenses, with one search for both. [guides] are null while they are being
+ * read, and [failed] says they cannot be. The tenses need neither.
+ */
+@Composable
+fun GuideHubScreen(
+    state: GuideHubState,
+    actions: GuideHubActions,
+    guides: List<GrammarGuide>?,
+    failed: Boolean,
+    navigation: GuideHubNavigation,
+) {
+    val field = rememberTextFieldState(state.query)
+    LaunchedEffect(field, actions) { snapshotFlow { field.text.toString() }.collect(actions::search) }
+    ScreenColumn {
+        Text(
+            text = stringResource(R.string.guide_title),
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.ExtraBold,
+            modifier = Modifier.semantics { heading() },
+        )
+        SearchField(field)
+        if (failed) Text(stringResource(R.string.grammar_failed), color = MaterialTheme.colorScheme.error)
+        if (state.query.isBlank()) {
+            TensesCard(navigation)
+            if (!guides.isNullOrEmpty()) Shelf(guides, state, actions, navigation.onOpenGuide)
+        } else {
+            Results(guides.orEmpty(), state, field, navigation)
+        }
+    }
+}
+
+@Composable
+private fun SearchField(field: TextFieldState) {
+    val keyboard = LocalSoftwareKeyboardController.current
+    OutlinedTextField(
+        state = field,
+        modifier = Modifier.fillMaxWidth(),
+        label = { Text(stringResource(R.string.guide_hub_search)) },
+        leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null) },
+        trailingIcon = if (field.text.isEmpty()) {
+            null
+        } else {
+            {
+                IconButton(onClick = { field.clearText() }, modifier = Modifier.size(48.dp)) {
+                    Icon(painterResource(R.drawable.ic_clear), stringResource(R.string.verbs_clear))
+                }
+            }
+        },
+        inputTransformation = InputTransformation.maxLength(MAX_QUERY_LENGTH),
+        keyboardOptions = KeyboardOptions(
+            capitalization = KeyboardCapitalization.None,
+            autoCorrectEnabled = false,
+            imeAction = ImeAction.Search,
+        ),
+        onKeyboardAction = { keyboard?.hide() },
+        lineLimits = TextFieldLineLimits.SingleLine,
+        shape = MaterialTheme.shapes.small,
+    )
+}
+
+/** The short names of the tenses that are looked up most often. */
+private val SHORTCUTS = listOf(
+    VerbCategory.PRESENT to R.string.guide_hub_present,
+    VerbCategory.PRETERITE to R.string.guide_hub_preterite,
+    VerbCategory.IMPERFECT to R.string.guide_hub_imperfect,
+    VerbCategory.SUBJUNCTIVE_PRESENT to R.string.guide_hub_subjunctive,
+)
+
+@Composable
+private fun countOfTenses(count: Int): String = stringResource(
+    polishPlural(count, R.string.guide_hub_tenses_one, R.string.guide_hub_tenses_few, R.string.guide_hub_tenses_many), count,
+)
+
+/** The way to all tenses. It works without any guide. */
+@Composable
+private fun TensesCard(navigation: GuideHubNavigation) {
+    val palette = LocalPalette.current
+    val count = countOfTenses(VerbCategory.entries.size)
+    Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, palette.hero, palette.onHero) {
+        BoxWithConstraints(Modifier.padding(16.dp)) {
+            val width = maxWidth
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column {
+                    Text(
+                        text = stringResource(R.string.guide_hub_tenses_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    Text(stringResource(R.string.guide_hub_tenses_summary, count), style = MaterialTheme.typography.bodyMedium)
+                }
+                Shortcuts(width, navigation.onOpenTense)
+                HeroButtons(width, count, navigation)
+            }
+        }
+    }
+}
+
+/** Four in a row, or as many as fit without breaking a name inside a word. */
+@Composable
+private fun Shortcuts(width: Dp, onOpen: (VerbCategory) -> Unit) {
+    val style = MaterialTheme.typography.labelMedium
+    val names = SHORTCUTS.map { (_, name) -> stringResource(name) }
+    val columns = listOf(4, 2).firstOrNull { fitInOneRow(names, style, width, SHORTCUT_GAP, SHORTCUT_PADDING, it) } ?: 1
+    Column(verticalArrangement = Arrangement.spacedBy(SHORTCUT_GAP)) {
+        for (row in SHORTCUTS.chunked(columns)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(SHORTCUT_GAP)) {
+                for ((tense, name) in row) {
+                    Shortcut(tense, stringResource(name), Modifier.weight(1f)) { onOpen(tense) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Shortcut(tense: VerbCategory, name: String, modifier: Modifier, onOpen: () -> Unit) {
+    val palette = LocalPalette.current
+    val spoken = spanishInPolish(R.string.grammar_open_tense, tense.nameEs)
+    Surface(
+        onClick = onOpen,
+        modifier = modifier.heightIn(min = 48.dp).semantics { role = Role.Button },
+        shape = MaterialTheme.shapes.small,
+        color = palette.heroDeep,
+        contentColor = palette.onHero,
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = SHORTCUT_PADDING, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            TenseTile(tense, 32.dp, palette.hero)
+            Text(spanish(name), Modifier.clearAndSetSemantics { text = spoken }, style = MaterialTheme.typography.labelMedium)
+        }
+    }
+}
+
+/** Next to each other only when both texts, with their signs, take one line. */
+@Composable
+private fun HeroButtons(width: Dp, countOfTenses: String, navigation: GuideHubNavigation) {
+    val palette = LocalPalette.current
+    val map = stringResource(R.string.map_title)
+    val padding = PaddingValues(horizontal = HERO_BUTTON_PADDING, vertical = 8.dp)
+    val buttons = @Composable { modifier: Modifier ->
+        Button(
+            onClick = navigation.onOpenMap,
+            modifier = modifier.heightIn(min = 56.dp),
+            shape = MaterialTheme.shapes.small,
+            colors = ButtonDefaults.buttonColors(palette.accent, palette.onAccent),
+            contentPadding = padding,
+        ) { HeroLabel(R.drawable.ic_grid, map) }
+        OutlinedButton(
+            onClick = navigation.onOpenTenses,
+            modifier = modifier.heightIn(min = 56.dp),
+            shape = MaterialTheme.shapes.small,
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.onHero),
+            border = BorderStroke(1.dp, palette.heroLine),
+            contentPadding = padding,
+        ) { HeroLabel(R.drawable.ic_list, countOfTenses) }
+    }
+    val besideText = HERO_BUTTON_PADDING + (HERO_ICON + HERO_ICON_GAP) / 2
+    if (fitInOneRow(listOf(map, countOfTenses), MaterialTheme.typography.labelLarge, width, HERO_BUTTON_GAP, besideText)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(HERO_BUTTON_GAP)) { buttons(Modifier.weight(1f)) }
+    } else {
+        Column(verticalArrangement = Arrangement.spacedBy(HERO_BUTTON_GAP)) { buttons(Modifier.fillMaxWidth()) }
+    }
+}
+
+@Composable
+private fun RowScope.HeroLabel(@DrawableRes icon: Int, text: String) {
+    Icon(painterResource(icon), contentDescription = null, Modifier.padding(end = HERO_ICON_GAP).size(HERO_ICON))
+    Text(text, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+}
+
+/** All guides in groups. The filter works only while it can be seen. */
+@Composable
+private fun Shelf(guides: List<GrammarGuide>, state: GuideHubState, actions: GuideHubActions, onOpen: (guideId: String) -> Unit) {
+    val bands = GuideCatalog.availableBands(guides)
+    val isByTopic = state.grouping == GuideGrouping.BY_TOPIC
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Choices(GuideGrouping.entries, state.grouping, actions::chooseGrouping) {
+            stringResource(if (it == GuideGrouping.BY_TOPIC) R.string.guide_hub_by_topic else R.string.guide_hub_by_level)
+        }
+        // With a single band next to "all" there would be nothing to choose.
+        if (isByTopic && bands.size > 2) {
+            Choices(bands, state.levelBand.takeIf { it in bands } ?: GuideLevelBand.ALL, actions::chooseLevel) { stringResource(it.label) }
+        }
+    }
+    if (isByTopic) {
+        val band = state.levelBand.takeIf { it in bands && bands.size > 2 } ?: GuideLevelBand.ALL
+        for ((topic, group) in GuideCatalog.groupByTopic(guides.filter { band.matches(it.level) })) {
+            Group(stringResource(topic.label), group, state.readIds, onOpen)
+        }
+    } else {
+        for ((level, group) in GuideCatalog.groupByLevel(guides)) {
+            Group(stringResource(R.string.grammar_level, level.name), group, state.readIds, onOpen)
+        }
+    }
+}
+
+@get:StringRes
+private val GuideLevelBand.label: Int
+    get() = when (this) {
+        GuideLevelBand.ALL -> R.string.quiz_any
+        GuideLevelBand.A1_A2 -> R.string.guide_hub_band_a
+        GuideLevelBand.B1 -> R.string.guide_hub_band_b1
+        GuideLevelBand.B2 -> R.string.guide_hub_band_b2
+    }
+
+@Composable
+private fun Group(title: String, guides: List<GrammarGuide>, readIds: Set<String>, onOpen: (guideId: String) -> Unit) {
+    val read = guides.count { it.id in readIds }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        GroupTitle(
+            title, stringResource(R.string.guide_hub_count, read, guides.size),
+            spoken = stringResource(R.string.guide_hub_count_spoken, read, guides.size),
+        )
+        Tiles(guides, readIds, query = "", onOpen)
+    }
+}
+
+/** A screen reader hears [spoken] instead of [count]. */
+@Composable
+private fun GroupTitle(title: String, count: String, spoken: String = count) {
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+        Text(
+            text = count,
+            style = MaterialTheme.typography.bodyMedium,
+            color = LocalPalette.current.secondaryText,
+            modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(spoken) },
+        )
+    }
+}
+
+/** Two columns, or one when the screen is narrow or the text enlarged. With a [query] every tile shows where it was found. */
+@Composable
+private fun Tiles(guides: List<GrammarGuide>, readIds: Set<String>, query: String, onOpen: (guideId: String) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val isEnlarged = LocalDensity.current.fontScale > STACKING_SCALE
+        val columns = if (maxWidth >= 320.dp && !isEnlarged) 2 else 1
+        val tileWidth = (maxWidth - TILE_GAP * (columns - 1)) / columns
+        val readMark = textWidth(stringResource(R.string.guide_hub_read), MaterialTheme.typography.labelMedium)
+        val hasMarkAtTop = !isEnlarged && readMark + AROUND_READ_MARK <= tileWidth
+        Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+            for (row in guides.chunked(columns)) {
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(TILE_GAP)) {
+                    for (guide in row) {
+                        GuideTile(guide, guide.id in readIds, hasMarkAtTop, query, Modifier.weight(1f).fillMaxHeight()) { onOpen(guide.id) }
+                    }
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GuideTile(
+    guide: GrammarGuide,
+    isRead: Boolean,
+    hasMarkAtTop: Boolean,
+    query: String,
+    modifier: Modifier,
+    onOpen: () -> Unit,
+) {
+    val palette = LocalPalette.current
+    val meta = GuideCatalog.metaOf(guide)
+    val (field, sign) = topicColors(meta.topic, palette)
+    Surface(
+        onClick = onOpen,
+        modifier = modifier.heightIn(min = 48.dp).semantics(mergeDescendants = true) { role = Role.Button },
+        shape = MaterialTheme.shapes.medium,
+        color = palette.card,
+    ) {
+        Column {
+            Row(
+                modifier = Modifier.fillMaxWidth().height(60.dp).background(field).padding(start = 16.dp, end = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(painterResource(meta.icon.drawable), contentDescription = null, Modifier.size(24.dp), tint = sign)
+                if (isRead && hasMarkAtTop) {
+                    ReadMark(Modifier.background(palette.card, CircleShape).padding(horizontal = 8.dp, vertical = 4.dp))
+                }
+            }
+            // Only for the eye: the mark says the same.
+            Box(Modifier.fillMaxWidth().height(4.dp).background(if (isRead) palette.success else palette.selection))
+            Column(Modifier.padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 16.dp), Arrangement.spacedBy(4.dp)) {
+                Text(guide.titlePl, style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading))
+                if (isRead && !hasMarkAtTop) ReadMark()
+                Text(summaryOf(guide), style = MaterialTheme.typography.bodyMedium, color = palette.secondaryText)
+                if (query.isNotBlank()) Snippet(guide, query)
+                if (guide.trust != ContentTrust.APPROVED) DraftLabel()
+            }
+        }
+    }
+}
+
+/** E.g. *A2 · 5 sekcji · quiz*. */
+@Composable
+private fun summaryOf(guide: GrammarGuide): String {
+    val count = GuideCatalog.sectionCount(guide)
+    val sections = polishPlural(
+        count, R.string.guide_hub_sections_one, R.string.guide_hub_sections_few, R.string.guide_hub_sections_many,
+    )
+    return listOfNotNull(
+        guide.level.name, stringResource(sections, count), stringResource(R.string.guide_hub_quiz).takeIf { guide.quiz != null },
+    ).joinToString(" · ")
+}
+
+@Composable
+private fun ReadMark(modifier: Modifier = Modifier) {
+    val color = LocalPalette.current.success
+    Row(modifier, Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
+        Icon(painterResource(R.drawable.ic_check), contentDescription = null, Modifier.size(14.dp), tint = color)
+        Text(stringResource(R.string.guide_hub_read), style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1)
+    }
+}
+
+/** One line with the words that were found, unless the title has them. */
+@Composable
+private fun Snippet(guide: GrammarGuide, query: String) {
+    val found = remember(guide, query) { GuideSearch.snippet(guide, query) } ?: return
+    val isSection = found.source == GuideSnippet.Source.SECTION
+    val start = startBefore(found, if (isSection) LETTERS_BEFORE_MATCH_IN_SECTION else LETTERS_BEFORE_MATCH)
+    val mark = SpanStyle(color = LocalPalette.current.vowel, fontWeight = FontWeight.Bold)
+    val inSection = stringResource(R.string.guide_hub_in_section)
+    val line = buildAnnotatedString {
+        if (isSection) append("$inSection ")
+        if (start > 0) append("…")
+        val language = SpanStyle(localeList = SpanishLocale.takeIf { found.source == GuideSnippet.Source.VERB })
+        withStyle(language) {
+            append(found.text.substring(start, found.start))
+            withStyle(mark) { append(found.text.substring(found.start, found.end)) }
+            append(found.text.substring(found.end))
+        }
+    }
+    Text(
+        text = line,
+        style = MaterialTheme.typography.bodyMedium,
+        color = LocalPalette.current.secondaryText,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+/** The start of a whole word at most [letters] before the match, or of the word with the match. */
+private fun startBefore(found: GuideSnippet, letters: Int): Int {
+    if (found.start <= letters) return 0
+    val starts = (1..found.start).filter { found.text[it - 1] == ' ' }
+    return starts.firstOrNull { it >= found.start - letters } ?: starts.lastOrNull() ?: 0
+}
+
+/** Often looked for. Only those that find something now are shown. */
+private val HINTS = listOf(
+    Hint(R.string.guide_hub_hint_por_para, isSpanish = true),
+    Hint(R.string.guide_hub_hint_subjunctive, isSpanish = true),
+    Hint(R.string.guide_hub_hint_ser_estar, isSpanish = true),
+    Hint(R.string.guide_hub_hint_commands),
+    Hint(R.string.guide_hub_hint_articles),
+    Hint(R.string.guide_hub_hint_accent),
+)
+
+private class Hint(@param:StringRes val text: Int, val isSpanish: Boolean = false)
+
+/** Tenses and guides of every level. */
+@Composable
+private fun Results(guides: List<GrammarGuide>, state: GuideHubState, field: TextFieldState, navigation: GuideHubNavigation) {
+    val found = remember(guides, state.query) { GuideSearch.find(guides, state.query) }
+    val tenses = countOfTenses(found.tenses.size)
+    val topics = stringResource(
+        polishPlural(
+            found.guides.size, R.string.guide_hub_guides_one, R.string.guide_hub_guides_few, R.string.guide_hub_guides_many,
+        ),
+        found.guides.size,
+    )
+    Text(
+        text = when {
+            found.isEmpty -> stringResource(R.string.guide_hub_none_found, state.query.trim())
+            found.guides.isEmpty() -> stringResource(R.string.guide_hub_found, tenses)
+            found.tenses.isEmpty() -> stringResource(R.string.guide_hub_found, topics)
+            else -> stringResource(R.string.guide_hub_found_both, tenses, topics)
+        },
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+    )
+    if (found.isEmpty) SideButton(stringResource(R.string.verbs_clear), { field.clearText() })
+    if (found.tenses.isNotEmpty()) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            GroupTitle(stringResource(R.string.guide_hub_found_tenses), found.tenses.size.toString())
+            InfoCard {
+                Column {
+                    found.tenses.forEachIndexed { index, tense ->
+                        if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                        TenseRow(tense) { navigation.onOpenTense(tense) }
+                    }
+                }
+            }
+        }
+    }
+    if (found.guides.isNotEmpty()) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            GroupTitle(stringResource(R.string.guide_hub_found_guides), found.guides.size.toString())
+            Tiles(found.guides, state.readIds, state.query, navigation.onOpenGuide)
+        }
+    }
+    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+    Hints(guides, state.query) { field.setTextAndPlaceCursorAtEnd(it) }
+    TextButton(navigation.onOpenLibrary, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        Text(stringResource(R.string.guide_hub_to_library), Modifier.weight(1f, fill = false), textAlign = TextAlign.Center)
+        Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null, Modifier.padding(start = 4.dp))
+    }
+}
+
+@Composable
+private fun Hints(guides: List<GrammarGuide>, query: String, onChoose: (String) -> Unit) {
+    val all = HINTS.map { stringResource(it.text) to it.isSpanish }
+    val useful = remember(guides, all) { all.filter { (text, _) -> !GuideSearch.find(guides, text).isEmpty } }
+    val others = useful.filter { (text, _) -> !text.equals(query.trim(), ignoreCase = true) }
+    if (others.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            text = stringResource(R.string.guide_hub_hints),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading() },
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            for ((text, isSpanish) in others) {
+                OutlinedButton(
+                    onClick = { onChoose(text) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    shape = MaterialTheme.shapes.small,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                ) { Text(if (isSpanish) spanish(text) else AnnotatedString(text)) }
+            }
+        }
+    }
+}
+
+private object NoHubActions : GuideHubActions {
+    override fun search(query: String) = Unit
+    override fun chooseGrouping(grouping: GuideGrouping) = Unit
+    override fun chooseLevel(band: GuideLevelBand) = Unit
+}
+
+private val PreviewGuides = listOf(
+    Triple("ser-vs-estar", "Ser vs estar", Level.A2),
+    Triple("indefinido-vs-imperfecto", "Indefinido vs imperfecto", Level.A2),
+    Triple("subjuntivo", "Subjuntivo vs indicativo", Level.B1),
+    Triple("por-vs-para", "Por vs para", Level.B1),
+).map { (id, title, level) ->
+    GrammarGuide(
+        id = id, titlePl = title, summaryPl = "Dwa czasy przeszłe i ich użycie.", level = level,
+        relatedVerbs = emptyList(), relatedCategories = emptyList(), trust = ContentTrust.APPROVED,
+        sections = listOf(GrammarSection("wybor", "Od czego zależy wybór", listOf(GrammarBlock.Prose(listOf(TextSpan("Tekst.")))))),
+    )
+}
+
+@Preview(locale = "pl", widthDp = 411, heightDp = 1400)
+@Composable
+private fun GuideHubPreview() {
+    val state = GuideHubState(readIds = setOf("ser-vs-estar"))
+    SpanigationTheme(darkTheme = false) { GuideHubScreen(state, NoHubActions, PreviewGuides, failed = false, GuideHubNavigation()) }
+}
+
+@Preview(locale = "pl", widthDp = 411, heightDp = 1400)
+@Composable
+private fun GuideHubSearchPreview() {
+    val state = GuideHubState(query = "przesz", readIds = setOf("ser-vs-estar"))
+    SpanigationTheme(darkTheme = true) { GuideHubScreen(state, NoHubActions, PreviewGuides, failed = false, GuideHubNavigation()) }
+}
+
+@Preview(locale = "pl", widthDp = 320, heightDp = 3000, fontScale = 2f)
+@Composable
+private fun GuideHubLargeTextPreview() {
+    val state = GuideHubState(readIds = setOf("ser-vs-estar"))
+    SpanigationTheme(darkTheme = true) { GuideHubScreen(state, NoHubActions, PreviewGuides, failed = false, GuideHubNavigation()) }
+}
