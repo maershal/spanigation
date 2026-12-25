@@ -234,6 +234,8 @@ Wykonane w chmurze:
 
 Emulator na `9fac0c5`: `DominoFlowTest`, `DominoNavigationTest`, `AllyNavigationTest`, `PracticeFlowTest` i `QuizFlowTest`, 145 ze 146 testów. `DominoFlowTest.formCanBeTypedAndItsAccentPutWithTheBar` raz nie przeszedł, a w dwóch powtórkach przeszedł. Prawdopodobna przyczyna to stuknięcie w kafelek, zanim klawiatura przestała przesuwać ekran. Od tego czasu „Wstaw” zamyka klawiaturę, „Wpisuję” od razu ją otwiera, a test czeka, aż ekran się zatrzyma.
 
+Powtórka na `4558e8a`, po tej poprawce: `DominoFlowTest` i `DominoNavigationTest`, 14 z 14 testów, a wcześniej zawodny test przeszedł 3 na 3. Klawiatura sprawdzona ręcznie w jasnym motywie, także przy 320 dp z tekstem 200%. Samego połączenia z Suwakiem czasu nie uruchamiano na emulatorze; testy lokalne (416), lint i kompilacja przeszły.
+
 Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
 
 ## Odpowiadanie głosem
