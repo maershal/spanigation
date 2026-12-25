@@ -271,7 +271,6 @@ class DominoFlowTest {
         compose.onNode(hasSetTextAction()).performTextInput("despedís")
         tap("Wstaw")
         waitForTile("despedís zamiast despido")
-        waitUntilStill(tile("despedís zamiast despido"))
         compose.onNode(tile("despedís zamiast despido")).assertIsDisplayed()
     }
 

@@ -439,7 +439,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: przycisk przewodnika pod oceną karty i powrót z ćwiczenia do przewodnika.
 
 ## Po szlifach UX i mapie aktywności
-- [ ] Testy na emulatorze: `SectionBarTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `DominoFlowTest`, `PracticeFlowTest`, `QuizFlowTest`, `ProgressFlowTest`, `HardestFormTest`, `MainActivityTest`.
+- [x] Testy na emulatorze: `SectionBarTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `DominoFlowTest`, `PracticeFlowTest`, `QuizFlowTest`, `ProgressFlowTest`, `HardestFormTest`, `MainActivityTest`.
 - [ ] Na telefonie właściciela (Pixel 8 Pro): 320 dp z tekstem 200% w obu motywach, czyli tabela końcówek, dolny pasek i Suwak czasu.
 - [ ] Na telefonie z TalkBackiem: „Sprawdź dzień”, „Poprzedni dzień” i „Następny dzień” pod mapą aktywności.
 - [ ] Na telefonie z otwartym Gboardem: nazwa czasu nad polem w „Wpisuję” i w quizie.
