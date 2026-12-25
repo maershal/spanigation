@@ -1,0 +1,1485 @@
+{
+ "schemaVersion": 1,
+ "packId": "w-zdaniu-01",
+ "titlePl": "W zdaniu: jaki to czas?",
+ "locale": "es-ES",
+ "source": "Zdania z paczek „Przykłady zdań”, objaśnienia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-25.",
+ "verbs": [],
+ "forms": [],
+ "exercises": [
+  {
+   "id": "w-zdaniu-01.001",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "comenzar.impf.1pl"
+   ],
+   "es": "Todos los días ___ la clase con una canción.",
+   "pl": "Codziennie zaczynaliśmy lekcję od piosenki.",
+   "whyPl": "„Zaczynaliśmy” mówi o przeszłości, a todos los días o powtarzaniu, więc imperfecto: comenzábamos."
+  },
+  {
+   "id": "w-zdaniu-01.002",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "comprar.impf.1pl"
+   ],
+   "es": "Antes ___ el pescado en el puerto.",
+   "pl": "Kiedyś kupowaliśmy ryby w porcie.",
+   "whyPl": "Antes znaczy tu „kiedyś, dawniej”. To dawny zwyczaj, więc imperfecto: comprábamos."
+  },
+  {
+   "id": "w-zdaniu-01.003",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "conocer.impf.1pl"
+   ],
+   "es": "En el pueblo ___ a todos los vecinos.",
+   "pl": "Na wsi znaliśmy wszystkich sąsiadów.",
+   "whyPl": "Znajomość trwała i nie wskazujesz jej początku, więc imperfecto: conocíamos. Conocimos znaczyłoby „poznaliśmy”."
+  },
+  {
+   "id": "w-zdaniu-01.004",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "decir.impf.2sg"
+   ],
+   "es": "De pequeño ___ que querías ser bombero.",
+   "pl": "Kiedy byłeś mały, mówiłeś, że chcesz być strażakiem.",
+   "whyPl": "De pequeño przenosi do dzieciństwa, a „mówiłeś” to coś, co się wtedy powtarzało, więc imperfecto: decías."
+  },
+  {
+   "id": "w-zdaniu-01.005",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "echar.impf.1sg"
+   ],
+   "es": "Antes yo siempre ___ limón al té.",
+   "pl": "Kiedyś zawsze dodawałem do herbaty cytrynę.",
+   "whyPl": "Antes i siempre pokazują dawny zwyczaj, więc imperfecto: echaba."
+  },
+  {
+   "id": "w-zdaniu-01.006",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "existir.impf.3sg"
+   ],
+   "es": "Hace cien años este barrio no ___.",
+   "pl": "Sto lat temu ta dzielnica nie istniała.",
+   "whyPl": "Hace cien años pokazuje tu, jak było w tamtym czasie. Stan w przeszłości opisuje imperfecto: existía."
+  },
+  {
+   "id": "w-zdaniu-01.007",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ganar.impf.3pl"
+   ],
+   "es": "En aquella época los profesores ___ muy poco.",
+   "pl": "W tamtych czasach nauczyciele zarabiali bardzo mało.",
+   "whyPl": "En aquella época opisuje, jak wtedy było, bez początku i końca, więc imperfecto: ganaban."
+  },
+  {
+   "id": "w-zdaniu-01.008",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "hablar.impf.1pl"
+   ],
+   "es": "Antes ___ por teléfono todas las noches.",
+   "pl": "Kiedyś rozmawialiśmy przez telefon co wieczór.",
+   "whyPl": "Antes i todas las noches pokazują dawny zwyczaj, więc imperfecto: hablábamos."
+  },
+  {
+   "id": "w-zdaniu-01.009",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ir.impf.3pl"
+   ],
+   "es": "Mis padres ___ al cine todos los viernes.",
+   "pl": "Moi rodzice chodzili do kina w każdy piątek.",
+   "whyPl": "„Chodzili” mówi o przeszłości, a todos los viernes o powtarzaniu, więc imperfecto: iban. Fueron pasowałoby do jednego wyjścia."
+  },
+  {
+   "id": "w-zdaniu-01.010",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "irse.impf.1pl"
+   ],
+   "es": "Ya ___ cuando empezó a llover.",
+   "pl": "Już wychodziliśmy, kiedy zaczęło padać.",
+   "whyPl": "Wychodzenie było w toku, gdy przerwał je deszcz. To, co trwało, podaje imperfecto: nos íbamos, a to, co przerwało, indefinido: empezó."
+  },
+  {
+   "id": "w-zdaniu-01.011",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "leer.impf.3sg"
+   ],
+   "es": "Mi padre nos ___ un cuento cada noche.",
+   "pl": "Tata co wieczór czytał nam bajkę.",
+   "whyPl": "„Czytał” mówi o przeszłości, a cada noche o powtarzaniu, więc imperfecto: leía."
+  },
+  {
+   "id": "w-zdaniu-01.012",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "llevar.impf.3pl"
+   ],
+   "es": "Los camareros ___ camisa blanca y corbata negra.",
+   "pl": "Kelnerzy nosili białą koszulę i czarny krawat.",
+   "whyPl": "Opisujesz wygląd kelnerów, a nie kolejne zdarzenie. Do opisu w przeszłości służy imperfecto: llevaban."
+  },
+  {
+   "id": "w-zdaniu-01.013",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "meter.impf.1sg"
+   ],
+   "es": "De niña ___ mis juguetes debajo de la cama.",
+   "pl": "Jako dziecko wkładałam zabawki pod łóżko.",
+   "whyPl": "De niña opisuje cały okres dzieciństwa. Powtarzaną wtedy czynność podaje imperfecto: metía."
+  },
+  {
+   "id": "w-zdaniu-01.014",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "parecer.impf.2pl"
+   ],
+   "es": "En aquella foto ___ muy felices.",
+   "pl": "Na tamtym zdjęciu wyglądaliście na bardzo szczęśliwych.",
+   "whyPl": "Opisujesz, jak ktoś wyglądał na zdjęciu. Do opisu w przeszłości służy imperfecto: parecíais."
+  },
+  {
+   "id": "w-zdaniu-01.015",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "parecerse.impf.3sg"
+   ],
+   "es": "Aquel actor ___ a mi tío Manuel.",
+   "pl": "Tamten aktor był podobny do mojego wujka Manuela.",
+   "whyPl": "Podobieństwo to cecha, a nie zdarzenie. Cechy w przeszłości opisuje imperfecto: se parecía."
+  },
+  {
+   "id": "w-zdaniu-01.016",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "pasar.impf.1sg"
+   ],
+   "es": "De joven ___ los veranos en casa de mis tíos.",
+   "pl": "W młodości spędzałem każde lato u wujostwa.",
+   "whyPl": "De joven i los veranos mówią o czymś, co powtarzało się w młodości, więc imperfecto: pasaba."
+  },
+  {
+   "id": "w-zdaniu-01.017",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "pedir.impf.1sg"
+   ],
+   "es": "De niño yo siempre ___ helado de chocolate.",
+   "pl": "Jako dziecko zawsze prosiłem o lody czekoladowe.",
+   "whyPl": "De niño i siempre pokazują zwyczaj z dzieciństwa, więc imperfecto: pedía."
+  },
+  {
+   "id": "w-zdaniu-01.018",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "perder.impf.2sg"
+   ],
+   "es": "De pequeño ___ un paraguas cada mes.",
+   "pl": "W dzieciństwie co miesiąc gubiłeś parasolkę.",
+   "whyPl": "De pequeño i cada mes pokazują, że to się powtarzało, więc imperfecto: perdías."
+  },
+  {
+   "id": "w-zdaniu-01.019",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ponerse.impf.2pl"
+   ],
+   "es": "De niños ___ nerviosos antes de cada viaje.",
+   "pl": "Jako dzieci denerwowaliście się przed każdą podróżą.",
+   "whyPl": "De niños i cada viaje pokazują, że to się powtarzało, więc imperfecto: os poníais."
+  },
+  {
+   "id": "w-zdaniu-01.020",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "preguntar.impf.2pl"
+   ],
+   "es": "De niños ___ siempre el porqué de todo.",
+   "pl": "Jako dzieci zawsze pytaliście, dlaczego wszystko jest takie, jakie jest.",
+   "whyPl": "De niños i siempre pokazują zwyczaj z dzieciństwa, więc imperfecto: preguntabais."
+  },
+  {
+   "id": "w-zdaniu-01.021",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "presentar.impf.1sg"
+   ],
+   "es": "En aquella época yo ___ un programa de radio.",
+   "pl": "W tamtym czasie prowadziłam program radiowy.",
+   "whyPl": "En aquella época opisuje, czym się wtedy zajmowałaś, bez początku i końca, więc imperfecto: presentaba."
+  },
+  {
+   "id": "w-zdaniu-01.022",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "quedarse.impf.3pl"
+   ],
+   "es": "Mis primas ___ en nuestra casa cada verano.",
+   "pl": "Moje kuzynki zatrzymywały się u nas każdego lata.",
+   "whyPl": "„Zatrzymywały się” mówi o przeszłości, a cada verano o powtarzaniu, więc imperfecto: se quedaban."
+  },
+  {
+   "id": "w-zdaniu-01.023",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "quitar.impf.2sg"
+   ],
+   "es": "De pequeña le ___ los juguetes a tu hermano.",
+   "pl": "W dzieciństwie zabierałaś bratu zabawki.",
+   "whyPl": "De pequeña opisuje cały okres dzieciństwa. Powtarzaną wtedy czynność podaje imperfecto: quitabas."
+  },
+  {
+   "id": "w-zdaniu-01.024",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "salir.impf.3pl"
+   ],
+   "es": "Los niños ___ del colegio a las dos.",
+   "pl": "Dzieci wychodziły ze szkoły o drugiej.",
+   "whyPl": "Podajesz stałą godzinę wyjścia, a nie jeden dzień, więc imperfecto: salían. Salieron znaczyłoby „wyszły”."
+  },
+  {
+   "id": "w-zdaniu-01.025",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ser.impf.2sg"
+   ],
+   "es": "Cuando ___ pequeña, siempre llevabas ese abrigo rojo.",
+   "pl": "Kiedy byłaś mała, zawsze nosiłaś ten czerwony płaszcz.",
+   "whyPl": "Cuando eras pequeña to tło dla reszty zdania. Wiek w przeszłości podaje imperfecto: eras."
+  },
+  {
+   "id": "w-zdaniu-01.026",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "subir.impf.1sg"
+   ],
+   "es": "Yo ___ las escaleras corriendo cuando era joven.",
+   "pl": "Kiedy byłem młody, wbiegałem po schodach.",
+   "whyPl": "Cuando era joven opisuje dawny okres, więc zwyczaj z tamtych lat też stoi w imperfecto: subía."
+  },
+  {
+   "id": "w-zdaniu-01.027",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "tocar.impf.1pl"
+   ],
+   "es": "Los viernes ___ en un bar del centro.",
+   "pl": "W piątki graliśmy w barze w centrum.",
+   "whyPl": "„Graliśmy” mówi o przeszłości, a los viernes („w piątki”) o powtarzaniu, więc imperfecto: tocábamos."
+  },
+  {
+   "id": "w-zdaniu-01.028",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "tomar.impf.3pl"
+   ],
+   "es": "Mis abuelos ___ chocolate caliente los domingos.",
+   "pl": "Moi dziadkowie w niedziele pili gorącą czekoladę.",
+   "whyPl": "„Pili” mówi o przeszłości, a los domingos („w niedziele”) o powtarzaniu, więc imperfecto: tomaban."
+  },
+  {
+   "id": "w-zdaniu-01.029",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "venir.impf.1sg"
+   ],
+   "es": "Antes yo ___ a este parque con mi perro.",
+   "pl": "Kiedyś przychodziłam do tego parku z psem.",
+   "whyPl": "Antes znaczy tu „kiedyś, dawniej”. To dawny zwyczaj, więc imperfecto: venía."
+  },
+  {
+   "id": "w-zdaniu-01.030",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ver.impf.2sg"
+   ],
+   "es": "¿Qué series ___ cuando eras adolescente?",
+   "pl": "Jakie seriale oglądałaś, kiedy byłaś nastolatką?",
+   "whyPl": "Cuando eras adolescente opisuje dawny okres, więc pytanie o zwyczaj też stoi w imperfecto: veías."
+  },
+  {
+   "id": "w-zdaniu-01.031",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "andar.pret.1pl"
+   ],
+   "es": "Ayer ___ diez kilómetros por la costa.",
+   "pl": "Wczoraj przeszliśmy dziesięć kilometrów wzdłuż wybrzeża.",
+   "whyPl": "Ayer wskazuje zamknięty dzień, a dziesięć kilometrów to cała trasa, więc indefinido: anduvimos."
+  },
+  {
+   "id": "w-zdaniu-01.032",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "cambiar.pret.1sg"
+   ],
+   "es": "El año pasado ___ de trabajo.",
+   "pl": "W zeszłym roku zmieniłem pracę.",
+   "whyPl": "El año pasado to okres, który już się skończył. Jednorazowa zmiana stoi w indefinido: cambié."
+  },
+  {
+   "id": "w-zdaniu-01.033",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "comer.pret.1pl"
+   ],
+   "es": "El domingo pasado ___ paella en la playa.",
+   "pl": "W zeszłą niedzielę jedliśmy paellę na plaży.",
+   "whyPl": "El domingo pasado wskazuje jeden, zakończony dzień, więc indefinido: comimos."
+  },
+  {
+   "id": "w-zdaniu-01.034",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "comprar.pret.2sg"
+   ],
+   "es": "¿___ ayer los billetes de tren?",
+   "pl": "Kupiłaś wczoraj bilety na pociąg?",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a zakup biletów to jedno zdarzenie, więc indefinido: compraste."
+  },
+  {
+   "id": "w-zdaniu-01.035",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "considerar.pret.1pl"
+   ],
+   "es": "Ayer ___ varias ofertas para el viaje.",
+   "pl": "Wczoraj rozważyliśmy kilka ofert na wyjazd.",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a „rozważyliśmy” mówi o czynności zakończonej, więc indefinido: consideramos."
+  },
+  {
+   "id": "w-zdaniu-01.036",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "dar.pret.1sg"
+   ],
+   "es": "Ayer le ___ las llaves al portero.",
+   "pl": "Wczoraj dałem klucze portierowi.",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a przekazanie kluczy to jedno zdarzenie, więc indefinido: di."
+  },
+  {
+   "id": "w-zdaniu-01.037",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "defender.pret.1pl"
+   ],
+   "es": "En la reunión de ayer ___ tu propuesta.",
+   "pl": "Na wczorajszym zebraniu broniliśmy twojej propozycji.",
+   "whyPl": "La reunión de ayer to jedno zakończone zebranie, więc indefinido: defendimos."
+  },
+  {
+   "id": "w-zdaniu-01.038",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "empezar.pret.1pl"
+   ],
+   "es": "El lunes pasado ___ las obras del baño.",
+   "pl": "W zeszły poniedziałek zaczęliśmy remont łazienki.",
+   "whyPl": "El lunes pasado wskazuje jeden dzień, w którym coś się zaczęło, więc indefinido: empezamos."
+  },
+  {
+   "id": "w-zdaniu-01.039",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "encontrar.pret.1sg"
+   ],
+   "es": "Ayer ___ un billete de diez euros en la calle.",
+   "pl": "Wczoraj znalazłem na ulicy banknot dziesięcioeurowy.",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a znalezienie to jedno zdarzenie, więc indefinido: encontré."
+  },
+  {
+   "id": "w-zdaniu-01.040",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "encontrarse.pret.1sg"
+   ],
+   "es": "El sábado ___ con mi antiguo jefe en el tren.",
+   "pl": "W sobotę spotkałam w pociągu swojego dawnego szefa.",
+   "whyPl": "El sábado oznacza tu jedną, minioną sobotę, więc indefinido: me encontré."
+  },
+  {
+   "id": "w-zdaniu-01.041",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "escuchar.pret.1pl"
+   ],
+   "es": "Anoche ___ un concierto de guitarra en la plaza.",
+   "pl": "Wczoraj wieczorem słuchaliśmy koncertu gitarowego na placu.",
+   "whyPl": "Anoche wskazuje wczorajszy wieczór, a koncert odbył się w całości, więc indefinido: escuchamos."
+  },
+  {
+   "id": "w-zdaniu-01.042",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "estar.pret.2sg"
+   ],
+   "es": "¿___ en casa toda la tarde de ayer?",
+   "pl": "Byłeś wczoraj w domu przez całe popołudnie?",
+   "whyPl": "Toda la tarde de ayer obejmuje cały okres od początku do końca, więc indefinido: estuviste."
+  },
+  {
+   "id": "w-zdaniu-01.043",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "fijarse.pret.2sg"
+   ],
+   "es": "¿___ ayer en el sombrero de Rosa?",
+   "pl": "Zwróciłeś wczoraj uwagę na kapelusz Rosy?",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a „zwróciłeś uwagę” to jedno zdarzenie, więc indefinido: te fijaste."
+  },
+  {
+   "id": "w-zdaniu-01.044",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ganar.pret.1pl"
+   ],
+   "es": "El año pasado ___ el concurso de baile.",
+   "pl": "W zeszłym roku wygraliśmy konkurs tańca.",
+   "whyPl": "El año pasado to okres, który już się skończył, a wygrana to jedno zdarzenie, więc indefinido: ganamos."
+  },
+  {
+   "id": "w-zdaniu-01.045",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "hablar.pret.2sg"
+   ],
+   "es": "¿___ con el casero la semana pasada?",
+   "pl": "Rozmawiałaś w zeszłym tygodniu z właścicielem mieszkania?",
+   "whyPl": "La semana pasada to okres, który już się skończył, a pytasz o jedną rozmowę, więc indefinido: hablaste."
+  },
+  {
+   "id": "w-zdaniu-01.046",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "intentar.pret.1sg"
+   ],
+   "es": "Ayer ___ llamarte, pero no contestaste.",
+   "pl": "Próbowałem wczoraj do ciebie zadzwonić, ale nie odebrałaś.",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a próba była zakończona, więc indefinido: intenté."
+  },
+  {
+   "id": "w-zdaniu-01.047",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ir.pret.1pl"
+   ],
+   "es": "El domingo ___ al mercado con mi suegra.",
+   "pl": "W niedzielę poszliśmy na targ z moją teściową.",
+   "whyPl": "El domingo oznacza tu jedną, minioną niedzielę, więc indefinido: fuimos. Los domingos znaczyłoby „w niedziele”, czyli zwyczaj."
+  },
+  {
+   "id": "w-zdaniu-01.048",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "llamar.pret.2sg"
+   ],
+   "es": "¿___ ayer al restaurante para reservar mesa?",
+   "pl": "Zadzwoniłeś wczoraj do restauracji, żeby zarezerwować stolik?",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a telefon do restauracji to jedno zdarzenie, więc indefinido: llamaste."
+  },
+  {
+   "id": "w-zdaniu-01.049",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "llegar.pret.3pl"
+   ],
+   "es": "Los paquetes ___ ayer por la tarde.",
+   "pl": "Paczki dotarły wczoraj po południu.",
+   "whyPl": "Ayer por la tarde wskazuje porę, która już minęła, a „dotarły” to jedno zdarzenie, więc indefinido: llegaron."
+  },
+  {
+   "id": "w-zdaniu-01.050",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "llevar.pret.1pl"
+   ],
+   "es": "Anoche ___ a los niños al circo.",
+   "pl": "Wczoraj wieczorem zabraliśmy dzieci do cyrku.",
+   "whyPl": "Anoche wskazuje wczorajszy wieczór, a wyjście było jedno, więc indefinido: llevamos."
+  },
+  {
+   "id": "w-zdaniu-01.051",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "pagar.pret.1pl"
+   ],
+   "es": "Anoche ___ la cena entre todos.",
+   "pl": "Wczoraj wieczorem złożyliśmy się na kolację.",
+   "whyPl": "Anoche wskazuje wczorajszy wieczór, a zapłacenie rachunku to jedno zdarzenie, więc indefinido: pagamos."
+  },
+  {
+   "id": "w-zdaniu-01.052",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "pasar.pret.2pl"
+   ],
+   "es": "¿Dónde ___ las Navidades el año pasado?",
+   "pl": "Gdzie spędziliście zeszłoroczne święta Bożego Narodzenia?",
+   "whyPl": "El año pasado to okres, który już się skończył, a pytasz o święta jako całość, więc indefinido: pasasteis."
+  },
+  {
+   "id": "w-zdaniu-01.053",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "pedir.pret.2pl"
+   ],
+   "es": "¿Qué ___ ayer de postre?",
+   "pl": "Co zamówiliście wczoraj na deser?",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a zamówienie deseru to jedno zdarzenie, więc indefinido: pedisteis."
+  },
+  {
+   "id": "w-zdaniu-01.054",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "perder.pret.3sg"
+   ],
+   "es": "Nuestro equipo ___ el partido del domingo.",
+   "pl": "Nasza drużyna przegrała niedzielny mecz.",
+   "whyPl": "El partido del domingo to jeden zakończony mecz, więc indefinido: perdió."
+  },
+  {
+   "id": "w-zdaniu-01.055",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "plantear.pret.1pl"
+   ],
+   "es": "En la reunión de ayer ___ dos soluciones.",
+   "pl": "Na wczorajszym zebraniu zaproponowaliśmy dwa rozwiązania.",
+   "whyPl": "La reunión de ayer to jedno zakończone zebranie, więc indefinido: planteamos."
+  },
+  {
+   "id": "w-zdaniu-01.056",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "poder.pret.2sg"
+   ],
+   "es": "¿___ hablar ayer con la profesora?",
+   "pl": "Udało ci się wczoraj porozmawiać z nauczycielką?",
+   "whyPl": "Pytasz, czy wczoraj się udało, czyli o wynik, więc indefinido: pudiste. Podías pytałoby o samą możliwość."
+  },
+  {
+   "id": "w-zdaniu-01.057",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "producir.pret.3pl"
+   ],
+   "es": "El año pasado estas fábricas ___ miles de coches.",
+   "pl": "W zeszłym roku te fabryki wyprodukowały tysiące samochodów.",
+   "whyPl": "El año pasado to okres, który już się skończył, a „wyprodukowały” podaje cały wynik, więc indefinido: produjeron."
+  },
+  {
+   "id": "w-zdaniu-01.058",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "quedar.pret.1sg"
+   ],
+   "es": "Ayer ___ con unos amigos en la Plaza Mayor.",
+   "pl": "Wczoraj spotkałem się z przyjaciółmi na Plaza Mayor.",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a spotkanie było jedno, więc indefinido: quedé."
+  },
+  {
+   "id": "w-zdaniu-01.059",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "quedarse.pret.1pl"
+   ],
+   "es": "El sábado pasado ___ en casa por la lluvia.",
+   "pl": "W zeszłą sobotę zostaliśmy w domu z powodu deszczu.",
+   "whyPl": "El sábado pasado wskazuje jeden, zakończony dzień, więc indefinido: nos quedamos."
+  },
+  {
+   "id": "w-zdaniu-01.060",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "recibir.pret.1pl"
+   ],
+   "es": "Ayer ___ una postal de Marruecos.",
+   "pl": "Wczoraj dostaliśmy pocztówkę z Maroka.",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a „dostaliśmy” to jedno zdarzenie, więc indefinido: recibimos."
+  },
+  {
+   "id": "w-zdaniu-01.061",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "sacar.pret.2sg"
+   ],
+   "es": "¿___ ayer la carne del congelador?",
+   "pl": "Wyjęłaś wczoraj mięso z zamrażarki?",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a „wyjęłaś” to jedno zdarzenie, więc indefinido: sacaste."
+  },
+  {
+   "id": "w-zdaniu-01.062",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "salir.pret.1pl"
+   ],
+   "es": "Anoche ___ tarde del concierto.",
+   "pl": "Wczoraj wieczorem późno wyszliśmy z koncertu.",
+   "whyPl": "Anoche wskazuje wczorajszy wieczór, a wyjście było jedno, więc indefinido: salimos."
+  },
+  {
+   "id": "w-zdaniu-01.063",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ser.pret.3sg"
+   ],
+   "es": "Mi abuelo ___ médico en este pueblo durante treinta años.",
+   "pl": "Mój dziadek był lekarzem w tym miasteczku przez trzydzieści lat.",
+   "whyPl": "Durante treinta años podaje, ile coś trwało od początku do końca, więc indefinido: fue. Era tu nie pasuje."
+  },
+  {
+   "id": "w-zdaniu-01.064",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "tomar.pret.1pl"
+   ],
+   "es": "Ayer ___ unas tapas cerca de la catedral.",
+   "pl": "Wczoraj zjedliśmy tapas niedaleko katedry.",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a „zjedliśmy” mówi o czynności zakończonej, więc indefinido: tomamos."
+  },
+  {
+   "id": "w-zdaniu-01.065",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "venir.pret.2pl"
+   ],
+   "es": "¿Por qué no ___ a la cena del sábado?",
+   "pl": "Dlaczego nie przyszliście na sobotnią kolację?",
+   "whyPl": "La cena del sábado to jedna zakończona kolacja, więc indefinido: vinisteis."
+  },
+  {
+   "id": "w-zdaniu-01.066",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "volver.pret.3sg"
+   ],
+   "es": "Mi hija ___ ayer de Londres.",
+   "pl": "Moja córka wróciła wczoraj z Londynu.",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a powrót to jedno zdarzenie, więc indefinido: volvió."
+  },
+  {
+   "id": "w-zdaniu-01.067",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "votar.pret.1pl"
+   ],
+   "es": "Ayer ___ el nombre del equipo.",
+   "pl": "Wczoraj głosowaliśmy nad nazwą drużyny.",
+   "whyPl": "Ayer wskazuje dzień, który już minął, a głosowanie było jedno, więc indefinido: votamos."
+  },
+  {
+   "id": "w-zdaniu-01.068",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "andar.perf.2pl"
+   ],
+   "es": "¿___ mucho esta mañana?",
+   "pl": "Dużo dziś rano chodziliście?",
+   "whyPl": "Esta mañana należy jeszcze do dzisiejszego dnia. W Hiszpanii typowe jest wtedy perfecto compuesto: habéis andado."
+  },
+  {
+   "id": "w-zdaniu-01.069",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "caer.perf.3sg"
+   ],
+   "es": "Esta noche ___ mucha nieve en la sierra.",
+   "pl": "Tej nocy w górach spadło dużo śniegu.",
+   "whyPl": "Esta noche znaczy tu „tej nocy”, która właśnie minęła. W Hiszpanii typowe jest wtedy perfecto compuesto: ha caído."
+  },
+  {
+   "id": "w-zdaniu-01.070",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "decir.perf.1pl"
+   ],
+   "es": "Todavía no les ___ nada a los niños.",
+   "pl": "Jeszcze nic nie powiedzieliśmy dzieciom.",
+   "whyPl": "Todavía no znaczy, że do tej chwili coś się nie stało, więc perfecto compuesto: hemos dicho."
+  },
+  {
+   "id": "w-zdaniu-01.071",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "hablar.perf.3pl"
+   ],
+   "es": "Los profesores ___ hoy con mis padres.",
+   "pl": "Nauczyciele rozmawiali dziś z moimi rodzicami.",
+   "whyPl": "Hoy wskazuje dzień, który jeszcze trwa. W Hiszpanii typowe jest wtedy perfecto compuesto: han hablado."
+  },
+  {
+   "id": "w-zdaniu-01.072",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ir.perf.2pl"
+   ],
+   "es": "¿___ alguna vez a los carnavales de Cádiz?",
+   "pl": "Byliście kiedyś na karnawale w Kadyksie?",
+   "whyPl": "Alguna vez pyta o doświadczenie z całego życia aż do teraz, więc perfecto compuesto: habéis ido."
+  },
+  {
+   "id": "w-zdaniu-01.073",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "irse.perf.3pl"
+   ],
+   "es": "Los vecinos ___ de vacaciones esta mañana.",
+   "pl": "Sąsiedzi wyjechali dziś rano na wakacje.",
+   "whyPl": "Esta mañana należy jeszcze do dzisiejszego dnia. W Hiszpanii typowe jest wtedy perfecto compuesto: se han ido."
+  },
+  {
+   "id": "w-zdaniu-01.074",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "jugar.perf.1pl"
+   ],
+   "es": "Esta tarde ___ a las cartas.",
+   "pl": "Dziś po południu graliśmy w karty.",
+   "whyPl": "Esta tarde należy jeszcze do dzisiejszego dnia. W Hiszpanii typowe jest wtedy perfecto compuesto: hemos jugado."
+  },
+  {
+   "id": "w-zdaniu-01.075",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "llegar.perf.1sg"
+   ],
+   "es": "Hoy ___ a la estación cinco minutos antes.",
+   "pl": "Dziś dotarłem na dworzec pięć minut wcześniej.",
+   "whyPl": "Hoy wskazuje dzień, który jeszcze trwa. W Hiszpanii typowe jest wtedy perfecto compuesto: he llegado."
+  },
+  {
+   "id": "w-zdaniu-01.076",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "llevar.perf.2pl"
+   ],
+   "es": "¿___ el coche al taller esta semana?",
+   "pl": "Zawieźliście w tym tygodniu samochód do warsztatu?",
+   "whyPl": "Esta semana to okres, który jeszcze trwa. W Hiszpanii typowe jest wtedy perfecto compuesto: habéis llevado."
+  },
+  {
+   "id": "w-zdaniu-01.077",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "oir.perf.3sg"
+   ],
+   "es": "Nadie ___ el despertador esta mañana.",
+   "pl": "Nikt nie słyszał dziś rano budzika.",
+   "whyPl": "Esta mañana należy jeszcze do dzisiejszego dnia. W Hiszpanii typowe jest wtedy perfecto compuesto: ha oído."
+  },
+  {
+   "id": "w-zdaniu-01.078",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "pasar.perf.3sg"
+   ],
+   "es": "¿Qué ___ en la calle esta mañana?",
+   "pl": "Co się stało dziś rano na ulicy?",
+   "whyPl": "Esta mañana należy jeszcze do dzisiejszego dnia. W Hiszpanii typowe jest wtedy perfecto compuesto: ha pasado."
+  },
+  {
+   "id": "w-zdaniu-01.079",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ponerse.perf.1sg"
+   ],
+   "es": "Hoy ___ la chaqueta porque hace frío.",
+   "pl": "Założyłam dziś kurtkę, bo jest zimno.",
+   "whyPl": "Hoy wskazuje dzień, który jeszcze trwa, a hace frío mówi o teraz. W Hiszpanii typowe jest wtedy perfecto compuesto: me he puesto."
+  },
+  {
+   "id": "w-zdaniu-01.080",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "producir.perf.1sg"
+   ],
+   "es": "Este año ___ mi primer disco.",
+   "pl": "W tym roku wyprodukowałam swoją pierwszą płytę.",
+   "whyPl": "Este año to okres, który jeszcze trwa. W Hiszpanii typowe jest wtedy perfecto compuesto: he producido."
+  },
+  {
+   "id": "w-zdaniu-01.081",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "salir.perf.2pl"
+   ],
+   "es": "¿___ hoy a pasear con el perro?",
+   "pl": "Wychodziliście dziś z psem na spacer?",
+   "whyPl": "Hoy wskazuje dzień, który jeszcze trwa. W Hiszpanii typowe jest wtedy perfecto compuesto: habéis salido."
+  },
+  {
+   "id": "w-zdaniu-01.082",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "terminar.perf.1pl"
+   ],
+   "es": "Todavía no ___ de pintar la cocina.",
+   "pl": "Jeszcze nie skończyliśmy malować kuchni.",
+   "whyPl": "Todavía no znaczy, że do tej chwili coś się nie stało, więc perfecto compuesto: hemos terminado."
+  },
+  {
+   "id": "w-zdaniu-01.083",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "trabajar.perf.3sg"
+   ],
+   "es": "Hoy Carmen ___ desde casa.",
+   "pl": "Carmen pracowała dziś z domu.",
+   "whyPl": "Hoy wskazuje dzień, który jeszcze trwa. W Hiszpanii typowe jest wtedy perfecto compuesto: ha trabajado."
+  },
+  {
+   "id": "w-zdaniu-01.084",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "utilizar.perf.2sg"
+   ],
+   "es": "¿___ alguna vez este programa?",
+   "pl": "Używałeś kiedyś tego programu?",
+   "whyPl": "Alguna vez pyta o doświadczenie z całego życia aż do teraz, więc perfecto compuesto: has utilizado."
+  },
+  {
+   "id": "w-zdaniu-01.085",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "venir.perf.3sg"
+   ],
+   "es": "Hoy ___ el fontanero a arreglar el grifo.",
+   "pl": "Dziś przyszedł hydraulik naprawić kran.",
+   "whyPl": "Hoy wskazuje dzień, który jeszcze trwa. W Hiszpanii typowe jest wtedy perfecto compuesto: ha venido."
+  },
+  {
+   "id": "w-zdaniu-01.086",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ver.perf.1pl"
+   ],
+   "es": "Esta semana ___ dos películas españolas.",
+   "pl": "W tym tygodniu obejrzeliśmy dwa hiszpańskie filmy.",
+   "whyPl": "Esta semana to okres, który jeszcze trwa. W Hiszpanii typowe jest wtedy perfecto compuesto: hemos visto."
+  },
+  {
+   "id": "w-zdaniu-01.087",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "abrir.pres.2pl"
+   ],
+   "es": "¿___ la tienda los domingos por la mañana?",
+   "pl": "Otwieracie sklep w niedziele rano?",
+   "whyPl": "Los domingos znaczy „w niedziele”, a pytasz o obecny zwyczaj, więc presente: abrís."
+  },
+  {
+   "id": "w-zdaniu-01.088",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "acabar.pres.1sg"
+   ],
+   "es": "Los jueves ___ las clases a las tres.",
+   "pl": "W czwartki kończę zajęcia o trzeciej.",
+   "whyPl": "Los jueves znaczy „w czwartki”. Obecny zwyczaj podaje presente: acabo."
+  },
+  {
+   "id": "w-zdaniu-01.089",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "aprobar.pres.3sg"
+   ],
+   "es": "Mi hermano siempre ___ los exámenes sin estudiar.",
+   "pl": "Mój brat zawsze zdaje egzaminy bez nauki.",
+   "whyPl": "Siempre pokazuje tu zwyczaj, który trwa do dziś, więc presente: aprueba."
+  },
+  {
+   "id": "w-zdaniu-01.090",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "coger.pres.1sg"
+   ],
+   "es": "Todas las mañanas ___ el metro en Sol.",
+   "pl": "Codziennie rano wsiadam do metra na stacji Sol.",
+   "whyPl": "Todas las mañanas pokazuje obecny zwyczaj, więc presente: cojo."
+  },
+  {
+   "id": "w-zdaniu-01.091",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "comprar.pres.3sg"
+   ],
+   "es": "Mi madre siempre ___ el pan en esta panadería.",
+   "pl": "Mama zawsze kupuje chleb w tej piekarni.",
+   "whyPl": "Siempre pokazuje tu zwyczaj, który trwa do dziś, więc presente: compra."
+  },
+  {
+   "id": "w-zdaniu-01.092",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "conocer.pres.3sg"
+   ],
+   "es": "Mi prima ___ muy bien Lisboa.",
+   "pl": "Moja kuzynka bardzo dobrze zna Lizbonę.",
+   "whyPl": "Kuzynka zna Lizbonę teraz. Obecny stan podaje presente: conoce."
+  },
+  {
+   "id": "w-zdaniu-01.093",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "deber.pres.1sg"
+   ],
+   "es": "Todavía te ___ veinte euros de la cena.",
+   "pl": "Wciąż jestem ci winna dwadzieścia euro za kolację.",
+   "whyPl": "Todavía znaczy „wciąż”: dług istnieje teraz, więc presente: debo."
+  },
+  {
+   "id": "w-zdaniu-01.094",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "decir.pres.1sg"
+   ],
+   "es": "Siempre ___ la verdad, aunque a veces sea difícil.",
+   "pl": "Zawsze mówię prawdę, choć czasem to trudne.",
+   "whyPl": "Siempre pokazuje tu zwyczaj, który trwa do dziś, więc presente: digo."
+  },
+  {
+   "id": "w-zdaniu-01.095",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "dejar.pres.1pl"
+   ],
+   "es": "Siempre ___ las llaves en la mesa de la entrada.",
+   "pl": "Zawsze zostawiamy klucze na stole w przedpokoju.",
+   "whyPl": "Siempre pokazuje tu zwyczaj, który trwa do dziś, więc presente: dejamos."
+  },
+  {
+   "id": "w-zdaniu-01.096",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "encontrar.pres.2pl"
+   ],
+   "es": "Si no ___ el hotel, llamadme.",
+   "pl": "Jeśli nie znajdziecie hotelu, zadzwońcie do mnie.",
+   "whyPl": "Po si, które podaje warunek na przyszłość, stoi presente, choć po polsku mówisz „jeśli nie znajdziecie”: encontráis."
+  },
+  {
+   "id": "w-zdaniu-01.097",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "esperar.pres.1pl"
+   ],
+   "es": "___ el autobús desde hace veinte minutos.",
+   "pl": "Czekamy na autobus od dwudziestu minut.",
+   "whyPl": "Desde hace veinte minutos mówi o czymś, co zaczęło się wcześniej i nadal trwa, więc presente: esperamos."
+  },
+  {
+   "id": "w-zdaniu-01.098",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "hacer.pres.1pl"
+   ],
+   "es": "Los sábados ___ la compra en el mercado.",
+   "pl": "W soboty robimy zakupy na targu.",
+   "whyPl": "Los sábados znaczy „w soboty”. Obecny zwyczaj podaje presente: hacemos."
+  },
+  {
+   "id": "w-zdaniu-01.099",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "jugar.pres.1sg"
+   ],
+   "es": "Los sábados ___ al tenis con mi cuñada.",
+   "pl": "W soboty gram w tenisa ze szwagierką.",
+   "whyPl": "Los sábados znaczy „w soboty”. Obecny zwyczaj podaje presente: juego."
+  },
+  {
+   "id": "w-zdaniu-01.100",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "llamar.pres.3sg"
+   ],
+   "es": "Mi madre me ___ todos los domingos.",
+   "pl": "Mama dzwoni do mnie w każdą niedzielę.",
+   "whyPl": "Todos los domingos pokazuje obecny zwyczaj, więc presente: llama."
+  },
+  {
+   "id": "w-zdaniu-01.101",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "llegar.pres.1pl"
+   ],
+   "es": "Siempre ___ tarde a clase los lunes.",
+   "pl": "W poniedziałki zawsze spóźniamy się na zajęcia.",
+   "whyPl": "Los lunes znaczy „w poniedziałki”. Obecny zwyczaj podaje presente: llegamos."
+  },
+  {
+   "id": "w-zdaniu-01.102",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "pedir.pres.3pl"
+   ],
+   "es": "Mis hijos siempre ___ pizza los viernes.",
+   "pl": "Moje dzieci w piątki zawsze zamawiają pizzę.",
+   "whyPl": "Siempre i los viernes pokazują obecny zwyczaj, więc presente: piden."
+  },
+  {
+   "id": "w-zdaniu-01.103",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "poder.pres.3sg"
+   ],
+   "es": "Ana no ___ venir porque tiene fiebre.",
+   "pl": "Ana nie może przyjść, bo ma gorączkę.",
+   "whyPl": "Ana ma gorączkę teraz (tiene fiebre), więc i to, że nie może przyjść, podajesz w presente: puede."
+  },
+  {
+   "id": "w-zdaniu-01.104",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "saber.pres.1pl"
+   ],
+   "es": "No ___ a qué hora cierra el museo.",
+   "pl": "Nie wiemy, o której zamykają muzeum.",
+   "whyPl": "Nie wiecie tego teraz. Obecny stan podaje presente: sabemos."
+  },
+  {
+   "id": "w-zdaniu-01.105",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "sacar.pres.3sg"
+   ],
+   "es": "Mi vecino ___ la basura todas las noches.",
+   "pl": "Mój sąsiad wynosi śmieci co wieczór.",
+   "whyPl": "Todas las noches pokazuje obecny zwyczaj, więc presente: saca."
+  },
+  {
+   "id": "w-zdaniu-01.106",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "terminar.pres.1sg"
+   ],
+   "es": "Normalmente ___ de trabajar a las seis.",
+   "pl": "Zwykle kończę pracę o szóstej.",
+   "whyPl": "Normalmente pokazuje obecny zwyczaj, więc presente: termino."
+  },
+  {
+   "id": "w-zdaniu-01.107",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "tocar.pres.3sg"
+   ],
+   "es": "Mi sobrina ___ el piano desde los seis años.",
+   "pl": "Moja siostrzenica gra na pianinie od szóstego roku życia.",
+   "whyPl": "Desde los seis años mówi o czymś, co zaczęło się dawniej i nadal trwa, więc presente: toca."
+  },
+  {
+   "id": "w-zdaniu-01.108",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "venir.pres.3pl"
+   ],
+   "es": "Mis suegros ___ a comer todos los domingos.",
+   "pl": "Moi teściowie przychodzą na obiad w każdą niedzielę.",
+   "whyPl": "Todos los domingos pokazuje obecny zwyczaj, więc presente: vienen."
+  },
+  {
+   "id": "w-zdaniu-01.109",
+   "level": "A1",
+   "topic": "W zdaniu",
+   "formIds": [
+    "volver.pres.1sg"
+   ],
+   "es": "Los martes ___ a casa muy tarde.",
+   "pl": "We wtorki wracam do domu bardzo późno.",
+   "whyPl": "Los martes znaczy „we wtorki”. Obecny zwyczaj podaje presente: vuelvo."
+  },
+  {
+   "id": "w-zdaniu-01.110",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "aparecer.fut.3sg"
+   ],
+   "es": "Tu maleta ___ pronto, no te preocupes.",
+   "pl": "Twoja walizka niedługo się znajdzie, nie martw się.",
+   "whyPl": "Przewidujesz, co się stanie niedługo (pronto), więc futuro: aparecerá."
+  },
+  {
+   "id": "w-zdaniu-01.111",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "entender.fut.3pl"
+   ],
+   "es": "Cuando sean mayores, los niños lo ___.",
+   "pl": "Kiedy dzieci będą starsze, zrozumieją to.",
+   "whyPl": "Cuando sean mayores przenosi zdanie w przyszłość, więc futuro: entenderán."
+  },
+  {
+   "id": "w-zdaniu-01.112",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "estar.fut.2pl"
+   ],
+   "es": "Mañana a esta hora ya ___ en la playa.",
+   "pl": "Jutro o tej porze będziecie już na plaży.",
+   "whyPl": "Mañana a esta hora mówi, gdzie ktoś będzie jutro o tej porze, więc futuro: estaréis."
+  },
+  {
+   "id": "w-zdaniu-01.113",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "existir.fut.1pl"
+   ],
+   "es": "Dentro de doscientos años ya no ___.",
+   "pl": "Za dwieście lat już nas nie będzie na świecie.",
+   "whyPl": "Dentro de doscientos años znaczy „za dwieście lat”. To przewidywanie, więc futuro: existiremos."
+  },
+  {
+   "id": "w-zdaniu-01.114",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ganar.fut.1sg"
+   ],
+   "es": "Algún día ___ más que mi jefe.",
+   "pl": "Kiedyś będę zarabiać więcej niż mój szef.",
+   "whyPl": "Algún día znaczy tu „kiedyś w przyszłości”, więc futuro: ganaré."
+  },
+  {
+   "id": "w-zdaniu-01.115",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ocurrir.fut.3pl"
+   ],
+   "es": "En los próximos años ___ muchos cambios.",
+   "pl": "W najbliższych latach zajdzie wiele zmian.",
+   "whyPl": "En los próximos años wskazuje przyszłość, a zdanie jest przewidywaniem, więc futuro: ocurrirán."
+  },
+  {
+   "id": "w-zdaniu-01.116",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "parecer.fut.3sg"
+   ],
+   "es": "Con las paredes blancas la habitación ___ más grande.",
+   "pl": "Z białymi ścianami pokój będzie wydawał się większy.",
+   "whyPl": "Przewidujesz skutek malowania, którego jeszcze nie było, więc futuro: parecerá."
+  },
+  {
+   "id": "w-zdaniu-01.117",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "parecerse.fut.1pl"
+   ],
+   "es": "Dentro de treinta años ___ a nuestros padres.",
+   "pl": "Za trzydzieści lat będziemy podobni do naszych rodziców.",
+   "whyPl": "Dentro de treinta años znaczy „za trzydzieści lat”. To przewidywanie, więc futuro: nos pareceremos."
+  },
+  {
+   "id": "w-zdaniu-01.118",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "querer.fut.1sg"
+   ],
+   "es": "Después de este viaje ___ descansar unos días.",
+   "pl": "Po tej podróży będę chciał odpocząć kilka dni.",
+   "whyPl": "Después de este viaje wskazuje czas, który dopiero nadejdzie, więc futuro: querré."
+  },
+  {
+   "id": "w-zdaniu-01.119",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "recordar.fut.2sg"
+   ],
+   "es": "Siempre ___ tu primer viaje en avión.",
+   "pl": "Zawsze będziesz pamiętać swoją pierwszą podróż samolotem.",
+   "whyPl": "Siempre odnosi się tu do przyszłości, bo przewidujesz, że wspomnienie zostanie, więc futuro: recordarás."
+  },
+  {
+   "id": "w-zdaniu-01.120",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "saber.fut.3sg"
+   ],
+   "es": "Pregúntale a Javier, él ___ qué hacer.",
+   "pl": "Zapytaj Javiera, on będzie wiedział, co zrobić.",
+   "whyPl": "Dopiero zapytasz Javiera, więc przewidujesz, że będzie znał odpowiedź. Stąd futuro: sabrá."
+  },
+  {
+   "id": "w-zdaniu-01.121",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ser.fut.3pl"
+   ],
+   "es": "Los próximos exámenes ___ más difíciles que este.",
+   "pl": "Następne egzaminy będą trudniejsze niż ten.",
+   "whyPl": "Los próximos exámenes dopiero się odbędą, a ty przewidujesz, jakie będą, więc futuro: serán."
+  },
+  {
+   "id": "w-zdaniu-01.122",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "valer.fut.3pl"
+   ],
+   "es": "El próximo año las entradas ___ treinta euros.",
+   "pl": "W przyszłym roku bilety będą kosztować trzydzieści euro.",
+   "whyPl": "El próximo año wskazuje przyszłość, więc futuro: valdrán."
+  },
+  {
+   "id": "w-zdaniu-01.123",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "abrir.imp.aff.3sg"
+   ],
+   "es": "___ la boca y diga «a».",
+   "pl": "Proszę otworzyć usta i powiedzieć „a”.",
+   "whyPl": "Lekarz prosi pacjenta, do którego zwraca się na usted, więc tryb rozkazujący: abra. Obok stoi drugi taki czasownik: diga."
+  },
+  {
+   "id": "w-zdaniu-01.124",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "buscar.imp.aff.2pl"
+   ],
+   "es": "___ las palabras nuevas en el diccionario.",
+   "pl": "Poszukajcie nowych słów w słowniku.",
+   "whyPl": "Dajesz polecenie kilku osobom, z którymi jesteś na ty, więc tryb rozkazujący dla vosotros: buscad."
+  },
+  {
+   "id": "w-zdaniu-01.125",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "cambiar.imp.aff.2sg"
+   ],
+   "es": "___ la bombilla de la cocina, por favor.",
+   "pl": "Wymień żarówkę w kuchni, proszę.",
+   "whyPl": "Por favor pokazuje prośbę, a do tej osoby mówisz na ty, więc tryb rozkazujący: cambia."
+  },
+  {
+   "id": "w-zdaniu-01.126",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "decir.imp.aff.3pl"
+   ],
+   "es": "___ su nombre y apellidos, por favor.",
+   "pl": "Proszę podać imię i nazwisko.",
+   "whyPl": "Prosisz kilka osób, do których zwracasz się na ustedes, więc tryb rozkazujący: digan."
+  },
+  {
+   "id": "w-zdaniu-01.127",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "escuchar.imp.aff.2sg"
+   ],
+   "es": "___ a tu hermana, tiene razón.",
+   "pl": "Posłuchaj siostry, ma rację.",
+   "whyPl": "Radzisz coś osobie, z którą jesteś na ty, więc tryb rozkazujący: escucha."
+  },
+  {
+   "id": "w-zdaniu-01.128",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "esperar.imp.aff.1pl"
+   ],
+   "es": "___ a Luis, llega en cinco minutos.",
+   "pl": "Poczekajmy na Luisa, będzie za pięć minut.",
+   "whyPl": "Proponujesz coś grupie, do której sam należysz: „poczekajmy”. To tryb rozkazujący dla nosotros: esperemos."
+  },
+  {
+   "id": "w-zdaniu-01.129",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "hablar.imp.aff.2sg"
+   ],
+   "es": "___ más despacio, por favor, no te entiendo.",
+   "pl": "Mów wolniej, proszę, nie rozumiem cię.",
+   "whyPl": "Por favor pokazuje prośbę, a do tej osoby mówisz na ty, więc tryb rozkazujący: habla."
+  },
+  {
+   "id": "w-zdaniu-01.130",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "hacer.imp.aff.3pl"
+   ],
+   "es": "___ una fila delante de la puerta, por favor.",
+   "pl": "Proszę ustawić się w kolejce przed drzwiami.",
+   "whyPl": "Prosisz kilka osób, do których zwracasz się na ustedes, więc tryb rozkazujący: hagan."
+  },
+  {
+   "id": "w-zdaniu-01.131",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "mirar.imp.aff.2sg"
+   ],
+   "es": "___ esta foto, la hice en Asturias.",
+   "pl": "Spójrz na to zdjęcie, zrobiłem je w Asturii.",
+   "whyPl": "Zwracasz na coś uwagę osoby, z którą jesteś na ty, więc tryb rozkazujący: mira."
+  },
+  {
+   "id": "w-zdaniu-01.132",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "ponerse.imp.aff.2sg"
+   ],
+   "es": "___ el casco antes de subir a la bici.",
+   "pl": "Załóż kask, zanim wsiądziesz na rower.",
+   "whyPl": "Mówisz osobie, z którą jesteś na ty, co ma zrobić, więc tryb rozkazujący. Zaimek stoi na końcu: ponte."
+  },
+  {
+   "id": "w-zdaniu-01.133",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "sacar.imp.aff.2sg"
+   ],
+   "es": "___ la leche de la nevera, por favor.",
+   "pl": "Wyjmij mleko z lodówki, proszę.",
+   "whyPl": "Por favor pokazuje prośbę, a do tej osoby mówisz na ty, więc tryb rozkazujący: saca."
+  },
+  {
+   "id": "w-zdaniu-01.134",
+   "level": "A2",
+   "topic": "W zdaniu",
+   "formIds": [
+    "volver.imp.aff.2pl"
+   ],
+   "es": "___ antes de las once, por favor.",
+   "pl": "Wróćcie przed jedenastą, proszę.",
+   "whyPl": "Por favor pokazuje prośbę, a z tymi osobami jesteś na ty, więc tryb rozkazujący dla vosotros: volved."
+  }
+ ]
+}

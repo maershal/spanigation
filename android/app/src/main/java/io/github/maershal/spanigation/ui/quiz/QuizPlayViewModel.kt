@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.content.Exercise
 import io.github.maershal.spanigation.domain.content.FilledSentence
+import io.github.maershal.spanigation.domain.exercises.InSentence
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.grammar.QuizCue
 import io.github.maershal.spanigation.domain.grammar.quizCues
@@ -303,7 +304,8 @@ class QuizPlayViewModel(
         val isAnswered = stage is QuizStage.Answered
         val cue = cues()[exercise.id]
         val tenseChoice = cue?.tenseChoice
-        val hidesTense = session.filter.hideCategory && permission.canHideCategory
+        val asksForTense = tenseChoice != null || InSentence.hidesTense(exercise.id)
+        val hidesTense = asksForTense || session.filter.hideCategory && permission.canHideCategory
         val hidesPerson = session.filter.hidePerson && permission.canHidePerson && !isAnswered
         val (before, after) = exercise.sentenceEs.split(Exercise.GAP, limit = 2)
         val verbChoice = session.filter.verbChoice.ifEmpty { cue?.verbChoice.orEmpty() }
@@ -335,7 +337,7 @@ class QuizPlayViewModel(
             helped = question.helped,
             undoable = undoable,
             permission = permission,
-            asksForTense = tenseChoice != null,
+            asksForTense = asksForTense,
         )
     }
 

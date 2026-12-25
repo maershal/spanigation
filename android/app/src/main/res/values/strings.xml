@@ -555,6 +555,15 @@
     <string name="quiz_hide_tense">Ukryj czas</string>
     <string name="quiz_hide_person">Ukryj osobę</string>
     <string name="quiz_hide_scope">Dotyczy tylko zdań, w których na to pozwolono.</string>
+    <string name="in_sentence_title">W zdaniu</string>
+    <string name="in_sentence_about">Widzisz bezokolicznik, osobę i tłumaczenie. Czas rozpoznajesz sam po zdaniu i jego tłumaczeniu, a potem wpisujesz formę. Zamiast „ir a” z bezokolicznikiem wpisz futuro. Po odpowiedzi zobaczysz, po czym poznać ten czas.</string>
+    <string name="in_sentence_counts">Dostępne: %1$d · do poprawy: %2$d</string>
+    <string name="in_sentence_start_one">Rozpoznaj czas · %1$d zdanie</string>
+    <string name="in_sentence_start_few">Rozpoznaj czas · %1$d zdania</string>
+    <string name="in_sentence_start_many">Rozpoznaj czas · %1$d zdań</string>
+    <string name="in_sentence_quiz_open">Najpierw dokończ albo zakończ otwarty quiz.</string>
+    <string name="in_sentence_all_done">Na dziś to wszystkie takie zdania. Następna powtórka: %1$s.</string>
+    <string name="in_sentence_shortage">Żadne z tych zdań nie pasuje do zestawu z ekranu „Dzisiaj” albo ich formy są wyłączone z ćwiczeń.</string>
     <string name="quiz_exercises_title">Ćwiczenia</string>
     <string name="ally_title">Sojusznik czy zdrajca?</string>
     <string name="ally_summary">Czy polska podpowiedź prowadzi do dobrego zdania po hiszpańsku?</string>
