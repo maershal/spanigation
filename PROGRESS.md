@@ -49,7 +49,7 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
 
-- „Ćwiczenia” w „Quizach” mają pierwszą pozycję, „Sojusznik czy zdrajca?”. Karta pokazuje polską podpowiedź i zdanie, a użytkownik decyduje, czy jej ufa, mówi zdanie i dopiero potem je odsłania. Wynik rundy nie zmienia powtórek ani celu dziennego. Karty mają napis „Szkic do sprawdzenia”, bo właściciel nie zatwierdził jeszcze treści.
+- „Ćwiczenia” w „Quizach” mają pierwszą pozycję, „Sojusznik czy zdrajca?”. Karta pokazuje polską podpowiedź i zdanie, a użytkownik decyduje, czy jej ufa, mówi zdanie i dopiero potem je odsłania. Wynik rundy nie zmienia powtórek ani celu dziennego.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
@@ -185,7 +185,7 @@ Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przy
 
 ## Sojusznik czy zdrajca?
 
-2026-12-25 ([decyzje](DECISIONS.md) 290 i 291). Baza zostaje w wersji 7, uprawnienia i schemat paczki bez zmian. `APPROVED_EXERCISES` jest puste.
+2026-12-25 ([decyzje](DECISIONS.md) 290 i 291). Baza zostaje w wersji 7, uprawnienia i schemat paczki bez zmian. Właściciel przyjął treść 40 kart, więc jej skrót jest w `APPROVED_EXERCISES`.
 
 Wykonane w chmurze:
 - Testy lokalne, lint i kompilacja, także testów na emulator, bez błędów.

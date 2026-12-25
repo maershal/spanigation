@@ -140,4 +140,4 @@
 - „Macierz pomyłek” pokazuje czasy jako siatkę „pytanie × Twój wpis” ze znakami czasów. Stuknięcie pola pokazuje mylone formy tej pary, rundę tylko z niej i, jeśli jest, przewodnik.
 - Mur celu dnia pokazuje, jakie czasy dziś ćwiczysz, a po osiągnięciu celu mówi „Cel na dziś osiągnięty”.
 - Koniec rundy i quizu: mur celu, seria dni i wynik według czasu. Pozycja z „Do powtórki” otwiera czasownik na danym czasie, a „Wstecz” wraca do podsumowania.
-- „Sojusznik czy zdrajca?” w „Quizach”, na nowej karcie „Ćwiczenia”: czy polska podpowiedź prowadzi do dobrego zdania po hiszpańsku. Runda ma do 10 kart i nie zmienia powtórek ani celu dziennego. Treść 40 kart jest na razie szkicem.
+- „Sojusznik czy zdrajca?” w „Quizach”, na nowej karcie „Ćwiczenia”: czy polska podpowiedź prowadzi do dobrego zdania po hiszpańsku. Runda ma do 10 kart i nie zmienia powtórek ani celu dziennego.
