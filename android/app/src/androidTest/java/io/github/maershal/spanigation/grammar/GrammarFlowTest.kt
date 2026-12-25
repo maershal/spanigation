@@ -453,6 +453,12 @@ class GrammarFlowTest {
                     val place = text.positionInRoot.x..text.positionInRoot.x + text.size.width
                     assertTrue("$scale $label: $place in $axis", place.start >= axis.start && place.endInclusive <= axis.endInclusive)
                 }
+                if (scale == 1f) {
+                    // Ordinary text has room enough to stay under its mark, in the middle of a quarter.
+                    val (side, inside) = with(compose.density) { 4.dp.toPx() to 228.dp.toPx() }
+                    val first = compose.onNodeWithText(scene.axisLabels.first()).fetchSemanticsNode()
+                    assertEquals(axis.start + side + inside / 8, first.positionInRoot.x + first.size.width / 2f, 2f)
+                }
             }
         }
     }

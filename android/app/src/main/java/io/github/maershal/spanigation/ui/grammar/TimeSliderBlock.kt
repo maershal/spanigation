@@ -564,8 +564,9 @@ private fun EventName(event: String) {
 }
 
 /**
- * Under quarters of the axis. Enlarged labels take turns in two rows, because they would run into each other. The first
- * and the last one keep to the edges of their quarters, because in the middle they could reach the frame around the axis.
+ * Under quarters of the axis. Enlarged labels take turns in two rows, because they would run into each other. Then
+ * the first and the last one also keep to the edges of their quarters, because in the middle, under their marks, they could
+ * reach the frame around the axis.
  */
 @Composable
 internal fun AxisLabels(labels: List<String>, color: Color) {
@@ -575,9 +576,10 @@ internal fun AxisLabels(labels: List<String>, color: Color) {
         val rowHeight = with(LocalDensity.current) { style.lineHeight.toDp() }
         Row(Modifier.padding(horizontal = LABELS_SIDE)) {
             labels.forEachIndexed { index, label ->
-                val align = when (index) {
-                    0 -> Alignment.Start
-                    labels.lastIndex -> Alignment.End
+                val align = when {
+                    fits -> Alignment.CenterHorizontally
+                    index == 0 -> Alignment.Start
+                    index == labels.lastIndex -> Alignment.End
                     else -> Alignment.CenterHorizontally
                 }
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {

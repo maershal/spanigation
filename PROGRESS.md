@@ -206,6 +206,7 @@ Różnice wobec opisu etapu:
 - W przypiętej kolumnie zaimki są mniejsze, gdy najdłuższy nie mieści się w 42% szerokości. Inaczej *nosotros* i *ustedes* łamały się w środku słowa.
 - Wysokość wierszy mierzy `onSizeChanged` zamiast `onGloballyPositioned`, bo to drugie działa przy każdym przesunięciu tabeli.
 - Przy tekście powyżej 130% liczba odpowiedzi stoi nad przyciskami dni, a nie między nimi.
+- Skrajne godziny w Suwaku czasu są dosunięte do brzegów tylko wtedy, gdy podpisy nie mieszczą się w jednym rzędzie. Przy zwykłym tekście nie dotykają ramki, a dosunięte nie stałyby pod swoimi kreskami.
 - Test przeciągania w Suwaku czasu szuka osi przed każdym gestem, bo ekran przewija się teraz do zdania.
 
 Wymagające właściciela: wygoda na 320 dp z tekstem 200% w obu motywach, mapa aktywności z TalkBackiem i pole „Wpisuję” z otwartym Gboardem na Pixelu 8 Pro.
