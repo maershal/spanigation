@@ -1,6 +1,8 @@
 # Do zrobienia i znane problemy
 
 ## Przed codziennym użyciem
+- [ ] Właściciel: kopia klucza podpisu i hasła poza komputerem. Bez nich nie da się aktualizować wersji release.
+- [ ] Podnosić `versionCode` przy kolejnych wydaniach release; dziś zawsze jest 1.
 - [x] Decyzja: hiszpański sprawdza subagent `spanish-checker` (reguła w CLAUDE.md).
 - [ ] Porównać formy z dle.rae.es w przeglądarce; strona blokuje automatyczny odczyt.
 - [x] Porównać formy talii z otwartymi źródłami: 72 z 72 zgodne z angielskim Wikisłownikiem i Wikidata (R01).

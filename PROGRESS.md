@@ -1144,7 +1144,11 @@ Emulator API 37, tryb samolotowy, wersja próbna.
 - TalkBack przez całą rundę i na telefonie; skok po nagłówkach notki; mowa nieodsłuchana.
 - Brzmienie „Posłuchaj” dla ucha. Na emulatorze głos es-ES czyta bez sieci, ale działał on bez dźwięku.
 - Znak spacji ␣ w blokach na starszych Androidach (na API 37 jest w czcionce).
-- Podpis wersji release stałym kluczem.
+- Podpis wersji release stałym kluczem (wykonano 2026-12-25, niżej).
+
+## Wersja release na telefonie właściciela (2026-12-25)
+
+Release z `6bf04af`, podpisany stałym kluczem, stoi na Pixelu 8 Pro obok wersji próbnej, z pustą historią. Sprawdzono na telefonie: instalację, pierwsze wczytanie biblioteki (430 haseł, 23 512 kart), listę haseł i otwarcie rundy, bez awarii. Nie sprawdzano oceniania, głosu, importu ani aktualizacji z release na release.
 
 ## Uwaga o środowisku
 Po kilku godzinach testów emulator potrafi zgubić usługi systemu (`Can't find service: activity`), a testy zaczynają wtedy przypadkowo nie przechodzić. Pomaga `adb emu kill` i ponowne uruchomienie.

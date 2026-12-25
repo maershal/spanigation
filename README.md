@@ -42,7 +42,20 @@ Schematy Room leżą w [android/app/schemas](android/app/schemas) i są części
 | Wariant | Identyfikator | Do czego |
 |---|---|---|
 | debug | `io.github.maershal.spanigation.debug` | Próby; ma osobne dane |
-| release | `io.github.maershal.spanigation` | Codzienna nauka; wymaga stałego klucza podpisu (jeszcze nie utworzony) |
+| release | `io.github.maershal.spanigation` | Codzienna nauka; podpisana stałym kluczem właściciela |
+
+### Podpisanie wersji release
+
+Klucz i hasło leżą na komputerze właściciela, poza repozytorium: `spanigation-release.p12` i `haslo.txt`. Nigdy ich nie commituj. Gradle nie zna klucza, więc buduje plik bez podpisu. W PowerShell, z katalogu `android/`, po ustawieniu `$klucz` na katalog z kluczem:
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+.\gradlew.bat :app:assembleRelease
+$apk = 'app\build\outputs\apk\release'
+& "$env:LOCALAPPDATA\Android\Sdk\build-tools\36.0.0\apksigner.bat" sign --ks "$klucz\spanigation-release.p12" --ks-key-alias spanigation --ks-pass "file:$klucz\haslo.txt" --out "$apk\app-release.apk" "$apk\app-release-unsigned.apk"
+```
+
+Android przyjmie aktualizację tylko z tym samym kluczem. SHA-256 certyfikatu zaczyna się od `f79d27fc` i kończy na `151c746d`; pokazuje go `apksigner verify --print-certs`. Danych wersji release nie da się skopiować przez `run-as`.
 
 ## Wersje narzędzi
 
