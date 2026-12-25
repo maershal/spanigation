@@ -54,7 +54,7 @@
 - [ ] Na telefonie z TalkBackiem: posłuchać, czy słychać zmianę ekranu na „Podgląd paczki” i „Nic nie zapisano” oraz czy zdania czyta głos hiszpański.
 - [ ] Decyzja właściciela: czy i kiedy usuwać z bazy odrzucone szkice. Dziś zostają, każdy do 5 MiB.
 - [ ] Zmierzyć na telefonie kontrolę paczki bliskiej 5 MiB; na emulatorze trwa ok. 2 s.
-- [ ] Kopia prywatna (etap 12) musi czytać szkice porcjami, jak `DraftDao`.
+- [x] Kopia prywatna (etap 12) musi czytać szkice porcjami, jak `DraftDao`.
 
 - [ ] Książka: „Wstecz” wciśnięte w chwili zapisywania rozwiniętej osoby jest pomijane i trzeba je powtórzyć. Stan sprzed importu, wykryty przez niestabilny test.
 
@@ -130,7 +130,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] W6: przełączniki „W ćwiczeniach”, liczba x/y, „Włącz wszystkie formy” i filtry listy (11b).
 - [x] 11b: gdy pula jest pusta przez wyłączenia, „Dzisiaj” ma wskazać je jako powód i prowadzić do ich listy (C „Wyłączenie z ćwiczeń”).
 - [x] 11a: test `allTensesOpenFromTheBookAndReturnToIt` ma czekać na rozwinięcie wiersza, zamiast sprawdzać je od razu po stuknięciu.
-- [ ] Kopia prywatna (etap 12) musi obejmować tabele `practice_exclusions` i `favorites` (G03, P08). Bez nich przywrócenie włączyłoby z powrotem wszystkie formy i zgubiło ulubione.
+- [x] Kopia prywatna (etap 12) musi obejmować tabele `practice_exclusions` i `favorites` (G03, P08). Bez nich przywrócenie włączyłoby z powrotem wszystkie formy i zgubiło ulubione.
 
 ## Po wspólnych elementach interfejsu
 - [x] Nowe zrzuty 04, 07 i 08 w `docs/Screenshots/` (2026-12-23).
@@ -143,7 +143,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Właściciel ocenia na telefonie, czy cel domyślny 20 i układ ekranu są wygodne.
 - [ ] Na telefonie z TalkBackiem: czy podsumowanie mapy aktywności wystarcza bez oglądania siatki.
 - [ ] Zmierzyć otwieranie „Postępów” na telefonie po dłuższej nauce.
-- [ ] Kopia prywatna (P08) ma objąć też cel dzienny z ustawień.
+- [x] Kopia prywatna (P08) ma objąć też cel dzienny z ustawień.
 
 ## Odłożone do osobnej decyzji
 - [x] Cel dzienny (P07, decyzja 186).
@@ -388,7 +388,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Testy na emulatorze na `70fab60`: 111 ze 111.
 - [x] Poradnik zachowuje przewinięcie po zmianie motywu i obrocie telefonu, sprawdzone na emulatorze na `abd42d0`.
 - [ ] Rozważyć niższy pasek sekcji na 320 dp z tekstem 200%, bo trzy rzędy zajmują ok. 1/3 ekranu.
-- [ ] Rozważyć włączenie pliku DataStore `guide_progress` do kopii prywatnej (`04`/`05`).
+- [x] Rozważyć włączenie pliku DataStore `guide_progress` do kopii prywatnej (`04`/`05`).
 - [ ] Na telefonie z TalkBackiem: czytanie kafelków, liczników „X z Y” i pięciu zakładek na dolnym pasku.
 - [x] Oba motywy na 320 dp z tekstem 200% i na 411 dp obejrzane na emulatorze: „Poradnik” i „Biblioteka” nie łamią się w słowie.
 - [ ] Obejrzeć oba motywy na telefonie.
@@ -403,3 +403,10 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po przewodnikach fali 2
 - [x] Właściciel przyjął treść 5 przewodników (2026-12-25), a ich skróty są w `APPROVED_GUIDES`.
 - [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`, `ScreenColumnTest` i `MainActivityTest` (58 z 58, 2026-12-25).
+
+## Po eksporcie kopii prywatnej
+- [x] Testy na emulatorze: `BackupTest`, `BackupFlowTest`, `MainActivityTest`, `ReminderFlowTest`, `SettingsRepositoryTest`, `DataStoreGuideProgressRepositoryTest`.
+- [x] Ręcznie na emulatorze: zapis przez systemowe okno, rezygnacja, ubicie procesu przy otwartym oknie, wersja release i dziennik bez nazwy pliku i adresu.
+- [ ] Na telefonie właściciela: zapis do pamięci telefonu i na dysk w chmurze.
+- [ ] Na telefonie z TalkBackiem: odczyt przygotowania, zapisu i wyniku.
+- [ ] Rozważyć inną nazwę niż „Szkice” w wyniku kopii: liczy tylko szkice paczek, więc przy rundzie z wpisanym tekstem pokazuje 0, choć ten tekst jest w kopii.

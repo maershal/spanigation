@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Build
 import androidx.datastore.preferences.preferencesDataStoreFile
 import io.github.maershal.spanigation.data.ally.AssetAllyRepository
+import io.github.maershal.spanigation.data.backup.AndroidBackupDocuments
+import io.github.maershal.spanigation.data.backup.RoomPersonalBackup
 import io.github.maershal.spanigation.data.content.AndroidPackFiles
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
@@ -28,6 +30,7 @@ import io.github.maershal.spanigation.data.speech.OnDeviceSpeechInput
 import io.github.maershal.spanigation.data.timeChanges
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.ally.AllyRepository
+import io.github.maershal.spanigation.domain.backup.PersonalBackup
 import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.domino.DominoRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
@@ -100,14 +103,22 @@ class AppContainer(context: Context) {
 
     /** Separate, because an open quiz and an open practice round may both have a text on its way. */
     val quizDrafts = DraftKeeper(sessions::saveDraft, storageScope)
-    val settings: SettingsRepository = DataStoreSettingsRepository(
+    private val dataStoreSettings = DataStoreSettingsRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("settings") },
     )
+    val settings: SettingsRepository = dataStoreSettings
 
     /** A file of its own, because the one with settings holds only the few types that they need. */
-    val guideProgress: GuideProgressRepository = DataStoreGuideProgressRepository(
+    private val dataStoreGuideProgress = DataStoreGuideProgressRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("guide_progress") },
     )
+    val guideProgress: GuideProgressRepository = dataStoreGuideProgress
+    private val roomBackup = RoomPersonalBackup(
+        database, dataStoreSettings, dataStoreGuideProgress, listOf(drafts, quizDrafts),
+        AndroidBackupDocuments(appContext.contentResolver), appContext.cacheDir.resolve("backup"),
+        appInfo, Clock.systemUTC(), ZoneId::systemDefault,
+    )
+    val backup: PersonalBackup = roomBackup
     val reminderAlarm: ReminderAlarm = AndroidReminderAlarm(appContext, Clock.systemUTC(), ZoneId::systemDefault)
 
     @Volatile
@@ -155,6 +166,7 @@ class AppContainer(context: Context) {
         // For every screen that reads aloud, not only for the one where the speed is chosen.
         mainScope.launch { settings.settings.map { it.speechRate }.distinctUntilChanged().collect(speaker::setRate) }
         storageScope.launch { reminder.keepPlanned() }
+        storageScope.launch { roomBackup.deleteOld() }
         storageScope.launch {
             starterDeckState.value = starterDeckLoader.load()
             starterDeckLoader.lookForUpdates()
