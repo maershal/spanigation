@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,11 +20,9 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.unit.dp
@@ -39,7 +35,6 @@ import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.PersonCells
 import io.github.maershal.spanigation.ui.TenseTile
-import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
 import io.github.maershal.spanigation.ui.spanish
@@ -58,37 +53,9 @@ internal fun FocusStartRow(lemma: String, focus: VerbFocus) {
     val onPractise = focus.onPractise ?: return
     Column(Modifier.fillMaxWidth().padding(bottom = 8.dp), Arrangement.spacedBy(8.dp)) {
         MainButton(spanishInPolish(R.string.focus_start, lemma), onClick = { onPractise(false) })
-        val notice = when (val start = focus.state.start) {
-            is FocusStart.NothingToAsk -> if (start.nextDueDay == null) {
-                stringResource(R.string.focus_nothing)
-            } else {
-                stringResource(R.string.focus_all_done, polishDay(start.nextDueDay))
-            }
-            FocusStart.Failed -> stringResource(R.string.today_save_failed)
-            else -> null
-        }
-        if (notice != null) {
-            val hasFailed = focus.state.start == FocusStart.Failed
-            Text(
-                text = notice,
-                color = if (hasFailed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            )
-        }
+        StartNotice(focus.state.start, R.string.focus_nothing)
     }
-    if (focus.state.start == FocusStart.AsksToReplace) {
-        AlertDialog(
-            onDismissRequest = focus.onSettled,
-            title = { Text(stringResource(R.string.focus_replace_question)) },
-            text = { Text(stringResource(R.string.focus_replace_about)) },
-            confirmButton = {
-                TextButton(onClick = { onPractise(true) }) { Text(stringResource(R.string.focus_replace_confirm)) }
-            },
-            dismissButton = {
-                TextButton(onClick = focus.onSettled) { Text(stringResource(R.string.import_cancel)) }
-            },
-        )
-    }
+    ReplaceRoundDialog(focus.state.start, onReplace = { onPractise(true) }, onDismiss = focus.onSettled)
 }
 
 /** One row for a tense and one square for each of its forms, at the place of its person. */

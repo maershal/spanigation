@@ -99,7 +99,7 @@ data class FormChange(val kind: ChangeKind, val parts: List<BuildBlock>, val cha
         }
 
         /** Nothing is cut when one side would be left empty: *e → ie* says more than an added *i*. */
-        private fun narrowed(block: BuildBlock): List<BuildBlock> {
+        internal fun narrowed(block: BuildBlock): List<BuildBlock> {
             if (block !is BuildBlock.Replace) return listOf(block)
             val common = block.from.commonPrefixWith(block.to)
             val from = block.from.removePrefix(common)
@@ -202,7 +202,7 @@ data class FormChange(val kind: ChangeKind, val parts: List<BuildBlock>, val cha
         }
 
         /** Without accents, but *ñ* stays a letter of its own. */
-        private fun plain(text: String) =
+        internal fun plain(text: String) =
             Normalizer.normalize(text.replace("ñ", "\u0000"), Normalizer.Form.NFD).replace(MARKS, "").replace("\u0000", "ñ")
 
         private val MARKS = Regex("\\p{Mn}+")

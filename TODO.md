@@ -423,3 +423,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Po dodaniu przewodnika `rodzajniki`: dopisać go w `ExerciseGuideLinks` do podpowiedzi `rodzajnik`.
 - [x] Decyzja właściciela: przewodnik o zdaniach z *si* jest powiązany z podpowiedzią `jesli` (2026-12-25).
 - [ ] Na telefonie z TalkBackiem: przycisk przewodnika pod oceną karty i powrót z ćwiczenia do przewodnika.
+
+## Po Postępach i „Mądrych powtórkach”
+- [ ] Testy na emulatorze: `StatsDaoTest`, `ProgressFlowTest`, `SmartPracticeFlowTest`, `VerbFlowTest`, `ConfusionFlowTest`, `SessionRepositoryTest`, `MainActivityTest`.
+- [ ] Właściciel, na Pixelu 8 Pro w obu motywach: czytelność trzech wskaźników, paska A1–C2 i trzyczęściowego paska błędów.
+- [ ] Na telefonie z TalkBackiem: wskaźniki, pasek A1–C2, wiersze czasów z progiem 80% i trzyczęściowy pasek błędów.
+- [ ] Po dodaniu czasów spoza obecnych 10 albo przewodników B2 i wyżej: zaktualizować zakres w `CefrEstimate`.

@@ -152,3 +152,7 @@
 - Poradnik pokazuje, ile przewodników jest przeczytanych, i potrafi ukryć przeczytane. Szuka też w ramkach i tabelach i otwiera przewodnik na znalezionej sekcji.
 - W przewodniku gramatycznym: przyciski sekcji, pasek postępu czytania i „Dalej w dziale” z następnym nieprzeczytanym przewodnikiem.
 - „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania prowadzą do pasującego przewodnika, a w przewodniku karta „Poćwicz w ćwiczeniach” otwiera rundę z kartami lub zdaniami na jego temat.
+- „Postępy” zaczynają się od serii dni, skuteczności i liczby ukończonych rund. Pasek A1–C2 orientacyjnie szacuje pokrycie materiału i zaznacza, czego jeszcze nie ma w aplikacji. To nie egzamin CEFR.
+- „Skuteczność według czasu” podaje, kiedy ostatnio ćwiczono dany czas, zaznacza próg 80% i pozwala zmienić kolejność. Stuknięcie czasu rozpoczyna jego rundę.
+- „Mądre powtórki” w „Postępach”: poprawianie błędów, odświeżanie dawno niećwiczonych czasów oraz rundy z wzorców zmian, np. *e → ie*. Gdy trwa inna runda, aplikacja najpierw pyta, czy ją zakończyć.
+- Runda rozpoczęta w „Postępach” wraca po zakończeniu do „Postępów”.

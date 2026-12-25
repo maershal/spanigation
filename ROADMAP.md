@@ -53,6 +53,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 31. **Kopia prywatna.** Eksport do jednego pliku ze sprawdzeniem ([decyzje](DECISIONS.md) 301 i 302) jest w kodzie, po testach na emulatorze, i czeka na odbiór właściciela. Odtwarzanie jest następnym etapem.
 32. **Nawigacja w Poradniku.** Postęp czytania, filtr nieprzeczytanych, szukanie w ramkach i tabelach, przyciski sekcji i „Dalej w dziale” ([decyzja](DECISIONS.md) 310) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 33. **Poradnik i ćwiczenia.** Linki do przewodników po odsłonięciu rozwiązania i karta „Poćwicz w ćwiczeniach” w przewodniku ([decyzja](DECISIONS.md) 311) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
+35. **Postępy i „Mądre powtórki”.** Trzy wskaźniki, orientacyjny pasek A1–C2, sortowanie czasów z rundą po stuknięciu oraz ekran „Mądre powtórki” ([decyzja](DECISIONS.md) 314) są w kodzie i czekają na testy na emulatorze oraz odbiór właściciela.
 
 ## Przygotowanie treści
 

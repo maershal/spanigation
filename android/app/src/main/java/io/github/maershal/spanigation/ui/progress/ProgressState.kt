@@ -5,9 +5,13 @@ import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.ProgressPeriod
 import io.github.maershal.spanigation.domain.learning.ProgressRepository
 import io.github.maershal.spanigation.domain.learning.ProgressStats
+import io.github.maershal.spanigation.domain.learning.Score
+import io.github.maershal.spanigation.domain.learning.SmartPracticeSummary
 import io.github.maershal.spanigation.domain.learning.Streak
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import io.github.maershal.spanigation.ui.library.RoundStart
+import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
@@ -21,7 +25,29 @@ data class ProgressState(
     val opensPractice: Boolean = false,
     /** The last command stored nothing. */
     val failed: Boolean = false,
+    val sort: TenseSort = TenseSort.ORDER,
+    /** Null until it has been read, or when it cannot be read. */
+    val smart: SmartPracticeSummary? = null,
+    val readGuideIds: Set<String> = emptySet(),
+    val start: RoundStart = RoundStart(),
 )
+
+/** How the tenses are listed: as everywhere, from the lowest share or from the longest unpractised. */
+enum class TenseSort {
+    ORDER,
+    WEAKEST,
+    OLDEST,
+    ;
+
+    fun sorted(tenses: Map<VerbCategory, Score>, lastDays: Map<VerbCategory, LocalDate>): List<Pair<VerbCategory, Score>> {
+        val inOrder = tenses.toList().sortedBy { it.first }
+        return when (this) {
+            ORDER -> inOrder
+            WEAKEST -> inOrder.sortedBy { (_, score) -> score.independent.toDouble() / score.total }
+            OLDEST -> inOrder.sortedBy { (tense, _) -> lastDays[tense] ?: LocalDate.MIN }
+        }
+    }
+}
 
 sealed interface ProgressContent {
     data object Loading : ProgressContent

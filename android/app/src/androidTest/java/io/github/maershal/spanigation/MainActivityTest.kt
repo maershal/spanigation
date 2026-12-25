@@ -27,6 +27,7 @@ import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -447,6 +448,52 @@ class MainActivityTest {
         tap("Zakończ rundę")
         waitFor("Ćwicz")
     }
+
+    /** Every round started from the progress leads back to the screen it was started from. */
+    @Test
+    fun roundsStartFromTheProgressAndLeadBackToIt() {
+        startRound()
+        knowIt(1)
+        waitFor("Karta 2 z 10")
+        back()
+        openSection("Postępy")
+        waitFor("Skuteczność według czasu")
+        val before = storedAttempts()
+        val tense = hasText("Ostatnio: dzisiaj") and hasClickAction()
+        composeRule.waitUntilAtLeastOneExists(tense, TIMEOUT)
+        composeRule.onAllNodes(tense).onFirst().performScrollTo().performClick()
+        waitFor("Zakończ i ćwicz")
+        composeRule.onNodeWithText("Zakończ i ćwicz").performClick()
+        waitFor("Karta 1 z 10")
+        composeRule.onNodeWithContentDescription("Wróć do postępów").performScrollTo().performClick()
+        waitFor("Skuteczność według czasu")
+
+        tap("Otwórz mądre powtórki")
+        waitForTitle("Mądre powtórki")
+        composeRule.onNode(section("Postępy")).assertIsSelected()
+        waitFor("-car / -gar / -zar")
+        tap("e → ie")
+        waitFor("Zakończ i ćwicz")
+        composeRule.onNodeWithText("Zakończ i ćwicz").performClick()
+        waitFor("Karta 1 z 10")
+        assertEquals("One tense only", 0L, read("$OPEN_QUESTIONS AND itemId NOT LIKE '%.pres._%'") { it.getLong(0) })
+        waitUntilNone("Runda snajperska")
+        composeRule.onNodeWithContentDescription("Wróć do mądrych powtórek").performScrollTo().performClick()
+        waitForTitle("Mądre powtórki")
+        // The same pattern resumes its round without a question.
+        tap("e → ie")
+        waitFor("Karta 1 z 10")
+        back()
+        waitForTitle("Mądre powtórki")
+        back()
+        waitFor("Skuteczność według czasu")
+        assertEquals("Grades of the ended rounds stay", before, storedAttempts())
+        openSection("Dzisiaj")
+        tap("Zakończ rundę")
+        waitFor("Ćwicz")
+    }
+
+    private fun waitUntilNone(text: String) = composeRule.waitUntilDoesNotExist(hasText(text), TIMEOUT)
 
     /** Below the tenses of a verb, in a list that builds only what is visible. */
     private fun scrollToItem(text: String) = composeRule.waitUntil(TIMEOUT) {

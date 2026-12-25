@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.progress
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -8,7 +9,10 @@ import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -28,10 +32,13 @@ import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.SessionRequest
+import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.ui.library.FocusStart
 import io.github.maershal.spanigation.ui.progress.ProgressActions
 import io.github.maershal.spanigation.ui.progress.ProgressScreen
 import io.github.maershal.spanigation.ui.progress.ProgressViewModel
@@ -40,6 +47,7 @@ import java.time.ZoneOffset
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -61,6 +69,8 @@ class ProgressFlowTest {
     }
     private val opened = mutableListOf<FormSlot>()
     private var visitsToday = 0
+    private var visitsSmart = 0
+    private var started = 0
 
     @Test
     fun withoutAnswersTheScreenOnlyLeadsToToday() {
@@ -68,6 +78,7 @@ class ProgressFlowTest {
         waitFor("Jeszcze bez odpowiedzi")
         compose.onNodeWithText("%", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Aktywność").assertDoesNotExist()
+        for (text in listOf("Seria dni", "Mądre powtórki", "Pokrycie A1–C2")) compose.onNodeWithText(text).assertDoesNotExist()
         tap("Przejdź do „Dzisiaj”")
         assertEquals(1, visitsToday)
     }
@@ -86,6 +97,87 @@ class ProgressFlowTest {
         tap("Powtórz błędy · 1 forma")
         compose.waitUntil(TIMEOUT) { db.long("SELECT COUNT(*) FROM sessions WHERE correctionsOnly AND openKind IS NOT NULL") == 1L }
         waitFor("Wznów · karta 1/1")
+    }
+
+    @Test
+    fun keyNumbersCoverageAndLastDaysAreShown() {
+        playRound(mistakes = 1)
+        // The places in the ranking come in another pack.
+        db.execute("UPDATE verbs SET rank = 1")
+        show()
+        waitFor("Seria dni")
+        compose.onNode(hasText("1") and hasText("Seria dni") and hasText("najlepsza: 1")).performScrollTo().assertIsDisplayed()
+        compose.onNode(hasText("90%") and hasText("Skuteczność") and hasText("7 dni")).assertIsDisplayed()
+        compose.onNode(hasText("1") and hasText("Rundy") and hasContentDescription("Ukończone rundy: 1. Odpowiedzi: 10.")).assertIsDisplayed()
+        waitFor("Orientacyjny szacunek pokrycia — nie egzamin CEFR.")
+        compose.onNode(hasContentDescription("Pokrycie materiału: A1 ", substring = true)).performScrollTo().assertIsDisplayed()
+        // Nothing but the preterite is in this library, so nine forms on their way count for a part of A2.
+        waitFor("Szacunek: A1")
+        waitFor("Błędy do poprawy: 1 · wygasające czasy: 0")
+        waitFor("Ostatnio: dzisiaj")
+        tap("Otwórz mądre powtórki")
+        assertEquals(1, visitsSmart)
+
+        tap("Najsłabsze")
+        compose.onNode(hasText("Najsłabsze") and hasClickAction()).assertIsSelected()
+        waitFor("Ostatnio: dzisiaj")
+    }
+
+    @Test
+    fun tenseStartsItsRoundAndAsksBeforeEndingAnother() {
+        playRound()
+        val open = runBlocking { (sessions.start(SessionRequest(ItemKind.FORM)) as StartResult.Started).session.id }
+        show()
+        tap(PRETERITE)
+        waitFor("Zakończyć otwartą rundę?")
+        compose.onNodeWithText("Anuluj").performClick()
+        compose.waitUntilDoesNotExist(hasText("Zakończyć otwartą rundę?"), TIMEOUT)
+        assertEquals(open, runBlocking { sessions.resume(ItemKind.FORM) }?.id)
+        assertEquals(0, started)
+
+        tap(PRETERITE)
+        waitFor("Zakończ i ćwicz")
+        compose.onNodeWithText("Zakończ i ćwicz").performClick()
+        waitForStart(1)
+        val round = checkNotNull(runBlocking { sessions.resume(ItemKind.FORM) })
+        assertNotEquals(open, round.id)
+        assertEquals(setOf(VerbCategory.PRETERITE), round.filter.forms.categories)
+        // The same tense goes on with its round.
+        tap(PRETERITE)
+        waitForStart(2)
+        assertEquals(round.id, runBlocking { sessions.resume(ItemKind.FORM) }?.id)
+    }
+
+    /** The open round stays, because there is nothing to ask instead of it. */
+    @Test
+    fun tenseWithoutAnyFormLeftSaysSo() {
+        playRound()
+        db.execute("UPDATE forms SET active = 0")
+        show()
+        tap(PRETERITE)
+        waitFor("Nie ma tu teraz form do ćwiczenia.")
+        assertEquals(0, started)
+    }
+
+    @Test
+    fun numbersAndTensesFitASmallScreenInTheLightTheme() = checkSmallScreen(isDark = false)
+
+    @Test
+    fun numbersAndTensesFitASmallScreenInTheDarkTheme() = checkSmallScreen(isDark = true)
+
+    private fun checkSmallScreen(isDark: Boolean) {
+        playRound(mistakes = 1)
+        show(isSmall = true, isDark = isDark)
+        waitFor("Seria dni")
+        val tiles = listOf("Seria dni", "Skuteczność", "Rundy").map { compose.onNodeWithText(it).performScrollTo().assertIsDisplayed() }
+        val tops = tiles.map { it.getUnclippedBoundsInRoot().top }
+        assertEquals("One under another", 3, tops.distinct().size)
+        for (choice in listOf("Kolejność", "Najsłabsze", "Najdawniej ćwiczone")) {
+            compose.onNode(hasText(choice) and hasClickAction()).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
+        compose.onNode(hasText(PRETERITE) and hasClickAction()).performScrollTo().assertHeightIsAtLeast(48.dp)
+        compose.onNode(hasText("Otwórz mądre powtórki") and hasClickAction()).performScrollTo().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithText("Orientacyjny szacunek pokrycia — nie egzamin CEFR.").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -146,8 +238,8 @@ class ProgressFlowTest {
         sessions.close(checkNotNull(sessions.resume(ItemKind.FORM)).id)
     }
 
-    private fun show(isSmall: Boolean = false) = compose.setContent {
-        SpanigationTheme(darkTheme = isSmall) {
+    private fun show(isSmall: Boolean = false, isDark: Boolean = isSmall) = compose.setContent {
+        SpanigationTheme(darkTheme = isDark) {
             if (isSmall) {
                 DeviceConfigurationOverride(
                     DeviceConfigurationOverride.ForcedSize(DpSize(320.dp, 640.dp)) then DeviceConfigurationOverride.FontScale(2f),
@@ -165,11 +257,19 @@ class ProgressFlowTest {
             ProgressViewModel(progress, sessions, settings, SavedStateHandle())
         }
         val state by model.state.collectAsStateWithLifecycle()
+        LaunchedEffect(state.start.state) {
+            if (state.start.state == FocusStart.Opened) {
+                model.settle()
+                started++
+            }
+        }
         ProgressScreen(
             state,
             ProgressActions(
                 onPeriod = model::choosePeriod, onGoal = model::setGoal, onRepeat = model::repeatMistakes,
-                onOpenForm = { opened += it }, onToday = { visitsToday++ },
+                onOpenForm = { opened += it }, onToday = { visitsToday++ }, onSmart = { visitsSmart++ },
+                onSort = model::chooseSort, onPractiseTense = model::practiseTense, onReplaceRound = model::replaceOpenRound,
+                onSettled = model::settle,
             ),
         )
     }
@@ -183,7 +283,14 @@ class ProgressFlowTest {
 
     private fun waitFor(text: String) = compose.waitUntilExactlyOneExists(hasText(text), TIMEOUT)
 
+    /** A plain variable does not make the test wait for the work that the screen still has to do. */
+    private fun waitForStart(count: Int) = compose.waitUntil(TIMEOUT) {
+        compose.waitForIdle()
+        started == count
+    }
+
     private companion object {
+        val PRETERITE = VerbCategory.PRETERITE.nameEs
         const val TIMEOUT = 10_000L
     }
 }

@@ -2,10 +2,13 @@ package io.github.maershal.spanigation.data.learning
 
 import androidx.room.withTransaction
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.data.db.TenseCountRow
 import io.github.maershal.spanigation.data.db.slotOf
+import io.github.maershal.spanigation.data.db.toDomain
 import io.github.maershal.spanigation.data.library.MAX_VARIABLES
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.ActivityMap
+import io.github.maershal.spanigation.domain.learning.ChangedForm
 import io.github.maershal.spanigation.domain.learning.ConfusionHistory
 import io.github.maershal.spanigation.domain.learning.FormMistake
 import io.github.maershal.spanigation.domain.learning.HardForm
@@ -18,7 +21,9 @@ import io.github.maershal.spanigation.domain.learning.ProgressStats
 import io.github.maershal.spanigation.domain.learning.ReviewQueue
 import io.github.maershal.spanigation.domain.learning.ReviewSchedule
 import io.github.maershal.spanigation.domain.learning.Score
+import io.github.maershal.spanigation.domain.learning.SmartPracticeSummary
 import io.github.maershal.spanigation.domain.learning.Streak
+import io.github.maershal.spanigation.domain.learning.TenseBandStep
 import java.time.Clock
 import java.time.LocalDate
 import java.time.ZoneId
@@ -47,9 +52,7 @@ class RoomProgressRepository(
     override val streak: Flow<Streak> = updates("attempts", "sessions")
         .map { Streak.of(dao.answersByDay().map { LocalDate.ofEpochDay(it.localDay) }, today()) }.distinctUntilChanged()
 
-    override fun progress(period: ProgressPeriod): Flow<ProgressStats> = updates(
-        "attempts", "sessions", "review_states", "forms", "verbs", "exercises", "exercise_forms", "practice_exclusions",
-    ).map { database.withTransaction { read(period, today()) } }.distinctUntilChanged()
+    override fun progress(period: ProgressPeriod): Flow<ProgressStats> = updates(*PROGRESS_TABLES).map { database.withTransaction { read(period, today()) } }.distinctUntilChanged()
 
     override fun mastery(verbId: String): Flow<Map<String, Mastery>> =
         database.invalidationTracker.createFlow("review_states", "forms")
@@ -58,6 +61,40 @@ class RoomProgressRepository(
     override val confusions: Flow<ConfusionHistory> = updates(
         "attempts", "sessions", "forms", "verbs", "answers", "exercise_forms", "practice_exclusions",
     ).map { database.withTransaction { readConfusions(today()) } }.distinctUntilChanged()
+
+    override val smartSummary: Flow<SmartPracticeSummary> =
+        updates(*PROGRESS_TABLES).map { database.withTransaction { readSmartSummary(today()) } }.distinctUntilChanged()
+
+    override suspend fun changedForms(category: VerbCategory): List<ChangedForm> =
+        // No verb has an empty ID, so none is left out.
+        database.libraryDao().changedForms(category.code, category.persons.map { it.code }, verbId = "")
+            .groupBy { it.block.formId to it.block.answer }
+            .map { (_, rows) ->
+                ChangedForm(slotOf(rows.first().verbId, category.code, rows.first().person), rows.map { it.block.toDomain() })
+            }
+
+    private suspend fun readSmartSummary(today: LocalDate): SmartPracticeSummary {
+        val week = checkNotNull(ProgressPeriod.WEEK.range(today))
+        val (fresh, steady) = dao.clearedMistakesSince(week.start.toEpochDay()).partition { it.step == 1 }
+        val forms = dao.formsByCategoryBandAndStep()
+        return SmartPracticeSummary(
+            today = today,
+            toClearByTense = dao.mistakesByTense().byTense(),
+            freshlyClearedByTense = fresh.map { TenseCountRow(it.category, it.count) }.byTense(),
+            steadyClearedByTense = steady.map { TenseCountRow(it.category, it.count) }.byTense(),
+            lastDayByTense = lastDays(),
+            dueByTense = dao.dueByTense(today.toEpochDay()).byTense(),
+            practisedTenses = forms.map { tenseOf(it.category) }.toSet(),
+            top100Count = forms.filter { it.band == 100 }.sumOf { it.forms },
+        )
+    }
+
+    private suspend fun lastDays() = dao.lastDayByTense().associate { tenseOf(it.category) to LocalDate.ofEpochDay(it.lastDay) }
+
+    private fun List<TenseCountRow>.byTense(): Map<VerbCategory, Int> =
+        groupingBy { tenseOf(it.category) }.fold(0) { sum, row -> sum + row.count }.toSortedMap()
+
+    private fun tenseOf(code: String): VerbCategory = checkNotNull(VerbCategory.fromCode(code))
 
     private suspend fun readConfusions(today: LocalDate): ConfusionHistory {
         val learning = database.learningDao()
@@ -90,6 +127,11 @@ class RoomProgressRepository(
             activity = ActivityMap(today, days.filterKeys { it > today.minusDays(ActivityMap.DAYS.toLong()) }),
             results = results(range?.start?.toEpochDay() ?: Long.MIN_VALUE, range?.endInclusive?.toEpochDay() ?: Long.MAX_VALUE),
             queue = queue(),
+            completedRounds = dao.completedRounds(),
+            totalAnswers = days.values.sum(),
+            lastDayByTense = lastDays(),
+            dueByTense = dao.dueByTense(today.toEpochDay()).byTense(),
+            coverageRows = dao.formsByCategoryBandAndStep().map { TenseBandStep(tenseOf(it.category), it.band, it.step, it.forms) },
         )
     }
 
@@ -103,7 +145,7 @@ class RoomProgressRepository(
             helped = methods.sumOf { it.helped },
             accentMistakes = methods.sumOf { it.accents },
             byTense = dao.resultsByTense(from, to)
-                .associate { checkNotNull(VerbCategory.fromCode(it.category)) to Score(it.independent, it.total) }
+                .associate { tenseOf(it.category) to Score(it.independent, it.total) }
                 .toSortedMap(),
             hardForms = dao.hardForms(from, to, HARD_FORMS).map {
                 HardForm(slotOf(it.verbId, it.category, it.person), it.lemma, Score(it.independent, it.total))
@@ -123,5 +165,10 @@ class RoomProgressRepository(
 
     private companion object {
         const val HARD_FORMS = 10
+
+        /** Everything that [progress] and [smartSummary] are read from. */
+        val PROGRESS_TABLES = arrayOf(
+            "attempts", "sessions", "review_states", "forms", "verbs", "exercises", "exercise_forms", "practice_exclusions",
+        )
     }
 }

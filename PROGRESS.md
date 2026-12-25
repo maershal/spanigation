@@ -37,6 +37,8 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Postępy” na dolnym pasku pokazują cel dzienny, serię dni, mapę ostatnich 12 tygodni, samodzielne odpowiedzi według sposobu i czasu dla wybranego okresu, trudne formy oraz to, ile form stoi na każdym kroku powtórek. Trudna forma otwiera się od razu w swojej odmianie. „Dzisiaj” ma cel ułożony z 20 płytek ze znakami ćwiczonych czasów i liczby w skrótach. Ten sam mur, wynik według czasu i klikalna lista „Do powtórki” są na końcu rundy i quizu.
 
+- U góry „Postępów” stoją seria dni, skuteczność i ukończone rundy, a pod nimi orientacyjny pasek pokrycia A1–C2, który nie jest egzaminem CEFR. Czasy można ułożyć od najsłabszych lub najdawniej ćwiczonych, a stuknięcie czasu rozpoczyna jego rundę. „Mądre powtórki” zbierają błędy do poprawy, dawno niećwiczone czasy i wzorce zmian. Otwarta runda jest zamykana dopiero po potwierdzeniu.
+
 - „Macierz pomyłek” w „Postępach” pokazuje, które czasy, osoby i konkretne formy są podawane zamiast innych, z ostatnich 30 dni albo z całej historii. Czasy tworzą siatkę „pytanie × Twój wpis”; stuknięte pole pokazuje mylone formy, rundę z tej pary i przewodnik. „Runda snajperska” ćwiczy do 10 form z najczęściej mylonych par, a „Ćwicz tę parę” jedną parę. Pomyłki sprzed wersji 7 bazy są w osobnej sekcji.
 
 - „Ćwicz tylko *hacer*” na ekranie czasownika rozpoczyna rundę z jednego czasownika, a „Mapa opanowania” pokazuje dla każdego czasu i osoby, czy forma jest nowa, w nauce czy pewna.
@@ -196,6 +198,25 @@ Niewykonane: TalkBack, prawdziwy telefon.
 Wymagające właściciela: Pixel 8 Pro z prawdziwym Gboardem w obu motywach, TalkBack na pasku akcentu.
 
 Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przykład po wyborze opcji stoją pod przyciskami, trzeba do nich przewinąć.
+
+## Postępy i „Mądre powtórki”
+
+2026-12-25 ([decyzja](DECISIONS.md) 314). Wskaźniki, pasek A1–C2, sortowanie i start rundy z wiersza czasu oraz ekran `progress/smart`. Baza zostaje w wersji 7, a DataStore, uprawnienia, biblioteki, `content/` i `APPROVED_*` bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny. W `docs/01-Wymagania.md` dopisano tylko jedno zdanie w brzmieniu właściciela.
+
+Wykonane w chmurze:
+- 480 testów lokalnych, lint bez błędów i kompilacja, także testów na emulator.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `StatsDaoTest`, `ProgressFlowTest`, `SmartPracticeFlowTest`, `ConfusionFlowTest` i `SessionRepositoryTest` przeszły. W `MainActivityTest` nie przeszedł tylko `turnedPhoneKeepsTheQueryAndTheSections`, czyli znane ograniczenie symulacji. W `VerbFlowTest` nie przeszedł `unfoldingATenseReadsOnlyThatOneUntilTheLibraryChanges`, który nie przechodzi tam także bez tych zmian, a `narrowDarkScreenWithLargeTextReachesEverything` nie przeszedł w długim przebiegu, a osobno przeszedł.
+- Zrzuty obu ekranów w obu motywach na 411 dp oraz na 320 dp z tekstem 200%.
+
+Niewykonane: emulator, telefon, TalkBack.
+
+Zasady szacunku i zachowania:
+- Każdy czas danego poziomu waży tyle samo, przewodniki dają 20% wyniku, a forma w nauce liczy się za 0,35 formy pewnej. Poziom B2 obejmuje też 5 czasów, których nie ma jeszcze w aplikacji, więc dziś nie dojdzie do 100%.
+- Próg 80% w wierszu czasu czytnik ekranu dostaje jako stan wiersza, a nie jako opis zastępujący jego tekst.
+- „Odśwież wszystkie wygasające” pojawia się od dwóch takich czasów. Przy jednym robiłby to samo co przycisk czasu.
+- Każda runda rozpoczęta w „Postępach”, także „Powtórz błędy”, wraca do „Postępów”.
+
+Wymagające właściciela: Pixel 8 Pro w obu motywach (wskaźniki, pasek A1–C2, trzyczęściowy pasek błędów) i TalkBack.
 
 ## Przewodniki gramatyczne, fala 2
 

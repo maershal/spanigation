@@ -22,4 +22,10 @@ interface ProgressRepository {
 
     /** Emits again after every change of grades, content, exclusions from practice or the local date. */
     val confusions: Flow<ConfusionHistory>
+
+    /** Emits again as [progress]. */
+    val smartSummary: Flow<SmartPracticeSummary>
+
+    /** Forms of one tense that change something besides the ending, those switched off in practice too. */
+    suspend fun changedForms(category: VerbCategory): List<ChangedForm>
 }
