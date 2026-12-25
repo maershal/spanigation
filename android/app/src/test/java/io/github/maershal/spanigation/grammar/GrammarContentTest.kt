@@ -9,6 +9,10 @@ import io.github.maershal.spanigation.domain.grammar.APPROVED_GUIDES
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarExample
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
+import io.github.maershal.spanigation.domain.grammar.GuideCatalog
+import io.github.maershal.spanigation.domain.grammar.GuideIcon
+import io.github.maershal.spanigation.domain.grammar.GuideMeta
+import io.github.maershal.spanigation.domain.grammar.GuideTopic
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
 import io.github.maershal.spanigation.domain.library.ContentTrust
@@ -32,6 +36,12 @@ class GrammarContentTest {
         assertEquals(Guides.files.map { it.nameWithoutExtension }.toSet(), guides.map { it.id }.toSet())
         assertEquals("Once each", 5, guides.size)
         assertEquals("The easiest first", guides.sortedBy { it.level }, guides)
+    }
+
+    /** A guide without a topic would land in the last group with the sign of a plain book. */
+    @Test
+    fun everyGuideHasATopic() {
+        for (guide in guides) assertTrue(guide.id, GuideCatalog.hasExplicitTopic(guide))
     }
 
     @Test
@@ -135,6 +145,9 @@ class GrammarContentTest {
             "\"kind\": \"TIP\"" to "\"kind\": \"OTHER\"",
             "\"id\": \"wybor\"" to "\"id\": \"sprawdz\"",
             "\"summaryPl\"" to "\"summary\"",
+            "\"schemaVersion\": 1" to "\"schemaVersion\": 1, \"topic\": \"other\"",
+            "\"schemaVersion\": 1" to "\"schemaVersion\": 1, \"icon\": \"emoji\"",
+            "\"schemaVersion\": 1" to "\"schemaVersion\": 1, \"keywords\": [\" \"]",
         )
         for ((old, new) in changes) {
             assertTrue(old, old in text)
@@ -142,6 +155,16 @@ class GrammarContentTest {
         }
         val end = Regex("\"highlightEnd\": \\d+")
         assertThrows(IllegalArgumentException::class.java) { parseGuide(text.replaceFirst(end, "\"highlightEnd\": 999")) }
+    }
+
+    @Test
+    fun guideMayNameItsPlaceOnTheShelf() {
+        val text = Guides.files.single { it.nameWithoutExtension == "ser-vs-estar" }.readText()
+        val plain = parseGuide(text)
+        assertEquals(listOf(null, null, emptyList<String>(), null), with(plain) { listOf(topic, icon, keywords, order) })
+        val fields = "\"schemaVersion\": 1, \"topic\": \"nouns\", \"icon\": \"tag\", \"keywords\": [\"rodzaj\"], \"order\": 3"
+        val placed = parseGuide(text.replaceFirst("\"schemaVersion\": 1", fields))
+        assertEquals(GuideMeta(GuideTopic.NOUNS, GuideIcon.TAG, listOf("rodzaj"), 3), GuideCatalog.metaOf(placed))
     }
 
     @Test
@@ -164,7 +187,7 @@ class GrammarContentTest {
         }
     }
 
-    private fun GrammarGuide.texts(): List<String> = listOf(titlePl, summaryPl) + sections.map { it.titlePl } + blocks.flatMap { block ->
+    private fun GrammarGuide.texts(): List<String> = listOf(titlePl, summaryPl) + keywords + sections.map { it.titlePl } + blocks.flatMap { block ->
         fun whole(spans: List<TextSpan>) = spans.joinToString("") { it.text }
         when (block) {
             is GrammarBlock.Prose -> listOf(whole(block.text))

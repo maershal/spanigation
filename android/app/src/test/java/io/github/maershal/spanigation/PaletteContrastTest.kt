@@ -2,7 +2,9 @@ package io.github.maershal.spanigation
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import io.github.maershal.spanigation.domain.grammar.GuideTopic
 import io.github.maershal.spanigation.ui.confusion.cellColors
+import io.github.maershal.spanigation.ui.grammar.topicColors
 import io.github.maershal.spanigation.ui.theme.DarkPalette
 import io.github.maershal.spanigation.ui.theme.LightPalette
 import org.junit.Assert.assertEquals
@@ -36,6 +38,7 @@ class PaletteContrastTest {
                 "label on the main button" to (p.onAccent to p.accent),
                 "vowel without an accent" to (p.vowel to p.background),
                 "vowel with an accent" to (p.vowel to p.selection),
+                "words found in a guide" to (p.vowel to p.card),
             )
             for ((pair, colors) in pairs) {
                 val ratio = contrast(colors.first, colors.second)
@@ -52,6 +55,17 @@ class PaletteContrastTest {
             for (colors in steps.distinct()) {
                 val ratio = contrast(colors.digit, colors.fill)
                 assertTrue("$name: number on ${colors.fill} is $ratio:1", ratio >= 4.5f && colors.fill.alpha == 1f)
+            }
+        }
+    }
+
+    @Test
+    fun topicColorsReachRequiredContrast() {
+        for ((name, palette) in mapOf("light" to LightPalette, "dark" to DarkPalette)) {
+            for (topic in GuideTopic.entries) {
+                val (field, sign) = topicColors(topic, palette)
+                val ratio = contrast(sign, field)
+                assertTrue("$name: $topic is $ratio:1", ratio >= 4.5f && field.alpha == 1f && sign.alpha == 1f)
             }
         }
     }

@@ -41,8 +41,6 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -124,15 +122,13 @@ private val GRID_WIDTH = 840.dp
 
 /**
  * "Biblioteka": all verbs, from A to Z or by frequency, in a list or in columns. After a return from a verb the focus is
- * on it again. [onTenseGuides] opens the pages about the tenses themselves, [onGrammar] the guides to other topics. [onOpenVerb] also gets the tense and the form that were found, when there is no doubt which ones.
+ * on it again. [onOpenVerb] also gets the tense and the form that were found, when there is no doubt which ones.
  */
 @Composable
 fun LibraryScreen(
     state: LibraryState,
     actions: LibraryActions,
     onImport: () -> Unit,
-    onTenseGuides: () -> Unit,
-    onGrammar: () -> Unit,
     onOpenVerb: (verbId: String, tense: VerbCategory?, formId: String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -199,7 +195,7 @@ fun LibraryScreen(
                 state = gridState,
                 contentPadding = PaddingValues(bottom = 16.dp),
             ) {
-                wide { TitleRow(onImport, onTenseGuides, onGrammar) }
+                wide { TitleRow(onImport) }
                 stickyHeader { SearchField(field) }
                 when (results) {
                     VerbResults.Loading -> wide { LoadingRow() }
@@ -346,10 +342,8 @@ private fun JumpButton(letters: List<LetterStart>, onJump: (index: Int) -> Unit)
     )
 }
 
-/** The guides and the import are needed less often than the list, so one button opens them. */
 @Composable
-private fun TitleRow(onImport: () -> Unit, onTenseGuides: () -> Unit, onGrammar: () -> Unit) {
-    var isOpen by remember { mutableStateOf(false) }
+private fun TitleRow(onImport: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -360,25 +354,7 @@ private fun TitleRow(onImport: () -> Unit, onTenseGuides: () -> Unit, onGrammar:
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.weight(1f).semantics { heading() },
         )
-        Box {
-            CardIconButton(R.drawable.ic_book, stringResource(R.string.verbs_more), onClick = { isOpen = true })
-            DropdownMenu(isOpen, onDismissRequest = { isOpen = false }, shape = MaterialTheme.shapes.small) {
-                val items = listOf(
-                    R.string.guides_title to onTenseGuides,
-                    R.string.grammar_title to onGrammar,
-                    R.string.library_import to onImport,
-                )
-                for ((label, onOpen) in items) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(label), style = MaterialTheme.typography.bodyLarge) },
-                        onClick = {
-                            isOpen = false
-                            onOpen()
-                        },
-                    )
-                }
-            }
-        }
+        CardIconButton(R.drawable.ic_import, stringResource(R.string.library_import), onImport)
     }
 }
 
@@ -852,11 +828,11 @@ private val PreviewState = LibraryState(
 @Preview(locale = "pl")
 @Composable
 private fun LibraryScreenPreview() {
-    SpanigationTheme(darkTheme = false) { LibraryScreen(PreviewState, NoActions, onImport = {}, onTenseGuides = {}, onGrammar = {}, onOpenVerb = { _, _, _ -> }) }
+    SpanigationTheme(darkTheme = false) { LibraryScreen(PreviewState, NoActions, onImport = {}, onOpenVerb = { _, _, _ -> }) }
 }
 
 @Preview(locale = "pl", widthDp = 320, fontScale = 2f)
 @Composable
 private fun LibraryScreenDarkLargeTextPreview() {
-    SpanigationTheme(darkTheme = true) { LibraryScreen(PreviewState, NoActions, onImport = {}, onTenseGuides = {}, onGrammar = {}, onOpenVerb = { _, _, _ -> }) }
+    SpanigationTheme(darkTheme = true) { LibraryScreen(PreviewState, NoActions, onImport = {}, onOpenVerb = { _, _, _ -> }) }
 }

@@ -381,3 +381,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` (2026-12-25).
 - [ ] Przy 320 dp z tekstem 200% skrajne godziny dotykają ramki osi, a po przesunięciu paska wyróżnione słowo bywa przy dolnej krawędzi ekranu.
 - [ ] Na telefonie z TalkBackiem: czytanie trzech przycisków Suwaka czasu i działanie gestu przeciągania w bok obok przewijania ekranu.
+
+## Po Poradniku
+- [ ] Testy na emulatorze: `SectionBarTest`, `MainActivityTest`, `LibraryFlowTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`, `DataStoreGuideProgressRepositoryTest`.
+- [ ] Rozważyć włączenie pliku DataStore `guide_progress` do kopii prywatnej (`04`/`05`).
+- [ ] Na telefonie z TalkBackiem: czytanie kafelków, liczników „X z Y” i pięciu zakładek na dolnym pasku.
+- [ ] Obejrzeć oba motywy na 320 dp z tekstem 200% i sprawdzić, czy „Poradnik” i „Biblioteka” nie zawijają się nieoczekiwanie na 411 dp na prawdziwym silniku czcionek.

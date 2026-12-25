@@ -17,11 +17,18 @@ data class GrammarGuide(
     val relatedCategories: List<VerbCategory>,
     val sections: List<GrammarSection>,
     val trust: ContentTrust,
+    /** The group, sign and place of the guide on the shelf, if its file names them. See [GuideCatalog.metaOf]. */
+    val topic: GuideTopic? = null,
+    val icon: GuideIcon? = null,
+    /** Words that lead to the guide besides its own texts. */
+    val keywords: List<String> = emptyList(),
+    val order: Int? = null,
 ) {
     init {
         require(titlePl.isNotBlank() && summaryPl.isNotBlank()) { "$id has no title or summary" }
         require(sections.isNotEmpty() && sections.map { it.id }.toSet().size == sections.size) { "$id has wrong sections" }
         require(blocks.count { it is GrammarBlock.InlineQuizRef } <= 1) { "$id has more than one quiz" }
+        require(keywords.all { it.isNotBlank() }) { "$id has a blank keyword" }
     }
 
     val blocks: List<GrammarBlock> get() = sections.flatMap { it.blocks }

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -38,6 +39,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
@@ -69,11 +71,12 @@ fun TenseGuidesScreen(
     onBack: () -> Unit,
     activeCategories: Set<VerbCategory> = emptySet(),
     startsWithMap: Boolean = false,
+    @StringRes backLabel: Int = R.string.guide_hub_back,
 ) {
     var showsMap by rememberSaveable { mutableStateOf(startsWithMap) }
     ScreenColumn {
         val title = if (showsMap) R.string.map_title else R.string.guides_title
-        ScreenHeader(stringResource(title), R.string.guides_back_to_library, onBack) {
+        ScreenHeader(stringResource(title), backLabel, onBack) {
             IconButton({ showsMap = !showsMap }, Modifier.size(48.dp)) {
                 Icon(
                     painter = painterResource(if (showsMap) R.drawable.ic_list else R.drawable.ic_grid),
@@ -97,32 +100,39 @@ private fun Tenses(@StringRes title: Int, tenses: List<VerbCategory>, onOpen: (V
         Column {
             for (tense in tenses) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(role = Role.Button) { onOpen(tense) }
-                        .heightIn(min = 56.dp)
-                        .padding(vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    WithTenseTile(tense, 36.dp, Modifier.weight(1f)) {
-                        Column {
-                            Text(spanish(tense.nameEs), fontWeight = FontWeight.Bold)
-                            Text(
-                                text = anchorText(tense.formation.anchor),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                    Icon(
-                        painter = painterResource(R.drawable.ic_chevron_right),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                TenseRow(tense) { onOpen(tense) }
             }
         }
+    }
+}
+
+/** The sign, the name and one sentence of a tense, leading to its guide. */
+@Composable
+internal fun TenseRow(tense: VerbCategory, onOpen: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onOpen)
+            .heightIn(min = 56.dp)
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        WithTenseTile(tense, 36.dp, Modifier.weight(1f)) {
+            Column {
+                // At 200% on a small phone "Pluscuamperfecto" alone is wider than the line.
+                Text(spanish(tense.nameEs), fontWeight = FontWeight.Bold, style = LocalTextStyle.current.copy(hyphens = Hyphens.Auto))
+                Text(
+                    text = anchorText(tense.formation.anchor),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        Icon(
+            painter = painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

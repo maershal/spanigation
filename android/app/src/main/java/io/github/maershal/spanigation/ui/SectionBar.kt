@@ -51,6 +51,7 @@ import io.github.maershal.spanigation.ui.theme.LocalPalette
 enum class Section(val route: String, @param:StringRes val label: Int, @param:DrawableRes val icon: Int) {
     TODAY("home", R.string.home_title, R.drawable.ic_today),
     QUIZZES("quizzes", R.string.quiz_title, R.drawable.ic_quiz),
+    GUIDE("guide", R.string.guide_title, R.drawable.ic_book),
     LIBRARY("library", R.string.library_title, R.drawable.ic_library),
     PROGRESS("progress", R.string.progress_title, R.drawable.ic_progress),
 }
@@ -89,7 +90,7 @@ fun WithSections(selected: Section?, onSelect: (Section) -> Unit, screen: @Compo
 @Composable
 private fun sectionInsets(sides: WindowInsetsSides) = WindowInsets.systemBars.union(WindowInsets.displayCutout).only(sides)
 
-/** Unlike the bar of Material it grows with the text: into two rows once a label would not fit in one line. */
+/** Unlike the bar of Material it grows with the text: into more rows once a label would not fit in one line. */
 @Composable
 fun SectionBar(selected: Section, sections: List<Section>, onSelect: (Section) -> Unit) {
     Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.Center) {
@@ -105,9 +106,14 @@ fun SectionBar(selected: Section, sections: List<Section>, onSelect: (Section) -
             val labels = sections.map { stringResource(it.label) }
             val width = minOf(maxWidth, MAX_BAR_WIDTH)
             val style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
-            val fitsInRow = fitInOneRow(labels, style, width, gap = 0.dp, padding = ITEM_SIDE * 2)
+            val perRow = when {
+                fitInOneRow(labels, style, width, gap = 0.dp, padding = ITEM_SIDE * 2) -> sections.size
+                // Four sections look better in two equal rows.
+                sections.size > 4 && fitInOneRow(labels, style, width, gap = 0.dp, padding = ITEM_SIDE * 2, columns = 3) -> 3
+                else -> 2
+            }
             Column(Modifier.widthIn(max = MAX_BAR_WIDTH).selectableGroup()) {
-                for (row in if (fitsInRow) listOf(sections) else sections.chunked(2)) {
+                for (row in sections.chunked(perRow)) {
                     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                         for (section in row) {
                             SectionItem(section, section == selected, Modifier.weight(1f).fillMaxHeight()) { onSelect(section) }

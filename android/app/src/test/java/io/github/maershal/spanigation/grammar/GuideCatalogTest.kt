@@ -1,0 +1,91 @@
+package io.github.maershal.spanigation.grammar
+
+import io.github.maershal.spanigation.domain.content.Level
+import io.github.maershal.spanigation.domain.grammar.GuideCatalog
+import io.github.maershal.spanigation.domain.grammar.GuideIcon
+import io.github.maershal.spanigation.domain.grammar.GuideLevelBand
+import io.github.maershal.spanigation.domain.grammar.GuideMeta
+import io.github.maershal.spanigation.domain.grammar.GuideTopic
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class GuideCatalogTest {
+    private val guides = Guides.all
+    private val ser = guide("ser-vs-estar")
+
+    private fun guide(id: String) = guides.single { it.id == id }
+
+    @Test
+    fun everyGuideHasItsTopicAndSign() {
+        val expected = mapOf(
+            "ser-vs-estar" to (GuideTopic.VERBS to GuideIcon.BALANCE),
+            "indefinido-vs-imperfecto" to (GuideTopic.VERBS to GuideIcon.TIMELINE),
+            "subjuntivo" to (GuideTopic.VERBS to GuideIcon.MOOD),
+            "imperativo-zaimki" to (GuideTopic.VERBS to GuideIcon.COMMAND),
+            "por-vs-para" to (GuideTopic.PREPOSITIONS to GuideIcon.ARROW),
+        )
+        assertEquals(expected, guides.associate { guide -> guide.id to GuideCatalog.metaOf(guide).let { it.topic to it.icon } })
+        assertTrue(guides.all { GuideCatalog.metaOf(it).keywords.isNotEmpty() })
+    }
+
+    @Test
+    fun fileOfAGuideComesBeforeTheDefaults() {
+        val own = ser.copy(topic = GuideTopic.SENTENCE, icon = GuideIcon.SOUND, keywords = listOf("wymowa"), order = 1)
+        assertEquals(GuideMeta(GuideTopic.SENTENCE, GuideIcon.SOUND, listOf("wymowa"), 1), GuideCatalog.metaOf(own))
+        val onlyOrder = GuideCatalog.metaOf(ser.copy(order = 5))
+        assertEquals(GuideCatalog.DEFAULTS.getValue(ser.id).copy(order = 5), onlyOrder)
+    }
+
+    @Test
+    fun unknownGuideStillHasAPlace() {
+        val unknown = ser.copy(id = "nowy")
+        assertFalse(GuideCatalog.hasExplicitTopic(unknown))
+        assertTrue(GuideCatalog.hasExplicitTopic(unknown.copy(topic = GuideTopic.NOUNS)))
+        assertEquals(GuideMeta(GuideTopic.SENTENCE, GuideIcon.BOOK, emptyList(), Int.MAX_VALUE), GuideCatalog.metaOf(unknown))
+    }
+
+    @Test
+    fun topicsWithoutGuidesAreLeftOut() {
+        val groups = GuideCatalog.groupByTopic(guides.reversed())
+        assertEquals(listOf(GuideTopic.VERBS, GuideTopic.PREPOSITIONS), groups.keys.toList())
+        assertEquals(
+            listOf("ser-vs-estar", "indefinido-vs-imperfecto", "subjuntivo", "imperativo-zaimki"),
+            groups.getValue(GuideTopic.VERBS).map { it.id },
+        )
+        assertEquals(emptyMap<GuideTopic, Any>(), GuideCatalog.groupByTopic(emptyList()))
+    }
+
+    @Test
+    fun levelsWithoutGuidesAreLeftOut() {
+        val groups = GuideCatalog.groupByLevel(guides.reversed())
+        assertEquals(listOf(Level.A2, Level.B1), groups.keys.toList())
+        assertEquals(listOf("ser-vs-estar", "indefinido-vs-imperfecto"), groups.getValue(Level.A2).map { it.id })
+        assertEquals(listOf("subjuntivo", "imperativo-zaimki", "por-vs-para"), groups.getValue(Level.B1).map { it.id })
+    }
+
+    @Test
+    fun onlyBandsWithGuidesCanBeChosen() {
+        assertEquals(listOf(GuideLevelBand.ALL, GuideLevelBand.A1_A2, GuideLevelBand.B1), GuideCatalog.availableBands(guides))
+        assertEquals(listOf(GuideLevelBand.ALL), GuideCatalog.availableBands(emptyList()))
+        val narrow = GuideLevelBand.entries - GuideLevelBand.ALL
+        for (level in Level.entries) assertEquals("$level", 1, narrow.count { it.matches(level) })
+        assertTrue(GuideLevelBand.B2.matches(Level.C2))
+    }
+
+    @Test
+    fun sectionsAreCounted() {
+        assertEquals(5, GuideCatalog.sectionCount(ser))
+        assertEquals(6, GuideCatalog.sectionCount(guide("imperativo-zaimki")))
+        assertEquals("With the time slider", 6, GuideCatalog.sectionCount(guide("indefinido-vs-imperfecto")))
+    }
+
+    @Test
+    fun codesAreUniqueAndLeadBack() {
+        for (topic in GuideTopic.entries) assertEquals(topic, GuideTopic.fromCode(topic.code))
+        for (icon in GuideIcon.entries) assertEquals(icon, GuideIcon.fromCode(icon.code))
+        assertEquals(null, GuideTopic.fromCode("VERBS"))
+        assertEquals(listOf(GuideTopic.VERBS), GuideTopic.entries.filter { it.isFeatured })
+    }
+}

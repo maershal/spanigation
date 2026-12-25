@@ -13,6 +13,8 @@ import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
@@ -40,6 +42,7 @@ import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
+import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.domain.grammar.TimelineScene
 import io.github.maershal.spanigation.domain.grammar.TimelineVariant
@@ -51,8 +54,10 @@ import io.github.maershal.spanigation.ui.grammar.GrammarGuideScreen
 import io.github.maershal.spanigation.ui.grammar.GrammarNavigation
 import io.github.maershal.spanigation.ui.grammar.GrammarViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
+import java.io.IOException
 import java.time.ZoneId
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -95,6 +100,7 @@ class GrammarFlowTest {
         list = { db.context.assets.list(AssetGrammarRepository.FOLDER).orEmpty().toList() },
         open = { db.appAsset("${AssetGrammarRepository.FOLDER}/$it") },
     )
+    private var progress: GuideProgressRepository = MemoryGuideProgress()
     private var guideId = "ser-vs-estar"
     private val guide: GrammarGuide by lazy { runBlocking { grammar.guides().single { it.id == guideId } } }
     private val scenes by lazy { guide.blocks.filterIsInstance<GrammarBlock.TimeSlider>().single().scenes }
@@ -109,7 +115,7 @@ class GrammarFlowTest {
         fontScale: Float = 1f,
         source: GrammarRepository = grammar,
     ) {
-        viewModel = GrammarViewModel(guide.id, isInRound, source, db.repository, sessions, speaker)
+        viewModel = GrammarViewModel(guide.id, isInRound, source, db.repository, sessions, speaker, progress)
         val navigation = GrammarNavigation(
             onOpenVerb = { opened += it },
             onOpenTense = { opened += it.code },
@@ -216,6 +222,36 @@ class GrammarFlowTest {
         val tense = VerbCategory.IMPERFECT
         compose.onNodeWithText("Otwórz przewodnik po czasie: ${tense.nameEs}").performScrollTo().performClick()
         assertEquals(listOf("ser", tense.code), opened)
+    }
+
+    @Test
+    fun guideIsMarkedAsReadOnlyOnRequest() {
+        open()
+        val mark = compose.onNodeWithText(MARK).performScrollTo().assertIsOff().assertHeightIsAtLeast(48.dp)
+        mark.performClick().assertIsOn()
+        assertEquals(setOf(guide.id), runBlocking { progress.readIds.first() })
+        mark.performClick().assertIsOff()
+        assertEquals(emptySet<String>(), runBlocking { progress.readIds.first() })
+        assertEquals("Reading grades nothing", 0L, db.long("SELECT COUNT(*) FROM attempts"))
+    }
+
+    @Test
+    fun markThatCannotBeStoredSaysSo() {
+        var isBroken = true
+        val memory = MemoryGuideProgress()
+        progress = object : GuideProgressRepository by memory {
+            override suspend fun setRead(guideId: String, isRead: Boolean) {
+                if (isBroken) throw IOException("The disk is full")
+                memory.setRead(guideId, isRead)
+            }
+        }
+        open()
+        compose.onNodeWithText(MARK).performScrollTo().performClick()
+        waitFor(NOT_SAVED)
+        compose.onNodeWithText(MARK).assertIsOff()
+        isBroken = false
+        compose.onNodeWithText(MARK).performClick().assertIsOn()
+        compose.onNodeWithText(NOT_SAVED).assertDoesNotExist()
     }
 
     @Test
@@ -440,6 +476,8 @@ class GrammarFlowTest {
     private companion object {
         const val TIMEOUT = 30_000L
         const val SENTENCE = "grammar-quiz-01.01"
+        const val MARK = "Oznacz jako przeczytany"
+        const val NOT_SAVED = "Nie udało się zapisać. Spróbuj ponownie."
         const val START = "Sprawdź się · 1 zdanie"
     }
 }

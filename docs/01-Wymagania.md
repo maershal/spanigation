@@ -101,12 +101,13 @@ Interfejs powstaje natywnie w Kotlinie, w Jetpack Compose z Material 3. Polskie 
 
 ### Mapa ekranów
 
-Docelowo dolny pasek ma cztery pozycje z ikoną i podpisem. Pojawia się dopiero, gdy działają co najmniej dwie sekcje, i pokazuje tylko działające. W telefonie trzymanym poziomo te same pozycje stoją w kolumnie z lewej strony. Nie ma pustych zakładek ani pozycji „Kup Pro". Ustawienia otwiera się z Dzisiaj. Przełączanie zachowuje pozycję przewinięcia, wyszukiwanie i wybór w każdej sekcji. Podczas testu, treningu i quizu pasek znika. Górna strzałka i systemowe „Wstecz" prowadzą do tego samego miejsca; przy otwartej klawiaturze systemowe „Wstecz" najpierw ją chowa.
+Docelowo dolny pasek ma pięć pozycji z ikoną i podpisem. Pojawia się dopiero, gdy działają co najmniej dwie sekcje, i pokazuje tylko działające. W telefonie trzymanym poziomo te same pozycje stoją w kolumnie z lewej strony. Nie ma pustych zakładek ani pozycji „Kup Pro". Ustawienia otwiera się z Dzisiaj. Przełączanie zachowuje pozycję przewinięcia, wyszukiwanie i wybór w każdej sekcji. Podczas testu, treningu i quizu pasek znika. Górna strzałka i systemowe „Wstecz" prowadzą do tego samego miejsca; przy otwartej klawiaturze systemowe „Wstecz" najpierw ją chowa.
 
 | Sekcja | Co użytkownik może zrobić |
 |---|---|
 | **Dzisiaj** | Ćwicz → karta ↔ Książka → powrót do tej samej karty. Po ostatniej ocenie: podsumowanie. Osobno: Powtórz błędy, Zmień zestaw, Ustawienia. |
 | **Quizy** | Zdania z lukami → poziom i zestaw → pytanie → wyjaśnienie → następne pytanie lub podsumowanie. Osobno: lista dodatkowych ćwiczeń offline. |
+| **Poradnik** | Wyszukiwarka tematów i 20 czasów, wyróżniona karta „Koniugacje i czasy” (Mapa czasów i lista czasów), przewodniki gramatyczne według działu lub poziomu oraz oznaczanie przeczytanych. |
 | **Biblioteka** | Szukaj → hasło → wszystkie czasy lub przykłady → powrót do tej samej listy. Dodaj → ręcznie lub z paczki → podgląd → szkic → zatwierdzenie. |
 | **Postępy** | Okres → wyniki według sposobu odpowiedzi → lista trudnych form → powtórka lub podgląd w bibliotece. |
 
@@ -136,7 +137,7 @@ Presente, Pretérito imperfecto · wszystkie osoby
 Najtrudniejsza forma ostatnio
 hacer · él/ella/usted · Pretérito imperfecto     [>]
 
-(Dzisiaj)    Quizy    Biblioteka    Postępy
+(Dzisiaj)    Quizy    Poradnik    Biblioteka    Postępy
 ```
 
 „Wstecz" z karty wstrzymuje rundę bez oceny. Na ekranie Dzisiaj główny przycisk brzmi wtedy „Wznów · karta 4/10". Analogicznie „Wznów quiz" czeka w Quizach. Gdy nie ma błędów, zamiast nieaktywnego przycisku pojawia się „Brak błędów do powtórki". Jeśli na dziś wyczerpano materiał, pokaż najbliższy termin i „Zmień zestaw". Bez odliczania, serii dni i ekranów gratulacyjnych pomiędzy kartami.
@@ -319,7 +320,7 @@ Dodatkowe ćwiczenia. Poniżej filtrów quizu stoi karta «Ćwiczenia» z dział
 
 ### Dostępność, powrót i odbiór
 
-TalkBack odczytuje pozycję, hasło, znaczenie, kategorię i osobę. Rozwiązania przed odkryciem nie ma wśród elementów dostępności. Po odkryciu fokus przechodzi na odpowiedź, po ocenie na nowe pytanie. Hiszpańskie fragmenty mają oznaczenie języka es-ES. Karta przed odkryciem jest jednym przyciskiem, który odczytuje kategorię, osobę i instrukcję. Wiersze książki podają stan „rozwinięta" lub „zwinięta". Bloki odczytywane są jako jedna instrukcja słowna. Ikony z podpisami nie powtarzają etykiet. Przy powiększeniu tekstu przyciski i kolumny tabeli układają się pionowo. Jeśli podpisy nawigacji przestają się mieścić, cztery pozycje tworzą dwa rzędy po dwa przyciski. Pozwalamy przewijać ekran w pionie zamiast obcinać treść.
+TalkBack odczytuje pozycję, hasło, znaczenie, kategorię i osobę. Rozwiązania przed odkryciem nie ma wśród elementów dostępności. Po odkryciu fokus przechodzi na odpowiedź, po ocenie na nowe pytanie. Hiszpańskie fragmenty mają oznaczenie języka es-ES. Karta przed odkryciem jest jednym przyciskiem, który odczytuje kategorię, osobę i instrukcję. Wiersze książki podają stan „rozwinięta" lub „zwinięta". Bloki odczytywane są jako jedna instrukcja słowna. Ikony z podpisami nie powtarzają etykiet. Przy powiększeniu tekstu przyciski i kolumny tabeli układają się pionowo. Jeśli podpisy nawigacji przestają się mieścić w jednym rzędzie, pasek dobiera największą liczbę kolumn, w której żaden podpis nie łamie się w połowie słowa (przy pięciu pozycjach 3 + 2, a przy bardzo dużym tekście 2 + 2 + 1). Pozwalamy przewijać ekran w pionie zamiast obcinać treść.
 
 #### Kryteria odbioru na telefonie
 
@@ -666,7 +667,7 @@ Do prywatnej nauki zachowaj dowody pochodzenia już od początku. Przed udostęp
 **Zacznij od jednego modułu aplikacji.** Granice pakietów i czyste funkcje są ważniejsze od liczby modułów Gradle. Bez backendu, kont, synchronizacji w tle i uruchamiania modeli w telefonie. Nie buduj przeglądarki osadzającej prototyp. Z prototypu bierz zachowanie, nie traktuj jego demonstracyjnej pamięci sesji jako architektury docelowej.
 
 ```text
-Ekrany Compose    Dzisiaj / Ćwicz / Książka / Quizy / Biblioteka / Postępy
+Ekrany Compose    Dzisiaj / Ćwicz / Książka / Quizy / Poradnik / Biblioteka / Postępy
         ↓ zdarzenia                          ↑ niezmienny stan ekranu
 ViewModel         rozpocznij · oceń · wznów · sprawdź paczkę · zatwierdź
         ↓                                    ↑ Flow

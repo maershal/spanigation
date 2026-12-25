@@ -6,6 +6,8 @@ import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
+import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
+import io.github.maershal.spanigation.domain.grammar.NoGuideProgress
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.SessionFilter
@@ -42,6 +44,10 @@ data class GrammarGuideState(
     val opensQuiz: Boolean = false,
     /** The quiz could not be stored, so nothing has started. */
     val startFailed: Boolean = false,
+    /** Marked by the owner. Scrolling to the end marks nothing. */
+    val isRead: Boolean = false,
+    /** The last change of [isRead] could not be stored. */
+    val readSaveFailed: Boolean = false,
 )
 
 sealed interface GrammarContent {
@@ -81,10 +87,12 @@ interface GrammarGuideActions {
 
     fun startQuiz()
 
+    fun setRead(isRead: Boolean)
+
     fun retry()
 }
 
-/** One guide. With [isInRound] it offers no quiz, because it lies on top of a round. Reading it changes nothing. */
+/** One guide. With [isInRound] it offers no quiz, because it lies on top of a round. Reading it changes nothing but its own mark. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class GrammarViewModel(
     private val guideId: String,
@@ -93,11 +101,13 @@ class GrammarViewModel(
     private val library: LibraryRepository,
     private val sessions: SessionRepository,
     private val speaker: Speaker,
+    private val progress: GuideProgressRepository = NoGuideProgress,
 ) : ViewModel(), GrammarGuideActions {
     private data class Command(val opensQuiz: Boolean = false, val failed: Boolean = false)
 
     private val attempt = MutableStateFlow(0)
     private val command = MutableStateFlow(Command())
+    private val readSaveFailed = MutableStateFlow(false)
     private var busy = false
 
     private val content: Flow<GrammarContent> = attempt.flatMapLatest {
@@ -108,8 +118,10 @@ class GrammarViewModel(
         }.catch { emit(GrammarContent.Failed) }
     }
 
-    val state: StateFlow<GrammarGuideState> = combine(content, speaker.isAvailable, command) { content, canListen, command ->
-        GrammarGuideState(content, canListen, command.opensQuiz, command.failed)
+    val state: StateFlow<GrammarGuideState> = combine(
+        content, speaker.isAvailable, command, progress.readIds, readSaveFailed,
+    ) { content, canListen, command, readIds, readSaveFailed ->
+        GrammarGuideState(content, canListen, command.opensQuiz, command.failed, guideId in readIds, readSaveFailed)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), GrammarGuideState())
 
     private fun offers(quiz: GrammarBlock.InlineQuizRef?): Flow<QuizOffer> = when {
@@ -150,6 +162,19 @@ class GrammarViewModel(
     }
 
     fun quizOpened() = command.update { it.copy(opensQuiz = false) }
+
+    override fun setRead(isRead: Boolean) {
+        viewModelScope.launch {
+            readSaveFailed.value = try {
+                progress.setRead(guideId, isRead)
+                false
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                true
+            }
+        }
+    }
 
     /** A late tap may still carry a text that is not shown any more. */
     override fun listen(text: String) {

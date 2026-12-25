@@ -171,14 +171,14 @@ fun FoldArrow(isOpen: Boolean, atEnd: Boolean = false) {
 
 /**
  * Whether [labels] stand next to each other in equal parts of [width], each in one line, with [padding] at both sides
- * of a label. Two spare dp cover the rounding of every padding to whole pixels: one pixel short would break a word.
+ * of a label. Fewer [columns] than labels mean that the rest goes to further rows. Two spare dp cover the rounding of every padding to whole pixels: one pixel short would break a word.
  */
 @Composable
-fun fitInOneRow(labels: List<String>, style: TextStyle, width: Dp, gap: Dp, padding: Dp): Boolean {
+fun fitInOneRow(labels: List<String>, style: TextStyle, width: Dp, gap: Dp, padding: Dp, columns: Int = labels.size): Boolean {
     val measurer = rememberTextMeasurer(cacheSize = labels.size)
     val widest = labels.maxOf { measurer.measure(it, style, softWrap = false).size.width }
     return with(LocalDensity.current) {
-        widest <= ((width - gap * (labels.size - 1)) / labels.size - padding * 2 - 2.dp).toPx()
+        widest <= ((width - gap * (columns - 1)) / columns - padding * 2 - 2.dp).toPx()
     }
 }
 

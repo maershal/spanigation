@@ -10,6 +10,8 @@ import io.github.maershal.spanigation.domain.grammar.GrammarExample
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarSection
+import io.github.maershal.spanigation.domain.grammar.GuideIcon
+import io.github.maershal.spanigation.domain.grammar.GuideTopic
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.domain.grammar.TimelineScene
 import io.github.maershal.spanigation.domain.grammar.TimelineVariant
@@ -65,12 +67,20 @@ private data class GuideDto(
     val relatedVerbs: List<String>,
     val relatedCategories: List<String>,
     val sections: List<SectionDto>,
+    val topic: String? = null,
+    val icon: String? = null,
+    val keywords: List<String> = emptyList(),
+    val order: Int? = null,
 ) {
     fun toDomain(trust: ContentTrust) = GrammarGuide(
         id, titlePl, summaryPl, Level.valueOf(level), relatedVerbs,
         relatedCategories.map { requireNotNull(VerbCategory.fromCode(it)) { "Unknown tense $it in $id" } },
         sections.map { section -> GrammarSection(section.id, section.titlePl, section.blocks.map { it.toDomain() }) },
         trust,
+        topic?.let { requireNotNull(GuideTopic.fromCode(it)) { "Unknown topic $it in $id" } },
+        icon?.let { requireNotNull(GuideIcon.fromCode(it)) { "Unknown icon $it in $id" } },
+        keywords,
+        order,
     )
 }
 
