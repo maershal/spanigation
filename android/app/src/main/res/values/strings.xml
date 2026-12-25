@@ -217,6 +217,7 @@
     <string name="practice_also_correct">Poprawne też: %1$s</string>
     <string name="practice_field">Wpisz formę</string>
     <string name="practice_field_without">Wpisz formę bez %1$s</string>
+    <string name="practice_field_tense">Czas: %1$s</string>
     <string name="practice_keep_reflexive">Zachowaj %1$s, jeśli należą do odpowiedzi.</string>
     <string name="practice_blank">Wpisz formę albo wybierz „Nie wiem”.</string>
     <string name="practice_too_long">Tekst bez zmian. Limit: %1$d znaków.</string>
@@ -614,6 +615,13 @@
     <string name="activity_title">Aktywność</string>
     <string name="activity_summary">Dni z ćwiczeniami: %1$d z ostatnich %2$d. Odpowiedzi: %3$d.</string>
     <string name="activity_range">Od %1$s do %2$s. Kolumna to tydzień, od poniedziałku u góry. Dzisiaj ma obwódkę.</string>
+    <string name="activity_day_inspect">Sprawdź dzień</string>
+    <string name="activity_day_prev">Poprzedni dzień</string>
+    <string name="activity_day_next">Następny dzień</string>
+    <string name="activity_day_count">%1$s: %2$s</string>
+    <string name="activity_answers_one">%1$d odpowiedź</string>
+    <string name="activity_answers_few">%1$d odpowiedzi</string>
+    <string name="activity_answers_many">%1$d odpowiedzi</string>
     <string name="activity_none">brak</string>
     <string name="activity_little">mniej niż pół celu</string>
     <string name="activity_half">co najmniej pół celu</string>

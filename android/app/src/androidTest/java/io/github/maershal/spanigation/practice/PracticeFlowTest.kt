@@ -454,6 +454,8 @@ class PracticeFlowTest {
     fun typedAnswersAreCheckedOnceAndExplained() {
         openRound(AnswerMethod.TYPED)
         waitFor("Wpisz formę bez yo")
+        // The badge may be above the keyboard and out of sight.
+        waitFor("Czas: Indicativo · Pretérito indefinido")
         tap("Sprawdź")
         waitFor(BLANK)
         type("   ")

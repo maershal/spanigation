@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -32,6 +34,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,6 +44,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -103,6 +107,9 @@ private val MODE_PADDING = 8.dp
 
 /** The space between the fields and the axis below or the badge above. */
 private val AXIS_GAP = 8.dp
+
+/** Between the outermost labels and the ends of the axis. */
+private val LABELS_SIDE = 4.dp
 
 /** The part of the axis taken by the field at either side. */
 private const val SIDE_PART = 0.27f
@@ -193,10 +200,24 @@ private fun Explore(
 ) {
     val scene = scenes[index]
     val example = scene.variant(position).example
+    val sentenceView = remember { BringIntoViewRequester() }
+    // Another scene starts from its own position, which nobody has moved yet.
+    var lastPosition by remember(index) { mutableStateOf(position) }
+    LaunchedEffect(position) {
+        if (position != lastPosition) {
+            lastPosition = position
+            withFrameNanos {}
+            sentenceView.bringIntoView()
+        }
+    }
     SceneTitle(scene, index, scenes.size, R.string.timeline_explore_hint)
     TimeAxis(scene, position, onMove)
     PositionButtons(scene, position, onMove)
-    SentenceCard(example, isTranslated = true, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    SentenceCard(
+        example = example,
+        isTranslated = true,
+        modifier = Modifier.bringIntoViewRequester(sentenceView).semantics { liveRegion = LiveRegionMode.Polite },
+    )
     Panel { Reason(position, example) }
     ListenButton(example, listen)
     if (scenes.size > 1) {
@@ -542,15 +563,23 @@ private fun EventName(event: String) {
     )
 }
 
-/** Under quarters of the axis. Enlarged labels take turns in two rows, because they would run into each other. */
+/**
+ * Under quarters of the axis. Enlarged labels take turns in two rows, because they would run into each other. The first
+ * and the last one keep to the edges of their quarters, because in the middle they could reach the frame around the axis.
+ */
 @Composable
-private fun AxisLabels(labels: List<String>, color: Color) {
+internal fun AxisLabels(labels: List<String>, color: Color) {
     val style = MaterialTheme.typography.labelMedium
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val fits = fitInOneRow(labels, style, maxWidth, 0.dp, 2.dp)
+        val fits = fitInOneRow(labels, style, maxWidth - LABELS_SIDE * 2, 0.dp, 2.dp)
         val rowHeight = with(LocalDensity.current) { style.lineHeight.toDp() }
-        Row {
+        Row(Modifier.padding(horizontal = LABELS_SIDE)) {
             labels.forEachIndexed { index, label ->
+                val align = when (index) {
+                    0 -> Alignment.Start
+                    labels.lastIndex -> Alignment.End
+                    else -> Alignment.CenterHorizontally
+                }
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.size(width = 2.dp, height = 8.dp).background(color))
                     Text(
@@ -559,8 +588,9 @@ private fun AxisLabels(labels: List<String>, color: Color) {
                         style = style,
                         softWrap = false,
                         modifier = Modifier
+                            .align(align)
                             .padding(top = if (fits || index % 2 == 0) 0.dp else rowHeight)
-                            .wrapContentWidth(unbounded = true),
+                            .wrapContentWidth(align = align, unbounded = true),
                     )
                 }
             }
