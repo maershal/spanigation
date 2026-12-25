@@ -64,7 +64,7 @@ object AnswerGrader {
     }
 
     /** Drops the acute accent over vowels only: `ñ` and `ü` are different letters, not accents. */
-    private fun withoutAcute(key: String): String {
+    internal fun withoutAcute(key: String): String {
         val result = StringBuilder(key.length)
         var base = ' '
         for (char in Normalizer.normalize(key, Normalizer.Form.NFD)) {

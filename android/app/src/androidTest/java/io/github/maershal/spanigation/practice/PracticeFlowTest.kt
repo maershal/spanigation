@@ -467,11 +467,13 @@ class PracticeFlowTest {
         pause()
         field().performImeAction()
         waitFor("Sprawdź akcent")
-        waitFor("consegui → conseguí")
+        waitFor("Poprawna forma: conseguí")
+        waitFor("Twój wpis: consegui")
         waitFor("Oceniono: 1")
         methodButton().assert(hasText("Wpisuję")).assertIsNotEnabled()
         restart()
-        waitFor("consegui → conseguí")
+        waitFor("Poprawna forma: conseguí")
+        waitFor("Twój wpis: consegui")
         assertEquals(1, attempts())
         tap("Dalej")
 
@@ -559,10 +561,12 @@ class PracticeFlowTest {
         type("trabaje")
         tap("Sprawdź")
         waitFor("Sprawdź akcent")
-        waitFor("trabaje → trabajé")
+        waitFor("Poprawna forma: trabajé")
+        waitFor("Twój wpis: trabaje")
         compose.onNodeWithText("Umiem").assertDoesNotExist()
         restart()
-        waitFor("trabaje → trabajé")
+        waitFor("Poprawna forma: trabajé")
+        waitFor("Twój wpis: trabaje")
         assertEquals(1, attempts())
         tap("Podsumowanie")
 
@@ -578,6 +582,83 @@ class PracticeFlowTest {
         restart()
         waitFor("Twój wpis: comi")
         assertEquals(2, attempts())
+    }
+
+    @Test
+    fun causeOfAMistakeIsShownAndLeavesNoTrace() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Karta 1 z 10")
+        type("consegué")
+        tap("Sprawdź")
+        waitFor("Poprawna forma: conseguí")
+        waitFor("Twój wpis: consegué")
+        waitFor("To końcówka czasowników na -ar, a conseguir należy do grupy -ir.")
+        assertFalse("Said once", allTexts().any { it.startsWith("Zamiast") })
+        tap("Dalej")
+
+        waitFor("Karta 2 z 10")
+        type("aprendiste")
+        tap("Sprawdź")
+        waitFor("aprendiste to: tú · Pretérito perfecto simple (indefinido).")
+        waitFor("Dobry czas, inna osoba.")
+        tap("Dalej")
+        waitFor("Karta 3 z 10")
+        assertEquals(0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE draftText <> ''"))
+        assertFalse("No typed text is kept", db.dump().toString().contains("consegué"))
+    }
+
+    @Test
+    fun stepsOpenTheBookWithoutBeingHelp() {
+        openRound(AnswerMethod.TYPED)
+        waitFor("Karta 1 z 10")
+        compose.onNodeWithText(STEPS).assertDoesNotExist()
+        type("xyz")
+        tap("Sprawdź")
+        waitFor("Do powtórki")
+        tap(STEPS)
+        tap("Wróć do karty")
+        waitFor("Twój wpis: xyz")
+        assertEquals(0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE helped"))
+        tap("Dalej")
+
+        waitFor("Karta 2 z 10")
+        type(question().answers.first())
+        tap("Sprawdź")
+        waitFor("Dobrze!")
+        compose.onNodeWithText(STEPS).assertDoesNotExist()
+    }
+
+    /** As for *sea*, which nobody has explained: neither a dead button nor a guess about the stem. */
+    @Test
+    fun formWithoutAnExplanationHasNoSteps() {
+        runBlocking { db.loadStarterDeck() }
+        db.execute("UPDATE builds SET active = 0")
+        show(AnswerMethod.TYPED)
+        waitFor("Karta 1 z 10")
+        type("xyz")
+        tap("Sprawdź")
+        waitFor("Do powtórki")
+        waitFor("Twój wpis: xyz")
+        compose.onNodeWithText(STEPS).assertDoesNotExist()
+        tap("Książka")
+        waitFor("Brak objaśnienia budowy")
+    }
+
+    @Test
+    fun causeIsReachableOnSmallScreenWithLargeText() {
+        forcedSize = DpSize(320.dp, 560.dp)
+        openRound(AnswerMethod.TYPED)
+        waitFor("Karta 1 z 10")
+        type("consegui")
+        tap("Sprawdź")
+        waitFor("Sprawdź akcent")
+        for (dark in listOf(false, true)) {
+            darkTheme = dark
+            for (text in listOf("Poprawna forma: conseguí", "Twój wpis: consegui", STEPS, "Dalej")) {
+                compose.onNodeWithText(text).performScrollTo().assertIsDisplayed()
+            }
+            compose.onNodeWithText(STEPS).assertHeightIsAtLeast(48.dp)
+        }
     }
 
     @Test
@@ -1018,8 +1099,12 @@ class PracticeFlowTest {
         type("aprendio")
         tap("Sprawdź")
         waitFor(ACCENT_RETRY)
+        assertFalse("The rule would point at the place", allTexts().any { "Dlaczego akcent" in it || "Poprawna forma" in it })
+        settle()
         tap("Sprawdź")
-        waitFor("aprendio → aprendió")
+        waitFor("Poprawna forma: aprendió")
+        waitFor(LAST_SYLLABLE)
+        waitFor("Twój wpis: aprendio")
         assertEquals(2, attempts())
         assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE result = 'ACCENT'"))
     }
@@ -2271,6 +2356,49 @@ class PracticeFlowTest {
     }
 
     @Test
+    fun unrecognisedAnswerCanBeConfirmedAndTakenBack() {
+        speech.support.value = SpeechSupport.READY
+        openRound(AnswerMethod.SPOKEN)
+        waitFor(SPEAK)
+        val key = question().key
+        fun confirmIsRefused() {
+            compose.onNodeWithText(SAID_IT).assertDoesNotExist()
+            pause()
+            compose.runOnUiThread { model.confirmSpoken(key) }
+            compose.waitForIdle()
+            assertEquals(0, attempts())
+        }
+        confirmIsRefused()
+        tap(SPEAK)
+        waitFor("Słucham…")
+        confirmIsRefused()
+        tap("Zakończ mówienie")
+        waitFor("Telefon nic nie usłyszał. Powiedz jeszcze raz lub odkryj odpowiedź.")
+        confirmIsRefused()
+
+        tap(SPEAK)
+        hear("consigue")
+        waitFor(SAID_IT)
+        assertFalse(allTexts().any { "conseguí" in it })
+        settle()
+        tap(SAID_IT)
+        waitFor("Dobrze!")
+        waitFor("conseguí")
+        waitFor("Karta 1 z 10")
+        assertEquals(1, attempts())
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE answerMethod = 'SPOKEN' AND result = 'CORRECT' AND NOT helped"))
+        assertEquals(0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE draftText <> ''"))
+
+        tap(UNDO)
+        waitFor("Umiem")
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE voidedAt IS NOT NULL"))
+        assertEquals("REVEALED", question().phase.name)
+        tap("Powtórz")
+        waitFor("Karta 2 z 10")
+        assertEquals(1, db.long("SELECT COUNT(*) FROM attempts WHERE voidedAt IS NULL AND result = 'WRONG'"))
+    }
+
+    @Test
     fun spokenCardCanBeRevealedAndJudged() {
         speech.support.value = SpeechSupport.READY
         openRound(AnswerMethod.SPOKEN)
@@ -3087,6 +3215,10 @@ class PracticeFlowTest {
         const val TABLE = "Por fin conseguí una mesa."
         const val REVEAL = "Stuknij, aby pokazać odpowiedź"
         const val SPEAK = "Odpowiedz głosem"
+        const val SAID_IT = "Powiedziałem dobrze"
+        const val STEPS = "Krok po kroku"
+        const val LAST_SYLLABLE =
+            "Dlaczego akcent? W aprendió akcent pada na ostatnią sylabę, a słowo kończy się na samogłoskę, „n” lub „s”."
         const val NO_SPEECH = "Telefon nie rozpoznaje teraz hiszpańskiego bez internetu. Odpowiedz w myślach."
         const val NO_VOICE = "Brak głosu hiszpańskiego (es-ES), który działa bez internetu. Przeczytaj bezokolicznik i odpowiedz w myślach."
         const val NO_OPTIONS = "W bibliotece jest za mało podobnych form, żeby ułożyć opcje. Odpowiedz w myślach."

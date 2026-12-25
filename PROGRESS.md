@@ -9,8 +9,9 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby lub pojedyncze zaimki, miejsca w rankingu, regularność, końcówkę bezokolicznika, czasowniki zwrotne i ulubione. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
 - „Wybieram” daje najwyżej cztery opcje, a „Ze słuchu” czyta bezokolicznik zamiast go pokazywać. Gdy opcji lub głosu es-ES brakuje, karta jest zadana w myślach i mówi o tym. Z klawiaturą sprzętową działają skróty.
-- „Mówię” rozpoznaje odpowiedź na głos, tylko na telefonie i bez zapisywania nagrania. Zalicza poprawną formę, a po każdym innym wyniku można mówić ponownie albo odkryć odpowiedź i ocenić się samemu. Gdy telefon nie rozpoznaje hiszpańskiego bez internetu, tego sposobu nie ma, a opcje ćwiczeń mówią dlaczego.
+- „Mówię” rozpoznaje odpowiedź na głos, tylko na telefonie i bez zapisywania nagrania. Zalicza poprawną formę, a po każdym innym wyniku można mówić ponownie, wybrać „Powiedziałem dobrze” albo odkryć odpowiedź i ocenić się samemu. Gdy telefon nie rozpoznaje hiszpańskiego bez internetu, tego sposobu nie ma, a opcje ćwiczeń mówią dlaczego.
 - Sposób odpowiadania wybiera się jednym przyciskiem w nagłówku. W „Wpisuję” stuknięcie samogłoski we wpisanym słowie stawia lub zdejmuje akcent, a *ñ* i *ü* mają osobne przyciski. Po wyborze opcji, trafieniu głosem i odpowiedzi w quizie przyciski nie zmieniają miejsca.
+- Po błędzie we wpisanej odpowiedzi, w ćwiczeniach i quizach, karta pokazuje poprawną formę nad wpisaną, litera pod literą, i podaje przyczynę, gdy jest pewna, np. regułę akcentu, inny czasownik, brak zaimka lub zmiany w temacie. „Krok po kroku” otwiera budowę formy w książce, jeśli forma ma objaśnienie.
 - „Cofnij ocenę” cofa ostatnią ocenę: samoocenę z następnej karty lub podsumowania, wpisaną odpowiedź przed „Dalej”. Termin wraca do poprzedniego, a cofnięta ocena zostaje w historii.
 - „Podpowiedź” najpierw podaje typ zmiany i grupę czasownika, a za drugim razem początek odpowiedzi. Tylko drugi krok jest pomocą.
 - Ikona nad kartą otwiera opcje: ukryte znaczenie, zasada dla samego akcentu, tempo i samoczynne czytanie odpowiedzi, długość rundy. Bez głosu es-ES jest tam tylko rada, jak go zainstalować.
@@ -355,6 +356,22 @@ Wykonane w chmurze:
 Emulator, sześć tych samych klas na `588e053`: 57 z 58 testów. `DominoFlowTest.formCanBeTypedAndItsAccentPutWithTheBar` raz nie doczekał się „Dobrze!”, a w dwóch powtórkach przeszedł. Był niestabilny już wcześniej, a przyczyny nie ustalono. Po połączeniu z nawigacją Poradnika, na `d476819`: `GrammarFlowTest` i `GrammarNavigationTest`, 35 z 35. Pozostałych czterech klas na `d476819` nie powtórzono. Ręcznie na `d476819`, przy 411 dp: z przewodnika do „Domina”, stamtąd do obu przewodników i z powrotem do tego samego zdania oraz do tego samego miejsca przewodnika.
 
 Niewykonane: telefon, TalkBack.
+
+## Wyjaśnianie błędów
+
+2026-12-25 ([decyzja](DECISIONS.md) 313). Schemat bazy, uprawnienia, biblioteki, `content/` i `APPROVED_*` bez zmian. W specyfikacji jedno zdanie za zgodą właściciela. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Różnice względem polecenia:
+- Przy wyborze z opcji przyczyna i „Krok po kroku” stoją na karcie tylko wtedy, gdy mieszczą się w zachowanym miejscu. W przeciwnym razie są na końcu ekranu, żeby opcje i „Dalej” nie zmieniły położenia.
+- Dla form nieosobowych nie ma zdania „dobra osoba, inny czas”, bo nie mają osoby.
+- Pomyłka w *haber*, która daje inną formę tego samego czasownika (*hemos vuelto*), ma tylko opis osoby i czasu, bez osobnego dopisku o *haber*.
+
+Wykonane w chmurze:
+- Testy lokalne, lint i kompilacja, także testów na emulator, bez błędów. Reguły akcentu sprawdzono na wszystkich 10 931 akcentowanych wyrazach zatwierdzonej biblioteki: *hiato* 5966, *aguda* 4513, *esdrújula* 446, *dé* i *sé* 6, żadnego poza regułami.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `QuizFlowTest`, `ReviewRepositoryTest` i `LibraryRepositoryTest` przeszły. W `PracticeFlowTest` pięć testów nie przechodzi tam także bez tej zmiany albo jest tam niestabilnych (klawiatura ekranowa, przełącznik w książce, szybki powrót z książki). `accentCanBeCorrectedOnce` i `unrecognisedAnswerCanBeConfirmedAndTakenBack` nie przechodzą tam czasem pod obciążeniem, pierwszy także na `main`: stuknięcie w trakcie zapisu poprzedniego polecenia jest pomijane.
+- Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
+
+Niewykonane: emulator, telefon, TalkBack.
 
 ## Odpowiadanie głosem
 

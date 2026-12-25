@@ -91,6 +91,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -113,8 +114,11 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.AnswerDiagnosis
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
+import io.github.maershal.spanigation.domain.learning.DiffSpan
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
+import io.github.maershal.spanigation.domain.learning.VerticalDiff
 import io.github.maershal.spanigation.domain.library.ExplainedAnswer
 import io.github.maershal.spanigation.domain.library.FormChange
 import io.github.maershal.spanigation.domain.library.FormHint
@@ -161,6 +165,9 @@ private val OPTION_ROW = 60.dp
 
 /** How much less "Dalej" alone takes than the rating buttons. */
 private val NEXT_SAVING = 32.dp
+
+/** "Krok po kroku" with the space above it. */
+private val STEPS_HEIGHT = 52.dp
 
 /** Kept for the result of a choice: at least a verdict with one other form, at most what still looks like one card. */
 private val MIN_RESULT = 100.dp
@@ -278,6 +285,8 @@ private fun detailsHeight(room: Dp): Dp = when {
 private data class ResultPlace(
     val height: Dp,
     val columns: Int,
+    val hasDiagnosis: Boolean = false,
+    val hasSteps: Boolean = false,
     val hasExplanation: Boolean = false,
     val hasExample: Boolean = false,
 )
@@ -313,11 +322,17 @@ private fun resultPlace(card: PracticeStep.Card, state: PracticeState, room: Dp,
     val gap = 8.dp
     var used = feedbackHeight(checked.feedback) * fontScale
     if (checked.answers.size > 1) used += 24.dp * fontScale + gap
+    val diagnosis = checked.feedback.diagnosis?.let { textHeight(diagnosisText(it).text, LocalTextStyle.current, panelWidth) + 4.dp } ?: 0.dp
+    val hasDiagnosis = used + diagnosis <= height
+    if (hasDiagnosis) used += diagnosis
+    val steps = if (checked.hasSteps) STEPS_HEIGHT else 0.dp
+    val hasSteps = hasDiagnosis && used + steps <= height
+    if (hasSteps) used += steps
     val explanation = checked.explanation?.let { explanationHeight(it, panelWidth) + gap } ?: 0.dp
     val hasExplanation = used + explanation <= height
     if (hasExplanation) used += explanation
     val hasExample = hasExplanation && used + exampleHeight(card, state.canListen, panelWidth) + gap <= height
-    return ResultPlace(height, columns, hasExplanation, hasExample)
+    return ResultPlace(height, columns, hasDiagnosis, hasSteps, hasExplanation, hasExample)
 }
 
 /** An estimate from above, with the padding of the panel. The name of another form usually takes two lines. */
@@ -327,6 +342,9 @@ private fun feedbackHeight(feedback: Feedback): Dp = 44.dp + when (feedback) {
     is Feedback.Accent, is Feedback.Wrong -> 28.dp
     Feedback.DontKnow -> 0.dp
 }
+
+/** The way from the infinitive to the form, for a mistake in a form that somebody has explained. */
+private val CardStage.Checked.hasSteps get() = explanation?.build != null && feedback !is Feedback.Right
 
 @Composable
 private fun explanationHeight(explanation: ExplainedAnswer, width: Dp): Dp {
@@ -359,14 +377,20 @@ private fun detailsBelow(
         else -> null
     }
     val hasExample = stage is CardStage.Checked && result?.hasExample == false && card.example != null
-    if (explanation == null && !hasExample) return null
+    val diagnosis = (stage as? CardStage.Checked)?.feedback?.diagnosis?.takeIf { result?.hasDiagnosis == false }
+    val onOpenSteps = (stage as? CardStage.Checked)?.takeIf { result?.hasSteps == false }?.let { openSteps(card, it, actions) }
+    if (explanation == null && !hasExample && diagnosis == null && onOpenSteps == null) return null
     return {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (diagnosis != null || onOpenSteps != null) CardPanel { FeedbackCause(diagnosis, onOpenSteps) }
             explanation?.let { AnswerExplanation(it) }
             if (hasExample) ExampleBlock(card, canListen, actions)
         }
     }
 }
+
+private fun openSteps(card: PracticeStep.Card, stage: CardStage.Checked, actions: PracticeActions): (() -> Unit)? =
+    { actions.openBook(card.key) }.takeIf { stage.hasSteps }
 
 /** Recognition of speech is checked on every return, and the microphone never stays on in the background. */
 @Composable
@@ -510,14 +534,21 @@ private fun ColumnScope.Question(
             is CardStage.Checked -> if (result == null) {
                 Solution(stage.answers, Modifier.focusRequester(answerFocus))
                 OtherVariants(stage.answers)
-                CardPanel { FeedbackText(stage.feedback, isTyped = true) }
+                CardPanel { FeedbackText(stage.feedback, isTyped = true, onOpenSteps = openSteps(card, stage, actions)) }
                 stage.explanation?.let { AnswerExplanation(it) }
                 ExampleBlock(card, state.canListen, actions)
             } else {
                 AnswerLine { Solution(stage.answers, Modifier.focusRequester(answerFocus)) }
                 AnswerDetails(result.height) {
                     OtherVariants(stage.answers)
-                    CardPanel { FeedbackText(stage.feedback, isTyped = false) }
+                    CardPanel {
+                        FeedbackText(
+                            feedback = stage.feedback,
+                            isTyped = false,
+                            onOpenSteps = openSteps(card, stage, actions).takeIf { result.hasSteps },
+                            hasDiagnosis = result.hasDiagnosis,
+                        )
+                    }
                     if (result.hasExplanation) stage.explanation?.let { AnswerExplanation(it) }
                     if (result.hasExample) ExampleBlock(card, state.canListen, actions)
                 }
@@ -532,14 +563,14 @@ private fun ColumnScope.Question(
         }
         CardStage.Speaking -> Box {
             SelfAssessment(Modifier.reserved(), enabled = false, onRate = {})
-            Microphone(state.speech) {
+            Microphone(state.speech, onConfirmSpoken = { actions.confirmSpoken(card.key) }, onSpeak = {
                 // Only turning it on needs the permission.
                 if (state.speech.isListening) {
                     actions.speak(card.key)
                 } else {
                     withMicrophone({ actions.refuseMicrophone(card.key) }, { actions.speak(card.key) })
                 }
-            }
+            })
         }
         is CardStage.Choosing -> {
             Options(stage.options, result?.columns ?: 1, onChoose = { actions.choose(card.key, it) })
@@ -1126,9 +1157,12 @@ internal fun SelfAssessment(
     }
 }
 
-/** Stands where the rating buttons will be. [onSpeak] turns the microphone on and ends the answer. */
+/**
+ * Stands where the rating buttons will be. [onSpeak] turns the microphone on and ends the answer. [onConfirmSpoken] is
+ * offered only after an answer that the phone has not recognised.
+ */
 @Composable
-private fun Microphone(speech: SpeechState, onSpeak: () -> Unit) {
+private fun Microphone(speech: SpeechState, onSpeak: () -> Unit, onConfirmSpoken: (() -> Unit)? = null) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1148,6 +1182,9 @@ private fun Microphone(speech: SpeechState, onSpeak: () -> Unit) {
         if (speech.support == SpeechSupport.READY) {
             val label = if (speech.isListening) R.string.speech_stop else R.string.speech_start
             SideButton(stringResource(label), onSpeak, icon = R.drawable.ic_mic)
+        }
+        if (speech.problem == SpeechProblem.NOT_HEARD && heard != null && !speech.isListening && onConfirmSpoken != null) {
+            QuietButton(R.string.speech_said_it_right, onConfirmSpoken)
         }
         if (speech.problem == SpeechProblem.NO_PERMISSION) {
             val context = LocalContext.current
@@ -1372,9 +1409,17 @@ internal fun AboveKeyboard(problemCount: Int, field: BringIntoViewRequester, con
     }
 }
 
-/** What was picked is marked among the options, so only a typed answer is repeated here. */
+/**
+ * What was picked is marked among the options, so only a typed answer is repeated here. [onOpenSteps] leads to the
+ * build of the form. Without [hasDiagnosis] the caller shows the cause of the mistake somewhere else.
+ */
 @Composable
-internal fun FeedbackText(feedback: Feedback, isTyped: Boolean) {
+internal fun FeedbackText(
+    feedback: Feedback,
+    isTyped: Boolean,
+    onOpenSteps: (() -> Unit)? = null,
+    hasDiagnosis: Boolean = true,
+) {
     val palette = LocalPalette.current
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -1393,20 +1438,73 @@ internal fun FeedbackText(feedback: Feedback, isTyped: Boolean) {
             }
             is Feedback.Accent -> {
                 Verdict(R.string.result_accent, palette.error)
-                Text(spanish("${feedback.typed} → ${feedback.expected}"), textAlign = TextAlign.Center)
+                VerticalDiffBlock(feedback.typed, feedback.expected.takeIf { isTyped }) {
+                    Text(spanish("${feedback.typed} → ${feedback.expected}"), textAlign = TextAlign.Center)
+                }
             }
             is Feedback.OtherForm -> {
                 Verdict(R.string.result_other_form, palette.error)
-                if (isTyped) SpanishInPolish(R.string.result_typed, feedback.typed)
+                VerticalDiffBlock(feedback.typed, feedback.expected) {
+                    if (isTyped) SpanishInPolish(R.string.result_typed, feedback.typed)
+                }
                 for (slot in feedback.matches) SpanishInPolish(R.string.result_matched, feedback.typed, slotLabel(slot))
             }
             is Feedback.Wrong -> {
                 Verdict(R.string.result_wrong, palette.error)
-                if (isTyped) SpanishInPolish(R.string.result_typed, feedback.typed)
-                feedback.difference?.let { DifferenceText(it) }
+                VerticalDiffBlock(feedback.typed, feedback.expected) {
+                    if (isTyped) SpanishInPolish(R.string.result_typed, feedback.typed)
+                }
+                if (feedback.diagnosis == null) feedback.difference?.let { DifferenceText(it) }
             }
             Feedback.DontKnow -> Verdict(R.string.result_wrong, palette.error)
         }
+        FeedbackCause(feedback.diagnosis.takeIf { hasDiagnosis }, onOpenSteps.takeIf { feedback !is Feedback.Right })
+    }
+}
+
+/** Why the answer was wrong, and the way to the steps that lead to the right one. */
+@Composable
+private fun FeedbackCause(diagnosis: AnswerDiagnosis?, onOpenSteps: (() -> Unit)?) {
+    diagnosis?.let { Text(diagnosisText(it), textAlign = TextAlign.Center) }
+    if (onOpenSteps != null) QuietButton(R.string.result_steps, onOpenSteps)
+}
+
+/** The right form above the typed one, letter by letter, or [otherwise] when there are no letters to compare. */
+@Composable
+private fun VerticalDiffBlock(typed: String, expected: String?, otherwise: @Composable () -> Unit) {
+    val diff = remember(typed, expected) { expected?.let { VerticalDiff.between(typed, it) } }
+    if (expected == null || diff == null) return otherwise()
+    val palette = LocalPalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        val right = spanishInPolish(R.string.result_expected_form, expected)
+        DiffLine(diff.expected, R.drawable.ic_check, palette.success, TextDecoration.Underline, right)
+        DiffLine(diff.typed, R.drawable.ic_clear, palette.error, TextDecoration.LineThrough, spanishInPolish(R.string.result_typed, typed))
+    }
+}
+
+/** A screen reader gets the whole [description] instead of torn letters. */
+@Composable
+private fun DiffLine(spans: List<DiffSpan>, @DrawableRes icon: Int, color: Color, mark: TextDecoration, description: AnnotatedString) {
+    Row(
+        modifier = Modifier.clearAndSetSemantics { text = description },
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = color)
+        Text(
+            text = buildAnnotatedString {
+                for (span in spans) {
+                    val style = if (span.isChanged) {
+                        SpanStyle(color, fontWeight = FontWeight.Bold, textDecoration = mark, localeList = SpanishLocale)
+                    } else {
+                        SpanStyle(localeList = SpanishLocale)
+                    }
+                    withStyle(style) { append(span.text) }
+                }
+            },
+            style = MaterialTheme.typography.titleMedium,
+            color = LocalPalette.current.text,
+        )
     }
 }
 

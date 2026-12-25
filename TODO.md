@@ -423,3 +423,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Po dodaniu przewodnika `rodzajniki`: dopisać go w `ExerciseGuideLinks` do podpowiedzi `rodzajnik`.
 - [x] Decyzja właściciela: przewodnik o zdaniach z *si* jest powiązany z podpowiedzią `jesli` (2026-12-25).
 - [ ] Na telefonie z TalkBackiem: przycisk przewodnika pod oceną karty i powrót z ćwiczenia do przewodnika.
+
+## Po wyjaśnianiu błędów
+- [ ] Testy na emulatorze: `PracticeFlowTest`, `QuizFlowTest`, `ReviewRepositoryTest` i `LibraryRepositoryTest`.
+- [ ] Właściciel, na Pixelu 8 Pro: „Powiedziałem dobrze” po prawdziwym nierozpoznaniu mowy i „Cofnij ocenę” po nim.
+- [ ] Na telefonie z TalkBackiem: „Poprawna forma” i „Twój wpis” mają być czytane jako całe słowa.
+- [ ] Rozważyć nieosobową kolumnę `mistakeCode` w `attempts`, bez surowego tekstu. Wymaga `AutoMigration` i wpisu w `ENUM_COLUMNS` po PR #97.

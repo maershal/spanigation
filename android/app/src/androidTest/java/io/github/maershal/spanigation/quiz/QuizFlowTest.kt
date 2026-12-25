@@ -209,6 +209,33 @@ class QuizFlowTest {
     }
 
     @Test
+    fun mistakeInASentenceIsExplainedWithoutStepsNobodyHasWritten() {
+        startMixed()
+        type("fuy")
+        tap("Sprawdź")
+        waitFor("Poprawna forma: fui")
+        waitFor("Twój wpis: fuy")
+        waitFor("Zamiast y powinno być i.")
+        compose.onNodeWithText("Krok po kroku").assertDoesNotExist()
+    }
+
+    @Test
+    fun stepsOfAnExplainedFormOpenTheBookWithoutBeingHelp() {
+        startMixed(before = {
+            db.execute("INSERT INTO builds (formId, answer, rulePl, revision, active, batchId) SELECT 'ir.pret.1sg', 'fui', 'Inny wyraz', 1, 1, MAX(id) FROM import_batches")
+            db.execute("INSERT INTO build_blocks (formId, answer, position, op, text, replacement) VALUES ('ir.pret.1sg', 'fui', 0, 'replace', 'ir', 'fui')")
+        })
+        compose.onNodeWithText("Krok po kroku").assertDoesNotExist()
+        type("fuy")
+        tap("Sprawdź")
+        waitFor("Twój wpis: fuy")
+        tap("Krok po kroku")
+        tap("Wróć do karty")
+        waitFor("Twój wpis: fuy")
+        assertEquals(0, db.long("SELECT COUNT(*) FROM session_occurrences WHERE helped"))
+    }
+
+    @Test
     fun summaryNamesTheTenseOfTheSentenceAndOpensItsForm() {
         startMixed()
         type("iba")
