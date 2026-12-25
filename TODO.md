@@ -344,8 +344,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] TalkBack: przełącznik, pora i okno z dwoma polami.
 
 ## Po przeglądzie małych ekranów (PR 73), 320 dp z tekstem 200%
-- [ ] Szeroka tabela końcówek: przypiąć kolumnę osób, żeby po przesunięciu było widać, czyja jest końcówka.
-- [ ] „Wpisuję” z klawiaturą: w opisie pola podać też czas, bo polecenie jest wtedy przewinięte poza ekran.
+- [x] Szeroka tabela końcówek: przypiąć kolumnę osób, żeby po przesunięciu było widać, czyja jest końcówka.
+- [x] „Wpisuję” z klawiaturą: w opisie pola podać też czas, bo polecenie jest wtedy przewinięte poza ekran.
 - [ ] „Zmień zestaw”: dolny panel nadal zajmuje około 1/4 ekranu.
 - [ ] Te same ekrany w ciemnym motywie; na emulatorze obejrzano tylko jasny.
 
@@ -374,20 +374,20 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po „Domino”
 - [x] Zgoda właściciela na treść 25 wzorów w `content/exercises/domino.json` (2026-12-25).
 - [x] Testy na emulatorze: `DominoFlowTest`, `DominoNavigationTest`, `AllyNavigationTest`, `PracticeFlowTest`, `QuizFlowTest` (2026-12-25).
-- [ ] Przy 320 dp po „Wstaw” ekran zostaje przy polu, więc zmieniony kafelek widać dopiero po przewinięciu w górę.
+- [x] Przy 320 dp po „Wstaw” ekran zostaje przy polu, więc zmieniony kafelek widać dopiero po przewinięciu w górę.
 - [ ] Na telefonie z TalkBackiem: odczyt zmienionego kafelka („Os zamiast Me”) i kafelka w przerywanej ramce („wymaga poprawy”).
 - [ ] Na telefonie: wpisywanie formy bez podpowiedzi klawiatury i odsłuch całego zdania.
 
 ## Po Suwaku czasu
 - [x] Zgoda właściciela na 10 scen w `content/grammar/indefinido-vs-imperfecto.json` (2026-12-25).
 - [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` (2026-12-25).
-- [ ] Przy 320 dp z tekstem 200% skrajne godziny dotykają ramki osi, a po przesunięciu paska wyróżnione słowo bywa przy dolnej krawędzi ekranu.
+- [x] Przy 320 dp z tekstem 200% skrajne godziny dotykają ramki osi, a po przesunięciu paska wyróżnione słowo bywa przy dolnej krawędzi ekranu.
 - [ ] Na telefonie z TalkBackiem: czytanie trzech przycisków Suwaka czasu i działanie gestu przeciągania w bok obok przewijania ekranu.
 
 ## Po Poradniku
 - [x] Testy na emulatorze na `70fab60`: 111 ze 111.
 - [x] Poradnik zachowuje przewinięcie po zmianie motywu i obrocie telefonu, sprawdzone na emulatorze na `abd42d0`.
-- [ ] Rozważyć niższy pasek sekcji na 320 dp z tekstem 200%, bo trzy rzędy zajmują ok. 1/3 ekranu.
+- [x] Rozważyć niższy pasek sekcji na 320 dp z tekstem 200%, bo trzy rzędy zajmują ok. 1/3 ekranu.
 - [ ] Rozważyć włączenie pliku DataStore `guide_progress` do kopii prywatnej (`04`/`05`).
 - [ ] Na telefonie z TalkBackiem: czytanie kafelków, liczników „X z Y” i pięciu zakładek na dolnym pasku.
 - [x] Oba motywy na 320 dp z tekstem 200% i na 411 dp obejrzane na emulatorze: „Poradnik” i „Biblioteka” nie łamią się w słowie.
@@ -399,3 +399,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Obejrzeć nowe przewodniki w ciemnym motywie.
 - [ ] Sprawdzić na dle.rae.es: *constipado* („przeziębiony”), *diván* i *contestar*.
 - [ ] Na telefonie z TalkBackiem: tabela wymowy w „Alfabet, sylaby i akcent”, w której hiszpański głos czyta pojedyncze litery i końcówki.
+
+## Po szlifach UX i mapie aktywności
+- [ ] Testy na emulatorze: `SectionBarTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `DominoFlowTest`, `PracticeFlowTest`, `QuizFlowTest`, `ProgressFlowTest`, `HardestFormTest`, `MainActivityTest`.
+- [ ] Na telefonie właściciela (Pixel 8 Pro): 320 dp z tekstem 200% w obu motywach, czyli tabela końcówek, dolny pasek i Suwak czasu.
+- [ ] Na telefonie z TalkBackiem: „Sprawdź dzień”, „Poprzedni dzień” i „Następny dzień” pod mapą aktywności.
+- [ ] Na telefonie z otwartym Gboardem: nazwa czasu nad polem w „Wpisuję” i w quizie.
