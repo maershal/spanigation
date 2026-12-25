@@ -355,7 +355,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po znakach czasów i Mapie czasów
 - [x] Testy na emulatorze (2026-12-25): `TenseGuideFlowTest`, `QuizFlowTest`, `PracticeFlowTest`, `VerbFlowTest`, `ProgressFlowTest`, `MasteryCardTest`, `MainActivityTest`.
 - [ ] Na telefonie właściciela (Pixel 8 Pro), w obu motywach: czy znaki 32–40 dp są czytelne i czy dają się odróżnić.
-- [ ] Decyzja właściciela: nagłówek „Gdyby…” nad *condicional* i notka o *hablara* na mapie.
+- [x] Decyzja właściciela (2026-12-25): nagłówek „Co by było, gdyby…” nad *condicional* i notka o *hablara* z przykładem *ojalá hablara ahora*.
 - [ ] TalkBack: kolejność czytania dwóch stron mapy.
 
 ## Po siatce pomyłek i nowym końcu rundy
