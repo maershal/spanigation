@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import io.github.maershal.spanigation.data.backup.replaceAllPreferences
 import io.github.maershal.spanigation.data.backup.snapshotPreferences
 import io.github.maershal.spanigation.data.learning.FilterSnapshot
 import io.github.maershal.spanigation.domain.backup.SettingsSnapshot
@@ -36,27 +37,7 @@ import kotlinx.coroutines.flow.map
 class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : SettingsRepository, SettingsSnapshot {
     override val settings: Flow<Settings> = store.data
         .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-        .map { stored ->
-            val defaults = Settings()
-            Settings(
-                theme = ThemeChoice.entries.find { it.name == stored[THEME] } ?: defaults.theme,
-                answerMethod = AnswerMethod.entries.find { it.name == stored[ANSWER_METHOD] } ?: defaults.answerMethod,
-                practiceSet = stored[PRACTICE_SET]?.let(FilterSnapshot::decodeOrNull)?.forms ?: defaults.practiceSet,
-                verbOrder = VerbOrder.entries.find { it.name == stored[VERB_ORDER] } ?: defaults.verbOrder,
-                hideTranslation = stored[HIDE_TRANSLATION] ?: defaults.hideTranslation,
-                accentPolicy = AccentPolicy.entries.find { it.name == stored[ACCENT_POLICY] } ?: defaults.accentPolicy,
-                speechRate = stored[SPEECH_RATE]?.takeIf { it in Settings.SPEECH_RATES } ?: defaults.speechRate,
-                autoPlayTts = stored[AUTO_PLAY_TTS] ?: defaults.autoPlayTts,
-                verbLayout = VerbLayout.entries.find { it.name == stored[VERB_LAYOUT] } ?: defaults.verbLayout,
-                roundSize = stored[ROUND_SIZE]?.takeIf { it in Settings.ROUND_SIZES } ?: defaults.roundSize,
-                dailyGoal = stored[DAILY_GOAL]?.takeIf { it in Settings.DAILY_GOALS } ?: defaults.dailyGoal,
-                reminder = Reminder(
-                    isOn = stored[REMINDER_ON] ?: defaults.reminder.isOn,
-                    time = stored[REMINDER_MINUTE]?.takeIf { it in 0 until MINUTES_IN_DAY }
-                        ?.let { LocalTime.of(it / 60, it % 60) } ?: defaults.reminder.time,
-                ),
-            )
-        }
+        .map(::settingsOf)
 
     override suspend fun setTheme(theme: ThemeChoice) {
         store.edit { it[THEME] = theme.name }
@@ -111,7 +92,32 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
 
     override suspend fun snapshot(): Map<String, StoredPreference> = snapshotPreferences(store)
 
+    override suspend fun replaceAll(values: Map<String, StoredPreference>) = replaceAllPreferences(store, values)
+
     companion object {
+        /** Fails with a [ClassCastException] when a known key holds another type, which only a foreign file can do. */
+        internal fun settingsOf(stored: Preferences): Settings {
+            val defaults = Settings()
+            return Settings(
+                theme = ThemeChoice.entries.find { it.name == stored[THEME] } ?: defaults.theme,
+                answerMethod = AnswerMethod.entries.find { it.name == stored[ANSWER_METHOD] } ?: defaults.answerMethod,
+                practiceSet = stored[PRACTICE_SET]?.let(FilterSnapshot::decodeOrNull)?.forms ?: defaults.practiceSet,
+                verbOrder = VerbOrder.entries.find { it.name == stored[VERB_ORDER] } ?: defaults.verbOrder,
+                hideTranslation = stored[HIDE_TRANSLATION] ?: defaults.hideTranslation,
+                accentPolicy = AccentPolicy.entries.find { it.name == stored[ACCENT_POLICY] } ?: defaults.accentPolicy,
+                speechRate = stored[SPEECH_RATE]?.takeIf { it in Settings.SPEECH_RATES } ?: defaults.speechRate,
+                autoPlayTts = stored[AUTO_PLAY_TTS] ?: defaults.autoPlayTts,
+                verbLayout = VerbLayout.entries.find { it.name == stored[VERB_LAYOUT] } ?: defaults.verbLayout,
+                roundSize = stored[ROUND_SIZE]?.takeIf { it in Settings.ROUND_SIZES } ?: defaults.roundSize,
+                dailyGoal = stored[DAILY_GOAL]?.takeIf { it in Settings.DAILY_GOALS } ?: defaults.dailyGoal,
+                reminder = Reminder(
+                    isOn = stored[REMINDER_ON] ?: defaults.reminder.isOn,
+                    time = stored[REMINDER_MINUTE]?.takeIf { it in 0 until MINUTES_IN_DAY }
+                        ?.let { LocalTime.of(it / 60, it % 60) } ?: defaults.reminder.time,
+                ),
+            )
+        }
+
         private val THEME = stringPreferencesKey("theme")
         private val ANSWER_METHOD = stringPreferencesKey("answer_method")
         private val PRACTICE_SET = stringPreferencesKey("practice_set")

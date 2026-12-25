@@ -74,7 +74,7 @@ interface DraftDao {
 }
 
 /** An approved draft is recognised by its batch, so both facts are always stored together. */
-private const val IS_WAITING = "rejectedAt IS NULL AND packId IS NOT NULL " +
+internal const val IS_WAITING = "rejectedAt IS NULL AND packId IS NOT NULL " +
     "AND NOT EXISTS (SELECT 1 FROM import_batches WHERE draftId = drafts.id)"
 
 data class ChangeCountsRow(val added: Int, val changed: Int)

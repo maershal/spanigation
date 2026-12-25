@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 7) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 8) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
@@ -63,7 +63,9 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Suwak czasu” w przewodniku „Indefinido vs imperfecto” zmienia czas zdania razem z położeniem zdarzenia na osi. W „Ćwicz” użytkownik ustawia pasek do podanego zdania. Wynik zostaje tylko na ekranie.
 
-- „Kopia zapasowa” w „Ustawieniach” zapisuje całą bazę, ustawienia i przeczytane przewodniki do jednego pliku w wybranym miejscu. Sukces ogłasza dopiero po ponownym odczytaniu tego pliku i porównaniu sumy SHA-256. Plik nie jest zaszyfrowany. Odtwarzania jeszcze nie ma.
+- „Kopia zapasowa” w „Ustawieniach” zapisuje całą bazę, ustawienia i przeczytane przewodniki do jednego pliku w wybranym miejscu. Sukces ogłasza dopiero po ponownym odczytaniu tego pliku i porównaniu sumy SHA-256. Plik nie jest zaszyfrowany.
+
+- „Odtwórz kopię” w tej samej karcie czyta taki plik, sprawdza go w całości na boku i pokazuje „obecnie → po odtworzeniu”. Dopiero po potwierdzeniu zastępuje bibliotekę, oceny, terminy, szkice, trwającą rundę, przeczytane przewodniki i ustawienia. Zły plik niczego nie zmienia, a przerwane odtworzenie kończy się przy następnym uruchomieniu, zanim pokaże się nauka.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
@@ -256,6 +258,20 @@ Niewykonane: ciemny motyw, telefon, TalkBack.
 
 Różnica wobec opisu etapu: *el puente* i „ten most” mają ten sam rodzaj, więc w tabeli różnic z polskim stoi jako wyjątek, a zamiast „ten samochód” jest „to auto”.
 
+## Kopia prywatna: odtwarzanie
+
+2026-12-25 ([decyzje](DECISIONS.md) 303–306). Baza przechodzi z wersji 7 do 8: dochodzi tylko pusta tabela `pending_restore`. `docs/01-Wymagania.md`, `content/`, uprawnienia i biblioteki bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Sprawdzone:
+- Testy lokalne: 463 z 463. Lint bez nowych błędów, wersja próbna i release kompilują się.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `RestoreTest` 18 z 18, `BackupTest` 16 z 16, `BackupFlowTest` 19 z 19 (także 320 dp z tekstem 200% w obu motywach), `SettingsRepositoryTest`, `ReminderFlowTest`, `GrammarNavigationTest` i testy importu.
+- Tam też próba z rozdziału G03 w całej aplikacji (`MainActivityTest.restoredBackupBringsTheRoundBack`): zapis na trzeciej karcie, dalsza nauka, odtworzenie i „Wznów · karta 3/10” z tym samym pytaniem.
+- Na emulatorze (`2d829ae`): 82 z 82, w tym migracja 7 → 8 i próba G03 w całej aplikacji. Wcześniej próba G03 nie przeszła, bo sprawdzanie trwało ponad 30 s; teraz plik jest czytany raz zamiast dwa razy, a wiersze trafiają do bazy grupami.
+- Na emulatorze (`fe365a7`), po zmianie przewijania podglądu: `BackupFlowTest` i próba G03, 20 z 20. Ręcznie: odtworzenie po odinstalowaniu z „Wznów · karta 3/10” i tą samą kartą, motywem i przewodnikiem, rezygnacja, zapis obecnej kopii z podglądu, odmowa przy uciętym pliku oraz 411 i 320 dp w obu motywach.
+- Czas na emulatorze, kopia 25 MB: sprawdzanie 16–25 s w wersji próbnej i 13–30 s w codziennej, zastępowanie 14–25 s i 6–20 s. Komputer był obciążony, stąd rozrzut. Przed przyspieszeniem wersja próbna potrzebowała 48–54 s i 27–32 s.
+
+Niewykonane: pomiar i odsłuch z TalkBackiem na telefonie. Na telefonie właściciela niczego nie odtwarzano.
+
 ## Kopia prywatna: eksport
 
 2026-12-25 ([decyzje](DECISIONS.md) 301 i 302). Baza, uprawnienia, biblioteki i `content/` bez zmian. W `docs/01-Wymagania.md` jedno zdanie w brzmieniu właściciela.
@@ -356,6 +372,8 @@ Wykonane w chmurze:
 Emulator na `9fac0c5`: `DominoFlowTest`, `DominoNavigationTest`, `AllyNavigationTest`, `PracticeFlowTest` i `QuizFlowTest`, 145 ze 146 testów. `DominoFlowTest.formCanBeTypedAndItsAccentPutWithTheBar` raz nie przeszedł, a w dwóch powtórkach przeszedł. Prawdopodobna przyczyna to stuknięcie w kafelek, zanim klawiatura przestała przesuwać ekran. Od tego czasu „Wstaw” zamyka klawiaturę, „Wpisuję” od razu ją otwiera, a test czeka, aż ekran się zatrzyma.
 
 Powtórka na `4558e8a`, po tej poprawce: `DominoFlowTest` i `DominoNavigationTest`, 14 z 14 testów, a wcześniej zawodny test przeszedł 3 na 3. Klawiatura sprawdzona ręcznie w jasnym motywie, także przy 320 dp z tekstem 200%. Samego połączenia z Suwakiem czasu nie uruchamiano na emulatorze; testy lokalne (416), lint i kompilacja przeszły.
+
+Test z wpisywaniem formy raz padł jeszcze na `588e053` (brak „Dobrze!”), a dwie powtórki przeszły. Prawdziwa klawiatura otwiera się na emulatorze po losowym czasie i odsuwa przyciski spod stuknięć testu. `DominoFlowTest` nie otwiera jej więcej, tak jak `QuizFlowTest`. Kod aplikacji bez zmian: na symulowanym Androidzie „Sprawdź ponownie” rusza się tylko, gdy zasłania je jeszcze zamykana klawiatura, a potem stoi w miejscu. Emulator na `ce4ab82`: `DominoFlowTest` 12 z 12, a ten test pięć razy z rzędu 5 z 5. Po dołączeniu odsyłaczy do przewodników 15 testów tej klasy przeszło na symulowanym Androidzie, bez powtórki na emulatorze.
 
 Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
 

@@ -1,10 +1,15 @@
 package io.github.maershal.spanigation
 
+import android.app.Activity
+import android.app.Instrumentation
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.database.Cursor
 import android.database.DatabaseUtils
 import android.database.sqlite.SQLiteDatabase
+import android.net.Uri
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -39,9 +44,11 @@ import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.PracticeTarget
+import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -221,6 +228,66 @@ class MainActivityTest {
         waitForTitle("Ustawienia")
         back()
         waitFor("Zestaw")
+    }
+
+    /** The rehearsal of chapter G03 in the installed app. The system picker is replaced by its answer. */
+    @Test
+    fun restoredBackupBringsTheRoundBack() {
+        val copy = File(composeRule.activity.cacheDir, "test-copy.jsonl")
+        startRound()
+        knowIt(1)
+        knowIt(2)
+        waitFor("Karta 3 z 10")
+        val asked = currentQuestion()
+        val before = storedAttempts()
+        back()
+        waitFor("Wznów · karta 3/10")
+        openSettings()
+        withPickerAnswering(Intent.ACTION_CREATE_DOCUMENT, copy) {
+            tap("Zapisz kopię")
+            composeRule.waitUntilExactlyOneExists(hasText("Kopia zapisana i sprawdzona", substring = true), TIMEOUT)
+        }
+        back()
+        // Today differs from the copy: the round goes on and ends.
+        tap("Wznów · karta 3/10")
+        knowIt(3)
+        waitFor("Karta 4 z 10")
+        back()
+        tap("Zakończ rundę")
+        waitFor("Zestaw")
+        assertEquals(before + 1, storedAttempts())
+
+        openSettings()
+        withPickerAnswering(Intent.ACTION_OPEN_DOCUMENT, copy) {
+            tap("Odtwórz kopię")
+            waitFor("Co się zmieni")
+        }
+        waitFor("Oceny: ${before + 1} → $before")
+        waitFor("Trwająca runda: Nie → Tak")
+        tap("Zastąp moje dane")
+        waitFor("Zastąp")
+        composeRule.onNodeWithText("Zastąp").performClick()
+        waitFor("Dane odtworzone z kopii.")
+        assertEquals(before, storedAttempts())
+        back()
+        tap("Wznów · karta 3/10")
+        waitFor("Karta 3 z 10")
+        assertEquals(asked, currentQuestion())
+        back()
+        tap("Zakończ rundę")
+        waitFor("Zestaw")
+        assertTrue(copy.delete())
+    }
+
+    private fun withPickerAnswering(action: String, file: File, block: () -> Unit) {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val answer = Instrumentation.ActivityResult(Activity.RESULT_OK, Intent().setData(Uri.fromFile(file)))
+        val monitor = instrumentation.addMonitor(IntentFilter(action, "*/*"), answer, true)
+        try {
+            block()
+        } finally {
+            instrumentation.removeMonitor(monitor)
+        }
     }
 
     /** The bar leads between working sections only, keeps their state, and gives way to a round. */

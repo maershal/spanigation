@@ -80,7 +80,11 @@ internal class StrictJsonScanner(private val text: String, private val allowsLon
     /** Returns the decoded value, so a key written with escapes equals the same key written plainly. */
     private fun string(path: JsonPath): String {
         position++
-        val decoded = StringBuilder()
+        // Nearly every text is plain up to its closing quote, and a backup has over a million of them.
+        val start = position
+        while (position < text.length && text[position].isPlain()) position++
+        if (position < text.length && text[position] == '"') return text.substring(start, position++)
+        val decoded = StringBuilder().append(text, start, position)
         while (true) {
             val char = peek() ?: fail(path, "Niezamknięty cudzysłów")
             position++
@@ -142,6 +146,9 @@ internal class StrictJsonScanner(private val text: String, private val allowsLon
     private fun skipSpaces() {
         while (position < text.length && text[position] in " \t\r\n") position++
     }
+
+    /** Neither special in JSON nor half of a Unicode pair. */
+    private fun Char.isPlain() = this != '"' && this != '\\' && this >= ' ' && !isSurrogate()
 
     private fun peek(): Char? = text.getOrNull(position)
 
