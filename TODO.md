@@ -358,6 +358,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Decyzja właściciela: nagłówek „Gdyby…” nad *condicional* i notka o *hablara* na mapie.
 - [ ] TalkBack: kolejność czytania dwóch stron mapy.
 
+## Po siatce pomyłek i nowym końcu rundy
+- [x] Testy na emulatorze: `ConfusionFlowTest`, `StatsDaoTest`, `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`, `ProgressFlowTest` (2026-12-25).
+- [ ] Koniec rundy: przy „Pretérito perfecto simple (indefinido)” wynik spada pod nazwę czasu, a przy pozostałych stoi po prawej.
+- [ ] Na telefonie właściciela (Pixel 8 Pro), w obu motywach: czy cyfry i znaki w siatce oraz znaki w płytkach muru są czytelne.
+- [ ] Na telefonie z TalkBackiem: pola siatki („Oczekiwano…, podano…, pomyłki…”) i powrót z hasła do podsumowania.
+
 ## Po „Sojusznik czy zdrajca?”
 - [ ] Zgoda właściciela na treść 40 kart w `content/exercises/ally-or-traitor.json`. Potem dopisać skrót pliku do `APPROVED_EXERCISES`.
 - [ ] Na telefonie z TalkBackiem: przełączanie głosu PL/ES na karcie i odsłuch po odsłonięciu.

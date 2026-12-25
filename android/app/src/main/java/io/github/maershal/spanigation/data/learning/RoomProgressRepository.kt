@@ -41,6 +41,12 @@ class RoomProgressRepository(
     override val answersToday: Flow<Int> =
         updates("attempts", "sessions").map { dao.answersOn(today().toEpochDay()) }.distinctUntilChanged()
 
+    override val tensesToday: Flow<List<VerbCategory>> = updates("attempts", "sessions")
+        .map { dao.tensesOn(today().toEpochDay()).mapNotNull(VerbCategory::fromCode) }.distinctUntilChanged()
+
+    override val streak: Flow<Streak> = updates("attempts", "sessions")
+        .map { Streak.of(dao.answersByDay().map { LocalDate.ofEpochDay(it.localDay) }, today()) }.distinctUntilChanged()
+
     override fun progress(period: ProgressPeriod): Flow<ProgressStats> = updates(
         "attempts", "sessions", "review_states", "forms", "verbs", "exercises", "exercise_forms", "practice_exclusions",
     ).map { database.withTransaction { read(period, today()) } }.distinctUntilChanged()

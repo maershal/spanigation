@@ -67,6 +67,7 @@ import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.polishWeekday
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.progress.DailyGoal
+import io.github.maershal.spanigation.ui.progress.GoalWall
 import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.repeatMistakesText
 import io.github.maershal.spanigation.ui.slotLabel
@@ -97,7 +98,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
     ScreenColumn(modifier, spacing = 12.dp) {
         TitleRow(actions.onSettings)
         when (val practice = state.practice) {
-            PracticeInfo.Loading -> if (state.goal != null) Hero(state) {}
+            PracticeInfo.Loading -> if (state.wall != null) Hero(state) {}
             PracticeInfo.Failed -> Text(
                 text = stringResource(R.string.today_read_failed),
                 color = MaterialTheme.colorScheme.error,
@@ -152,7 +153,7 @@ private fun Hero(state: HomeState, content: @Composable ColumnScope.() -> Unit) 
     val palette = LocalPalette.current
     Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, palette.hero, palette.onHero) {
         Column(Modifier.padding(18.dp), Arrangement.spacedBy(12.dp)) {
-            state.goal?.let { GoalMosaic(it, state.recent?.streak) }
+            state.wall?.let { GoalMosaic(it.goal, state.recent?.streak, it.tileTenses) }
             content()
         }
     }
@@ -404,7 +405,7 @@ private val PreviewState = HomeState(
             categories = listOf(VerbCategory.PRESENT, VerbCategory.PRETERITE), nextRoundIsMixed = true,
         ),
     ),
-    goal = DailyGoal(answers = 12, goal = 20),
+    wall = DailyGoal(answers = 12, goal = 20).let { GoalWall(it, it.tileCategories(VerbCategory.entries.take(4))) },
     recent = Recent(3, HardForm(FormSlot("hacer", VerbCategory.PRETERITE, Person.THIRD_SINGULAR), "hacer", Score(1, 5))),
 )
 

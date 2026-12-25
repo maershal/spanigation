@@ -20,6 +20,7 @@ import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.speech.SpeechSupport
+import io.github.maershal.spanigation.ui.progress.TodayProgress
 
 data class PracticeState(
     val step: PracticeStep = PracticeStep.Loading,
@@ -184,6 +185,7 @@ sealed interface PracticeStep {
         val filter: SessionFilter,
         /** The last question, if its grade can still be taken back. */
         val undoable: OccurrenceKey? = null,
+        val today: TodayProgress = TodayProgress(),
     ) : PracticeStep
 }
 

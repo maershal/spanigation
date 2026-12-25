@@ -43,7 +43,8 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 21. **Przypomnienia o nauce** (N01). Jedno powiadomienie dziennie o wybranej porze ([decyzje](DECISIONS.md) 238–243) jest w kodzie, po testach na emulatorze, i czeka na odbiór właściciela.
 22. **Wygoda karty i akcent na samogłosce.** Sposób odpowiadania w nagłówku, stałe miejsce przycisków i akcent stawiany w wpisanym słowie ([decyzja](DECISIONS.md) 262) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 23. **Znaki czasów i Mapa czasów.** Znak dla każdej z 20 kategorii, mapa w Przewodniku i siatka osób 2×3 ([decyzja](DECISIONS.md) 263) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
-24. **Dodatkowe ćwiczenia.** Karta „Ćwiczenia” w „Quizach” i pierwsze z nich, „Sojusznik czy zdrajca?” ([decyzje](DECISIONS.md) 290 i 291), są w kodzie. 40 kart to szkic, który czeka na zgodę właściciela.
+24. **Siatka pomyłek, mur celu i koniec rundy.** Czasy w siatce „pytanie × wpis”, znaki czasów w murze i nowe podsumowanie ([decyzja](DECISIONS.md) 264) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
+25. **Dodatkowe ćwiczenia.** Karta „Ćwiczenia” w „Quizach” i pierwsze z nich, „Sojusznik czy zdrajca?” ([decyzje](DECISIONS.md) 290 i 291), są w kodzie. 40 kart to szkic, który czeka na zgodę właściciela.
 
 ## Przygotowanie treści
 

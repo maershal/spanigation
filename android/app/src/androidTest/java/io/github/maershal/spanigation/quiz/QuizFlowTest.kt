@@ -20,6 +20,7 @@ import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
@@ -45,11 +46,13 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.MemorySettings
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
+import io.github.maershal.spanigation.data.learning.RoomProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
+import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ItemKind
@@ -115,6 +118,7 @@ class QuizFlowTest {
     private var owner by mutableStateOf<Owner?>(null)
     private var isPlaying by mutableStateOf(false)
     private var imports = 0
+    private var openedForm: String? = null
     private var exercises = emptyList<ExerciseEntry>()
     private var openedExercises = 0
     private var grammar = GrammarRepository { emptyList() }
@@ -202,6 +206,20 @@ class QuizFlowTest {
         waitFor("Twój wpis: iba")
         compose.onNodeWithText("Dobrze!").assertDoesNotExist()
         assertEquals(1, attempts())
+    }
+
+    @Test
+    fun summaryNamesTheTenseOfTheSentenceAndOpensItsForm() {
+        startMixed()
+        type("iba")
+        tap("Sprawdź")
+        tap("Podsumowanie")
+        val tense = VerbCategory.PRETERITE.nameEs
+        compose.waitUntilExactlyOneExists(hasText(tense) and hasText("0 z 1"), TIMEOUT)
+        waitFor("Każda płytka pokazuje, jaki czas ćwiczysz.")
+        compose.waitUntilExactlyOneExists(hasContentDescription("Cel dzienny: 1 z 20 odpowiedzi. Seria: 1 dzień"), TIMEOUT)
+        tap("ir · yo · $tense")
+        compose.waitUntil(TIMEOUT) { openedForm == "ir.pret.1sg" }
     }
 
     @Test
@@ -574,9 +592,12 @@ class QuizFlowTest {
 
     @Composable
     private fun Play() {
-        val model = viewModel { QuizPlayViewModel(sessions, reviews, db.repository, settings, grammar, drafts, speaker) }
+        val model = viewModel { 
+            val progress = RoomProgressRepository(db.database, time, { time.zone })
+            QuizPlayViewModel(sessions, reviews, db.repository, settings, progress, grammar, drafts, speaker)
+        }
         val state by model.state.collectAsStateWithLifecycle()
-        QuizPlayScreen(state, model, onBack = { isPlaying = false }, onAllTenses = { _, _ -> })
+        QuizPlayScreen(state, model, onBack = { isPlaying = false }, onAllTenses = { _, _ -> }, onOpenForm = { openedForm = it.formId })
     }
 
     /** What is left after the process has been killed: only the database file. */

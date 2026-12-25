@@ -118,6 +118,25 @@ class StatsDaoTest {
     }
 
     @Test
+    fun tensesOfTodayFollowTheOrderOfAnswers() = runBlocking {
+        attempt("CORRECT", "ir.impf.1sg")
+        attempt("WRONG", "ser.pret.1sg", daysAgo = 1)
+        // Its second form is an imperfect.
+        attempt("WRONG", EXERCISE)
+        attempt("CORRECT", "oir.nf.ger.none", voided = true)
+        attempt("CORRECT", "oir.nf.ger.none", sessionKind = "PLACEMENT_TEST")
+        attempt("CORRECT", "levantarse.pres.2pl", helped = true)
+        attempt("CORRECT", "ir.impf.1sg")
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'ir.impf.1sg'")
+        val expected = listOf(VerbCategory.IMPERFECT, VerbCategory.PRETERITE, VerbCategory.PRESENT, VerbCategory.IMPERFECT)
+        assertEquals(expected, progress.tensesToday.first())
+        assertEquals("One for every answer", expected.size, progress.answersToday.first())
+        assertEquals(Streak(2, 2), progress.streak.first())
+        clock.moveTo("2026-12-25T00:00")
+        assertEquals(emptyList<VerbCategory>(), progress.tensesToday.first())
+    }
+
+    @Test
     fun hardFormsAreSortedByMistakesAndThenByShare() = runBlocking {
         repeat(2) { attempt("WRONG", "ser.pret.1sg") }
         attempt("CORRECT", "ser.pret.1sg")

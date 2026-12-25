@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.grammar
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.grammar.GrammarLinks
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -31,5 +32,16 @@ class GrammarLinksTest {
         assertEquals(listOf("ser-vs-estar", "indefinido-vs-imperfecto"), links.of("ser", VerbCategory.IMPERFECT).map { it.id })
         assertEquals(listOf("indefinido-vs-imperfecto", "ser-vs-estar"), links.of("saber", VerbCategory.IMPERFECT).map { it.id })
         assertEquals(listOf("ser-vs-estar"), links.of("ser", VerbCategory.PRESENT).map { it.id })
+    }
+
+    @Test
+    fun pairOfTensesHasOnlyAGuideAboutTheirDifference() {
+        fun guide(expected: VerbCategory, typed: VerbCategory) = links.ofTensePair(expected, typed)?.id
+        assertEquals("indefinido-vs-imperfecto", guide(VerbCategory.PRETERITE, VerbCategory.IMPERFECT))
+        assertEquals("indefinido-vs-imperfecto", guide(VerbCategory.IMPERFECT, VerbCategory.PRETERITE))
+        assertEquals("imperativo-zaimki", guide(VerbCategory.COMMAND, VerbCategory.PROHIBITION))
+        assertEquals("subjuntivo", guide(VerbCategory.SUBJUNCTIVE_PRESENT, VerbCategory.SUBJUNCTIVE_IMPERFECT))
+        assertNull("Not the one about ser and estar", guide(VerbCategory.PRESENT, VerbCategory.PRETERITE))
+        assertNull(guide(VerbCategory.PRESENT, VerbCategory.SUBJUNCTIVE_PRESENT))
     }
 }

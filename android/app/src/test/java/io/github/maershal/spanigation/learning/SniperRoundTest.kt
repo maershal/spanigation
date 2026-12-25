@@ -1,8 +1,13 @@
 package io.github.maershal.spanigation.learning
 
 import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.ConfusionMatrix
 import io.github.maershal.spanigation.domain.learning.FormConfusion
+import io.github.maershal.spanigation.domain.learning.FormMistake
+import io.github.maershal.spanigation.domain.learning.ProgressPeriod
 import io.github.maershal.spanigation.domain.learning.SniperRound
+import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -56,6 +61,30 @@ class SniperRoundTest {
         assertEquals(listOf("ir.pres.1sg", "ir.pret.1sg"), choose(*pairs, withdrawn = setOf("ser.pres.1sg")))
         assertEquals(emptyList<String>(), choose(*pairs, withdrawn = setOf("ser.pres.1sg", "ir.pret.1sg")))
         assertEquals(emptyList<String>(), choose())
+    }
+
+    @Test
+    fun roundOfTwoTensesTakesOnlyTheirDirectionAndTheirForms() {
+        fun mistake(expected: String, vararg typed: String) = FormMistake(slot(expected), typed.map(::slot), LocalDate.EPOCH)
+        val mistakes = listOf(
+            mistake("hablar.pret.1sg", "hablar.impf.1sg", "hablar.impf.3sg"),
+            mistake("ser.impf.1sg", "ser.pret.1sg"),
+            mistake("ir.pret.1sg", "ir.pres.1sg"),
+            // Spelled alike in two tenses, of which only one was chosen.
+            mistake("comer.impf.1pl", "comer.pres.1pl", "comer.pret.1pl"),
+        )
+        val matrix = ConfusionMatrix.of(mistakes, ProgressPeriod.ALL, LocalDate.EPOCH)
+        fun round(expected: VerbCategory, typed: VerbCategory, withdrawn: String = "") =
+            SniperRound.ofTenses(matrix, expected, typed) { it.formId != withdrawn }
+
+        assertEquals(listOf("hablar.pret.1sg", "hablar.impf.1sg"), round(VerbCategory.PRETERITE, VerbCategory.IMPERFECT))
+        assertEquals(listOf("comer.impf.1pl", "comer.pres.1pl"), round(VerbCategory.IMPERFECT, VerbCategory.PRESENT))
+        assertEquals(
+            setOf("comer.impf.1pl", "comer.pret.1pl", "ser.impf.1sg", "ser.pret.1sg"),
+            round(VerbCategory.IMPERFECT, VerbCategory.PRETERITE).toSet(),
+        )
+        assertEquals(emptyList<String>(), round(VerbCategory.PRETERITE, VerbCategory.PRESENT, withdrawn = "ir.pres.1sg"))
+        assertEquals(emptyList<String>(), round(VerbCategory.PRESENT, VerbCategory.PRETERITE))
     }
 
     @Test
