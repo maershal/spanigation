@@ -2601,6 +2601,8 @@ class PracticeFlowTest {
         field().performScrollTo().assertIsDisplayed()
         type("trabajo")
         val vowels = listOf("a, postaw akcent: á, litera 3 z 7", "a, postaw akcent: á, litera 5 z 7", "o, postaw akcent: ó, litera 7 z 7")
+        // Scrolling to a vowel moves only the row of the word, so the page has to show the bar first.
+        compose.onNodeWithText("ñ").performScrollTo()
         for (key in vowels + listOf("ñ", "ü")) {
             compose.onNodeWithText(key).performScrollTo().assertIsDisplayed()
                 .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
