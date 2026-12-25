@@ -1,0 +1,876 @@
+{
+ "schemaVersion": 1,
+ "id": "zdania-z-si",
+ "titlePl": "Zdania z si: jeśli i gdyby",
+ "summaryPl": "Trzy wzory: warunek możliwy, wymyślony i taki, którego nie da się już spełnić. Polskie „gdyby” nie rozróżnia dwóch ostatnich.",
+ "level": "B1",
+ "topic": "sentence",
+ "icon": "mood",
+ "keywords": [
+  "jeśli",
+  "jeżeli",
+  "gdyby",
+  "warunek",
+  "if",
+  "conditional",
+  "si tuviera"
+ ],
+ "order": 40,
+ "relatedVerbs": [
+  "llover",
+  "poder",
+  "tener"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "wzory",
+   "titlePl": "Trzy warunki",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Warunek"
+       }
+      ],
+      [
+       {
+        "text": "Po "
+       },
+       {
+        "text": "si",
+        "es": true
+       }
+      ],
+      [
+       {
+        "text": "W drugiej części"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Możliwy"
+        }
+       ],
+       [
+        {
+         "text": "presente",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "presente",
+         "es": true
+        },
+        {
+         "text": ", "
+        },
+        {
+         "text": "futuro",
+         "es": true
+        },
+        {
+         "text": " albo polecenie"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Wymyślony, o teraz lub później"
+        }
+       ],
+       [
+        {
+         "text": "imperfecto de subjuntivo",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "condicional",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Niespełniony, już po fakcie"
+        }
+       ],
+       [
+        {
+         "text": "pluscuamperfecto de subjuntivo",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "condicional compuesto",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Po hiszpańsku"
+       }
+      ],
+      [
+       {
+        "text": "Po polsku"
+       }
+      ],
+      [
+       {
+        "text": "Po angielsku"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Si ",
+         "es": true
+        },
+        {
+         "text": "llueve",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ", ",
+         "es": true
+        },
+        {
+         "text": "me quedaré",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " en casa.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Jeśli będzie padać, zostanę w domu."
+        }
+       ],
+       [
+        {
+         "text": "If it rains, I will stay at home."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Si ",
+         "es": true
+        },
+        {
+         "text": "lloviera",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ", ",
+         "es": true
+        },
+        {
+         "text": "me quedaría",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " en casa.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Gdyby padało, zostałbym/zostałabym w domu."
+        }
+       ],
+       [
+        {
+         "text": "If it rained, I would stay at home."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Si ",
+         "es": true
+        },
+        {
+         "text": "hubiera llovido",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ", ",
+         "es": true
+        },
+        {
+         "text": "me habría quedado",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " en casa.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Gdyby wtedy padało, zostałbym/zostałabym w domu."
+        }
+       ],
+       [
+        {
+         "text": "If it had rained, I would have stayed at home."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Gdyby ma dwa odpowiedniki",
+     "body": [
+      {
+       "text": "„Gdyby padało” może dotyczyć jutra albo wczoraj. Hiszpański musi wybrać, tak jak angielski: "
+      },
+      {
+       "text": "Si lloviera",
+       "es": true
+      },
+      {
+       "text": " jak „if it rained”, "
+      },
+      {
+       "text": "Si hubiera llovido",
+       "es": true
+      },
+      {
+       "text": " jak „if it had rained”."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Skutek może trwać do dziś",
+     "body": [
+      {
+       "text": "Gdy skutek dotyczy chwili obecnej, w drugiej części stoi zwykłe "
+      },
+      {
+       "text": "condicional",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Si ",
+       "es": true
+      },
+      {
+       "text": "hubiera dormido",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", ahora no ",
+       "es": true
+      },
+      {
+       "text": "estaría",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " cansado",
+       "es": true
+      },
+      {
+       "text": ". Angielski robi tak samo: „I would not be tired now”."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozliwy",
+   "titlePl": "Jeśli: warunek możliwy",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Po polsku mówisz „jeśli będę mieć czas”, w czasie przyszłym. Po hiszpańsku stoi "
+      },
+      {
+       "text": "presente",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", jak w angielskim „if I have time”."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "W drugiej części"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "presente",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Si tengo tiempo, ",
+         "es": true
+        },
+        {
+         "text": "cocino",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " en casa.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "futuro",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Si tengo tiempo, te ",
+         "es": true
+        },
+        {
+         "text": "llamaré",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "polecenie"
+        }
+       ],
+       [
+        {
+         "text": "Si tienes tiempo, ",
+         "es": true
+        },
+        {
+         "text": "llámame",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Bez futuro po si",
+     "body": [
+      {
+       "text": "„Jeśli będę mieć czas” to "
+      },
+      {
+       "text": "Si ",
+       "es": true
+      },
+      {
+       "text": "tengo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " tiempo",
+       "es": true
+      },
+      {
+       "text": ", nie "
+      },
+      {
+       "text": "Si tendré tiempo",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "subjuntivo",
+     "text": [
+      {
+       "text": "Presente de subjuntivo",
+       "es": true
+      },
+      {
+       "text": " też tu nie pasuje. Zobacz, kiedy używa się poszczególnych czasów "
+      },
+      {
+       "text": "subjuntivo",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wymyslony",
+   "titlePl": "Gdyby: warunek wymyślony",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Formę po "
+      },
+      {
+       "text": "si",
+       "es": true
+      },
+      {
+       "text": " najłatwiej zbudować z 3. osoby liczby mnogiej "
+      },
+      {
+       "text": "indefinido",
+       "es": true
+      },
+      {
+       "text": ": zamiast "
+      },
+      {
+       "text": "-ron",
+       "es": true
+      },
+      {
+       "text": " wstawiasz "
+      },
+      {
+       "text": "-ra",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Indefinido, ellos",
+        "es": true
+       }
+      ],
+      [
+       {
+        "text": "Po "
+       },
+       {
+        "text": "si, yo",
+        "es": true
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "tuvieron",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "tuviera",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "pudieron",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "pudiera",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "hicieron",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "hiciera",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "fueron",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "fuera",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Condicional tylko raz",
+     "body": [
+      {
+       "text": "Polskie „-bym” stoi w obu częściach: „gdybym miał/miała, kupiłbym/kupiłabym”. Po hiszpańsku "
+      },
+      {
+       "text": "condicional",
+       "es": true
+      },
+      {
+       "text": " jest tylko w drugiej: "
+      },
+      {
+       "text": "Si ",
+       "es": true
+      },
+      {
+       "text": "tuviera",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " dinero, ",
+       "es": true
+      },
+      {
+       "text": "compraría",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " una casa",
+       "es": true
+      },
+      {
+       "text": ". "
+      },
+      {
+       "text": "Si tendría",
+       "es": true
+      },
+      {
+       "text": " usłyszysz czasem na północy Hiszpanii, ale w normie jest błędem."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Dwie formy do wyboru",
+     "body": [
+      {
+       "text": "Tuviera",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "tuviese",
+       "es": true
+      },
+      {
+       "text": " znaczą to samo. Przy niespełnionym warunku możesz w drugiej części powiedzieć też "
+      },
+      {
+       "text": "hubiera",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " zamiast "
+      },
+      {
+       "text": "habría",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Si me lo hubieras dicho, ",
+       "es": true
+      },
+      {
+       "text": "hubiera venido",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inne",
+   "titlePl": "Kolejność i inne si",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Gdy zdanie zaczyna się od "
+      },
+      {
+       "text": "si",
+       "es": true
+      },
+      {
+       "text": ", stawiasz przecinek. Gdy "
+      },
+      {
+       "text": "si",
+       "es": true
+      },
+      {
+       "text": " stoi w środku, zwykle go nie ma, inaczej niż po polsku: "
+      },
+      {
+       "text": "Me quedo en casa ",
+       "es": true
+      },
+      {
+       "text": "si",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " llueve",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Si jako „czy”",
+     "body": [
+      {
+       "text": "W "
+      },
+      {
+       "text": "No sé ",
+       "es": true
+      },
+      {
+       "text": "si",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " vendrá",
+       "es": true
+      },
+      {
+       "text": " słowo "
+      },
+      {
+       "text": "si",
+       "es": true
+      },
+      {
+       "text": " znaczy „czy”, a nie „jeśli”. Tylko po takim "
+      },
+      {
+       "text": "si",
+       "es": true
+      },
+      {
+       "text": " może stać "
+      },
+      {
+       "text": "futuro",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Jakby",
+     "body": [
+      {
+       "text": "Como si",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " to „jakby”. Po nim stoi "
+      },
+      {
+       "text": "imperfecto de subjuntivo",
+       "es": true
+      },
+      {
+       "text": " albo "
+      },
+      {
+       "text": "pluscuamperfecto de subjuntivo",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Habla como si lo ",
+       "es": true
+      },
+      {
+       "text": "supiera",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " todo",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Si quieres, vamos juntos.",
+       "highlightStart": 3,
+       "highlightEnd": 10,
+       "pl": "Jeśli chcesz, chodźmy razem.",
+       "whyPl": "Warunek możliwy, więc presente."
+      },
+      {
+       "es": "Si viviera cerca del mar, nadaría todos los días.",
+       "highlightStart": 3,
+       "highlightEnd": 10,
+       "pl": "Gdybym mieszkał/mieszkała blisko morza, pływałbym/pływałabym codziennie.",
+       "whyPl": "Teraz tak nie jest, więc po si imperfecto de subjuntivo."
+      },
+      {
+       "es": "¿Qué harías si te tocara la lotería?",
+       "highlightStart": 5,
+       "highlightEnd": 11,
+       "pl": "Co byś zrobił/zrobiła, gdybyś wygrał/wygrała na loterii?",
+       "whyPl": "Condicional stoi w części bez si, niezależnie od kolejności."
+      },
+      {
+       "es": "Si hubieras llamado, te habría esperado.",
+       "highlightStart": 3,
+       "highlightEnd": 19,
+       "pl": "Gdybyś wtedy zadzwonił/zadzwoniła, poczekałbym/poczekałabym na ciebie.",
+       "whyPl": "Nie zadzwoniłeś/zadzwoniłaś i nic tego nie zmieni, więc pluscuamperfecto de subjuntivo."
+      },
+      {
+       "es": "No salgas si te encuentras mal.",
+       "highlightStart": 3,
+       "highlightEnd": 9,
+       "pl": "Nie wychodź, jeśli źle się czujesz.",
+       "whyPl": "Z możliwym warunkiem łączy się także zakaz."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,883 @@
+{
+ "schemaVersion": 1,
+ "id": "rozne-znaczenia-se",
+ "titlePl": "Różne znaczenia se",
+ "summaryPl": "„Myję się”, „mówi się”, „zepsuło mi się”: polskie „się” też ma wiele ról. Zobacz, gdzie se działa podobnie, a gdzie inaczej.",
+ "level": "B1",
+ "topic": "pronouns",
+ "icon": "person",
+ "keywords": [
+  "się",
+  "sobie",
+  "zwrotny",
+  "bezosobowo",
+  "nawzajem",
+  "mówi się",
+  "se me",
+  "se habla"
+ ],
+ "order": 30,
+ "relatedVerbs": [
+  "irse",
+  "quedarse",
+  "llamarse",
+  "levantarse"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "role",
+   "titlePl": "Co może znaczyć se",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Rola"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ],
+      [
+       {
+        "text": "Po polsku"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Robi to sobie"
+        }
+       ],
+       [
+        {
+         "text": "Se",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " lava las manos.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Myje ręce."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Nawzajem"
+        }
+       ],
+       [
+        {
+         "text": "Se",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " conocen desde pequeños.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Znają się od dziecka."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Inny sens czasownika"
+        }
+       ],
+       [
+        {
+         "text": "Ana ",
+         "es": true
+        },
+        {
+         "text": "se",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " va.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Ana wychodzi."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Ludzie w ogóle"
+        }
+       ],
+       [
+        {
+         "text": "Aquí ",
+         "es": true
+        },
+        {
+         "text": "se",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " habla polaco.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Tu mówi się po polsku."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Samo się stało"
+        }
+       ],
+       [
+        {
+         "text": "Se",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " me ha roto el móvil.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Zepsuł mi się telefon."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Zamiast "
+        },
+        {
+         "text": "le, les",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Se",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " lo doy.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Daję mu to."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "zaimki-lo-la-le",
+     "text": [
+      {
+       "text": "Ostatnia rola, "
+      },
+      {
+       "text": "se lo",
+       "es": true
+      },
+      {
+       "text": ", ma osobną sekcję w przewodniku o zaimkach."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zwrotne",
+   "titlePl": "Sobie i nawzajem",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Polskie „się” jest zawsze takie samo: „myję się”, „myjesz się”. Po hiszpańsku zaimek zmienia się razem z osobą, a "
+      },
+      {
+       "text": "se",
+       "es": true
+      },
+      {
+       "text": " zostaje dla trzeciej."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Osoba"
+       }
+      ],
+      [
+       {
+        "text": "Forma"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "yo",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "me",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " lavo",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "tú",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "te",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " lavas",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "él, ella, usted",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "se",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " lava",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "nosotros",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "nos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " lavamos",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "vosotros",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "os",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " laváis",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "ellos, ellas, ustedes",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "se",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " lavan",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Myję ręce, nie moje ręce",
+     "body": [
+      {
+       "text": "Powiesz "
+      },
+      {
+       "text": "Me lavo ",
+       "es": true
+      },
+      {
+       "text": "las",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " manos",
+       "es": true
+      },
+      {
+       "text": ", bo "
+      },
+      {
+       "text": "me",
+       "es": true
+      },
+      {
+       "text": " mówi już, czyje są. Tu bliżej do polskiego niż do angielskiego „I wash my hands”."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sens",
+   "titlePl": "Z zaimkiem i bez niego",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Bez zaimka"
+       }
+      ],
+      [
+       {
+        "text": "Z zaimkiem"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Voy",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " a casa.",
+         "es": true
+        },
+        {
+         "text": " Idę do domu."
+        }
+       ],
+       [
+        {
+         "text": "Me voy",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        },
+        {
+         "text": " Wychodzę."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Duermo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " ocho horas.",
+         "es": true
+        },
+        {
+         "text": " Śpię osiem godzin."
+        }
+       ],
+       [
+        {
+         "text": "Me duermo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " enseguida.",
+         "es": true
+        },
+        {
+         "text": " Od razu zasypiam."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Quedamos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " a las seis.",
+         "es": true
+        },
+        {
+         "text": " Umawiamy się na szóstą."
+        }
+       ],
+       [
+        {
+         "text": "Nos quedamos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " en casa.",
+         "es": true
+        },
+        {
+         "text": " Zostajemy w domu."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "„Się” i se nie zawsze idą w parze",
+     "body": [
+      {
+       "text": "„Uczę się” to "
+      },
+      {
+       "text": "estudio",
+       "es": true
+      },
+      {
+       "text": ", a „boję się” to "
+      },
+      {
+       "text": "tengo miedo",
+       "es": true
+      },
+      {
+       "text": ": bez zaimka. Odwrotnie jest z „wstaję”, "
+      },
+      {
+       "text": "me",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " levanto",
+       "es": true
+      },
+      {
+       "text": ", i „zostaję”, "
+      },
+      {
+       "text": "me",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " quedo",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ludzie",
+   "titlePl": "Mówi się, sprzedaje się",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Gdy nieważne, kto coś robi, używasz "
+      },
+      {
+       "text": "se",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " i 3. osoby. To prawie dokładnie polskie „mówi się”. Angielski ucieka się do „you”, „people” albo strony biernej."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Po hiszpańsku"
+       }
+      ],
+      [
+       {
+        "text": "Po polsku"
+       }
+      ],
+      [
+       {
+        "text": "Po angielsku"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Aquí ",
+         "es": true
+        },
+        {
+         "text": "se come",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " bien.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Dobrze się tu je."
+        }
+       ],
+       [
+        {
+         "text": "You eat well here."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "No ",
+         "es": true
+        },
+        {
+         "text": "se puede",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " fumar.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Nie wolno palić."
+        }
+       ],
+       [
+        {
+         "text": "You can't smoke."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Se vende",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " esta casa.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Ten dom jest na sprzedaż."
+        }
+       ],
+       [
+        {
+         "text": "This house is for sale."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Se venden",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " estas casas.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Te domy są na sprzedaż."
+        }
+       ],
+       [
+        {
+         "text": "These houses are for sale."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Kilka rzeczy, liczba mnoga",
+     "body": [
+      {
+       "text": "Czasownik dopasowuje się do rzeczy: "
+      },
+      {
+       "text": "Se vende ",
+       "es": true
+      },
+      {
+       "text": "una casa",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", ale "
+      },
+      {
+       "text": "Se venden ",
+       "es": true
+      },
+      {
+       "text": "dos casas",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "samo",
+   "titlePl": "Zepsuło mi się",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "„Zgubiły mi się klucze” brzmi łagodniej niż „zgubiłem/zgubiłam klucze”. Hiszpański robi to tak samo: "
+      },
+      {
+       "text": "se",
+       "es": true
+      },
+      {
+       "text": ", potem komu, potem czasownik. Angielskie „I lost my keys” tej różnicy nie oddaje."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Po hiszpańsku"
+       }
+      ],
+      [
+       {
+        "text": "Po polsku"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Se me",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " han perdido las llaves.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Zgubiły mi się klucze."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Se nos",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " ha acabado la leche.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Skończyło nam się mleko."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Se te",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " ha caído algo?",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Coś ci upadło?"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "En España se cena tarde.",
+       "highlightStart": 10,
+       "highlightEnd": 17,
+       "pl": "W Hiszpanii kolację je się późno.",
+       "whyPl": "Mowa o ludziach w ogóle, więc se i 3. osoba liczby pojedynczej."
+      },
+      {
+       "es": "¿Cómo se escribe tu apellido?",
+       "highlightStart": 6,
+       "highlightEnd": 16,
+       "pl": "Jak się pisze twoje nazwisko?",
+       "whyPl": "To pytanie o zwyczajową pisownię, nie o konkretną osobę."
+      },
+      {
+       "es": "Se me ha olvidado tu nombre.",
+       "highlightStart": 0,
+       "highlightEnd": 17,
+       "pl": "Zapomniałem/zapomniałam, jak masz na imię.",
+       "whyPl": "Dosłownie „zapomniało mi się”. Brzmi łagodniej niż he olvidado."
+      },
+      {
+       "es": "Mis vecinos no se hablan.",
+       "highlightStart": 15,
+       "highlightEnd": 24,
+       "pl": "Moi sąsiedzi ze sobą nie rozmawiają.",
+       "whyPl": "Nawzajem: jeden do drugiego."
+      },
+      {
+       "es": "Los niños ya se han dormido.",
+       "highlightStart": 13,
+       "highlightEnd": 27,
+       "pl": "Dzieci już zasnęły.",
+       "whyPl": "Dormirse to „zasnąć”. Samo han dormido znaczyłoby „spały”."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

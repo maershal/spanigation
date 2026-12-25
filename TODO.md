@@ -400,11 +400,16 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Sprawdzić na dle.rae.es: *constipado* („przeziębiony”), *diván* i *contestar*.
 - [ ] Na telefonie z TalkBackiem: tabela wymowy w „Alfabet, sylaby i akcent”, w której hiszpański głos czyta pojedyncze litery i końcówki.
 
+## Po przewodnikach fali 2
+- [x] Właściciel przyjął treść 5 przewodników (2026-12-25), a ich skróty są w `APPROVED_GUIDES`.
+- [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`, `ScreenColumnTest` i `MainActivityTest` (58 z 58, 2026-12-25).
+
 ## Po eksporcie kopii prywatnej
-- [ ] Testy na emulatorze: `BackupTest`, `BackupFlowTest`, `MainActivityTest`, `ReminderFlowTest`, `SettingsRepositoryTest`, `DataStoreGuideProgressRepositoryTest`.
-- [ ] Ręcznie na emulatorze: zapis przez systemowe okno, rezygnacja, ubicie procesu przy otwartym oknie, wersja release i dziennik bez nazwy pliku i adresu.
+- [x] Testy na emulatorze: `BackupTest`, `BackupFlowTest`, `MainActivityTest`, `ReminderFlowTest`, `SettingsRepositoryTest`, `DataStoreGuideProgressRepositoryTest`.
+- [x] Ręcznie na emulatorze: zapis przez systemowe okno, rezygnacja, ubicie procesu przy otwartym oknie, wersja release i dziennik bez nazwy pliku i adresu.
 - [ ] Na telefonie właściciela: zapis do pamięci telefonu i na dysk w chmurze.
 - [ ] Na telefonie z TalkBackiem: odczyt przygotowania, zapisu i wyniku.
+- [ ] Rozważyć inną nazwę niż „Szkice” w wyniku kopii: liczy tylko szkice paczek, więc przy rundzie z wpisanym tekstem pokazuje 0, choć ten tekst jest w kopii.
 
 ## Po odtwarzaniu kopii prywatnej
 - [ ] Testy na emulatorze: `RestoreTest`, `MigrationTest`, `BackupTest`, `BackupFlowTest`, `MainActivityTest`, `ReminderFlowTest`, `SettingsRepositoryTest`.

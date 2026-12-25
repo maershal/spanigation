@@ -49,7 +49,8 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 27. **Suwak czasu.** Blok `timeline` w przewodniku „Indefinido vs imperfecto” z trybami „Odkrywaj” i „Ćwicz” ([decyzja](DECISIONS.md) 293) jest w kodzie, po testach na emulatorze. Treść 10 scen przyjął właściciel.
 28. **Poradnik.** Piąta zakładka z wyszukiwarką tematów i czasów, kartą „Koniugacje i czasy”, kafelkami przewodników i oznaczaniem przeczytanych ([decyzje](DECISIONS.md) 294–296) jest w kodzie, przeszedł testy na emulatorze i czeka na odbiór właściciela.
 29. **Przewodniki gramatyczne, fala 1.** Dziesięć tematów spoza samej odmiany: rzeczowniki, zaimki osobowe, przymiotniki, pytania i przeczenia, przyimki, wymowa i akcent, *gustar*, *lo/la/le*, *hace/desde/llevar* i fałszywi przyjaciele ([decyzja](DECISIONS.md) 299). Przeszły `spanish-checker`, a treść przyjął właściciel.
-30. **Kopia prywatna.** Eksport do jednego pliku ze sprawdzeniem ([decyzje](DECISIONS.md) 300 i 301) i odtwarzanie całości z podglądem ([decyzje](DECISIONS.md) 302–305) są w kodzie. Odtwarzanie czeka na testy na emulatorze i odbiór właściciela.
+30. **Przewodniki gramatyczne, fala 2.** Pięć tematów: *saber* i *conocer*, znaczenia *se*, zdania z *si*, czasowniki z przyimkami oraz *muy* i *mucho* ([decyzja](DECISIONS.md) 300). Przeszły `spanish-checker`, a treść przyjął właściciel.
+31. **Kopia prywatna.** Eksport do jednego pliku ze sprawdzeniem ([decyzje](DECISIONS.md) 301 i 302) jest w kodzie, po testach na emulatorze. Odtwarzanie całości z podglądem ([decyzje](DECISIONS.md) 303–306) jest w kodzie i czeka na testy na emulatorze oraz odbiór właściciela.
 
 ## Przygotowanie treści
 
