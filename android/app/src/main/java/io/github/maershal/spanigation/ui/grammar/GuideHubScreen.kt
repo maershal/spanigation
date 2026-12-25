@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -127,7 +128,8 @@ class GuideHubNavigation(
 
 /**
  * "Poradnik": all guides to grammar and to the tenses, with one search for both. [guides] are null while they are being
- * read, and [failed] says they cannot be. The tenses need neither.
+ * read, and [failed] says they cannot be; the tenses work then too. Until one or the other is known nothing is shown, for
+ * a moment: a page without its tiles is too short, so the place it was scrolled to would be lost with each new activity.
  */
 @Composable
 fun GuideHubScreen(
@@ -137,6 +139,10 @@ fun GuideHubScreen(
     failed: Boolean,
     navigation: GuideHubNavigation,
 ) {
+    if (guides == null && !failed) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {}
+        return
+    }
     val field = rememberTextFieldState(state.query)
     LaunchedEffect(field, actions) { snapshotFlow { field.text.toString() }.collect(actions::search) }
     ScreenColumn {
