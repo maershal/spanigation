@@ -51,6 +51,8 @@ Ostatnia aktualizacja: 2026-12-24. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Ćwiczenia” w „Quizach” mają pierwszą pozycję, „Sojusznik czy zdrajca?”. Karta pokazuje polską podpowiedź i zdanie, a użytkownik decyduje, czy jej ufa, mówi zdanie i dopiero potem je odsłania. Wynik rundy nie zmienia powtórek ani celu dziennego.
 
+- „Suwak czasu” w przewodniku „Indefinido vs imperfecto” zmienia czas zdania razem z położeniem zdarzenia na osi. W „Ćwicz” użytkownik ustawia pasek do podanego zdania. Wynik zostaje tylko na ekranie.
+
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
 ## Przygotowanie treści
@@ -182,6 +184,22 @@ Niewykonane: TalkBack, prawdziwy telefon.
 Wymagające właściciela: Pixel 8 Pro z prawdziwym Gboardem w obu motywach, TalkBack na pasku akcentu.
 
 Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przykład po wyborze opcji stoją pod przyciskami, trzeba do nich przewinąć.
+
+## Suwak czasu
+
+2026-12-25 ([decyzja](DECISIONS.md) 293). Nowy blok `timeline` w `grammar-v1` i sekcja „Suwak czasu” w przewodniku „Indefinido vs imperfecto”. Baza zostaje w wersji 7, a uprawnienia, `docs/` i pozostałe cztery przewodniki bez zmian. Właściciel przyjął treść 10 scen, więc nowy skrót przewodnika jest w `APPROVED_GUIDES`.
+
+Wykonane w chmurze:
+- Testy lokalne: 396 z 396 po wpisaniu skrótu. Lint i kompilacja, także testów na emulator, bez błędów.
+- Testy narzędzia do treści: 880, bez błędów.
+- 30 wyróżnionych form zgodnych z `factory show`.
+- `spanish-checker` trzy razy: formy bez błędów. Poprawiono jedno objaśnienie i etykiety zdarzeń, a scenę z pociągiem napisano od nowa; ostatnia kontrola bez uwag.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `GrammarFlowTest` (17, w tym usunięty potem test napisu „Szkic do sprawdzenia”) i `GrammarNavigationTest` (4), w tym przeciąganie, odtworzenie stanu i 320 dp z tekstem 200% w obu motywach.
+- Zrzuty obejrzane w obu motywach.
+
+Emulator na `4027054`, przed wpisaniem skrótu: `GrammarFlowTest` i `GrammarNavigationTest`, 21 z 21. Ręcznie: przeciąganie w bok i przewijanie strony nie przeszkadzają sobie, także przy 320 dp z tekstem 200%.
+
+Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
 
 ## Sojusznik czy zdrajca?
 

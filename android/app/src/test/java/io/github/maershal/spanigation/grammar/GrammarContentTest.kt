@@ -7,6 +7,7 @@ import io.github.maershal.spanigation.data.grammar.parseGuide
 import io.github.maershal.spanigation.data.library.contentHash
 import io.github.maershal.spanigation.domain.grammar.APPROVED_GUIDES
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
+import io.github.maershal.spanigation.domain.grammar.GrammarExample
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
@@ -57,12 +58,35 @@ class GrammarContentTest {
         val examples = guides.flatMap { it.blocks }.filterIsInstance<GrammarBlock.ExampleList>().flatMap { it.items }
         assertTrue(examples.size >= 15)
         assertEquals(examples.size, examples.map { it.es }.distinct().size)
-        for (example in examples) {
-            assertEquals(example.es, example.highlight.trim(), example.highlight)
-            assertTrue(example.es, example.es.getOrNull(example.highlightStart - 1)?.isLetter() != true)
-            assertTrue(example.es, example.es.getOrNull(example.highlightEnd)?.isLetter() != true)
-        }
+        examples.forEach(::assertWholeWords)
     }
+
+    private fun assertWholeWords(example: GrammarExample) {
+        assertEquals(example.es, example.highlight.trim(), example.highlight)
+        assertTrue(example.es, example.es.getOrNull(example.highlightStart - 1)?.isLetter() != true)
+        assertTrue(example.es, example.es.getOrNull(example.highlightEnd)?.isLetter() != true)
+    }
+
+    @Test
+    fun timeSliderHasTenScenesThatCanBeHeard() {
+        assertEquals(listOf("indefinido-vs-imperfecto"), guides.filter { it.timeSliders().isNotEmpty() }.map { it.id })
+        val guide = guides.single { it.id == "indefinido-vs-imperfecto" }
+        val scenes = guide.timeSliders().single().scenes
+        assertEquals(10, scenes.size)
+        assertEquals(10, scenes.map { it.id }.distinct().size)
+        for (scene in scenes) {
+            assertEquals(scene.id, 4, scene.axisLabels.size)
+            assertEquals("The name of the event fits on its bar", 1, scene.eventLabelPl.split(' ').size)
+        }
+        val variants = scenes.flatMap { it.variants }.map { it.example }
+        variants.forEach(::assertWholeWords)
+        assertEquals(30, variants.map { it.es }.distinct().size)
+        assertTrue(guide.audible.containsAll(variants.map { it.es }))
+        val examples = guides.flatMap { it.blocks }.filterIsInstance<GrammarBlock.ExampleList>().flatMap { it.items }
+        assertEquals(emptySet<String>(), variants.map { it.es }.toSet() intersect examples.map { it.es }.toSet())
+    }
+
+    private fun GrammarGuide.timeSliders() = blocks.filterIsInstance<GrammarBlock.TimeSlider>()
 
     @Test
     fun everyGuideComparesWarnsAndAsksFiveQuestions() {
@@ -120,6 +144,26 @@ class GrammarContentTest {
         assertThrows(IllegalArgumentException::class.java) { parseGuide(text.replaceFirst(end, "\"highlightEnd\": 999")) }
     }
 
+    @Test
+    fun brokenTimeSlidersAreRefused() {
+        val text = Guides.files.single { it.nameWithoutExtension == "indefinido-vs-imperfecto" }.readText()
+        val end = Regex("\"highlightEnd\": \\d+")
+        val timeline = text.indexOf("\"type\": \"timeline\"")
+        val changes = mapOf(
+            "three labels" to text.replaceFirst(Regex(",\\s*\"23:00\""), ""),
+            "the same scene twice" to text.replaceFirst("\"id\": \"tren\"", "\"id\": \"cena\""),
+            "no scenes" to text.replaceFirst(Regex("\"scenes\": \\[.*?\\n {5}]", RegexOption.DOT_MATCHES_ALL), "\"scenes\": []"),
+            "the same sentence twice" to text.replaceFirst("Cuando llegó Ana, cenamos.", "Cuando llegó Ana, cenábamos."),
+            "a highlight past the end" to
+                text.substring(0, timeline) + text.substring(timeline).replaceFirst(end, "\"highlightEnd\": 999"),
+            "an unknown field" to text.replaceFirst("\"anchorLabelPl\"", "\"note\": \"\", \"anchorLabelPl\""),
+        )
+        for ((name, broken) in changes) {
+            assertTrue(name, broken != text)
+            assertThrows(name, IllegalArgumentException::class.java) { parseGuide(broken) }
+        }
+    }
+
     private fun GrammarGuide.texts(): List<String> = listOf(titlePl, summaryPl) + sections.map { it.titlePl } + blocks.flatMap { block ->
         fun whole(spans: List<TextSpan>) = spans.joinToString("") { it.text }
         when (block) {
@@ -127,6 +171,10 @@ class GrammarContentTest {
             is GrammarBlock.ComparisonTable -> (block.rows + listOf(block.headers)).flatten().map(::whole)
             is GrammarBlock.Callout -> listOf(block.titlePl, whole(block.body))
             is GrammarBlock.ExampleList -> block.items.flatMap { listOf(it.es, it.pl, it.whyPl) }
+            is GrammarBlock.TimeSlider -> block.scenes.flatMap { scene ->
+                listOf(scene.titlePl, scene.anchorLabelPl, scene.eventLabelPl) + scene.axisLabels +
+                    scene.variants.flatMap { listOf(it.labelPl, it.example.es, it.example.pl, it.example.whyPl) }
+            }
             is GrammarBlock.InlineQuizRef -> listOf(block.titlePl, block.topic)
             is GrammarBlock.CrossLink -> listOf(whole(block.text))
         }

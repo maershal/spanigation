@@ -11,6 +11,8 @@ import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarSection
 import io.github.maershal.spanigation.domain.grammar.TextSpan
+import io.github.maershal.spanigation.domain.grammar.TimelineScene
+import io.github.maershal.spanigation.domain.grammar.TimelineVariant
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import java.io.InputStream
 import kotlinx.coroutines.Dispatchers
@@ -107,13 +109,40 @@ private data class CalloutDto(val kind: String, val titlePl: String, val body: L
 @Serializable
 @SerialName("examples")
 private data class ExamplesDto(val items: List<ExampleDto>) : BlockDto {
-    override fun toDomain() = GrammarBlock.ExampleList(
-        items.map { GrammarExample(it.es, it.highlightStart, it.highlightEnd, it.pl, it.whyPl) },
+    override fun toDomain() = GrammarBlock.ExampleList(items.map { it.toDomain() })
+}
+
+@Serializable
+private data class ExampleDto(val es: String, val highlightStart: Int, val highlightEnd: Int, val pl: String, val whyPl: String) {
+    fun toDomain() = GrammarExample(es, highlightStart, highlightEnd, pl, whyPl)
+}
+
+@Serializable
+@SerialName("timeline")
+private data class TimeSliderDto(val scenes: List<TimelineSceneDto>) : BlockDto {
+    override fun toDomain() = GrammarBlock.TimeSlider(scenes.map { it.toDomain() })
+}
+
+@Serializable
+private data class TimelineSceneDto(
+    val id: String,
+    val titlePl: String,
+    val anchorLabelPl: String,
+    val eventLabelPl: String,
+    val axisLabels: List<String>,
+    val before: TimelineVariantDto,
+    val during: TimelineVariantDto,
+    val after: TimelineVariantDto,
+) {
+    fun toDomain() = TimelineScene(
+        id, titlePl, anchorLabelPl, eventLabelPl, axisLabels, before.toDomain(), during.toDomain(), after.toDomain(),
     )
 }
 
 @Serializable
-private data class ExampleDto(val es: String, val highlightStart: Int, val highlightEnd: Int, val pl: String, val whyPl: String)
+private data class TimelineVariantDto(val labelPl: String, val example: ExampleDto) {
+    fun toDomain() = TimelineVariant(labelPl, example.toDomain())
+}
 
 @Serializable
 @SerialName("quiz")

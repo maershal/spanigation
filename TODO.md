@@ -368,3 +368,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Zgoda właściciela na treść 40 kart w `content/exercises/ally-or-traitor.json` (2026-12-25).
 - [ ] Na telefonie z TalkBackiem: przełączanie głosu PL/ES na karcie i odsłuch po odsłonięciu.
 - [ ] Opcjonalna uwaga subagenta do karty `w-02`: „w jaki dzień tygodnia” zamiast „w jaki dzień”.
+
+## Po Suwaku czasu
+- [x] Zgoda właściciela na 10 scen w `content/grammar/indefinido-vs-imperfecto.json` (2026-12-25).
+- [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` (2026-12-25).
+- [ ] Przy 320 dp z tekstem 200% skrajne godziny dotykają ramki osi, a po przesunięciu paska wyróżnione słowo bywa przy dolnej krawędzi ekranu.
+- [ ] Na telefonie z TalkBackiem: czytanie trzech przycisków Suwaka czasu i działanie gestu przeciągania w bok obok przewijania ekranu.

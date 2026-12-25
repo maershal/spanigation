@@ -1,6 +1,8 @@
 package io.github.maershal.spanigation.grammar
 
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -8,15 +10,23 @@ import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.then
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -31,6 +41,8 @@ import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.grammar.TextSpan
+import io.github.maershal.spanigation.domain.grammar.TimelineScene
+import io.github.maershal.spanigation.domain.grammar.TimelineVariant
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.PracticeTarget
@@ -44,6 +56,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -59,14 +72,22 @@ class GrammarFlowTest {
     @get:Rule(order = 1)
     val compose = createComposeRule()
 
-    private object Silent : Speaker {
+    /** Says nothing and remembers what it was asked for. Null means silence. */
+    private class RecordingSpeaker : Speaker {
+        val requests = mutableListOf<String?>()
         override val isAvailable = MutableStateFlow(true)
         override val isSearching = MutableStateFlow(false)
         override fun prepare() = Unit
         override fun setRate(rate: Float) = Unit
-        override fun toggle(text: String) = Unit
-        override fun stop() = Unit
+        override fun toggle(text: String) {
+            requests += text
+        }
+        override fun stop() {
+            requests += null
+        }
     }
+
+    private val speaker = RecordingSpeaker()
 
     private val time = MovableClock("2026-12-20T10:00", ZoneId.of("UTC"))
     private val sessions get() = RoomSessionRepository(db.database, db.repository, time, { time.zone }) { 7 }
@@ -74,7 +95,10 @@ class GrammarFlowTest {
         list = { db.context.assets.list(AssetGrammarRepository.FOLDER).orEmpty().toList() },
         open = { db.appAsset("${AssetGrammarRepository.FOLDER}/$it") },
     )
-    private val guide: GrammarGuide by lazy { runBlocking { grammar.guides().single { it.id == "ser-vs-estar" } } }
+    private var guideId = "ser-vs-estar"
+    private val guide: GrammarGuide by lazy { runBlocking { grammar.guides().single { it.id == guideId } } }
+    private val scenes by lazy { guide.blocks.filterIsInstance<GrammarBlock.TimeSlider>().single().scenes }
+    private lateinit var restoration: StateRestorationTester
     private lateinit var viewModel: GrammarViewModel
     private val opened = mutableListOf<String>()
 
@@ -85,14 +109,15 @@ class GrammarFlowTest {
         fontScale: Float = 1f,
         source: GrammarRepository = grammar,
     ) {
-        viewModel = GrammarViewModel(guide.id, isInRound, source, db.repository, sessions, Silent)
+        viewModel = GrammarViewModel(guide.id, isInRound, source, db.repository, sessions, speaker)
         val navigation = GrammarNavigation(
             onOpenVerb = { opened += it },
             onOpenTense = { opened += it.code },
             onImport = { opened += "import" },
             onResumeQuiz = { opened += "quiz" },
         )
-        compose.setContent {
+        restoration = StateRestorationTester(compose)
+        restoration.setContent {
             DeviceConfigurationOverride(
                 DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, 640.dp)) then DeviceConfigurationOverride.FontScale(fontScale),
             ) {
@@ -191,6 +216,200 @@ class GrammarFlowTest {
         val tense = VerbCategory.IMPERFECT
         compose.onNodeWithText("Otwórz przewodnik po czasie: ${tense.nameEs}").performScrollTo().performClick()
         assertEquals(listOf("ser", tense.code), opened)
+    }
+
+    @Test
+    fun exploringShowsAndReadsTheSentenceOfEveryPosition() {
+        openTimeSlider()
+        val scene = scenes.first()
+        for (variant in listOf(scene.before, scene.after, scene.during)) {
+            tapPosition(variant.labelPl)
+            assertExplored(scene, variant)
+            compose.onNodeWithText("Posłuchaj: ${variant.example.es}").performScrollTo().performClick()
+            assertEquals(variant.example.es, speaker.requests.last())
+        }
+        tapPosition(scene.before.labelPl)
+        assertNull("The sentence before is silenced", speaker.requests.last())
+    }
+
+    @Test
+    fun scenesGoRoundInBothDirections() {
+        openTimeSlider()
+        tap("Poprzednia")
+        assertExplored(scenes.last(), scenes.last().during)
+        assertNull("The sentence before is silenced", speaker.requests.last())
+        tap("Następna")
+        assertExplored(scenes.first(), scenes.first().during)
+        tap("Następna")
+        assertExplored(scenes[1], scenes[1].during)
+    }
+
+    /** The axis is hidden from a screen reader, so a finger finds it right above the first of the buttons. */
+    @Test
+    fun draggingMovesTheEventAndUpwardsItScrolls() {
+        openTimeSlider()
+        val scene = scenes.first()
+        compose.onNodeWithText("Ćwicz").performScrollTo()
+        compose.onNode(position(scene.before.labelPl)).performScrollTo()
+        val root = compose.onNode(isRoot())
+        val button = compose.onNode(position(scene.before.labelPl)).fetchSemanticsNode().boundsInRoot
+        val last = compose.onNode(position(scene.after.labelPl)).fetchSemanticsNode().boundsInRoot
+        // The panel has a padding of 12 dp, two lines of marks, 8 dp of space and then the fields.
+        val y = with(compose.density) { button.top - 90.dp.toPx() }
+        root.performTouchInput { swipe(Offset((button.left + last.right) / 2, y), Offset(last.center.x, y), 300) }
+        compose.waitForIdle()
+        assertExplored(scene, scene.after)
+        root.performTouchInput { swipe(Offset(last.center.x, y), Offset(button.center.x, y), 300) }
+        compose.waitForIdle()
+        assertExplored(scene, scene.before)
+
+        root.performTouchInput { swipe(Offset(button.center.x, y), Offset(button.center.x, y - 200f), 300) }
+        compose.waitForIdle()
+        assertExplored(scene, scene.before)
+        assertTrue(compose.onNode(position(scene.before.labelPl)).fetchSemanticsNode().boundsInRoot.top < button.top)
+    }
+
+    @Test
+    fun practiceHidesTheMeaningUntilTheRightPosition() {
+        openTimeSlider()
+        tap("Ćwicz")
+        val (scene, target) = asked()
+        assertNoAnswer(scene)
+        assertFalse(isSelected(scene.variants.map { it.labelPl }))
+        compose.onNodeWithText("Posłuchaj: ${target.example.es}").performScrollTo().performClick()
+        assertEquals(target.example.es, speaker.requests.last())
+
+        tap("Sprawdź")
+        compose.onNodeWithText("Wybierz położenie na osi.").performScrollTo().assertIsDisplayed()
+
+        val wrong = scene.variants.first { it != target }
+        tapPosition(wrong.labelPl)
+        tap("Sprawdź")
+        compose.onNodeWithText("Tak byłoby przy ${wrong.example.highlight}.").performScrollTo().assertIsDisplayed()
+        assertTrue(wrong.example.pl in texts())
+        assertFalse("The right answer stays hidden", target.example.pl in texts())
+        assertFalse(scene.variants.any { it.example.whyPl in texts() })
+
+        tapPosition(target.labelPl)
+        assertNoAnswer(scene)
+        tap("Sprawdź")
+        compose.onNodeWithText("Dobrze!").performScrollTo().assertIsDisplayed()
+        assertTrue(target.example.pl in texts() && target.example.whyPl in texts())
+        tap("Następna scena")
+        assertNoAnswer(asked().first)
+        assertNull("The sentence before is silenced", speaker.requests.last())
+        assertEquals("Practice grades nothing", 0L, db.long("SELECT COUNT(*) FROM attempts"))
+    }
+
+    @Test
+    fun answerCanBeShownAfterAMistakeAndPracticeEndsWithASummary() {
+        openTimeSlider()
+        tap("Ćwicz")
+        for (number in scenes.indices) {
+            val (scene, target) = asked()
+            if (number == 0) {
+                compose.onNodeWithText("Pokaż odpowiedź").assertDoesNotExist()
+                tapPosition(scene.variants.first { it != target }.labelPl)
+                tap("Sprawdź")
+                tap("Pokaż odpowiedź")
+                compose.onNodeWithText("Właściwe położenie: ${target.labelPl}").performScrollTo().assertIsDisplayed()
+                assertTrue(target.example.pl in texts() && target.example.whyPl in texts())
+            } else {
+                tapPosition(target.labelPl)
+                tap("Sprawdź")
+            }
+            tap(if (number == scenes.lastIndex) "Podsumowanie" else "Następna scena")
+        }
+        compose.onNodeWithText("Za pierwszym razem: 9 z 10").performScrollTo().assertIsDisplayed()
+        tap("Zacznij od nowa")
+        assertNoAnswer(asked().first)
+        assertEquals("Practice grades nothing", 0L, db.long("SELECT COUNT(*) FROM attempts"))
+    }
+
+    @Test
+    fun turnedPhoneKeepsThePlaceAndChangingTheModeClearsIt() {
+        openTimeSlider()
+        tap("Następna")
+        tapPosition(scenes[1].after.labelPl)
+        restoration.emulateSavedInstanceStateRestore()
+        assertExplored(scenes[1], scenes[1].after)
+
+        tap("Ćwicz")
+        assertNull("The sentence before is silenced", speaker.requests.last())
+        val (scene, target) = asked()
+        assertFalse("Nothing comes from exploring", isSelected(scene.variants.map { it.labelPl }))
+        val wrong = scene.variants.first { it != target }
+        tapPosition(wrong.labelPl)
+        tap("Sprawdź")
+        restoration.emulateSavedInstanceStateRestore()
+        assertEquals(scene to target, asked())
+        compose.onNodeWithText("Tak byłoby przy ${wrong.example.highlight}.").performScrollTo().assertIsDisplayed()
+
+        tap("Odkrywaj")
+        assertExplored(scenes[1], scenes[1].during)
+        tap("Ćwicz")
+        assertNoAnswer(asked().first)
+    }
+
+    @Test
+    fun largeTextInTheLightThemeKeepsThePositions() = positionsAreReachable(darkTheme = false)
+
+    @Test
+    fun largeTextInTheDarkThemeKeepsThePositions() = positionsAreReachable(darkTheme = true)
+
+    /** 320 dp with text at 200%. */
+    private fun positionsAreReachable(darkTheme: Boolean) {
+        openTimeSlider(darkTheme, width = 320, fontScale = 2f)
+        for (scene in scenes) {
+            for (variant in scene.variants) {
+                val button = compose.onNode(position(variant.labelPl)).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+                val layouts = mutableListOf<TextLayoutResult>()
+                button.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+                assertFalse(variant.labelPl, layouts.single().hasVisualOverflow)
+                button.performClick()
+                assertExplored(scene, variant)
+            }
+            tap("Następna")
+        }
+    }
+
+    private fun openTimeSlider(darkTheme: Boolean = false, width: Int = 411, fontScale: Float = 1f) {
+        guideId = "indefinido-vs-imperfecto"
+        open(darkTheme = darkTheme, width = width, fontScale = fontScale)
+    }
+
+    private fun position(label: String) = isSelectable() and hasText(label)
+
+    private fun tapPosition(label: String) {
+        compose.onNode(position(label)).performScrollTo().performClick()
+        compose.onNode(position(label)).assertIsSelected()
+    }
+
+    private fun tap(text: String) {
+        compose.onNodeWithText(text).performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
+    private fun isSelected(labels: List<String>) =
+        labels.any { compose.onAllNodes(position(it) and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun assertExplored(scene: TimelineScene, shown: TimelineVariant) {
+        compose.onNode(position(shown.labelPl)).assertIsSelected()
+        val texts = texts()
+        for (variant in scene.variants) {
+            for (text in with(variant.example) { listOf(es, pl, whyPl) }) assertEquals(text, variant == shown, text in texts)
+        }
+    }
+
+    /** The scene and the position of the only sentence on the screen. */
+    private fun asked(): Pair<TimelineScene, TimelineVariant> {
+        val texts = texts()
+        return scenes.flatMap { scene -> scene.variants.map { scene to it } }.single { (_, variant) -> variant.example.es in texts }
+    }
+
+    private fun assertNoAnswer(scene: TimelineScene) {
+        val texts = texts()
+        for (variant in scene.variants) assertFalse(texts.any { variant.example.pl in it || variant.example.whyPl in it })
     }
 
     private fun assertNoQuizButton() = assertFalse(texts().any { it.startsWith("Sprawdź się ·") })
