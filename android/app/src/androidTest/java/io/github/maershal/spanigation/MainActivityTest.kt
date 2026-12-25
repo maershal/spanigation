@@ -338,6 +338,18 @@ class MainActivityTest {
         waitFor("Znaleziono: 8 czasów i 1 przewodnik")
     }
 
+    @Test
+    fun guidesKeepTheirPlaceAfterRecreation() {
+        openSection("Poradnik")
+        val tile = hasText("Subjuntivo vs indicativo") and hasClickAction()
+        composeRule.waitUntilExactlyOneExists(tile, TIMEOUT)
+        composeRule.onNode(tile).performScrollTo()
+        val before = composeRule.onNode(tile).fetchSemanticsNode().positionInRoot.y
+        composeRule.activityRule.scenario.recreate()
+        composeRule.waitUntilExactlyOneExists(tile, TIMEOUT)
+        assertEquals(before, composeRule.onNode(tile).fetchSemanticsNode().positionInRoot.y, 1f)
+    }
+
     /** Whether there are answers yet depends on the tests run before, so only the way there and back is checked. */
     @Test
     fun progressOpensFromItsSectionAndBackLeadsToToday() {

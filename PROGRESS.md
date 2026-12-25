@@ -200,7 +200,7 @@ Wykonane w chmurze:
 
 Emulator na `70fab60`: `SectionBarTest`, `MainActivityTest`, `LibraryFlowTest`, `TenseGuideFlowTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`, `DataStoreGuideProgressRepositoryTest`, `ConfusionFlowTest`, `AllyNavigationTest` i `DominoNavigationTest`, 111 ze 111 testów bez powtórek i pominięć, razem z obrotem telefonu. Obejrzano tam zakładkę w obu motywach: na 411 dp podpisy paska stoją w jednym rzędzie, a na 320 dp z tekstem 200% w trzech, bez łamania w słowie i ucinania.
 
-Zauważone na emulatorze, niepoprawione: zmiana motywu przy otwartym Poradniku przewija go na górę (2 na 2 próby), a pasek w trzech rzędach zajmuje ok. 1/3 ekranu 320 dp.
+Zauważone na emulatorze: pasek w trzech rzędach zajmuje ok. 1/3 ekranu 320 dp (niepoprawione), a zmiana motywu przy otwartym Poradniku przewijała go na górę (2 na 2 próby). To drugie poprawiono w osobnym PR za zgodą właściciela z 2026-12-25: ekran czeka chwilę na przewodniki, bo bez kafelków strona była za krótka na zapisaną pozycję. Dwa nowe testy, `placeSurvivesARestart` i `guidesKeepTheirPlaceAfterRecreation`, na symulowanym Androidzie nie przechodzą bez poprawki, a z nią przechodzą. Tej poprawki nie sprawdzono jeszcze na emulatorze.
 
 Niewykonane: telefon, TalkBack.
 
