@@ -490,16 +490,16 @@ class QuizFlowTest {
                 // The keyboard of the device opens after a random delay and moves buttons away from taps.
                 InterceptPlatformTextInput(interceptor = { _, _ -> awaitCancellation() }) {
                     val screen = @Composable { SpanigationTheme(isDark) { if (isPlaying) Play() else Home() } }
-                    val forced = size
+                    val phone = size
                     if (device != null) {
                         DeviceConfigurationOverride(device, screen)
-                    } else if (forced == null) {
+                    } else if (phone == null) {
                         screen()
                     } else {
                         val height = with(LocalDensity.current) { keyboard.roundToPx() }
                         val insets = WindowInsetsCompat.Builder().setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, height)).build()
                         val configuration = DeviceConfigurationOverride.WindowInsets(insets) then
-                            DeviceConfigurationOverride.ForcedSize(forced) then DeviceConfigurationOverride.FontScale(1f)
+                            DeviceConfigurationOverride.ForcedSize(phone) then DeviceConfigurationOverride.FontScale(1f)
                         DeviceConfigurationOverride(configuration) { screen() }
                     }
                 }
