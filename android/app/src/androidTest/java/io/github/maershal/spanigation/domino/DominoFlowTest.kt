@@ -48,6 +48,7 @@ import io.github.maershal.spanigation.domain.domino.DominoTemplate
 import io.github.maershal.spanigation.domain.domino.DominoToken
 import io.github.maershal.spanigation.domain.domino.PossessedGender
 import io.github.maershal.spanigation.domain.domino.PossessedNumber
+import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.VerbEntry
@@ -95,18 +96,21 @@ class DominoFlowTest {
 
     private val speaker = FakeSpeaker()
     private lateinit var viewModel: DominoViewModel
+    private val openedGuides = mutableListOf<String>()
 
     private fun viewModel(
         saved: SavedStateHandle = SavedStateHandle(),
         verbs: Map<String, VerbEntry> = VERBS,
         repository: DominoRepository = SetOf(FRIENDS),
-    ) = DominoViewModel(repository, VerbsOnly(db.repository, verbs), speaker, saved) { 7 }
+        seed: Long = 7,
+    ) = DominoViewModel(repository, VerbsOnly(db.repository, verbs), speaker, saved) { seed }
 
     private fun open(
         opened: DominoViewModel = viewModel(),
         darkTheme: Boolean = false,
         width: Int = 411,
         fontScale: Float = 1f,
+        guides: List<GrammarGuideRef> = emptyList(),
     ) {
         viewModel = opened
         compose.setContent {
@@ -117,7 +121,7 @@ class DominoFlowTest {
                     var isOpen by remember { mutableStateOf(false) }
                     val state by viewModel.state.collectAsStateWithLifecycle()
                     if (isOpen) {
-                        DominoScreen(state, viewModel, onBack = {})
+                        DominoScreen(state, viewModel, onBack = {}, guides = guides, onOpenGuide = { openedGuides += it })
                     } else {
                         QuizHomeScreen(
                             QuizHomeState(QuizContent.Empty), QuizHomeActions(),
@@ -277,6 +281,82 @@ class DominoFlowTest {
         compose.onAllNodes(needsWork).assertCountEquals(4)
     }
 
+    /** The title of the guide would tell that a pronoun is the trap. One of the two guides is not in the app. */
+    @Test
+    fun guideIsLinkedOnlyOnceTheSentenceIsOver() {
+        val asked = NAME.copy(id = "decir-nombre")
+        open(viewModel(repository = SetOf(asked, asked.copy(id = "prestar-coche"))), guides = listOf(OBJECT_GUIDE))
+        waitFor("Zdanie 1 z 2")
+        assertNoGuide()
+        put("Me", "Se")
+        tap("Sprawdź")
+        waitFor("Me tutaj zostaje bez zmian.")
+        assertNoGuide()
+        put("Se zamiast Me", "Me")
+        put("dices", "dice")
+        put("tu", "su")
+        tap("Sprawdź ponownie")
+        waitFor("Dobrze!")
+        waitFor("Powiązana gramatyka")
+        tap(OBJECT_LINK)
+        compose.runOnIdle { assertEquals(listOf(OBJECT_GUIDE.id), openedGuides) }
+        tap("Następne zdanie")
+        waitFor("Zdanie 2 z 2")
+        assertNoGuide()
+        tap("Pokaż całość")
+        waitFor("Całe zdanie po zmianie")
+        assertButtons(OBJECT_LINK)
+        assertTrue("A guide that is not there", texts().none { "osobowe" in it })
+    }
+
+    @Test
+    fun sentenceWithoutAGuideHasNoLink() {
+        open(guides = listOf(OBJECT_GUIDE))
+        waitFor("Zdanie 1 z 1")
+        tap("Pokaż całość")
+        waitFor("Całe zdanie po zmianie")
+        assertNoGuide()
+    }
+
+    /** The seed alone would now give other sentences, so the round would be lost. */
+    @Test
+    fun roundAboutAGuideReturnsFromTheSavedState() {
+        val asked = NAME.copy(
+            id = "decir-nombre",
+            pairs = NAME.pairs + DominoPair(Person.SECOND_SINGULAR, "tú", Person.SECOND_PLURAL, "vosotros", "Powiesz mi?", "Powiecie mi?", "Pułapka."),
+        )
+        val set = SetOf(*Array(8) { FRIENDS.copy(id = "friends$it") }, asked)
+        val saved = SavedStateHandle(mapOf("guideId" to "zaimki-osobowe-i-ty"))
+        val first = viewModel(saved, repository = set)
+        val store = ViewModelStore().apply { put("first", first) }
+        compose.waitUntil(TIMEOUT) { saved.get<ArrayList<String>>("dominoTasks") != null }
+        val tasks = checkNotNull(saved.get<ArrayList<String>>("dominoTasks")).toList()
+        assertEquals("decir-nombre tú usted", tasks.first())
+        assertEquals(5, tasks.size)
+        assertEquals("zaimki-osobowe-i-ty", saved.get<String>("dominoRoundGuide"))
+        compose.runOnUiThread {
+            first.put(tasks.first(), 1, "dice")
+            store.clear()
+        }
+
+        open(viewModel(saved, repository = set, seed = 8))
+        waitFor("Zdanie 1 z 5")
+        waitFor("Poprawione: 1")
+        waitForTile("dice zamiast dices")
+        assertEquals(tasks, saved.get<ArrayList<String>>("dominoTasks")?.toList())
+
+        for (number in 1..5) {
+            waitFor("Zdanie $number z 5")
+            tap("Pokaż całość")
+            if (number < 5) tap("Następne zdanie")
+        }
+        tap("Nowa runda")
+        waitFor("Zdanie 1 z 5")
+        waitFor("Poprawione: 0")
+        assertEquals(null, saved.get<String>("guideId"))
+        assertEquals("The next round is about everything", null, saved.get<String>("dominoRoundGuide"))
+    }
+
     /** The second tap of a double one falls where the next stage has its own button. */
     @Test
     fun quickSecondTapDoesNotSkipTheSolution() {
@@ -327,7 +407,10 @@ class DominoFlowTest {
 
     /** 320 dp with text at 200%. */
     private fun everythingIsReachable(darkTheme: Boolean) {
-        open(darkTheme = darkTheme, width = 320, fontScale = 2f)
+        open(
+            viewModel(repository = SetOf(FRIENDS.copy(id = "traer-fotos"))),
+            darkTheme = darkTheme, width = 320, fontScale = 2f, guides = listOf(OBJECT_GUIDE),
+        )
         waitFor("Szkic do sprawdzenia")
         put("despido", "despedís")
         for (word in listOf("Me", "despedís zamiast despido", "de", "mis", "amigos", "y", "vuelvo", "a", "mi", "hotel")) {
@@ -337,7 +420,7 @@ class DominoFlowTest {
         tap("Sprawdź")
         waitFor("Zostały 4 kafelki")
         tap("Pokaż całość")
-        assertButtons("Posłuchaj: $TARGET", "Zakończ", "Nowa runda")
+        assertButtons("Posłuchaj: $TARGET", OBJECT_LINK, "Zakończ", "Nowa runda")
     }
 
     private val needsWork = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "wymaga poprawy")
@@ -363,6 +446,9 @@ class DominoFlowTest {
         assertTrue(texts.filter { it.startsWith("Poprawione") }.all { it.matches(Regex("Poprawione: \\d")) })
         assertTrue("$texts", texts.none { "z 5" in it })
     }
+
+    private fun assertNoGuide() =
+        assertEquals(emptyList<String>(), texts().filter { it == "Powiązana gramatyka" || OBJECT_GUIDE.titlePl in it })
 
     /** Every text and description that an accessibility service could read, from the unmerged tree. */
     private fun texts(): List<String> {
@@ -416,6 +502,8 @@ class DominoFlowTest {
         const val TIMEOUT = 10_000L
         const val DOUBLE_TAP = 350L
         const val STILL = 200L
+        val OBJECT_GUIDE = GrammarGuideRef("zaimki-lo-la-le", "Zaimki lo, la i le")
+        const val OBJECT_LINK = "Zobacz przewodnik gramatyczny: Zaimki lo, la i le"
         const val TARGET = "Os despedís de vuestros amigos y volvéis a vuestro hotel."
 
         fun entry(id: String, vararg answers: String): Pair<String, VerbEntry> {

@@ -416,3 +416,10 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Po obrocie do poziomu widać trochę dalszy fragment sekcji, bez jej tytułu.
 - [ ] Właściciel, na Pixelu 8 Pro w obu motywach: wygoda przycisków sekcji i widoczność paska czytania (3 dp).
 - [ ] Na telefonie z TalkBackiem: po „Przejdź do sekcji” strona się przewija, ale czytnik zostaje przy przycisku.
+
+## Po połączeniu Poradnika z ćwiczeniami
+- [x] Testy na emulatorze: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest`, `GrammarNavigationTest` (2026-12-25).
+- [ ] `DominoFlowTest.formCanBeTypedAndItsAccentPutWithTheBar` bywa niestabilny na emulatorze.
+- [ ] Po dodaniu przewodnika `rodzajniki`: dopisać go w `ExerciseGuideLinks` do podpowiedzi `rodzajnik`.
+- [x] Decyzja właściciela: przewodnik o zdaniach z *si* jest powiązany z podpowiedzią `jesli` (2026-12-25).
+- [ ] Na telefonie z TalkBackiem: przycisk przewodnika pod oceną karty i powrót z ćwiczenia do przewodnika.

@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.exercises.ExerciseGuideLinks
 import io.github.maershal.spanigation.domain.grammar.CalloutKind
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarExample
@@ -83,6 +84,8 @@ class GrammarNavigation(
     val onOpenGuide: (guideId: String) -> Unit = {},
     val onResumeQuiz: () -> Unit = {},
     val onImport: () -> Unit = {},
+    val onOpenAlly: (guideId: String) -> Unit = {},
+    val onOpenDomino: (guideId: String) -> Unit = {},
 )
 
 private val PROGRESS_HEIGHT = 3.dp
@@ -227,6 +230,7 @@ private fun Guide(
             }
         }
     }
+    ExercisesCard(guide.id, navigation)
     InfoCard {
         SwitchRow(R.string.grammar_mark_read, state.isRead, actions::setRead)
         if (state.readSaveFailed) SaveFailed()
@@ -276,6 +280,18 @@ private fun Chip(name: AnnotatedString, spoken: AnnotatedString, onClick: () -> 
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
     ) { Text(name, Modifier.clearAndSetSemantics { text = spoken }) }
+}
+
+/** Exercises with cards or sentences about this guide. Nothing at all without any. */
+@Composable
+private fun ExercisesCard(guideId: String, navigation: GrammarNavigation) {
+    val hasAlly = ExerciseGuideLinks.allyCuesForGuide(guideId).isNotEmpty()
+    val hasDomino = ExerciseGuideLinks.dominoTemplatesForGuide(guideId).isNotEmpty()
+    if (!hasAlly && !hasDomino) return
+    InfoCard(stringResource(R.string.grammar_practice_exercises)) {
+        if (hasAlly) SideButton(stringResource(R.string.ally_title), { navigation.onOpenAlly(guideId) })
+        if (hasDomino) SideButton(stringResource(R.string.domino_title), { navigation.onOpenDomino(guideId) })
+    }
 }
 
 /** Spanish names as buttons. A screen reader hears [spoken] with the name in it. */

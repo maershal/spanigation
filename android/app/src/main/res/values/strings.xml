@@ -494,6 +494,7 @@
     <string name="grammar_trap">Pułapka</string>
     <string name="grammar_tip">Wskazówka</string>
     <string name="grammar_contrast">Kontrast</string>
+    <string name="grammar_practice_exercises">Poćwicz w ćwiczeniach</string>
     <string name="grammar_mark_read">Oznacz jako przeczytany</string>
     <string name="grammar_jump_to_section">Przejdź do sekcji: %1$s</string>
     <string name="grammar_next_in_topic">Dalej w dziale</string>

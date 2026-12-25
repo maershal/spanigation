@@ -52,6 +52,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 30. **Przewodniki gramatyczne, fala 2.** Pięć tematów: *saber* i *conocer*, znaczenia *se*, zdania z *si*, czasowniki z przyimkami oraz *muy* i *mucho* ([decyzja](DECISIONS.md) 300). Przeszły `spanish-checker`, a treść przyjął właściciel.
 31. **Kopia prywatna.** Eksport do jednego pliku ze sprawdzeniem ([decyzje](DECISIONS.md) 301 i 302) jest w kodzie, po testach na emulatorze, i czeka na odbiór właściciela. Odtwarzanie jest następnym etapem.
 32. **Nawigacja w Poradniku.** Postęp czytania, filtr nieprzeczytanych, szukanie w ramkach i tabelach, przyciski sekcji i „Dalej w dziale” ([decyzja](DECISIONS.md) 310) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
+33. **Poradnik i ćwiczenia.** Linki do przewodników po odsłonięciu rozwiązania i karta „Poćwicz w ćwiczeniach” w przewodniku ([decyzja](DECISIONS.md) 311) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 
 ## Przygotowanie treści
 

@@ -101,9 +101,17 @@ private const val QUIZ_ROUTE = "quiz/play"
 private const val QUIZ_VERB_ROUTE = "$QUIZ_ROUTE/{$VERB_ID}/{$TENSE}?$FORM={$FORM}"
 private val PROGRESS_VERB_ROUTE = "${Section.PROGRESS.route}/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FORM}"
 
-/** Exercises opened from the quizzes. They belong to no section, so the bar with sections stays away. */
-private const val ALLY_ROUTE = "quizzes/ally"
-private const val DOMINO_ROUTE = "quizzes/domino"
+/** Names a guide in its own route and in those of the exercises, whose view models find it in their saved state. */
+internal const val GUIDE_ID = "guideId"
+
+/**
+ * Exercises opened from the quizzes, or from a guide, which they then name. They belong to no section, so the bar with
+ * sections stays away.
+ */
+private const val ALLY_PATH = "quizzes/ally"
+private const val ALLY_ROUTE = "$ALLY_PATH?$GUIDE_ID={$GUIDE_ID}"
+private const val DOMINO_PATH = "quizzes/domino"
+private const val DOMINO_ROUTE = "$DOMINO_PATH?$GUIDE_ID={$GUIDE_ID}"
 
 /** Pages about tenses and the verbs opened from them, all a part of the guides. The list may start as a map. */
 private const val TENSES_PATH = "tenses"
@@ -118,7 +126,6 @@ private val GUIDE_VERB_ROUTE = "${Section.GUIDE.route}/verb/{$VERB_ID}?$TENSE={$
  */
 private const val BASE = "base"
 private const val ROUND = "round"
-private const val GUIDE_ID = "guideId"
 private const val SECTION = "section"
 private const val GRAMMAR_GUIDE_ROUTE = "{$BASE}/grammar/{$GUIDE_ID}?$SECTION={$SECTION}"
 private const val GRAMMAR_VERB_ROUTE = "{$BASE}/grammar/verb/{$VERB_ID}?$TENSE={$TENSE}"
@@ -190,6 +197,11 @@ fun SpanigationApp(container: AppContainer) {
                 launchSingleTop = true
             }
         }
+    }
+    // Above a guide the next one stays in its section, or without any over a round. The quizzes may not even be open there.
+    val openGuideFromExercise = { exercise: NavBackStackEntry, guideId: String ->
+        val base = if (exercise.isFromGuide) navigation.getBackStackEntry(GRAMMAR_GUIDE_ROUTE).base else Section.QUIZZES.route
+        openGuide(base, guideId, null)
     }
     val guidesIn = { base: String -> GuideLinks(shelf.links) { openGuide(base, it, null) } }
     WithSections(section, openSection) { modifier ->
@@ -292,23 +304,30 @@ fun SpanigationApp(container: AppContainer) {
                     ),
                     exercises = listOf(
                         ExerciseEntry("ally-or-traitor", R.string.ally_title, R.string.ally_summary) {
-                            navigation.navigate(ALLY_ROUTE) { launchSingleTop = true }
+                            navigation.navigate(ALLY_PATH) { launchSingleTop = true }
                         },
                         ExerciseEntry("domino", R.string.domino_title, R.string.domino_summary) {
-                            navigation.navigate(DOMINO_ROUTE) { launchSingleTop = true }
+                            navigation.navigate(DOMINO_PATH) { launchSingleTop = true }
                         },
                     ),
                 )
             }
-            composable(ALLY_ROUTE) {
+            composable(ALLY_ROUTE, listOf(optional(GUIDE_ID))) { entry ->
                 val viewModel = viewModel {
                     AllyViewModel(container.allyDeck, container.speaker, createSavedStateHandle(), Random.Default::nextLong)
                 }
                 ListeningWhileResumed(container.speaker)
                 val state by viewModel.state.collectAsStateWithLifecycle()
-                AllyScreen(state, viewModel, onBack = { navigation.popBackStack(ALLY_ROUTE, inclusive = true) })
+                AllyScreen(
+                    state = state,
+                    actions = viewModel,
+                    onBack = { navigation.popBackStack(ALLY_ROUTE, inclusive = true) },
+                    guides = shelf.refs,
+                    onOpenGuide = { openGuideFromExercise(entry, it) },
+                    backLabel = entry.backFromExercise,
+                )
             }
-            composable(DOMINO_ROUTE) {
+            composable(DOMINO_ROUTE, listOf(optional(GUIDE_ID))) { entry ->
                 val viewModel = viewModel {
                     DominoViewModel(
                         container.domino, container.library, container.speaker, createSavedStateHandle(), Random.Default::nextLong,
@@ -320,7 +339,14 @@ fun SpanigationApp(container: AppContainer) {
                 LaunchedEffect(state.step == DominoStep.Closed) {
                     if (state.step == DominoStep.Closed) goBack()
                 }
-                DominoScreen(state, viewModel, onBack = goBack)
+                DominoScreen(
+                    state = state,
+                    actions = viewModel,
+                    onBack = goBack,
+                    guides = shelf.refs,
+                    onOpenGuide = { openGuideFromExercise(entry, it) },
+                    backLabel = entry.backFromExercise,
+                )
             }
             composable(QUIZ_ROUTE) {
                 val viewModel = viewModel {
@@ -462,6 +488,8 @@ fun SpanigationApp(container: AppContainer) {
                         onOpenGuide = { openGuide(base, it, null) },
                         onResumeQuiz = openQuiz,
                         onImport = openImport,
+                        onOpenAlly = { navigation.navigate("$ALLY_PATH?$GUIDE_ID=$it") { launchSingleTop = true } },
+                        onOpenDomino = { navigation.navigate("$DOMINO_PATH?$GUIDE_ID=$it") { launchSingleTop = true } },
                     ),
                     titles = shelf.refs,
                     backLabel = if (isFromHub) R.string.guide_hub_back else R.string.grammar_back,
@@ -619,6 +647,11 @@ private class GuideShelf(val guides: List<GrammarGuide>? = null, val failed: Boo
 }
 
 private val NavBackStackEntry.base: String get() = checkNotNull(arguments?.getString(BASE))
+
+/** Only the card in a guide names one in the route of an exercise. */
+private val NavBackStackEntry.isFromGuide: Boolean get() = arguments?.getString(GUIDE_ID) != null
+
+private val NavBackStackEntry.backFromExercise: Int get() = if (isFromGuide) R.string.guide_back else R.string.quiz_back
 
 /** Within a round only the summary names the form, and the book only its tense. */
 private val NavBackStackEntry.backToRound: Int
