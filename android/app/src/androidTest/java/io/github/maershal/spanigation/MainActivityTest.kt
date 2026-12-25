@@ -6,6 +6,7 @@ import android.database.Cursor
 import android.database.DatabaseUtils
 import android.database.sqlite.SQLiteDatabase
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
@@ -31,6 +32,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.text.TextRange
@@ -343,10 +345,14 @@ class MainActivityTest {
         openSection("Poradnik")
         val tile = hasText("Subjuntivo vs indicativo") and hasClickAction()
         composeRule.waitUntilExactlyOneExists(tile, TIMEOUT)
-        composeRule.onNode(tile).performScrollTo()
+        // The very end, because it is the first to be lost on a page that is too short for a moment.
+        val page = SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)
+        composeRule.onNode(page).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 100_000f) }
+        composeRule.waitForIdle()
         val before = composeRule.onNode(tile).fetchSemanticsNode().positionInRoot.y
         composeRule.activityRule.scenario.recreate()
         composeRule.waitUntilExactlyOneExists(tile, TIMEOUT)
+        composeRule.waitForIdle()
         assertEquals(before, composeRule.onNode(tile).fetchSemanticsNode().positionInRoot.y, 1f)
     }
 

@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.ui
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,10 +35,13 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -70,11 +74,40 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlinx.coroutines.flow.takeWhile
+import kotlinx.coroutines.withTimeoutOrNull
 
 val SpanishLocale = LocaleList("es-ES")
 
 /** A span rather than a text style, because only spans tell TalkBack to change the language. */
 fun spanish(text: String) = AnnotatedString(text, SpanStyle(localeList = SpanishLocale))
+
+private const val KEEPS_PLACE_FOR_MS = 2_000L
+
+/**
+ * A new activity learns only after its first frames how much room the system bars and the sections take. Until then the
+ * page can be scrolled less far, which would cut a saved place near its end. So for a moment it goes back there as soon as
+ * it can, unless it has been scrolled in the meantime.
+ */
+@Composable
+private fun rememberKeptScrollState(): ScrollState {
+    val scroll = rememberScrollState()
+    val kept = remember(scroll) { scroll.value }
+    LaunchedEffect(scroll) {
+        if (kept == 0) return@LaunchedEffect
+        withTimeoutOrNull(KEEPS_PLACE_FOR_MS) {
+            var place = scroll.value
+            snapshotFlow { scroll.value to scroll.maxValue }
+                // Only a page that has become too short moves by itself, and then to its end.
+                .takeWhile { (value, end) -> value == place || value == end }
+                .collect { (_, end) ->
+                    place = minOf(kept, end)
+                    if (scroll.value != place) scroll.scrollTo(place)
+                }
+        }
+    }
+    return scroll
+}
 
 /**
  * One scrolling column, centred on wide screens and kept clear of system bars and the keyboard.
@@ -95,7 +128,7 @@ fun ScreenColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .safeDrawingPadding()
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(rememberKeptScrollState()),
             // Passes on the height of the screen as the least height of the column.
             propagateMinConstraints = true,
         ) {
