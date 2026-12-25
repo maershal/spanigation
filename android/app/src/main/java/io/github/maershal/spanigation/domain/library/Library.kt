@@ -81,6 +81,12 @@ interface LibraryRepository {
     suspend fun formTitles(formIds: Collection<String>): Map<String, FormTitle>
 
     /**
+     * Forms of verbs other than [excludingVerbId] that are spelled exactly like [answerKey], those of the most frequent
+     * verbs first. At most [limit].
+     */
+    suspend fun formsByAnswerKey(answerKey: String, excludingVerbId: String, limit: Int = 5): List<FormTitle>
+
+    /**
      * Light keys for planning a round, ordered by form ID. Answers and explanations are not loaded.
      * Leaves out what is switched off in practice.
      */

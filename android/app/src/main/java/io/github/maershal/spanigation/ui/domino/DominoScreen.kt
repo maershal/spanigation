@@ -36,6 +36,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -155,16 +156,30 @@ private fun Sentence(
     val solution = sentence.solution
     val taskFocus = remember { FocusRequester() }
     val solutionFocus = remember { FocusRequester() }
+    val tileViews = remember(sentence.id, sentence.tiles.size) { List(sentence.tiles.size) { BringIntoViewRequester() } }
+    var lastPutTile by remember(sentence.id) { mutableIntStateOf(0) }
+    var putCount by remember(sentence.id) { mutableIntStateOf(0) }
 
     Progress(sentence)
     TaskCard(sentence, taskFocus)
     FlowRow(Modifier.fillMaxWidth()) {
         sentence.tiles.forEachIndexed { index, tile ->
-            Tile(tile, onOpen = { actions.open(sentence.id, index) }.takeIf { solution == null })
+            Tile(
+                tile = tile,
+                onOpen = { actions.open(sentence.id, index) }.takeIf { solution == null },
+                modifier = Modifier.bringIntoViewRequester(tileViews[index]),
+            )
         }
     }
     val panel = sentence.panel
-    if (panel != null) key(panel.tile) { Panel(panel, sentence.id, actions) }
+    if (panel != null) {
+        key(panel.tile) {
+            Panel(panel, sentence.id, actions, onPutTile = {
+                lastPutTile = it
+                putCount++
+            })
+        }
+    }
     Text(sentence.promptPl, color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (solution == null) {
         Notices(sentence.notices, sentence.noticeCount)
@@ -188,6 +203,13 @@ private fun Sentence(
         }
     }
 
+    // On a small screen the tile is above the panel that has just changed it.
+    LaunchedEffect(putCount) {
+        if (putCount > 0) {
+            withFrameNanos {}
+            tileViews.getOrNull(lastPutTile)?.bringIntoView()
+        }
+    }
     // A screen reader reads the new task first, and then the whole sentence.
     LaunchedEffect(sentence.id, solution != null) {
         (if (solution == null) taskFocus else solutionFocus).requestFocus()
@@ -274,7 +296,7 @@ private fun PersonBadge(person: Person) {
  * so nothing moves when it appears. Without [onOpen] the sentence is over.
  */
 @Composable
-private fun Tile(tile: TileState, onOpen: (() -> Unit)?) {
+private fun Tile(tile: TileState, onOpen: (() -> Unit)?, modifier: Modifier = Modifier) {
     val palette = LocalPalette.current
     val changed = tile.changed
     val frame = when {
@@ -295,7 +317,7 @@ private fun Tile(tile: TileState, onOpen: (() -> Unit)?) {
     val words = MaterialTheme.typography.titleLarge
     val height = with(LocalDensity.current) { oldWords.lineHeight.toDp() + words.lineHeight.toDp() } + 12.dp
     Box(
-        modifier = Modifier
+        modifier = modifier
             .drawBehind {
                 val color = frame ?: openColor ?: return@drawBehind
                 val width = 2.dp.toPx()
@@ -340,8 +362,12 @@ private val TILE_FRAME = 4.dp
 private const val PUNCTUATION = "¿?¡!.,"
 
 @Composable
-private fun Panel(panel: TilePanel, sentenceId: String, actions: DominoActions) {
+private fun Panel(panel: TilePanel, sentenceId: String, actions: DominoActions, onPutTile: (Int) -> Unit) {
     val view = remember { BringIntoViewRequester() }
+    val put = { word: String ->
+        actions.put(sentenceId, panel.tile, word)
+        onPutTile(panel.tile)
+    }
     Box(Modifier.bringIntoViewRequester(view)) {
         InfoCard {
             if (panel.options.isEmpty()) {
@@ -357,7 +383,7 @@ private fun Panel(panel: TilePanel, sentenceId: String, actions: DominoActions) 
                 },
             )
             if (panel.isTyping) {
-                TypedForm(panel, onPut = { actions.put(sentenceId, panel.tile, it) })
+                TypedForm(panel, onPut = put)
             } else {
                 FlowRow(
                     modifier = Modifier.fillMaxWidth().selectableGroup(),
@@ -368,7 +394,7 @@ private fun Panel(panel: TilePanel, sentenceId: String, actions: DominoActions) 
                         ChoiceButton(
                             label = spanish(option.shown),
                             isSelected = option.word == panel.current,
-                            onSelect = { actions.put(sentenceId, panel.tile, option.word) },
+                            onSelect = { put(option.word) },
                         )
                     }
                 }

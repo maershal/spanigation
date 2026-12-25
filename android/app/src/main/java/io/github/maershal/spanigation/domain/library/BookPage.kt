@@ -41,7 +41,7 @@ data class BookPage(val verb: Verb, val category: VerbCategory, val rows: List<B
                         form != null -> BookRow.Form(
                             slot = slot,
                             answers = form.answers.map { answer ->
-                                explained(slot, answer, builds.find { it.explains(form, answer, verb) }) { similar[it].orEmpty() }
+                                explained(slot, answer, builds.find { it.formId == form.id && it.explains(answer, verb) }) { similar[it].orEmpty() }
                             },
                         )
                         reason != null -> BookRow.DoesNotExist(slot, reason)
@@ -69,11 +69,11 @@ data class BookPage(val verb: Verb, val category: VerbCategory, val rows: List<B
             constructor(person: Person, change: FormChange) : this(person, change.kind, change.pattern)
         }
 
-        /** Blocks that do not lead from the infinitive to the answer would teach something false. */
-        private fun FormBuild.explains(form: VerbForm, answer: String, verb: Verb) =
-            formId == form.id && this.answer == answer && input == verb.lemma && output == answer
     }
 }
+
+/** Blocks that do not lead from the infinitive to the [answer] would teach something false. */
+fun FormBuild.explains(answer: String, verb: Verb): Boolean = this.answer == answer && input == verb.lemma && output == answer
 
 sealed interface BookRow {
     val slot: FormSlot

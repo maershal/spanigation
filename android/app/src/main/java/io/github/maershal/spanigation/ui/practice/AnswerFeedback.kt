@@ -1,24 +1,29 @@
 package io.github.maershal.spanigation.ui.practice
 
-import io.github.maershal.spanigation.domain.content.FormSlot
+import io.github.maershal.spanigation.domain.content.answerKey
 import io.github.maershal.spanigation.domain.content.looksTheSame
 import io.github.maershal.spanigation.domain.learning.AnswerCheck
+import io.github.maershal.spanigation.domain.learning.AnswerDiagnosis
 import io.github.maershal.spanigation.domain.learning.AnswerDifference
 import io.github.maershal.spanigation.domain.learning.AnswerGrader
 import io.github.maershal.spanigation.domain.learning.Attempt
 import io.github.maershal.spanigation.domain.learning.Grade
 import io.github.maershal.spanigation.domain.learning.Mistake
 import io.github.maershal.spanigation.domain.learning.SessionQuestion
+import io.github.maershal.spanigation.domain.learning.VerticalDiff
+import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.library.LibraryRepository
+import io.github.maershal.spanigation.domain.library.explains
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 
 private val ACCENT_ONLY = AnswerCheck.Graded(Grade.Miss(Mistake.ACCENT))
 
 /**
- * What to say about a checked answer to [question], which asked for the form [target].
+ * What to say about a checked answer to [question], which asked for the form [title].
  * Built from what is stored, so it looks the same after a restart. The grade itself is never recomputed.
+ * The cause of a mistake is worked out here as well, and like the typed text it goes nowhere else.
  */
-internal suspend fun LibraryRepository.feedback(question: SessionQuestion, attempt: Attempt, target: FormSlot): Feedback {
+internal suspend fun LibraryRepository.feedback(question: SessionQuestion, attempt: Attempt, title: FormTitle): Feedback {
     val typed = question.draft.text.trim()
     // Nothing that was heard is kept, and only a right answer gets here.
     if (question.answerMethod == AnswerMethod.SPOKEN) return Feedback.Right(attempt.helped, typedVariant = null)
@@ -38,17 +43,41 @@ internal suspend fun LibraryRepository.feedback(question: SessionQuestion, attem
         Mistake.ACCENT -> Feedback.Accent(
             typed = typed,
             expected = question.withProperAccent(typed),
+            diagnosis = if (isTyped) {
+                AnswerDiagnosis.diagnose(grade.mistake, typed, question.withProperAccent(typed), title)
+            } else {
+                null
+            },
         )
         Mistake.OTHER_FORM -> {
-            val others = verbEntry(target.verbId)?.forms.orEmpty().filter { it.id != target.formId }
+            val others = verbEntry(title.verb.id)?.forms.orEmpty().filter { it.id != title.slot.formId }
             val check = AnswerGrader.check(typed, question.answers, others) as? AnswerCheck.Graded
-            Feedback.OtherForm(typed, check?.matchedForms.orEmpty().map { it.slot })
+            val matches = check?.matchedForms.orEmpty().map { it.slot }
+            val (expected) = VerticalDiff.closest(typed, question.answers)
+            Feedback.OtherForm(
+                typed = typed,
+                matches = matches,
+                expected = expected.takeIf { isTyped },
+                diagnosis = AnswerDiagnosis.diagnose(grade.mistake, typed, expected, title, matches),
+            )
         }
-        Mistake.OTHER -> Feedback.Wrong(
-            typed = typed,
-            // Comparing letters explains a misspelled word, not a wrong choice.
-            difference = if (isTyped) question.answers.firstNotNullOfOrNull { AnswerDifference.between(typed, it) } else null,
-        )
+        // Comparing letters explains a misspelled word, not a wrong choice.
+        Mistake.OTHER -> if (!isTyped) Feedback.Wrong(typed, difference = null) else {
+            val (expected) = VerticalDiff.closest(typed, question.answers)
+            Feedback.Wrong(
+                typed = typed,
+                difference = question.answers.firstNotNullOfOrNull { AnswerDifference.between(typed, it) },
+                expected = expected,
+                diagnosis = AnswerDiagnosis.diagnose(
+                    mistake = grade.mistake,
+                    typed = typed,
+                    expected = expected,
+                    target = title,
+                    otherVerbs = formsByAnswerKey(answerKey(typed), title.verb.id),
+                    build = builds(title.slot.formId).find { it.explains(expected, title.verb) },
+                ),
+            )
+        }
     }
 }
 

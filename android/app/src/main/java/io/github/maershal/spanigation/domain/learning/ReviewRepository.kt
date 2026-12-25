@@ -44,6 +44,12 @@ sealed interface Answer {
     /** What the phone may have heard in [AnswerMethod.SPOKEN], the most likely first. Never stored. */
     data class Spoken(val heard: List<String>) : Answer
 
+    /**
+     * The user confirmed their spoken answer after [GradingResult.NotHeard]. The question stays on the screen with the
+     * solution, so that the grade can still be taken back.
+     */
+    data object SpokenConfirmed : Answer
+
     data object DontKnow : Answer
 }
 

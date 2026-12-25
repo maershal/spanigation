@@ -104,6 +104,19 @@ interface LibraryDao {
     @Query("SELECT * FROM forms WHERE active AND id IN (:ids)")
     suspend fun formsById(ids: Collection<String>): List<FormWithAnswers>
 
+    /** Forms of other verbs with this very answer, the most frequent verbs first. */
+    @Query(
+        """
+        SELECT f.id FROM answers a
+        JOIN forms f ON f.id = a.formId
+        JOIN verbs v ON v.id = f.verbId
+        WHERE a.answerKey = :key AND f.active AND v.active AND f.verbId <> :excludingVerbId
+        ORDER BY v.rank IS NULL, v.rank, f.id
+        LIMIT :limit
+        """,
+    )
+    suspend fun activeFormIdsByAnswerKey(key: String, excludingVerbId: String, limit: Int): List<String>
+
     @Transaction
     @Query("SELECT * FROM forms WHERE active AND verbId = :verbId")
     suspend fun formsOfVerb(verbId: String): List<FormWithAnswers>

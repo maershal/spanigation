@@ -154,6 +154,13 @@
 - Poradnik pokazuje, ile przewodników jest przeczytanych, i potrafi ukryć przeczytane. Szuka też w ramkach i tabelach i otwiera przewodnik na znalezionej sekcji.
 - W przewodniku gramatycznym: przyciski sekcji, pasek postępu czytania i „Dalej w dziale” z następnym nieprzeczytanym przewodnikiem.
 - „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania prowadzą do pasującego przewodnika, a w przewodniku karta „Poćwicz w ćwiczeniach” otwiera rundę z kartami lub zdaniami na jego temat.
+- Mapa aktywności pokazuje liczbę odpowiedzi z wybranego dnia, np. „18 grudnia: 14 odpowiedzi”: po stuknięciu kratki albo przyciskami „Sprawdź dzień”, „Poprzedni dzień” i „Następny dzień”.
+- Znak czasu stoi też przy najtrudniejszej formie na „Dzisiaj”, przy trudnych formach w „Postępach” i w nagłówku przewodnika po czasie.
+- „Wpisuję” podaje nazwę czasu tuż nad polem, więc widać ją także przy otwartej klawiaturze. W quizie tylko wtedy, gdy czas nie jest ukryty.
+- Na małym ekranie z dużym tekstem: osoby w szerokiej tabeli końcówek zostają na miejscu przy przesuwaniu, a dolny pasek jest niższy i bez ikon.
+- Suwak czasu po przesunięciu przewija do zdania, a „Domino” po zmianie wraca do zmienionego kafelka.
+- Po błędnym wpisie w ćwiczeniach i quizach widać różnicę litera pod literą, przyczynę błędu i „Krok po kroku” do budowy formy.
+- W „Mówię”, gdy telefon nie rozpozna formy, można wybrać „Powiedziałem dobrze”.
 - „Zmień zestaw” ma dwa kroki: „Co ćwiczyć” z krótkim opisem każdego wyboru i „Jak ćwiczyć” ze sposobem odpowiadania. Liczba pytań i sposób wybrane tutaj dotyczą jednej rundy.
 - Do zestawu można wybrać kilka czasowników, własną listę albo typ zmiany formy, np. samą zmianę pisowni.
 - Zestawy można zapisać pod nazwą, wczytać, nadpisać, usunąć i od razu ćwiczyć. Własne listy czasowników zmienia się w kreatorze i na ekranie czasownika.

@@ -185,12 +185,16 @@ private fun ColumnScope.Question(
                     actions = actions,
                     view = fieldView,
                     modifier = Modifier.focusRequester(answerFocus),
+                    // Never the hidden tense, nor the two to choose from.
+                    tenseLabel = shownTense?.let(::badgeLabel),
                 )
             }
             is QuizStage.Answered -> {
                 OtherVariants(stage.answers)
                 CardPanel {
-                    stage.feedback?.let { FeedbackText(it, isTyped = true) }
+                    stage.feedback?.let {
+                        FeedbackText(it, isTyped = true, onOpenSteps = { actions.openBook(question.key) }.takeIf { stage.hasBuild })
+                    }
                     Text(stringResource(R.string.note_why, stage.whyPl), Modifier.fillMaxWidth())
                 }
             }
