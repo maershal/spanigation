@@ -1,0 +1,831 @@
+{
+ "schemaVersion": 1,
+ "id": "zaimki-lo-la-le",
+ "titlePl": "Zaimki lo, la i le",
+ "summaryPl": "Go, ją, mu i jej po hiszpańsku: które słowo wybrać, gdzie je postawić i co się dzieje, gdy spotkają się dwa.",
+ "level": "A2",
+ "topic": "pronouns",
+ "icon": "person",
+ "keywords": [
+  "zaimek",
+  "dopełnienie",
+  "go",
+  "ją",
+  "mu",
+  "jej",
+  "ich",
+  "im",
+  "lo",
+  "la",
+  "le",
+  "los",
+  "las",
+  "les",
+  "se lo"
+ ],
+ "order": 20,
+ "relatedVerbs": [
+  "ver",
+  "dar",
+  "comprar",
+  "ayudar",
+  "llamar"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "wybor",
+   "titlePl": "Kogo i komu",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Znasz tę różnicę z polskiego: „widzę go”, ale „daję mu”. Pierwsze odpowiada na „kogo? co?”, drugie na „komu? czemu?”. Angielskie „him” obsługuje oba, więc tu lepiej myśleć po polsku."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "O kim lub o czym"
+       }
+      ],
+      [
+       {
+        "text": "Kogo? co?"
+       }
+      ],
+      [
+       {
+        "text": "Komu? czemu?"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "ja"
+        }
+       ],
+       [
+        {
+         "text": "me",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "me",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "ty"
+        }
+       ],
+       [
+        {
+         "text": "te",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "te",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "on, pan, rzecz męska"
+        }
+       ],
+       [
+        {
+         "text": "lo",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "le",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "ona, pani, rzecz żeńska"
+        }
+       ],
+       [
+        {
+         "text": "la",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "le",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "my"
+        }
+       ],
+       [
+        {
+         "text": "nos",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "nos",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "wy"
+        }
+       ],
+       [
+        {
+         "text": "os",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "os",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "oni, one, państwo, rzeczy"
+        }
+       ],
+       [
+        {
+         "text": "los, las",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "les",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Rodzaj bierzesz z hiszpańskiego słowa, nie z polskiego. Książka to "
+      },
+      {
+       "text": "el libro",
+       "es": true
+      },
+      {
+       "text": ", więc „czytam ją” to "
+      },
+      {
+       "text": "Lo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " leo",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Le veo czy lo veo",
+     "body": [
+      {
+       "text": "O mężczyźnie wielu Hiszpanów mówi "
+      },
+      {
+       "text": "Le",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " veo",
+       "es": true
+      },
+      {
+       "text": " zamiast "
+      },
+      {
+       "text": "Lo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " veo",
+       "es": true
+      },
+      {
+       "text": ", „widzę go”, i oba warianty są poprawne. W pytaniu „kogo? co?” o kilku mężczyznach mów "
+      },
+      {
+       "text": "los",
+       "es": true
+      },
+      {
+       "text": ", o kobiecie "
+      },
+      {
+       "text": "la",
+       "es": true
+      },
+      {
+       "text": ", a o rzeczach nigdy "
+      },
+      {
+       "text": "le",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "miejsce",
+   "titlePl": "Gdzie stoi zaimek",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Przed odmienionym czasownikiem i osobno: "
+      },
+      {
+       "text": "Lo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " compro",
+       "es": true
+      },
+      {
+       "text": ". Do bezokolicznika i gerundio dopisujesz go na końcu. Gdy w zdaniu jest i czasownik odmieniony, i jedna z tych form, oba miejsca są dobre."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Z przodu"
+       }
+      ],
+      [
+       {
+        "text": "Na końcu"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Lo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " quiero comprar.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Quiero comprar",
+         "es": true
+        },
+        {
+         "text": "lo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Lo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " estoy leyendo.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Estoy leyéndo",
+         "es": true
+        },
+        {
+         "text": "lo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "imperativo-zaimki",
+     "text": [
+      {
+       "text": "W poleceniu ("
+      },
+      {
+       "text": "cómpralo",
+       "es": true
+      },
+      {
+       "text": ") i zakazie ("
+      },
+      {
+       "text": "no lo compres",
+       "es": true
+      },
+      {
+       "text": ") nie ma wyboru. Zobacz, dlaczego."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dwa",
+   "titlePl": "Dwa zaimki naraz",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Najpierw „komu”, potem „co”, dokładnie jak w polskim „daję ci to”: "
+      },
+      {
+       "text": "Te lo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " doy",
+       "es": true
+      },
+      {
+       "text": ". Angielskie „I give it to you” ma odwrotną kolejność."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Z czego"
+       }
+      ],
+      [
+       {
+        "text": "Wynik"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "me",
+         "es": true
+        },
+        {
+         "text": " + "
+        },
+        {
+         "text": "la",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "me la",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Me la",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " das?",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "le",
+         "es": true
+        },
+        {
+         "text": " + "
+        },
+        {
+         "text": "lo",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "se lo",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Se lo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " digo.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "les",
+         "es": true
+        },
+        {
+         "text": " + "
+        },
+        {
+         "text": "las",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "se las",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Se las",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " mando.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Nigdy le lo",
+     "body": [
+      {
+       "text": "Przed "
+      },
+      {
+       "text": "lo, la, los, las",
+       "es": true
+      },
+      {
+       "text": " zaimki "
+      },
+      {
+       "text": "le",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "les",
+       "es": true
+      },
+      {
+       "text": " zamieniają się w "
+      },
+      {
+       "text": "se",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". "
+      },
+      {
+       "text": "Se lo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " digo",
+       "es": true
+      },
+      {
+       "text": " może znaczyć „mówię mu to”, „mówię jej to” albo „mówię im to”. W razie wątpliwości dodaj: "
+      },
+      {
+       "text": "Se lo digo ",
+       "es": true
+      },
+      {
+       "text": "a Ana",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "polski",
+   "titlePl": "Gdzie polski myli",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Po polsku"
+       }
+      ],
+      [
+       {
+        "text": "Po hiszpańsku"
+       }
+      ],
+      [
+       {
+        "text": "Dlaczego"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Dzwonię do niej."
+        }
+       ],
+       [
+        {
+         "text": "La",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " llamo.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "llamar",
+         "es": true
+        },
+        {
+         "text": " pyta „kogo?”"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Czekam na niego."
+        }
+       ],
+       [
+        {
+         "text": "Lo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " espero.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "esperar",
+         "es": true
+        },
+        {
+         "text": " pyta „kogo?”"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Słucham jej."
+        }
+       ],
+       [
+        {
+         "text": "La",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " escucho.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "escuchar",
+         "es": true
+        },
+        {
+         "text": " pyta „kogo?”"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Pytam ją."
+        }
+       ],
+       [
+        {
+         "text": "Le",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " pregunto.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "preguntar",
+         "es": true
+        },
+        {
+         "text": " pyta „komu?”"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Zaimek razem z osobą",
+     "body": [
+      {
+       "text": "Przy odbiorcy "
+      },
+      {
+       "text": "le",
+       "es": true
+      },
+      {
+       "text": " zwykle zostaje, nawet gdy osoba jest nazwana: "
+      },
+      {
+       "text": "Le",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " doy el libro ",
+       "es": true
+      },
+      {
+       "text": "a Ana",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". Dosłowne „daję jej książkę Anie” po polsku brzmi dziwnie, ale po hiszpańsku jest zupełnie zwyczajne."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "¿Las llaves? No las veo.",
+       "highlightStart": 16,
+       "highlightEnd": 19,
+       "pl": "Klucze? Nie widzę ich.",
+       "whyPl": "Llaves jest żeńskie i mnogie, więc las. Zaimek stoi między no a czasownikiem."
+      },
+      {
+       "es": "Le compro flores a mi abuela.",
+       "highlightStart": 0,
+       "highlightEnd": 2,
+       "pl": "Kupuję babci kwiaty.",
+       "whyPl": "Komu? Babci, więc le. Zostaje obok a mi abuela."
+      },
+      {
+       "es": "Si quieres, te lo explico.",
+       "highlightStart": 12,
+       "highlightEnd": 17,
+       "pl": "Jeśli chcesz, wyjaśnię ci to.",
+       "whyPl": "Najpierw komu, potem co."
+      },
+      {
+       "es": "¿Puedes ayudarme?",
+       "highlightStart": 8,
+       "highlightEnd": 16,
+       "pl": "Możesz mi pomóc?",
+       "whyPl": "Zaimek dopisany do bezokolicznika. Poprawne jest też ¿Me puedes ayudar?"
+      },
+      {
+       "es": "Se lo cuento mañana a mis padres.",
+       "highlightStart": 0,
+       "highlightEnd": 5,
+       "pl": "Jutro opowiem to rodzicom.",
+       "whyPl": "Les zmienia się w se, bo dalej stoi lo."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

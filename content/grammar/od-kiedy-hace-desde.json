@@ -1,0 +1,589 @@
+{
+ "schemaVersion": 1,
+ "id": "od-kiedy-hace-desde",
+ "titlePl": "Od kiedy: hace i desde",
+ "summaryPl": "„Mieszkam tu od roku” ma po polsku i po hiszpańsku ten sam czas, a po angielsku inny. Do tego llevar oraz „rok temu”.",
+ "level": "A2",
+ "topic": "verbs",
+ "icon": "timeline",
+ "keywords": [
+  "od",
+  "od kiedy",
+  "temu",
+  "jak długo",
+  "since",
+  "for",
+  "ago",
+  "llevar",
+  "desde hace"
+ ],
+ "order": 70,
+ "relatedVerbs": [
+  "hacer",
+  "llevar",
+  "empezar"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "trwa",
+   "titlePl": "Coś trwa do teraz",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Gdy coś zaczęło się dawniej i nadal trwa, hiszpański używa "
+      },
+      {
+       "text": "presente",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", tak jak polski. To angielski się wyłamuje i wymaga present perfect: „I have lived”. Oprzyj się więc na polskim zdaniu."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Po polsku"
+       }
+      ],
+      [
+       {
+        "text": "Po hiszpańsku"
+       }
+      ],
+      [
+       {
+        "text": "Po angielsku"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Mieszkam tu od dwóch lat."
+        }
+       ],
+       [
+        {
+         "text": "Vivo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " aquí desde hace dos años.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "I have lived here for two years."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Pracuję tu od maja."
+        }
+       ],
+       [
+        {
+         "text": "Trabajo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " aquí desde mayo.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "I have worked here since May."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Czekam od godziny."
+        }
+       ],
+       [
+        {
+         "text": "Llevo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " una hora esperando.",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "I have been waiting for an hour."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "He vivido to nie to samo",
+     "body": [
+      {
+       "text": "He vivido",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " aquí dos años",
+       "es": true
+      },
+      {
+       "text": " wygląda jak angielskie „I have lived here for two years”, ale zwykle podsumowuje dwa lata, a nie mówi, że nadal tu mieszkasz."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wybor",
+   "titlePl": "Który wzór wybrać",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Wzór"
+       }
+      ],
+      [
+       {
+        "text": "Co po nim"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "desde",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "początek: dzień, miesiąc, rok"
+        }
+       ],
+       [
+        {
+         "text": "Estudio español ",
+         "es": true
+        },
+        {
+         "text": "desde",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " enero.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "desde hace",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "długość: godzina, rok"
+        }
+       ],
+       [
+        {
+         "text": "Estudio español ",
+         "es": true
+        },
+        {
+         "text": "desde hace",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " un año.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "hace … que",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "długość na początku zdania"
+        }
+       ],
+       [
+        {
+         "text": "Hace",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " un año ",
+         "es": true
+        },
+        {
+         "text": "que",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " estudio español.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "llevar",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "długość i gerundio"
+        }
+       ],
+       [
+        {
+         "text": "Llevo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " un año estudiando español.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Skrót przez angielski",
+     "body": [
+      {
+       "text": "„Since” to "
+      },
+      {
+       "text": "desde",
+       "es": true
+      },
+      {
+       "text": ", „for” przy czymś, co nadal trwa, to "
+      },
+      {
+       "text": "desde hace",
+       "es": true
+      },
+      {
+       "text": ", a „ago” to samo "
+      },
+      {
+       "text": "hace",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Od roku to nie desde un año",
+     "body": [
+      {
+       "text": "Polskie „od” pasuje do „od stycznia” i „od roku”. Hiszpański rozdziela te dwa przypadki: "
+      },
+      {
+       "text": "desde",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " enero",
+       "es": true
+      },
+      {
+       "text": ", ale "
+      },
+      {
+       "text": "desde hace",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " un año",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "temu",
+   "titlePl": "Hace, czyli temu",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "„Temu” stoi po polsku na końcu, a "
+      },
+      {
+       "text": "hace",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " z przodu: „rok temu” to "
+      },
+      {
+       "text": "hace un año",
+       "es": true
+      },
+      {
+       "text": ". Mówisz o zamkniętym zdarzeniu, więc zwykle używasz "
+      },
+      {
+       "text": "indefinido",
+       "es": true
+      },
+      {
+       "text": ", jak w angielskim „I arrived a year ago”."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Nadal trwa"
+       }
+      ],
+      [
+       {
+        "text": "Już się stało"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Vivo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " aquí desde hace un año.",
+         "es": true
+        },
+        {
+         "text": " Mieszkam tu od roku."
+        }
+       ],
+       [
+        {
+         "text": "Llegué",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " hace un año.",
+         "es": true
+        },
+        {
+         "text": " Przyjechałem/przyjechałam rok temu."
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Hace un mes que ",
+         "es": true
+        },
+        {
+         "text": "trabajo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " aquí.",
+         "es": true
+        },
+        {
+         "text": " Pracuję tu od miesiąca."
+        }
+       ],
+       [
+        {
+         "text": "Empecé",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " hace un mes.",
+         "es": true
+        },
+        {
+         "text": " Zacząłem/zaczęłam miesiąc temu."
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "indefinido-vs-imperfecto",
+     "text": [
+      {
+       "text": "Dlaczego przy „rok temu” stoi "
+      },
+      {
+       "text": "indefinido",
+       "es": true
+      },
+      {
+       "text": ", a nie "
+      },
+      {
+       "text": "imperfecto",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zdania",
+   "titlePl": "W zdaniach",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Dla czegoś, co trwało do pewnej chwili w opowieści, oba czasowniki przechodzą do "
+      },
+      {
+       "text": "imperfecto",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "Vivía",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " allí desde ",
+       "es": true
+      },
+      {
+       "text": "hacía",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " dos años",
+       "es": true
+      },
+      {
+       "text": ", „mieszkałem/mieszkałam tam od dwóch lat”. Angielski ma wtedy past perfect: „I had lived there for two years”."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "¿Desde cuándo vives en España?",
+       "highlightStart": 1,
+       "highlightEnd": 13,
+       "pl": "Od kiedy mieszkasz w Hiszpanii?",
+       "whyPl": "Dalej mieszkasz, więc vives stoi w presente."
+      },
+      {
+       "es": "Llevamos tres meses buscando piso.",
+       "highlightStart": 0,
+       "highlightEnd": 8,
+       "pl": "Szukamy mieszkania od trzech miesięcy.",
+       "whyPl": "Llevar + długość + gerundio. Szukanie trwa nadal."
+      },
+      {
+       "es": "Hace mucho que no veo a Pablo.",
+       "highlightStart": 0,
+       "highlightEnd": 14,
+       "pl": "Dawno nie widziałem/widziałam Pabla.",
+       "whyPl": "Po polsku jest czas przeszły, po hiszpańsku presente: ta przerwa trwa do teraz."
+      },
+      {
+       "es": "Nos conocimos hace cinco años.",
+       "highlightStart": 14,
+       "highlightEnd": 29,
+       "pl": "Poznaliśmy/poznałyśmy się pięć lat temu.",
+       "whyPl": "Jednorazowe zdarzenie, więc indefinido i samo hace."
+      },
+      {
+       "es": "Llevo dos días sin dormir.",
+       "highlightStart": 0,
+       "highlightEnd": 18,
+       "pl": "Nie śpię od dwóch dni.",
+       "whyPl": "Gdy czegoś nie robisz, po llevar stoi sin i bezokolicznik."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
