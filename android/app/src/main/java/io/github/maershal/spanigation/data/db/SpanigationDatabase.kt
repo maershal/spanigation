@@ -18,6 +18,12 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  * 3. The index of valid grades is partial, see [createIndexOfValidGrades]. Room does not know about it: the schema files
  *    show a full one, and a migration that rebuilds the table `attempts` has to create the partial one again.
  * 4. Never allow a destructive fallback. Without a migration the app must refuse to open the file.
+ * 5. A backup of an older version is loaded straight into the current tables, without the migrations. A table it lacks
+ *    stays empty and a column it lacks gets its default value or null, so a new `NOT NULL` column without a default needs
+ *    a rule of its own in `RowLoader`. So does a migration that renames or rewrites something. Every migration
+ *    needs a test that restores a made-up backup of the version before it.
+ * 6. Every new column that stores an enum, by name or by code, has to be added to `ENUM_COLUMNS`. Otherwise a restore
+ *    does not notice a value that the app cannot read.
  */
 @Database(
     version = SpanigationDatabase.VERSION,
@@ -44,6 +50,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         PracticeExclusionEntity::class,
         FavoriteEntity::class,
         VerbExampleEntity::class,
+        PendingRestoreEntity::class,
     ],
     autoMigrations = [
         AutoMigration(from = 1, to = 2, spec = SeveralFormsInBook::class),
@@ -55,6 +62,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         AutoMigration(from = 5, to = 6),
         // Only adds an empty column to grades. The table is not rebuilt, so the partial index stays.
         AutoMigration(from = 6, to = 7),
+        // Only adds the empty table of unfinished restores.
+        AutoMigration(from = 7, to = 8),
     ],
 )
 abstract class SpanigationDatabase : RoomDatabase() {
@@ -74,8 +83,10 @@ abstract class SpanigationDatabase : RoomDatabase() {
 
     abstract fun statsDao(): StatsDao
 
+    abstract fun restoreDao(): RestoreDao
+
     companion object {
-        const val VERSION = 7
+        const val VERSION = 8
         const val FILE_NAME = "spanigation.db"
 
         /** A voided grade no longer takes the place of a new one. No row changes. */
