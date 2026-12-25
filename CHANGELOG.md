@@ -142,3 +142,4 @@
 - Koniec rundy i quizu: mur celu, seria dni i wynik według czasu. Pozycja z „Do powtórki” otwiera czasownik na danym czasie, a „Wstecz” wraca do podsumowania.
 - „Sojusznik czy zdrajca?” w „Quizach”, na nowej karcie „Ćwiczenia”: czy polska podpowiedź prowadzi do dobrego zdania po hiszpańsku. Runda ma do 10 kart i nie zmienia powtórek ani celu dziennego.
 - „Domino” w „Ćwiczeniach”: zmiana osoby w całym zdaniu. Kafelki, które muszą się zmienić, trzeba znaleźć samemu, a nową formę wybrać z trzech albo wpisać. Runda ma 5 zdań i nie zmienia powtórek ani celu dziennego.
+- „Suwak czasu” w przewodniku „Indefinido vs imperfecto”: 10 scen, w których przesunięcie zdarzenia na osi zmienia czas zdania. „Odkrywaj” pokazuje zdanie, przekład i wyjaśnienie, a „Ćwicz” prosi o ustawienie paska do podanego zdania.

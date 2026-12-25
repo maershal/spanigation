@@ -30,7 +30,13 @@ data class GrammarGuide(
 
     /** The only texts that may be read aloud. */
     val audible: Set<String>
-        get() = blocks.filterIsInstance<GrammarBlock.ExampleList>().flatMapTo(mutableSetOf()) { list -> list.items.map { it.es } }
+        get() = blocks.flatMapTo(mutableSetOf()) { block ->
+            when (block) {
+                is GrammarBlock.ExampleList -> block.items.map { it.es }
+                is GrammarBlock.TimeSlider -> block.scenes.flatMap { scene -> scene.variants.map { it.example.es } }
+                else -> emptyList()
+            }
+        }
 }
 
 data class GrammarSection(val id: String, val titlePl: String, val blocks: List<GrammarBlock>) {
@@ -88,6 +94,13 @@ sealed interface GrammarBlock {
         }
     }
 
+    /** Scenes in which moving an event along a time axis changes the tense of the sentence. */
+    data class TimeSlider(val scenes: List<TimelineScene>) : GrammarBlock {
+        init {
+            require(scenes.isNotEmpty() && scenes.map { it.id }.toSet().size == scenes.size) { "Wrong scenes" }
+        }
+    }
+
     /** The way to another guide, after a sentence saying why. */
     data class CrossLink(val guideId: String, val text: List<TextSpan>) : GrammarBlock
 }
@@ -104,6 +117,43 @@ data class GrammarExample(val es: String, val highlightStart: Int, val highlight
     val highlight: String get() = es.substring(highlightStart, highlightEnd)
 }
 
+/** Where an event lies against the moment that a scene refers to. */
+enum class TimePosition { BEFORE, DURING, AFTER }
+
+/** The sentence for one position of the event. */
+data class TimelineVariant(val labelPl: String, val example: GrammarExample) {
+    init {
+        require(labelPl.isNotBlank()) { "No name of a position: ${example.es}" }
+    }
+}
+
+/** One event and one moment. The moment lies half way between the second and the third of the [axisLabels]. */
+data class TimelineScene(
+    val id: String,
+    val titlePl: String,
+    val anchorLabelPl: String,
+    val eventLabelPl: String,
+    val axisLabels: List<String>,
+    val before: TimelineVariant,
+    val during: TimelineVariant,
+    val after: TimelineVariant,
+) {
+    init {
+        require(listOf(id, titlePl, anchorLabelPl, eventLabelPl).all { it.isNotBlank() }) { "Scene $id lacks a text" }
+        require(axisLabels.size == 4 && axisLabels.all { it.isNotBlank() }) { "Scene $id has a wrong axis" }
+        require(variants.map { it.example.es }.toSet().size == variants.size) { "Scene $id repeats a sentence" }
+    }
+
+    /** From the earliest to the latest, as in [TimePosition]. */
+    val variants: List<TimelineVariant> get() = listOf(before, during, after)
+
+    fun variant(position: TimePosition): TimelineVariant = when (position) {
+        TimePosition.BEFORE -> before
+        TimePosition.DURING -> during
+        TimePosition.AFTER -> after
+    }
+}
+
 /**
  * Hashes of the exact texts of guides approved by the owner after a clean spanish-checker report, by guide ID. Any other
  * text is shown as a draft. As with APPROVED_LIBRARY, never copy a hash here without the owner's consent to that text.
@@ -112,6 +162,6 @@ val APPROVED_GUIDES: Map<String, String> = mapOf(
     "ser-vs-estar" to "efa29607d0cdfe06800ced2f074e5ea28361066312397062ca7b02a0c281193f",
     "por-vs-para" to "b44193989ab7d397abb0588554c0dded35e3afaf7ff1e5405ea639a04eaf1e86",
     "subjuntivo" to "1395bc2e50c987f6a77d1c5c91b5682cac11933f1eefe804cdf32fdd27268905",
-    "indefinido-vs-imperfecto" to "8a5d357bbf589d503548baeecd45098809b8c2eadc3a3af32dde0e642621595f",
+    "indefinido-vs-imperfecto" to "76a2c7eec74401c9148c1ccc1856b3923f4a65b1367f116e0ce78f29f6c5bc35",
     "imperativo-zaimki" to "debe3043e3b4b75480adf135942163bc866b6cec03978c53061d6d3aca664065",
 )

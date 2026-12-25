@@ -611,6 +611,437 @@
    ]
   },
   {
+   "id": "suwak",
+   "titlePl": "Suwak czasu",
+   "blocks": [
+    {
+     "type": "timeline",
+     "scenes": [
+      {
+       "id": "cena",
+       "titlePl": "Kiedy była kolacja?",
+       "anchorLabelPl": "21:30 · przychodzi Ana",
+       "eventLabelPl": "kolacja",
+       "axisLabels": [
+        "20:00",
+        "21:00",
+        "22:00",
+        "23:00"
+       ],
+       "before": {
+        "labelPl": "przed Aną",
+        "example": {
+         "es": "Cuando llegó Ana, ya habíamos cenado.",
+         "highlightStart": 21,
+         "highlightEnd": 36,
+         "pl": "Kiedy przyszła Ana, byliśmy już po kolacji.",
+         "whyPl": "Kolacja skończyła się, zanim przyszła Ana, więc pluscuamperfecto."
+        }
+       },
+       "during": {
+        "labelPl": "w trakcie",
+        "example": {
+         "es": "Cuando llegó Ana, cenábamos.",
+         "highlightStart": 18,
+         "highlightEnd": 27,
+         "pl": "Kiedy przyszła Ana, jedliśmy kolację.",
+         "whyPl": "Ana przyszła w trakcie kolacji, więc imperfecto."
+        }
+       },
+       "after": {
+        "labelPl": "po Anie",
+        "example": {
+         "es": "Cuando llegó Ana, cenamos.",
+         "highlightStart": 18,
+         "highlightEnd": 25,
+         "pl": "Kiedy przyszła Ana, zjedliśmy kolację.",
+         "whyPl": "Najpierw przyszła Ana, a potem była cała kolacja, więc indefinido."
+        }
+       }
+      },
+      {
+       "id": "tren",
+       "titlePl": "Kiedy pociąg wjeżdżał na stację?",
+       "anchorLabelPl": "9:03 · Luis wstaje z miejsca",
+       "eventLabelPl": "wjazd",
+       "axisLabels": [
+        "9:00",
+        "9:02",
+        "9:04",
+        "9:06"
+       ],
+       "before": {
+        "labelPl": "wcześniej",
+        "example": {
+         "es": "Cuando Luis se levantó, el tren ya había entrado en la estación.",
+         "highlightStart": 35,
+         "highlightEnd": 48,
+         "pl": "Kiedy Luis wstał, pociąg stał już na stacji.",
+         "whyPl": "Pociąg wjechał na stację, zanim Luis wstał, więc pluscuamperfecto."
+        }
+       },
+       "during": {
+        "labelPl": "właśnie wtedy",
+        "example": {
+         "es": "Cuando Luis se levantó, el tren entraba en la estación.",
+         "highlightStart": 32,
+         "highlightEnd": 39,
+         "pl": "Kiedy Luis wstał, pociąg właśnie wjeżdżał na stację.",
+         "whyPl": "Luis wstał w trakcie wjeżdżania na stację, więc imperfecto."
+        }
+       },
+       "after": {
+        "labelPl": "zaraz potem",
+        "example": {
+         "es": "Cuando Luis se levantó, el tren entró en la estación.",
+         "highlightStart": 32,
+         "highlightEnd": 37,
+         "pl": "Kiedy Luis wstał, pociąg wjechał na stację.",
+         "whyPl": "Najpierw Luis wstał, a zaraz potem pociąg wjechał na stację, więc indefinido."
+        }
+       }
+      },
+      {
+       "id": "tienda",
+       "titlePl": "Kiedy Pablo zamykał sklep?",
+       "anchorLabelPl": "18:30 · brak prądu",
+       "eventLabelPl": "zamykanie",
+       "axisLabels": [
+        "18:00",
+        "18:20",
+        "18:40",
+        "19:00"
+       ],
+       "before": {
+        "labelPl": "wcześniej",
+        "example": {
+         "es": "Cuando se fue la luz, Pablo ya había cerrado la tienda.",
+         "highlightStart": 31,
+         "highlightEnd": 44,
+         "pl": "Kiedy zabrakło prądu, Pablo zdążył już zamknąć sklep.",
+         "whyPl": "Sklep był zamknięty, zanim zabrakło prądu, więc pluscuamperfecto."
+        }
+       },
+       "during": {
+        "labelPl": "właśnie wtedy",
+        "example": {
+         "es": "Cuando se fue la luz, Pablo cerraba la tienda.",
+         "highlightStart": 28,
+         "highlightEnd": 35,
+         "pl": "Kiedy zabrakło prądu, Pablo właśnie zamykał sklep.",
+         "whyPl": "Brak prądu zastał Pabla w trakcie zamykania, więc imperfecto."
+        }
+       },
+       "after": {
+        "labelPl": "zaraz potem",
+        "example": {
+         "es": "Cuando se fue la luz, Pablo cerró la tienda.",
+         "highlightStart": 28,
+         "highlightEnd": 33,
+         "pl": "Kiedy zabrakło prądu, Pablo zamknął sklep.",
+         "whyPl": "Najpierw zabrakło prądu, a potem Pablo zamknął sklep, więc indefinido."
+        }
+       }
+      },
+      {
+       "id": "pelicula",
+       "titlePl": "Kiedy zaczął się film?",
+       "anchorLabelPl": "20:15 · Marta znajduje miejsce",
+       "eventLabelPl": "początek",
+       "axisLabels": [
+        "20:00",
+        "20:10",
+        "20:20",
+        "20:30"
+       ],
+       "before": {
+        "labelPl": "wcześniej",
+        "example": {
+         "es": "Cuando Marta encontró su sitio, la película ya había empezado.",
+         "highlightStart": 47,
+         "highlightEnd": 61,
+         "pl": "Kiedy Marta znalazła swoje miejsce, film już trwał.",
+         "whyPl": "Film zaczął się, zanim Marta znalazła miejsce, więc pluscuamperfecto."
+        }
+       },
+       "during": {
+        "labelPl": "właśnie wtedy",
+        "example": {
+         "es": "Cuando Marta encontró su sitio, la película empezaba.",
+         "highlightStart": 44,
+         "highlightEnd": 52,
+         "pl": "Kiedy Marta znalazła swoje miejsce, film właśnie się zaczynał.",
+         "whyPl": "Marta znalazła miejsce w chwili, gdy film się zaczynał, więc imperfecto."
+        }
+       },
+       "after": {
+        "labelPl": "zaraz potem",
+        "example": {
+         "es": "Cuando Marta encontró su sitio, la película empezó.",
+         "highlightStart": 44,
+         "highlightEnd": 50,
+         "pl": "Kiedy Marta znalazła swoje miejsce, film się zaczął.",
+         "whyPl": "Najpierw Marta znalazła miejsce, a potem zaczął się film, więc indefinido."
+        }
+       }
+      },
+      {
+       "id": "ropa",
+       "titlePl": "Kiedy Carmen zbierała pranie?",
+       "anchorLabelPl": "17:15 · zaczyna padać",
+       "eventLabelPl": "zbieranie",
+       "axisLabels": [
+        "17:00",
+        "17:10",
+        "17:20",
+        "17:30"
+       ],
+       "before": {
+        "labelPl": "przed deszczem",
+        "example": {
+         "es": "Cuando empezó a llover, Carmen ya había recogido la ropa.",
+         "highlightStart": 34,
+         "highlightEnd": 48,
+         "pl": "Kiedy zaczęło padać, Carmen miała już zebrane pranie.",
+         "whyPl": "Pranie było zebrane, zanim zaczęło padać, więc pluscuamperfecto."
+        }
+       },
+       "during": {
+        "labelPl": "właśnie wtedy",
+        "example": {
+         "es": "Cuando empezó a llover, Carmen recogía la ropa.",
+         "highlightStart": 31,
+         "highlightEnd": 38,
+         "pl": "Kiedy zaczęło padać, Carmen zbierała pranie.",
+         "whyPl": "Deszcz zaczął się w trakcie zbierania prania, więc imperfecto."
+        }
+       },
+       "after": {
+        "labelPl": "już w deszczu",
+        "example": {
+         "es": "Cuando empezó a llover, Carmen recogió la ropa.",
+         "highlightStart": 31,
+         "highlightEnd": 38,
+         "pl": "Kiedy zaczęło padać, Carmen zebrała pranie.",
+         "whyPl": "Najpierw zaczęło padać, a potem Carmen zebrała pranie, więc indefinido."
+        }
+       }
+      },
+      {
+       "id": "salida",
+       "titlePl": "Kiedy Rosa wychodziła z domu?",
+       "anchorLabelPl": "8:15 · dzwoni Javier",
+       "eventLabelPl": "wyjście",
+       "axisLabels": [
+        "8:00",
+        "8:10",
+        "8:20",
+        "8:30"
+       ],
+       "before": {
+        "labelPl": "przed telefonem",
+        "example": {
+         "es": "Cuando llamó Javier, Rosa ya había salido de casa.",
+         "highlightStart": 29,
+         "highlightEnd": 41,
+         "pl": "Kiedy zadzwonił Javier, Rosy już nie było w domu.",
+         "whyPl": "Rosa wyszła, zanim zadzwonił Javier, więc pluscuamperfecto."
+        }
+       },
+       "during": {
+        "labelPl": "właśnie wtedy",
+        "example": {
+         "es": "Cuando llamó Javier, Rosa salía de casa.",
+         "highlightStart": 26,
+         "highlightEnd": 31,
+         "pl": "Kiedy zadzwonił Javier, Rosa właśnie wychodziła z domu.",
+         "whyPl": "Telefon zastał Rosę w trakcie wychodzenia, więc imperfecto."
+        }
+       },
+       "after": {
+        "labelPl": "po telefonie",
+        "example": {
+         "es": "Cuando llamó Javier, Rosa salió de casa.",
+         "highlightStart": 26,
+         "highlightEnd": 31,
+         "pl": "Kiedy zadzwonił Javier, Rosa wyszła z domu.",
+         "whyPl": "Najpierw zadzwonił Javier, a potem Rosa wyszła, więc indefinido."
+        }
+       }
+      },
+      {
+       "id": "ventana",
+       "titlePl": "Kiedy Paula otwierała okno?",
+       "anchorLabelPl": "13:05 · włącza się alarm",
+       "eventLabelPl": "otwieranie",
+       "axisLabels": [
+        "13:02",
+        "13:04",
+        "13:06",
+        "13:08"
+       ],
+       "before": {
+        "labelPl": "przed alarmem",
+        "example": {
+         "es": "Cuando saltó la alarma, Paula ya había abierto la ventana.",
+         "highlightStart": 33,
+         "highlightEnd": 46,
+         "pl": "Kiedy włączył się alarm, Paula miała już otwarte okno.",
+         "whyPl": "Paula otworzyła okno, zanim włączył się alarm, więc pluscuamperfecto."
+        }
+       },
+       "during": {
+        "labelPl": "właśnie wtedy",
+        "example": {
+         "es": "Cuando saltó la alarma, Paula abría la ventana.",
+         "highlightStart": 30,
+         "highlightEnd": 35,
+         "pl": "Kiedy włączył się alarm, Paula właśnie otwierała okno.",
+         "whyPl": "Alarm włączył się w trakcie otwierania okna, więc imperfecto."
+        }
+       },
+       "after": {
+        "labelPl": "po alarmie",
+        "example": {
+         "es": "Cuando saltó la alarma, Paula abrió la ventana.",
+         "highlightStart": 30,
+         "highlightEnd": 35,
+         "pl": "Kiedy włączył się alarm, Paula otworzyła okno.",
+         "whyPl": "Najpierw włączył się alarm, a potem Paula otworzyła okno, więc indefinido."
+        }
+       }
+      },
+      {
+       "id": "mensaje",
+       "titlePl": "Kiedy Diego pisał wiadomość?",
+       "anchorLabelPl": "16:15 · staje autobus",
+       "eventLabelPl": "pisanie",
+       "axisLabels": [
+        "16:12",
+        "16:14",
+        "16:16",
+        "16:18"
+       ],
+       "before": {
+        "labelPl": "wcześniej",
+        "example": {
+         "es": "Cuando paró el autobús, Diego ya había escrito el mensaje.",
+         "highlightStart": 33,
+         "highlightEnd": 46,
+         "pl": "Kiedy autobus się zatrzymał, Diego miał już napisaną wiadomość.",
+         "whyPl": "Wiadomość była gotowa, zanim autobus się zatrzymał, więc pluscuamperfecto."
+        }
+       },
+       "during": {
+        "labelPl": "właśnie wtedy",
+        "example": {
+         "es": "Cuando paró el autobús, Diego escribía el mensaje.",
+         "highlightStart": 30,
+         "highlightEnd": 38,
+         "pl": "Kiedy autobus się zatrzymał, Diego pisał wiadomość.",
+         "whyPl": "Autobus zatrzymał się w trakcie pisania, więc imperfecto."
+        }
+       },
+       "after": {
+        "labelPl": "zaraz potem",
+        "example": {
+         "es": "Cuando paró el autobús, Diego escribió el mensaje.",
+         "highlightStart": 30,
+         "highlightEnd": 38,
+         "pl": "Kiedy autobus się zatrzymał, Diego napisał wiadomość.",
+         "whyPl": "Najpierw autobus się zatrzymał, a potem Diego napisał całą wiadomość, więc indefinido."
+        }
+       }
+      },
+      {
+       "id": "vuelta",
+       "titlePl": "Kiedy dzieci wracały do domu?",
+       "anchorLabelPl": "20:30 · zapada zmrok",
+       "eventLabelPl": "powrót",
+       "axisLabels": [
+        "19:00",
+        "20:00",
+        "21:00",
+        "22:00"
+       ],
+       "before": {
+        "labelPl": "przed zmrokiem",
+        "example": {
+         "es": "Cuando se hizo de noche, los niños ya habían vuelto a casa.",
+         "highlightStart": 38,
+         "highlightEnd": 51,
+         "pl": "Kiedy zapadł zmrok, dzieci były już w domu.",
+         "whyPl": "Dzieci wróciły, zanim zapadł zmrok, więc pluscuamperfecto."
+        }
+       },
+       "during": {
+        "labelPl": "o zmroku",
+        "example": {
+         "es": "Cuando se hizo de noche, los niños volvían a casa.",
+         "highlightStart": 35,
+         "highlightEnd": 42,
+         "pl": "Kiedy zapadł zmrok, dzieci wracały do domu.",
+         "whyPl": "Zmrok zastał dzieci w drodze, więc imperfecto."
+        }
+       },
+       "after": {
+        "labelPl": "po zmroku",
+        "example": {
+         "es": "Cuando se hizo de noche, los niños volvieron a casa.",
+         "highlightStart": 35,
+         "highlightEnd": 44,
+         "pl": "Kiedy zapadł zmrok, dzieci wróciły do domu.",
+         "whyPl": "Najpierw zapadł zmrok, a potem dzieci wróciły, więc indefinido."
+        }
+       }
+      },
+      {
+       "id": "desayuno",
+       "titlePl": "Kiedy mama robiła śniadanie?",
+       "anchorLabelPl": "8:30 · budzi się Hugo",
+       "eventLabelPl": "szykowanie",
+       "axisLabels": [
+        "8:00",
+        "8:20",
+        "8:40",
+        "9:00"
+       ],
+       "before": {
+        "labelPl": "przed pobudką",
+        "example": {
+         "es": "Cuando se despertó Hugo, su madre ya había preparado el desayuno.",
+         "highlightStart": 37,
+         "highlightEnd": 52,
+         "pl": "Kiedy Hugo się obudził, jego mama miała już gotowe śniadanie.",
+         "whyPl": "Śniadanie było gotowe, zanim Hugo się obudził, więc pluscuamperfecto."
+        }
+       },
+       "during": {
+        "labelPl": "właśnie wtedy",
+        "example": {
+         "es": "Cuando se despertó Hugo, su madre preparaba el desayuno.",
+         "highlightStart": 34,
+         "highlightEnd": 43,
+         "pl": "Kiedy Hugo się obudził, jego mama robiła śniadanie.",
+         "whyPl": "Hugo obudził się w trakcie przygotowań, więc imperfecto."
+        }
+       },
+       "after": {
+        "labelPl": "po pobudce",
+        "example": {
+         "es": "Cuando se despertó Hugo, su madre preparó el desayuno.",
+         "highlightStart": 34,
+         "highlightEnd": 41,
+         "pl": "Kiedy Hugo się obudził, jego mama zrobiła śniadanie.",
+         "whyPl": "Najpierw obudził się Hugo, a potem mama zrobiła całe śniadanie, więc indefinido."
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "sprawdz",
    "titlePl": "Sprawdź się",
    "blocks": [

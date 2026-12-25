@@ -444,6 +444,22 @@
     <string name="grammar_quiz_switched_off">Czasowniki lub formy z tych zdań są wyłączone z ćwiczeń, więc nie ma o co pytać.</string>
     <string name="grammar_quiz_done">Na dziś to wszystkie zdania z tego tematu. Następna powtórka: %1$s.</string>
     <string name="grammar_quiz_open">Masz rozpoczęty quiz. Najpierw go dokończ albo zakończ w zakładce Quizy.</string>
+
+    <string name="timeline_explore">Odkrywaj</string>
+    <string name="timeline_practice">Ćwicz</string>
+    <string name="timeline_explore_hint">Przesuń pasek palcem albo wybierz położenie. Zdanie zmieni się razem z nim.</string>
+    <string name="timeline_practice_hint">Ustaw pasek tam, gdzie pasuje to zdanie.</string>
+    <string name="timeline_scene">Scena %1$d z %2$d</string>
+    <string name="timeline_previous">Poprzednia</string>
+    <string name="timeline_next">Następna</string>
+    <string name="timeline_next_scene">Następna scena</string>
+    <string name="timeline_choose">Wybierz położenie na osi.</string>
+    <string name="timeline_wrong">Tak byłoby przy %1$s.</string>
+    <string name="timeline_answer">Pokaż odpowiedź</string>
+    <string name="timeline_answer_is">Właściwe położenie: %1$s</string>
+    <string name="timeline_summary">Podsumowanie</string>
+    <string name="timeline_score">Za pierwszym razem: %1$d z %2$d</string>
+    <string name="timeline_again">Zacznij od nowa</string>
     <string name="quiz_title">Quizy</string>
     <string name="quiz_back">Wróć do quizów</string>
     <string name="quiz_card_title">Zdania z luką</string>
