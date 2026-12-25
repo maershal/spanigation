@@ -1,0 +1,733 @@
+{
+ "schemaVersion": 1,
+ "id": "falszywi-przyjaciele",
+ "titlePl": "Fałszywi przyjaciele",
+ "summaryPl": "Słowa, które wyglądają po polsku albo po angielsku, a znaczą coś innego: curva, firma, éxito, embarazada i inne.",
+ "level": "A2",
+ "topic": "sentence",
+ "icon": "book",
+ "keywords": [
+  "podobne słowa",
+  "pomyłka",
+  "curva",
+  "firma",
+  "droga",
+  "embarazada",
+  "éxito",
+  "carpeta",
+  "constipado",
+  "actual"
+ ],
+ "order": 30,
+ "relatedVerbs": [
+  "contestar",
+  "molestar",
+  "realizar",
+  "pretender",
+  "quitar",
+  "recordar"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "polskie",
+   "titlePl": "Wyglądają po polsku",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Słowo"
+       }
+      ],
+      [
+       {
+        "text": "Kojarzy się z"
+       }
+      ],
+      [
+       {
+        "text": "Znaczy"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "la curva",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "przekleństwem"
+        }
+       ],
+       [
+        {
+         "text": "zakręt"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "la firma",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "firmą"
+        }
+       ],
+       [
+        {
+         "text": "podpis"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "la droga",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "drogą"
+        }
+       ],
+       [
+        {
+         "text": "narkotyk"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "el pan",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "panem"
+        }
+       ],
+       [
+        {
+         "text": "chleb"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "la casa",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "kasą"
+        }
+       ],
+       [
+        {
+         "text": "dom"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "el cura",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "kurą"
+        }
+       ],
+       [
+        {
+         "text": "ksiądz"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "la lata",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "latami"
+        }
+       ],
+       [
+        {
+         "text": "puszka"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "el diván",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "dywanem"
+        }
+       ],
+       [
+        {
+         "text": "kanapa bez oparcia"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Tu firma, por favor",
+     "body": [
+      {
+       "text": "Ktoś prosi o twój podpis, a nie o nazwę pracodawcy. Firma to "
+      },
+      {
+       "text": "la empresa",
+       "es": true
+      },
+      {
+       "text": ", a droga to "
+      },
+      {
+       "text": "el camino",
+       "es": true
+      },
+      {
+       "text": " albo "
+      },
+      {
+       "text": "la carretera",
+       "es": true
+      },
+      {
+       "text": ". Przeczytasz też o "
+      },
+      {
+       "text": "una firma de moda",
+       "es": true
+      },
+      {
+       "text": ", czyli marce, ale podstawowe słowo to "
+      },
+      {
+       "text": "empresa",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "angielskie",
+   "titlePl": "Wyglądają po angielsku",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Słowo"
+       }
+      ],
+      [
+       {
+        "text": "Kojarzy się z"
+       }
+      ],
+      [
+       {
+        "text": "Znaczy"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "embarazada",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "embarrassed"
+        }
+       ],
+       [
+        {
+         "text": "w ciąży"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "el éxito",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "exit"
+        }
+       ],
+       [
+        {
+         "text": "sukces"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "la carpeta",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "carpet"
+        }
+       ],
+       [
+        {
+         "text": "teczka"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "constipado",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "constipated"
+        }
+       ],
+       [
+        {
+         "text": "przeziębiony"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "sensible",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "sensible"
+        }
+       ],
+       [
+        {
+         "text": "wrażliwy"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "largo",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "large"
+        }
+       ],
+       [
+        {
+         "text": "długi"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "la librería",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "library"
+        }
+       ],
+       [
+        {
+         "text": "księgarnia"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "la ropa",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "rope"
+        }
+       ],
+       [
+        {
+         "text": "ubranie"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Zawstydzona to nie embarazada",
+     "body": [
+      {
+       "text": "Estoy ",
+       "es": true
+      },
+      {
+       "text": "embarazada",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " znaczy „jestem w ciąży”. Gdy ci wstyd, powiedz "
+      },
+      {
+       "text": "Me da vergüenza",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Czasem polski ratuje",
+     "body": [
+      {
+       "text": "Actual",
+       "es": true
+      },
+      {
+       "text": " to nie angielskie „actual”, tylko „aktualny, obecny”. "
+      },
+      {
+       "text": "La fábrica",
+       "es": true
+      },
+      {
+       "text": " to nie „fabric”, tylko fabryka. "
+      },
+      {
+       "text": "Simpático",
+       "es": true
+      },
+      {
+       "text": " to nie „sympathetic”, tylko sympatyczny."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "czasowniki",
+   "titlePl": "Czasowniki, które mylą",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Czasownik"
+       }
+      ],
+      [
+       {
+        "text": "Nie znaczy"
+       }
+      ],
+      [
+       {
+        "text": "Znaczy"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "contestar",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "kontestować"
+        }
+       ],
+       [
+        {
+         "text": "odpowiadać"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "molestar",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "molestować"
+        }
+       ],
+       [
+        {
+         "text": "przeszkadzać"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "realizar",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "uświadomić sobie, realise"
+        }
+       ],
+       [
+        {
+         "text": "wykonać, zrealizować"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "pretender",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "udawać, pretend"
+        }
+       ],
+       [
+        {
+         "text": "zamierzać, próbować"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "quitar",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "rzucić, quit"
+        }
+       ],
+       [
+        {
+         "text": "zdjąć, zabrać"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "recordar",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "nagrać, record"
+        }
+       ],
+       [
+        {
+         "text": "pamiętać, przypominać"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zdania",
+   "titlePl": "W zdaniach",
+   "blocks": [
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Después de la curva, gira a la derecha.",
+       "highlightStart": 14,
+       "highlightEnd": 19,
+       "pl": "Za zakrętem skręć w prawo.",
+       "whyPl": "Curva to zwykłe słowo, które usłyszysz w każdej nawigacji."
+      },
+      {
+       "es": "Falta tu firma en este documento.",
+       "highlightStart": 9,
+       "highlightEnd": 14,
+       "pl": "Na tym dokumencie brakuje twojego podpisu.",
+       "whyPl": "Firma to podpis. Przedsiębiorstwo to empresa."
+      },
+      {
+       "es": "La película tuvo mucho éxito.",
+       "highlightStart": 23,
+       "highlightEnd": 28,
+       "pl": "Film odniósł duży sukces.",
+       "whyPl": "Tener éxito to „odnieść sukces”. Wyjście z budynku to salida."
+      },
+      {
+       "es": "Estoy constipada y me quedo en casa.",
+       "highlightStart": 6,
+       "highlightEnd": 16,
+       "pl": "Jestem przeziębiona i zostaję w domu.",
+       "whyPl": "Mówi kobieta. Constipado to w Hiszpanii „przeziębiony”."
+      },
+      {
+       "es": "¿Te molesta la música?",
+       "highlightStart": 4,
+       "highlightEnd": 11,
+       "pl": "Przeszkadza ci muzyka?",
+       "whyPl": "Molestar to zwykłe „przeszkadzać”. Odmienia się tu jak gustar."
+      },
+      {
+       "es": "No recuerdo su nombre.",
+       "highlightStart": 3,
+       "highlightEnd": 11,
+       "pl": "Nie pamiętam, jak ma na imię.",
+       "whyPl": "Recordar to „pamiętać”, nie „nagrywać”. Su może znaczyć „jego”, „jej”, „pana” lub „pani”."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "rzeczowniki-rodzaj-liczba",
+     "text": [
+      {
+       "text": "Zdradliwy bywa też rodzaj: "
+      },
+      {
+       "text": "el",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " cura",
+       "es": true
+      },
+      {
+       "text": " to ksiądz, a "
+      },
+      {
+       "text": "la",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " cura",
+       "es": true
+      },
+      {
+       "text": " to leczenie."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "gustar-i-podobne",
+     "text": [
+      {
+       "text": "Molestar",
+       "es": true
+      },
+      {
+       "text": " działa tak jak "
+      },
+      {
+       "text": "gustar",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "me molesta",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "me molestan",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

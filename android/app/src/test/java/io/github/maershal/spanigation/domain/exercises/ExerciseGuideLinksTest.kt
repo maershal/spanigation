@@ -6,11 +6,12 @@ import io.github.maershal.spanigation.domain.domino.DominoToken
 import io.github.maershal.spanigation.domain.exercises.ExerciseGuideLinks.ALLY_CUES_TO_GUIDES
 import io.github.maershal.spanigation.domain.exercises.ExerciseGuideLinks.DOMINO_TEMPLATES_TO_GUIDES
 import io.github.maershal.spanigation.domain.exercises.ExerciseGuideLinks.KNOWN_GUIDE_IDS
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The links against the real files. Guides are checked only by name, because some of them may come to the app later. */
+/** The links against the real files. */
 class ExerciseGuideLinksTest {
     private val cues = AllyFile.deck.cards.map { it.cueId }.toSet()
     private val templates = DominoFile.set.templates
@@ -30,6 +31,12 @@ class ExerciseGuideLinksTest {
             assertEquals(key, guides.distinct(), guides)
             assertTrue(key, KNOWN_GUIDE_IDS.containsAll(guides))
         }
+    }
+
+    @Test
+    fun everyGuideIsInTheApp() {
+        val files = checkNotNull(File(checkNotNull(System.getProperty("spanigation.repository")), "content/grammar").list())
+        assertEquals(emptySet<String>(), KNOWN_GUIDE_IDS - files.map { it.removeSuffix(".json") }.toSet())
     }
 
     @Test

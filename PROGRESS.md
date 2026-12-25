@@ -47,7 +47,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - Ikona w nagłówku „Przewodnika po czasach” zamienia listę na „Mapę czasów”: 18 czasów osobowych wokół linii „teraz”, a niżej *gerundio* i *participio*. Czasy wybrane w „Zmień zestaw” mają znacznik. Znak czasu jest też na karcie, w „Postępach” i w „Mapie opanowania”, a osoby stoją tam w siatce 2×3.
 
-- Poradnik ma pięć przewodników gramatycznych z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
+- Poradnik ma piętnaście przewodników gramatycznych z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Dziesięć z nich nie ma quizu, bo ich tematem nie są formy czasowników. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
 
 - „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
 
@@ -193,6 +193,26 @@ Wymagające właściciela: Pixel 8 Pro z prawdziwym Gboardem w obu motywach, Tal
 
 Ograniczenie: na niższym telefonie (ok. 411 × 860 dp) dłuższa reguła i przykład po wyborze opcji stoją pod przyciskami, trzeba do nich przewinąć.
 
+## Przewodniki gramatyczne, fala 1
+
+2026-12-25 ([decyzja](DECISIONS.md) 299). Dziesięć nowych plików w `content/grammar/`, napisanych od zera. Z serwisu SpanishDict przeczytano tylko listę tytułów tematów, bez treści przewodników. Pięć dotychczasowych przewodników, `docs/`, baza (wersja 7) i uprawnienia są bez zmian. Właściciel przyjął treść 2026-12-25, więc w kodzie aplikacji doszło tylko 10 skrótów w `APPROVED_GUIDES`.
+
+Wykonane w chmurze:
+- 437 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów.
+- 880 testów narzędzia do treści, bez błędów.
+- Formy czasowników sprawdzone przez `factory show`.
+- `spanish-checker`: 7 błędów i 19 uwag w pierwszej kontroli. Błędy poprawiono, uwagi uwzględniono; ponowna kontrola i kontrola ostatnich zmian bez błędów. Ramka o *tener* ma brzmienie zaproponowane przez kontrolę, za zgodą właściciela.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `GrammarFlowTest`, `GrammarNavigationTest` i `GuideHubFlowTest`, bez błędów, także na 320 dp z tekstem 200%.
+
+Wykonane na emulatorze, przed połączeniem z poprawką przewijania Poradnika (PR 89):
+- `GrammarFlowTest`, `GrammarNavigationTest` i `GuideHubFlowTest`: 36 z 36, bez powtórek.
+- Przegląd 10 nowych przewodników na 411 dp w jasnym motywie: wszystko się mieści, a napisu „Szkic do sprawdzenia” nie ma w żadnym z 15.
+- 320 dp z tekstem 200%, dwa przewodniki: nic się nie ucina, ale przewijania jest dużo.
+
+Niewykonane: ciemny motyw, telefon, TalkBack.
+
+Różnica wobec opisu etapu: *el puente* i „ten most” mają ten sam rodzaj, więc w tabeli różnic z polskim stoi jako wyjątek, a zamiast „ten samochód” jest „to auto”.
+
 ## Poradnik
 
 2026-12-25 ([decyzje](DECISIONS.md) 294–296). Piąta zakładka zastępuje listę „Gramatyka” i menu „Przewodniki i import” w Bibliotece. Baza zostaje w wersji 7, a uprawnienia, plik `settings`, `content/` i `APPROVED_GUIDES` bez zmian. W `docs/01-Wymagania.md` zmieniono tylko pięć miejsc wskazanych przez właściciela.
@@ -265,14 +285,14 @@ Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
 
 2026-12-25 ([decyzja](DECISIONS.md) 311). Baza zostaje w wersji 7. Uprawnienia, biblioteki, `content/`, skróty `APPROVED_*` i specyfikacja bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
 
-Mapa powiązań zna 15 przewodników, z których w aplikacji jest dziś 5. Linki do pozostałych pojawią się same, gdy przewodniki dojdą (PR 92). Do tego czasu „Domino” nie pokazuje żadnego linku, bo jego zdania prowadzą tylko do dwóch przewodników o zaimkach.
+Mapa powiązań zna 15 przewodników i wszystkie są już w aplikacji. Cztery podpowiedzi „Sojusznika” i 15 zdań „Domina” nie mają linku, bo żaden przewodnik ich nie objaśnia.
 
 Różnice względem polecenia:
 - Skąd otwarto ćwiczenie, mówi `guideId` w jego trasie, a nie poprzedni ekran na stosie. Etykieta powrotu jest ta sama, a nie zależy od chwili, w której ekran się rysuje.
 - Przewodnik otwarty z ćwiczenia, do którego weszło się z innego przewodnika, zostaje w sekcji tamtego przewodnika, a nie w „Quizach”. Inaczej pasek zaznaczałby „Quizy”, których pod spodem nie ma, i stuknięcie w nie nic by nie robiło.
 
 Wykonane w chmurze:
-- 447 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów. Kolejność rundy „Sojusznika” bez priorytetu porównano z wynikiem kodu sprzed zmiany.
+- 450 testów lokalnych, lint i kompilacja, także testów na emulator, bez błędów. Kolejność rundy „Sojusznika” bez priorytetu porównano z wynikiem kodu sprzed zmiany.
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest` i `GrammarNavigationTest`, 57 z 57 testów, w tym układ przy 320 dp z tekstem 200% w obu motywach.
 
 Emulator: jeszcze nie uruchomiono.

@@ -1,0 +1,759 @@
+{
+ "schemaVersion": 1,
+ "id": "zaimki-osobowe-i-ty",
+ "titlePl": "Zaimki osobowe i usted",
+ "summaryPl": "Hiszpańskie zaimki zwykle pomijasz, tak jak po polsku. Kiedy jednak je powiedzieć i jak wybrać między tú, usted, vosotros i ustedes.",
+ "level": "A1",
+ "topic": "pronouns",
+ "icon": "person",
+ "keywords": [
+  "zaimek",
+  "ja",
+  "ty",
+  "wy",
+  "pan",
+  "pani",
+  "państwo",
+  "tú",
+  "usted",
+  "vosotros",
+  "ustedes",
+  "podmiot"
+ ],
+ "order": 10,
+ "relatedVerbs": [
+  "llamarse",
+  "hablar",
+  "vivir"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "tabela",
+   "titlePl": "Kto jest kim",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Osoba"
+       }
+      ],
+      [
+       {
+        "text": "Po hiszpańsku"
+       }
+      ],
+      [
+       {
+        "text": "Po polsku"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "1. pojedyncza"
+        }
+       ],
+       [
+        {
+         "text": "yo",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "ja"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "2. pojedyncza"
+        }
+       ],
+       [
+        {
+         "text": "tú",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "ty"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "3. pojedyncza"
+        }
+       ],
+       [
+        {
+         "text": "él, ella, usted",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "on, ona, pan lub pani"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "1. mnoga"
+        }
+       ],
+       [
+        {
+         "text": "nosotros, nosotras",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "my"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "2. mnoga"
+        }
+       ],
+       [
+        {
+         "text": "vosotros, vosotras",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "wy"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "3. mnoga"
+        }
+       ],
+       [
+        {
+         "text": "ellos, ellas, ustedes",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "oni, one, państwo"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Grupa mieszana",
+     "body": [
+      {
+       "text": "Wystarczy jeden mężczyzna, żeby powiedzieć "
+      },
+      {
+       "text": "nosotros",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "vosotros",
+       "es": true
+      },
+      {
+       "text": " albo "
+      },
+      {
+       "text": "ellos",
+       "es": true
+      },
+      {
+       "text": ". Działa to jak polskie „oni”. Formy na "
+      },
+      {
+       "text": "-as",
+       "es": true
+      },
+      {
+       "text": " zostają dla grup samych kobiet."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kiedy",
+   "titlePl": "Pominąć czy powiedzieć",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Końcówka czasownika sama mówi, kto działa: "
+      },
+      {
+       "text": "Hablo",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " español",
+       "es": true
+      },
+      {
+       "text": " to „mówię po hiszpańsku”. Tu polski jest lepszym wzorem niż angielski, który musi powiedzieć „I speak”, a nawet „it is raining”. Po hiszpańsku wystarczy "
+      },
+      {
+       "text": "Llueve",
+       "es": true
+      },
+      {
+       "text": ", tak jak „pada”."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Kiedy zaimek jednak pada"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Przeciwstawiasz osoby"
+        }
+       ],
+       [
+        {
+         "text": "Yo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " trabajo, ",
+         "es": true
+        },
+        {
+         "text": "tú",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " descansas.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Trzeba wyjaśnić, o kim mowa"
+        }
+       ],
+       [
+        {
+         "text": "Ella",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " canta y ",
+         "es": true
+        },
+        {
+         "text": "él",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " toca la guitarra.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Forma pasuje do kilku osób"
+        }
+       ],
+       [
+        {
+         "text": "Yo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " hablaba y ",
+         "es": true
+        },
+        {
+         "text": "ella",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " escuchaba.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Kładziesz nacisk"
+        }
+       ],
+       [
+        {
+         "text": "Lo hago ",
+         "es": true
+        },
+        {
+         "text": "yo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Odpowiadasz jednym słowem"
+        }
+       ],
+       [
+        {
+         "text": "¿Quién viene? ",
+         "es": true
+        },
+        {
+         "text": "Yo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Hablaba",
+       "es": true
+      },
+      {
+       "text": " może znaczyć „mówiłem”, „mówiłam”, „mówił”, „mówiła”, a przy "
+      },
+      {
+       "text": "usted",
+       "es": true
+      },
+      {
+       "text": " także „pan mówił” lub „pani mówiła”. Dlatego w "
+      },
+      {
+       "text": "imperfecto",
+       "es": true
+      },
+      {
+       "text": " zaimek przydaje się częściej."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grzecznosc",
+   "titlePl": "Na ty i na pan",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Angielskiemu „you” odpowiadają w Hiszpanii cztery różne zwroty. Z "
+      },
+      {
+       "text": "usted",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "ustedes",
+       "es": true
+      },
+      {
+       "text": " czasownik stoi w 3. osobie, tak jak po polsku w „pan mówi” i „państwo mówią”. Powiesz więc "
+      },
+      {
+       "text": "usted ",
+       "es": true
+      },
+      {
+       "text": "habla",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", nie "
+      },
+      {
+       "text": "usted hablas",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Jak się zwracasz"
+       }
+      ],
+      [
+       {
+        "text": "Do jednej osoby"
+       }
+      ],
+      [
+       {
+        "text": "Do kilku osób"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Na ty"
+        }
+       ],
+       [
+        {
+         "text": "tú ",
+         "es": true
+        },
+        {
+         "text": "hablas",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "vosotros ",
+         "es": true
+        },
+        {
+         "text": "habláis",
+         "es": true,
+         "bold": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Grzecznie"
+        }
+       ],
+       [
+        {
+         "text": "usted ",
+         "es": true
+        },
+        {
+         "text": "habla",
+         "es": true,
+         "bold": true
+        }
+       ],
+       [
+        {
+         "text": "ustedes ",
+         "es": true
+        },
+        {
+         "text": "hablan",
+         "es": true,
+         "bold": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Usted nie zdradza płci",
+     "body": [
+      {
+       "text": "„Pan” i „pani” to po hiszpańsku jedno słowo. Płeć pokaże dopiero przymiotnik: "
+      },
+      {
+       "text": "¿Está usted ",
+       "es": true
+      },
+      {
+       "text": "cansado",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "?",
+       "es": true
+      },
+      {
+       "text": " do mężczyzny, "
+      },
+      {
+       "text": "¿Está usted ",
+       "es": true
+      },
+      {
+       "text": "cansada",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "?",
+       "es": true
+      },
+      {
+       "text": " do kobiety."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Poza Hiszpanią",
+     "body": [
+      {
+       "text": "W Ameryce Łacińskiej "
+      },
+      {
+       "text": "ustedes",
+       "es": true
+      },
+      {
+       "text": " zastępuje "
+      },
+      {
+       "text": "vosotros",
+       "es": true
+      },
+      {
+       "text": " także wśród przyjaciół. W tej aplikacji ćwiczysz hiszpański z Hiszpanii."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "Me llamo Marta y vivo en Sevilla.",
+       "highlightStart": 17,
+       "highlightEnd": 21,
+       "pl": "Mam na imię Marta i mieszkam w Sewilli.",
+       "whyPl": "Bez yo, bo wystarczą me llamo i końcówka -o."
+      },
+      {
+       "es": "Nosotros cocinamos y vosotros fregáis.",
+       "highlightStart": 0,
+       "highlightEnd": 8,
+       "pl": "My gotujemy, a wy zmywacie.",
+       "whyPl": "Podział obowiązków to kontrast, więc zaimki zostają."
+      },
+      {
+       "es": "¿De dónde sois vosotras?",
+       "highlightStart": 15,
+       "highlightEnd": 23,
+       "pl": "A wy skąd jesteście?",
+       "whyPl": "Pytasz grupę samych kobiet, z którymi jesteś na ty."
+      },
+      {
+       "es": "¿Vive usted cerca de aquí?",
+       "highlightStart": 1,
+       "highlightEnd": 11,
+       "pl": "Czy mieszka pan/pani blisko stąd?",
+       "whyPl": "Usted łączy się z 3. osobą: vive, nie vives."
+      },
+      {
+       "es": "¿Tienen ustedes mesa para cuatro?",
+       "highlightStart": 1,
+       "highlightEnd": 15,
+       "pl": "Czy mają państwo stolik dla czterech osób?",
+       "whyPl": "Grzecznie do kilku osób, więc 3. osoba liczby mnogiej."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "titlePl": "Na co uważać",
+   "blocks": [
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "W Hiszpanii szybko na ty",
+     "body": [
+      {
+       "text": "Tú",
+       "es": true
+      },
+      {
+       "text": " pada tam wcześniej niż polskie „ty”: w barze, w sklepie, w nowej pracy, często już w pierwszym zdaniu. To zwykle nie jest brak szacunku. "
+      },
+      {
+       "text": "Usted",
+       "es": true
+      },
+      {
+       "text": " wybierz w sytuacjach oficjalnych i wobec nieznajomych starszych osób."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Znak akcentu zmienia słowo",
+     "body": [
+      {
+       "text": "Tú",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " to „ty”, a "
+      },
+      {
+       "text": "tu",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " to „twój” lub „twoja”. "
+      },
+      {
+       "text": "Él",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " to „on”, a "
+      },
+      {
+       "text": "el",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " to rodzajnik. Głoski są te same, ale to różne słowa."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "alfabet-sylaby-akcent",
+     "text": [
+      {
+       "text": "Więcej takich par, np. "
+      },
+      {
+       "text": "mí",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "mi",
+       "es": true
+      },
+      {
+       "text": ", jest w przewodniku o akcencie."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "imperativo-zaimki",
+     "text": [
+      {
+       "text": "Prośby do "
+      },
+      {
+       "text": "tú",
+       "es": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "usted",
+       "es": true
+      },
+      {
+       "text": " i "
+      },
+      {
+       "text": "vosotros",
+       "es": true
+      },
+      {
+       "text": " mają osobne formy."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

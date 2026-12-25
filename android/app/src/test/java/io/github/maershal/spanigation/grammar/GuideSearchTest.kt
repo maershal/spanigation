@@ -58,7 +58,14 @@ class GuideSearchTest {
 
     @Test
     fun oneLetterFindsOnlyTheStartOfAWord() {
-        assertEquals("A title or a keyword, in the usual order", listOf("indefinido-vs-imperfecto", "por-vs-para"), ids("p"))
+        assertEquals(
+            "A title or a keyword, in the usual order",
+            listOf(
+                "indefinido-vs-imperfecto", "gustar-i-podobne", "zaimki-osobowe-i-ty", "przymiotniki-i-stopniowanie",
+                "przyimki-podstawowe", "por-vs-para", "pytania-i-przeczenia", "falszywi-przyjaciele", "rzeczowniki-rodzaj-liczba",
+            ),
+            ids("p"),
+        )
         assertTrue(ids("ż").contains("subjuntivo"))
         assertFalse("Only inside of words", ids("ż").contains("indefinido-vs-imperfecto"))
         assertTrue(tenses("z").size < VerbCategory.entries.size)

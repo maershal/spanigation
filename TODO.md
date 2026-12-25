@@ -393,6 +393,13 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Oba motywy na 320 dp z tekstem 200% i na 411 dp obejrzane na emulatorze: „Poradnik” i „Biblioteka” nie łamią się w słowie.
 - [ ] Obejrzeć oba motywy na telefonie.
 
+## Po przewodnikach fali 1
+- [x] Właściciel przyjął treść 10 przewodników (2026-12-25), a ich skróty są w `APPROVED_GUIDES`.
+- [x] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest` i `GuideHubFlowTest` (36 z 36, 2026-12-25).
+- [ ] Obejrzeć nowe przewodniki w ciemnym motywie.
+- [ ] Sprawdzić na dle.rae.es: *constipado* („przeziębiony”), *diván* i *contestar*.
+- [ ] Na telefonie z TalkBackiem: tabela wymowy w „Alfabet, sylaby i akcent”, w której hiszpański głos czyta pojedyncze litery i końcówki.
+
 ## Po połączeniu Poradnika z ćwiczeniami
 - [ ] Testy na emulatorze: `AllyFlowTest`, `AllyNavigationTest`, `DominoFlowTest`, `DominoNavigationTest`, `GrammarFlowTest`, `GrammarNavigationTest`.
 - [ ] Po dodaniu przewodnika `rodzajniki`: dopisać go w `ExerciseGuideLinks` do podpowiedzi `rodzajnik`.

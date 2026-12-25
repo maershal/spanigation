@@ -132,7 +132,7 @@ class GrammarNavigationTest {
         compose.waitUntilExactlyOneExists(hasText("Sojusznik czy zdrajca?", substring = true) and hasClickAction(), TIMEOUT)
         compose.onNode(hasText("Sojusznik czy zdrajca?", substring = true) and hasClickAction()).performScrollTo().performClick()
         val link = hasText("Zobacz przewodnik gramatyczny:", substring = true)
-        // Some hints have no guide, or none in the app yet, but hardly all ten of a round.
+        // Eight of the forty cards have no guide, so at least two of the ten do.
         var card = 0
         do {
             card++
