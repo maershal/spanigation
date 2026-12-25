@@ -144,6 +144,12 @@ class SectionBarTest {
     fun fiveSectionsTakeThreeRowsOnANarrowPhoneWithLargeText() {
         showBar(five, fontScale = 2f)
         assertEquals(listOf(2, 2, 1), rows(5))
+        // Lower than with icons, which took about 212 dp.
+        val tabs = compose.onAllNodes(isTab).fetchSemanticsNodes()
+        val density = tabs.first().layoutInfo.density.density
+        for (tab in tabs) assertTrue("${tab.size.height / density} dp", tab.size.height / density < 60f)
+        val all = tabs.maxOf { it.boundsInRoot.bottom } - tabs.minOf { it.boundsInRoot.top }
+        assertTrue("${all / density} dp", all / density < 180f)
     }
 
     @Test

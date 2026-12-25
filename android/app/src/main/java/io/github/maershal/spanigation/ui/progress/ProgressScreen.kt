@@ -303,9 +303,11 @@ private fun HardFormsCard(forms: List<HardForm>, onOpen: (FormSlot) -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(Modifier.weight(1f)) {
-                    Text(spanish("${form.lemma} · ${slotLabel(form.slot)}"))
-                    Secondary(stringResource(R.string.progress_hard_score, form.score.independent, form.score.total))
+                WithTenseTile(form.slot.category, 32.dp, Modifier.weight(1f)) {
+                    Column {
+                        Text(spanish("${form.lemma} · ${slotLabel(form.slot)}"))
+                        Secondary(stringResource(R.string.progress_hard_score, form.score.independent, form.score.total))
+                    }
                 }
                 Icon(
                     painter = painterResource(R.drawable.ic_chevron_right),
