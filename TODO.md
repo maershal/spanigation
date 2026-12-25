@@ -348,7 +348,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Te same ekrany w ciemnym motywie; na emulatorze obejrzano tylko jasny.
 
 ## Po wygodzie karty i akcencie na samogłosce
-- [ ] Testy na emulatorze: `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`.
+- [x] Testy na emulatorze: `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`, `GrammarNavigationTest` (2026-12-25).
 - [ ] Na telefonie właściciela (Pixel 8 Pro) z Gboardem, w obu motywach: „Nie wiem” i „Sprawdź” nad klawiaturą, stawianie akcentu, „Wybieram” bez przesuwania opcji.
 - [ ] Na telefonie z TalkBackiem: nazwy samogłosek i przycisk sposobu odpowiadania.
 
