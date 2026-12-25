@@ -157,7 +157,7 @@ Niesprawdzone przy odbiorze: telefon, brzmienie wymowy, Android 8.0, szybkość 
 | Zrzuty: mapa w obu motywach i przy 320 dp z tekstem 200%, karta, quiz, „Postępy”, „Mapa opanowania” | Obejrzane, nic nie jest ucięte |
 
 - Na ekranie węższym niż 360 dp i przy tekście powyżej 130% karta nie ma znaku ani siatki, bo zasłoniłyby zaimek. Mapa ma wtedy jedną kolumnę.
-- `spanish-checker` potwierdził 20 form z mapy i ich miejsca. Zgłosił nagłówek „Gdyby…” nad *condicional* (po *si* stoi *subjuntivo*) i niepełną notkę o *hablara*. Za zgodą właściciela (2026-12-25) nagłówek to „Co by było, gdyby…”, a notka mówi też o teraźniejszości: *ojalá hablara ahora*.
+- `spanish-checker` potwierdził 20 form z mapy i ich miejsca. Zgłosił nagłówek „Gdyby…” nad *condicional* (po *si* stoi *subjuntivo*) i niepełną notkę o *hablara*. Za zgodą właściciela (2026-12-25) nagłówek to „Co by było, gdyby…”, a notka mówi też o teraźniejszości: *ojalá hablara ahora*. Po tej zmianie `TenseGuideFlowTest` przeszedł na emulatorze 8 z 8 (`5db7793`).
 
 Niewykonane: TalkBack.
 
