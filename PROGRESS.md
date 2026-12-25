@@ -377,6 +377,8 @@ Emulator na `9fac0c5`: `DominoFlowTest`, `DominoNavigationTest`, `AllyNavigation
 
 Powtórka na `4558e8a`, po tej poprawce: `DominoFlowTest` i `DominoNavigationTest`, 14 z 14 testów, a wcześniej zawodny test przeszedł 3 na 3. Klawiatura sprawdzona ręcznie w jasnym motywie, także przy 320 dp z tekstem 200%. Samego połączenia z Suwakiem czasu nie uruchamiano na emulatorze; testy lokalne (416), lint i kompilacja przeszły.
 
+Test z wpisywaniem formy raz padł jeszcze na `588e053` (brak „Dobrze!”), a dwie powtórki przeszły. Prawdziwa klawiatura otwiera się na emulatorze po losowym czasie i odsuwa przyciski spod stuknięć testu. `DominoFlowTest` nie otwiera jej więcej, tak jak `QuizFlowTest`. Kod aplikacji bez zmian: na symulowanym Androidzie „Sprawdź ponownie” rusza się tylko, gdy zasłania je jeszcze zamykana klawiatura, a potem stoi w miejscu. Emulator na `ce4ab82`: `DominoFlowTest` 12 z 12, a ten test pięć razy z rzędu 5 z 5. Po dołączeniu odsyłaczy do przewodników 15 testów tej klasy przeszło na symulowanym Androidzie, bez powtórki na emulatorze.
+
 Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
 
 ## Poradnik i ćwiczenia

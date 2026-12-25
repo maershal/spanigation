@@ -34,13 +34,17 @@ import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.polishTime
 
-/** The lower part of the [BackupCard]. While [isSaving] a copy of the present data, the preview only waits. */
+/**
+ * The lower part of the [BackupCard]. While [isSaving] a copy of the present data, the preview only waits. [onReplace]
+ * comes just before the replacement.
+ */
 @Composable
 internal fun RestorePart(
     step: RestoreStep,
     actions: RestoreActions,
     isSaving: Boolean,
     onSaveFirst: () -> Unit,
+    onReplace: () -> Unit,
     onCloseApp: () -> Unit,
 ) {
     // Leaving now would hide how it ended. It takes seconds and cannot be stopped anyway.
@@ -50,7 +54,7 @@ internal fun RestorePart(
     when (step) {
         RestoreStep.Ready -> Unit
         RestoreStep.Checking -> Announcement(R.string.restore_checking)
-        is RestoreStep.Preview -> Preview(step.preview, actions, isSaving, onSaveFirst)
+        is RestoreStep.Preview -> Preview(step.preview, actions, isSaving, onSaveFirst, onReplace)
         RestoreStep.Replacing -> Announcement(R.string.restore_replacing)
         RestoreStep.Done -> Announcement(R.string.restore_done)
         is RestoreStep.Refused -> Announcement(step.problem.text, isProblem = true)
@@ -75,16 +79,15 @@ internal fun RestorePart(
 }
 
 @Composable
-private fun Preview(preview: RestorePreview, actions: RestoreActions, isSaving: Boolean, onSaveFirst: () -> Unit) {
+private fun Preview(
+    preview: RestorePreview,
+    actions: RestoreActions,
+    isSaving: Boolean,
+    onSaveFirst: () -> Unit,
+    onReplace: () -> Unit,
+) {
     var isAsking by rememberSaveable { mutableStateOf(false) }
-    val view = remember { BringIntoViewRequester() }
-    var isShown by rememberSaveable { mutableStateOf(false) }
-    // It opens at the lower edge of the screen, below the button that was tapped.
-    LaunchedEffect(Unit) {
-        if (!isShown) view.bringIntoView()
-        isShown = true
-    }
-    Column(Modifier.bringIntoViewRequester(view), Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.broughtIntoViewOnce(), Arrangement.spacedBy(8.dp)) {
         Text(
             text = stringResource(R.string.restore_title),
             style = MaterialTheme.typography.titleMedium,
@@ -120,6 +123,7 @@ private fun Preview(preview: RestorePreview, actions: RestoreActions, isSaving: 
                 TextButton(
                     onClick = {
                         isAsking = false
+                        onReplace()
                         actions.replace()
                     },
                 ) { Text(stringResource(R.string.restore_confirm)) }
@@ -149,8 +153,20 @@ private fun Any.shown(): String =
 private fun Announcement(text: Int, isProblem: Boolean = false) = Text(
     text = stringResource(text),
     color = if (isProblem) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
-    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+    modifier = Modifier.broughtIntoViewOnce().semantics { liveRegion = LiveRegionMode.Polite },
 )
+
+/** What a tap brings may appear below the lower edge of the screen. A turned phone must not scroll there again. */
+@Composable
+private fun Modifier.broughtIntoViewOnce(): Modifier {
+    val view = remember { BringIntoViewRequester() }
+    var isShown by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!isShown) view.bringIntoView()
+        isShown = true
+    }
+    return bringIntoViewRequester(view)
+}
 
 private val RestoreProblem.text: Int
     get() = when (this) {
