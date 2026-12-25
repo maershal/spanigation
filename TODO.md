@@ -401,7 +401,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: tabela wymowy w „Alfabet, sylaby i akcent”, w której hiszpański głos czyta pojedyncze litery i końcówki.
 
 ## Po eksporcie kopii prywatnej
-- [ ] Testy na emulatorze: `BackupTest`, `BackupFlowTest`, `MainActivityTest`, `ReminderFlowTest`, `SettingsRepositoryTest`, `DataStoreGuideProgressRepositoryTest`.
-- [ ] Ręcznie na emulatorze: zapis przez systemowe okno, rezygnacja, ubicie procesu przy otwartym oknie, wersja release i dziennik bez nazwy pliku i adresu.
+- [x] Testy na emulatorze: `BackupTest`, `BackupFlowTest`, `MainActivityTest`, `ReminderFlowTest`, `SettingsRepositoryTest`, `DataStoreGuideProgressRepositoryTest`.
+- [x] Ręcznie na emulatorze: zapis przez systemowe okno, rezygnacja, ubicie procesu przy otwartym oknie, wersja release i dziennik bez nazwy pliku i adresu.
 - [ ] Na telefonie właściciela: zapis do pamięci telefonu i na dysk w chmurze.
 - [ ] Na telefonie z TalkBackiem: odczyt przygotowania, zapisu i wyniku.
+- [ ] Rozważyć inną nazwę niż „Szkice” w wyniku kopii: liczy tylko szkice paczek, więc przy rundzie z wpisanym tekstem pokazuje 0, choć ten tekst jest w kopii.

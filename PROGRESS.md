@@ -227,7 +227,9 @@ Wykonane w chmurze:
 - Na tym samym Androidzie 55 starszych testów (`MainActivityTest`, `ReminderFlowTest`, `ImportFlowTest`, `PackImportTest`, repozytoria ustawień i przewodników): 53 przeszły. Obrotu telefonu nie da się tam sprawdzić, a `startScreenShowsPracticeAndTrialBuild` przekroczył czas przy obciążonej maszynie i przeszedł po powtórzeniu.
 - Zrzuty karty w obu motywach na 411 dp i na 320 dp z tekstem 200%.
 
-Niewykonane: testy na emulatorze, systemowe okno wyboru pliku, działanie wersji release.
+Emulator na `b90efdb`: `BackupTest`, `BackupFlowTest`, `MainActivityTest`, `ReminderFlowTest`, `SettingsRepositoryTest`, `DataStoreGuideProgressRepositoryTest` i `ImportFlowTest`, 74 z 74 bez powtórek. Ręcznie: zapis przez systemowe okno do Pobranych, rezygnacja, obrót i zmiana motywu przy otwartym oknie, ubicie procesu pod oknem, runda z wpisanym tekstem i wersja release podpisana kluczem debug, wszystko poprawnie. W sprawdzonym dzienniku aplikacji nie ma treści, nazwy pliku ani adresu; dziennika z pierwszego zapisu nie sprawdzono.
+
+Od stuknięcia do okna wyboru mijało na emulatorze 12,5–13,8 s w wersji debug i 4,4 s w release (jeden pomiar), przy kopii 25 MB.
 
 Wymagające właściciela: zapis na telefonie do jego pamięci i na dysk w chmurze, TalkBack.
 

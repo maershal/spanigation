@@ -49,7 +49,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 27. **Suwak czasu.** Blok `timeline` w przewodniku „Indefinido vs imperfecto” z trybami „Odkrywaj” i „Ćwicz” ([decyzja](DECISIONS.md) 293) jest w kodzie, po testach na emulatorze. Treść 10 scen przyjął właściciel.
 28. **Poradnik.** Piąta zakładka z wyszukiwarką tematów i czasów, kartą „Koniugacje i czasy”, kafelkami przewodników i oznaczaniem przeczytanych ([decyzje](DECISIONS.md) 294–296) jest w kodzie, przeszedł testy na emulatorze i czeka na odbiór właściciela.
 29. **Przewodniki gramatyczne, fala 1.** Dziesięć tematów spoza samej odmiany: rzeczowniki, zaimki osobowe, przymiotniki, pytania i przeczenia, przyimki, wymowa i akcent, *gustar*, *lo/la/le*, *hace/desde/llevar* i fałszywi przyjaciele ([decyzja](DECISIONS.md) 299). Przeszły `spanish-checker`, a treść przyjął właściciel.
-30. **Kopia prywatna.** Eksport do jednego pliku ze sprawdzeniem ([decyzje](DECISIONS.md) 300 i 301) jest w kodzie. Odtwarzanie jest następnym etapem.
+30. **Kopia prywatna.** Eksport do jednego pliku ze sprawdzeniem ([decyzje](DECISIONS.md) 300 i 301) jest w kodzie, po testach na emulatorze, i czeka na odbiór właściciela. Odtwarzanie jest następnym etapem.
 
 ## Przygotowanie treści
 
