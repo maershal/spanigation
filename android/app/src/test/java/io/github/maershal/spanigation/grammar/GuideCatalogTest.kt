@@ -25,6 +25,16 @@ class GuideCatalogTest {
             "subjuntivo" to (GuideTopic.VERBS to GuideIcon.MOOD),
             "imperativo-zaimki" to (GuideTopic.VERBS to GuideIcon.COMMAND),
             "por-vs-para" to (GuideTopic.PREPOSITIONS to GuideIcon.ARROW),
+            "rzeczowniki-rodzaj-liczba" to (GuideTopic.NOUNS to GuideIcon.TAG),
+            "zaimki-osobowe-i-ty" to (GuideTopic.PRONOUNS to GuideIcon.PERSON),
+            "przymiotniki-i-stopniowanie" to (GuideTopic.ADJECTIVES to GuideIcon.SCALE),
+            "pytania-i-przeczenia" to (GuideTopic.SENTENCE to GuideIcon.QUESTION),
+            "przyimki-podstawowe" to (GuideTopic.PREPOSITIONS to GuideIcon.ARROW),
+            "alfabet-sylaby-akcent" to (GuideTopic.SENTENCE to GuideIcon.SOUND),
+            "gustar-i-podobne" to (GuideTopic.VERBS to GuideIcon.BALANCE),
+            "zaimki-lo-la-le" to (GuideTopic.PRONOUNS to GuideIcon.PERSON),
+            "od-kiedy-hace-desde" to (GuideTopic.VERBS to GuideIcon.TIMELINE),
+            "falszywi-przyjaciele" to (GuideTopic.SENTENCE to GuideIcon.BOOK),
         )
         assertEquals(expected, guides.associate { guide -> guide.id to GuideCatalog.metaOf(guide).let { it.topic to it.icon } })
         assertTrue(guides.all { GuideCatalog.metaOf(it).keywords.isNotEmpty() })
@@ -48,20 +58,39 @@ class GuideCatalogTest {
 
     @Test
     fun topicsWithoutGuidesAreLeftOut() {
-        val groups = GuideCatalog.groupByTopic(guides.reversed())
-        assertEquals(listOf(GuideTopic.VERBS, GuideTopic.PREPOSITIONS), groups.keys.toList())
+        val groups = GuideCatalog.groupByTopic(guides.reversed()).mapValues { (_, some) -> some.map { it.id } }
+        assertEquals(GuideTopic.entries, groups.keys.toList())
         assertEquals(
-            listOf("ser-vs-estar", "indefinido-vs-imperfecto", "subjuntivo", "imperativo-zaimki"),
-            groups.getValue(GuideTopic.VERBS).map { it.id },
+            listOf(
+                "ser-vs-estar", "indefinido-vs-imperfecto", "subjuntivo", "imperativo-zaimki", "gustar-i-podobne",
+                "od-kiedy-hace-desde",
+            ),
+            groups.getValue(GuideTopic.VERBS),
         )
+        assertEquals(listOf("przyimki-podstawowe", "por-vs-para"), groups.getValue(GuideTopic.PREPOSITIONS))
+        assertEquals(
+            listOf("pytania-i-przeczenia", "alfabet-sylaby-akcent", "falszywi-przyjaciele"), groups.getValue(GuideTopic.SENTENCE),
+        )
+        val few = guides.filter { it.id in setOf("ser-vs-estar", "por-vs-para") }
+        assertEquals(listOf(GuideTopic.VERBS, GuideTopic.PREPOSITIONS), GuideCatalog.groupByTopic(few).keys.toList())
         assertEquals(emptyMap<GuideTopic, Any>(), GuideCatalog.groupByTopic(emptyList()))
     }
 
     @Test
     fun levelsWithoutGuidesAreLeftOut() {
         val groups = GuideCatalog.groupByLevel(guides.reversed())
-        assertEquals(listOf(Level.A2, Level.B1), groups.keys.toList())
-        assertEquals(listOf("ser-vs-estar", "indefinido-vs-imperfecto"), groups.getValue(Level.A2).map { it.id })
+        assertEquals(listOf(Level.A1, Level.A2, Level.B1), groups.keys.toList())
+        assertEquals(
+            listOf("rzeczowniki-rodzaj-liczba", "zaimki-osobowe-i-ty", "pytania-i-przeczenia", "alfabet-sylaby-akcent"),
+            groups.getValue(Level.A1).map { it.id },
+        )
+        assertEquals(
+            listOf(
+                "ser-vs-estar", "indefinido-vs-imperfecto", "gustar-i-podobne", "od-kiedy-hace-desde", "zaimki-lo-la-le",
+                "przymiotniki-i-stopniowanie", "przyimki-podstawowe", "falszywi-przyjaciele",
+            ),
+            groups.getValue(Level.A2).map { it.id },
+        )
         assertEquals(listOf("subjuntivo", "imperativo-zaimki", "por-vs-para"), groups.getValue(Level.B1).map { it.id })
     }
 

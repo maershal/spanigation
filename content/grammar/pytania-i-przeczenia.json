@@ -1,0 +1,1101 @@
+{
+ "schemaVersion": 1,
+ "id": "pytania-i-przeczenia",
+ "titlePl": "Pytania i przeczenia",
+ "summaryPl": "Znaki na początku pytania, pytania bez „czy” oraz nadie, nada i nunca, przy których no raz jest konieczne, a raz zbędne.",
+ "level": "A1",
+ "topic": "sentence",
+ "icon": "question",
+ "keywords": [
+  "pytanie",
+  "przeczenie",
+  "czy",
+  "nie",
+  "nikt",
+  "nic",
+  "nigdy",
+  "qué",
+  "cuál",
+  "nadie",
+  "nada",
+  "nunca"
+ ],
+ "order": 10,
+ "relatedVerbs": [
+  "preguntar",
+  "contestar",
+  "responder",
+  "negar"
+ ],
+ "relatedCategories": [],
+ "sections": [
+  {
+   "id": "znaki",
+   "titlePl": "Znaki ¿ i ¡",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Pytanie i wykrzyknienie mają znak także z przodu. Stoi on tam, gdzie zaczyna się samo pytanie, czasem w środku zdania."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Co obejmują znaki"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "Całe zdanie"
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": "Vienes mañana?",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Tylko jego część"
+        }
+       ],
+       [
+        {
+         "text": "Marta, ",
+         "es": true
+        },
+        {
+         "text": "¿",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": "vienes mañana?",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "Wykrzyknienie"
+        }
+       ],
+       [
+        {
+         "text": "¡",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": "Qué sorpresa!",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "W zwykłym pytaniu nie ma słowa na polskie „czy” ani na angielskie „do”: „Do you speak Spanish?” to po prostu "
+      },
+      {
+       "text": "¿Hablas español?",
+       "es": true
+      },
+      {
+       "text": " W mowie wystarczy intonacja. Podmiot często przechodzi za czasownik: "
+      },
+      {
+       "text": "¿Vive ",
+       "es": true
+      },
+      {
+       "text": "Ana",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " aquí?",
+       "es": true
+      },
+      {
+       "text": " Dopiero w środku zdania „czy” to "
+      },
+      {
+       "text": "si",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "No sé ",
+       "es": true
+      },
+      {
+       "text": "si",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " viene",
+       "es": true
+      },
+      {
+       "text": ", „nie wiem, czy przyjdzie”."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slowa",
+   "titlePl": "Słowa pytające",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "W pytaniu zawsze mają znak akcentu, także gdy pytanie jest częścią zdania: "
+      },
+      {
+       "text": "No sé ",
+       "es": true
+      },
+      {
+       "text": "dónde",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " vive",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Słowo"
+       }
+      ],
+      [
+       {
+        "text": "Znaczenie"
+       }
+      ],
+      [
+       {
+        "text": "Przykład"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "qué",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "co, jaki"
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Qué",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " comes?",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "cuál, cuáles",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "który, które, jaki"
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Cuál",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " prefieres?",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "quién, quiénes",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "kto"
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Quién",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " es?",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "dónde",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "gdzie"
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Dónde",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " vives?",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "adónde",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "dokąd"
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Adónde",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " vas?",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "cuándo",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "kiedy"
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Cuándo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " llegas?",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "cómo",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "jak"
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Cómo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " estás?",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "por qué",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "dlaczego"
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Por qué",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " lloras?",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "cuánto, cuánta, cuántos, cuántas",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "ile"
+        }
+       ],
+       [
+        {
+         "text": "¿",
+         "es": true
+        },
+        {
+         "text": "Cuánto",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " cuesta?",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Qué czy cuál",
+     "body": [
+      {
+       "text": "¿",
+       "es": true
+      },
+      {
+       "text": "Qué",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " es esto?",
+       "es": true
+      },
+      {
+       "text": " prosi o wyjaśnienie: co to jest. "
+      },
+      {
+       "text": "¿",
+       "es": true
+      },
+      {
+       "text": "Cuál",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " es tu número?",
+       "es": true
+      },
+      {
+       "text": " prosi o wskazanie jednego z wielu, choć po polsku powiesz „jaki”. Tuż przed rzeczownikiem w Hiszpanii zwykle stoi "
+      },
+      {
+       "text": "qué",
+       "es": true
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "¿",
+       "es": true
+      },
+      {
+       "text": "Qué",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " libro quieres?",
+       "es": true
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Por qué pyta, porque odpowiada",
+     "body": [
+      {
+       "text": "¿",
+       "es": true
+      },
+      {
+       "text": "Por qué",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "?",
+       "es": true
+      },
+      {
+       "text": " to „dlaczego?”: dwa słowa i znak akcentu. "
+      },
+      {
+       "text": "Porque",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " to „bo”: jedno słowo bez znaku. Angielski ma tu „why” i „because”."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "CONTRAST",
+     "titlePl": "Gdzie i dokąd",
+     "body": [
+      {
+       "text": "Dónde",
+       "es": true
+      },
+      {
+       "text": " pyta o miejsce, "
+      },
+      {
+       "text": "adónde",
+       "es": true
+      },
+      {
+       "text": " o kierunek, tak jak polskie „gdzie” i „dokąd”. Poprawny jest też zapis "
+      },
+      {
+       "text": "a dónde",
+       "es": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nie",
+   "titlePl": "Zwykłe przeczenie",
+   "blocks": [
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "No",
+       "es": true
+      },
+      {
+       "text": " stoi tuż przed czasownikiem, jak polskie „nie”: "
+      },
+      {
+       "text": "No",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " trabajo hoy",
+       "es": true
+      },
+      {
+       "text": ". Samo "
+      },
+      {
+       "text": "no",
+       "es": true
+      },
+      {
+       "text": " wystarcza tam, gdzie angielski ma „don't” albo „doesn't”. Jeśli przed czasownikiem jest krótki zaimek, "
+      },
+      {
+       "text": "no",
+       "es": true
+      },
+      {
+       "text": " wyprzedza także jego: "
+      },
+      {
+       "text": "No",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " lo sé",
+       "es": true
+      },
+      {
+       "text": ", „nie wiem”."
+      }
+     ]
+    },
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "No",
+       "es": true
+      },
+      {
+       "text": " to również odpowiedź „nie”, dlatego czasem pada dwa razy: "
+      },
+      {
+       "text": "No, no",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " vivo aquí",
+       "es": true
+      },
+      {
+       "text": ", „nie, nie mieszkam tutaj”."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nikt",
+   "titlePl": "Nikt, nic, nigdy",
+   "blocks": [
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Twierdząco"
+       }
+      ],
+      [
+       {
+        "text": "Przecząco"
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "algo",
+         "es": true
+        },
+        {
+         "text": " coś"
+        }
+       ],
+       [
+        {
+         "text": "nada",
+         "es": true
+        },
+        {
+         "text": " nic"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "alguien",
+         "es": true
+        },
+        {
+         "text": " ktoś"
+        }
+       ],
+       [
+        {
+         "text": "nadie",
+         "es": true
+        },
+        {
+         "text": " nikt"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "siempre",
+         "es": true
+        },
+        {
+         "text": " zawsze"
+        }
+       ],
+       [
+        {
+         "text": "nunca, jamás",
+         "es": true
+        },
+        {
+         "text": " nigdy"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "también",
+         "es": true
+        },
+        {
+         "text": " też"
+        }
+       ],
+       [
+        {
+         "text": "tampoco",
+         "es": true
+        },
+        {
+         "text": " też nie"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "alguno, alguna, algún",
+         "es": true
+        },
+        {
+         "text": " jakiś"
+        }
+       ],
+       [
+        {
+         "text": "ninguno, ninguna, ningún",
+         "es": true
+        },
+        {
+         "text": " żaden"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "prose",
+     "text": [
+      {
+       "text": "Gdy przeczące słowo stoi po czasowniku, przed czasownikiem musi być "
+      },
+      {
+       "text": "no",
+       "es": true
+      },
+      {
+       "text": ", tak jak w polskim „nie chcę nic”: "
+      },
+      {
+       "text": "No",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " quiero ",
+       "es": true
+      },
+      {
+       "text": "nada",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ". Angielski pozwala tylko na jedno przeczenie: „I don't want anything”. Przed czasownikiem takie słowo wystarcza samo, nawet gdy dalej stoi następne: "
+      },
+      {
+       "text": "Nadie",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " sabe ",
+       "es": true
+      },
+      {
+       "text": "nada",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": ", „nikt nic nie wie”."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headersPl": [
+      [
+       {
+        "text": "Po czasowniku: z "
+       },
+       {
+        "text": "no",
+        "es": true
+       }
+      ],
+      [
+       {
+        "text": "Przed czasownikiem: bez "
+       },
+       {
+        "text": "no",
+        "es": true
+       }
+      ]
+     ],
+     "rows": [
+      [
+       [
+        {
+         "text": "No",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " vino ",
+         "es": true
+        },
+        {
+         "text": "nadie",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Nadie",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " vino.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "No",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " voy ",
+         "es": true
+        },
+        {
+         "text": "nunca",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Nunca",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " voy.",
+         "es": true
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "text": "No",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " lo sé ",
+         "es": true
+        },
+        {
+         "text": "tampoco",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ],
+       [
+        {
+         "text": "Tampoco",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " lo sé.",
+         "es": true
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TRAP",
+     "titlePl": "Nikt nie przyszedł",
+     "body": [
+      {
+       "text": "Po polsku „nie” zostaje, po hiszpańsku znika: "
+      },
+      {
+       "text": "Nadie",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": " vino",
+       "es": true
+      },
+      {
+       "text": ". Zdanie "
+      },
+      {
+       "text": "Nadie no vino",
+       "es": true
+      },
+      {
+       "text": " jest błędne."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "TIP",
+     "titlePl": "Żadne pytania to jedno pytanie",
+     "body": [
+      {
+       "text": "Ninguno",
+       "es": true
+      },
+      {
+       "text": " stoi zwykle w liczbie pojedynczej. „Nie mam żadnych pytań” to "
+      },
+      {
+       "text": "No tengo ",
+       "es": true
+      },
+      {
+       "text": "ninguna pregunta",
+       "es": true,
+       "bold": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "es": "No hay nadie en la oficina.",
+       "highlightStart": 0,
+       "highlightEnd": 12,
+       "pl": "W biurze nikogo nie ma.",
+       "whyPl": "Nadie stoi po czasowniku, więc potrzebne jest no."
+      },
+      {
+       "es": "Nunca desayuno en casa.",
+       "highlightStart": 0,
+       "highlightEnd": 5,
+       "pl": "Nigdy nie jem śniadania w domu.",
+       "whyPl": "Nunca stoi przed czasownikiem, więc no jest zbędne."
+      },
+      {
+       "es": "A mí tampoco me gusta.",
+       "highlightStart": 5,
+       "highlightEnd": 12,
+       "pl": "Mnie też się to nie podoba.",
+       "whyPl": "Tampoco już zawiera „nie”. Potwierdzasz nim czyjeś przeczenie."
+      },
+      {
+       "es": "¿Cuál es tu color favorito?",
+       "highlightStart": 1,
+       "highlightEnd": 5,
+       "pl": "Jaki jest twój ulubiony kolor?",
+       "whyPl": "Wybór jednego z wielu kolorów, więc cuál, choć po polsku jest „jaki”."
+      },
+      {
+       "es": "No sé por qué llora.",
+       "highlightStart": 6,
+       "highlightEnd": 13,
+       "pl": "Nie wiem, dlaczego płacze.",
+       "whyPl": "Pytanie ukryte w zdaniu też ma znak akcentu."
+      },
+      {
+       "es": "¿Cuántas hermanas tienes?",
+       "highlightStart": 1,
+       "highlightEnd": 8,
+       "pl": "Ile masz sióstr?",
+       "whyPl": "Cuánto dopasowuje się do rzeczownika, inaczej niż polskie „ile”."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "alfabet-sylaby-akcent",
+     "text": [
+      {
+       "text": "Znak akcentu odróżnia też inne pary słów."
+      }
+     ]
+    },
+    {
+     "type": "link",
+     "guideId": "imperativo-zaimki",
+     "text": [
+      {
+       "text": "Zakaz też zaczyna się od "
+      },
+      {
+       "text": "no",
+       "es": true
+      },
+      {
+       "text": ", ale ma własną formę czasownika."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
