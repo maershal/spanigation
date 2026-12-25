@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.learning
 import io.github.maershal.spanigation.data.learning.FilterSnapshot
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.learning.SessionFilter
+import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.FormFilter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -62,11 +63,22 @@ class FilterSnapshotTest {
     }
 
     @Test
+    fun chosenVerbsAndKindsOfChangesAreKeptAndMayBeAbsent() {
+        val filter = SessionFilter(FormFilter(verbIds = setOf("tener", "hacer"), changeKinds = setOf(ChangeKind.STEM, ChangeKind.ACCENT)))
+        val text = FilterSnapshot.encode(filter)
+        assertEquals(filter, FilterSnapshot.decodeOrNull(text))
+        assertEquals("""{"verbIds":["hacer","tener"],"changeKinds":["ACCENT","STEM"]}""", text)
+        val old = FilterSnapshot.decodeOrNull("""{"maxRank":100}""")?.forms
+        assertEquals(emptySet<String>() to emptySet<ChangeKind>(), old?.verbIds to old?.changeKinds)
+        assertEquals("Nothing is added to a filter without them", "{}", FilterSnapshot.encode(SessionFilter()))
+    }
+
+    @Test
     fun unreadableFiltersAreNull() {
         assertEquals(SessionFilter(), FilterSnapshot.decodeOrNull("{}"))
         val unreadable = listOf(
             "", "{", "[]", """{"categories":["ind.none"]}""", """{"levels":["Z9"]}""", """{"persons":["7sg"]}""", """{"unknown":1}""",
-            """{"endings":["or"]}""",
+            """{"endings":["or"]}""", """{"changeKinds":["stem"]}""",
         )
         for (text in unreadable) assertNull(text, FilterSnapshot.decodeOrNull(text))
     }

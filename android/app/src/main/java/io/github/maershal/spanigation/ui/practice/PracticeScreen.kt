@@ -651,7 +651,7 @@ internal fun ProgressBar(marks: List<Mark>, position: Int) {
     }
 }
 
-private val AnswerMethod.label: Int
+internal val AnswerMethod.label: Int
     get() = when (this) {
         AnswerMethod.IN_MIND -> R.string.practice_in_mind
         AnswerMethod.TYPED -> R.string.practice_typed

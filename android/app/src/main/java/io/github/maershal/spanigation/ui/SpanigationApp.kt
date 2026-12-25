@@ -54,6 +54,8 @@ import io.github.maershal.spanigation.ui.library.LibraryScreen
 import io.github.maershal.spanigation.ui.library.LibraryViewModel
 import io.github.maershal.spanigation.ui.library.VerbFocus
 import io.github.maershal.spanigation.ui.library.VerbFocusViewModel
+import io.github.maershal.spanigation.ui.library.VerbLists
+import io.github.maershal.spanigation.ui.library.VerbListsViewModel
 import io.github.maershal.spanigation.ui.library.VerbScreen
 import io.github.maershal.spanigation.ui.library.VerbViewModel
 import io.github.maershal.spanigation.ui.practice.ListeningWhileResumed
@@ -642,7 +644,14 @@ fun SpanigationApp(container: AppContainer) {
                 ImportScreen(state, viewModel, onBack = { navigation.popBackStack(IMPORT_ROUTE, inclusive = true) })
             }
             composable(SET_ROUTE) {
-                val viewModel = viewModel { PracticeSetViewModel(container.library, container.settings) }
+                val viewModel = viewModel {
+                    PracticeSetViewModel(container.library, container.settings, container.sessions, container.savedSets)
+                }
+                // Decide which ways of answering are offered, also after a voice or a language has been installed meanwhile.
+                ListeningWhileResumed(container.speaker)
+                SpeakingWhileResumed(container.speechInput, onPause = {})
+                val canListen by container.speaker.isAvailable.collectAsStateWithLifecycle()
+                val speechSupport by container.speechInput.support.collectAsStateWithLifecycle()
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 // Back to the section it was opened from. The name keeps a double tap from closing that one too.
                 val isFromQuizzes = remember { navigation.previousBackStackEntry?.destination?.route == Section.QUIZZES.route }
@@ -651,6 +660,15 @@ fun SpanigationApp(container: AppContainer) {
                     actions = viewModel,
                     onBack = { navigation.popBackStack(SET_ROUTE, inclusive = true) },
                     backLabel = if (isFromQuizzes) R.string.quiz_back else R.string.practice_back,
+                    isFromQuizzes = isFromQuizzes,
+                    canListen = canListen,
+                    speechSupport = speechSupport,
+                    onOpenPractice = {
+                        navigation.navigate(PRACTICE_ROUTE) {
+                            popUpTo(SET_ROUTE) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
                 )
             }
             composable(UNDO_ROUTE) {
@@ -725,10 +743,13 @@ private fun VerbDestination(
             onPractise?.invoke()
         }
     }
+    val listsModel = viewModel { VerbListsViewModel(verbId, container.savedSets) }
+    val lists by listsModel.state.collectAsStateWithLifecycle()
     VerbScreen(
         state, viewModel, backLabel, onBack,
         guides = guides,
         focus = VerbFocus(focus, onPractise?.let { focusModel::practise }, focusModel::settle),
+        lists = VerbLists(lists, listsModel::setInList, listsModel::create),
     )
 }
 
