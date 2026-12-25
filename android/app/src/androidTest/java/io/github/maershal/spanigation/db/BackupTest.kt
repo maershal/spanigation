@@ -14,51 +14,28 @@ import io.github.maershal.spanigation.data.backup.BackupReader
 import io.github.maershal.spanigation.data.backup.BackupReading
 import io.github.maershal.spanigation.data.backup.BackupRecord
 import io.github.maershal.spanigation.data.backup.RoomPersonalBackup
-import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.DraftEntity
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.grammar.DataStoreGuideProgressRepository
-import io.github.maershal.spanigation.data.learning.RoomReviewRepository
-import io.github.maershal.spanigation.data.learning.RoomSessionRepository
-import io.github.maershal.spanigation.data.library.RoomChangeHistory
-import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.backup.BackupHeader
 import io.github.maershal.spanigation.domain.backup.BackupResult
-import io.github.maershal.spanigation.domain.backup.StoredPreference
-import io.github.maershal.spanigation.domain.backup.StoredPreference.BooleanValue
-import io.github.maershal.spanigation.domain.backup.StoredPreference.FloatValue
-import io.github.maershal.spanigation.domain.backup.StoredPreference.IntValue
 import io.github.maershal.spanigation.domain.backup.StoredPreference.StringSetValue
-import io.github.maershal.spanigation.domain.backup.StoredPreference.StringValue
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.Draft
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.GradingResult
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
-import io.github.maershal.spanigation.domain.learning.Session
 import io.github.maershal.spanigation.domain.learning.SessionRequest
-import io.github.maershal.spanigation.domain.learning.StartResult
-import io.github.maershal.spanigation.domain.library.ApprovalResult
-import io.github.maershal.spanigation.domain.library.FormFilter
-import io.github.maershal.spanigation.domain.library.ImportDraft
-import io.github.maershal.spanigation.domain.library.PracticeTarget
-import io.github.maershal.spanigation.domain.library.UndoResult
-import io.github.maershal.spanigation.domain.library.VerbOrder
-import io.github.maershal.spanigation.domain.reminder.Reminder
-import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
-import io.github.maershal.spanigation.domain.settings.ThemeChoice
-import io.github.maershal.spanigation.domain.settings.VerbLayout
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.time.Instant
-import java.time.LocalTime
 import java.time.ZoneOffset
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -96,9 +73,9 @@ class BackupTest {
     private val documents = MemoryDocuments()
     private var partialFiles = 0
 
-    private val sessions get() = RoomSessionRepository(db.database, db.repository, TestDatabase.clock, { ZoneOffset.UTC }) { 7L }
-    private val reviews get() = RoomReviewRepository(db.database, TestDatabase.clock) { ZoneOffset.UTC }
-    private val imports get() = RoomPackImport(db.database, db.repository, JsonContentPackReader(), TestDatabase.clock)
+    private val sample = SampleData(db)
+    private val sessions get() = sample.sessions
+    private val reviews get() = sample.reviews
 
     @Before
     fun openStores() {
@@ -126,24 +103,24 @@ class BackupTest {
 
     @Test
     fun everythingIsInTheFileAndNothingChanges() = runBlocking {
-        fillDatabase()
-        fillPreferences()
+        sample.fillDatabase()
+        sample.fillPreferences(settingsStore, guideStore)
         val before = db.dump()
         assertEquals(BackupResult.Prepared("spanigation-kopia-2026-12-20.jsonl"), backup().prepare())
         assertEquals("Nothing in the database changes, also not the open round", before, db.dump())
 
         val (valid, records) = readPending()
         assertEquals(BackupHeader(Instant.parse("2026-12-20T10:00:00Z"), "test", true, SpanigationDatabase.VERSION, 2, 1), valid.header)
-        assertEquals(TABLES + "settings" + "guide_progress", valid.counts.perKind.keys)
-        assertEquals(22, TABLES.size)
-        for (table in TABLES) {
+        assertEquals(SampleData.TABLES + "settings" + "guide_progress", valid.counts.perKind.keys)
+        assertEquals(22, SampleData.TABLES.size)
+        for (table in SampleData.TABLES) {
             assertEquals(table, db.long("SELECT COUNT(*) FROM `$table`"), valid.counts.perKind[table]!!.toLong())
             assertTrue("$table has nothing to check", valid.counts.perKind[table]!! > 0)
             assertEquals(table, storedRows(table), records.rows(table))
         }
         assertTrue(records.rows("attempts").any { it["matchedFormIds"] != null })
         assertTrue(records.rows("attempts").any { it["answerMethod"] == "SPOKEN" })
-        assertEquals(listOf(SETTINGS), records.filterIsInstance<BackupRecord.Settings>().map { it.values })
+        assertEquals(listOf(SampleData.SETTINGS), records.filterIsInstance<BackupRecord.Settings>().map { it.values })
         assertEquals(
             listOf(mapOf("read_ids" to StringSetValue(setOf("ser-vs-estar", "por-vs-para")))),
             records.filterIsInstance<BackupRecord.GuideProgress>().map { it.values },
@@ -154,7 +131,7 @@ class BackupTest {
     fun emptyAppMakesACopyWithEveryKind() = runBlocking {
         assertNotNull(backup().prepare() as? BackupResult.Prepared)
         val (valid, records) = readPending()
-        assertEquals(TABLES.associateWith { 0 } + ("settings" to 1) + ("guide_progress" to 1), valid.counts.perKind)
+        assertEquals(SampleData.TABLES.associateWith { 0 } + ("settings" to 1) + ("guide_progress" to 1), valid.counts.perKind)
         assertEquals(listOf(BackupRecord.Settings(emptyMap()), BackupRecord.GuideProgress(emptyMap())), records)
     }
 
@@ -203,7 +180,7 @@ class BackupTest {
         db.execute("INSERT INTO later (note) VALUES ('new')")
         assertNotNull(backup().prepare() as? BackupResult.Prepared)
         val (valid, records) = readPending()
-        assertEquals("A new table gets in by itself", TABLES + "later", valid.counts.perKind.keys - "settings" - "guide_progress")
+        assertEquals("A new table gets in by itself", SampleData.TABLES + "later", valid.counts.perKind.keys - "settings" - "guide_progress")
         assertEquals(listOf(mapOf("id" to 1L, "note" to "new")), records.rows("later"))
     }
 
@@ -228,7 +205,7 @@ class BackupTest {
     @Test
     fun gradesGivenMeanwhileAreWholeOrAbsent() = runBlocking {
         db.loadStarterDeck()
-        val round = start(SessionRequest(ItemKind.FORM, maxQuestions = 20))
+        val round = sample.start(SessionRequest(ItemKind.FORM, maxQuestions = 20))
         assertEquals(20, round.questions.size)
         val sessions = sessions
         val reviews = reviews
@@ -259,9 +236,9 @@ class BackupTest {
     @Test
     fun textsTypedJustBeforeAreStoredFirst() = runBlocking {
         db.loadStarterDeck()
-        approve("madryt-demo.json")
-        val practice = start(SessionRequest(ItemKind.FORM, answerMethod = AnswerMethod.TYPED))
-        val quiz = start(SessionRequest(ItemKind.EXERCISE, answerMethod = AnswerMethod.TYPED))
+        sample.approve("madryt-demo.json")
+        val practice = sample.start(SessionRequest(ItemKind.FORM, answerMethod = AnswerMethod.TYPED))
+        val quiz = sample.start(SessionRequest(ItemKind.EXERCISE, answerMethod = AnswerMethod.TYPED))
         val keepers = List(2) { DraftKeeper(sessions::saveDraft, scope) }
         keepers[0].edit(practice.current!!.key, Draft("habl", cursor = 2, version = 1))
         keepers[1].edit(quiz.current!!.key, Draft("fuim", cursor = 4, version = 1))
@@ -287,7 +264,7 @@ class BackupTest {
 
     @Test
     fun savedMeansReadBackAndTheSame() = runBlocking {
-        fillPreferences()
+        sample.fillPreferences(settingsStore, guideStore)
         val backup = backup()
         backup.prepare()
         val content = pending.readBytes()
@@ -315,7 +292,7 @@ class BackupTest {
         backup().prepare()
         val content = pending.readBytes()
         val result = save(backup()) as BackupResult.Saved
-        assertEquals(TABLES + "settings" + "guide_progress", result.counts.perKind.keys)
+        assertEquals(SampleData.TABLES + "settings" + "guide_progress", result.counts.perKind.keys)
         assertTrue(content.contentEquals(documents.content))
     }
 
@@ -427,90 +404,6 @@ class BackupTest {
             }
         }
 
-    private suspend fun start(request: SessionRequest): Session = (sessions.start(request) as StartResult.Started).session
-
-    private suspend fun saveDraft(text: String): ImportDraft = imports.save(TestDatabase.accepted(imports.check(text)))
-
-    private suspend fun approve(sample: String) {
-        val checked = TestDatabase.accepted(imports.check(TestDatabase.sample(sample)))
-        assertTrue(imports.approve(imports.save(checked).id, checked, emptyMap()) is ApprovalResult.Approved)
-    }
-
-    /** At least one row in every table, and every state that a round, a pack or a draft can be in. */
-    private suspend fun fillDatabase() {
-        db.loadStarterDeck()
-        val history = RoomChangeHistory(db.database, TestDatabase.clock)
-        approve("madryt-demo.json")
-        approve("walencja-01.json")
-        val newest = history.undoable.first().first()
-        assertTrue(history.undo(history.preview(newest.batchId)!!) is UndoResult.Undone)
-        db.import(EXAMPLES_PACK)
-        imports.reject(saveDraft(MIXED_PACK).id)
-        saveDraft(MIXED_PACK)
-        db.execute("INSERT INTO not_applicable VALUES ('salir', 'imp.aff', '1sg', 'test', 1, 1, 1)")
-        db.execute(
-            """
-            INSERT INTO hint_permissions
-            SELECT id, revision, 1, 0, 1 FROM exercises WHERE active = 1 ORDER BY id LIMIT 1
-            """,
-        )
-        db.repository.setFavorite("salir", true)
-        db.repository.setInPractice(PracticeTarget.VERB, "salir", false)
-
-        val round = start(SessionRequest(ItemKind.FORM))
-        val (own, taken, spoken) = round.questions
-        sessions.reveal(own.key)
-        reviews.grade(own.key, Answer.SelfAssessed(true))
-        sessions.reveal(taken.key)
-        reviews.grade(taken.key, Answer.SelfAssessed(false))
-        assertTrue(reviews.undoLast(taken.key))
-        reviews.grade(taken.key, Answer.SelfAssessed(true))
-        sessions.setAnswerMethod(round.id, AnswerMethod.SPOKEN)
-        assertTrue(reviews.grade(spoken.key, Answer.Spoken(spoken.answers)) is GradingResult.Recorded)
-        sessions.advance(spoken.key)
-        sessions.setAnswerMethod(round.id, AnswerMethod.TYPED)
-        val mistaken = sessions.resume(ItemKind.FORM)!!.current!!
-        val (verb, tense) = mistaken.item.id.split(".", limit = 2)
-        assertTrue(tense, reviews.grade(mistaken.key, Answer.Typed(otherForm(verb, mistaken.answers))) is GradingResult.Recorded)
-        sessions.advance(mistaken.key)
-        val typed = sessions.resume(ItemKind.FORM)!!.current!!
-        assertTrue(sessions.openBook(typed.key))
-        assertTrue(sessions.saveDraft(typed.key, Draft("ha\"b", cursor = 2, version = 3)))
-        val quiz = start(SessionRequest(ItemKind.EXERCISE, answerMethod = AnswerMethod.TYPED))
-        assertTrue(sessions.saveDraft(quiz.current!!.key, Draft("fui", cursor = 1, version = 1)))
-    }
-
-    /** Another form of the same verb, so that the grade names the forms that were mistaken. */
-    private fun otherForm(verb: String, answers: List<String>): String =
-        db.database.openHelper.readableDatabase.query(
-            "SELECT text FROM answers JOIN forms ON forms.id = formId WHERE verbId = ? AND text NOT IN (${answers.joinToString { "'$it'" }}) LIMIT 1",
-            arrayOf<Any>(verb),
-        ).use {
-            it.moveToFirst()
-            it.getString(0)
-        }
-
-    private suspend fun fillPreferences() {
-        with(DataStoreSettingsRepository(settingsStore)) {
-            setTheme(ThemeChoice.DARK)
-            setAnswerMethod(AnswerMethod.TYPED)
-            setPracticeSet(FormFilter(maxRank = 100))
-            setVerbOrder(VerbOrder.FREQUENCY)
-            setVerbLayout(VerbLayout.GRID)
-            setHideTranslation(true)
-            setAccentPolicy(AccentPolicy.RETRY_ONCE)
-            setSpeechRate(0.75f)
-            setAutoPlayTts(true)
-            setRoundSize(15)
-            setDailyGoal(50)
-            setReminder(Reminder(isOn = true, time = LocalTime.of(7, 5)))
-        }
-        with(DataStoreGuideProgressRepository(guideStore)) {
-            setRead("ser-vs-estar", true)
-            setRead("por-vs-para", true)
-        }
-    }
-
     /** One document that behaves as told. */
     private class MemoryDocuments : BackupDocuments {
         var content: ByteArray? = null
@@ -559,28 +452,5 @@ class BackupTest {
     private companion object {
         const val TIMEOUT = 5_000L
         const val HOUR = 60 * 60 * 1000L
-
-        val TABLES = setOf(
-            "answers", "attempts", "build_blocks", "builds", "categories", "changes", "drafts", "exercise_forms", "exercises",
-            "favorites", "forms", "hint_permissions", "import_batches", "not_applicable", "note_examples", "notes",
-            "practice_exclusions", "review_states", "session_occurrences", "sessions", "verb_examples", "verbs",
-        )
-
-        /** All 13 keys. The practice set is compared as text, so a new filter field has to be added here. */
-        val SETTINGS: Map<String, StoredPreference> = mapOf(
-            "theme" to StringValue("DARK"),
-            "answer_method" to StringValue("TYPED"),
-            "practice_set" to StringValue("""{"maxRank":100}"""),
-            "verb_order" to StringValue("FREQUENCY"),
-            "verb_layout" to StringValue("GRID"),
-            "hide_translation" to BooleanValue(true),
-            "accent_policy" to StringValue("RETRY_ONCE"),
-            "speech_rate" to FloatValue(0.75f),
-            "auto_play_tts" to BooleanValue(true),
-            "round_size" to IntValue(15),
-            "daily_goal" to IntValue(50),
-            "reminder_on" to BooleanValue(true),
-            "reminder_minute" to IntValue(425),
-        )
     }
 }
