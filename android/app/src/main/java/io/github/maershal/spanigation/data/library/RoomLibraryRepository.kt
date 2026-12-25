@@ -229,6 +229,13 @@ class RoomLibraryRepository(
         }
     }
 
+    override suspend fun formsByAnswerKey(answerKey: String, excludingVerbId: String, limit: Int): List<FormTitle> =
+        database.withTransaction {
+            val ids = dao.activeFormIdsByAnswerKey(answerKey, excludingVerbId, limit).distinct()
+            val titles = formTitles(ids)
+            ids.map(titles::getValue)
+        }
+
     override suspend fun formCandidates(filter: FormFilter): List<FormCandidate> = database.withTransaction {
         formCandidates(filter, practiceExclusions())
     }

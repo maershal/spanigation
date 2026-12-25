@@ -206,6 +206,7 @@
     <string name="speech_stop">Zakończ mówienie</string>
     <string name="speech_listening">Słucham…</string>
     <string name="speech_not_heard">Telefon usłyszał: %1$s. To nie ta forma albo telefon się pomylił. Powiedz jeszcze raz lub odkryj odpowiedź.</string>
+    <string name="speech_said_it_right">Powiedziałem dobrze</string>
     <string name="speech_silence">Telefon nic nie usłyszał. Powiedz jeszcze raz lub odkryj odpowiedź.</string>
     <string name="speech_no_permission">Bez zgody na mikrofon telefon Cię nie usłyszy. Możesz odkryć odpowiedź i ocenić się samodzielnie.</string>
     <string name="speech_open_settings">Otwórz ustawienia aplikacji</string>
@@ -484,6 +485,35 @@
     <string name="result_extra_space">Zbędna spacja.</string>
     <string name="result_extra">Zbędne: %1$s.</string>
     <string name="result_matched">%1$s to: %2$s.</string>
+    <string name="result_expected_form">Poprawna forma: %1$s</string>
+    <string name="result_steps">Krok po kroku</string>
+
+    <!-- The cause of a mistake. -->
+    <string name="diagnosis_accent_forms">Od %1$s różni ją tylko akcent.</string>
+    <string name="diagnosis_other_person">Dobry czas, inna osoba.</string>
+    <string name="diagnosis_other_tense">Dobra osoba, inny czas.</string>
+    <string name="diagnosis_other_both">Inny czas i inna osoba.</string>
+    <string name="diagnosis_other_verb">To forma innego czasownika: %1$s · %2$s.</string>
+    <string name="diagnosis_verb_meaning">Znaczenie: %1$s.</string>
+    <string name="diagnosis_ser_estar">%1$s opisuje tożsamość i stałą cechę, a %2$s stan lub położenie.</string>
+    <string name="diagnosis_missing_pronoun">Brakuje zaimka zwrotnego %1$s.</string>
+    <string name="diagnosis_wrong_pronoun">Zaimek zwrotny %1$s nie pasuje do tej osoby. Powinno być %2$s.</string>
+    <string name="diagnosis_extra_pronoun">Zaimek %1$s jest tu zbędny.</string>
+    <string name="diagnosis_stem_change">W tej formie temat się zmienia: %1$s → %2$s.</string>
+    <string name="diagnosis_stem_addition">W tej formie do tematu dochodzi %1$s.</string>
+    <string name="diagnosis_spelling">W tej formie zmienia się pisownia: %1$s → %2$s.</string>
+    <string name="diagnosis_ending_group">To końcówka czasowników na %1$s, a %2$s należy do grupy %3$s.</string>
+    <string name="diagnosis_letter">%1$s i %2$s to dwie różne litery. Tu potrzebna jest %2$s.</string>
+    <string name="diagnosis_auxiliary">Zły czasownik posiłkowy: %1$s zamiast %2$s.</string>
+    <string name="diagnosis_participle">Czasownik posiłkowy %1$s jest dobry. Błąd jest w imiesłowie.</string>
+    <string name="accent_wrong_place">Kreska stoi w złym miejscu.</string>
+    <string name="accent_rule_diacritic">Dlaczego akcent? Kreska odróżnia %1$s od innego słowa o tej samej pisowni.</string>
+    <string name="accent_rule_hiatus">Dlaczego akcent? W %1$s akcentowane „i” lub „u” stoi obok „a”, „e” lub „o” i tworzy osobną sylabę, więc zawsze ma kreskę.</string>
+    <string name="accent_rule_aguda">Dlaczego akcent? W %1$s akcent pada na ostatnią sylabę, a słowo kończy się na samogłoskę, „n” lub „s”.</string>
+    <string name="accent_rule_llana">Dlaczego akcent? W %1$s akcent pada na przedostatnią sylabę, a słowo nie kończy się na samogłoskę, „n” ani „s”.</string>
+    <string name="accent_rule_esdrujula">Dlaczego akcent? W %1$s akcent pada na trzecią lub dalszą sylabę od końca, więc zawsze ma kreskę.</string>
+    <string name="accent_rule_none">Dlaczego bez kreski? W %1$s akcent wynika z ogólnej reguły.</string>
+    <string name="accent_rule_none_mono">Dlaczego bez kreski? %1$s ma jedną sylabę, a takich słów zwykle się nie akcentuje.</string>
 
     <string name="grammar_title">Gramatyka</string>
     <string name="grammar_related">Powiązana gramatyka</string>

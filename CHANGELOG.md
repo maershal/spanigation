@@ -159,3 +159,5 @@
 - „Wpisuję” podaje nazwę czasu tuż nad polem, więc widać ją także przy otwartej klawiaturze. W quizie tylko wtedy, gdy czas nie jest ukryty.
 - Na małym ekranie z dużym tekstem: osoby w szerokiej tabeli końcówek zostają na miejscu przy przesuwaniu, a dolny pasek jest niższy i bez ikon.
 - Suwak czasu po przesunięciu przewija do zdania, a „Domino” po zmianie wraca do zmienionego kafelka.
+- Po błędnym wpisie w ćwiczeniach i quizach widać różnicę litera pod literą, przyczynę błędu i „Krok po kroku” do budowy formy.
+- W „Mówię”, gdy telefon nie rozpozna formy, można wybrać „Powiedziałem dobrze”.
