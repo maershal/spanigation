@@ -12,6 +12,8 @@ import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -19,6 +21,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -40,11 +43,17 @@ import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
+import io.github.maershal.spanigation.domain.grammar.GuideCatalog
+import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
+import io.github.maershal.spanigation.domain.grammar.GuideTopic
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.ui.grammar.GuideHubNavigation
 import io.github.maershal.spanigation.ui.grammar.GuideHubScreen
 import io.github.maershal.spanigation.ui.grammar.GuideHubViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -68,7 +77,7 @@ class GuideHubFlowTest {
         ).guides()
     }
     private val titles = all.map { it.titlePl }
-    private val progress = MemoryGuideProgress()
+    private var progress: GuideProgressRepository = MemoryGuideProgress()
     private var saved = SavedStateHandle()
     private val opened = mutableListOf<String>()
     private lateinit var viewModel: GuideHubViewModel
@@ -88,6 +97,7 @@ class GuideHubFlowTest {
             onOpenTenses = { opened += "tenses" },
             onOpenTense = { opened += it.code },
             onOpenLibrary = { opened += "library" },
+            onOpenGuideSection = { id, section -> opened += listOfNotNull(id, section).joinToString("#") },
         )
         restoration.setContent {
             DeviceConfigurationOverride(
@@ -240,8 +250,7 @@ class GuideHubFlowTest {
         open()
         type("qqqq")
         assertTrue(texts().any { it.startsWith("Nic nie pasuje do „qqqq”") })
-        compose.onNodeWithText("rodzajniki").assertDoesNotExist()
-        for (hint in listOf("por vs para", "subjuntivo", "ser vs estar", "rozkazy", "akcent")) {
+        for (hint in listOf("por vs para", "subjuntivo", "ser vs estar", "rozkazy", "rodzajniki", "akcent")) {
             type("qqqq")
             tap(hint)
             assertEquals(hint, viewModel.state.value.query)
@@ -257,12 +266,116 @@ class GuideHubFlowTest {
     @Test
     fun readGuidesAreMarkedAndCounted() {
         open()
-        assertTrue("Przeczytane: 0 z 6" in texts())
+        assertTrue("Przeczytane: 0 z 7" in texts())
         assertFalse("Przeczytane" in texts())
         runBlocking { progress.setRead("subjuntivo", true) }
         compose.waitForIdle()
-        assertTrue("Przeczytane: 1 z 6" in texts())
+        assertTrue("Przeczytane: 1 z 7" in texts())
         compose.onNode(hasText("Subjuntivo vs indicativo") and hasText("Przeczytane")).assertExists()
+    }
+
+    private fun onlyUnread() = compose.onNode(isToggleable() and hasText("Tylko nieprzeczytane"))
+
+    /** Without guides about articles their hint would lead nowhere. */
+    @Test
+    fun hintThatFindsNothingIsHidden() {
+        open(guides = all.filter { it.id == "ser-vs-estar" })
+        type("qqqq")
+        compose.onNodeWithText("ser vs estar").assertExists()
+        compose.onNodeWithText("rodzajniki").assertDoesNotExist()
+    }
+
+    private fun setRead(ids: Collection<String>, isRead: Boolean = true) {
+        runBlocking { for (id in ids) progress.setRead(id, isRead) }
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun readGuidesCanBeHiddenOnlyWhileSomeAreLeft() {
+        open()
+        val total = all.size
+        assertTrue("Przeczytane: 0 z $total przewodników" in texts())
+        onlyUnread().assertDoesNotExist()
+
+        setRead(listOf("ser-vs-estar"))
+        assertTrue("Przeczytane: 1 z $total przewodników" in texts())
+        onlyUnread().performScrollTo().assertHeightIsAtLeast(48.dp).assertIsOff().performClick().assertIsOn()
+        assertEquals(titles.toSet() - "Ser vs estar", shownGuides())
+        val verbs = GuideCatalog.groupByTopic(all).getValue(GuideTopic.VERBS).size
+        assertTrue("The hidden one still counts", "Przeczytane: 1 z $verbs" in texts())
+        type("ser vs estar")
+        onlyUnread().assertDoesNotExist()
+        assertTrue("The search looks everywhere", "Ser vs estar" in shownGuides())
+        type("")
+
+        setRead(all.map { it.id })
+        onlyUnread().assertDoesNotExist()
+        assertTrue("Wszystkie przewodniki przeczytane" in texts())
+        assertEquals(titles.toSet(), shownGuides())
+        assertFalse(viewModel.state.value.onlyUnread)
+        setRead(listOf("subjuntivo"), isRead = false)
+        onlyUnread().assertIsOff()
+    }
+
+    @Test
+    fun onlyUnreadIsClearedWithTheLastReadMark() {
+        progress = MemoryGuideProgress("ser-vs-estar")
+        open()
+        onlyUnread().performScrollTo().performClick()
+        setRead(listOf("ser-vs-estar"), isRead = false)
+        onlyUnread().assertDoesNotExist()
+        setRead(listOf("subjuntivo"))
+        onlyUnread().assertIsOff()
+        assertEquals(titles.toSet(), shownGuides())
+    }
+
+    /** The first state after a restart has no read guides yet, because they are still being read from the disk. */
+    @Test
+    fun onlyUnreadSurvivesARestart() {
+        progress = MemoryGuideProgress("ser-vs-estar")
+        open()
+        onlyUnread().performScrollTo().performClick()
+        val disk = CompletableDeferred<Unit>()
+        val memory = progress
+        progress = object : GuideProgressRepository by memory {
+            override val readIds = flow {
+                disk.await()
+                emitAll(memory.readIds)
+            }
+        }
+        restart()
+        compose.waitForIdle()
+        onlyUnread().assertDoesNotExist()
+        disk.complete(Unit)
+        compose.waitForIdle()
+        onlyUnread().assertIsOn()
+        assertFalse("Ser vs estar" in shownGuides())
+    }
+
+    @Test
+    fun levelWithEverythingReadLeadsBackToAll() {
+        val easy = all.filter { it.level <= Level.A2 }
+        progress = MemoryGuideProgress(*easy.map { it.id }.toTypedArray())
+        open()
+        onlyUnread().performScrollTo().performClick()
+        choose("A1–A2")
+        assertEquals("The levels stay", emptySet<String>(), shownGuides())
+        compose.onNodeWithText("Na tym poziomie wszystkie przewodniki są już przeczytane.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Pokaż wszystkie").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        compose.waitForIdle()
+        assertEquals(titles.toSet(), shownGuides())
+        onlyUnread().assertIsOff()
+        compose.onNode(isSelectable() and hasText("Wszystkie")).assertIsSelected()
+    }
+
+    @Test
+    fun guideFoundByATableOpensAtItsSection() {
+        open()
+        type("aburrido")
+        tile("Ser vs estar").performScrollTo().performClick()
+        type("ser vs estar")
+        tile("Ser vs estar").performScrollTo().performClick()
+        assertEquals("The title opens the guide at its top", listOf("ser-vs-estar#przymiotniki", "ser-vs-estar"), opened)
     }
 
     /** Two columns leave little room next to the sign. */
@@ -315,6 +428,7 @@ class GuideHubFlowTest {
         assertEquals("One column", 1, places.map { it.x }.distinct().size)
         assertEquals(titles.size, places.map { it.y }.distinct().size)
         compose.onNode(hasText("Ser vs estar") and hasText("Przeczytane")).assertExists()
+        onlyUnread().assertExists()
         assertEverythingFits()
         type("przesz")
         assertEverythingFits()

@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.ui.domino
 
 import android.view.accessibility.AccessibilityManager
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -74,6 +75,7 @@ import io.github.maershal.spanigation.domain.content.MAX_ANSWER_LENGTH
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.domino.DominoOutcome
+import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.PersonGrid
@@ -82,6 +84,8 @@ import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.grammar.DraftLabel
+import io.github.maershal.spanigation.ui.grammar.RelatedGuides
+import io.github.maershal.spanigation.ui.grammar.withIds
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.practice.AboveKeyboard
 import io.github.maershal.spanigation.ui.practice.AccentBar
@@ -102,14 +106,25 @@ import io.github.maershal.spanigation.ui.theme.LocalPalette
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import kotlinx.coroutines.flow.drop
 
-/** "Domino": the subject of a sentence changes, and so does every word that depends on it. */
+/**
+ * "Domino": the subject of a sentence changes, and so does every word that depends on it. A solution links to those of
+ * its guides that are among [guides].
+ */
 @Composable
-fun DominoScreen(state: DominoState, actions: DominoActions, onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun DominoScreen(
+    state: DominoState,
+    actions: DominoActions,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    guides: List<GrammarGuideRef> = emptyList(),
+    onOpenGuide: (guideId: String) -> Unit = {},
+    @StringRes backLabel: Int = R.string.quiz_back,
+) {
     val step = state.step
     // A new sentence starts at the top of the page.
     key((step as? DominoStep.Sentence)?.id) {
         ScreenColumn(modifier, spacing = 12.dp) {
-            ScreenHeader(stringResource(R.string.domino_title), R.string.quiz_back, onBack)
+            ScreenHeader(stringResource(R.string.domino_title), backLabel, onBack)
             if (state.isDraft) DraftLabel()
             when (step) {
                 DominoStep.Loading, DominoStep.Closed -> Unit
@@ -124,14 +139,20 @@ fun DominoScreen(state: DominoState, actions: DominoActions, onBack: () -> Unit,
                 DominoStep.Empty -> InfoCard(title = stringResource(R.string.domino_empty_title)) {
                     Text(stringResource(R.string.domino_empty))
                 }
-                is DominoStep.Sentence -> Sentence(step, state.canListen, actions)
+                is DominoStep.Sentence -> Sentence(step, state.canListen, actions, guides, onOpenGuide)
             }
         }
     }
 }
 
 @Composable
-private fun Sentence(sentence: DominoStep.Sentence, canListen: Boolean, actions: DominoActions) {
+private fun Sentence(
+    sentence: DominoStep.Sentence,
+    canListen: Boolean,
+    actions: DominoActions,
+    guides: List<GrammarGuideRef>,
+    onOpenGuide: (guideId: String) -> Unit,
+) {
     val solution = sentence.solution
     val taskFocus = remember { FocusRequester() }
     val solutionFocus = remember { FocusRequester() }
@@ -171,7 +192,7 @@ private fun Sentence(sentence: DominoStep.Sentence, canListen: Boolean, actions:
             onClick = { actions.check(sentence.id) },
         )
     } else {
-        Solution(solution, solutionFocus, actions::listen.takeIf { canListen })
+        Solution(solution, solutionFocus, actions::listen.takeIf { canListen }, guides.withIds(solution.guideIds), onOpenGuide)
         val result = solution.result
         if (result == null) {
             MainButton(stringResource(R.string.domino_next), onClick = { actions.next(sentence.id) })
@@ -502,7 +523,13 @@ private fun DominoNotice.text(): AnnotatedString = when (this) {
 }
 
 @Composable
-private fun Solution(solution: DominoSolution, focus: FocusRequester, listen: ((String) -> Unit)?) {
+private fun Solution(
+    solution: DominoSolution,
+    focus: FocusRequester,
+    listen: ((String) -> Unit)?,
+    guides: List<GrammarGuideRef>,
+    onOpenGuide: (guideId: String) -> Unit,
+) {
     val isSolved = solution.outcome == DominoOutcome.SOLVED
     val palette = LocalPalette.current
     val color = if (isSolved) palette.success else palette.help
@@ -525,6 +552,7 @@ private fun Solution(solution: DominoSolution, focus: FocusRequester, listen: ((
         }
         Text(solution.targetPl, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(solution.whyPl)
+        RelatedGuides(guides, onOpenGuide)
     }
 }
 

@@ -8,10 +8,13 @@ import io.github.maershal.spanigation.domain.domino.DominoOutcome
 import io.github.maershal.spanigation.domain.domino.DominoRepository
 import io.github.maershal.spanigation.domain.domino.DominoRound
 import io.github.maershal.spanigation.domain.domino.DominoTask
+import io.github.maershal.spanigation.domain.domino.DominoTemplate
 import io.github.maershal.spanigation.domain.domino.planDominoRound
+import io.github.maershal.spanigation.domain.exercises.ExerciseGuideLinks
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.ui.GUIDE_ID
 import io.github.maershal.spanigation.ui.practice.Mark
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
@@ -34,6 +37,9 @@ class DominoViewModel(
     private val content = MutableStateFlow(DominoState())
     private var isDraft = false
     private var round: DominoRound? = null
+
+    /** The guide that the exercise was opened from. Only the first round is about it. */
+    private var focusGuide: String? = saved[GUIDE_ID]
     private var openTile: Int? = null
     private var isTyping = saved[TYPING] ?: false
     private var notices = emptyList<DominoNotice>()
@@ -97,7 +103,11 @@ class DominoViewModel(
 
     override fun newRound() {
         val old = round
-        if (old != null && old.isLast && old.outcome != null && isSettled()) load(null)
+        if (old == null || !old.isLast || old.outcome == null || !isSettled()) return
+        focusGuide = null
+        saved[ROUND_GUIDE] = null
+        saved[GUIDE_ID] = null
+        load(null)
     }
 
     override fun finish() {
@@ -123,11 +133,12 @@ class DominoViewModel(
             try {
                 val set = repository.sentences()
                 isDraft = set.trust != ContentTrust.APPROVED
-                val restored = keptSeed?.let { restore(planDominoRound(set.templates, it, verb = library::verbEntry)) }
+                val restored = keptSeed?.let { restore(draw(set.templates, it, saved[ROUND_GUIDE])) }
                 if (restored != null) return@launch begin(restored)
                 val seed = newSeed()
-                val tasks = planDominoRound(set.templates, seed, verb = library::verbEntry)
+                val tasks = draw(set.templates, seed, focusGuide)
                 saved[SEED] = seed
+                saved[ROUND_GUIDE] = focusGuide
                 if (tasks.isEmpty()) content.value = DominoState(DominoStep.Empty, isDraft) else begin(DominoRound(tasks))
             } catch (e: CancellationException) {
                 throw e
@@ -136,6 +147,15 @@ class DominoViewModel(
             }
         }
     }
+
+    /** The same sentences come back only with the same [guideId], so it is kept together with the seed. */
+    private suspend fun draw(templates: List<DominoTemplate>, seed: Long, guideId: String?): List<DominoTask> = planDominoRound(
+        templates = templates,
+        seed = seed,
+        priorityTemplates = guideId?.let(ExerciseGuideLinks::dominoTemplatesForGuide).orEmpty(),
+        preferUsted = guideId?.let(ExerciseGuideLinks::prefersUsted) ?: false,
+        verb = library::verbEntry,
+    )
 
     private fun begin(new: DominoRound) = settle(new, emptyList())
 
@@ -190,6 +210,7 @@ class DominoViewModel(
 
     private companion object {
         const val SEED = "dominoSeed"
+        const val ROUND_GUIDE = "dominoRoundGuide"
         const val TASKS = "dominoTasks"
         const val POSITION = "dominoPosition"
         const val OUTCOMES = "dominoOutcomes"
@@ -263,6 +284,7 @@ private fun DominoRound.toStep(openTile: Int?, isTyping: Boolean, notices: List<
                 result = if (!isLast) null else DominoResult(
                     outcomes.count { it == DominoOutcome.SOLVED }, outcomes.count { it == DominoOutcome.SHOWN }, tasks.size,
                 ),
+                guideIds = ExerciseGuideLinks.guidesForDominoTemplate(task.templateId),
             )
         },
     )

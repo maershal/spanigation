@@ -66,6 +66,9 @@ internal fun RelatedGuides(guides: List<GrammarGuideRef>, onOpen: (guideId: Stri
     }
 }
 
+/** The guides with these [ids], in this order. Those that are not in the app are left out. */
+internal fun List<GrammarGuideRef>.withIds(ids: List<String>): List<GrammarGuideRef> = ids.mapNotNull { id -> find { it.id == id } }
+
 /** Says that nobody has approved the text yet. */
 @Composable
 internal fun DraftLabel() {

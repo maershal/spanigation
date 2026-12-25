@@ -33,7 +33,7 @@ class GrammarContentTest {
     fun guidesHaveTheirFileNamesAsIds() {
         assertEquals(WITH_QUIZ + WITHOUT_QUIZ, guides.map { it.id }.toSet())
         assertEquals(Guides.files.map { it.nameWithoutExtension }.toSet(), guides.map { it.id }.toSet())
-        assertEquals("Once each", 15, guides.size)
+        assertEquals("Once each", 20, guides.size)
         assertEquals("The easiest first", guides.sortedBy { it.level }, guides)
     }
 
@@ -217,11 +217,12 @@ class GrammarContentTest {
     private companion object {
         val WITH_QUIZ = setOf("ser-vs-estar", "por-vs-para", "subjuntivo", "indefinido-vs-imperfecto", "imperativo-zaimki")
 
-        /** Their topics are not forms of verbs, which are all that a quiz can ask for. */
+        /** Their topics are more than forms of verbs, which are all that a quiz can ask for. */
         val WITHOUT_QUIZ = setOf(
             "rzeczowniki-rodzaj-liczba", "zaimki-osobowe-i-ty", "przymiotniki-i-stopniowanie", "pytania-i-przeczenia",
             "przyimki-podstawowe", "alfabet-sylaby-akcent", "gustar-i-podobne", "zaimki-lo-la-le", "od-kiedy-hace-desde",
-            "falszywi-przyjaciele",
+            "falszywi-przyjaciele", "saber-vs-conocer", "rozne-znaczenia-se", "zdania-z-si", "czasowniki-z-przyimkami",
+            "muy-czy-mucho",
         )
     }
 }

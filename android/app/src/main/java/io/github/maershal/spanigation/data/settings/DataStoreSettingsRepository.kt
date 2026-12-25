@@ -10,7 +10,10 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import io.github.maershal.spanigation.data.backup.snapshotPreferences
 import io.github.maershal.spanigation.data.learning.FilterSnapshot
+import io.github.maershal.spanigation.domain.backup.SettingsSnapshot
+import io.github.maershal.spanigation.domain.backup.StoredPreference
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.VerbOrder
@@ -30,7 +33,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 
 /** Preferences only. Cards, sessions and results belong in Room. Missing or unknown values mean defaults. */
-class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : SettingsRepository {
+class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : SettingsRepository, SettingsSnapshot {
     override val settings: Flow<Settings> = store.data
         .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
         .map { stored ->
@@ -105,6 +108,8 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
             it[REMINDER_MINUTE] = reminder.time.hour * 60 + reminder.time.minute
         }
     }
+
+    override suspend fun snapshot(): Map<String, StoredPreference> = snapshotPreferences(store)
 
     companion object {
         private val THEME = stringPreferencesKey("theme")

@@ -35,6 +35,11 @@ class GuideCatalogTest {
             "zaimki-lo-la-le" to (GuideTopic.PRONOUNS to GuideIcon.PERSON),
             "od-kiedy-hace-desde" to (GuideTopic.VERBS to GuideIcon.TIMELINE),
             "falszywi-przyjaciele" to (GuideTopic.SENTENCE to GuideIcon.BOOK),
+            "saber-vs-conocer" to (GuideTopic.VERBS to GuideIcon.BALANCE),
+            "rozne-znaczenia-se" to (GuideTopic.PRONOUNS to GuideIcon.PERSON),
+            "zdania-z-si" to (GuideTopic.SENTENCE to GuideIcon.MOOD),
+            "czasowniki-z-przyimkami" to (GuideTopic.PREPOSITIONS to GuideIcon.ARROW),
+            "muy-czy-mucho" to (GuideTopic.ADJECTIVES to GuideIcon.SCALE),
         )
         assertEquals(expected, guides.associate { guide -> guide.id to GuideCatalog.metaOf(guide).let { it.topic to it.icon } })
         assertTrue(guides.all { GuideCatalog.metaOf(it).keywords.isNotEmpty() })
@@ -63,13 +68,14 @@ class GuideCatalogTest {
         assertEquals(
             listOf(
                 "ser-vs-estar", "indefinido-vs-imperfecto", "subjuntivo", "imperativo-zaimki", "gustar-i-podobne",
-                "od-kiedy-hace-desde",
+                "od-kiedy-hace-desde", "saber-vs-conocer",
             ),
             groups.getValue(GuideTopic.VERBS),
         )
-        assertEquals(listOf("przyimki-podstawowe", "por-vs-para"), groups.getValue(GuideTopic.PREPOSITIONS))
+        assertEquals(listOf("przyimki-podstawowe", "por-vs-para", "czasowniki-z-przyimkami"), groups.getValue(GuideTopic.PREPOSITIONS))
         assertEquals(
-            listOf("pytania-i-przeczenia", "alfabet-sylaby-akcent", "falszywi-przyjaciele"), groups.getValue(GuideTopic.SENTENCE),
+            listOf("pytania-i-przeczenia", "alfabet-sylaby-akcent", "falszywi-przyjaciele", "zdania-z-si"),
+            groups.getValue(GuideTopic.SENTENCE),
         )
         val few = guides.filter { it.id in setOf("ser-vs-estar", "por-vs-para") }
         assertEquals(listOf(GuideTopic.VERBS, GuideTopic.PREPOSITIONS), GuideCatalog.groupByTopic(few).keys.toList())
@@ -81,17 +87,24 @@ class GuideCatalogTest {
         val groups = GuideCatalog.groupByLevel(guides.reversed())
         assertEquals(listOf(Level.A1, Level.A2, Level.B1), groups.keys.toList())
         assertEquals(
-            listOf("rzeczowniki-rodzaj-liczba", "zaimki-osobowe-i-ty", "pytania-i-przeczenia", "alfabet-sylaby-akcent"),
+            listOf(
+                "rzeczowniki-rodzaj-liczba", "zaimki-osobowe-i-ty", "muy-czy-mucho", "pytania-i-przeczenia", "alfabet-sylaby-akcent",
+            ),
             groups.getValue(Level.A1).map { it.id },
         )
         assertEquals(
             listOf(
-                "ser-vs-estar", "indefinido-vs-imperfecto", "gustar-i-podobne", "od-kiedy-hace-desde", "zaimki-lo-la-le",
-                "przymiotniki-i-stopniowanie", "przyimki-podstawowe", "falszywi-przyjaciele",
+                "ser-vs-estar", "indefinido-vs-imperfecto", "gustar-i-podobne", "od-kiedy-hace-desde", "saber-vs-conocer",
+                "zaimki-lo-la-le", "przymiotniki-i-stopniowanie", "przyimki-podstawowe", "falszywi-przyjaciele",
             ),
             groups.getValue(Level.A2).map { it.id },
         )
-        assertEquals(listOf("subjuntivo", "imperativo-zaimki", "por-vs-para"), groups.getValue(Level.B1).map { it.id })
+        assertEquals(
+            listOf(
+                "subjuntivo", "imperativo-zaimki", "rozne-znaczenia-se", "por-vs-para", "czasowniki-z-przyimkami", "zdania-z-si",
+            ),
+            groups.getValue(Level.B1).map { it.id },
+        )
     }
 
     @Test
@@ -101,6 +114,19 @@ class GuideCatalogTest {
         val narrow = GuideLevelBand.entries - GuideLevelBand.ALL
         for (level in Level.entries) assertEquals("$level", 1, narrow.count { it.matches(level) })
         assertTrue(GuideLevelBand.B2.matches(Level.C2))
+    }
+
+    @Test
+    fun nextGuideIsTheNearestUnreadOneOfTheTopic() {
+        val some = listOf("ser-vs-estar", "indefinido-vs-imperfecto", "subjuntivo", "imperativo-zaimki", "por-vs-para").map(::guide)
+        fun next(id: String, vararg read: String) = GuideCatalog.nextUnreadInTopic(some.reversed(), id, read.toSet())?.id
+        assertEquals("indefinido-vs-imperfecto", next("ser-vs-estar"))
+        assertEquals("subjuntivo", next("ser-vs-estar", "ser-vs-estar", "indefinido-vs-imperfecto"))
+        assertEquals("Back to an earlier one", "ser-vs-estar", next("imperativo-zaimki"))
+        assertEquals("indefinido-vs-imperfecto", next("imperativo-zaimki", "ser-vs-estar"))
+        assertEquals("Only this one is left", null, next("subjuntivo", "ser-vs-estar", "indefinido-vs-imperfecto", "imperativo-zaimki"))
+        assertEquals("Another topic is never offered", null, next("por-vs-para"))
+        assertEquals(null, next("nie-istnieje"))
     }
 
     @Test

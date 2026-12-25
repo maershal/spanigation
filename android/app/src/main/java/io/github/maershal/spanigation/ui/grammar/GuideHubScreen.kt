@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
@@ -47,6 +49,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -83,6 +87,7 @@ import io.github.maershal.spanigation.domain.grammar.GuideGrouping
 import io.github.maershal.spanigation.domain.grammar.GuideLevelBand
 import io.github.maershal.spanigation.domain.grammar.GuideSearch
 import io.github.maershal.spanigation.domain.grammar.GuideSnippet
+import io.github.maershal.spanigation.domain.grammar.GuideTopic
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.ui.InfoCard
@@ -95,6 +100,7 @@ import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.practice.Choices
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.practice.spanishInPolish
+import io.github.maershal.spanigation.ui.progress.ShareBar
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.tenses.TenseRow
 import io.github.maershal.spanigation.ui.textWidth
@@ -124,6 +130,8 @@ class GuideHubNavigation(
     val onOpenTenses: () -> Unit = {},
     val onOpenTense: (VerbCategory) -> Unit = {},
     val onOpenLibrary: () -> Unit = {},
+    /** From the search, straight to the section that was found, if there is one. */
+    val onOpenGuideSection: (guideId: String, sectionId: String?) -> Unit = { id, _ -> onOpenGuide(id) },
 )
 
 /**
@@ -305,11 +313,18 @@ private fun RowScope.HeroLabel(@DrawableRes icon: Int, text: String) {
     Text(text, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
 }
 
-/** All guides in groups. The filter works only while it can be seen. */
+/** All guides in groups. The filters work only while they can be seen. */
 @Composable
 private fun Shelf(guides: List<GrammarGuide>, state: GuideHubState, actions: GuideHubActions, onOpen: (guideId: String) -> Unit) {
     val bands = GuideCatalog.availableBands(guides)
     val isByTopic = state.grouping == GuideGrouping.BY_TOPIC
+    // The stored set may still name a guide that is gone.
+    val read = guides.count { it.id in state.readIds }
+    val canFilter = read in 1..<guides.size
+    LaunchedEffect(state.onlyUnread, state.hasLoadedReadIds, canFilter) {
+        if (state.onlyUnread && state.hasLoadedReadIds && !canFilter) actions.setOnlyUnread(false)
+    }
+    TotalRead(read, guides.size)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Choices(GuideGrouping.entries, state.grouping, actions::chooseGrouping) {
             stringResource(if (it == GuideGrouping.BY_TOPIC) R.string.guide_hub_by_topic else R.string.guide_hub_by_level)
@@ -318,16 +333,62 @@ private fun Shelf(guides: List<GrammarGuide>, state: GuideHubState, actions: Gui
         if (isByTopic && bands.size > 2) {
             Choices(bands, state.levelBand.takeIf { it in bands } ?: GuideLevelBand.ALL, actions::chooseLevel) { stringResource(it.label) }
         }
+        if (canFilter) OnlyUnreadChip(state.onlyUnread, actions::setOnlyUnread)
     }
-    if (isByTopic) {
-        val band = state.levelBand.takeIf { it in bands && bands.size > 2 } ?: GuideLevelBand.ALL
-        for ((topic, group) in GuideCatalog.groupByTopic(guides.filter { band.matches(it.level) })) {
-            Group(stringResource(topic.label), group, state.readIds, onOpen)
+    val band = state.levelBand.takeIf { isByTopic && it in bands && bands.size > 2 } ?: GuideLevelBand.ALL
+    val isOnlyUnread = state.onlyUnread && canFilter
+    val shown = guides.filter { band.matches(it.level) && !(isOnlyUnread && it.id in state.readIds) }
+    if (shown.isEmpty()) {
+        Text(stringResource(R.string.guide_hub_all_read_filtered))
+        SideButton(stringResource(R.string.guide_hub_show_all), {
+            actions.setOnlyUnread(false)
+            actions.chooseLevel(GuideLevelBand.ALL)
+        })
+    } else if (isByTopic) {
+        for ((topic, group) in GuideCatalog.groupByTopic(shown)) {
+            Group(stringResource(topic.label), group, guides.filter { it.topicOnShelf == topic && band.matches(it.level) }, state.readIds, onOpen)
         }
     } else {
-        for ((level, group) in GuideCatalog.groupByLevel(guides)) {
-            Group(stringResource(R.string.grammar_level, level.name), group, state.readIds, onOpen)
+        for ((level, group) in GuideCatalog.groupByLevel(shown)) {
+            Group(stringResource(R.string.grammar_level, level.name), group, guides.filter { it.level == level }, state.readIds, onOpen)
         }
+    }
+}
+
+private val GrammarGuide.topicOnShelf: GuideTopic get() = GuideCatalog.metaOf(this).topic
+
+/** How many of all guides have been read, as one text for a screen reader. */
+@Composable
+private fun TotalRead(read: Int, total: Int) {
+    Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.guide_hub_total_read, read, total), style = MaterialTheme.typography.bodyMedium)
+        ShareBar(read, total)
+        if (read == total) {
+            Text(
+                text = stringResource(R.string.guide_hub_all_read),
+                style = MaterialTheme.typography.bodyMedium,
+                color = LocalPalette.current.secondaryText,
+            )
+        }
+    }
+}
+
+/** Looks like the choices above it, but can also be switched off. */
+@Composable
+private fun OnlyUnreadChip(isOn: Boolean, onChange: (Boolean) -> Unit) {
+    val shape = MaterialTheme.shapes.small
+    Row(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .clip(shape)
+            .background(if (isOn) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+            .border(1.dp, MaterialTheme.colorScheme.outline, shape)
+            .toggleable(isOn, role = Role.Checkbox, onValueChange = onChange)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (isOn) Icon(painterResource(R.drawable.ic_check), contentDescription = null, Modifier.padding(end = 4.dp).size(16.dp))
+        Text(stringResource(R.string.guide_hub_only_unread), style = MaterialTheme.typography.labelLarge)
     }
 }
 
@@ -340,15 +401,22 @@ private val GuideLevelBand.label: Int
         GuideLevelBand.B2 -> R.string.guide_hub_band_b2
     }
 
+/** The [shown] guides of a group. Those hidden because they are read still count in [all]. */
 @Composable
-private fun Group(title: String, guides: List<GrammarGuide>, readIds: Set<String>, onOpen: (guideId: String) -> Unit) {
-    val read = guides.count { it.id in readIds }
+private fun Group(
+    title: String,
+    shown: List<GrammarGuide>,
+    all: List<GrammarGuide>,
+    readIds: Set<String>,
+    onOpen: (guideId: String) -> Unit,
+) {
+    val read = all.count { it.id in readIds }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         GroupTitle(
-            title, stringResource(R.string.guide_hub_count, read, guides.size),
-            spoken = stringResource(R.string.guide_hub_count_spoken, read, guides.size),
+            title, stringResource(R.string.guide_hub_count, read, all.size),
+            spoken = stringResource(R.string.guide_hub_count_spoken, read, all.size),
         )
-        Tiles(guides, readIds, query = "", onOpen)
+        Tiles(shown, readIds, query = "", onOpen)
     }
 }
 
@@ -534,7 +602,10 @@ private fun Results(guides: List<GrammarGuide>, state: GuideHubState, field: Tex
     if (found.guides.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             GroupTitle(stringResource(R.string.guide_hub_found_guides), found.guides.size.toString())
-            Tiles(found.guides, state.readIds, state.query, navigation.onOpenGuide)
+            Tiles(found.guides, state.readIds, state.query) { id ->
+                val section = GuideSearch.matchingSectionId(found.guides.first { it.id == id }, state.query)
+                navigation.onOpenGuideSection(id, section)
+            }
         }
     }
     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
@@ -575,6 +646,7 @@ private object NoHubActions : GuideHubActions {
     override fun search(query: String) = Unit
     override fun chooseGrouping(grouping: GuideGrouping) = Unit
     override fun chooseLevel(band: GuideLevelBand) = Unit
+    override fun setOnlyUnread(isOnly: Boolean) = Unit
 }
 
 private val PreviewGuides = listOf(
