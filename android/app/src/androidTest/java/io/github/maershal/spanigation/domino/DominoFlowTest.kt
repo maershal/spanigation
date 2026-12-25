@@ -16,6 +16,8 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -222,11 +224,13 @@ class DominoFlowTest {
         compose.onNode(hasText("Wpisuję")).assertDoesNotExist()
         tap("despido")
         tap("Wpisuję")
+        compose.onNode(hasSetTextAction()).assertIsFocused()
         tap("Wstaw")
         waitFor("Wpisz formę.")
         compose.onNode(hasSetTextAction()).performTextInput("despedis")
         tap("Wstaw")
         waitForTile("despedis zamiast despido")
+        compose.onNode(hasSetTextAction()).assertIsNotFocused()
         put("Me", "Os")
         put("mis", "vuestros")
         put("mi", "vuestro")
@@ -382,8 +386,25 @@ class DominoFlowTest {
         compose.waitUntilExactlyOneExists(button, TIMEOUT)
         // Longer than a double tap, which the app ignores on purpose.
         Thread.sleep(DOUBLE_TAP)
-        compose.onNode(button).performScrollTo().performClick()
+        compose.onNode(button).performScrollTo()
+        waitUntilStill(button)
+        compose.onNode(button).performClick()
         compose.waitForIdle()
+    }
+
+    /** The keyboard moves the page as it opens and closes, which the test rule does not wait for. */
+    private fun waitUntilStill(button: SemanticsMatcher) {
+        var place = compose.onNode(button).fetchSemanticsNode().boundsInRoot
+        var since = System.currentTimeMillis()
+        compose.waitUntil(TIMEOUT) {
+            Thread.sleep(50)
+            val now = compose.onNode(button).fetchSemanticsNode().boundsInRoot
+            if (now != place) {
+                place = now
+                since = System.currentTimeMillis()
+            }
+            System.currentTimeMillis() - since >= STILL
+        }
     }
 
     private class SetOf(private vararg val templates: DominoTemplate, private val trust: ContentTrust = ContentTrust.EXAMPLE) :
@@ -394,6 +415,7 @@ class DominoFlowTest {
     private companion object {
         const val TIMEOUT = 10_000L
         const val DOUBLE_TAP = 350L
+        const val STILL = 200L
         const val TARGET = "Os despedís de vuestros amigos y volvéis a vuestro hotel."
 
         fun entry(id: String, vararg answers: String): Pair<String, VerbEntry> {

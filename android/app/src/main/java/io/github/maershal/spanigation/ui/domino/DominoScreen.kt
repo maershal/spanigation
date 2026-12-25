@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.ui.domino
 
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -46,7 +47,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -366,6 +369,9 @@ private enum class FieldProblem { BLANK, TOO_LONG }
 private fun TypedForm(panel: TilePanel, onPut: (String) -> Unit) {
     val field = rememberTextFieldState(if (panel.options.any { it.word == panel.current }) "" else panel.current)
     val view = remember { BringIntoViewRequester() }
+    val focus = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+    val accessibility = LocalContext.current.getSystemService(AccessibilityManager::class.java)
     var problem by remember { mutableStateOf<FieldProblem?>(null) }
     var problemCount by remember { mutableIntStateOf(0) }
     val report = { found: FieldProblem ->
@@ -374,7 +380,13 @@ private fun TypedForm(panel: TilePanel, onPut: (String) -> Unit) {
     }
     val put: () -> Unit = {
         val typed = field.text.toString()
-        if (typed.isBlank()) report(FieldProblem.BLANK) else onPut(typed.trim())
+        if (typed.isBlank()) {
+            report(FieldProblem.BLANK)
+        } else {
+            // Closes the keyboard, so that the sentence is in sight again.
+            focusManager.clearFocus()
+            onPut(typed.trim())
+        }
     }
     val limit = remember { InputTransformation { if (!keepWithinLimit()) report(FieldProblem.TOO_LONG) } }
     val message = when (problem) {
@@ -383,12 +395,14 @@ private fun TypedForm(panel: TilePanel, onPut: (String) -> Unit) {
         FieldProblem.TOO_LONG -> stringResource(R.string.practice_too_long, MAX_ANSWER_LENGTH)
     }
     LaunchedEffect(field) { snapshotFlow { field.text.toString() }.drop(1).collect { problem = null } }
+    // A screen reader has to read the panel first. Everyone else can start typing at once.
+    LaunchedEffect(Unit) { if (accessibility?.isTouchExplorationEnabled != true) focus.requestFocus() }
 
     Column(Modifier.bringIntoViewRequester(view), Arrangement.spacedBy(8.dp)) {
         WithoutSuggestions {
             OutlinedTextField(
                 state = field,
-                modifier = Modifier.fillMaxWidth().semantics { if (message != null) error(message) },
+                modifier = Modifier.fillMaxWidth().focusRequester(focus).semantics { if (message != null) error(message) },
                 textStyle = MaterialTheme.typography.titleLarge.copy(localeList = SpanishLocale),
                 labelPosition = TextFieldLabelPosition.Above(),
                 label = { Text(stringResource(R.string.practice_field)) },

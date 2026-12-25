@@ -214,7 +214,9 @@ Wykonane w chmurze:
 - `spanish-checker` przeczytał 25 wzorów i 125 par zdań. Błędów nie znalazł, uwagi naniesiono. Druga kontrola całości i trzecia, dwóch ostatnio zmienionych wzorów, bez błędów.
 - Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
 
-Niewykonane: emulator, telefon, TalkBack, odsłuch prawdziwym głosem.
+Emulator na `9fac0c5`: `DominoFlowTest`, `DominoNavigationTest`, `AllyNavigationTest`, `PracticeFlowTest` i `QuizFlowTest`, 145 ze 146 testów. `DominoFlowTest.formCanBeTypedAndItsAccentPutWithTheBar` raz nie przeszedł, a w dwóch powtórkach przeszedł. Prawdopodobna przyczyna to stuknięcie w kafelek, zanim klawiatura przestała przesuwać ekran. Od tego czasu „Wstaw” zamyka klawiaturę, „Wpisuję” od razu ją otwiera, a test czeka, aż ekran się zatrzyma.
+
+Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
 
 ## Odpowiadanie głosem
 
