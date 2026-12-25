@@ -1103,8 +1103,7 @@ Na wąskim ekranie (poniżej 340 dp) i przy tekście powyżej 130% zamiast siatk
 | Testy lokalne, lint, `assembleDebug`, kompilacja testów na emulator | 372 testy, wszystkie przeszły; lint bez błędów. Kontrast cyfr w polach siatki co najmniej 4,5:1 w obu motywach |
 | `ConfusionFlowTest`, `StatsDaoTest`, `ProgressFlowTest`, `QuizFlowTest`, `PracticeFlowTest`, `MainActivityTest`, `VerbFlowTest` na symulowanym Androidzie (Robolectric), poza repozytorium | Nowe testy przeszły. Nie przeszło siedem starszych, znanych z tej symulacji: `turnedPhone…`, `unfoldingATense…` i pięć `PracticeFlowTest`. Dwa kolejne `PracticeFlowTest` nie przeszły tylko w długim przebiegu; osobno przeszły |
 | Zrzuty: macierz, koniec rundy i mur w obu motywach oraz na 320 dp z tekstem 200% | Obejrzane, nic nie jest ucięte |
-
-Niewykonane: testy na emulatorze.
+| `ConfusionFlowTest`, `StatsDaoTest`, `MainActivityTest`, `ProgressFlowTest`, `PracticeFlowTest`, `QuizFlowTest` na emulatorze, commit 7975196 | 169 ze 169. W pierwszym przebiegu proces padł w wątku rysowania (SIGSEGV w `RenderThread`) po zastoju całego emulatora; obie przerwane klasy przeszły w powtórce w całości. Przyczyny nie ustalono |
 
 Wymagające właściciela: czytelność siatki i znaków w płytkach muru na Pixelu 8 Pro, TalkBack w macierzy.
 

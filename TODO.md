@@ -359,6 +359,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] TalkBack: kolejność czytania dwóch stron mapy.
 
 ## Po siatce pomyłek i nowym końcu rundy
-- [ ] Testy na emulatorze: `ConfusionFlowTest`, `StatsDaoTest`, `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`, `ProgressFlowTest`.
+- [x] Testy na emulatorze: `ConfusionFlowTest`, `StatsDaoTest`, `PracticeFlowTest`, `QuizFlowTest`, `MainActivityTest`, `ProgressFlowTest` (2026-12-25).
+- [ ] Koniec rundy: przy „Pretérito perfecto simple (indefinido)” wynik spada pod nazwę czasu, a przy pozostałych stoi po prawej.
 - [ ] Na telefonie właściciela (Pixel 8 Pro), w obu motywach: czy cyfry i znaki w siatce oraz znaki w płytkach muru są czytelne.
 - [ ] Na telefonie z TalkBackiem: pola siatki („Oczekiwano…, podano…, pomyłki…”) i powrót z hasła do podsumowania.
