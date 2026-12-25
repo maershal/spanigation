@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.grammar
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -94,7 +95,9 @@ class GuideHubFlowTest {
             ) {
                 SpanigationTheme(darkTheme) {
                     val state by viewModel.state.collectAsStateWithLifecycle()
-                    GuideHubScreen(state, viewModel, guides, failed, navigation)
+                    // As in the app, every new composition has to wait for the guides.
+                    val shelf by produceState<List<GrammarGuide>?>(null) { value = guides }
+                    GuideHubScreen(state, viewModel, shelf, failed, navigation)
                 }
             }
         }
@@ -196,6 +199,17 @@ class GuideHubFlowTest {
         compose.onNode(isSelectable() and hasText("Według poziomu")).assertIsSelected()
         choose("Według działu")
         assertEquals("The filter is back", easy, shownGuides())
+    }
+
+    @Test
+    fun placeSurvivesARestart() {
+        open()
+        val last = titles.maxBy { tile(it).fetchSemanticsNode().positionInRoot.y }
+        tile(last).performScrollTo()
+        val before = tile(last).fetchSemanticsNode().positionInRoot.y
+        restart()
+        compose.waitForIdle()
+        assertEquals(before, tile(last).fetchSemanticsNode().positionInRoot.y, 1f)
     }
 
     @Test
