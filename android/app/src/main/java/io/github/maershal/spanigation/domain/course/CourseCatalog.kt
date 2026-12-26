@@ -311,7 +311,6 @@ object CourseCatalog {
                 "a *pluscuamperfecto* mówi o tym, co stało się wcześniej niż inne zdarzenie w przeszłości.",
             guideId = "subjuntivo",
         ),
-        // No milestone after these: the library has no sentences with them yet.
         Level(
             33, "*Ir a* + bezokolicznik", VerbCategory.GOING_TO,
             CourseRule(setOf(REGULAR), isPronominal = false, maxRank = FREQUENT),
@@ -396,6 +395,13 @@ object CourseCatalog {
             "Nieregularnych imiesłowów jest niewiele, ale są częste: *hecho, dicho, visto, puesto, escrito, abierto, vuelto*. " +
                 "Gdy przed *-ido* stoi *a*, *e* lub *o*, na *í* jest znak akcentu: *leído*.",
         ),
+        Milestone(
+            8, "Kamień 8: Konstrukcje i formy nieosobowe",
+            listOf(VerbCategory.GOING_TO, VerbCategory.JUST_DONE, VerbCategory.GERUND, VerbCategory.PROGRESSIVE, VerbCategory.PARTICIPLE),
+            "Teraz *ir a*, *acabar de*, *gerundio*, *estar* + *gerundio* i *participio* w całych zdaniach, po dwa pytania. " +
+                "Konstrukcję wpisz w całości, np. *voy a comer*. " +
+                "Przy *gerundio* i *participio* wpisz tylko tę jedną formę, np. *comido* po *he* albo *esperando* po *llevo dos horas*.",
+        ),
         Level(
             44, "*Subjuntivo imperfecto*: regularne", VerbCategory.SUBJUNCTIVE_IMPERFECT,
             CourseRule(setOf(REGULAR), maxRank = FREQUENT),
@@ -420,6 +426,12 @@ object CourseCatalog {
             "pidiera, durmiera, leyera",
             "W *indefinido* te zmiany są tylko w trzeciej osobie, a tutaj we wszystkich: *pidieron* → *pidiera, pidieras, pidiéramos*. " +
                 "Tak samo jest z *y*: *leyeron* → *leyera*.",
+            guideId = "zdania-z-si",
+        ),
+        Milestone(
+            9, "Kamień 9: *Subjuntivo imperfecto* w zdaniach", listOf(VerbCategory.SUBJUNCTIVE_IMPERFECT),
+            "Teraz *imperfecto de subjuntivo* w całych zdaniach. Stoi np. po *si*, gdy warunek jest nierealny: *si tuviera tiempo*, " +
+                "i po prośbie lub życzeniu w czasie przeszłym: *quería que vinieras*. Formy na *-ra* i na *-se* są tak samo poprawne.",
             guideId = "zdania-z-si",
         ),
     )
