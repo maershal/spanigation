@@ -496,6 +496,13 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Kamienie 6 i 7 pytają zdaniami z paczki `zdania-03` (2026-12-26).
 - [ ] Po zatwierdzeniu fali C dopisać poziomy na końcu `CourseCatalog`. Identyfikatory obecnych nie mogą się zmienić, bo są zapisane w bazie.
 
+## Po quizach „Jakie słowo pasuje?”
+- [x] Właściciel przyjął 80 zdań (2026-12-26).
+- [x] Testy na emulatorze (2026-12-26): 92 z 92.
+- [ ] Obejrzeć na 320 dp z tekstem 200% dół ekranu wyniku pod listą błędów.
+- [ ] Na telefonie z TalkBackiem: zdanie z luką, odpowiedzi i objaśnienie.
+- [ ] Nowe przewodniki, każdy od razu z quizem: *mi / mío* i *este / ese / aquel*, zwroty z *tener*, *que / quien / lo que / donde*, *conmigo* i *para mí*, liczby, godziny i daty.
+
 ## Po grafikach w przewodnikach
 - [ ] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`.
 - [ ] Na telefonie z TalkBackiem: czy każda scenka jest czytana jako całość, a hiszpańskie słowa czyta głos hiszpański.

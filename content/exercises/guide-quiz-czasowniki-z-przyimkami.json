@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-czasowniki-z-przyimkami",
+  "guideId": "czasowniki-z-przyimkami",
+  "questions": [
+    {
+      "id": "czasowniki-z-przyimkami.mar",
+      "es": "Mi hermana sueña ___ vivir junto al mar.",
+      "answer": "con",
+      "distractors": ["de", "sobre", "a"],
+      "pl": "Moja siostra marzy o tym, żeby mieszkać nad morzem.",
+      "whyPl": [
+        {"text": "„Marzyć o” to "},
+        {"text": "soñar con", "es": true, "bold": true},
+        {"text": ", także przed bezokolicznikiem."}
+      ]
+    },
+    {
+      "id": "czasowniki-z-przyimkami.ex",
+      "es": "¿Todavía piensas ___ tu ex?",
+      "answer": "en",
+      "distractors": ["con", "a", "por"],
+      "pl": "Wciąż myślisz o swoim byłym/swojej byłej?",
+      "whyPl": [
+        {"text": "„Myśleć o” to "},
+        {"text": "pensar en", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "czasowniki-z-przyimkami.precio",
+      "es": "Todo depende ___ precio.",
+      "answer": "del",
+      "distractors": ["al", "en el", "con el"],
+      "pl": "Wszystko zależy od ceny.",
+      "whyPl": [
+        {"text": "„Zależeć od” to "},
+        {"text": "depender de", "es": true, "bold": true},
+        {"text": ", a "},
+        {"text": "de", "es": true, "bold": true},
+        {"text": " i "},
+        {"text": "el", "es": true, "bold": true},
+        {"text": " łączą się w "},
+        {"text": "del", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "czasowniki-z-przyimkami.nombre",
+      "es": "No me acuerdo ___ su nombre.",
+      "answer": "de",
+      "distractors": ["en", "a", "con"],
+      "pl": "Nie pamiętam jego/jej imienia.",
+      "whyPl": [
+        {"text": "Acordarse", "es": true, "bold": true},
+        {"text": " wymaga "},
+        {"text": "de", "es": true, "bold": true},
+        {"text": ", choć po polsku mówisz „pamiętam imię”, bez przyimka."}
+      ]
+    },
+    {
+      "id": "czasowniki-z-przyimkami.contar",
+      "es": "Puedes contar ___ nosotros.",
+      "answer": "con",
+      "distractors": ["a", "en", "de"],
+      "pl": "Możesz na nas liczyć.",
+      "whyPl": [
+        {"text": "„Liczyć na kogoś” to "},
+        {"text": "contar con", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "czasowniki-z-przyimkami.casarse",
+      "es": "Laura se ha casado ___ un chico de Sevilla.",
+      "answer": "con",
+      "distractors": ["a", "de", "por"],
+      "pl": "Laura wyszła za chłopaka z Sewilli.",
+      "whyPl": [
+        {"text": "Po hiszpańsku bierzesz ślub „z kimś”: "},
+        {"text": "casarse con", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "czasowniki-z-przyimkami.hablar",
+      "es": "Mi hijo ha empezado ___ hablar.",
+      "answer": "a",
+      "distractors": ["de", "en", "con"],
+      "pl": "Mój syn zaczął mówić.",
+      "whyPl": [
+        {"text": "Przed drugim czasownikiem "},
+        {"text": "empezar", "es": true, "bold": true},
+        {"text": " wymaga "},
+        {"text": "a", "es": true, "bold": true},
+        {"text": ". Po polsku nie ma tu nic."}
+      ]
+    },
+    {
+      "id": "czasowniki-z-przyimkami.cuenta",
+      "es": "Voy a pedir ___ cuenta.",
+      "answer": "la",
+      "distractors": ["por la", "para la", "sobre la"],
+      "pl": "Zaraz poproszę o rachunek.",
+      "whyPl": [
+        {"text": "Pedir", "es": true, "bold": true},
+        {"text": " nie potrzebuje przyimka, choć po polsku prosisz „o” rachunek."}
+      ]
+    },
+    {
+      "id": "czasowniki-z-przyimkami.fumar",
+      "es": "Mi padre ha dejado ___ fumar.",
+      "answer": "de",
+      "distractors": ["a", "en", "con"],
+      "pl": "Mój tata rzucił palenie.",
+      "whyPl": [
+        {"text": "„Przestać coś robić” to "},
+        {"text": "dejar de", "es": true, "bold": true},
+        {"text": " i bezokolicznik."}
+      ]
+    },
+    {
+      "id": "czasowniki-z-przyimkami.telefono",
+      "es": "¿___ quién hablabas por teléfono?",
+      "answer": "Con",
+      "distractors": ["En", "Por", "Para"],
+      "pl": "Z kim rozmawiałeś/rozmawiałaś przez telefon?",
+      "whyPl": [
+        {"text": "„Rozmawiać z” to "},
+        {"text": "hablar con", "es": true, "bold": true},
+        {"text": ". W pytaniu przyimek stoi na początku."}
+      ]
+    }
+  ]
+}

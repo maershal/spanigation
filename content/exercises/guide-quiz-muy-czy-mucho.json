@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-muy-czy-mucho",
+  "guideId": "muy-czy-mucho",
+  "questions": [
+    {
+      "id": "muy-czy-mucho.ejercicio",
+      "es": "Este ejercicio es ___ difícil.",
+      "answer": "muy",
+      "distractors": ["mucho", "mucha"],
+      "pl": "To ćwiczenie jest bardzo trudne.",
+      "whyPl": [
+        {"text": "Difícil", "es": true, "bold": true},
+        {"text": " to przymiotnik, więc "},
+        {"text": "muy", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "muy-czy-mucho.hambre",
+      "es": "Hoy tengo ___ hambre.",
+      "answer": "mucha",
+      "distractors": ["muy", "muchas"],
+      "pl": "Jestem dziś bardzo głodny/głodna.",
+      "whyPl": [
+        {"text": "Hambre", "es": true, "bold": true},
+        {"text": " to rzeczownik rodzaju żeńskiego, więc "},
+        {"text": "mucha", "es": true, "bold": true},
+        {"text": ". Po "},
+        {"text": "tener", "es": true, "bold": true},
+        {"text": " nie stawiasz tu "},
+        {"text": "muy", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "muy-czy-mucho.estudia",
+      "es": "Mi hermano estudia ___.",
+      "answer": "mucho",
+      "distractors": ["muy", "muchos"],
+      "pl": "Mój brat dużo się uczy.",
+      "whyPl": [
+        {"text": "Słowo określa czasownik, więc "},
+        {"text": "mucho", "es": true, "bold": true},
+        {"text": ", zawsze w tej samej formie."}
+      ]
+    },
+    {
+      "id": "muy-czy-mucho.gente",
+      "es": "En agosto hay ___ gente en la playa.",
+      "answer": "mucha",
+      "distractors": ["muchas", "mucho", "muy"],
+      "pl": "W sierpniu na plaży jest dużo ludzi.",
+      "whyPl": [
+        {"text": "La gente", "es": true, "bold": true},
+        {"text": " to rodzaj żeński w liczbie pojedynczej, choć po polsku „ludzie” to liczba mnoga."}
+      ]
+    },
+    {
+      "id": "muy-czy-mucho.grande",
+      "es": "Tu casa es ___ más grande que la mía.",
+      "answer": "mucho",
+      "distractors": ["muy", "mucha"],
+      "pl": "Twój dom jest dużo większy niż mój.",
+      "whyPl": [
+        {"text": "Przed "},
+        {"text": "más", "es": true, "bold": true},
+        {"text": " i przymiotnikiem stoi "},
+        {"text": "mucho", "es": true, "bold": true},
+        {"text": ", bez odmiany."}
+      ]
+    },
+    {
+      "id": "muy-czy-mucho.temprano",
+      "es": "Los lunes me levanto ___ temprano.",
+      "answer": "muy",
+      "distractors": ["mucho", "mucha"],
+      "pl": "W poniedziałki wstaję bardzo wcześnie.",
+      "whyPl": [
+        {"text": "Temprano", "es": true, "bold": true},
+        {"text": " to przysłówek, więc "},
+        {"text": "muy", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "muy-czy-mucho.dinero",
+      "es": "Gasto ___ dinero en libros.",
+      "answer": "mucho",
+      "distractors": ["muy", "muchos"],
+      "pl": "Wydaję dużo pieniędzy na książki.",
+      "whyPl": [
+        {"text": "El dinero", "es": true, "bold": true},
+        {"text": " to rodzaj męski w liczbie pojedynczej, więc "},
+        {"text": "mucho", "es": true, "bold": true},
+        {"text": ". Polskie „pieniądze” są w liczbie mnogiej."}
+      ]
+    },
+    {
+      "id": "muy-czy-mucho.arte",
+      "es": "¿Te interesa el arte? Sí, ___.",
+      "answer": "mucho",
+      "distractors": ["muy", "mucha"],
+      "pl": "Interesuje cię sztuka? Tak, bardzo.",
+      "whyPl": [
+        {"text": "Muy", "es": true, "bold": true},
+        {"text": " nie może stać samo. Krótka odpowiedź to "},
+        {"text": "mucho", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "muy-czy-mucho.calor",
+      "es": "Hace ___ calor en esta habitación.",
+      "answer": "mucho",
+      "distractors": ["muy", "mucha"],
+      "pl": "W tym pokoju jest bardzo gorąco.",
+      "whyPl": [
+        {"text": "Calor", "es": true, "bold": true},
+        {"text": " to rzeczownik rodzaju męskiego, więc "},
+        {"text": "mucho", "es": true, "bold": true},
+        {"text": ". Polskie „bardzo” kusi, żeby powiedzieć "},
+        {"text": "muy", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "muy-czy-mucho.vacaciones",
+      "es": "Este año tengo ___ días de vacaciones.",
+      "answer": "pocos",
+      "distractors": ["poco", "poca", "pocas"],
+      "pl": "W tym roku mam mało dni urlopu.",
+      "whyPl": [
+        {"text": "Poco", "es": true, "bold": true},
+        {"text": " też dopasowuje się do rzeczownika. "},
+        {"text": "Los días", "es": true, "bold": true},
+        {"text": " to rodzaj męski w liczbie mnogiej, więc "},
+        {"text": "pocos", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    }
+  ]
+}
