@@ -1,7 +1,9 @@
 package io.github.maershal.spanigation.practiceset
 
+import android.os.SystemClock
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.state.ToggleableState
@@ -394,7 +396,7 @@ class PracticeSetFlowTest {
         compose.waitUntil(TIMEOUT) { compose.onAllNodes(hasText("levantarse")).fetchSemanticsNodes().isEmpty() }
         // Without scrolling, because the keyboard must not cover what has been found.
         val found = compose.onNode(hasText("oír") and isToggleable())
-        compose.waitUntil(TIMEOUT) { found.isDisplayed() }
+        waitUntilStill(found)
         found.performClick().assertIsOn()
         waitFor("W zestawie: 1 karta · 1 czasownik")
         sheetList().performScrollToNode(hasSetTextAction())
@@ -687,6 +689,20 @@ class PracticeSetFlowTest {
     private fun button(text: String, inSheet: Boolean) =
         if (inSheet) compose.onNode(hasText(text) and hasClickAction() and hasAnyAncestor(isDialog())) else button(text)
 
+    /** Visible, and in one place for a while: a sheet moves together with the keyboard, which no test rule waits for. */
+    private fun waitUntilStill(node: SemanticsNodeInteraction) {
+        var place: Rect? = null
+        var since = 0L
+        compose.waitUntil(TIMEOUT) {
+            val now = if (node.isDisplayed()) node.fetchSemanticsNode().boundsInWindow else null
+            if (now != place) {
+                place = now
+                since = SystemClock.uptimeMillis()
+            }
+            now != null && SystemClock.uptimeMillis() - since >= STILL
+        }
+    }
+
     private fun sheetList() = compose.onNode(hasScrollToNodeAction())
 
     /** A verb of the long list in a sheet. */
@@ -702,6 +718,9 @@ class PracticeSetFlowTest {
 
     private companion object {
         const val TIMEOUT = 15_000L
+
+        /** Longer than the keyboard needs to begin to move and to stop. */
+        const val STILL = 1_000L
 
         const val ADVANCED_PACK = """{"schemaVersion": 1, "packId": "advanced-01", "titlePl": "Rzadsze", "locale": "es-ES",
             "source": "test", "verbs": [], "exercises": [],
