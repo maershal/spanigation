@@ -45,6 +45,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -176,8 +177,15 @@ private fun VerbsSheet(state: PracticeSetState, draft: PracticeSetDraft, actions
     val search = @Composable { place: Int ->
         var isFocused by remember { mutableStateOf(false) }
         // The name of a list needs the keyboard too, and must not be scrolled away.
-        if (isFocused) KeepFoundInView(field, list, place)
+        if (isFocused) KeepFoundInView(field, list, place, hasPicked = editor == null && draft.verbIds.isNotEmpty())
         VerbSearchField(field, Modifier.padding(vertical = 8.dp).onFocusChanged { isFocused = it.hasFocus })
+    }
+    // The editor and the choices begin at the top, wherever the other one was scrolled to.
+    val isEditing = editor != null
+    var wasEditing by rememberSaveable { mutableStateOf(isEditing) }
+    LaunchedEffect(isEditing) {
+        if (isEditing != wasEditing) list.requestScrollToItem(0)
+        wasEditing = isEditing
     }
     ListSheet(onClose, list) {
         if (editor != null) {
@@ -207,17 +215,20 @@ private fun VerbsSheet(state: PracticeSetState, draft: PracticeSetDraft, actions
 
 /**
  * Scrolls to the search field at [place] whenever its text changes and while the keyboard comes up. Otherwise the field
- * would stand just above the keyboard with everything it finds below the edge.
+ * would stand just above the keyboard with everything it finds below the edge. The first picked verb adds lines above the
+ * field, which would push it down again.
  */
 @Composable
-private fun KeepFoundInView(field: TextFieldState, list: LazyListState, place: Int) {
+private fun KeepFoundInView(field: TextFieldState, list: LazyListState, place: Int, hasPicked: Boolean) {
     val keyboard by rememberUpdatedState(WindowInsets.ime.getBottom(LocalDensity.current))
-    LaunchedEffect(field, list, place) {
-        var before = "" to 0
-        snapshotFlow { field.text.toString() to keyboard }.collect { now ->
-            val (text, height) = now
-            // Not when it goes away: by then the user may have scrolled down to the verbs.
-            if (text != before.first || height > before.second) list.requestScrollToItem(place)
+    val target by rememberUpdatedState(place)
+    val picked by rememberUpdatedState(hasPicked)
+    LaunchedEffect(field, list) {
+        var before = Triple("", 0, picked)
+        snapshotFlow { Triple(field.text.toString(), keyboard, picked) }.collect { now ->
+            // Not when the keyboard goes away: by then the user may have scrolled down to the verbs.
+            val isPushed = now.third != before.third && list.firstVisibleItemIndex < target
+            if (now.first != before.first || now.second > before.second || isPushed) list.requestScrollToItem(target)
             before = now
         }
     }
@@ -244,6 +255,12 @@ private fun AnyVerbs(draft: PracticeSetDraft, actions: PracticeSetActions) {
 /** A list is ticked when all its verbs are in the set. Several can be, and then the set holds the verbs of them all. */
 @Composable
 private fun Lists(state: PracticeSetState, draft: PracticeSetDraft, actions: PracticeSetActions, onDelete: (String) -> Unit) {
+    val focus = LocalFocusManager.current
+    // Otherwise the keyboard would stay for the search field, which is then out of sight.
+    val edit = { list: VerbList? ->
+        focus.clearFocus()
+        actions.editList(list)
+    }
     Section(R.string.set_verb_lists_title) {
         if (state.listsFailed) StoringFailed()
         if (state.verbLists.isEmpty()) Secondary(stringResource(R.string.set_verb_lists_empty))
@@ -260,12 +277,12 @@ private fun Lists(state: PracticeSetState, draft: PracticeSetDraft, actions: Pra
                     }
                 }
                 FlowRow {
-                    NamedAction(R.string.set_verb_lists_edit, list.name) { actions.editList(list) }
+                    NamedAction(R.string.set_verb_lists_edit, list.name) { edit(list) }
                     NamedAction(R.string.set_delete_confirm, list.name) { onDelete(list.id) }
                 }
             }
         }
-        SideButton(stringResource(R.string.set_verb_lists_new), onClick = { actions.editList(null) })
+        SideButton(stringResource(R.string.set_verb_lists_new), onClick = { edit(null) })
     }
 }
 

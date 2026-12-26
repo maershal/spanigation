@@ -455,6 +455,25 @@ class PracticeSetFlowTest {
         waitFor("1 wybrany czasownik")
     }
 
+    @Test
+    fun aListOpensAtItsNameAfterASearch() {
+        runBlocking { saved.saveList("Ruch", listOf("ir")) }
+        open()
+        waitFor("W zestawie: 6 kart")
+        openSheet("Czasowniki i listy")
+        for (open in listOf("Nowa lista", "Edytuj: Ruch")) {
+            sheetList().performScrollToNode(hasSetTextAction())
+            compose.onNode(hasSetTextAction()).performTextReplacement("r")
+            compose.waitUntil(TIMEOUT) { compose.onAllNodes(hasText("oír") and isToggleable()).fetchSemanticsNodes().isNotEmpty() }
+            button(open).performScrollTo().performClick()
+            val name = compose.onNode(hasSetTextAction() and hasText("Nazwa listy"))
+            compose.waitUntil(TIMEOUT) { name.isDisplayed() }
+            button("Zapisz", inSheet = true).assertIsDisplayed()
+            button("Anuluj").performClick()
+            compose.waitUntil(TIMEOUT) { compose.onNode(hasText("Czasowniki i listy") and isHeading()).isDisplayed() }
+        }
+    }
+
     // The second step and the round
 
     @Test
