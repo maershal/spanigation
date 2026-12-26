@@ -24,6 +24,7 @@ import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isToggleable
@@ -390,8 +391,12 @@ class PracticeSetFlowTest {
         sheetList().performScrollToNode(hasSetTextAction())
         compose.onNode(hasSetTextAction()).performTextInput("slysz")
         compose.waitUntil(TIMEOUT) { compose.onAllNodes(hasText("levantarse")).fetchSemanticsNodes().isEmpty() }
-        reach("oír").performClick().assertIsOn()
+        // Without scrolling, because the keyboard must not cover what has been found.
+        val found = compose.onNode(hasText("oír") and isToggleable())
+        compose.waitUntil(TIMEOUT) { found.isDisplayed() }
+        found.performClick().assertIsOn()
         waitFor("W zestawie: 1 karta · 1 czasownik")
+        sheetList().performScrollToNode(hasSetTextAction())
         compose.onNode(hasSetTextAction()).performTextInput("zzz")
         waitFor("Nic nie pasuje do „slyszzzz”.")
         sheetList().performScrollToNode(hasText("Wszystkie czasowniki"))
@@ -634,9 +639,9 @@ class PracticeSetFlowTest {
             tile(text).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         }
         for (text in listOf("Zapisane (0)", "Zapisz", "Ćwicz")) button(text).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
-        // The bar must leave most of the screen to the choices.
+        // The bar must leave most of the screen to the choices. It also keeps clear of the system's own buttons, up to 48 dp.
         val list = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy))
-        list.assertHeightIsAtLeast(480.dp)
+        list.assertHeightIsAtLeast(440.dp)
     }
 
     private fun tile(text: String) = compose.onNode(hasText(text) and isSelectable()).performScrollTo()

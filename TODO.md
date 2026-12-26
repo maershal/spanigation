@@ -459,8 +459,10 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Po dodaniu czasów spoza obecnych 10 albo przewodników B2 i wyżej: zaktualizować zakres w `CefrEstimate`.
 
 ## Po kreatorze i zapisanych zestawach
-- [ ] Testy na emulatorze: `MigrationTest`, `LibraryRepositoryTest`, `SavedSetsRepositoryTest`, `BackupTest`, `RestoreTest`, `PracticeSetFlowTest`, `MainActivityTest`, `VerbFlowTest`, `PracticeFlowTest`.
-- [ ] Na emulatorze, 320 dp z tekstem 200%: potwierdzić niski dolny pasek i odhaczyć punkt „Zmień zestaw” w części „Po przeglądzie małych ekranów”. W próbie bez emulatora pasek zajmował niecałą 1/4 ekranu 640 dp.
+- [x] Testy na emulatorze (2026-12-26): `MigrationTest`, `LibraryRepositoryTest`, `SavedSetsRepositoryTest`, `BackupTest`, `RestoreTest`, `MainActivityTest`, `VerbFlowTest`, `PracticeFlowTest`.
+- [ ] Na emulatorze po poprawce szukania z klawiaturą: `PracticeSetFlowTest`.
+- [x] Na emulatorze, 320 dp z tekstem 200% w ciemnym motywie: ekran jest czytelny i się przewija (2026-12-26).
+- [ ] Dolny pasek ma tam 144 dp i miejsce na przyciski systemu, razem nadal około 1/4 ekranu. Dlatego punkt „Zmień zestaw” w części „Po przeglądzie małych ekranów” zostaje otwarty.
 - [ ] Ciemny motyw przy 320 dp i tekście 200%: arkusze wyboru, okno nazwy i pytanie przed usunięciem.
 - [ ] Na telefonie z TalkBackiem: wiersze „Zmień”, arkusze, przyciski „Edytuj”, „Zmień nazwę” i „Usuń” z nazwą zestawu lub listy.
 - [ ] Na telefonie właściciela (Pixel 8 Pro): szukanie czasownika z klawiaturą w arkuszu.

@@ -7,15 +7,20 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -29,12 +34,17 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -122,9 +132,9 @@ private fun ChoiceSheet(
 /** For a sheet that may hold hundreds of rows. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun ListSheet(onClose: () -> Unit, content: LazyListScope.() -> Unit) {
+internal fun ListSheet(onClose: () -> Unit, list: LazyListState = rememberLazyListState(), content: LazyListScope.() -> Unit) {
     ModalBottomSheet(onClose, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        LazyColumn(Modifier.fillMaxWidth().imePadding(), contentPadding = SheetPadding, content = content)
+        LazyColumn(Modifier.fillMaxWidth().imePadding(), list, contentPadding = SheetPadding, content = content)
     }
 }
 
@@ -162,10 +172,17 @@ private fun VerbsSheet(state: PracticeSetState, draft: PracticeSetDraft, actions
     val query = field.text.toString()
     val found = remember(state.verbs, query) { state.verbs.matching(query) }
     var deleted by rememberSaveable { mutableStateOf<String?>(null) }
-    ListSheet(onClose) {
+    val list = rememberLazyListState()
+    val search = @Composable { place: Int ->
+        var isFocused by remember { mutableStateOf(false) }
+        // The name of a list needs the keyboard too, and must not be scrolled away.
+        if (isFocused) KeepFoundInView(field, list, place)
+        VerbSearchField(field, Modifier.padding(vertical = 8.dp).onFocusChanged { isFocused = it.hasFocus })
+    }
+    ListSheet(onClose, list) {
         if (editor != null) {
             item(key = "editor") { EditorTop(editor, state.listsFailed, actions) }
-            item(key = "search") { VerbSearchField(field, Modifier.padding(vertical = 8.dp)) }
+            item(key = "search") { search(1) }
             verbRows(found, query, editor.verbIds) { id, isOn ->
                 actions.changeEditor { it.copy(verbIds = if (isOn) it.verbIds + id else it.verbIds - id) }
             }
@@ -180,11 +197,29 @@ private fun VerbsSheet(state: PracticeSetState, draft: PracticeSetDraft, actions
             }
         }
         item(key = "picked") { Picked(state, draft, actions) }
-        item(key = "search") { VerbSearchField(field, Modifier.padding(vertical = 8.dp)) }
+        item(key = "search") { search(2) }
         verbRows(found, query, draft.verbIds) { id, isOn -> actions.change { it.withVerbs(listOf(id), isOn) } }
     }
     state.verbLists.find { it.id == deleted }?.let { list ->
         DeleteQuestion(list.name, onDelete = { actions.deleteList(list.id) }, onClose = { deleted = null })
+    }
+}
+
+/**
+ * Scrolls to the search field at [place] whenever its text changes and while the keyboard comes up. Otherwise the field
+ * would stand just above the keyboard with everything it finds below the edge.
+ */
+@Composable
+private fun KeepFoundInView(field: TextFieldState, list: LazyListState, place: Int) {
+    val keyboard by rememberUpdatedState(WindowInsets.ime.getBottom(LocalDensity.current))
+    LaunchedEffect(field, list, place) {
+        var before = "" to 0
+        snapshotFlow { field.text.toString() to keyboard }.collect { now ->
+            val (text, height) = now
+            // Not when it goes away: by then the user may have scrolled down to the verbs.
+            if (text != before.first || height > before.second) list.requestScrollToItem(place)
+            before = now
+        }
     }
 }
 
