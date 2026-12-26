@@ -443,6 +443,8 @@ Emulator, na `6bb71d7` (2026-12-26): 277 z 277 testów w dziesięciu klasach, w 
 
 Kamienie 6 i 7 (2026-12-26): po rozbudowie biblioteki pytają zdaniami, mają ich 61 i 68. Kamień wymaga teraz zdań w każdym ze swoich czasów. Inaczej na starszej bibliotece kamień 6 dałoby się zaliczyć jednym zdaniem. `spanish-checker` nie znalazł błędów. Testy lokalne, lint i kompilacja przeszły, a na symulowanym Androidzie `CourseFlowTest`.
 
+Poziomy regularne (2026-12-26) pomijają czasowniki, które w danym czasie mają oboczność, np. *demostramos*, *enviamos*, *pedí*. Forma jest regularna, ale jej objaśnienie mówi o zmianie, której początkujący jeszcze nie zna. Tych form ścieżka nie pyta na żadnym poziomie, są nadal w „Ćwicz”. To wybór koordynatora, czeka na potwierdzenie właściciela.
+
 Niewykonane: telefon i TalkBack.
 
 ## Poradnik i ćwiczenia

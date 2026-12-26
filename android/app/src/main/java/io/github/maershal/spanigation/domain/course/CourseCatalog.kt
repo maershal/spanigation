@@ -272,7 +272,7 @@ object CourseCatalog {
             "hable, coma",
             "Odrzuć końcówkę bezokolicznika i zamień samogłoski: *-ar* dostaje *e*, a *-er* i *-ir* dostają *a*. " +
                 "Formy *yo* i *él* są takie same: *hable*. " +
-                "Czasowniki takie jak *poder* są regularne tylko dla *nosotros* i *vosotros*: *podamos*.",
+                "Czasowniki z obocznością, takie jak *poder*, mają osobny poziom.",
             guideId = "subjuntivo",
         ),
         Level(

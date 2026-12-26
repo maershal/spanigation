@@ -77,10 +77,11 @@ class RoomCoursePool(
             dao.courseForms(category.code) to builds.groupBy { it.formId }
         }
         return withContext(Dispatchers.Default) {
-            forms.associate {
+            val explained = forms.map {
                 val form = VerbForm(it.id, slotOf(it.verbId, category.code, it.person), listOf(it.answer))
-                it.id to CourseForm.of(form, it.lemma, it.pronominal == true, it.rank, builds[it.id].orEmpty())
+                CourseForm.of(form, it.lemma, it.pronominal == true, it.rank, builds[it.id].orEmpty())
             }
+            forms.map { it.id }.zip(CourseForm.withAlternations(explained)).toMap()
         }
     }
 }
