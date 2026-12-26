@@ -176,6 +176,7 @@ Wydanie oznaczone tagiem `v0.2.0`. Lista niżej jest wspólna z 0.1.0, bo zmian 
 - Biblioteka ma 550 czasowników. 120 nowych i czasowniki 401–430 mają dziesięć czasów i zdania w każdym z nich.
 - 100 najczęstszych czasowników ma zdania także w *condicional*, zakazach, *subjuntivo presente* i *pluscuamperfecto*, a quizy 128 nowych pytań o te czasy.
 - Zdania w tych czterech czasach mają też pozostałe czasowniki z pierwszych 400. Przykładów jest razem 5366.
+- 200 najczęstszych czasowników ma zdania także w *subjuntivo imperfecto*, *gerundio*, *participio*, *ir a*, *estar* + *gerundio* i *acabar de*, a quizy 125 nowych pytań o nie. Przykładów jest razem 6507.
 - Runda „W zdaniu” w „Quizach”: zdanie z luką, bezokolicznik, osoba i tłumaczenie, a czas trzeba rozpoznać samemu. Po odpowiedzi widać, które słowa go wskazują.
 - „Zmień zestaw” ma dwa kroki: „Co ćwiczyć” z krótkim opisem każdego wyboru i „Jak ćwiczyć” ze sposobem odpowiadania. Liczba pytań i sposób wybrane tutaj dotyczą jednej rundy.
 - Do zestawu można wybrać kilka czasowników, własną listę albo typ zmiany formy, np. samą zmianę pisowni.

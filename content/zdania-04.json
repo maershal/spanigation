@@ -1,0 +1,1386 @@
+{
+ "schemaVersion": 1,
+ "packId": "zdania-04",
+ "titlePl": "Zdania z luką – sześć nowych czasów i konstrukcji",
+ "locale": "es-ES",
+ "source": "Zdania z paczki „Przykłady zdań – sześć nowych czasów i konstrukcji, 200 czasowników”, objaśnienia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-26.",
+ "verbs": [],
+ "forms": [],
+ "exercises": [
+  {
+   "id": "zdania-04.001",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ser.subj.impf.1sg"
+   ],
+   "es": "Si yo ___ más alto, jugaría en el equipo de baloncesto.",
+   "pl": "Gdybym był wyższy, grałbym w drużynie koszykówki.",
+   "whyPl": "Warunek po si jest tylko wyobrażony, a w drugiej części stoi condicional, więc subjuntivo imperfecto: fuera."
+  },
+  {
+   "id": "zdania-04.002",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "haber.nf.ger.none"
+   ],
+   "es": "___ terminado el informe, Lucía apagó el ordenador y se fue.",
+   "pl": "Skończywszy raport, Lucía wyłączyła komputer i poszła.",
+   "whyPl": "Skończenie raportu poprzedza wyjście, więc gerundio czasownika posiłkowego z imiesłowem: habiendo."
+  },
+  {
+   "id": "zdania-04.003",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "tener.nf.part.none"
+   ],
+   "es": "Nunca he ___ un perro tan tranquilo como este.",
+   "pl": "Nigdy nie miałem tak spokojnego psa jak ten.",
+   "whyPl": "Po he stoi imiesłów, który się nie zmienia: tenido."
+  },
+  {
+   "id": "zdania-04.004",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "estar.peri.ir_a.3pl"
+   ],
+   "es": "Mis padres ___ en casa todo el domingo.",
+   "pl": "Moi rodzice będą w domu przez całą niedzielę.",
+   "whyPl": "To przewidywany plan na niedzielę, więc ir a i bezokolicznik: van a estar."
+  },
+  {
+   "id": "zdania-04.005",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ir.peri.estar_ger.1sg"
+   ],
+   "es": "Últimamente ___ al gimnasio tres veces por semana.",
+   "pl": "Ostatnio chodzę na siłownię trzy razy w tygodniu.",
+   "whyPl": "Últimamente mówi o tym, co dzieje się w ostatnim czasie, więc estar i gerundio: estoy yendo."
+  },
+  {
+   "id": "zdania-04.006",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "irse.peri.acabar_de.1sg"
+   ],
+   "es": "___ de la oficina, llámame al móvil.",
+   "pl": "Właśnie wyszedłem z biura, zadzwoń na komórkę.",
+   "whyPl": "Wyjście nastąpiło przed chwilą, więc acabar de i bezokolicznik: me acabo de ir."
+  },
+  {
+   "id": "zdania-04.007",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "decir.subj.impf.1sg"
+   ],
+   "es": "Mi madre me pidió que ___ la verdad sobre el jarrón.",
+   "pl": "Mama poprosiła mnie, żebym powiedział prawdę o wazonie.",
+   "whyPl": "Me pidió que stoi w przeszłości, więc po nim subjuntivo imperfecto: dijera."
+  },
+  {
+   "id": "zdania-04.008",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "hacer.nf.ger.none"
+   ],
+   "es": "Llevo dos horas ___ cola para renovar el pasaporte.",
+   "pl": "Od dwóch godzin stoję w kolejce, żeby odnowić paszport.",
+   "whyPl": "Po llevar z określeniem czasu czynność, która nadal trwa, wyraża gerundio: haciendo."
+  },
+  {
+   "id": "zdania-04.009",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "poder.nf.part.none"
+   ],
+   "es": "No he ___ dormir por culpa de las obras.",
+   "pl": "Nie mogłem spać przez ten remont.",
+   "whyPl": "Po he stoi imiesłów, który się nie zmienia: podido."
+  },
+  {
+   "id": "zdania-04.010",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ver.peri.ir_a.1pl"
+   ],
+   "es": "Esta tarde ___ un piso cerca del parque.",
+   "pl": "Dziś po południu obejrzymy mieszkanie niedaleko parku.",
+   "whyPl": "To plan na popołudnie, więc ir a i bezokolicznik: vamos a ver."
+  },
+  {
+   "id": "zdania-04.011",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "dar.peri.acabar_de.3pl"
+   ],
+   "es": "___ las diez en el reloj de la iglesia.",
+   "pl": "Na kościelnym zegarze właśnie wybiła dziesiąta.",
+   "whyPl": "Zegar wybił godzinę przed chwilą, więc acabar de i bezokolicznik: acaban de dar."
+  },
+  {
+   "id": "zdania-04.012",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "querer.subj.impf.2sg"
+   ],
+   "es": "Si ___, podríamos pasar el puente en Cádiz.",
+   "pl": "Gdybyś chciał, moglibyśmy spędzić długi weekend w Kadyksie.",
+   "whyPl": "Warunek po si jest tylko wyobrażony, a w drugiej części stoi condicional, więc subjuntivo imperfecto: quisieras."
+  },
+  {
+   "id": "zdania-04.013",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "creer.nf.ger.none"
+   ],
+   "es": "Mi hija sigue ___ en los Reyes Magos.",
+   "pl": "Moja córka nadal wierzy w Trzech Króli.",
+   "whyPl": "Po seguir wiara, która nadal trwa, wyraża gerundio: creyendo."
+  },
+  {
+   "id": "zdania-04.014",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ponerse.nf.part.none"
+   ],
+   "es": "Hace un frío tremendo y Diego no se ha ___ el abrigo.",
+   "pl": "Jest okropnie zimno, a Diego nie włożył płaszcza.",
+   "whyPl": "Po ha stoi imiesłów, który się nie zmienia: puesto."
+  },
+  {
+   "id": "zdania-04.015",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "hablar.peri.ir_a.3pl"
+   ],
+   "es": "Mañana los profesores ___ de las notas.",
+   "pl": "Jutro nauczyciele będą rozmawiać o ocenach.",
+   "whyPl": "To zaplanowana na jutro rozmowa, więc ir a i bezokolicznik: van a hablar."
+  },
+  {
+   "id": "zdania-04.016",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "pasar.peri.estar_ger.2sg"
+   ],
+   "es": "Se te ve en la cara que ___ frío.",
+   "pl": "Widać po twojej twarzy, że właśnie marzniesz.",
+   "whyPl": "Marznięcie trwa właśnie teraz, więc estar i gerundio: estás pasando."
+  },
+  {
+   "id": "zdania-04.017",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "venir.peri.acabar_de.1pl"
+   ],
+   "es": "___ del mercado con dos kilos de fresas.",
+   "pl": "Właśnie wróciliśmy z targu z dwoma kilogramami truskawek.",
+   "whyPl": "Powrót nastąpił przed chwilą, więc acabar de i bezokolicznik: acabamos de venir."
+  },
+  {
+   "id": "zdania-04.018",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "parecer.subj.impf.3sg"
+   ],
+   "es": "Me miró como si mi pregunta le ___ muy tonta.",
+   "pl": "Spojrzał na mnie, jakby moje pytanie wydało mu się bardzo głupie.",
+   "whyPl": "Como si wprowadza porównanie z sytuacją tylko wyobrażoną, więc po nim subjuntivo imperfecto: pareciera."
+  },
+  {
+   "id": "zdania-04.019",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "parecerse.nf.ger.none"
+   ],
+   "es": "El bebé va ___ cada vez más a su padre.",
+   "pl": "Niemowlę robi się coraz bardziej podobne do taty.",
+   "whyPl": "Po ir czynność, która postępuje stopniowo, wyraża gerundio: pareciéndose."
+  },
+  {
+   "id": "zdania-04.020",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "quedar.nf.part.none"
+   ],
+   "es": "He ___ con Nuria a las seis en la plaza.",
+   "pl": "Umówiłem się z Nurią o szóstej na rynku.",
+   "whyPl": "Po he stoi imiesłów, który się nie zmienia: quedado."
+  },
+  {
+   "id": "zdania-04.021",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "quedarse.peri.ir_a.2pl"
+   ],
+   "es": "¿___ en el hotel o en casa de Marta?",
+   "pl": "Zatrzymacie się w hotelu czy u Marty?",
+   "whyPl": "Pytanie dotyczy planu noclegu, więc ir a i bezokolicznik: os vais a quedar."
+  },
+  {
+   "id": "zdania-04.022",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "llevar.peri.estar_ger.1sg"
+   ],
+   "es": "___ las cajas al trastero, ahora subo.",
+   "pl": "Właśnie noszę pudła do komórki, zaraz przyjdę na górę.",
+   "whyPl": "Noszenie pudeł trwa w tej chwili, więc estar i gerundio: estoy llevando."
+  },
+  {
+   "id": "zdania-04.023",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "llegar.subj.impf.1pl"
+   ],
+   "es": "El profesor nos pidió que ___ diez minutos antes del examen.",
+   "pl": "Profesor poprosił nas, żebyśmy przyszli dziesięć minut przed egzaminem.",
+   "whyPl": "Nos pidió que stoi w przeszłości, więc po nim subjuntivo imperfecto: llegáramos."
+  },
+  {
+   "id": "zdania-04.024",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "llamar.nf.ger.none"
+   ],
+   "es": "Llevo toda la mañana ___ al banco y nadie contesta.",
+   "pl": "Od rana wydzwaniam do banku i nikt nie odbiera.",
+   "whyPl": "Po llevar z określeniem czasu czynność, która nadal trwa, wyraża gerundio: llamando."
+  },
+  {
+   "id": "zdania-04.025",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "llamarse.nf.part.none"
+   ],
+   "es": "Este bar siempre se ha ___ La Parada.",
+   "pl": "Ten bar zawsze nazywał się La Parada.",
+   "whyPl": "Po ha stoi imiesłów, który się nie zmienia: llamado."
+  },
+  {
+   "id": "zdania-04.026",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "mirar.peri.ir_a.2sg"
+   ],
+   "es": "¿___ los billetes de tren esta noche?",
+   "pl": "Poszukasz dziś wieczorem biletów na pociąg?",
+   "whyPl": "To pytanie o plan na wieczór, więc ir a i bezokolicznik: vas a mirar."
+  },
+  {
+   "id": "zdania-04.027",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "seguir.peri.estar_ger.1sg"
+   ],
+   "es": "Estos días ___ una serie danesa muy buena.",
+   "pl": "Ostatnio oglądam bardzo dobry duński serial.",
+   "whyPl": "Estos días mówi o tym, co trwa w ostatnich dniach, więc estar i gerundio: estoy siguiendo."
+  },
+  {
+   "id": "zdania-04.028",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "dejar.peri.acabar_de.2sg"
+   ],
+   "es": "___ las llaves encima de la nevera.",
+   "pl": "Dopiero co zostawiłeś klucze na lodówce.",
+   "whyPl": "Klucze zostały odłożone przed chwilą, więc acabar de i bezokolicznik: acabas de dejar."
+  },
+  {
+   "id": "zdania-04.029",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "salir.subj.impf.2sg"
+   ],
+   "es": "Preferiría que no ___ solo tan tarde.",
+   "pl": "Wolałbym, żebyś nie wychodził sam tak późno.",
+   "whyPl": "Preferiría que stoi w condicional, więc po nim subjuntivo imperfecto: salieras."
+  },
+  {
+   "id": "zdania-04.030",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "pensar.nf.ger.none"
+   ],
+   "es": "Me paso el día ___ en las vacaciones de verano.",
+   "pl": "Całymi dniami myślę o wakacjach.",
+   "whyPl": "Po pasarse el día czynność, która go wypełnia, wyraża gerundio: pensando."
+  },
+  {
+   "id": "zdania-04.031",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "oir.nf.part.none"
+   ],
+   "es": "Nunca he ___ un acento tan bonito como ese.",
+   "pl": "Nigdy nie słyszałem tak ładnego akcentu jak tamten.",
+   "whyPl": "Po he stoi imiesłów, który się nie zmienia: oído."
+  },
+  {
+   "id": "zdania-04.032",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "gustar.peri.ir_a.3sg"
+   ],
+   "es": "A tu hermana le ___ mucho la habitación.",
+   "pl": "Twojej siostrze bardzo spodoba się ten pokój.",
+   "whyPl": "To przewidywana reakcja w przyszłości, więc ir a i bezokolicznik: va a gustar."
+  },
+  {
+   "id": "zdania-04.033",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "pedir.peri.acabar_de.1pl"
+   ],
+   "es": "___ dos cafés con leche en la barra.",
+   "pl": "Właśnie zamówiliśmy przy barze dwie kawy z mlekiem.",
+   "whyPl": "Zamówienie padło przed chwilą, więc acabar de i bezokolicznik: acabamos de pedir."
+  },
+  {
+   "id": "zdania-04.034",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "contar.subj.impf.1pl"
+   ],
+   "es": "Los niños nos pidieron que ___ otra vez el cuento.",
+   "pl": "Dzieci poprosiły nas, żebyśmy jeszcze raz opowiedzieli bajkę.",
+   "whyPl": "Nos pidieron que stoi w przeszłości, więc po nim subjuntivo imperfecto: contáramos."
+  },
+  {
+   "id": "zdania-04.035",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "volver.nf.ger.none"
+   ],
+   "es": "___ del trabajo, me encontré con mi antiguo profesor.",
+   "pl": "Wracając z pracy, spotkałem mojego dawnego nauczyciela.",
+   "whyPl": "Spotkanie nastąpiło w trakcie powrotu tej samej osoby, więc gerundio: volviendo."
+  },
+  {
+   "id": "zdania-04.036",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "entender.nf.part.none"
+   ],
+   "es": "No he ___ bien la última pregunta del examen.",
+   "pl": "Nie zrozumiałem dobrze ostatniego pytania na egzaminie.",
+   "whyPl": "Po he stoi imiesłów, który się nie zmienia: entendido."
+  },
+  {
+   "id": "zdania-04.037",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "empezar.peri.ir_a.2pl"
+   ],
+   "es": "¿Cuándo ___ las clases de baile?",
+   "pl": "Kiedy zaczniecie zajęcia z tańca?",
+   "whyPl": "Pytanie dotyczy planów na przyszłość, więc ir a i bezokolicznik: vais a empezar."
+  },
+  {
+   "id": "zdania-04.038",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "esperar.peri.estar_ger.3sg"
+   ],
+   "es": "Señora López, su marido la ___ en la entrada.",
+   "pl": "Pani López, mąż właśnie czeka na Panią przy wejściu.",
+   "whyPl": "Czekanie trwa w tej chwili, więc estar i gerundio: está esperando."
+  },
+  {
+   "id": "zdania-04.039",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "encontrar.peri.acabar_de.3pl"
+   ],
+   "es": "Los bomberos ___ al gato en el tejado.",
+   "pl": "Strażacy właśnie znaleźli kota na dachu.",
+   "whyPl": "Kota znaleziono przed chwilą, więc acabar de i bezokolicznik: acaban de encontrar."
+  },
+  {
+   "id": "zdania-04.040",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "encontrarse.subj.impf.2pl"
+   ],
+   "es": "Me encantaría que ___ mejor antes del viaje.",
+   "pl": "Bardzo bym chciała, żebyście przed wyjazdem poczuli się lepiej.",
+   "whyPl": "Po me encantaría que, gdy podmioty są różne, stoi subjuntivo imperfecto: os encontrarais."
+  },
+  {
+   "id": "zdania-04.041",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "conocer.nf.ger.none"
+   ],
+   "es": "Llevo dos meses ___ la ciudad en bicicleta.",
+   "pl": "Od dwóch miesięcy poznaję miasto na rowerze.",
+   "whyPl": "Po llevar z określeniem czasu trwająca czynność przyjmuje formę gerundio: conociendo."
+  },
+  {
+   "id": "zdania-04.042",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "vivir.nf.part.none"
+   ],
+   "es": "Mi abuelo ha ___ siempre en el mismo pueblo.",
+   "pl": "Mój dziadek zawsze mieszkał w tej samej wsi.",
+   "whyPl": "Po ha stoi imiesłów, który się nie zmienia: vivido."
+  },
+  {
+   "id": "zdania-04.043",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "trabajar.peri.ir_a.3sg"
+   ],
+   "es": "El año que viene, Pablo ___ en un hospital.",
+   "pl": "W przyszłym roku Pablo będzie pracować w szpitalu.",
+   "whyPl": "To plan na przyszły rok, więc ir a i bezokolicznik: va a trabajar."
+  },
+  {
+   "id": "zdania-04.044",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "acabar.peri.estar_ger.3pl"
+   ],
+   "es": "Los obreros ___ la fachada del colegio esta semana.",
+   "pl": "Robotnicy kończą w tym tygodniu elewację szkoły.",
+   "whyPl": "Esta semana wskazuje, że prace właśnie trwają, więc estar i gerundio: están acabando."
+  },
+  {
+   "id": "zdania-04.045",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "presentar.peri.acabar_de.1pl"
+   ],
+   "es": "___ el nuevo menú a los clientes.",
+   "pl": "Właśnie przedstawiliśmy klientom nowe menu.",
+   "whyPl": "Menu pokazano przed chwilą, więc acabar de i bezokolicznik: acabamos de presentar."
+  },
+  {
+   "id": "zdania-04.046",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "permitir.subj.impf.3sg"
+   ],
+   "es": "Si su horario se lo ___, mi padre iría a nadar cada mañana.",
+   "pl": "Gdyby godziny pracy mu na to pozwalały, mój tata chodziłby na basen co rano.",
+   "whyPl": "Warunek po si jest tylko wyobrażony, a w drugiej części stoi condicional, więc subjuntivo imperfecto: permitiera."
+  },
+  {
+   "id": "zdania-04.047",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "tratar.nf.ger.none"
+   ],
+   "es": "Se pasó la tarde ___ de arreglar la lavadora.",
+   "pl": "Całe popołudnie próbował naprawić pralkę.",
+   "whyPl": "Po pasarse la tarde trwającą czynność wyraża gerundio: tratando."
+  },
+  {
+   "id": "zdania-04.048",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "recordar.nf.part.none"
+   ],
+   "es": "¿Cuántas veces te he ___ que cierres la ventana?",
+   "pl": "Ile razy ci przypominałam, żebyś zamykał okno?",
+   "whyPl": "Po he stoi imiesłów, który się nie zmienia: recordado."
+  },
+  {
+   "id": "zdania-04.049",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "tomar.peri.ir_a.2pl"
+   ],
+   "es": "¿Qué ___ de postre, chicos?",
+   "pl": "Co weźmiecie na deser, chłopaki?",
+   "whyPl": "Kelner lub gospodarz pyta o to, co zaraz zostanie zamówione, więc ir a i bezokolicznik: vais a tomar."
+  },
+  {
+   "id": "zdania-04.050",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "entrar.peri.estar_ger.2pl"
+   ],
+   "es": "¿___ ya en el estadio o seguís en la cola?",
+   "pl": "Wchodzicie już na stadion czy nadal stoicie w kolejce?",
+   "whyPl": "Pytanie dotyczy tego, co dzieje się w tej chwili, więc estar i gerundio: estáis entrando."
+  },
+  {
+   "id": "zdania-04.051",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ocurrir.subj.impf.3pl"
+   ],
+   "es": "Tomaron medidas para que no ___ más accidentes en el cruce.",
+   "pl": "Podjęto działania, żeby na skrzyżowaniu nie dochodziło do kolejnych wypadków.",
+   "whyPl": "Po para que w zdaniu o przeszłości stoi subjuntivo imperfecto: ocurrieran."
+  },
+  {
+   "id": "zdania-04.052",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "preguntar.nf.ger.none"
+   ],
+   "es": "Llegamos a la estación ___ a la gente por la calle.",
+   "pl": "Dotarliśmy na dworzec, pytając ludzi na ulicy o drogę.",
+   "whyPl": "Gerundio mówi tu, w jaki sposób te same osoby wykonały czynność: preguntando."
+  },
+  {
+   "id": "zdania-04.053",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "comprar.nf.part.none"
+   ],
+   "es": "Ya tengo ___ el billete para el tren de mañana.",
+   "pl": "Mam już kupiony bilet na jutrzejszy pociąg.",
+   "whyPl": "Po tener stoi imiesłów zgodny z rzeczownikiem w rodzaju męskim i liczbie pojedynczej (el billete): comprado."
+  },
+  {
+   "id": "zdania-04.054",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "cambiar.peri.ir_a.2sg"
+   ],
+   "es": "¿___ los zapatos que te regalaron?",
+   "pl": "Zamierzasz wymienić buty, które dostałeś w prezencie?",
+   "whyPl": "Chodzi o zamiar dotyczący przyszłości, więc ir a i bezokolicznik: vas a cambiar."
+  },
+  {
+   "id": "zdania-04.055",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "coger.peri.estar_ger.3pl"
+   ],
+   "es": "Mis tíos ___ aceitunas en el pueblo estos días.",
+   "pl": "Moi wujostwo w tych dniach zbierają na wsi oliwki.",
+   "whyPl": "Estos días wskazuje, że czynność trwa w ostatnich dniach, więc estar i gerundio: están cogiendo."
+  },
+  {
+   "id": "zdania-04.056",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "fijarse.peri.acabar_de.1sg"
+   ],
+   "es": "___ en que llevas gafas nuevas.",
+   "pl": "Dopiero teraz zauważyłem, że masz nowe okulary.",
+   "whyPl": "Spostrzeżenie nastąpiło przed chwilą, więc acabar de i bezokolicznik: me acabo de fijar."
+  },
+  {
+   "id": "zdania-04.057",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "conseguir.subj.impf.1sg"
+   ],
+   "es": "Si ___ esa beca, estudiaría un año en Italia.",
+   "pl": "Gdybym zdobył to stypendium, studiowałbym rok we Włoszech.",
+   "whyPl": "Warunek po si jest tylko wyobrażony, a w drugiej części stoi condicional, więc subjuntivo imperfecto: consiguiera."
+  },
+  {
+   "id": "zdania-04.058",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "intentar.nf.ger.none"
+   ],
+   "es": "Llevo una hora ___ conectar la impresora.",
+   "pl": "Od godziny próbuję podłączyć drukarkę.",
+   "whyPl": "Po llevar z określeniem czasu trwająca czynność przyjmuje formę gerundio: intentando."
+  },
+  {
+   "id": "zdania-04.059",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "producir.nf.part.none"
+   ],
+   "es": "Esta comarca siempre ha ___ un vino excelente.",
+   "pl": "W tej okolicy zawsze powstawało znakomite wino.",
+   "whyPl": "Po ha stoi imiesłów, który się nie zmienia: producido."
+  },
+  {
+   "id": "zdania-04.060",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "comer.peri.ir_a.2pl"
+   ],
+   "es": "¿Dónde ___ el domingo?",
+   "pl": "Gdzie zjecie obiad w niedzielę?",
+   "whyPl": "Pytanie dotyczy planów na niedzielę, więc ir a i bezokolicznik: vais a comer."
+  },
+  {
+   "id": "zdania-04.061",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "pagar.peri.estar_ger.1sg"
+   ],
+   "es": "Todavía ___ el préstamo de la moto.",
+   "pl": "Nadal spłacam pożyczkę na motocykl.",
+   "whyPl": "Spłacanie ciągle trwa w obecnym okresie, więc estar i gerundio: estoy pagando."
+  },
+  {
+   "id": "zdania-04.062",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "escuchar.peri.acabar_de.3sg"
+   ],
+   "es": "Mi madre ___ tu mensaje en el contestador.",
+   "pl": "Mama przed chwilą odsłuchała twoją wiadomość na automatycznej sekretarce.",
+   "whyPl": "Wiadomość odsłuchano przed chwilą, więc acabar de i bezokolicznik: acaba de escuchar."
+  },
+  {
+   "id": "zdania-04.063",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "necesitar.subj.impf.1sg"
+   ],
+   "es": "Si ___ ayuda con la mudanza, te llamaría sin dudarlo.",
+   "pl": "Gdybym potrzebował pomocy przy przeprowadzce, zadzwoniłbym do ciebie bez wahania.",
+   "whyPl": "Warunek po si jest tylko wyobrażony, a w drugiej części stoi condicional, więc subjuntivo imperfecto: necesitara."
+  },
+  {
+   "id": "zdania-04.064",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "suponer.nf.ger.none"
+   ],
+   "es": "Se equivocó ___ que la tienda abría los domingos.",
+   "pl": "Pomylił się, zakładając, że sklep jest otwarty w niedziele.",
+   "whyPl": "Gerundio mówi tu, w jaki sposób ta sama osoba popełniła błąd: suponiendo."
+  },
+  {
+   "id": "zdania-04.065",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "traer.nf.part.none"
+   ],
+   "es": "Mira, te he ___ unas naranjas del huerto de mi tío.",
+   "pl": "Zobacz, przyniosłam ci pomarańcze z sadu mojego wujka.",
+   "whyPl": "Po he stoi imiesłów, który się nie zmienia: traído."
+  },
+  {
+   "id": "zdania-04.066",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "perder.peri.ir_a.1pl"
+   ],
+   "es": "Date prisa o ___ el tren.",
+   "pl": "Pospiesz się, bo spóźnimy się na pociąg.",
+   "whyPl": "To coś, co zaraz może się stać, więc ir a i bezokolicznik: vamos a perder."
+  },
+  {
+   "id": "zdania-04.067",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "perderse.peri.estar_ger.1pl"
+   ],
+   "es": "Llegamos tarde y ___ el principio del concierto.",
+   "pl": "Spóźniamy się i właśnie omija nas początek koncertu.",
+   "whyPl": "Koncert trwa w tej chwili, więc estar i gerundio: nos estamos perdiendo."
+  },
+  {
+   "id": "zdania-04.068",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "votar.peri.acabar_de.3sg"
+   ],
+   "es": "El último vecino ___ y ya podemos contar.",
+   "pl": "Ostatni sąsiad właśnie zagłosował i możemy już liczyć głosy.",
+   "whyPl": "Głos oddano przed chwilą, więc acabar de i bezokolicznik: acaba de votar."
+  },
+  {
+   "id": "zdania-04.069",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "jugar.subj.impf.1sg"
+   ],
+   "es": "Mi madre me pedía que no ___ con la pelota en casa.",
+   "pl": "Mama prosiła mnie, żebym nie bawił się piłką w domu.",
+   "whyPl": "Me pedía stoi w przeszłości, więc po nim subjuntivo imperfecto: jugara."
+  },
+  {
+   "id": "zdania-04.070",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "buscar.nf.ger.none"
+   ],
+   "es": "Llevo toda la mañana ___ las gafas de sol.",
+   "pl": "Od samego rana szukam okularów przeciwsłonecznych.",
+   "whyPl": "Po llevar z określeniem czasu trwająca czynność przyjmuje formę gerundio: buscando."
+  },
+  {
+   "id": "zdania-04.071",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "defender.nf.part.none"
+   ],
+   "es": "El portero ha ___ muy bien su portería hoy.",
+   "pl": "Bramkarz bardzo dobrze bronił dziś swojej bramki.",
+   "whyPl": "Po ha stoi imiesłów, który się nie zmienia: defendido."
+  },
+  {
+   "id": "zdania-04.072",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "cumplir.peri.ir_a.2sg"
+   ],
+   "es": "¿Cuántos años ___ el mes que viene?",
+   "pl": "Ile lat skończysz w przyszłym miesiącu?",
+   "whyPl": "Pytanie dotyczy urodzin, które dopiero nadejdą, więc ir a i bezokolicznik: vas a cumplir."
+  },
+  {
+   "id": "zdania-04.073",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ganar.peri.estar_ger.1sg"
+   ],
+   "es": "Ahora ___ más que en mi antiguo trabajo.",
+   "pl": "Teraz zarabiam więcej niż w poprzedniej pracy.",
+   "whyPl": "Ahora mówi o obecnym okresie, który właśnie trwa, więc estar i gerundio: estoy ganando."
+  },
+  {
+   "id": "zdania-04.074",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "meter.peri.acabar_de.1pl"
+   ],
+   "es": "___ el pollo en el horno.",
+   "pl": "Właśnie włożyliśmy kurczaka do piekarnika.",
+   "whyPl": "Kurczak trafił do piekarnika przed chwilą, więc acabar de i bezokolicznik: acabamos de meter."
+  },
+  {
+   "id": "zdania-04.075",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "terminar.subj.impf.1sg"
+   ],
+   "es": "Mi jefa quería que ___ el informe antes del viernes.",
+   "pl": "Szefowa chciała, żebym skończył raport przed piątkiem.",
+   "whyPl": "Quería que stoi w przeszłości, więc po nim subjuntivo imperfecto: terminara."
+  },
+  {
+   "id": "zdania-04.076",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "utilizar.nf.ger.none"
+   ],
+   "es": "Ahorramos papel ___ las dos caras de cada hoja.",
+   "pl": "Oszczędzamy papier, używając obu stron każdej kartki.",
+   "whyPl": "Gerundio mówi tu, w jaki sposób te same osoby coś robią: utilizando."
+  },
+  {
+   "id": "zdania-04.077",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "mantener.nf.part.none"
+   ],
+   "es": "Hemos ___ el contacto desde que terminamos la carrera en Salamanca.",
+   "pl": "Utrzymujemy kontakt, odkąd skończyliśmy studia w Salamance.",
+   "whyPl": "Po hemos stoi imiesłów, który się nie zmienia: mantenido."
+  },
+  {
+   "id": "zdania-04.078",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "plantear.peri.ir_a.2pl"
+   ],
+   "es": "¿Le ___ vuestras dudas al profesor mañana?",
+   "pl": "Zamierzacie jutro przedstawić nauczycielowi swoje wątpliwości?",
+   "whyPl": "Pytanie dotyczy zamiaru na jutro, więc ir a i bezokolicznik: vais a plantear."
+  },
+  {
+   "id": "zdania-04.079",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "sacar.peri.estar_ger.2pl"
+   ],
+   "es": "¿Por qué ___ todos los libros de las cajas?",
+   "pl": "Dlaczego wyciągacie teraz wszystkie książki z pudeł?",
+   "whyPl": "Pytanie dotyczy czynności, która trwa w tej chwili, więc estar i gerundio: estáis sacando."
+  },
+  {
+   "id": "zdania-04.080",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "subir.peri.acabar_de.1pl"
+   ],
+   "es": "___ al tren y ya estamos buscando nuestros asientos.",
+   "pl": "Właśnie wsiedliśmy do pociągu i już szukamy swoich miejsc.",
+   "whyPl": "Wsiedliśmy przed chwilą, więc acabar de i bezokolicznik: acabamos de subir."
+  },
+  {
+   "id": "zdania-04.081",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "tocar.subj.impf.3sg"
+   ],
+   "es": "A Lucía le encantaría que su hijo ___ el violín.",
+   "pl": "Lucía bardzo by chciała, żeby jej syn grał na skrzypcach.",
+   "whyPl": "Po le encantaría que, przy innym podmiocie, stoi subjuntivo imperfecto: tocara."
+  },
+  {
+   "id": "zdania-04.082",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "explicar.nf.ger.none"
+   ],
+   "es": "El guía recorrió el museo ___ la historia de cada cuadro.",
+   "pl": "Przewodnik obszedł muzeum, opowiadając historię każdego obrazu.",
+   "whyPl": "Przewodnik jednocześnie szedł przez muzeum i opowiadał, a drugą czynność tego samego podmiotu wyraża gerundio: explicando."
+  },
+  {
+   "id": "zdania-04.083",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "vender.nf.part.none"
+   ],
+   "es": "Este mes hemos ___ más helados que en todo el invierno.",
+   "pl": "W tym miesiącu sprzedaliśmy więcej lodów niż przez całą zimę.",
+   "whyPl": "Po hemos stoi imiesłów, który się nie zmienia: vendido."
+  },
+  {
+   "id": "zdania-04.084",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "leer.peri.ir_a.2sg"
+   ],
+   "es": "¿___ el correo o prefieres que te lo resuma?",
+   "pl": "Przeczytasz maila czy wolisz, żebym ci go streścił?",
+   "whyPl": "Pytanie dotyczy zamiaru na najbliższą chwilę, więc ir a i bezokolicznik: vas a leer."
+  },
+  {
+   "id": "zdania-04.085",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "aparecer.peri.estar_ger.3sg"
+   ],
+   "es": "Últimamente mi pueblo ___ mucho en las noticias.",
+   "pl": "Ostatnio moja miejscowość często pojawia się w wiadomościach.",
+   "whyPl": "Últimamente mówi, że coś dzieje się w ostatnim czasie, więc estar i gerundio: está apareciendo."
+  },
+  {
+   "id": "zdania-04.086",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "quitar.peri.acabar_de.2pl"
+   ],
+   "es": "¡___ la silla en la que me iba a sentar!",
+   "pl": "Właśnie zabraliście krzesło, na którym miałem usiąść!",
+   "whyPl": "Krzesło zniknęło przed chwilą, więc acabar de i bezokolicznik: acabáis de quitar."
+  },
+  {
+   "id": "zdania-04.087",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "quitarse.subj.impf.2pl"
+   ],
+   "es": "Os pedí que ___ los zapatos antes de entrar.",
+   "pl": "Prosiłem, żebyście zdjęli buty przed wejściem.",
+   "whyPl": "Os pedí stoi w przeszłości, więc po que subjuntivo imperfecto: os quitarais."
+  },
+  {
+   "id": "zdania-04.088",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "acordarse.nf.ger.none"
+   ],
+   "es": "Mi abuelo pasa las tardes ___ de sus años de marinero.",
+   "pl": "Mój dziadek spędza popołudnia, wspominając lata, gdy był marynarzem.",
+   "whyPl": "Po pasar las tardes sposób spędzania czasu wyraża gerundio: acordándose."
+  },
+  {
+   "id": "zdania-04.089",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "aprobar.nf.part.none"
+   ],
+   "es": "El pleno ha ___ el presupuesto para arreglar la piscina municipal.",
+   "pl": "Rada zatwierdziła na sesji budżet na remont miejskiego basenu.",
+   "whyPl": "Po ha stoi imiesłów, który się nie zmienia: aprobado."
+  },
+  {
+   "id": "zdania-04.090",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "echar.peri.ir_a.3sg"
+   ],
+   "es": "Mi padre ___ la carta al buzón de la esquina.",
+   "pl": "Tata zaraz wrzuci list do skrzynki na rogu.",
+   "whyPl": "Wysłanie listu to zamiar na najbliższą chwilę, więc ir a i bezokolicznik: va a echar."
+  },
+  {
+   "id": "zdania-04.091",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "considerar.peri.estar_ger.1sg"
+   ],
+   "es": "___ apuntarme a clases de cerámica este otoño.",
+   "pl": "Zastanawiam się, czy nie zapisać się jesienią na zajęcia z ceramiki.",
+   "whyPl": "Namysł trwa właśnie teraz i decyzji jeszcze nie ma, więc estar i gerundio: estoy considerando."
+  },
+  {
+   "id": "zdania-04.092",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "comenzar.peri.acabar_de.1sg"
+   ],
+   "es": "___ un curso de cocina y estoy encantado.",
+   "pl": "Właśnie zacząłem kurs gotowania i jestem zachwycony.",
+   "whyPl": "Kurs ruszył dopiero co, więc acabar de i bezokolicznik: acabo de comenzar."
+  },
+  {
+   "id": "zdania-04.093",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "imaginar.subj.impf.3pl"
+   ],
+   "es": "Quería que mis oyentes ___ el pueblo como era hace cien años.",
+   "pl": "Chciałem, żeby moi słuchacze wyobrazili sobie wieś taką, jaka była sto lat temu.",
+   "whyPl": "Quería que stoi w przeszłości, więc po nim subjuntivo imperfecto: imaginaran."
+  },
+  {
+   "id": "zdania-04.094",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "referirse.nf.ger.none"
+   ],
+   "es": "Habló media hora de la crisis, ___ sobre todo al paro.",
+   "pl": "Mówił pół godziny o kryzysie, odnosząc się przede wszystkim do bezrobocia.",
+   "whyPl": "Refiriéndose opisuje sposób, w jaki ta sama osoba mówiła o kryzysie, więc gerundio: refiriéndose."
+  },
+  {
+   "id": "zdania-04.095",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "recibir.nf.part.none"
+   ],
+   "es": "No hemos ___ todavía la factura de la luz.",
+   "pl": "Nie dostaliśmy jeszcze rachunku za prąd.",
+   "whyPl": "Po hemos stoi imiesłów, który się nie zmienia: recibido."
+  },
+  {
+   "id": "zdania-04.096",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "andar.peri.ir_a.2pl"
+   ],
+   "es": "¿De verdad ___ hasta el faro con esta lluvia?",
+   "pl": "Naprawdę zamierzacie iść pieszo do latarni w taki deszcz?",
+   "whyPl": "Pytanie dotyczy zamiaru, który zaraz ma być zrealizowany, więc ir a i bezokolicznik: vais a andar."
+  },
+  {
+   "id": "zdania-04.097",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "resultar.peri.estar_ger.3pl"
+   ],
+   "es": "Las vacaciones en el norte ___ más tranquilas de lo esperado.",
+   "pl": "Wakacje na północy okazują się spokojniejsze, niż się spodziewaliśmy.",
+   "whyPl": "Wakacje nadal trwają i tak się właśnie układają, więc estar i gerundio: están resultando."
+  },
+  {
+   "id": "zdania-04.098",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "servir.peri.acabar_de.2sg"
+   ],
+   "es": "___ vino en mi vaso de agua.",
+   "pl": "Właśnie nalałeś wina do mojej szklanki na wodę.",
+   "whyPl": "To stało się przed chwilą, więc acabar de i bezokolicznik: acabas de servir."
+  },
+  {
+   "id": "zdania-04.099",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "decidir.subj.impf.3sg"
+   ],
+   "es": "Ojalá mi marido ___ de una vez dónde vamos de vacaciones.",
+   "pl": "Oby mój mąż wreszcie zdecydował, dokąd jedziemy na wakacje.",
+   "whyPl": "Po ojalá, przy życzeniu mało prawdopodobnym, stoi subjuntivo imperfecto: decidiera."
+  },
+  {
+   "id": "zdania-04.100",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "establecer.nf.ger.none"
+   ],
+   "es": "El club cambió las normas, ___ una cuota más baja para jóvenes.",
+   "pl": "Klub zmienił zasady, ustanawiając niższą składkę dla młodzieży.",
+   "whyPl": "Ustalenie niższej składki to sposób zmiany zasad przez ten sam klub, więc gerundio: estableciendo."
+  },
+  {
+   "id": "zdania-04.101",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "abrir.nf.part.none"
+   ],
+   "es": "Han ___ una panadería nueva justo debajo de mi casa.",
+   "pl": "Otworzyli nową piekarnię dokładnie pod moim mieszkaniem.",
+   "whyPl": "Po han stoi imiesłów, który się nie zmienia: abierto."
+  },
+  {
+   "id": "zdania-04.102",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "realizar.peri.ir_a.3pl"
+   ],
+   "es": "Los técnicos ___ una revisión del ascensor el jueves.",
+   "pl": "Technicy przeprowadzą w czwartek przegląd windy.",
+   "whyPl": "Przegląd jest zaplanowany na czwartek, więc ir a i bezokolicznik: van a realizar."
+  },
+  {
+   "id": "zdania-04.103",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "caer.peri.estar_ger.2sg"
+   ],
+   "es": "Creo que ___ otra vez en la misma trampa.",
+   "pl": "Myślę, że znowu wpadasz w tę samą pułapkę.",
+   "whyPl": "Wpadanie w pułapkę dzieje się właśnie teraz, więc estar i gerundio: estás cayendo."
+  },
+  {
+   "id": "zdania-04.104",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "caerse.peri.acabar_de.1sg"
+   ],
+   "es": "___ en las escaleras y me duele la rodilla.",
+   "pl": "Właśnie przewróciłem się na schodach i boli mnie kolano.",
+   "whyPl": "Upadek był przed chwilą, więc acabar de i bezokolicznik: me acabo de caer."
+  },
+  {
+   "id": "zdania-04.105",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "reconocer.subj.impf.1pl"
+   ],
+   "es": "Era importante que ___ nuestro error delante del cliente.",
+   "pl": "Ważne było, żebyśmy przyznali się do błędu przed klientem.",
+   "whyPl": "Era importante que jest w przeszłości, więc po nim subjuntivo imperfecto: reconociéramos."
+  },
+  {
+   "id": "zdania-04.106",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "mejorar.nf.ger.none"
+   ],
+   "es": "Mi padre va ___ desde que hace los ejercicios cada mañana.",
+   "pl": "Stan taty stopniowo się poprawia, odkąd co rano ćwiczy.",
+   "whyPl": "Po ir czynność postępującą stopniowo wyraża gerundio: mejorando."
+  },
+  {
+   "id": "zdania-04.107",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "apoyar.nf.part.none"
+   ],
+   "es": "Siempre me han ___ mis padres en los momentos difíciles.",
+   "pl": "Rodzice zawsze mnie wspierali w trudnych chwilach.",
+   "whyPl": "Po han stoi imiesłów, który się nie zmienia: apoyado."
+  },
+  {
+   "id": "zdania-04.108",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "crear.peri.ir_a.3sg"
+   ],
+   "es": "Mi prima ___ su propia marca de jabones.",
+   "pl": "Moja kuzynka zamierza stworzyć własną markę mydeł.",
+   "whyPl": "To plan kuzynki na przyszłość, więc ir a i bezokolicznik: va a crear."
+  },
+  {
+   "id": "zdania-04.109",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "olvidar.peri.estar_ger.3pl"
+   ],
+   "es": "Muchos jóvenes ___ cómo se escribe una carta a mano.",
+   "pl": "Wielu młodych ludzi zapomina dziś, jak się pisze list odręcznie.",
+   "whyPl": "Zapominanie to proces, który trwa obecnie, więc estar i gerundio: están olvidando."
+  },
+  {
+   "id": "zdania-04.110",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "sentir.peri.acabar_de.2sg"
+   ],
+   "es": "¿Tú también ___ un temblor en el suelo?",
+   "pl": "Ty też przed chwilą poczułeś, że podłoga zadrżała?",
+   "whyPl": "Pytanie dotyczy czegoś sprzed chwili, więc acabar de i bezokolicznik: acabas de sentir."
+  },
+  {
+   "id": "zdania-04.111",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "sentirse.subj.impf.3pl"
+   ],
+   "es": "Hicimos todo lo posible para que los invitados ___ cómodos.",
+   "pl": "Zrobiliśmy wszystko, żeby goście czuli się swobodnie.",
+   "whyPl": "Para que po czasowniku w przeszłości wymaga subjuntivo imperfecto: se sintieran."
+  },
+  {
+   "id": "zdania-04.112",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "escribir.nf.ger.none"
+   ],
+   "es": "Mi hermana se pasó la tarde ___ las invitaciones de la boda.",
+   "pl": "Moja siostra przez całe popołudnie wypisywała zaproszenia na ślub.",
+   "whyPl": "Po pasarse la tarde sposób spędzania czasu wyraża gerundio: escribiendo."
+  },
+  {
+   "id": "zdania-04.113",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "proponer.nf.part.none"
+   ],
+   "es": "Mi jefe me ha ___ trabajar desde casa los viernes.",
+   "pl": "Szef zaproponował mi pracę z domu w piątki.",
+   "whyPl": "Po ha stoi imiesłów, tu nieregularny, który się nie zmienia: propuesto."
+  },
+  {
+   "id": "zdania-04.114",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ayudar.peri.ir_a.2sg"
+   ],
+   "es": "¿___ a tu hermano con los deberes?",
+   "pl": "Zamierzasz pomóc bratu w lekcjach?",
+   "whyPl": "Pytanie dotyczy zamiaru, więc ir a i bezokolicznik: vas a ayudar."
+  },
+  {
+   "id": "zdania-04.115",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "garantizar.peri.estar_ger.2sg"
+   ],
+   "es": "Con ese contrato ___ la tranquilidad de tu familia.",
+   "pl": "Tą umową zapewniasz właśnie spokój swojej rodzinie.",
+   "whyPl": "Umowa zapewnia spokój już teraz, więc estar i gerundio: estás garantizando."
+  },
+  {
+   "id": "zdania-04.116",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "comentar.peri.acabar_de.2pl"
+   ],
+   "es": "___ justo lo que yo quería decir.",
+   "pl": "Właśnie wspomnieliście dokładnie o tym, co chciałem powiedzieć.",
+   "whyPl": "Uwaga padła przed chwilą, więc acabar de i bezokolicznik: acabáis de comentar."
+  },
+  {
+   "id": "zdania-04.117",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "repetir.subj.impf.1pl"
+   ],
+   "es": "La profesora quería que ___ el diálogo en parejas.",
+   "pl": "Nauczycielka chciała, żebyśmy powtórzyli dialog w parach.",
+   "whyPl": "Quería que stoi w przeszłości, więc po nim subjuntivo imperfecto: repitiéramos."
+  },
+  {
+   "id": "zdania-04.118",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "bajar.nf.ger.none"
+   ],
+   "es": "Me torcí el tobillo ___ las escaleras del metro.",
+   "pl": "Skręciłem kostkę, schodząc po schodach do metra.",
+   "whyPl": "Gerundio mówi, przy jakiej czynności tej samej osoby to się stało: bajando."
+  },
+  {
+   "id": "zdania-04.119",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "morir.nf.part.none"
+   ],
+   "es": "Cuando llegamos al hospital, el abuelo ya había ___.",
+   "pl": "Kiedy dotarliśmy do szpitala, dziadek już nie żył.",
+   "whyPl": "Po había stoi imiesłów, który się nie zmienia: muerto."
+  },
+  {
+   "id": "zdania-04.120",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "pretender.peri.ir_a.2sg"
+   ],
+   "es": "No ___ que lo limpie todo yo solo, ¿verdad?",
+   "pl": "Chyba nie będziesz oczekiwać, że sam wszystko posprzątam, prawda?",
+   "whyPl": "Mówiący z niedowierzaniem pyta o czyjś zamiar, więc ir a i bezokolicznik: vas a pretender."
+  },
+  {
+   "id": "zdania-04.121",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "continuar.peri.estar_ger.3pl"
+   ],
+   "es": "Esta semana los albañiles ___ la reforma que dejaron a medias.",
+   "pl": "W tym tygodniu murarze kontynuują remont, który przerwali w połowie.",
+   "whyPl": "Esta semana pokazuje, że czynność trwa w obecnym okresie, więc estar i gerundio: están continuando."
+  },
+  {
+   "id": "zdania-04.122",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "funcionar.subj.impf.3sg"
+   ],
+   "es": "Si el ascensor ___, no tendríamos que subir andando.",
+   "pl": "Gdyby winda działała, nie musielibyśmy wchodzić po schodach.",
+   "whyPl": "Warunek po si jest tylko wyobrażony, a w drugiej części stoi condicional, więc subjuntivo imperfecto: funcionara."
+  },
+  {
+   "id": "zdania-04.123",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "sufrir.nf.ger.none"
+   ],
+   "es": "Lleva meses ___ dolores de espalda por trabajar sentado.",
+   "pl": "Od miesięcy cierpi na bóle pleców, bo pracuje na siedząco.",
+   "whyPl": "Po llevar z określeniem czasu czynność, która wciąż trwa, wyraża gerundio: sufriendo."
+  },
+  {
+   "id": "zdania-04.124",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "depender.nf.part.none"
+   ],
+   "es": "Nunca he ___ de nadie para arreglar cosas en casa.",
+   "pl": "Nigdy nie byłem od nikogo zależny przy domowych naprawach.",
+   "whyPl": "Po he stoi imiesłów, który się nie zmienia: dependido."
+  },
+  {
+   "id": "zdania-04.125",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "evitar.peri.ir_a.2pl"
+   ],
+   "es": "Si salís antes de las siete, ___ el calor.",
+   "pl": "Jeśli wyjdziecie przed siódmą, unikniecie upału.",
+   "whyPl": "To przewidywany skutek spełnienia warunku, więc ir a i bezokolicznik: vais a evitar."
+  }
+ ]
+}

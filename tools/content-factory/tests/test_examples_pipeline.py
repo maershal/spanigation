@@ -10,8 +10,7 @@ import pytest
 from factory.check import problems
 from factory.drafts import digest
 from factory.examples_build import build, build_files, read_accepted, split
-from factory.export import WAVES
-from factory.examples_export import APPROVED, CONTENT, FIFTH_PACK, SILENT, InputError, LATER, LATER_PACKS, Library, approved, cut, everything, export_batches, join, targets
+from factory.examples_export import APPROVED, CONTENT, FIFTH_PACK, SILENT, InputError, LATER, LATER_PACKS, LATEST, Library, approved, cut, everything, export_batches, join, targets
 from factory.examples_validate import RULE_OF, RULES, check_item, read_batch, sentence_key, validate, validate_files, voseo
 from factory.export import TOOL
 
@@ -63,9 +62,7 @@ def test_library_has_the_same_packs_in_the_same_order_as_the_app():
     # A pack left out here must not know any other verb, nor a form of a tense that has sentences.
     whole = join(json.loads((CONTENT / f"{name}.json").read_text("utf-8")) for name in ["talia-startowa-01", *listed])
     exported = everything()
-    silent = {category for wave, _, category, _ in WAVES if wave == "B"}
-    forms = {id_: form for id_, form in whole.forms.items() if form["category"] not in silent}
-    assert whole.verbs == exported.verbs and forms == exported.forms
+    assert whole.verbs == exported.verbs and whole.forms == exported.forms
     assert len(APPROVED) == 21
 
 
@@ -91,28 +88,38 @@ def test_later_tenses_and_one_pack_can_be_exported_alone(tmp_path):
     export_batches("m", tmp_path / "top", later=True, top=100)
     items = [i for path in (tmp_path / "top").glob("*.json") for i in read_batch(path)["items"]]
     assert len(items) == 384 and len({i["verbId"] for i in items}) == 100
+    export_batches("m", tmp_path / "latest", latest=True, top=200)
+    items = [i for path in (tmp_path / "latest").glob("*.json") for i in read_batch(path)["items"]]
+    assert len(items) == 1153 and {i["category"] for i in items} == set(LATEST) and len({i["verbId"] for i in items}) == 200
     export_batches("m", tmp_path / "pack", pack="czasowniki-431-550")
     items = [i for path in (tmp_path / "pack").glob("*.json") for i in read_batch(path)["items"]]
     assert len(items) == 1181 and len({i["verbId"] for i in items}) == 120
-    for wrong in ({"pack": "zdania-404"}, {"top": 0}, {"later": True, "tier": "s"}):
+    for wrong in ({"pack": "zdania-404"}, {"top": 0}, {"later": True, "tier": "s"}, {"latest": True, "tier": "s"}, {"later": True, "latest": True}):
         with pytest.raises(InputError):
             export_batches(**{"tier": "m", "out": tmp_path / "wrong"} | wrong)
 
 
 def test_every_pair_of_the_library_that_got_sentences_has_exactly_one():
-    """No natural sentence was found for "no noten"."""
+    """No natural sentence was found for "no noten". The six latest tenses have sentences only for the 200 most frequent
+    verbs, without a few that nobody would say, such as "acabo de funcionar"."""
     packs = [json.loads(path.read_text("utf-8")) for path in sorted(CONTENT.glob("przyklady-*.json"))]
     forms = everything().forms
     pairs = Counter((forms[e["formId"]]["verbId"], forms[e["formId"]]["category"]) for pack in packs for e in pack["examples"])
-    assert set(pairs.values()) == {1} and len(pairs) == 5366
+    assert set(pairs.values()) == {1} and len(pairs) == 6507
     missing = everything().pairs() - pairs.keys()
-    assert {(verb, category) for verb, category in missing if category != "imp.aff" or verb not in SILENT} == {("notar", "imp.neg")}
+    older = {(verb, category) for verb, category in missing if category not in LATEST}
+    assert {(verb, category) for verb, category in older if category != "imp.aff" or verb not in SILENT} == {("notar", "imp.neg")}
+    started = {verb for verb, category in pairs if category in LATEST}
+    left_out = [category for verb, category in missing if category in LATEST and verb in started]
+    assert len(started) == 200 and Counter(left_out) == {"peri.acabar_de": 11, "peri.ir_a": 1}
 
 
-def test_gaps_repeat_the_example_sentences_with_a_reason():
-    whole = {e["formId"]: e for e in json.loads((CONTENT / "przyklady-1-100-nowsze-czasy.json").read_text("utf-8"))["examples"]}
-    exercises = json.loads((CONTENT / "zdania-03.json").read_text("utf-8"))["exercises"]
-    assert len(exercises) == 128
+@pytest.mark.parametrize("gaps, sentences, count", [
+    ("zdania-03", "przyklady-1-100-nowsze-czasy", 128), ("zdania-04", "przyklady-1-200-najnowsze-czasy", 125)])
+def test_gaps_repeat_the_example_sentences_with_a_reason(gaps, sentences, count):
+    whole = {e["formId"]: e for e in json.loads((CONTENT / f"{sentences}.json").read_text("utf-8"))["examples"]}
+    exercises = json.loads((CONTENT / f"{gaps}.json").read_text("utf-8"))["exercises"]
+    assert len(exercises) == count
     for exercise in exercises:
         example = whole[exercise["formIds"][0]]
         written = example["es"][example["targetStart"]:example["targetEnd"]]
@@ -126,6 +133,23 @@ def test_prohibitions_keep_no_and_the_pronoun_together():
               "allowedAnswers": ["no te levantes"], "noCommands": False}
     record, errors = check_item(wanted, reply(wanted, "No te levantes todavía, que es temprano.", "Nie wstawaj jeszcze, jest wcześnie."), everything())
     assert not errors and record["targetStart"] == 0
+
+
+@pytest.mark.parametrize("category, person, answer, sentence, codes", [
+    ("peri.ir_a", "1sg", "me voy a levantar", "Mañana me voy a levantar a las seis.", []),
+    ("peri.ir_a", "1sg", "voy a levantarme", "Mañana voy a levantarme a las seis.", []),
+    ("peri.estar_ger", "1sg", "me estoy levantando", "Ahora mismo me estoy levantando de la cama.", []),
+    ("peri.ir_a", "1sg", "voy a levantarme", "Mañana me voy a levantarme a las seis.", ["DOUBLE_PRONOUN"]),
+    ("nf.ger", "none", "levantándose", "Mi padre sigue levantándose a las seis.", []),
+    ("nf.part", "none", "levantado", "Hoy nos hemos levantado muy tarde.", []),
+])
+def test_the_pronoun_of_the_latest_tenses_has_its_places(category, person, answer, sentence, codes):
+    form_id = f"levantarse.{category}.{person}"
+    wanted = {"id": f"ex-t.{form_id}.01", "verbId": "levantarse", "lemma": "levantarse", "pl": "wstawać", "rank": None, "pronominal": True,
+              "category": category, "person": person, "formId": form_id, "answer": answer,
+              "allowedAnswers": everything().forms[form_id]["answers"], "noCommands": False}
+    _, errors = check_item(wanted, reply(wanted, sentence, "To jest polskie zdanie o wstawaniu."), everything())
+    assert [error["code"] for error in errors] == codes
 
 
 def test_missing_forms_are_left_out():

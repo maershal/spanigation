@@ -24,8 +24,10 @@ APPROVED = (
 )
 FIFTH_PACK = "czasowniki-401-430"
 LATER_PACKS = tuple(f"czasowniki-1-400-{name}" for name in ("pluscuamperfecto", "condicional", "zakazy", "subjuntivo-presente")) + (
-    "czasowniki-401-430-kolejne-czasy", "czasowniki-431-550")
+    "czasowniki-401-430-kolejne-czasy", "czasowniki-431-550") + tuple(f"czasowniki-1-400-{name}" for name in (
+    "ir-a", "acabar-de", "gerundio", "estar-gerundio", "participio", "subjuntivo-imperfecto")) + ("czasowniki-401-550-kolejne-czasy",)
 LATER = ("ind.plup", "ind.cond", "subj.pres", "imp.neg")
+LATEST = ("subj.impf", "nf.ger", "nf.part", "peri.ir_a", "peri.estar_ger", "peri.acabar_de")
 SILENT = NO_COMMANDS | NO_COMMANDS_FIFTH | NO_COMMANDS_SIXTH
 SIMPLE = ("1sg", "3sg", "3pl", "2sg", "1pl", "2pl")  # which person the smallest set prefers
 CYCLE = ("1sg", "3sg", "2sg", "1pl", "3pl", "2pl")
@@ -135,7 +137,7 @@ def targets(library: Library, tier: str, prefix: str, categories: tuple[str, ...
             if tier == "s" and category != "ind.pres" or category == "imp.aff" and silent:
                 continue
             there = persons[verb["id"], category]
-            order = [p for p in (SIMPLE if tier == "s" else CYCLE) if p in there]
+            order = [p for p in (SIMPLE if tier == "s" else CYCLE) if p in there] or there
             first = 0 if tier == "s" else places[verb["id"]] + number
             chosen = [order[(first + step) % len(order)] for step in range(TIERS[tier])]
             for step, person in enumerate(chosen):
@@ -171,15 +173,18 @@ def cut(items: list[dict], verbs: int, limit: int) -> list[list[dict]]:
 
 def export_batches(tier: str, out: Path, batch_verbs: int = 12, max_items: int = 72, with_fifth: bool = False,
                    prefix: str | None = None, resume: Path | None = None, force: bool = False, later: bool = False,
-                   top: int | None = None, pack: str | None = None) -> list[str]:
+                   top: int | None = None, pack: str | None = None, latest: bool = False) -> list[str]:
     """Writes batch_NNN.json files and returns a summary."""
     prefix = prefix or f"ex-{tier}"
     if batch_verbs < 1 or max_items < 1:
         raise InputError("--batch-verbs i --max-items muszą być dodatnie")
     if not PREFIX.fullmatch(prefix):
         raise InputError("--pack-prefix może mieć tylko małe litery a–z, cyfry, - i _")
-    if later and tier == "s":
-        raise InputError("--later-tenses nie łączy się z --tier s, bo ten zestaw ma tylko presente")
+    if later and latest:
+        raise InputError("Podaj --later-tenses albo --latest-tenses, nie oba naraz")
+    if (later or latest) and tier == "s":
+        raise InputError("--later-tenses i --latest-tenses nie łączą się z --tier s, bo ten zestaw ma tylko presente")
+    categories = LATER if later else LATEST if latest else CATEGORIES
     if top is not None and top < 1:
         raise InputError("--top musi być dodatnie")
     if pack is not None:
@@ -188,9 +193,9 @@ def export_batches(tier: str, out: Path, batch_verbs: int = 12, max_items: int =
             raise InputError(f"Nie ma zatwierdzonej paczki {pack} z formami")
         inside = {form["id"] for p in library.packs if p["packId"] == pack for form in p["forms"]}
         library = Library(library.packs, library.verbs, {i: f for i, f in library.forms.items() if i in inside}, library.gaps)
-        wanted = targets(library, tier, prefix, LATER if later else CATEGORIES)
+        wanted = targets(library, tier, prefix, categories)
     else:
-        wanted = targets(approved(with_fifth, later), tier, prefix, LATER if later else CATEGORIES)
+        wanted = targets(approved(with_fifth, later or latest), tier, prefix, categories)
     if top is not None:
         chosen = set(list(dict.fromkeys(item["verbId"] for item in wanted))[:top])
         wanted = [item for item in wanted if item["verbId"] in chosen]
