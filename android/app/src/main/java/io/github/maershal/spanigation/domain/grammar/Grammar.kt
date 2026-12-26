@@ -108,6 +108,13 @@ sealed interface GrammarBlock {
         }
     }
 
+    /** A drawing that shows the rule at a glance. Everything it says stands in its texts too. */
+    data class Picture(val titlePl: String, val content: PictureContent) : GrammarBlock {
+        init {
+            require(titlePl.isNotBlank()) { "A picture without a title" }
+        }
+    }
+
     /** The way to another guide, after a sentence saying why. */
     data class CrossLink(val guideId: String, val text: List<TextSpan>) : GrammarBlock
 }
@@ -166,8 +173,8 @@ data class TimelineScene(
  * text is shown as a draft. As with APPROVED_LIBRARY, never copy a hash here without the owner's consent to that text.
  */
 val APPROVED_GUIDES: Map<String, String> = mapOf(
-    "ser-vs-estar" to "efa29607d0cdfe06800ced2f074e5ea28361066312397062ca7b02a0c281193f",
-    "por-vs-para" to "b44193989ab7d397abb0588554c0dded35e3afaf7ff1e5405ea639a04eaf1e86",
+    "ser-vs-estar" to "9211237afd1bdc8505ccbcace61182c6d82898e20d087bee33d212a0142f452d",
+    "por-vs-para" to "3f680dfbc6dfea685ae487e0110ce09b9257d0aff65504276340b76b7ab07a8a",
     "subjuntivo" to "1395bc2e50c987f6a77d1c5c91b5682cac11933f1eefe804cdf32fdd27268905",
     "indefinido-vs-imperfecto" to "76a2c7eec74401c9148c1ccc1856b3923f4a65b1367f116e0ce78f29f6c5bc35",
     "imperativo-zaimki" to "debe3043e3b4b75480adf135942163bc866b6cec03978c53061d6d3aca664065",
@@ -175,15 +182,15 @@ val APPROVED_GUIDES: Map<String, String> = mapOf(
     "zaimki-osobowe-i-ty" to "b417e46641a4c0847fddc68f09530d28d9762f75070e83c32158db49c15c5925",
     "przymiotniki-i-stopniowanie" to "8d6775d692bf988632b05f3774a40dea5b8c0f589d86de2354df69b90cb636ac",
     "pytania-i-przeczenia" to "b87d04b64c79a6bef46a5a5669a6de8daa9a8f28f809e519587df56337af1872",
-    "przyimki-podstawowe" to "fb38112ac74c30244ab71a4eac9cdf0691a75cae65c839a0873618b615f288aa",
-    "alfabet-sylaby-akcent" to "a958fa44f34f739d334051d162f87eccd7a483592a52a7c75bdbf1a51135c848",
-    "gustar-i-podobne" to "fe9f376ebffe2e15ce95454ef0e874451d6295aa3800cb19ee1cba88c595c369",
-    "zaimki-lo-la-le" to "9694cf23c8a2aacc240ba73268bcf00df944298b80da426324e27ba3dbe0b76b",
-    "od-kiedy-hace-desde" to "efc3932108b78e7dbcc914ee536fab42edaeeaf10ecd8433b18e5883fd49a647",
-    "falszywi-przyjaciele" to "5380bbc0b9780b76908053e22df7ed8f0adf9cc7022483873be21551215a8238",
-    "saber-vs-conocer" to "2ccf85f35ff401ac94ba0232fa3b34e51658901a1fa38acb9fac8221a2278879",
+    "przyimki-podstawowe" to "d618c41e93330ef15de0aee1ebcbb436a48228f86cc3fdf94e18528b247854f1",
+    "alfabet-sylaby-akcent" to "929734a6d03178a60925121ed68a36002e05ddbbac11ca976cb75f3eda1acd74",
+    "gustar-i-podobne" to "909978eb245656d4539cb00031501603401708d941831c90aa050a1088ec2460",
+    "zaimki-lo-la-le" to "b81a752caffd68e512f705b64d961ab5788dd36aadd2f3c9f9985347673237f5",
+    "od-kiedy-hace-desde" to "57889ff45e8f830d6fa8cb106d31d502ce703d6611d159f1ca895ced9864c688",
+    "falszywi-przyjaciele" to "a2b7deab89ab66a3f9303fadd079f02158ebc95c21d04e238c1d0888d0b518d2",
+    "saber-vs-conocer" to "db169acb104302b5de8b7380e0dc77aad1756945fab741b592861475deae5151",
     "rozne-znaczenia-se" to "ff52e8124bde6b08d7688d05855bae8024ad5c6fea340c1f90857901ca08c439",
-    "zdania-z-si" to "b20cfa7ec8b799182a51f5ed5eac0e073acdf160bcce20da4da511f803e4694e",
+    "zdania-z-si" to "7cd7eee60770d7705b99200cdd5c94a5b3ec5c2ee085e0da09780fd604aafa11",
     "czasowniki-z-przyimkami" to "8cf1b296a854199137257910d0bf06be037586fef8b977ece2833a797f3ede27",
-    "muy-czy-mucho" to "6e594aa88c0ebc68d5299b173391d2946edce3120e8407726c0961b38bd8217d",
+    "muy-czy-mucho" to "5369ad74e3e65af1bfdc6332db5a4e257c244fccbf9ac5a3a148318ff670e8b7",
 )

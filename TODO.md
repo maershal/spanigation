@@ -291,7 +291,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Zdania dla 400 czasowników: 2338 w pięciu paczkach `content/przyklady-*.json` (2026-12-24).
 - [x] Zdania dla 30 haseł z paczki `czasowniki-401-430` i dla 120 nowych czasowników (2026-12-26).
 - [x] Zdania w *condicional*, zakazach, *subjuntivo presente* i *pluscuamperfecto* dla pozostałych 300 z pierwszych 400 czasowników (2026-12-26).
-- [ ] Emulator: `StarterDeckTest` z 5366 przykładami.
+- [x] Emulator: `StarterDeckTest` z 5366 przykładami.
 - [x] Emulator: `StarterDeckTest`, `MainActivityTest` i `LibraryRepositoryTest` z biblioteką 550 czasowników.
 - [x] Porównać czasowniki 401–550 z Wikisłownikiem (`factory compare`): bez błędów (2026-12-26).
 - [ ] Telefon właściciela: przyjąć nowe paczki w „Importuj paczkę”.
@@ -492,3 +492,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Właściciel: potwierdzić, że poziomy regularne pomijają czasowniki z obocznością, np. *demostramos* (na razie decyzja koordynatora z 2026-12-26).
 - [x] Kamienie 6 i 7 pytają zdaniami z paczki `zdania-03` (2026-12-26).
 - [ ] Po zatwierdzeniu fali C dopisać poziomy na końcu `CourseCatalog`. Identyfikatory obecnych nie mogą się zmienić, bo są zapisane w bazie.
+
+## Po grafikach w przewodnikach
+- [ ] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`.
+- [ ] Na telefonie z TalkBackiem: czy każda scenka jest czytana jako całość, a hiszpańskie słowa czyta głos hiszpański.
+- [ ] Pomysły na kolejne grafiki, bez szkiców: rozkazy z zaimkami (klocki), stopniowanie (słupki), *tú* i *usted* (siatka), *subjuntivo* (drzewko wyboru).

@@ -590,6 +590,8 @@
     <string name="grammar_quiz_done">Na dziś to wszystkie zdania z tego tematu. Następna powtórka: %1$s.</string>
     <string name="grammar_quiz_open">Masz rozpoczęty quiz. Najpierw go dokończ albo zakończ w zakładce Quizy.</string>
 
+    <string name="picture_becomes">%1$s zmienia się w %2$s</string>
+    <string name="picture_stress">%1$s, akcent na sylabie %2$s</string>
     <string name="timeline_explore">Odkrywaj</string>
     <string name="timeline_practice">Ćwicz</string>
     <string name="timeline_explore_hint">Przesuń pasek palcem albo wybierz położenie. Zdanie zmieni się razem z nim.</string>

@@ -14,6 +14,8 @@ import io.github.maershal.spanigation.domain.grammar.GuideCatalog
 import io.github.maershal.spanigation.domain.grammar.GuideIcon
 import io.github.maershal.spanigation.domain.grammar.GuideMeta
 import io.github.maershal.spanigation.domain.grammar.GuideTopic
+import io.github.maershal.spanigation.domain.grammar.PictureContent
+import io.github.maershal.spanigation.domain.grammar.SceneArt
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
 import io.github.maershal.spanigation.domain.library.ContentTrust
@@ -198,6 +200,43 @@ class GrammarContentTest {
         }
     }
 
+    @Test
+    fun elevenGuidesHaveOnePictureEach() {
+        val pictures = guides.associate { guide -> guide.id to guide.blocks.filterIsInstance<GrammarBlock.Picture>() }.filterValues { it.isNotEmpty() }
+        assertEquals(
+            setOf(
+                "por-vs-para", "od-kiedy-hace-desde", "gustar-i-podobne", "przyimki-podstawowe", "zaimki-lo-la-le", "muy-czy-mucho",
+                "saber-vs-conocer", "alfabet-sylaby-akcent", "ser-vs-estar", "zdania-z-si", "falszywi-przyjaciele",
+            ),
+            pictures.keys,
+        )
+        for ((id, all) in pictures) assertEquals(id, 1, all.size)
+        val drawn = pictures.values.flatten().map { it.content }.filterIsInstance<PictureContent.Scenes>().flatMap { it.scenes }.mapNotNull { it.art }
+        assertEquals("Every drawing is used once", SceneArt.entries.toSet(), drawn.toSet())
+        assertEquals(drawn.size, drawn.distinct().size)
+    }
+
+    @Test
+    fun brokenPicturesAreRefused() {
+        fun text(id: String) = Guides.files.single { it.nameWithoutExtension == id }.readText()
+        val accents = text("alfabet-sylaby-akcent")
+        val time = text("od-kiedy-hace-desde")
+        val coffee = text("gustar-i-podobne")
+        val changes = mapOf(
+            "an unknown drawing" to (time to time.replaceFirst("\"since-moment\"", "\"moon\"")),
+            "a small drawing on an axis" to (time to time.replaceFirst("\"since-moment\"", "\"house\"")),
+            "an unknown colour" to (coffee to coffee.replaceFirst("\"tone\": \"thing\"", "\"tone\": \"red\"")),
+            "a stress without its syllable" to (accents to accents.replaceFirst("\"stressed\": 0", "\"stressed\": 5")),
+            "a mark beside the stress" to (accents to accents.replaceFirst(Regex("\"ca\"(?=,\\s*\"fé\")"), "\"cá\"")),
+            "a missing title" to (time to time.replaceFirst("Trwa czy już się stało", " ")),
+        )
+        for ((name, change) in changes) {
+            val (whole, broken) = change
+            assertTrue(name, broken != whole)
+            assertThrows(name, IllegalArgumentException::class.java) { parseGuide(broken) }
+        }
+    }
+
     private fun GrammarGuide.texts(): List<String> = listOf(titlePl, summaryPl) + keywords + sections.map { it.titlePl } + blocks.flatMap { block ->
         fun whole(spans: List<TextSpan>) = spans.joinToString("") { it.text }
         when (block) {
@@ -208,6 +247,18 @@ class GrammarContentTest {
             is GrammarBlock.TimeSlider -> block.scenes.flatMap { scene ->
                 listOf(scene.titlePl, scene.anchorLabelPl, scene.eventLabelPl) + scene.axisLabels +
                     scene.variants.flatMap { listOf(it.labelPl, it.example.es, it.example.pl, it.example.whyPl) }
+            }
+            is GrammarBlock.Picture -> listOf(block.titlePl) + when (val content = block.content) {
+                is PictureContent.Scenes -> content.axis?.run { listOfNotNull(beforePl, nowPl, afterPl) }.orEmpty() +
+                    content.scenes.flatMap { scene ->
+                        listOfNotNull(scene.labelPl, scene.pl, whole(scene.text).ifEmpty { null }) + (scene.tiles + scene.becomes).map { it.text }
+                    }
+                is PictureContent.Syllables -> content.groups.flatMap { group -> listOf(group.titlePl) + group.words.flatMap { listOf(it.labelPl, it.word) } }
+                is PictureContent.Branches -> listOf(content.startPl, content.questionPl) +
+                    content.branches.flatMap { branch -> listOf(branch.answer, branch.notePl) + branch.cases.flatMap { listOf(it.labelPl, whole(it.text)) } }
+                is PictureContent.Border -> content.sides.flatMap { side ->
+                    listOf(side.word, side.notePl, whole(side.example)) + side.uses.flatMap { listOf(it.wordPl) + it.itemsPl }
+                }
             }
             is GrammarBlock.InlineQuizRef -> listOf(block.titlePl, block.topic)
             is GrammarBlock.CrossLink -> listOf(whole(block.text))

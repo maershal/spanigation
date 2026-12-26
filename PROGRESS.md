@@ -64,6 +64,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - Ćwiczenia i Poradnik prowadzą do siebie nawzajem. „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania pokazują pasujący przewodnik, a przewodnik ma kartę „Poćwicz w ćwiczeniach”. Runda otwarta z przewodnika bierze najpierw jego karty lub zdania i dopełnia się pozostałymi, a „Nowa runda” losuje już ze wszystkich.
 
 - „Suwak czasu” w przewodniku „Indefinido vs imperfecto” zmienia czas zdania razem z położeniem zdarzenia na osi. W „Ćwicz” użytkownik ustawia pasek do podanego zdania. Wynik zostaje tylko na ekranie.
+- Jedenaście przewodników ma grafikę: scenki, oś czasu, słowa pocięte na sylaby, drzewko wyboru *muy* lub *mucho* albo granicę między *saber* i *conocer*. Przy dużym tekście części stają jedna pod drugą.
 
 - „Kopia zapasowa” w „Ustawieniach” zapisuje całą bazę, ustawienia i przeczytane przewodniki do jednego pliku w wybranym miejscu. Sukces ogłasza dopiero po ponownym odczytaniu tego pliku i porównaniu sumy SHA-256. Plik nie jest zaszyfrowany.
 
@@ -250,6 +251,20 @@ Zasady szacunku i zachowania:
 - Każda runda rozpoczęta w „Postępach”, także „Powtórz błędy”, wraca do „Postępów”.
 
 Wymagające właściciela: Pixel 8 Pro w obu motywach (wskaźniki, pasek A1–C2, trzyczęściowy pasek błędów) i TalkBack.
+
+## Grafiki w przewodnikach
+
+2026-12-26 ([decyzja](DECISIONS.md) 340). Po jednej grafice w 11 przewodnikach, wybranych przez właściciela ze szkiców. Dotychczasowe teksty przewodników, `docs/`, baza i uprawnienia są bez zmian.
+
+Wykonane w chmurze:
+- 537 testów lokalnych, lint bez błędów i kompilacja, także testów na emulator.
+- `GrammarFlowTest` (z 4 nowymi testami), `GrammarNavigationTest` i `GuideHubFlowTest` w Robolectric, bez błędów. To nie zastępuje emulatora.
+- Obejrzane zrzuty każdej grafiki: 411 dp w obu motywach, 360 dp z tekstem 115% i 320 dp z tekstem 200%.
+- `spanish-checker`: 2 błędy i 5 uwag, poprawione poza jedną (*la carpeta* zostaje wśród słów podobnych do polskich, z dopiskiem „ang.”); ponowna kontrola bez błędów.
+
+Niewykonane: testy na emulatorze.
+
+Wymagające właściciela: obejrzenie grafik na Pixelu 8 Pro w obu motywach i TalkBack.
 
 ## Przewodniki gramatyczne, fala 2
 
@@ -520,8 +535,9 @@ Dla właściciela na Pixelu 8 Pro: czy „Mówię” widać od razu na pierwszej
 - *Apetecer*, *consistir*, *costar*, *significar*, *afectar* i *sonar* mają zdania w 3. osobie, bo w innych brzmiały sztucznie.
 - *Notar* nie ma zdania z zakazem: *no noten* nie występuje naturalnie. To jedyna taka para w bibliotece.
 - Testy zdań w narzędziu (122), testy lokalne aplikacji (535 z 535), lint i kompilacja testów ekranowych bez błędów.
+- Emulator, na `88e67e3`: `StarterDeckTest` i `MainActivityTest`, 42 z 42. Baza ma 28,3 MB (wcześniej 27,8), próbny APK 20,7 MB, a pierwsze wczytanie trwa 30–32 s, tyle co przed zmianą.
 
-Niewykonane: `StarterDeckTest` na emulatorze z nową liczbą przykładów, telefon właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
+Niewykonane: telefon właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## 550 czasowników i zdania w dziesięciu czasach
 
