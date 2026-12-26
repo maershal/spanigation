@@ -65,6 +65,7 @@ import io.github.maershal.spanigation.ui.CardIconButton
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
+import io.github.maershal.spanigation.ui.WithTenseTile
 import io.github.maershal.spanigation.ui.course.titleOf
 import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.polishPlural
@@ -358,9 +359,11 @@ private fun HardestForm(form: HardForm, onOpen: (FormSlot) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f)) {
-            SecondaryText(AnnotatedString(stringResource(R.string.today_hardest)))
-            Text(spanish("${form.lemma} · ${slotLabel(form.slot)}"), style = MaterialTheme.typography.titleMedium)
+        WithTenseTile(form.slot.category, 32.dp, Modifier.weight(1f)) {
+            Column {
+                SecondaryText(AnnotatedString(stringResource(R.string.today_hardest)))
+                Text(spanish("${form.lemma} · ${slotLabel(form.slot)}"), style = MaterialTheme.typography.titleMedium)
+            }
         }
         Icon(
             painter = painterResource(R.drawable.ic_chevron_right),

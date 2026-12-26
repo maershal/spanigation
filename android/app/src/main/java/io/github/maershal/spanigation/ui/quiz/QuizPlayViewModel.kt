@@ -29,6 +29,7 @@ import io.github.maershal.spanigation.domain.library.FormTitle
 import io.github.maershal.spanigation.domain.library.HintPermission
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.PracticeTarget
+import io.github.maershal.spanigation.domain.library.explains
 import io.github.maershal.spanigation.domain.library.verbMarks
 import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
@@ -364,9 +365,12 @@ class QuizPlayViewModel(
             answers = question.answers,
             whyPl = exercise.whyPl,
             feedback = if (isGraded) {
-                library.feedback(question, attempts.single { it.occurrence == question.key }, title.slot)
+                library.feedback(question, attempts.single { it.occurrence == question.key }, title)
             } else {
                 null
+            },
+            hasBuild = isGraded && library.builds(title.slot.formId).any { build ->
+                question.answers.any { build.explains(it, title.verb) }
             },
         )
     }

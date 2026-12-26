@@ -26,8 +26,8 @@ data class SessionFilter(
     val courseStepId: String? = null,
     val isCourseCheck: Boolean = false,
 ) {
-    /** The round trains named forms that are mistaken for each other. */
-    val isSniper: Boolean get() = formIds.isNotEmpty() && courseStepId == null
+    /** The round trains named forms that are mistaken for each other. One with a pattern of a tense names its tense too. */
+    val isSniper: Boolean get() = forms.categories.isEmpty() && formIds.isNotEmpty() && courseStepId == null
 }
 
 data class SessionRequest(

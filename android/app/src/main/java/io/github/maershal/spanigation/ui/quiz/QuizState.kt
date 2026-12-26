@@ -99,6 +99,8 @@ sealed interface QuizStage {
         val whyPl: String,
         /** Null until the user has judged the answer given in mind. */
         val feedback: Feedback?,
+        /** The book explains how the form is built. Only known after grading. */
+        val hasBuild: Boolean = false,
     ) : QuizStage
 }
 

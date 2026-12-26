@@ -153,11 +153,13 @@ fun TenseGuideScreen(
     ScreenColumn {
         ScreenHeader(stringResource(R.string.book_note_title), backLabel, onBack)
         InfoCard {
-            Text(
-                text = spanish(categoryLabel(tense)),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.semantics { heading() },
-            )
+            WithTenseTile(tense, 36.dp) {
+                Text(
+                    text = spanish(categoryLabel(tense)),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
             Formation(tense, listen)
         }
         if (formation.groups.isNotEmpty()) {

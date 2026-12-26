@@ -154,5 +154,16 @@
 - Poradnik pokazuje, ile przewodników jest przeczytanych, i potrafi ukryć przeczytane. Szuka też w ramkach i tabelach i otwiera przewodnik na znalezionej sekcji.
 - W przewodniku gramatycznym: przyciski sekcji, pasek postępu czytania i „Dalej w dziale” z następnym nieprzeczytanym przewodnikiem.
 - „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania prowadzą do pasującego przewodnika, a w przewodniku karta „Poćwicz w ćwiczeniach” otwiera rundę z kartami lub zdaniami na jego temat.
+- Mapa aktywności pokazuje liczbę odpowiedzi z wybranego dnia, np. „18 grudnia: 14 odpowiedzi”: po stuknięciu kratki albo przyciskami „Sprawdź dzień”, „Poprzedni dzień” i „Następny dzień”.
+- Znak czasu stoi też przy najtrudniejszej formie na „Dzisiaj”, przy trudnych formach w „Postępach” i w nagłówku przewodnika po czasie.
+- „Wpisuję” podaje nazwę czasu tuż nad polem, więc widać ją także przy otwartej klawiaturze. W quizie tylko wtedy, gdy czas nie jest ukryty.
+- Na małym ekranie z dużym tekstem: osoby w szerokiej tabeli końcówek zostają na miejscu przy przesuwaniu, a dolny pasek jest niższy i bez ikon.
+- Suwak czasu po przesunięciu przewija do zdania, a „Domino” po zmianie wraca do zmienionego kafelka.
+- Po błędnym wpisie w ćwiczeniach i quizach widać różnicę litera pod literą, przyczynę błędu i „Krok po kroku” do budowy formy.
+- W „Mówię”, gdy telefon nie rozpozna formy, można wybrać „Powiedziałem dobrze”.
+- „Postępy” zaczynają się od serii dni, skuteczności i liczby ukończonych rund. Pasek A1–C2 orientacyjnie szacuje pokrycie materiału i zaznacza, czego jeszcze nie ma w aplikacji. To nie egzamin CEFR.
+- „Skuteczność według czasu” podaje, kiedy ostatnio ćwiczono dany czas, zaznacza próg 80% i pozwala zmienić kolejność. Stuknięcie czasu rozpoczyna jego rundę.
+- „Mądre powtórki” w „Postępach”: poprawianie błędów, odświeżanie dawno niećwiczonych czasów oraz rundy z wzorców zmian, np. *e → ie*. Gdy trwa inna runda, aplikacja najpierw pyta, czy ją zakończyć.
+- Runda rozpoczęta w „Postępach” wraca po zakończeniu do „Postępów”.
 - „Ścieżka nauki” na ekranie „Dzisiaj”: 32 poziomy i 7 kamieni milowych od *presente* do *pluscuamperfecto*, każdy z krótką lekcją, quizem po 5 pytań i zaliczeniem od 80%. Jest opcjonalna, nic nie jest zablokowane, a „Ćwicz” działa jak dotąd.
 - Baza przechodzi do wersji 9 z tabelą postępu ścieżki. Postęp wchodzi do kopii prywatnej.

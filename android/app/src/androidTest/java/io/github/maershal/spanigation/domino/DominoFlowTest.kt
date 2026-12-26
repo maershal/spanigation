@@ -259,6 +259,21 @@ class DominoFlowTest {
         waitFor("Dobrze!")
     }
 
+    /** 320 dp: the tile is above the panel, and the page must not stay at the field. */
+    @Test
+    fun changedTileComesBackIntoView() {
+        open(width = 320, fontScale = 2f)
+        waitFor("Zdanie 1 z 1")
+        put("Me", "Os")
+        compose.onNode(tile("Os zamiast Me")).assertIsDisplayed()
+        tap("despido")
+        tap("Wpisuję")
+        compose.onNode(hasSetTextAction()).performTextInput("despedís")
+        tap("Wstaw")
+        waitForTile("despedís zamiast despido")
+        compose.onNode(tile("despedís zamiast despido")).assertIsDisplayed()
+    }
+
     @Test
     fun nextSentenceStartsAnew() {
         open(viewModel(repository = SetOf(FRIENDS, NAME)))

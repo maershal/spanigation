@@ -334,7 +334,7 @@ class CourseRoundViewModel(
                 RoundStage.Checked(
                     solution = solution(question, exercise, title),
                     answers = question.answers,
-                    feedback = library.feedback(question, checkNotNull(attempt), title.slot),
+                    feedback = library.feedback(question, checkNotNull(attempt), title),
                 )
             } else {
                 RoundStage.Typing(editor.fieldFor(question))

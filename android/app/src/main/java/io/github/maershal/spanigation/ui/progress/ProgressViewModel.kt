@@ -3,6 +3,9 @@ package io.github.maershal.spanigation.ui.progress
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
+import io.github.maershal.spanigation.domain.grammar.NoGuideProgress
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.ProgressPeriod
@@ -10,8 +13,11 @@ import io.github.maershal.spanigation.domain.learning.ProgressRepository
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
+import io.github.maershal.spanigation.domain.learning.SmartPracticeSummary
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
+import io.github.maershal.spanigation.ui.library.RoundStarter
+import io.github.maershal.spanigation.ui.library.RoundTarget
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -29,20 +35,25 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** The chosen period outlives the process. */
+/** The chosen period and order of tenses outlive the process. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ProgressViewModel(
     progress: ProgressRepository,
     private val sessions: SessionRepository,
     private val settings: SettingsRepository,
     private val saved: SavedStateHandle,
+    guideProgress: GuideProgressRepository = NoGuideProgress,
 ) : ViewModel() {
     private data class Command(val opensPractice: Boolean = false, val failed: Boolean = false)
 
     private val period = MutableStateFlow(
         ProgressPeriod.entries.find { it.name == saved.get<String>(PERIOD) } ?: ProgressState().period,
     )
+    private val sort = MutableStateFlow(
+        TenseSort.entries.find { it.name == saved.get<String>(SORT) } ?: ProgressState().sort,
+    )
     private val command = MutableStateFlow(Command())
+    private val rounds = RoundStarter(viewModelScope, sessions, settings)
     private var busy = false
 
     private val practice: Flow<PracticeOverview?> =
@@ -55,15 +66,41 @@ class ProgressViewModel(
             ProgressContent.Ready(stats, practice) as ProgressContent
         }.catch { emit(ProgressContent.Failed) }
 
-    val state: StateFlow<ProgressState> =
+    /** Parts that the rest of the screen can do without. */
+    private data class Extras(val smart: SmartPracticeSummary?, val readGuideIds: Set<String>)
+
+    private val extras: Flow<Extras> = combine(
+        progress.smartSummary.map<SmartPracticeSummary, SmartPracticeSummary?> { it }.onStart { emit(null) }.catch { emit(null) },
+        guideProgress.readIds.onStart { emit(emptySet()) }.catch { emit(emptySet()) },
+        ::Extras,
+    )
+
+    private val main: Flow<ProgressState> =
         combine(content, period, settings.settings, command) { content, period, settings, command ->
             ProgressState(content, period, settings.dailyGoal, command.opensPractice, command.failed)
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProgressState(period = period.value))
+        }
+
+    val state: StateFlow<ProgressState> = combine(main, extras, sort, rounds.start) { main, extras, sort, start ->
+        main.copy(sort = sort, smart = extras.smart, readGuideIds = extras.readGuideIds, start = start)
+    }.stateIn(
+        viewModelScope, SharingStarted.WhileSubscribed(5_000), ProgressState(period = period.value, sort = sort.value),
+    )
 
     fun choosePeriod(chosen: ProgressPeriod) {
         saved[PERIOD] = chosen.name
         period.value = chosen
     }
+
+    fun chooseSort(chosen: TenseSort) {
+        saved[SORT] = chosen.name
+        sort.value = chosen
+    }
+
+    fun practiseTense(tense: VerbCategory) = rounds.practise(RoundTarget.of(setOf(tense)))
+
+    fun replaceOpenRound() = rounds.replaceOpen()
+
+    fun settle() = rounds.settle()
 
     fun setGoal(goal: Int) = execute {
         settings.setDailyGoal(goal)
@@ -100,5 +137,6 @@ class ProgressViewModel(
 
     private companion object {
         const val PERIOD = "period"
+        const val SORT = "sort"
     }
 }

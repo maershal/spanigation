@@ -1,7 +1,14 @@
 package io.github.maershal.spanigation.grammar
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -22,6 +29,7 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -54,6 +62,7 @@ import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.ui.grammar.AxisLabels
 import io.github.maershal.spanigation.ui.grammar.GrammarGuideScreen
 import io.github.maershal.spanigation.ui.grammar.GrammarNavigation
 import io.github.maershal.spanigation.ui.grammar.GrammarViewModel
@@ -421,21 +430,24 @@ class GrammarFlowTest {
         compose.onNodeWithText("Ćwicz").performScrollTo()
         compose.onNode(position(scene.before.labelPl)).performScrollTo()
         val root = compose.onNode(isRoot())
-        val button = compose.onNode(position(scene.before.labelPl)).fetchSemanticsNode().boundsInRoot
-        val last = compose.onNode(position(scene.after.labelPl)).fetchSemanticsNode().boundsInRoot
-        // The panel has a padding of 12 dp, two lines of marks, 8 dp of space and then the fields.
-        val y = with(compose.density) { button.top - 90.dp.toPx() }
-        root.performTouchInput { swipe(Offset((button.left + last.right) / 2, y), Offset(last.center.x, y), 300) }
+        fun button(variant: TimelineVariant) = compose.onNode(position(variant.labelPl)).fetchSemanticsNode().boundsInRoot
+        // The panel has a padding of 12 dp, two lines of marks, 8 dp of space and then the fields. A moved event may
+        // scroll the page to its sentence, so the place of the axis is looked for before every gesture.
+        fun axis() = with(compose.density) { button(scene.before).top - 90.dp.toPx() }
+        val (first, last) = button(scene.before) to button(scene.after)
+        axis().let { y -> root.performTouchInput { swipe(Offset((first.left + last.right) / 2, y), Offset(last.center.x, y), 300) } }
         compose.waitForIdle()
         assertExplored(scene, scene.after)
-        root.performTouchInput { swipe(Offset(last.center.x, y), Offset(button.center.x, y), 300) }
+        axis().let { y -> root.performTouchInput { swipe(Offset(last.center.x, y), Offset(first.center.x, y), 300) } }
         compose.waitForIdle()
         assertExplored(scene, scene.before)
 
-        root.performTouchInput { swipe(Offset(button.center.x, y), Offset(button.center.x, y - 200f), 300) }
+        compose.onNodeWithText("Ćwicz").performScrollTo()
+        val before = button(scene.before).top
+        axis().let { y -> root.performTouchInput { swipe(Offset(first.center.x, y), Offset(first.center.x, y - 200f), 300) } }
         compose.waitForIdle()
         assertExplored(scene, scene.before)
-        assertTrue(compose.onNode(position(scene.before.labelPl)).fetchSemanticsNode().boundsInRoot.top < button.top)
+        assertTrue(button(scene.before).top < before)
     }
 
     @Test
@@ -539,6 +551,51 @@ class GrammarFlowTest {
                 assertExplored(scene, variant)
             }
             tap("Następna")
+        }
+    }
+
+    /** The axis is silent, so its labels are looked at alone, in the width they have at 320 dp. */
+    @Test
+    fun outermostHoursKeepAwayFromTheFrameOfTheAxis() {
+        guideId = "indefinido-vs-imperfecto"
+        val fontScale = mutableFloatStateOf(2f)
+        val labels = mutableStateOf(scenes.first().axisLabels)
+        compose.setContent {
+            DeviceConfigurationOverride(DeviceConfigurationOverride.FontScale(fontScale.floatValue)) {
+                SpanigationTheme(darkTheme = false) { Box(Modifier.width(236.dp).testTag("axis")) { AxisLabels(labels.value, Color.Black) } }
+            }
+        }
+        for (scale in listOf(1f, 2f)) {
+            for (scene in scenes) {
+                compose.runOnIdle {
+                    fontScale.floatValue = scale
+                    labels.value = scene.axisLabels
+                }
+                val axis = compose.onNodeWithTag("axis").fetchSemanticsNode().let { it.positionInRoot.x..it.positionInRoot.x + it.size.width }
+                for (label in scene.axisLabels) {
+                    val text = compose.onNodeWithText(label).fetchSemanticsNode()
+                    val place = text.positionInRoot.x..text.positionInRoot.x + text.size.width
+                    assertTrue("$scale $label: $place in $axis", place.start >= axis.start && place.endInclusive <= axis.endInclusive)
+                }
+                if (scale == 1f) {
+                    // Ordinary text has room enough to stay under its mark, in the middle of a quarter.
+                    val (side, inside) = with(compose.density) { 4.dp.toPx() to 228.dp.toPx() }
+                    val first = compose.onNodeWithText(scene.axisLabels.first()).fetchSemanticsNode()
+                    assertEquals(axis.start + side + inside / 8, first.positionInRoot.x + first.size.width / 2f, 2f)
+                }
+            }
+        }
+    }
+
+    /** 320 dp with text at 200%: the buttons fill the screen, so the sentence has to come to them. */
+    @Test
+    fun movedEventBringsItsSentenceIntoView() {
+        openTimeSlider(width = 320, fontScale = 2f)
+        val scene = scenes.first()
+        for (variant in listOf(scene.before, scene.after)) {
+            compose.onNode(position(variant.labelPl)).performScrollTo().performClick()
+            compose.waitForIdle()
+            compose.onNodeWithText(variant.example.es).assertIsDisplayed()
         }
     }
 

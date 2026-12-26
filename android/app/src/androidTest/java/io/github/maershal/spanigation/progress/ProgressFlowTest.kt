@@ -1,19 +1,33 @@
 package io.github.maershal.spanigation.progress
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.then
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -28,10 +42,13 @@ import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.Person
+import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.SessionRequest
+import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.FormFilter
+import io.github.maershal.spanigation.ui.library.FocusStart
 import io.github.maershal.spanigation.ui.progress.ProgressActions
 import io.github.maershal.spanigation.ui.progress.ProgressScreen
 import io.github.maershal.spanigation.ui.progress.ProgressViewModel
@@ -40,6 +57,7 @@ import java.time.ZoneOffset
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -61,6 +79,8 @@ class ProgressFlowTest {
     }
     private val opened = mutableListOf<FormSlot>()
     private var visitsToday = 0
+    private var visitsSmart = 0
+    private var started = 0
 
     @Test
     fun withoutAnswersTheScreenOnlyLeadsToToday() {
@@ -68,6 +88,7 @@ class ProgressFlowTest {
         waitFor("Jeszcze bez odpowiedzi")
         compose.onNodeWithText("%", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Aktywność").assertDoesNotExist()
+        for (text in listOf("Seria dni", "Mądre powtórki", "Pokrycie A1–C2")) compose.onNodeWithText(text).assertDoesNotExist()
         tap("Przejdź do „Dzisiaj”")
         assertEquals(1, visitsToday)
     }
@@ -86,6 +107,87 @@ class ProgressFlowTest {
         tap("Powtórz błędy · 1 forma")
         compose.waitUntil(TIMEOUT) { db.long("SELECT COUNT(*) FROM sessions WHERE correctionsOnly AND openKind IS NOT NULL") == 1L }
         waitFor("Wznów · karta 1/1")
+    }
+
+    @Test
+    fun keyNumbersCoverageAndLastDaysAreShown() {
+        playRound(mistakes = 1)
+        // The places in the ranking come in another pack.
+        db.execute("UPDATE verbs SET rank = 1")
+        show()
+        waitFor("Seria dni")
+        compose.onNode(hasText("1") and hasText("Seria dni") and hasText("najlepsza: 1")).performScrollTo().assertIsDisplayed()
+        compose.onNode(hasText("90%") and hasText("Skuteczność") and hasText("7 dni")).assertIsDisplayed()
+        compose.onNode(hasText("1") and hasText("Rundy") and hasContentDescription("Ukończone rundy: 1. Odpowiedzi: 10.")).assertIsDisplayed()
+        waitFor("Orientacyjny szacunek pokrycia — nie egzamin CEFR.")
+        compose.onNode(hasContentDescription("Pokrycie materiału: A1 ", substring = true)).performScrollTo().assertIsDisplayed()
+        // Nothing but the preterite is in this library, so nine forms on their way count for a part of A2.
+        waitFor("Szacunek: A1")
+        waitFor("Błędy do poprawy: 1 · wygasające czasy: 0")
+        waitFor("Ostatnio: dzisiaj")
+        tap("Otwórz mądre powtórki")
+        assertEquals(1, visitsSmart)
+
+        tap("Najsłabsze")
+        compose.onNode(hasText("Najsłabsze") and hasClickAction()).assertIsSelected()
+        waitFor("Ostatnio: dzisiaj")
+    }
+
+    @Test
+    fun tenseStartsItsRoundAndAsksBeforeEndingAnother() {
+        playRound()
+        val open = runBlocking { (sessions.start(SessionRequest(ItemKind.FORM)) as StartResult.Started).session.id }
+        show()
+        tap(PRETERITE)
+        waitFor("Zakończyć otwartą rundę?")
+        compose.onNodeWithText("Anuluj").performClick()
+        compose.waitUntilDoesNotExist(hasText("Zakończyć otwartą rundę?"), TIMEOUT)
+        assertEquals(open, runBlocking { sessions.resume(ItemKind.FORM) }?.id)
+        assertEquals(0, started)
+
+        tap(PRETERITE)
+        waitFor("Zakończ i ćwicz")
+        compose.onNodeWithText("Zakończ i ćwicz").performClick()
+        waitForStart(1)
+        val round = checkNotNull(runBlocking { sessions.resume(ItemKind.FORM) })
+        assertNotEquals(open, round.id)
+        assertEquals(setOf(VerbCategory.PRETERITE), round.filter.forms.categories)
+        // The same tense goes on with its round.
+        tap(PRETERITE)
+        waitForStart(2)
+        assertEquals(round.id, runBlocking { sessions.resume(ItemKind.FORM) }?.id)
+    }
+
+    /** The open round stays, because there is nothing to ask instead of it. */
+    @Test
+    fun tenseWithoutAnyFormLeftSaysSo() {
+        playRound()
+        db.execute("UPDATE forms SET active = 0")
+        show()
+        tap(PRETERITE)
+        waitFor("Nie ma tu teraz form do ćwiczenia.")
+        assertEquals(0, started)
+    }
+
+    @Test
+    fun numbersAndTensesFitASmallScreenInTheLightTheme() = checkSmallScreen(isDark = false)
+
+    @Test
+    fun numbersAndTensesFitASmallScreenInTheDarkTheme() = checkSmallScreen(isDark = true)
+
+    private fun checkSmallScreen(isDark: Boolean) {
+        playRound(mistakes = 1)
+        show(isSmall = true, isDark = isDark)
+        waitFor("Seria dni")
+        val tiles = listOf("Seria dni", "Skuteczność", "Rundy").map { compose.onNodeWithText(it).performScrollTo().assertIsDisplayed() }
+        val tops = tiles.map { it.getUnclippedBoundsInRoot().top }
+        assertEquals("One under another", 3, tops.distinct().size)
+        for (choice in listOf("Kolejność", "Najsłabsze", "Najdawniej ćwiczone")) {
+            compose.onNode(hasText(choice) and hasClickAction()).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
+        compose.onNode(hasText(PRETERITE) and hasClickAction()).performScrollTo().assertHeightIsAtLeast(48.dp)
+        compose.onNode(hasText("Otwórz mądre powtórki") and hasClickAction()).performScrollTo().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithText("Orientacyjny szacunek pokrycia — nie egzamin CEFR.").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -131,6 +233,59 @@ class ProgressFlowTest {
         row[0].performScrollTo().assertHeightIsAtLeast(48.dp)
     }
 
+    /** The days of the map are too small for some fingers and silent for a screen reader, so the buttons lead everywhere. */
+    @Test
+    fun dayOfTheMapIsCheckedWithButtons() = checkDays(isSmall = false)
+
+    /** 320 dp with text at 200%. */
+    @Test
+    fun dayOfTheMapIsCheckedWithLargeTextOnASmallScreen() = checkDays(isSmall = true)
+
+    private fun checkDays(isSmall: Boolean) {
+        playRound()
+        show(isSmall)
+        val inspect = compose.onNode(hasText("Sprawdź dzień") and hasClickAction())
+        compose.waitUntilExactlyOneExists(hasText("Sprawdź dzień"), TIMEOUT)
+        inspect.performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        waitFor("20 grudnia: 10 odpowiedzi")
+        val live = SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite)
+        compose.onNode(hasText("20 grudnia: 10 odpowiedzi")).performScrollTo().assertIsDisplayed().assert(live)
+        inspect.assertDoesNotExist()
+        compose.onNodeWithContentDescription("Następny dzień").assertDoesNotExist()
+        dayButton("Poprzedni dzień").performClick()
+        waitFor("19 grudnia: 0 odpowiedzi")
+        dayButton("Następny dzień").performClick()
+        waitFor("20 grudnia: 10 odpowiedzi")
+    }
+
+    private fun dayButton(name: String) =
+        compose.onNodeWithContentDescription(name).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
+
+    /** The grid is right above the button. Today, a Sunday, is the last day of its last week. */
+    @Test
+    fun tapOnADayOfTheMapShowsItAndTheSecondTapHidesIt() {
+        playRound()
+        show()
+        compose.waitUntilExactlyOneExists(hasText("Sprawdź dzień"), TIMEOUT)
+        compose.onNodeWithText("Sprawdź dzień").performScrollTo()
+        val summary = compose.onNodeWithText("Dni z ćwiczeniami", substring = true).fetchSemanticsNode().boundsInRoot
+        val (inset, step) = with(compose.density) { 3.dp.toPx() to 27.dp.toPx() }
+        val top = summary.bottom + with(compose.density) { 8.dp.toPx() }
+        // The first Monday of the map, 84 days back from a Sunday, and the Wednesday below it.
+        val monday = Offset(summary.left + inset + step / 3, top + inset + step / 3)
+        fun tapAt(place: Offset) {
+            compose.onNode(isRoot()).performTouchInput { click(place) }
+            compose.waitForIdle()
+        }
+        tapAt(monday)
+        waitFor("28 września: 0 odpowiedzi")
+        compose.onNodeWithContentDescription("Poprzedni dzień").assertDoesNotExist()
+        tapAt(monday + Offset(0f, step * 2))
+        waitFor("30 września: 0 odpowiedzi")
+        tapAt(monday + Offset(0f, step * 2))
+        waitFor("Sprawdź dzień")
+    }
+
     private fun playRound(mistakes: Int = 0) = runBlocking {
         db.loadStarterDeck()
         val reviews = RoomReviewRepository(db.database, TestDatabase.clock) { ZoneOffset.UTC }
@@ -146,8 +301,8 @@ class ProgressFlowTest {
         sessions.close(checkNotNull(sessions.resume(ItemKind.FORM)).id)
     }
 
-    private fun show(isSmall: Boolean = false) = compose.setContent {
-        SpanigationTheme(darkTheme = isSmall) {
+    private fun show(isSmall: Boolean = false, isDark: Boolean = isSmall) = compose.setContent {
+        SpanigationTheme(darkTheme = isDark) {
             if (isSmall) {
                 DeviceConfigurationOverride(
                     DeviceConfigurationOverride.ForcedSize(DpSize(320.dp, 640.dp)) then DeviceConfigurationOverride.FontScale(2f),
@@ -165,11 +320,19 @@ class ProgressFlowTest {
             ProgressViewModel(progress, sessions, settings, SavedStateHandle())
         }
         val state by model.state.collectAsStateWithLifecycle()
+        LaunchedEffect(state.start.state) {
+            if (state.start.state == FocusStart.Opened) {
+                model.settle()
+                started++
+            }
+        }
         ProgressScreen(
             state,
             ProgressActions(
                 onPeriod = model::choosePeriod, onGoal = model::setGoal, onRepeat = model::repeatMistakes,
-                onOpenForm = { opened += it }, onToday = { visitsToday++ },
+                onOpenForm = { opened += it }, onToday = { visitsToday++ }, onSmart = { visitsSmart++ },
+                onSort = model::chooseSort, onPractiseTense = model::practiseTense, onReplaceRound = model::replaceOpenRound,
+                onSettled = model::settle,
             ),
         )
     }
@@ -183,7 +346,14 @@ class ProgressFlowTest {
 
     private fun waitFor(text: String) = compose.waitUntilExactlyOneExists(hasText(text), TIMEOUT)
 
+    /** A plain variable does not make the test wait for the work that the screen still has to do. */
+    private fun waitForStart(count: Int) = compose.waitUntil(TIMEOUT) {
+        compose.waitForIdle()
+        started == count
+    }
+
     private companion object {
+        val PRETERITE = VerbCategory.PRETERITE.nameEs
         const val TIMEOUT = 10_000L
     }
 }

@@ -169,6 +169,7 @@ private fun Question(question: RoundStep.Question, state: CourseRoundState, acti
                     problem = state.problem,
                     problemCount = state.problemCount,
                     pronoun = (cue as? Cue.Form)?.pronoun,
+                    tenseLabel = (question.tense as? Hint.Shown)?.let { badgeLabel(it.value) },
                     isPronominal = question.isPronominal,
                     actions = actions,
                     view = fieldView,

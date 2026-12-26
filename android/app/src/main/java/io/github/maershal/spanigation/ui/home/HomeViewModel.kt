@@ -8,7 +8,6 @@ import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.ProgressPeriod
 import io.github.maershal.spanigation.domain.learning.ProgressRepository
-import io.github.maershal.spanigation.domain.learning.ProgressStats
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
@@ -52,7 +51,7 @@ data class HomeState(
     val course: CourseSummary? = null,
 )
 
-/** From the last week: days in a row with an answer, and the form that went worst, if any did. */
+/** Days in a row with an answer, and the form that went worst in the last week, if any did. */
 data class Recent(val streak: Int, val hardest: HardForm?)
 
 sealed interface PracticeInfo {
@@ -117,8 +116,10 @@ class HomeViewModel(
             .catch { emit(null) }
 
     private val recent: Flow<Recent?> =
-        progress.progress(ProgressPeriod.WEEK)
-            .map<ProgressStats, Recent?> { Recent(it.streak.current, it.results.hardForms.firstOrNull()) }
+        // All of the progress would be read again after every answer, for these two alone.
+        combine<_, _, Recent?>(progress.streak, progress.hardestForm(ProgressPeriod.WEEK)) { streak, hardest ->
+            Recent(streak.current, hardest)
+        }
             .onStart { emit(null) }
             .catch { emit(null) }
 
@@ -137,8 +138,9 @@ class HomeViewModel(
         sessions.start(request) !is StartResult.NothingToAsk
     }
 
+    /** Ends the open round, also when the screen still shows one that has just been replaced from another section. */
     fun endRound(sessionId: String) = execute {
-        sessions.close(sessionId)
+        if (!sessions.close(sessionId)) sessions.resume(ItemKind.FORM)?.let { sessions.close(it.id) }
         false
     }
 
