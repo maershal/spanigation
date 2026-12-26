@@ -186,7 +186,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Po usunięciu wąskich gardeł
 - [x] P05: filtr „bez zwrotnych” ma użyć `FormFilter.NON_PRONOMINAL_OR_UNKNOWN`, nie samego `false` (decyzja 158).
-- [x] Karta „Paczki z aplikacji” pokazuje tytuły paczek i ma „Dodaj wszystkie” (decyzja 342).
+- [x] Karta „Paczki z aplikacji” pokazuje tytuły paczek i ma „Dodaj wszystkie” (decyzja 343).
 - [ ] Właściciel, przy następnym wydaniu z nowymi paczkami: „Dodaj wszystkie” na telefonie i czas dodawania.
 - [ ] Zmierzyć na telefonie „Dzisiaj” i „Zmień zestaw” przy 550 czasownikach.
 - [ ] Karta „Paczki z aplikacji” i postęp dodawania z TalkBackiem.

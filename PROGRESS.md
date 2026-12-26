@@ -79,7 +79,7 @@ Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania 
 
 ## „Dodaj wszystkie” w imporcie (2026-12-26)
 
-[Decyzja](DECISIONS.md) 342. Baza, treść paczek, `docs/`, biblioteki i uprawnienia bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+[Decyzja](DECISIONS.md) 343. Baza, treść paczek, `docs/`, biblioteki i uprawnienia bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
 
 Wykonane w chmurze:
 - 565 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów.
@@ -91,6 +91,12 @@ Emulator na `5eee665`: `ImportFlowTest`, `StarterDeckTest`, `PackApprovalTest` i
 Po tym przebiegu przycisk „Przerwij” stoi nad tytułem paczki, żeby się nie przesuwał, a ekran nie gaśnie w trakcie dodawania. Tę zmianę sprawdzono tylko w Robolectric (`ImportFlowTest` 18 z 18).
 
 Niewykonane: telefon (w tym czas dodawania), TalkBack.
+
+## Demo wideo (2026-12-26)
+
+Pionowy film o aplikacji (1080 × 1920, 60 s, 30 kl./s) jest w [video/](video/README.md), zrobiony w Remotion ([decyzja](DECISIONS.md) 342). Właściciel zatwierdził podgląd, a MP4 dostał poza repozytorium. Kod aplikacji, `content/` i `docs/` bez zmian.
+
+Wykonane: kontrola typów, `npm run check` (liczby, formy i zdania zgodne z `content/` i `BundledLibraryTest`), przegląd klatek gotowego pliku co 2 sekundy, pomiar głośności muzyki. Testów aplikacji nie uruchamiano, bo jej kod się nie zmienił. `spanish-checker` nie był potrzebny: hiszpańskie formy i zdania pochodzą z zatwierdzonych plików.
 
 ## Sudoku czasowników (2026-12-26)
 
@@ -1491,6 +1497,10 @@ Emulator API 37, tryb samolotowy, wersja próbna.
 ## Wersja release na telefonie właściciela (2026-12-25)
 
 Release z `6bf04af`, podpisany stałym kluczem, stoi na Pixelu 8 Pro obok wersji próbnej, z pustą historią. Sprawdzono na telefonie: instalację, pierwsze wczytanie biblioteki (430 haseł, 23 512 kart), listę haseł i otwarcie rundy, bez awarii. Nie sprawdzano oceniania, głosu, importu ani aktualizacji z release na release.
+
+## Wydanie 0.2.0 (2026-12-26)
+
+Release z `67d1907`, tag `v0.2.0`, zainstalowany na Pixelu 8 Pro jako aktualizacja 0.1.0 (baza 7 → 10). Najpierw ta sama aktualizacja przeszła na emulatorze: 5 odpowiedzi, przerwana runda i seria zostały. Na telefonie liczba odpowiedzi, formy do poprawy, zaległe, seria i zestaw są takie same jak przed aktualizacją, bez awarii. Porównano ekrany „Dzisiaj” i „Postępy”; bazy release nie da się skopiować. Nowych paczek na telefonie nie importowano.
 
 ## Uwaga o środowisku
 Po kilku godzinach testów emulator potrafi zgubić usługi systemu (`Can't find service: activity`), a testy zaczynają wtedy przypadkowo nie przechodzić. Pomaga `adb emu kill` i ponowne uruchomienie.
