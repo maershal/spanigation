@@ -5,11 +5,14 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.AnswerSource
+import io.github.maershal.spanigation.domain.learning.ChangedForm
+import io.github.maershal.spanigation.domain.learning.FadingTense
 import io.github.maershal.spanigation.domain.learning.Mastery
 import io.github.maershal.spanigation.domain.learning.ProgressPeriod
 import io.github.maershal.spanigation.domain.learning.ReviewQueue
 import io.github.maershal.spanigation.domain.learning.Score
 import io.github.maershal.spanigation.domain.learning.Streak
+import io.github.maershal.spanigation.domain.learning.TenseBandStep
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -156,6 +159,7 @@ class StatsDaoTest {
             hard(),
         )
         assertEquals("ir", stats().results.hardForms.first().lemma)
+        assertEquals("Read alone", stats().results.hardForms.first(), runBlocking { progress.hardestForm(ProgressPeriod.TODAY).first() })
 
         db.repository.setInPractice(PracticeTarget.VERB, "ser", false)
         db.execute("UPDATE forms SET active = 0 WHERE id = 'ir.pret.1sg'")
@@ -206,10 +210,127 @@ class StatsDaoTest {
         job.cancel()
     }
 
-    private fun state(itemId: String, step: Int) = db.execute(
+    /** Only rounds without a question left count, whether their summary was closed or not. */
+    @Test
+    fun completedRoundsHaveNoQuestionLeft() {
+        attempt("CORRECT")
+        attempt("CORRECT", EXERCISE)
+        attempt("CORRECT", sessionKind = "PLACEMENT_TEST")
+        attempt("CORRECT", voided = true)
+        assertEquals("A round and a quiz", 2, stats().completedRounds)
+        assertEquals(2, stats(ProgressPeriod.TODAY).totalAnswers)
+
+        for (phase in listOf("QUESTION", "REVEALED", "CHECKED")) {
+            attempt("CORRECT")
+            addQuestion(phase)
+        }
+        assertEquals("Ended or left after one answer", 2, stats().completedRounds)
+        db.execute("UPDATE session_occurrences SET phase = 'SKIPPED' WHERE position = 1")
+        db.execute("UPDATE sessions SET openKind = 'PRACTICE' WHERE id = 's$sessions'")
+        assertEquals("The last one still shows its summary", 5, stats().completedRounds)
+        assertEquals(5, stats(ProgressPeriod.TODAY).totalAnswers)
+    }
+
+    @Test
+    fun lastDayOfATenseComesFromTheWholeHistory() {
+        attempt("CORRECT", "ir.impf.1sg", daysAgo = 40)
+        attempt("WRONG", "ir.impf.1sg", daysAgo = 9)
+        attempt("CORRECT", "ser.pret.1sg", daysAgo = 5)
+        // Its target is in the preterite.
+        attempt("CORRECT", EXERCISE, daysAgo = 2)
+        attempt("CORRECT", "levantarse.pres.2pl", voided = true)
+        attempt("CORRECT", "oir.nf.ger.none", sessionKind = "PLACEMENT_TEST")
+        val expected = mapOf(VerbCategory.IMPERFECT to today.minusDays(9), VerbCategory.PRETERITE to today.minusDays(2))
+        assertEquals(expected, stats(ProgressPeriod.TODAY).lastDayByTense)
+        assertEquals(expected, smart().lastDayByTense)
+    }
+
+    @Test
+    fun coverageIsCountedByTenseBandAndStep() = runBlocking {
+        db.execute("UPDATE verbs SET rank = 100 WHERE id = 'ser'")
+        db.execute("UPDATE verbs SET rank = 101 WHERE id = 'ir'")
+        db.execute("UPDATE verbs SET rank = 400 WHERE id = 'levantarse'")
+        attempt("CORRECT")
+        state("ser.pret.1sg", step = 4)
+        val rows = setOf(
+            TenseBandStep(VerbCategory.SUBJUNCTIVE_IMPERFECT, 100, null, 1), TenseBandStep(VerbCategory.PRETERITE, 100, 4, 1),
+            TenseBandStep(VerbCategory.PRETERITE, 200, null, 1), TenseBandStep(VerbCategory.IMPERFECT, 200, null, 1),
+            TenseBandStep(VerbCategory.PRESENT, 400, null, 1), TenseBandStep(VerbCategory.GERUND, 9999, null, 1),
+        )
+        assertEquals(rows, stats().coverageRows.toSet())
+        assertEquals(6, stats().coverageRows.size)
+        assertEquals(2, smart().top100Count)
+        db.repository.setInPractice(PracticeTarget.VERB, "ser", false)
+        assertEquals(0, smart().top100Count)
+        assertFalse(VerbCategory.SUBJUNCTIVE_IMPERFECT in smart().practisedTenses)
+    }
+
+    @Test
+    fun mistakesAreInOnePartOnly() = runBlocking {
+        // Waits for correction, though it was corrected once in the meantime.
+        attempt("CORRECT", "ser.pret.1sg", previousStep = 0, daysAgo = 1)
+        attempt("WRONG", "ser.pret.1sg", previousStep = 1)
+        state("ser.pret.1sg", step = 0)
+        // Corrected on the first of the 7 days, and twice.
+        repeat(2) { attempt("CORRECT", "ir.pret.1sg", previousStep = 0, daysAgo = 6) }
+        state("ir.pret.1sg", step = 1)
+        attempt("CORRECT", "ir.impf.1sg", previousStep = 0, daysAgo = 5)
+        attempt("CORRECT", "ir.impf.1sg", previousStep = 1, daysAgo = 2)
+        state("ir.impf.1sg", step = 2)
+        // Too long ago, never a mistake, and corrected with help or in a grade taken back.
+        attempt("CORRECT", "levantarse.pres.2pl", previousStep = 0, daysAgo = 7)
+        state("levantarse.pres.2pl", step = 2)
+        attempt("CORRECT", "oir.nf.ger.none")
+        state("oir.nf.ger.none", step = 1)
+        attempt("CORRECT", "ser.subj.impf.1sg", previousStep = 0, helped = true)
+        attempt("CORRECT", "ser.subj.impf.1sg", previousStep = 0, voided = true)
+        state("ser.subj.impf.1sg", step = 1)
+
+        val summary = smart()
+        assertEquals(mapOf(VerbCategory.PRETERITE to 1), summary.toClearByTense)
+        assertEquals(mapOf(VerbCategory.PRETERITE to 1), summary.freshlyClearedByTense)
+        assertEquals(mapOf(VerbCategory.IMPERFECT to 1), summary.steadyClearedByTense)
+        assertEquals(listOf(1, 2), listOf(summary.toClear, summary.cleared))
+        db.repository.setInPractice(PracticeTarget.VERB, "ir", false)
+        assertEquals(listOf(1, 0), listOf(smart().toClear, smart().cleared))
+    }
+
+    @Test
+    fun repetitionsWaitingAreCountedWithoutMistakes() {
+        attempt("CORRECT")
+        state("ser.pret.1sg", step = 1)
+        state("ir.pret.1sg", step = 3, dueIn = -4)
+        state("ir.impf.1sg", step = 2, dueIn = 1)
+        state("levantarse.pres.2pl", step = 0)
+        assertEquals(mapOf(VerbCategory.PRETERITE to 2), smart().dueByTense)
+        assertEquals(mapOf(VerbCategory.PRETERITE to 2), stats().dueByTense)
+        assertEquals(listOf(FadingTense(VerbCategory.PRETERITE, daysAgo = 0, due = 2)), smart().fading)
+    }
+
+    @Test
+    fun changedFormsComeWithTheirBlocks() = runBlocking {
+        db.loadStarterDeck()
+        val forms = progress.changedForms(VerbCategory.PRETERITE).associate { it.slot.formId to it.blocks }
+        assertTrue("hacer.pret.1sg" in forms)
+        assertFalse("Regular", "hablar.pret.1sg" in forms)
+        assertEquals(emptyList<ChangedForm>(), progress.changedForms(VerbCategory.PRESENT))
+    }
+
+    private fun smart() = runBlocking { progress.smartSummary.first() }
+
+    private fun state(itemId: String, step: Int, dueIn: Long = 0) = db.execute(
         """
         INSERT INTO review_states(kind, itemId, step, dueDay, lastSeq)
-        SELECT '${kindOf(itemId)}', '$itemId', $step, ${today.toEpochDay()}, MAX(seq) FROM attempts
+        SELECT '${kindOf(itemId)}', '$itemId', $step, ${today.plusDays(dueIn).toEpochDay()}, MAX(seq) FROM attempts
+        """,
+    )
+
+    /** Another question of the latest round, without a grade. */
+    private fun addQuestion(phase: String) = db.execute(
+        """
+        INSERT INTO session_occurrences(sessionId, position, kind, itemId, contentRevision, answerSnapshot, phase,
+            answerMethod, helped, draftText, draftCursor, draftVersion)
+        VALUES ('s$sessions', 1, 'FORM', 'ir.pret.1sg', 1, '["x"]', '$phase', 'IN_MIND', 0, '', 0, 0)
         """,
     )
 
@@ -224,6 +345,7 @@ class StatsDaoTest {
         daysAgo: Long = 0,
         voided: Boolean = false,
         sessionKind: String = if (itemId == EXERCISE) "QUIZ" else "PRACTICE",
+        previousStep: Int? = null,
     ) {
         val id = "s${++sessions}"
         val help = if (helped) 1 else 0
@@ -244,9 +366,9 @@ class StatsDaoTest {
         db.execute(
             """
             INSERT INTO attempts(sessionId, position, kind, itemId, result, helped, answerMethod, gradedAt, zoneId, localDay,
-                gradingVersion, scheduleVersion, voidedAt)
+                gradingVersion, scheduleVersion, previousStep, voidedAt)
             VALUES ('$id', 0, '${kindOf(itemId)}', '$itemId', '$result', $help, '$method', 0, 'UTC',
-                ${today.minusDays(daysAgo).toEpochDay()}, 1, 1, ${if (voided) "1" else "NULL"})
+                ${today.minusDays(daysAgo).toEpochDay()}, 1, 1, $previousStep, ${if (voided) "1" else "NULL"})
             """,
         )
     }

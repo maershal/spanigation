@@ -67,6 +67,9 @@ import io.github.maershal.spanigation.ui.practiceset.PracticeSetViewModel
 import io.github.maershal.spanigation.ui.progress.ProgressActions
 import io.github.maershal.spanigation.ui.progress.ProgressScreen
 import io.github.maershal.spanigation.ui.progress.ProgressViewModel
+import io.github.maershal.spanigation.ui.progress.SmartPracticeActions
+import io.github.maershal.spanigation.ui.progress.SmartPracticeScreen
+import io.github.maershal.spanigation.ui.progress.SmartPracticeViewModel
 import io.github.maershal.spanigation.ui.quiz.ExerciseEntry
 import io.github.maershal.spanigation.ui.quiz.QuizHomeActions
 import io.github.maershal.spanigation.ui.quiz.QuizHomeScreen
@@ -104,6 +107,9 @@ private val HOME_VERB_ROUTE = "$HOME_ROUTE/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FO
 private const val PRACTICE_VERB_ROUTE = "$PRACTICE_ROUTE/{$VERB_ID}/{$TENSE}?$FORM={$FORM}"
 private const val QUIZ_ROUTE = "quiz/play"
 private const val QUIZ_VERB_ROUTE = "$QUIZ_ROUTE/{$VERB_ID}/{$TENSE}?$FORM={$FORM}"
+
+/** Put into the graph before [PROGRESS_VERB_ROUTE], whose pattern it fits too. No verb has this ID. */
+private val SMART_ROUTE = "${Section.PROGRESS.route}/smart"
 private val PROGRESS_VERB_ROUTE = "${Section.PROGRESS.route}/{$VERB_ID}?$TENSE={$TENSE}&$FORM={$FORM}"
 
 /** Names a guide in its own route and in those of the exercises, whose view models find it in their saved state. */
@@ -536,7 +542,9 @@ fun SpanigationApp(container: AppContainer) {
             }
             composable(Section.PROGRESS.route) {
                 val viewModel = viewModel {
-                    ProgressViewModel(container.progress, container.sessions, container.settings, createSavedStateHandle())
+                    ProgressViewModel(
+                        container.progress, container.sessions, container.settings, createSavedStateHandle(), container.guideProgress,
+                    )
                 }
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 // Plain "back" would forget the period and the place on the screen.
@@ -544,6 +552,12 @@ fun SpanigationApp(container: AppContainer) {
                 LaunchedEffect(state.opensPractice) {
                     if (state.opensPractice) {
                         viewModel.practiceOpened()
+                        openPractice()
+                    }
+                }
+                LaunchedEffect(state.start.state) {
+                    if (state.start.state == FocusStart.Opened) {
+                        viewModel.settle()
                         openPractice()
                     }
                 }
@@ -561,6 +575,33 @@ fun SpanigationApp(container: AppContainer) {
                         },
                         onToday = { openSection(Section.TODAY) },
                         onConfusions = { navigation.navigate(CONFUSION_ROUTE) { launchSingleTop = true } },
+                        onSmart = { navigation.navigate(SMART_ROUTE) { launchSingleTop = true } },
+                        onSort = viewModel::chooseSort,
+                        onPractiseTense = viewModel::practiseTense,
+                        onReplaceRound = viewModel::replaceOpenRound,
+                        onSettled = viewModel::settle,
+                    ),
+                    guideLevels = remember(shelf) { shelf.guides.orEmpty().associate { it.id to it.level } },
+                )
+            }
+            composable(SMART_ROUTE) {
+                val viewModel = viewModel {
+                    SmartPracticeViewModel(container.progress, container.library, container.sessions, container.settings)
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                LaunchedEffect(state.start.state) {
+                    if (state.start.state == FocusStart.Opened) {
+                        viewModel.settle()
+                        openPractice()
+                    }
+                }
+                SmartPracticeScreen(
+                    state = state,
+                    actions = SmartPracticeActions(
+                        onPractise = viewModel::practise,
+                        onReplaceRound = viewModel::replaceOpenRound,
+                        onSettled = viewModel::settle,
+                        onBack = { navigation.popBackStack(SMART_ROUTE, inclusive = true) },
                     ),
                 )
             }
@@ -600,12 +641,14 @@ fun SpanigationApp(container: AppContainer) {
                 ListeningWhileResumed(container.speaker)
                 SpeakingWhileResumed(container.speechInput, onPause = viewModel::stopMicrophone)
                 val state by viewModel.state.collectAsStateWithLifecycle()
-                // A round with one verb returns to that verb and one with confusions to them, every other one to "Dzisiaj".
+                // A round returns to the verb, the confusions or the progress it was started from, every other one to "Dzisiaj".
                 val isFromVerb = remember { navigation.previousBackStackEntry?.arguments?.getString(VERB_ID) != null }
                 val isFromConfusions = remember { navigation.previousBackStackEntry?.destination?.route == CONFUSION_ROUTE }
+                val isFromProgress = remember { navigation.previousBackStackEntry?.destination?.route == Section.PROGRESS.route }
+                val isFromSmart = remember { navigation.previousBackStackEntry?.destination?.route == SMART_ROUTE }
                 // Names the target, so a double tap cannot leave the app without any screen.
                 val leave: () -> Unit = {
-                    if (isFromVerb || isFromConfusions) {
+                    if (isFromVerb || isFromConfusions || isFromProgress || isFromSmart) {
                         navigation.popBackStack(PRACTICE_ROUTE, inclusive = true)
                     } else {
                         navigation.popBackStack(HOME_ROUTE, inclusive = false)
@@ -621,6 +664,8 @@ fun SpanigationApp(container: AppContainer) {
                     backLabel = when {
                         isFromVerb -> R.string.focus_back
                         isFromConfusions -> R.string.confusion_back
+                        isFromSmart -> R.string.smart_back
+                        isFromProgress -> R.string.progress_back
                         else -> R.string.practice_back
                     },
                     onAllTenses = { verbId, tense ->
@@ -689,7 +734,7 @@ private fun sectionOf(entry: NavBackStackEntry?): Section? = when (val route = e
     TENSES_ROUTE, TENSE_GUIDE_ROUTE, GUIDE_VERB_ROUTE -> Section.GUIDE
     in GRAMMAR_ROUTES -> Section.entries.find { it.route == entry?.base }
     HOME_VERB_ROUTE -> Section.TODAY
-    PROGRESS_VERB_ROUTE, CONFUSION_ROUTE -> Section.PROGRESS
+    SMART_ROUTE, PROGRESS_VERB_ROUTE, CONFUSION_ROUTE -> Section.PROGRESS
     else -> Section.entries.find { it.route == route }
 }
 

@@ -107,4 +107,17 @@ data class ProgressStats(
     val activity: ActivityMap,
     val results: PeriodResults,
     val queue: ReviewQueue,
+    /** Rounds answered to the end, of every kind. */
+    val completedRounds: Int = 0,
+    val totalAnswers: Int = 0,
+    /** Over the whole history, whatever the [period]. */
+    val lastDayByTense: Map<VerbCategory, LocalDate> = emptyMap(),
+    val dueByTense: Map<VerbCategory, Int> = emptyMap(),
+    val coverageRows: List<TenseBandStep> = emptyList(),
 )
+
+/**
+ * How many forms of one tense stand at one [step], null for new ones, among verbs of one [band]: the highest place in the
+ * ranking that it takes in.
+ */
+data class TenseBandStep(val tense: VerbCategory, val band: Int, val step: Int?, val forms: Int)
