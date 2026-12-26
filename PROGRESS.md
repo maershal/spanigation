@@ -296,8 +296,7 @@ Wykonane testy:
 - Próba ekranów i bazy bez emulatora, w kopii poza repozytorium (Robolectric): `SavedSetsRepositoryTest`, `LibraryRepositoryTest`, `BackupTest`, `RestoreTest`, `PracticeSetFlowTest`, `VerbFlowTest` oraz test zestawu z `MainActivityTest`. Okno nazwy było tam zastąpione arkuszem, bo to środowisko zawiesza się na polu tekstowym w oknie. Jeden test `VerbFlowTest` nie przechodzi tam od dawna.
 - Zrzuty ekranu w obu motywach oraz przy 320 dp i tekście 200%.
 - Emulator (2026-12-26): 273 z 276 testów, w tym migracja 8 → 9 i okno nazwy. Jeden błąd był prawdziwy: klawiatura zasłaniała znaleziony czasownik w arkuszu, co poprawiono. Dwa miały zbyt ostry próg wysokości.
-
-Niewykonane: powtórka `PracticeSetFlowTest` na emulatorze po tej poprawce.
+- Po poprawkach na emulatorze przeszły `PracticeSetFlowTest` i `MainActivityTest`. Dwa niestabilne testy czekają teraz na koniec ruchu klawiatury i przeszły po 5 razy z rzędu. Szukanie, „Nowa lista” i „Edytuj” sprawdzono też ręcznie.
 
 Wymagają właściciela: TalkBack i wygoda arkuszy na telefonie ([TODO](TODO.md)).
 
