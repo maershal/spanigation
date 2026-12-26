@@ -21,7 +21,8 @@ sealed interface CourseStep {
     /** An approved guide about the same topic. */
     val guideId: String?
 
-    val itemKind: ItemKind get() = ItemKind.FORM
+    /** Levels ask for forms, milestones ask in sentences. */
+    val itemKind: ItemKind
 
     /** Forms of one tense that share a pattern. */
     data class Level(
@@ -36,18 +37,19 @@ sealed interface CourseStep {
     ) : CourseStep {
         override val id: String = "L%02d".format(java.util.Locale.ROOT, number)
         override val categories: List<VerbCategory> get() = listOf(category)
+        override val itemKind: ItemKind get() = ItemKind.FORM
     }
 
-    /** Joins what the levels before it have taught, in sentences or, where the library has too few, in mixed forms. */
+    /** Joins what the levels before it have taught, in sentences. */
     data class Milestone(
         override val number: Int,
         override val titlePl: String,
         override val categories: List<VerbCategory>,
-        override val itemKind: ItemKind,
         override val lessonPl: String,
         override val guideId: String? = null,
     ) : CourseStep {
         override val id: String = "M$number"
+        override val itemKind: ItemKind get() = ItemKind.EXERCISE
     }
 }
 

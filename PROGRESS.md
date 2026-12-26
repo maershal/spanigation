@@ -69,7 +69,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Odtwórz kopię” w tej samej karcie czyta taki plik, sprawdza go w całości na boku i pokazuje „obecnie → po odtworzeniu”. Dopiero po potwierdzeniu zastępuje bibliotekę, oceny, terminy, szkice, trwającą rundę, przeczytane przewodniki i ustawienia. Zły plik niczego nie zmienia, a przerwane odtworzenie kończy się przy następnym uruchomieniu, zanim pokaże się nauka.
 
-- „Ścieżka nauki” z karty na „Dzisiaj” prowadzi przez 32 poziomy i 7 kamieni milowych. Można zacząć od dowolnego. Poziom ma lekcję, quizy po 5 pytań i zaliczenie z 10 pytań od 80%, a kamień sprawdza zdania z luką lub, gdy zdań brakuje, formy. Gdy nie ma paczki, krok prowadzi do importu. Runda ścieżki nie rusza otwartej rundy „Ćwicz” ani quizu.
+- „Ścieżka nauki” z karty na „Dzisiaj” prowadzi przez 32 poziomy i 7 kamieni milowych. Można zacząć od dowolnego. Poziom ma lekcję, quizy po 5 pytań i zaliczenie z 10 pytań od 80%, a kamień sprawdza zdania z luką. Gdy nie ma paczki, krok prowadzi do importu. Runda ścieżki nie rusza otwartej rundy „Ćwicz” ani quizu.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
@@ -440,6 +440,8 @@ Wykonane w chmurze:
 - Po połączeniu z PR 102 i 103, z migracją 9 → 10: 534 testów lokalnych, lint i kompilacja bez błędów. Na symulowanym Androidzie te same klasy i `SavedSetsRepositoryTest`: nie działa tylko wspomniany test obrotu.
 
 Emulator, na `6bb71d7` (2026-12-26): 277 z 277 testów w dziesięciu klasach, w tym `MigrationTest` 12 z 12 z migracją 9 → 10.
+
+Kamienie 6 i 7 (2026-12-26): po rozbudowie biblioteki pytają zdaniami, mają ich 61 i 68. Kamień wymaga teraz zdań w każdym ze swoich czasów. Inaczej na starszej bibliotece kamień 6 dałoby się zaliczyć jednym zdaniem. `spanish-checker` nie znalazł błędów. Testy lokalne, lint i kompilacja przeszły, a na symulowanym Androidzie `CourseFlowTest`.
 
 Niewykonane: telefon i TalkBack.
 

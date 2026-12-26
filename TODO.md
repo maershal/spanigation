@@ -483,5 +483,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po Ścieżce nauki
 - [x] Testy na emulatorze (2026-12-26): `MigrationTest`, `SessionRepositoryTest`, `ReviewRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest`, `CourseFlowTest`, `MainActivityTest`, `PracticeFlowTest`.
 - [ ] Na telefonie z TalkBackiem: lista poziomów (stan „Ukończony” i „Bieżący”), pytanie, wynik i okno o otwartej rundzie.
-- [ ] Kamienie 6 i 7 pytają o formy, bo zdań dla tych czasów jest za mało. Gdy ich przybędzie, zmienić `itemKind` w `CourseCatalog` i usunąć notkę z liczbami.
+- [ ] Na 320 dp z tekstem 200% i otwartą klawiaturą karta przewija się do pola i nie widać czasownika. Sprawdzić też „Wpisuję”, a potem np. powtórzyć czasownik nad polem.
+- [ ] Decyzja właściciela: czy poziomy „regularne” mają pytać o formy *nosotros* i *vosotros* czasowników z obocznością, np. *demostramos*. Forma jest regularna, ale objaśnienie wspomina o zmianie *o* na *ue*.
+- [x] Kamienie 6 i 7 pytają zdaniami z paczki `zdania-03` (2026-12-26).
 - [ ] Po zatwierdzeniu fal B i C dopisać poziomy na końcu `CourseCatalog`. Identyfikatory obecnych nie mogą się zmienić, bo są zapisane w bazie.

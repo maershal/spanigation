@@ -304,7 +304,7 @@ class CourseFlowTest {
         tap("Importuj paczkę")
         assertEquals(1, imports)
         go(Place.Step("M6"))
-        waitFor("condicional simple: 0", isPart = true)
+        waitFor("Kamień 6: Condicional i zakazy")
         waitFor("Importuj paczkę")
     }
 

@@ -174,3 +174,4 @@
 - Baza przechodzi z wersji 8 do 9 bez utraty danych. Zapisane zestawy i listy wchodzą do kopii prywatnej, a starsze kopie nadal dają się odtworzyć.
 - „Ścieżka nauki” na ekranie „Dzisiaj”: 32 poziomy i 7 kamieni milowych od *presente* do *pluscuamperfecto*, każdy z krótką lekcją, quizem po 5 pytań i zaliczeniem od 80%. Jest opcjonalna, nic nie jest zablokowane, a „Ćwicz” działa jak dotąd.
 - Baza przechodzi do wersji 10 z tabelą postępu ścieżki. Postęp wchodzi do kopii prywatnej.
+- Kamienie 6 i 7 „Ścieżki nauki” pytają całymi zdaniami, tak jak pozostałe. Bez paczki `zdania-03` prowadzą do importu.

@@ -9,7 +9,6 @@ import io.github.maershal.spanigation.domain.content.mixedParts
 import io.github.maershal.spanigation.domain.course.CourseCatalog
 import io.github.maershal.spanigation.domain.course.CourseForm
 import io.github.maershal.spanigation.domain.course.CourseStep
-import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
 import io.github.maershal.spanigation.domain.library.PackJoiner
 import org.junit.Assert.assertEquals
@@ -78,17 +77,13 @@ class CourseCatalogTest {
     }
 
     @Test
-    fun milestonesHaveTheirSentencesOrForms() {
+    fun milestonesHaveTheirSentences() {
         val categoryOf = library.associate { it.slot.formId to it.slot.category }
-        val sentences = CourseCatalog.milestones.filter { it.itemKind == ItemKind.EXERCISE }.map { step ->
+        val sentences = CourseCatalog.milestones.map { step ->
             packs.flatMap { it.exercises }
                 .count { categoryOf[it.formIds.first()] in step.categories && it.topic !in CourseCatalog.OTHER_TOPICS }
         }
-        assertEquals(listOf(30, 34, 17, 8, 13), sentences)
-        val forms = CourseCatalog.milestones.filter { it.itemKind == ItemKind.FORM }.map { step ->
-            library.count { it.slot.category in step.categories }
-        }
-        assertEquals(listOf(5757, 6544), forms)
+        assertEquals(listOf(30, 34, 17, 8, 13, 61, 68), sentences)
     }
 
     /** What the path shows under the name of a level is asked for in that level. */

@@ -222,7 +222,7 @@ private fun detailsOf(item: PathStep) = buildAnnotatedString {
     }
     when (val step = item.step) {
         is CourseStep.Level -> append(spanish(step.examplesEs))
-        is CourseStep.Milestone -> append(captionOf(step))
+        is CourseStep.Milestone -> append(stringResource(R.string.course_in_sentences))
     }
     item.best?.let { best ->
         append(" · ")

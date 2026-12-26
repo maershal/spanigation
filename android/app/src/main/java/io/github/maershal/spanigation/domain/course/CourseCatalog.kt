@@ -3,7 +3,6 @@ package io.github.maershal.spanigation.domain.course
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.course.CourseStep.Level
 import io.github.maershal.spanigation.domain.course.CourseStep.Milestone
-import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.library.ChangeKind.ACCENT
 import io.github.maershal.spanigation.domain.library.ChangeKind.IRREGULAR
 import io.github.maershal.spanigation.domain.library.ChangeKind.REGULAR
@@ -99,7 +98,7 @@ object CourseCatalog {
                 "Czasem dochodzi tylko akcent (*enviar* → *envío*) albo zmienia się zapis, żeby wymowa została ta sama (*coger* → *cojo*).",
         ),
         Milestone(
-            1, "Kamień 1: *Presente* w zdaniach", listOf(VerbCategory.PRESENT), ItemKind.EXERCISE,
+            1, "Kamień 1: *Presente* w zdaniach", listOf(VerbCategory.PRESENT),
             "Teraz *presente* w całych zdaniach. Przeczytaj całe zdanie, a potem wpisz brakującą formę. Polskie znaczenie zobaczysz po sprawdzeniu.",
         ),
         Level(
@@ -154,7 +153,7 @@ object CourseCatalog {
             guideId = "indefinido-vs-imperfecto",
         ),
         Milestone(
-            2, "Kamień 2: *Perfecto* i *indefinido* w zdaniach", listOf(VerbCategory.PERFECT, VerbCategory.PRETERITE), ItemKind.EXERCISE,
+            2, "Kamień 2: *Perfecto* i *indefinido* w zdaniach", listOf(VerbCategory.PERFECT, VerbCategory.PRETERITE),
             "W Hiszpanii *perfecto* łączy zdarzenie z teraźniejszością, np. ze słowem *hoy*, a *indefinido* mówi o zamkniętej przeszłości, np. ze słowem *ayer*. " +
                 "Zwróć uwagę na określenia czasu w zdaniu.",
             guideId = "indefinido-vs-imperfecto",
@@ -175,7 +174,7 @@ object CourseCatalog {
             guideId = "indefinido-vs-imperfecto",
         ),
         Milestone(
-            3, "Kamień 3: *Imperfecto* w zdaniach", listOf(VerbCategory.IMPERFECT), ItemKind.EXERCISE,
+            3, "Kamień 3: *Imperfecto* w zdaniach", listOf(VerbCategory.IMPERFECT),
             "Teraz *imperfecto* w całych zdaniach. Szukaj w nich zwyczaju, opisu albo czynności, która trwała.",
             guideId = "indefinido-vs-imperfecto",
         ),
@@ -194,7 +193,7 @@ object CourseCatalog {
                 "Temat jest taki sam we wszystkich osobach. *Oír* i *sonreír* tracą tylko znak akcentu z bezokolicznika: *oiré, sonreiré*.",
         ),
         Milestone(
-            4, "Kamień 4: *Futuro simple* w zdaniach", listOf(VerbCategory.FUTURE), ItemKind.EXERCISE,
+            4, "Kamień 4: *Futuro simple* w zdaniach", listOf(VerbCategory.FUTURE),
             "Teraz *futuro simple* w całych zdaniach. Ta próba ma mniej pytań niż inne, bo zdań do *futuro simple* na ścieżce jest na razie osiem.",
         ),
         Level(
@@ -225,7 +224,7 @@ object CourseCatalog {
             guideId = "imperativo-zaimki",
         ),
         Milestone(
-            5, "Kamień 5: Rozkazy w zdaniach", listOf(VerbCategory.COMMAND), ItemKind.EXERCISE,
+            5, "Kamień 5: Rozkazy w zdaniach", listOf(VerbCategory.COMMAND),
             "Teraz rozkazy w całych zdaniach. Zwróć uwagę, do kogo ktoś mówi: *tú, usted, vosotros* czy *ustedes*.",
             guideId = "imperativo-zaimki",
         ),
@@ -262,8 +261,9 @@ object CourseCatalog {
             guideId = "imperativo-zaimki",
         ),
         Milestone(
-            6, "Kamień 6: *Condicional* i zakazy", listOf(VerbCategory.CONDITIONAL, VerbCategory.PROHIBITION), ItemKind.FORM,
-            "Pięć form *condicional simple* i pięć zakazów. Każda odpowiedź to inny czasownik.",
+            6, "Kamień 6: *Condicional* i zakazy", listOf(VerbCategory.CONDITIONAL, VerbCategory.PROHIBITION),
+            "Teraz *condicional simple* i zakazy w całych zdaniach, po pięć pytań. Zwróć uwagę, czy zdanie mówi, co ktoś by zrobił, " +
+                "czy czego ma nie robić. Zakaz wpisuj razem z *no*.",
             guideId = "imperativo-zaimki",
         ),
         Level(
@@ -306,8 +306,9 @@ object CourseCatalog {
             "Imiesłowy są te same co w *perfecto*: *he hecho* → *había hecho*. Inny jest tylko czas *haber*.",
         ),
         Milestone(
-            7, "Kamień 7: *Subjuntivo* i *pluscuamperfecto*", listOf(VerbCategory.SUBJUNCTIVE_PRESENT, VerbCategory.PLUPERFECT), ItemKind.FORM,
-            "Pięć form *presente de subjuntivo* i pięć form *pluscuamperfecto*. Każda odpowiedź to inny czasownik.",
+            7, "Kamień 7: *Subjuntivo* i *pluscuamperfecto*", listOf(VerbCategory.SUBJUNCTIVE_PRESENT, VerbCategory.PLUPERFECT),
+            "Teraz *presente de subjuntivo* i *pluscuamperfecto* w całych zdaniach, po pięć pytań. *Subjuntivo* zapowiadają tu np. *quiero que, para que, ojalá*, " +
+                "a *pluscuamperfecto* mówi o tym, co stało się wcześniej niż inne zdarzenie w przeszłości.",
             guideId = "subjuntivo",
         ),
     )
