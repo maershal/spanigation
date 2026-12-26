@@ -22,6 +22,7 @@ import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.data.library.RoomChangeHistory
 import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.RoomPackImport
+import io.github.maershal.spanigation.data.library.RoomSavedSetsRepository
 import io.github.maershal.spanigation.data.library.StarterDeckLoader
 import io.github.maershal.spanigation.data.readBuildAppInfo
 import io.github.maershal.spanigation.data.reminder.AndroidReminderAlarm
@@ -50,6 +51,7 @@ import io.github.maershal.spanigation.domain.library.ChangeHistory
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.PackFiles
 import io.github.maershal.spanigation.domain.library.PackImport
+import io.github.maershal.spanigation.domain.library.SavedSetsRepository
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.starterDeckTrust
 import io.github.maershal.spanigation.domain.reminder.DailyReminder
@@ -92,6 +94,7 @@ class AppContainer(context: Context) {
 
     val appInfo: AppInfo = readBuildAppInfo()
     val library: LibraryRepository = RoomLibraryRepository(database, Clock.systemUTC())
+    val savedSets: SavedSetsRepository = RoomSavedSetsRepository(database.savedSetsDao(), Clock.systemUTC())
     val grammar: GrammarRepository = AssetGrammarRepository(
         list = { appContext.assets.list(AssetGrammarRepository.FOLDER).orEmpty().toList() },
         open = { appContext.assets.open("${AssetGrammarRepository.FOLDER}/$it") },

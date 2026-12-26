@@ -23,10 +23,12 @@ import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -35,6 +37,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.then
@@ -46,6 +49,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.R
+import io.github.maershal.spanigation.data.library.RoomSavedSetsRepository
 import io.github.maershal.spanigation.db.CountingLibrary
 import io.github.maershal.spanigation.db.EXAMPLES_PACK
 import io.github.maershal.spanigation.db.TestDatabase
@@ -54,6 +58,8 @@ import io.github.maershal.spanigation.domain.library.PracticeExclusions
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.ui.library.VerbContent
+import io.github.maershal.spanigation.ui.library.VerbLists
+import io.github.maershal.spanigation.ui.library.VerbListsViewModel
 import io.github.maershal.spanigation.ui.library.VerbScreen
 import io.github.maershal.spanigation.ui.library.VerbViewModel
 import io.github.maershal.spanigation.ui.library.verbContent
@@ -98,6 +104,7 @@ class VerbFlowTest {
     private val saved = SavedStateHandle()
     private lateinit var viewModel: VerbViewModel
     private var backs = 0
+    private val ownLists by lazy { RoomSavedSetsRepository(db.database.savedSetsDao(), TestDatabase.clock) }
 
     private fun open(
         withManyTenses: Boolean = true,
@@ -114,11 +121,16 @@ class VerbFlowTest {
             if (withSentences) db.import(SENTENCES_PACK)
         }
         viewModel = VerbViewModel("salir", start, db.repository, speaker, saved, startForm)
+        val lists = VerbListsViewModel("salir", ownLists)
         restoration.setContent {
             val content = @Composable {
                 SpanigationTheme(darkTheme) {
                     val state by viewModel.state.collectAsStateWithLifecycle()
-                    VerbScreen(state, viewModel, R.string.tenses_back_to_list, onBack = { backs++ })
+                    val listsState by lists.state.collectAsStateWithLifecycle()
+                    VerbScreen(
+                        state, viewModel, R.string.tenses_back_to_list, onBack = { backs++ },
+                        lists = VerbLists(listsState, lists::setInList, lists::create),
+                    )
                 }
             }
             if (size == null) {
@@ -522,6 +534,27 @@ class VerbFlowTest {
         compose.onNodeWithContentDescription("Usuń z ulubionych").assertIsOn().performClick()
         waitFor(hasContentDescription("Dodaj do ulubionych"))
         assertEquals(emptySet<String>(), runBlocking { db.repository.favorites() })
+    }
+
+    @Test
+    fun verbIsPutOnListsAndTakenOff() {
+        fun lists() = runBlocking { ownLists.lists.first() }.associate { it.name to it.verbIds }
+        runBlocking { ownLists.saveList("Ruch", listOf("ir", "gone")) }
+        open()
+        reach(hasText("Listy czasowników"))
+        tap(hasText("Listy czasowników") and hasClickAction())
+        val list = hasText("Ruch") and isToggleable()
+        waitFor(list)
+        compose.onNode(list).assertIsOff().performClick()
+        compose.waitUntil(TIMEOUT) { lists() == mapOf("Ruch" to setOf("gone", "ir", "salir")) }
+        waitFor(list and hasText("3 czasowniki"))
+        compose.onNode(list).assertIsOn().performClick()
+        compose.waitUntil(TIMEOUT) { lists() == mapOf("Ruch" to setOf("gone", "ir")) }
+
+        compose.onNode(hasText("Nowa lista") and hasClickAction()).performClick()
+        compose.onNode(hasSetTextAction()).performTextInput("Codzienne")
+        compose.onNode(hasText("Zapisz") and hasClickAction()).performClick()
+        compose.waitUntil(TIMEOUT) { lists()["Codzienne"] == setOf("salir") }
     }
 
     @Test

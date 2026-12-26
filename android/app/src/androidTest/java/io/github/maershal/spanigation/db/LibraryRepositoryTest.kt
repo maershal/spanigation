@@ -40,6 +40,7 @@ import io.github.maershal.spanigation.domain.library.RecordStatus
 import io.github.maershal.spanigation.domain.library.RecordType
 import io.github.maershal.spanigation.domain.library.SwitchedOff
 import io.github.maershal.spanigation.domain.library.VerbFilter
+import io.github.maershal.spanigation.domain.library.VerbName
 import io.github.maershal.spanigation.domain.library.VerbPractice
 import io.github.maershal.spanigation.domain.library.VerbSearchPage
 import io.github.maershal.spanigation.domain.library.infinitiveEnding
@@ -399,6 +400,9 @@ class LibraryRepositoryTest {
             FormFilter(favoritesOnly = true),
             FormFilter(withAdvanced = true),
             FormFilter(verbId = "ser"),
+            FormFilter(verbIds = setOf("ser", "oir", "gone")),
+            FormFilter(verbIds = setOf("ser", "oir"), favoritesOnly = true),
+            FormFilter(changeKinds = ChangeKind.entries.toSet()),
         )
         db.repository.setFavorite("oir", true)
         suspend fun assertSame() {
@@ -419,6 +423,86 @@ class LibraryRepositoryTest {
         assertEquals(PoolSize(4, 2), db.repository.countFormPool(withPronouns, ignoresExclusions = true))
         db.execute("UPDATE verbs SET active = 0 WHERE id = 'oir'")
         assertSame()
+    }
+
+    @Test
+    fun severalVerbsNarrowBothKindsOfQuestions() = runBlocking {
+        db.import(MIXED_PACK)
+        val chosen = FormFilter(verbIds = setOf("oir", "ser", "gone"))
+        assertEquals(
+            listOf("oir.nf.ger.none", "ser.pret.1sg", "ser.subj.impf.1sg"), db.repository.formCandidates(chosen).map { it.formId },
+        )
+        assertEquals(PoolSize(3, 2), db.repository.countFormPool(chosen))
+        assertEquals(emptyList<Any>(), db.repository.exerciseCandidates(chosen))
+        assertEquals(listOf("mixed-01.01"), db.repository.exerciseCandidates(FormFilter(verbIds = setOf("ir"))).map { it.exerciseId })
+        // More than SQLite takes in one query.
+        val many = FormFilter(verbIds = List(1_200) { "none-$it" }.toSet() + "oir")
+        assertEquals(PoolSize(1, 1), db.repository.countFormPool(many))
+        assertEquals(0, db.repository.exerciseCandidates(many).size)
+        assertEquals(PoolSize(0, 0), db.repository.countFormPool(FormFilter(verbIds = setOf("gone"))))
+    }
+
+    @Test
+    fun namesOfVerbsAreInOrderAndWithoutWithdrawnOnes() = runBlocking {
+        db.import(MIXED_PACK)
+        db.execute("UPDATE verbs SET active = 0 WHERE id = 'ir'")
+        assertEquals(
+            listOf(
+                VerbName("levantarse", "levantarse", "levantarse", "wstawać"), VerbName("oir", "oír", "oir", "słyszeć"),
+                VerbName("ser", "ser", "ser", "być"),
+            ),
+            db.repository.verbNames(),
+        )
+    }
+
+    /** *Estoy*, *ven* and *leyó* change only one part or none, which must not make them look regular. */
+    @Test
+    fun kindsOfChangesFollowExplanations() = runBlocking {
+        db.wholeLibraryLoader().load()
+        val repository = db.repository
+        suspend fun ids(vararg kinds: ChangeKind) =
+            repository.formCandidates(FormFilter(changeKinds = kinds.toSet(), withAdvanced = true)).mapTo(mutableSetOf()) { it.formId }
+        val irregular = ids(ChangeKind.IRREGULAR)
+        assertTrue(irregular.containsAll(listOf("estar.pres.1sg", "venir.imp.aff.2sg", "tener.pret.1sg")))
+        assertTrue("leer.pret.3sg" in ids(ChangeKind.SPELLING))
+        assertTrue("hablar.pres.1sg" in ids(ChangeKind.REGULAR))
+        assertFalse("hablar.pres.1sg" in irregular)
+
+        // One of two answers is enough, so the same form may have two kinds.
+        val each = ChangeKind.entries.map { ids(it) }
+        val all = ids(*ChangeKind.entries.toTypedArray())
+        assertEquals(all, each.flatten().toSet())
+        val unexplained = repository.formCandidates(FormFilter(withAdvanced = true)).map { it.formId } - all
+        assertEquals(61, unexplained.size)
+        assertEquals(setOf("dar", "estar", "haber", "ir", "irse", "ser"), unexplained.map { it.substringBefore('.') }.toSet())
+        assertEquals(all.size, repository.countFormPool(FormFilter(changeKinds = ChangeKind.entries.toSet(), withAdvanced = true)).cards)
+    }
+
+    @Test
+    fun withdrawnExplanationsGiveNoKind() = runBlocking {
+        db.import(MIXED_PACK)
+        val kinds = FormFilter(changeKinds = ChangeKind.entries.toSet())
+        assertEquals(listOf("ser.subj.impf.1sg"), db.repository.formCandidates(kinds).map { it.formId })
+        db.execute("UPDATE builds SET active = 0")
+        assertEquals(emptyList<Any>(), db.repository.formCandidates(kinds))
+        assertEquals("Without the choice they do not matter", 6, db.repository.formCandidates().size)
+    }
+
+    /** The same repository all the time, because it remembers kinds that it has worked out. */
+    @Test
+    fun kindsAreWorkedOutAgainAfterAnImport() = runBlocking {
+        db.import(MIXED_PACK)
+        val repository = db.repository
+        val kinds = FormFilter(changeKinds = ChangeKind.entries.toSet())
+        assertEquals(1, repository.countFormPool(kinds).cards)
+        db.import(
+            """{"schemaVersion": 1, "packId": "later", "titlePl": "Później", "locale": "es-ES", "source": "test",
+               "verbs": [{"id": "dar", "lemma": "dar", "pl": "dawać"}], "exercises": [],
+               "forms": [{"id": "dar.subj.impf.1sg", "verbId": "dar", "category": "subj.impf", "person": "1sg", "answers": ["diera"]}],
+               "builds": [{"formId": "dar.subj.impf.1sg", "answer": "diera", "rulePl": "Reguła",
+                 "blocks": [{"op": "keep", "text": "d"}, {"op": "remove", "text": "ar"}, {"op": "add", "text": "iera"}]}]}""",
+        )
+        assertEquals(2, repository.countFormPool(kinds).cards)
     }
 
     /** The numbers given by the owner for the first 400 verbs, and those of the whole library. */

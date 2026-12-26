@@ -360,33 +360,38 @@ private fun TitleRow(onImport: () -> Unit) {
 
 @Composable
 private fun SearchField(field: TextFieldState) {
-    val keyboard = LocalSoftwareKeyboardController.current
     Surface(color = MaterialTheme.colorScheme.background) {
-        OutlinedTextField(
-            state = field,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-            label = { Text(stringResource(R.string.verbs_search)) },
-            leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null) },
-            trailingIcon = if (field.text.isEmpty()) {
-                null
-            } else {
-                {
-                    IconButton(onClick = { field.clearText() }, modifier = Modifier.size(48.dp)) {
-                        Icon(painterResource(R.drawable.ic_clear), stringResource(R.string.verbs_clear))
-                    }
-                }
-            },
-            inputTransformation = InputTransformation.maxLength(MAX_QUERY_LENGTH),
-            keyboardOptions = KeyboardOptions(
-                capitalization = KeyboardCapitalization.None,
-                autoCorrectEnabled = false,
-                imeAction = ImeAction.Search,
-            ),
-            onKeyboardAction = { keyboard?.hide() },
-            lineLimits = TextFieldLineLimits.SingleLine,
-            shape = MaterialTheme.shapes.small,
-        )
+        VerbSearchField(field, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
     }
+}
+
+@Composable
+internal fun VerbSearchField(field: TextFieldState, modifier: Modifier = Modifier) {
+    val keyboard = LocalSoftwareKeyboardController.current
+    OutlinedTextField(
+        state = field,
+        modifier = modifier.fillMaxWidth(),
+        label = { Text(stringResource(R.string.verbs_search)) },
+        leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null) },
+        trailingIcon = if (field.text.isEmpty()) {
+            null
+        } else {
+            {
+                IconButton(onClick = { field.clearText() }, modifier = Modifier.size(48.dp)) {
+                    Icon(painterResource(R.drawable.ic_clear), stringResource(R.string.verbs_clear))
+                }
+            }
+        },
+        inputTransformation = InputTransformation.maxLength(MAX_QUERY_LENGTH),
+        keyboardOptions = KeyboardOptions(
+            capitalization = KeyboardCapitalization.None,
+            autoCorrectEnabled = false,
+            imeAction = ImeAction.Search,
+        ),
+        onKeyboardAction = { keyboard?.hide() },
+        lineLimits = TextFieldLineLimits.SingleLine,
+        shape = MaterialTheme.shapes.small,
+    )
 }
 
 /** How many verbs there are and how they stand. [order] is null when it cannot be chosen in this row. */

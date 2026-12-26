@@ -93,7 +93,8 @@ interface LibraryRepository {
     suspend fun formCandidates(filter: FormFilter = FormFilter()): List<FormCandidate>
 
     /**
-     * The size of [formCandidates], counted without reading them unless [FormFilter.pronouns] narrow the set.
+     * The size of [formCandidates], counted without reading them unless [FormFilter.pronouns], [FormFilter.verbIds] or
+     * [FormFilter.changeKinds] narrow the set.
      * With [ignoresExclusions] also what is switched off in practice counts.
      */
     suspend fun countFormPool(filter: FormFilter = FormFilter(), ignoresExclusions: Boolean = false): PoolSize
@@ -110,6 +111,9 @@ interface LibraryRepository {
      * At most [limit].
      */
     suspend fun formsLike(slot: FormSlot, limit: Int): List<VerbForm>
+
+    /** Every verb by its infinitive, in the order of the alphabet, without its forms. */
+    suspend fun verbNames(): List<VerbName>
 
     /** What a practice set can be chosen from. Content switched off in practice counts too. */
     suspend fun practiceChoices(): PracticeChoices
@@ -185,6 +189,9 @@ data class HintPermission(val canHideCategory: Boolean = false, val canHidePerso
 /** What a question may show before it is answered. */
 data class FormTitle(val slot: FormSlot, val verb: Verb)
 
+/** Just enough to find a verb and tick it on a list. */
+data class VerbName(val id: String, val lemma: String, val searchKey: String, val pl: String)
+
 data class FormCandidate(val formId: String, val slot: FormSlot, val revision: Int)
 
 /** [target] is the slot of the first form of the exercise. */
@@ -213,6 +220,10 @@ data class FormFilter(
     val withAdvanced: Boolean = false,
     /** Only this verb. Rounds started from its screen use it; the set of the user never does. */
     val verbId: String? = null,
+    /** Only these verbs, however many. IDs that the library does not have now simply match nothing. */
+    val verbIds: Set<String> = emptySet(),
+    /** How a form departs from the regular pattern, see [FormChange.of]. A form without an explanation then never matches. */
+    val changeKinds: Set<ChangeKind> = emptySet(),
 ) {
     /** Tenses to ask about. Empty when there is no restriction at all. */
     val askedCategories: Set<VerbCategory>

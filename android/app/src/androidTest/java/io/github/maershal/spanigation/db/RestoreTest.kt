@@ -16,6 +16,7 @@ import io.github.maershal.spanigation.data.db.PendingRestoreEntity
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.grammar.DataStoreGuideProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
+import io.github.maershal.spanigation.data.library.RoomSavedSetsRepository
 import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.backup.BackupResult
@@ -280,6 +281,10 @@ class RestoreTest {
             val grade = lines.last { it.kind == "attempts" }
             lines + grade.with("seq", JsonPrimitive(999))
         })
+        refuses("unknown way of answering", RestoreProblem.DAMAGED, change("saved_sets", "answerMethod", JsonPrimitive("INVALID")))
+        refuses("unreadable set", RestoreProblem.DAMAGED, change("saved_sets", "filterJson", JsonPrimitive("{")))
+        refuses("round without questions", RestoreProblem.DAMAGED, change("saved_sets", "questionCount", JsonPrimitive(0)))
+        refuses("numbers instead of verbs", RestoreProblem.DAMAGED, change("verb_lists", "verbIdsJson", JsonPrimitive("[1]")))
         refuses("two guide records", RestoreProblem.DAMAGED, edited(whole) { lines -> lines + lines.first { it.kind == "guide_progress" } })
     }
 
@@ -297,7 +302,7 @@ class RestoreTest {
     fun olderBackupMayLackTablesAndColumns() = runBlocking {
         fillA()
         save()
-        fun without(version: Int) = edited(documents.content!!, dropped = "favorites") { lines ->
+        fun without(version: Int) = edited(documents.content!!, dropped = setOf("favorites")) { lines ->
             lines.filterNot { it.kind == "favorites" }.map { line ->
                 when (line.kind) {
                     "personal-backup" -> line.replace(VERSION, "\"databaseVersion\":$version")
@@ -314,6 +319,36 @@ class RestoreTest {
         assertEquals(0, b.long("SELECT COUNT(*) FROM favorites"))
         assertEquals(0, b.long("SELECT COUNT(*) FROM attempts WHERE matchedFormIds IS NOT NULL"))
         assertEquals(a.dump().getValue("review_states"), b.dump().getValue("review_states"))
+    }
+
+    /** Version 9 added both tables, so a copy made before it cannot have them. */
+    @Test
+    fun backupFromBeforeSavedSetsLeavesNone() = runBlocking {
+        fillA()
+        fillB()
+        RoomSavedSetsRepository(b.database.savedSetsDao(), TestDatabase.clock).saveList("Stara", listOf("tener"))
+        save()
+        val added = setOf("saved_sets", "verb_lists")
+        documents.content = edited(documents.content!!, dropped = added) { lines ->
+            lines.filterNot { it.kind in added }
+                .map { if (it.kind == "personal-backup") it.replace(VERSION, "\"databaseVersion\":8") else it }
+        }
+        accepted(restore())
+        assertDone()
+        for (table in added) assertEquals(table, 0, b.long("SELECT COUNT(*) FROM $table"))
+        assertEquals(a.dump().getValue("attempts"), b.dump().getValue("attempts"))
+    }
+
+    @Test
+    fun savedSetsAndListsComeBack() = runBlocking {
+        fillA()
+        accepted(restore().also { save() })
+        assertDone()
+        val (first, second) = listOf(a, b).map { RoomSavedSetsRepository(it.database.savedSetsDao(), TestDatabase.clock) }
+        assertEquals(listOf("Trudne", "Zwykłe"), second.sets.first().map { it.name }.sorted())
+        assertEquals(first.sets.first(), second.sets.first())
+        assertEquals(setOf("salir", "gone"), second.lists.first().single().verbIds)
+        assertEquals(first.lists.first(), second.lists.first())
     }
 
     @Test
@@ -560,13 +595,13 @@ class RestoreTest {
         documents.content = edited(documents.content!!, change = change)
     }
 
-    private fun edited(file: ByteArray, dropped: String? = null, change: (List<String>) -> List<String>): ByteArray {
+    private fun edited(file: ByteArray, dropped: Set<String> = emptySet(), change: (List<String>) -> List<String>): ByteArray {
         val lines = file.decodeToString().removeSuffix("\n").split("\n")
         val body = change(lines.dropLast(1))
         val text = body.joinToString("") { it + "\n" }
         val kinds = Json.parseToJsonElement(lines.last()).jsonObject.getValue("counts").jsonObject.keys
         val found = body.drop(1).groupingBy { it.kind }.eachCount()
-        val counts = (kinds.associateWith { 0 } + found - setOfNotNull(dropped)).entries.joinToString { "\"${it.key}\":${it.value}" }
+        val counts = (kinds.associateWith { 0 } + found - dropped).entries.joinToString { "\"${it.key}\":${it.value}" }
         val hash = MessageDigest.getInstance("SHA-256").digest(text.encodeToByteArray()).joinToString("") { "%02x".format(it) }
         return (text + """{"kind":"end","counts":{$counts},"sha256":"$hash"}""" + "\n").encodeToByteArray()
     }

@@ -465,3 +465,13 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Trudniejszy wariant bez bezokolicznika: wymaga zdań, do których pasuje tylko jeden czasownik.
 - [ ] Kolejne zdania z przykładów dla czasowników 101–400.
 - [ ] Odpowiedź z „ir a” w zdaniach o przyszłości jest dziś błędem. Karta rundy o tym uprzedza.
+
+## Po kreatorze i zapisanych zestawach
+- [x] Testy na emulatorze (2026-12-26): `MigrationTest`, `LibraryRepositoryTest`, `SavedSetsRepositoryTest`, `BackupTest`, `RestoreTest`, `MainActivityTest`, `VerbFlowTest`, `PracticeFlowTest`.
+- [x] Na emulatorze po poprawkach szukania z klawiaturą i otwierania listy: `PracticeSetFlowTest` i `MainActivityTest`, a także ręcznie (2026-12-26).
+- [ ] Rozważyć: słowo wpisane w szukaniu przechodzi do nowej i edytowanej listy, więc od razu widać tylko pasujące czasowniki.
+- [x] Na emulatorze, 320 dp z tekstem 200% w ciemnym motywie: ekran jest czytelny i się przewija (2026-12-26).
+- [ ] Dolny pasek ma tam 144 dp i miejsce na przyciski systemu, razem nadal około 1/4 ekranu. Dlatego punkt „Zmień zestaw” w części „Po przeglądzie małych ekranów” zostaje otwarty.
+- [ ] Ciemny motyw przy 320 dp i tekście 200%: arkusze wyboru, okno nazwy i pytanie przed usunięciem.
+- [ ] Na telefonie z TalkBackiem: wiersze „Zmień”, arkusze, przyciski „Edytuj”, „Zmień nazwę” i „Usuń” z nazwą zestawu lub listy.
+- [ ] Na telefonie właściciela (Pixel 8 Pro): szukanie czasownika z klawiaturą w arkuszu.

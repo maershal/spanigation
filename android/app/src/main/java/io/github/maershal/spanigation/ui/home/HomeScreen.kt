@@ -38,7 +38,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
@@ -49,15 +48,12 @@ import androidx.lifecycle.compose.currentStateAsState
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.Person
-import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.HardForm
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.Score
 import io.github.maershal.spanigation.domain.library.FormFilter
-import io.github.maershal.spanigation.domain.library.INFINITIVE_ENDINGS
 import io.github.maershal.spanigation.domain.library.StarterDeckState
-import io.github.maershal.spanigation.domain.library.pronounsIn
 import io.github.maershal.spanigation.ui.CardIconButton
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
@@ -67,18 +63,17 @@ import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.polishWeekday
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
+import io.github.maershal.spanigation.ui.practiceset.kindsOf
+import io.github.maershal.spanigation.ui.practiceset.namesOf
+import io.github.maershal.spanigation.ui.practiceset.personsOf
 import io.github.maershal.spanigation.ui.progress.DailyGoal
 import io.github.maershal.spanigation.ui.progress.GoalWall
-import io.github.maershal.spanigation.ui.pronounsLabel
 import io.github.maershal.spanigation.ui.repeatMistakesText
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.theme.LocalPalette
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import java.time.LocalDate
-
-/** A longer list of tenses would push everything else off the screen. */
-private const val NAMED_TENSES = 4
 
 class HomeActions(
     val onStart: (correctionsOnly: Boolean) -> Unit = {},
@@ -255,16 +250,6 @@ private fun SetCard(practice: PracticeInfo.Ready, onChange: () -> Unit) {
     }
 }
 
-@Composable
-private fun namesOf(tenses: List<VerbCategory>): AnnotatedString {
-    // One tense is never hidden behind "1 more": its name takes no more room than that.
-    val named = if (tenses.size > NAMED_TENSES + 1) tenses.take(NAMED_TENSES) else tenses
-    return buildAnnotatedString {
-        append(spanish(named.joinToString(", ") { it.nameEs }))
-        if (named.size < tenses.size) append(stringResource(R.string.today_more_tenses, tenses.size - named.size))
-    }
-}
-
 /** Repeating mistakes waits for the end of an open round, as every other new round does. */
 @Composable
 private fun Shortcuts(overview: PracticeOverview, actions: HomeActions) {
@@ -346,48 +331,6 @@ private fun UpdatesNotice(onImport: () -> Unit) {
     InfoCard(title = stringResource(R.string.library_title)) {
         Text(stringResource(R.string.library_updates_offered))
         TextButton(onImport, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.library_import)) }
-    }
-}
-
-@Composable
-private fun personsOf(set: FormFilter, tenses: List<VerbCategory>): AnnotatedString {
-    if (set.persons.isEmpty() && set.pronouns.isEmpty()) return AnnotatedString(stringResource(R.string.set_all_persons))
-    val asked = set.persons.ifEmpty { Person.entries.toSet() }.sorted()
-        .map { person -> pronounsIn(tenses, person).filter { set.pronouns.isEmpty() || it in set.pronouns } }
-    return spanish(asked.filter { it.isNotEmpty() }.joinToString(", ") { pronounsLabel(it) })
-}
-
-/** What else narrows the verbs, or null when nothing does. */
-@Composable
-private fun kindsOf(set: FormFilter): AnnotatedString? {
-    val regularity = when (set.regularities) {
-        emptySet<Regularity?>() -> null
-        setOf(Regularity.REGULAR) -> R.string.today_only_regular
-        setOf(Regularity.IRREGULAR) -> R.string.today_only_irregular
-        setOf(null) -> R.string.today_only_unknown
-        setOf(Regularity.REGULAR, null) -> R.string.today_no_irregular
-        setOf(Regularity.IRREGULAR, null) -> R.string.today_no_regular
-        else -> R.string.today_no_unknown
-    }
-    val pronominal = when (set.pronominal) {
-        setOf(true) -> R.string.today_only_pronominal
-        FormFilter.NON_PRONOMINAL_OR_UNKNOWN -> R.string.set_pronominal_none
-        // The app stores no other choice.
-        else -> null
-    }
-    val endings = INFINITIVE_ENDINGS.filter { it in set.endings }.joinToString("/") { "-$it" }
-    val kinds = listOfNotNull(
-        regularity?.let { AnnotatedString(stringResource(it)) },
-        pronominal?.let { AnnotatedString(stringResource(it)) },
-        spanish(endings).takeIf { endings.isNotEmpty() },
-        AnnotatedString(stringResource(R.string.favorites)).takeIf { set.favoritesOnly },
-    )
-    if (kinds.isEmpty()) return null
-    return buildAnnotatedString {
-        kinds.forEachIndexed { index, kind ->
-            if (index > 0) append(" · ")
-            append(kind)
-        }
     }
 }
 
