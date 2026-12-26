@@ -132,8 +132,9 @@ class HomeViewModel(
         sessions.start(request) !is StartResult.NothingToAsk
     }
 
+    /** Ends the open round, also when the screen still shows one that has just been replaced from another section. */
     fun endRound(sessionId: String) = execute {
-        sessions.close(sessionId)
+        if (!sessions.close(sessionId)) sessions.resume(ItemKind.FORM)?.let { sessions.close(it.id) }
         false
     }
 

@@ -556,9 +556,7 @@ class MainActivityTest {
         waitFor("Skuteczność według czasu")
         assertEquals("Grades of the ended rounds stay", before, storedAttempts())
         openSection("Dzisiaj")
-        // Until the overview is read again, "Zakończ rundę" still belongs to the first round and ends nothing.
-        // Only the round of a pattern has this note.
-        waitFor("Ta runda ma jeszcze poprzedni zestaw. Nowy zacznie się od następnej.")
+        // At once, while the screen may still show a round that has been replaced since.
         tap("Zakończ rundę")
         waitFor("Ćwicz")
     }

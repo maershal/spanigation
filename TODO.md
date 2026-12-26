@@ -455,6 +455,5 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Testy na emulatorze: `StatsDaoTest`, `ProgressFlowTest`, `SmartPracticeFlowTest`, `VerbFlowTest`, `ConfusionFlowTest`, `SessionRepositoryTest`, `MainActivityTest` (124 z 124 na `9ae72f2`, 2026-12-25).
 - [ ] Właściciel, na Pixelu 8 Pro w obu motywach: czytelność trzech wskaźników, paska A1–C2 i trzyczęściowego paska błędów.
 - [ ] Na telefonie z TalkBackiem: wskaźniki, pasek A1–C2, wiersze czasów z progiem 80% i trzyczęściowy pasek błędów.
-- [ ] „Dzisiaj” po powrocie przez chwilę pokazuje poprzednią rundę. Stuknięte wtedy „Zakończ rundę” nic nie robi, jeśli w „Postępach” zaczęto już inną; po odświeżeniu działa.
 - [ ] Przy rundzie z „Postępów” „Dzisiaj” pisze „Ta runda ma jeszcze poprzedni zestaw”, choć zestawu nikt nie zmieniał. Potrzebny osobny tekst.
 - [ ] Po dodaniu czasów spoza obecnych 10 albo przewodników B2 i wyżej: zaktualizować zakres w `CefrEstimate`.
