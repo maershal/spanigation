@@ -1,6 +1,9 @@
 # Historia zmian
 
-## 0.1.0 — w przygotowaniu
+## 0.2.0 — 2026-12-26
+
+Wydanie oznaczone tagiem `v0.2.0`. Lista niżej jest wspólna z 0.1.0, bo zmian nie dzielono na wydania.
+
 
 - Pierwsza wersja codzienna (release) podpisana stałym kluczem.
 - Natywny szkielet: Kotlin, Jetpack Compose, Material 3, Android 8.0 i nowsze.
