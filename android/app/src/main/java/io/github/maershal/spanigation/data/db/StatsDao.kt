@@ -103,6 +103,76 @@ interface StatsDao {
         """,
     )
     suspend fun sentencesToFix(): Int
+
+    /** Rounds with an answer and without a question left to answer, also those whose summary is still open. */
+    @Query(
+        """
+        SELECT COUNT(DISTINCT a.sessionId) FROM attempts a JOIN sessions s ON s.id = a.sessionId
+        WHERE $COUNTED AND NOT EXISTS (
+            SELECT 1 FROM session_occurrences o WHERE o.sessionId = s.id AND o.phase IN ('QUESTION', 'REVEALED', 'CHECKED')
+        )
+        """,
+    )
+    suspend fun completedRounds(): Int
+
+    /** The latest day with an answer in each tense, over the whole history. An exercise counts as in [resultsByTense]. */
+    @Query(
+        """
+        SELECT f.category, MAX(a.localDay) AS lastDay
+        FROM attempts a JOIN sessions s ON s.id = a.sessionId
+            LEFT JOIN exercise_forms ef ON a.kind = 'EXERCISE' AND ef.exerciseId = a.itemId AND ef.position = 0
+            JOIN forms f ON f.id = CASE a.kind WHEN 'FORM' THEN a.itemId ELSE ef.formId END
+        WHERE $COUNTED GROUP BY f.category
+        """,
+    )
+    suspend fun lastDayByTense(): List<TenseDayRow>
+
+    /** As [formsByStep], also by tense and by the place of the verb: up to 100, 200 or 400, or 9999 for any other. */
+    @Query(
+        """
+        SELECT f.category,
+            CASE WHEN v.rank <= 100 THEN 100 WHEN v.rank <= 200 THEN 200 WHEN v.rank <= 400 THEN 400 ELSE 9999 END AS band,
+            r.step, COUNT(*) AS forms
+        FROM forms f JOIN verbs v ON v.id = f.verbId LEFT JOIN review_states r ON r.kind = 'FORM' AND r.itemId = f.id
+        WHERE $PRACTISED GROUP BY f.category, band, r.step
+        """,
+    )
+    suspend fun formsByCategoryBandAndStep(): List<CategoryBandStepRow>
+
+    /** Forms waiting for correction. */
+    @Query(
+        """
+        SELECT f.category, COUNT(*) AS count
+        FROM review_states r JOIN forms f ON f.id = r.itemId JOIN verbs v ON v.id = f.verbId
+        WHERE r.kind = 'FORM' AND r.step = 0 AND $PRACTISED GROUP BY f.category
+        """,
+    )
+    suspend fun mistakesByTense(): List<TenseCountRow>
+
+    /** Forms corrected since that day and not missed again, by the step they have reached. */
+    @Query(
+        """
+        SELECT f.category, r.step, COUNT(*) AS count
+        FROM review_states r JOIN forms f ON f.id = r.itemId JOIN verbs v ON v.id = f.verbId
+        WHERE r.kind = 'FORM' AND r.step >= 1 AND $PRACTISED AND EXISTS (
+            SELECT 1 FROM attempts a JOIN sessions s ON s.id = a.sessionId
+            WHERE a.kind = 'FORM' AND a.itemId = f.id AND a.previousStep = 0 AND $INDEPENDENT
+                AND a.localDay >= :sinceDay AND $COUNTED
+        )
+        GROUP BY f.category, r.step
+        """,
+    )
+    suspend fun clearedMistakesSince(sinceDay: Long): List<ClearedRow>
+
+    /** Forms learned before and due by that day, without those waiting for correction. */
+    @Query(
+        """
+        SELECT f.category, COUNT(*) AS count
+        FROM review_states r JOIN forms f ON f.id = r.itemId JOIN verbs v ON v.id = f.verbId
+        WHERE r.kind = 'FORM' AND r.dueDay <= :today AND r.step >= 1 AND $PRACTISED GROUP BY f.category
+        """,
+    )
+    suspend fun dueByTense(today: Long): List<TenseCountRow>
 }
 
 private const val COUNTED = "a.voidedAt IS NULL AND s.kind <> 'PLACEMENT_TEST'"
@@ -141,3 +211,11 @@ data class HardFormRow(
 data class StepRow(val step: Int?, val forms: Int)
 
 data class FormStepRow(val id: String, val step: Int)
+
+data class TenseDayRow(val category: String, val lastDay: Long)
+
+data class CategoryBandStepRow(val category: String, val band: Int, val step: Int?, val forms: Int)
+
+data class TenseCountRow(val category: String, val count: Int)
+
+data class ClearedRow(val category: String, val step: Int, val count: Int)
