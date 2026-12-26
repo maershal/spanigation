@@ -55,6 +55,13 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("przyklady-101-200", "651a9b6d95b44fd84c8e11599478f022f062f9df9d1abd1aecb543051b4f35f0"),
     PackRelease("przyklady-201-300", "745b230c0be53ae93e5efb050da9e46e7898d5e8a92a6f2432846bdb0a9134f0"),
     PackRelease("przyklady-301-400", "668f264953366123c9f7d52e9784d6c0005b0df1747cfd0e81458dce41156e43"),
+    // On 2026-12-26 the owner ordered 550 verbs with sentences in every tense and let them in after the checker's report alone.
+    PackRelease("czasowniki-401-430-kolejne-czasy", "02368a1e6581c868eec56cbfb2fda6504ef8b77d5b3fb4ad6961d2991e04b539"),
+    PackRelease("czasowniki-431-550", "dba9d3d453bbf9e627ef19d8e40227d8e45b38d3a7f453a4f5f56c3585c5bb73"),
+    PackRelease("przyklady-1-100-nowsze-czasy", "f70dcffefab8a067d3390c39a1994eeb7c31b784f905be513ed6b7234a4e738c"),
+    PackRelease("przyklady-401-430", "68f0f6bfbb682730c116bab41d4bb332fb95c50f77ac0c45a055b9ee36ecc304"),
+    PackRelease("przyklady-431-550", "00730f19052ac125e162a23e1fcbf93874210780b5592b17ce576cfd5f0ccbed"),
+    PackRelease("zdania-03", "5de206bbe3a53f5d2838f38d9d3cf1beccad53506d9fb8a92d0215f8daede13a"),
     // The round "W zdaniu": 134 of the example sentences with new explanations, approved by the owner on 2026-12-25.
     PackRelease("w-zdaniu-01", "f8e132b63629553ecf87f74e074fa8e8dfe3c40e1b1af84f4972e9b5fcae74f6"),
 )

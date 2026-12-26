@@ -10,20 +10,23 @@ from pathlib import Path
 from .check import _unique
 from .engine import CATEGORIES
 from .export import TOOL
-from .lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH
+from .lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH, NO_COMMANDS_SIXTH
 
 CONTENT = TOOL.parents[1] / "content"
 STARTS = ("presente", "indefinido", "imperfecto", "perfecto")
 # The order in which the app stores them: the starter deck, then APPROVED_LIBRARY from BundledLibrary.kt. The packs
-# zdania-01 and zdania-02 have no forms. Tenses added later (czasowniki-1-400-pluscuamperfecto, -condicional, -zakazy and
-# -subjuntivo-presente, with five of their forms in grammar-quiz-01) get no example sentences yet.
+# zdania-01 and zdania-02 have no forms. The tenses added later are apart, because the person of every sentence written
+# before them depends on the tenses in the library.
 APPROVED = (
     "talia-startowa-01", "miejsca-w-rankingu-1-35",
     *(f"czasowniki-{part}-{name}" for part in ("25", "26-35", "36-105", "106-400") for name in STARTS),
     "czasowniki-1-400-futuro", "czasowniki-1-400-rozkazy", "granada-01",
 )
 FIFTH_PACK = "czasowniki-401-430"
-SILENT = NO_COMMANDS | NO_COMMANDS_FIFTH
+LATER_PACKS = tuple(f"czasowniki-1-400-{name}" for name in ("pluscuamperfecto", "condicional", "zakazy", "subjuntivo-presente")) + (
+    "czasowniki-401-430-kolejne-czasy", "czasowniki-431-550")
+LATER = ("ind.plup", "ind.cond", "subj.pres", "imp.neg")
+SILENT = NO_COMMANDS | NO_COMMANDS_FIFTH | NO_COMMANDS_SIXTH
 SIMPLE = ("1sg", "3sg", "3pl", "2sg", "1pl", "2pl")  # which person the smallest set prefers
 CYCLE = ("1sg", "3sg", "2sg", "1pl", "3pl", "2pl")
 TIERS = {"s": 1, "m": 1, "l": 2}  # sentences for one verb in one category; "s" has the present tense only
@@ -65,8 +68,13 @@ def join(packs: Iterable[dict]) -> Library:
 
 
 @cache
-def approved(with_fifth: bool = False) -> Library:
-    return join(read_json(CONTENT / f"{name}.json") for name in APPROVED + ((FIFTH_PACK,) if with_fifth else ()))
+def approved(with_fifth: bool = False, with_later: bool = False) -> Library:
+    names = APPROVED + ((FIFTH_PACK,) if with_fifth else ()) + (LATER_PACKS if with_later else ())
+    return join(read_json(CONTENT / f"{name}.json") for name in names)
+
+
+def everything() -> Library:
+    return approved(with_fifth=True, with_later=True)
 
 
 def parse_json(data: bytes):
@@ -111,11 +119,13 @@ def saved_items(folder: Path, skip: Path | None = None) -> Iterator[tuple[Path, 
                 yield path, str(saved.get("batchId", "")), item
 
 
-def targets(library: Library, tier: str, prefix: str) -> list[dict]:
+def targets(library: Library, tier: str, prefix: str, categories: tuple[str, ...] = CATEGORIES) -> list[dict]:
     """Every sentence to write, from the most frequent verb. The person depends only on the place of the verb in the
     library, so that adding verbs 401–430 later changes no earlier choice."""
     persons: dict[tuple[str, str], list[str]] = {}
     for form in library.forms.values():
+        if form["category"] not in categories:
+            continue
         persons.setdefault((form["verbId"], form["category"]), []).append(form["person"])
     found = []
     places = {verb: place for place, verb in enumerate(library.verbs)}
@@ -160,15 +170,31 @@ def cut(items: list[dict], verbs: int, limit: int) -> list[list[dict]]:
 
 
 def export_batches(tier: str, out: Path, batch_verbs: int = 12, max_items: int = 72, with_fifth: bool = False,
-                   prefix: str | None = None, resume: Path | None = None, force: bool = False) -> list[str]:
+                   prefix: str | None = None, resume: Path | None = None, force: bool = False, later: bool = False,
+                   top: int | None = None, pack: str | None = None) -> list[str]:
     """Writes batch_NNN.json files and returns a summary."""
     prefix = prefix or f"ex-{tier}"
     if batch_verbs < 1 or max_items < 1:
         raise InputError("--batch-verbs i --max-items muszą być dodatnie")
     if not PREFIX.fullmatch(prefix):
         raise InputError("--pack-prefix może mieć tylko małe litery a–z, cyfry, - i _")
-    everything = targets(approved(with_fifth), tier, prefix)
-    if max(len(item["id"]) for item in everything) > 96:
+    if later and tier == "s":
+        raise InputError("--later-tenses nie łączy się z --tier s, bo ten zestaw ma tylko presente")
+    if top is not None and top < 1:
+        raise InputError("--top musi być dodatnie")
+    if pack is not None:
+        library = everything()
+        if pack not in {p["packId"] for p in library.packs}:
+            raise InputError(f"Nie ma zatwierdzonej paczki {pack} z formami")
+        inside = {form["id"] for p in library.packs if p["packId"] == pack for form in p["forms"]}
+        library = Library(library.packs, library.verbs, {i: f for i, f in library.forms.items() if i in inside}, library.gaps)
+        wanted = targets(library, tier, prefix, LATER if later else CATEGORIES)
+    else:
+        wanted = targets(approved(with_fifth, later), tier, prefix, LATER if later else CATEGORIES)
+    if top is not None:
+        chosen = set(list(dict.fromkeys(item["verbId"] for item in wanted))[:top])
+        wanted = [item for item in wanted if item["verbId"] in chosen]
+    if max(len(item["id"]) for item in wanted) > 96:
         raise InputError("--pack-prefix jest za długi: ID zdania może mieć 96 znaków")
     notes, done, last = [], set(), 0
     if resume is not None:
@@ -179,7 +205,7 @@ def export_batches(tier: str, out: Path, batch_verbs: int = 12, max_items: int =
             # New numbers follow the old ones: the file accepted/batch_001.json must keep its only meaning.
             if number := re.fullmatch(r"batch_(\d+)", batch):
                 last = max(last, int(number[1]))
-    left = [item for item in everything if item["id"] not in done]
+    left = [item for item in wanted if item["id"] not in done]
     files = {}
     for number, items in enumerate(cut(left, batch_verbs, max_items), last + 1):
         name = f"batch_{number:03d}"
@@ -195,7 +221,7 @@ def export_batches(tier: str, out: Path, batch_verbs: int = 12, max_items: int =
     for name, data in files.items():
         (out / name).write_bytes(data)
     return notes + [
-        f"Zdania do napisania: {len(left)} z {len(everything)}, już przyjęte: {len(everything) - len(left)}.",
+        f"Zdania do napisania: {len(left)} z {len(wanted)}, już przyjęte: {len(wanted) - len(left)}.",
         f"Czasowniki: {len({item['verbId'] for item in left})}, "
         f"pary czasownik i czas: {len({(item['verbId'], item['category']) for item in left})}.",
         f"Batche: {len(files)} w {out}.",

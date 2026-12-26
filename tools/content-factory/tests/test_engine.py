@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from factory.engine import CATEGORIES, FIVE, SIX, conjugate, is_regular, result_of, source_of
-from factory.lexicon import CORE, FIFTH, FOURTH, NO_COMMANDS, NO_COMMANDS_FIFTH, PROBES, SECOND, THIRD, VERBS
+from factory.lexicon import CORE, FIFTH, FOURTH, NO_COMMANDS, NO_COMMANDS_FIFTH, NO_COMMANDS_SIXTH, NO_PROHIBITIONS_FIFTH, NO_PROHIBITIONS_SIXTH, PROBES, SECOND, SIXTH, THIRD, VERBS
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -135,6 +135,27 @@ traer ind.pres: traigo traes trae traemos traéis traen
 traer ind.pret: traje trajiste trajo trajimos trajisteis trajeron
 utilizar ind.pret: utilicé utilizaste utilizó utilizamos utilizasteis utilizaron
 valer ind.pres: valgo vales vale valemos valéis valen
+acertar ind.pres: acierto aciertas acierta acertamos acertáis aciertan
+advertir ind.pret: advertí advertiste advirtió advertimos advertisteis advirtieron
+ampliar ind.pres: amplío amplías amplía ampliamos ampliáis amplían
+apretar subj.pres: apriete aprietes apriete apretemos apretéis aprieten
+atravesar ind.pres: atravieso atraviesas atraviesa atravesamos atravesáis atraviesan
+colar ind.pres: cuelo cuelas cuela colamos coláis cuelan
+contribuir ind.pret: contribuí contribuiste contribuyó contribuimos contribuisteis contribuyeron
+convenir ind.pret: convine conviniste convino convinimos convinisteis convinieron
+descender ind.pres: desciendo desciendes desciende descendemos descendéis descienden
+desconocer subj.pres: desconozca desconozcas desconozca desconozcamos desconozcáis desconozcan
+ejercer ind.pres: ejerzo ejerces ejerce ejercemos ejercéis ejercen
+exponer ind.pret: expuse expusiste expuso expusimos expusisteis expusieron
+gobernar ind.pres: gobierno gobiernas gobierna gobernamos gobernáis gobiernan
+impedir ind.pret: impedí impediste impidió impedimos impedisteis impidieron
+intervenir ind.pres: intervengo intervienes interviene intervenimos intervenís intervienen
+manifestar ind.pres: manifiesto manifiestas manifiesta manifestamos manifestáis manifiestan
+perseguir ind.pres: persigo persigues persigue perseguimos perseguís persiguen
+requerir subj.pres: requiera requieras requiera requiramos requiráis requieran
+situar ind.pres: sitúo sitúas sitúa situamos situáis sitúan
+soltar ind.pres: suelto sueltas suelta soltamos soltáis sueltan
+variar subj.pres: varíe varíes varíe variemos variéis varíen
 """.strip().splitlines()
 
 
@@ -244,7 +265,7 @@ def test_commands_with_a_pronoun(lemma, forms):
     assert ["/".join(persons[c]) for c in persons if c[0] == "imp.aff"] == forms
 
 
-@pytest.mark.parametrize("verb", CORE + SECOND + THIRD + FOURTH + FIFTH + PROBES, ids=lambda v: v.lemma)
+@pytest.mark.parametrize("verb", CORE + SECOND + THIRD + FOURTH + FIFTH + SIXTH + PROBES, ids=lambda v: v.lemma)
 def test_every_verb_is_complete_and_rebuildable(verb):
     forms, gaps = conjugate(verb.lemma)
     cells = [(f.category, f.person) for f in forms] + list(gaps)
@@ -290,6 +311,8 @@ def test_unknown_verb_is_refused():
 
 
 def test_reference_set_has_the_agreed_verbs():
-    assert len(CORE) == 25 and len(VERBS) == sum(map(len, (CORE, SECOND, THIRD, FOURTH, FIFTH, PROBES)))
+    assert len(CORE) == 25 and len(VERBS) == sum(map(len, (CORE, SECOND, THIRD, FOURTH, FIFTH, SIXTH, PROBES)))
     assert len({v.id for v in VERBS.values()}) == len(VERBS)  # soñar is not sonar
     assert NO_COMMANDS <= set(VERBS) and NO_COMMANDS_FIFTH <= {v.lemma for v in FIFTH}
+    assert len(SIXTH) == 120 and NO_COMMANDS_SIXTH <= {v.lemma for v in SIXTH}
+    assert NO_PROHIBITIONS_FIFTH <= NO_COMMANDS_FIFTH and NO_PROHIBITIONS_SIXTH <= NO_COMMANDS_SIXTH

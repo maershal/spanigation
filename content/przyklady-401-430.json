@@ -1,0 +1,2942 @@
+{
+ "schemaVersion": 1,
+ "packId": "przyklady-401-430",
+ "titlePl": "Przykłady zdań – czasowniki 401–430",
+ "locale": "es-ES",
+ "source": "Zdania napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-26.",
+ "verbs": [],
+ "forms": [],
+ "exercises": [],
+ "examples": [
+  {
+   "id": "ex-m.adquirir.cond.2pl.01",
+   "verbId": "adquirir",
+   "formId": "adquirir.cond.2pl",
+   "answer": "adquiriríais",
+   "es": "¿Adquiriríais una casa en el pueblo si tuvierais ahorros?",
+   "pl": "Czy kupilibyście dom na wsi, gdybyście mieli oszczędności?",
+   "targetStart": 1,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.adquirir.fut.2sg.01",
+   "verbId": "adquirir",
+   "formId": "adquirir.fut.2sg",
+   "answer": "adquirirás",
+   "es": "Con la práctica adquirirás mucha seguridad al volante.",
+   "pl": "Z praktyką nabierzesz dużo pewności za kierownicą.",
+   "targetStart": 16,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.adquirir.imp.aff.3sg.01",
+   "verbId": "adquirir",
+   "formId": "adquirir.imp.aff.3sg",
+   "answer": "adquiera",
+   "es": "Adquiera sus entradas con antelación en nuestra página web.",
+   "pl": "Proszę nabyć bilety z wyprzedzeniem na naszej stronie internetowej.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.adquirir.imp.neg.3pl.01",
+   "verbId": "adquirir",
+   "formId": "adquirir.imp.neg.3pl",
+   "answer": "no adquieran",
+   "es": "Señores, no adquieran entradas a revendedores en la puerta del estadio.",
+   "pl": "Proszę Państwa, proszę nie kupować biletów od koników pod stadionem.",
+   "targetStart": 9,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.adquirir.impf.1sg.01",
+   "verbId": "adquirir",
+   "formId": "adquirir.impf.1sg",
+   "answer": "adquiría",
+   "es": "De estudiante adquiría libros de segunda mano en el rastro.",
+   "pl": "Jako student nabywałem używane książki na pchlim targu.",
+   "targetStart": 14,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.adquirir.perf.3sg.01",
+   "verbId": "adquirir",
+   "formId": "adquirir.perf.3sg",
+   "answer": "ha adquirido",
+   "es": "El museo ha adquirido un cuadro muy valioso del siglo pasado.",
+   "pl": "Muzeum nabyło bardzo cenny obraz z ubiegłego wieku.",
+   "targetStart": 9,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.adquirir.plup.3pl.01",
+   "verbId": "adquirir",
+   "formId": "adquirir.plup.3pl",
+   "answer": "habían adquirido",
+   "es": "Mis tíos ya habían adquirido el terreno cuando subieron los precios.",
+   "pl": "Moi wujostwo nabyli już działkę, kiedy ceny poszły w górę.",
+   "targetStart": 12,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.adquirir.pres.3pl.01",
+   "verbId": "adquirir",
+   "formId": "adquirir.pres.3pl",
+   "answer": "adquieren",
+   "es": "Muchos jóvenes adquieren experiencia trabajando en bares durante el verano.",
+   "pl": "Wielu młodych zdobywa doświadczenie, pracując latem w barach.",
+   "targetStart": 15,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.adquirir.pret.2pl.01",
+   "verbId": "adquirir",
+   "formId": "adquirir.pret.2pl",
+   "answer": "adquiristeis",
+   "es": "¿Dónde adquiristeis ese sofá tan cómodo para el salón?",
+   "pl": "Gdzie nabyliście tę wygodną kanapę do salonu?",
+   "targetStart": 7,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.adquirir.subj.pres.1sg.01",
+   "verbId": "adquirir",
+   "formId": "adquirir.subj.pres.1sg",
+   "answer": "adquiera",
+   "es": "Mi entrenador quiere que yo adquiera más resistencia antes del verano.",
+   "pl": "Mój trener chce, żebym przed latem nabrał większej wytrzymałości.",
+   "targetStart": 28,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.afirmar.cond.1sg.01",
+   "verbId": "afirmar",
+   "formId": "afirmar.cond.1sg",
+   "answer": "afirmaría",
+   "es": "Yo no afirmaría eso sin haber leído el contrato entero.",
+   "pl": "Ja nie twierdziłbym tego bez przeczytania całej umowy.",
+   "targetStart": 6,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.afirmar.fut.1pl.01",
+   "verbId": "afirmar",
+   "formId": "afirmar.fut.1pl",
+   "answer": "afirmaremos",
+   "es": "Si nos preguntan, afirmaremos que el paquete llegó abierto.",
+   "pl": "Jeśli nas zapytają, stwierdzimy, że paczka przyszła otwarta.",
+   "targetStart": 18,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.afirmar.imp.aff.2sg.01",
+   "verbId": "afirmar",
+   "formId": "afirmar.imp.aff.2sg",
+   "answer": "afirma",
+   "es": "Si estás convencido, afirma sin miedo que tienes razón.",
+   "pl": "Jeśli jesteś przekonany, śmiało twierdź, że masz rację.",
+   "targetStart": 21,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.afirmar.imp.neg.2pl.01",
+   "verbId": "afirmar",
+   "formId": "afirmar.imp.neg.2pl",
+   "answer": "no afirméis",
+   "es": "No afirméis cosas que no habéis visto con vuestros propios ojos.",
+   "pl": "Nie mówcie z całą pewnością o rzeczach, których nie widzieliście na własne oczy.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.afirmar.impf.3sg.01",
+   "verbId": "afirmar",
+   "formId": "afirmar.impf.3sg",
+   "answer": "afirmaba",
+   "es": "Mi abuelo afirmaba que el mejor queso era el de su pueblo.",
+   "pl": "Mój dziadek twierdził, że najlepszy ser pochodzi z jego wsi.",
+   "targetStart": 10,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.afirmar.perf.2sg.01",
+   "verbId": "afirmar",
+   "formId": "afirmar.perf.2sg",
+   "answer": "has afirmado",
+   "es": "Has afirmado algo muy serio sin tener ninguna prueba.",
+   "pl": "Stwierdziłeś coś bardzo poważnego, nie mając żadnego dowodu.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.afirmar.plup.2pl.01",
+   "verbId": "afirmar",
+   "formId": "afirmar.plup.2pl",
+   "answer": "habíais afirmado",
+   "es": "Me contaron que habíais afirmado justo lo contrario la semana anterior.",
+   "pl": "Powiedziano mi, że tydzień wcześniej twierdziliście coś dokładnie przeciwnego.",
+   "targetStart": 16,
+   "targetEnd": 32
+  },
+  {
+   "id": "ex-m.afirmar.pres.2pl.01",
+   "verbId": "afirmar",
+   "formId": "afirmar.pres.2pl",
+   "answer": "afirmáis",
+   "es": "Afirmáis que no estabais en casa, pero había luz.",
+   "pl": "Twierdzicie, że nie było was w domu, ale paliło się światło.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.afirmar.pret.1sg.01",
+   "verbId": "afirmar",
+   "formId": "afirmar.pret.1sg",
+   "answer": "afirmé",
+   "es": "En la entrevista afirmé que hablaba francés con bastante soltura.",
+   "pl": "Na rozmowie stwierdziłem, że dość swobodnie mówię po francusku.",
+   "targetStart": 17,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.afirmar.subj.pres.3sg.01",
+   "verbId": "afirmar",
+   "formId": "afirmar.subj.pres.3sg",
+   "answer": "afirme",
+   "es": "No conozco a nadie que afirme disfrutar haciendo la declaración de la renta.",
+   "pl": "Nie znam nikogo, kto twierdziłby, że lubi rozliczać PIT.",
+   "targetStart": 23,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.agregar.cond.3sg.01",
+   "verbId": "agregar",
+   "formId": "agregar.cond.3sg",
+   "answer": "agregaría",
+   "es": "Mi padre agregaría un poco de pimentón a este guiso.",
+   "pl": "Mój tata dodałby do tego gulaszu trochę papryki w proszku.",
+   "targetStart": 9,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.agregar.fut.3pl.01",
+   "verbId": "agregar",
+   "formId": "agregar.fut.3pl",
+   "answer": "agregarán",
+   "es": "Los organizadores agregarán más sillas si viene mucha gente.",
+   "pl": "Organizatorzy dostawią więcej krzeseł, jeśli przyjdzie dużo ludzi.",
+   "targetStart": 18,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.agregar.imp.aff.1pl.01",
+   "verbId": "agregar",
+   "formId": "agregar.imp.aff.1pl",
+   "answer": "agreguemos",
+   "es": "Agreguemos un poco de agua para que el arroz no se queme.",
+   "pl": "Dodajmy trochę wody, żeby ryż się nie przypalił.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.agregar.imp.neg.3sg.01",
+   "verbId": "agregar",
+   "formId": "agregar.imp.neg.3sg",
+   "answer": "no agregue",
+   "es": "No agregue azúcar al café de mi marido, por favor.",
+   "pl": "Proszę nie dodawać cukru do kawy mojego męża.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.agregar.impf.2sg.01",
+   "verbId": "agregar",
+   "formId": "agregar.impf.2sg",
+   "answer": "agregabas",
+   "es": "Siempre agregabas demasiado picante a las lentejas.",
+   "pl": "Zawsze dodawałeś do soczewicy za dużo ostrych przypraw.",
+   "targetStart": 8,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.agregar.perf.1pl.01",
+   "verbId": "agregar",
+   "formId": "agregar.perf.1pl",
+   "answer": "hemos agregado",
+   "es": "Hemos agregado una cama supletoria en la habitación de los niños.",
+   "pl": "Dostawiliśmy w pokoju dzieci dodatkowe łóżko.",
+   "targetStart": 0,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.agregar.plup.1sg.01",
+   "verbId": "agregar",
+   "formId": "agregar.plup.1sg",
+   "answer": "había agregado",
+   "es": "Cuando probaste la sopa, yo ya había agregado la sal.",
+   "pl": "Kiedy spróbowałeś zupy, ja już dodałem sól.",
+   "targetStart": 31,
+   "targetEnd": 45
+  },
+  {
+   "id": "ex-m.agregar.pres.1sg.01",
+   "verbId": "agregar",
+   "formId": "agregar.pres.1sg",
+   "answer": "agrego",
+   "es": "Al final agrego un chorrito de aceite y un poco de sal.",
+   "pl": "Na koniec dodaję odrobinę oliwy i trochę soli.",
+   "targetStart": 9,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.agregar.pret.3sg.01",
+   "verbId": "agregar",
+   "formId": "agregar.pret.3sg",
+   "answer": "agregó",
+   "es": "Mi jefa agregó dos nombres a la lista de invitados.",
+   "pl": "Moja szefowa dodała dwa nazwiska do listy gości.",
+   "targetStart": 8,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.agregar.subj.pres.2sg.01",
+   "verbId": "agregar",
+   "formId": "agregar.subj.pres.2sg",
+   "answer": "agregues",
+   "es": "No hace falta que agregues nada más al informe.",
+   "pl": "Nie musisz już niczego dodawać do raportu.",
+   "targetStart": 18,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.amar.cond.2sg.01",
+   "verbId": "amar",
+   "formId": "amar.cond.2sg",
+   "answer": "amarías",
+   "es": "¿Amarías esta ciudad si tuvieras que pagar estos alquileres?",
+   "pl": "Czy kochałbyś to miasto, gdybyś musiał płacić takie czynsze?",
+   "targetStart": 1,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.amar.fut.2pl.01",
+   "verbId": "amar",
+   "formId": "amar.fut.2pl",
+   "answer": "amaréis",
+   "es": "Cuando nazca el bebé, lo amaréis desde el primer momento.",
+   "pl": "Kiedy dziecko się urodzi, pokochacie je od pierwszej chwili.",
+   "targetStart": 25,
+   "targetEnd": 32
+  },
+  {
+   "id": "ex-m.amar.imp.aff.3pl.01",
+   "verbId": "amar",
+   "formId": "amar.imp.aff.3pl",
+   "answer": "amen",
+   "es": "Señores padres, amen a sus hijos tal como son, sin compararlos.",
+   "pl": "Drodzy Rodzice, proszę kochać swoje dzieci takimi, jakie są, bez porównywania.",
+   "targetStart": 16,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.amar.imp.neg.2sg.01",
+   "verbId": "amar",
+   "formId": "amar.imp.neg.2sg",
+   "answer": "no ames",
+   "es": "No ames a quien no te trata con respeto.",
+   "pl": "Nie kochaj kogoś, kto nie traktuje cię z szacunkiem.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.amar.impf.1pl.01",
+   "verbId": "amar",
+   "formId": "amar.impf.1pl",
+   "answer": "amábamos",
+   "es": "Amábamos aquellos veranos en el pueblo, sin horarios ni deberes.",
+   "pl": "Kochaliśmy tamte wakacje na wsi, bez planu dnia i zadań domowych.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.amar.perf.3pl.01",
+   "verbId": "amar",
+   "formId": "amar.perf.3pl",
+   "answer": "han amado",
+   "es": "Mis padres se han amado y respetado durante cuarenta años.",
+   "pl": "Moi rodzice kochali się i szanowali przez czterdzieści lat.",
+   "targetStart": 14,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.amar.plup.3sg.01",
+   "verbId": "amar",
+   "formId": "amar.plup.3sg",
+   "answer": "había amado",
+   "es": "Antes de conocer a Marta, él nunca había amado a nadie.",
+   "pl": "Zanim poznał Martę, nigdy nikogo nie kochał.",
+   "targetStart": 35,
+   "targetEnd": 46
+  },
+  {
+   "id": "ex-m.amar.pres.3sg.01",
+   "verbId": "amar",
+   "formId": "amar.pres.3sg",
+   "answer": "ama",
+   "es": "Mi abuela ama su huerto más que cualquier otra cosa.",
+   "pl": "Moja babcia kocha swój ogródek bardziej niż cokolwiek innego.",
+   "targetStart": 10,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.amar.pret.2sg.01",
+   "verbId": "amar",
+   "formId": "amar.pret.2sg",
+   "answer": "amaste",
+   "es": "¿Alguna vez amaste de verdad a tu primer novio?",
+   "pl": "Czy kiedykolwiek naprawdę kochałaś swojego pierwszego chłopaka?",
+   "targetStart": 12,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.amar.subj.pres.1pl.01",
+   "verbId": "amar",
+   "formId": "amar.subj.pres.1pl",
+   "answer": "amemos",
+   "es": "Ojalá amemos nuestro trabajo tanto como nuestra madre el suyo.",
+   "pl": "Obyśmy kochali swoją pracę tak jak nasza mama swoją.",
+   "targetStart": 6,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.asegurar.cond.1pl.01",
+   "verbId": "asegurar",
+   "formId": "asegurar.cond.1pl",
+   "answer": "aseguraríamos",
+   "es": "Nosotros aseguraríamos la bicicleta, porque aquí roban muchas.",
+   "pl": "My byśmy ubezpieczyli rower, bo tutaj często kradną.",
+   "targetStart": 9,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.asegurar.fut.1sg.01",
+   "verbId": "asegurar",
+   "formId": "asegurar.fut.1sg",
+   "answer": "aseguraré",
+   "es": "Mañana mismo aseguraré la moto, te lo prometo.",
+   "pl": "Już jutro ubezpieczę motor, obiecuję ci.",
+   "targetStart": 13,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.asegurar.imp.aff.2pl.01",
+   "verbId": "asegurar",
+   "formId": "asegurar.imp.aff.2pl",
+   "answer": "asegurad",
+   "es": "Asegurad bien la tienda de campaña, que va a hacer viento.",
+   "pl": "Dobrze zabezpieczcie namiot, bo będzie wiało.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.asegurar.imp.neg.1pl.01",
+   "verbId": "asegurar",
+   "formId": "asegurar.imp.neg.1pl",
+   "answer": "no aseguremos",
+   "es": "No aseguremos que va a venir hasta que lo confirme él mismo.",
+   "pl": "Nie zapewniajmy, że przyjdzie, dopóki sam tego nie potwierdzi.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.asegurar.impf.3pl.01",
+   "verbId": "asegurar",
+   "formId": "asegurar.impf.3pl",
+   "answer": "aseguraban",
+   "es": "Los vecinos aseguraban que por las noches se oían ruidos.",
+   "pl": "Sąsiedzi zapewniali, że nocami słychać było hałasy.",
+   "targetStart": 12,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.asegurar.perf.2pl.01",
+   "verbId": "asegurar",
+   "formId": "asegurar.perf.2pl",
+   "answer": "habéis asegurado",
+   "es": "¿Ya habéis asegurado el coche nuevo o todavía no?",
+   "pl": "Ubezpieczyliście już nowy samochód czy jeszcze nie?",
+   "targetStart": 4,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.asegurar.plup.2sg.01",
+   "verbId": "asegurar",
+   "formId": "asegurar.plup.2sg",
+   "answer": "habías asegurado",
+   "es": "Me dijo tu madre que habías asegurado la casa en marzo.",
+   "pl": "Twoja mama powiedziała mi, że ubezpieczyłeś dom już w marcu.",
+   "targetStart": 21,
+   "targetEnd": 37
+  },
+  {
+   "id": "ex-m.asegurar.pres.2sg.01",
+   "verbId": "asegurar",
+   "formId": "asegurar.pres.2sg",
+   "answer": "aseguras",
+   "es": "Si me lo aseguras tú, me quedo mucho más tranquila.",
+   "pl": "Skoro ty mnie o tym zapewniasz, jestem dużo spokojniejsza.",
+   "targetStart": 9,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.asegurar.pret.1pl.01",
+   "verbId": "asegurar",
+   "formId": "asegurar.pret.1pl",
+   "answer": "aseguramos",
+   "es": "Antes del viaje aseguramos las maletas contra robo y pérdida.",
+   "pl": "Przed podróżą ubezpieczyliśmy walizki od kradzieży i zgubienia.",
+   "targetStart": 16,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.asegurar.subj.pres.3pl.01",
+   "verbId": "asegurar",
+   "formId": "asegurar.subj.pres.3pl",
+   "answer": "aseguren",
+   "es": "Antes de la tormenta, es importante que aseguren las persianas.",
+   "pl": "Przed burzą ważne jest, żeby zabezpieczyli rolety.",
+   "targetStart": 40,
+   "targetEnd": 48
+  },
+  {
+   "id": "ex-m.avanzar.cond.3pl.01",
+   "verbId": "avanzar",
+   "formId": "avanzar.cond.3pl",
+   "answer": "avanzarían",
+   "es": "Con más ayuda, las obras avanzarían mucho más rápido.",
+   "pl": "Z większą pomocą prace posuwałyby się dużo szybciej.",
+   "targetStart": 25,
+   "targetEnd": 35
+  },
+  {
+   "id": "ex-m.avanzar.fut.3sg.01",
+   "verbId": "avanzar",
+   "formId": "avanzar.fut.3sg",
+   "answer": "avanzará",
+   "es": "La borrasca avanzará hacia el norte durante la noche.",
+   "pl": "W nocy niż będzie się przesuwał na północ.",
+   "targetStart": 12,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.avanzar.imp.aff.3sg.01",
+   "verbId": "avanzar",
+   "formId": "avanzar.imp.aff.3sg",
+   "answer": "avance",
+   "es": "Avance un poco más, por favor, que hay gente detrás.",
+   "pl": "Proszę przesunąć się trochę dalej, bo za Panem są ludzie.",
+   "targetStart": 0,
+   "targetEnd": 6
+  },
+  {
+   "id": "ex-m.avanzar.imp.neg.3pl.01",
+   "verbId": "avanzar",
+   "formId": "avanzar.imp.neg.3pl",
+   "answer": "no avancen",
+   "es": "Señoras y señores, no avancen hasta que el semáforo esté verde.",
+   "pl": "Proszę Państwa, proszę nie ruszać, dopóki nie zapali się zielone światło.",
+   "targetStart": 19,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.avanzar.impf.2pl.01",
+   "verbId": "avanzar",
+   "formId": "avanzar.impf.2pl",
+   "answer": "avanzabais",
+   "es": "Cuando os vi en la cola, avanzabais muy poco a poco.",
+   "pl": "Kiedy zobaczyłem was w kolejce, posuwaliście się bardzo powoli.",
+   "targetStart": 25,
+   "targetEnd": 35
+  },
+  {
+   "id": "ex-m.avanzar.perf.1sg.01",
+   "verbId": "avanzar",
+   "formId": "avanzar.perf.1sg",
+   "answer": "he avanzado",
+   "es": "Este trimestre he avanzado mucho en inglés gracias a las clases.",
+   "pl": "W tym kwartale dzięki lekcjom zrobiłem duże postępy w angielskim.",
+   "targetStart": 15,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.avanzar.plup.1pl.01",
+   "verbId": "avanzar",
+   "formId": "avanzar.plup.1pl",
+   "answer": "habíamos avanzado",
+   "es": "Ya habíamos avanzado varios kilómetros cuando empezó a granizar.",
+   "pl": "Przeszliśmy już kilka kilometrów, kiedy zaczął padać grad.",
+   "targetStart": 3,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.avanzar.pres.1pl.01",
+   "verbId": "avanzar",
+   "formId": "avanzar.pres.1pl",
+   "answer": "avanzamos",
+   "es": "Con este atasco avanzamos muy despacio hacia el aeropuerto.",
+   "pl": "W tym korku bardzo powoli posuwamy się w stronę lotniska.",
+   "targetStart": 16,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.avanzar.pret.3pl.01",
+   "verbId": "avanzar",
+   "formId": "avanzar.pret.3pl",
+   "answer": "avanzaron",
+   "es": "Las obras de la estación avanzaron muchísimo durante el verano.",
+   "pl": "Latem prace na dworcu bardzo posunęły się naprzód.",
+   "targetStart": 25,
+   "targetEnd": 34
+  },
+  {
+   "id": "ex-m.avanzar.subj.pres.2pl.01",
+   "verbId": "avanzar",
+   "formId": "avanzar.subj.pres.2pl",
+   "answer": "avancéis",
+   "es": "Quiero que avancéis hasta la puerta sin hacer ruido.",
+   "pl": "Chcę, żebyście podeszli do drzwi, nie robiąc hałasu.",
+   "targetStart": 11,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.basar.cond.2pl.01",
+   "verbId": "basar",
+   "formId": "basar.cond.2pl",
+   "answer": "basaríais",
+   "es": "¿Basaríais vuestra decisión solo en el precio del piso?",
+   "pl": "Czy oparlibyście swoją decyzję wyłącznie na cenie mieszkania?",
+   "targetStart": 1,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.basar.fut.2sg.01",
+   "verbId": "basar",
+   "formId": "basar.fut.2sg",
+   "answer": "basarás",
+   "es": "¿Basarás tu trabajo de fin de curso en esas encuestas?",
+   "pl": "Czy oprzesz swoją pracę zaliczeniową na tych ankietach?",
+   "targetStart": 1,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.basar.imp.aff.2sg.01",
+   "verbId": "basar",
+   "formId": "basar.imp.aff.2sg",
+   "answer": "basa",
+   "es": "Basa tu decisión en lo que has visto, no en rumores.",
+   "pl": "Oprzyj decyzję na tym, co widziałeś, a nie na plotkach.",
+   "targetStart": 0,
+   "targetEnd": 4
+  },
+  {
+   "id": "ex-m.basar.imp.neg.2pl.01",
+   "verbId": "basar",
+   "formId": "basar.imp.neg.2pl",
+   "answer": "no baséis",
+   "es": "No baséis vuestra opinión en lo primero que leáis en internet.",
+   "pl": "Nie opierajcie swojej opinii na pierwszej rzeczy przeczytanej w internecie.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.basar.impf.1sg.01",
+   "verbId": "basar",
+   "formId": "basar.impf.1sg",
+   "answer": "basaba",
+   "es": "Yo basaba mis recetas en las notas de mi abuela.",
+   "pl": "Opierałem swoje przepisy na notatkach babci.",
+   "targetStart": 3,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.basar.perf.3sg.01",
+   "verbId": "basar",
+   "formId": "basar.perf.3sg",
+   "answer": "ha basado",
+   "es": "La directora ha basado la película en una historia real.",
+   "pl": "Reżyserka oparła film na prawdziwej historii.",
+   "targetStart": 13,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.basar.plup.3pl.01",
+   "verbId": "basar",
+   "formId": "basar.plup.3pl",
+   "answer": "habían basado",
+   "es": "Los guionistas habían basado la serie en una novela poco conocida.",
+   "pl": "Scenarzyści oparli serial na mało znanej powieści.",
+   "targetStart": 15,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.basar.pres.3pl.01",
+   "verbId": "basar",
+   "formId": "basar.pres.3pl",
+   "answer": "basan",
+   "es": "Muchos anuncios basan su éxito en una canción pegadiza.",
+   "pl": "Wiele reklam opiera swój sukces na wpadającej w ucho piosence.",
+   "targetStart": 16,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.basar.pret.2pl.01",
+   "verbId": "basar",
+   "formId": "basar.pret.2pl",
+   "answer": "basasteis",
+   "es": "¿En qué datos basasteis el presupuesto de la reforma?",
+   "pl": "Na jakich danych oparliście kosztorys remontu?",
+   "targetStart": 14,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.basar.subj.pres.1sg.01",
+   "verbId": "basar",
+   "formId": "basar.subj.pres.1sg",
+   "answer": "base",
+   "es": "La profesora quiere que yo base el trabajo en fuentes fiables.",
+   "pl": "Nauczycielka chce, żebym oparł pracę na wiarygodnych źródłach.",
+   "targetStart": 27,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.causar.cond.1sg.01",
+   "verbId": "causar",
+   "formId": "causar.cond.1sg",
+   "answer": "causaría",
+   "es": "Con esta ropa, yo causaría muy mala impresión en la entrevista.",
+   "pl": "W tym ubraniu zrobiłbym na rozmowie bardzo złe wrażenie.",
+   "targetStart": 18,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.causar.fut.1pl.01",
+   "verbId": "causar",
+   "formId": "causar.fut.1pl",
+   "answer": "causaremos",
+   "es": "Si aparcamos aquí, causaremos un atasco en toda la calle.",
+   "pl": "Jeśli tu zaparkujemy, spowodujemy korek na całej ulicy.",
+   "targetStart": 19,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.causar.imp.neg.3sg.01",
+   "verbId": "causar",
+   "formId": "causar.imp.neg.3sg",
+   "answer": "no cause",
+   "es": "Por favor, no cause molestias a los demás pasajeros del vagón.",
+   "pl": "Proszę nie przeszkadzać pozostałym pasażerom wagonu.",
+   "targetStart": 11,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.causar.impf.3sg.01",
+   "verbId": "causar",
+   "formId": "causar.impf.3sg",
+   "answer": "causaba",
+   "es": "El ruido del tráfico le causaba a mi vecino muchos dolores de cabeza.",
+   "pl": "Hałas uliczny powodował u mojego sąsiada częste bóle głowy.",
+   "targetStart": 24,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.causar.perf.2sg.01",
+   "verbId": "causar",
+   "formId": "causar.perf.2sg",
+   "answer": "has causado",
+   "es": "Has causado una impresión estupenda a mis padres.",
+   "pl": "Zrobiłeś świetne wrażenie na moich rodzicach.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.causar.plup.2pl.01",
+   "verbId": "causar",
+   "formId": "causar.plup.2pl",
+   "answer": "habíais causado",
+   "es": "Cuando llegó el fontanero, ya habíais causado una buena inundación.",
+   "pl": "Kiedy przyszedł hydraulik, zdążyliście już spowodować niezłą powódź.",
+   "targetStart": 30,
+   "targetEnd": 45
+  },
+  {
+   "id": "ex-m.causar.pres.2pl.01",
+   "verbId": "causar",
+   "formId": "causar.pres.2pl",
+   "answer": "causáis",
+   "es": "Con la música tan alta causáis molestias a todo el edificio.",
+   "pl": "Tak głośną muzyką przeszkadzacie całemu budynkowi.",
+   "targetStart": 23,
+   "targetEnd": 30
+  },
+  {
+   "id": "ex-m.causar.pret.1sg.01",
+   "verbId": "causar",
+   "formId": "causar.pret.1sg",
+   "answer": "causé",
+   "es": "Sin querer, causé una pequeña inundación en el cuarto de baño.",
+   "pl": "Niechcący spowodowałem w łazience małą powódź.",
+   "targetStart": 12,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.causar.subj.pres.3sg.01",
+   "verbId": "causar",
+   "formId": "causar.subj.pres.3sg",
+   "answer": "cause",
+   "es": "Dudo que una sola taza de café cause insomnio.",
+   "pl": "Wątpię, żeby jedna filiżanka kawy powodowała bezsenność.",
+   "targetStart": 31,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.constituir.cond.3sg.01",
+   "verbId": "constituir",
+   "formId": "constituir.cond.3sg",
+   "answer": "constituiría",
+   "es": "Subir los precios ahora constituiría un grave error para la cafetería.",
+   "pl": "Podniesienie cen teraz byłoby dla kawiarni poważnym błędem.",
+   "targetStart": 24,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.constituir.fut.3pl.01",
+   "verbId": "constituir",
+   "formId": "constituir.fut.3pl",
+   "answer": "constituirán",
+   "es": "Las mujeres constituirán más de la mitad de la plantilla.",
+   "pl": "Kobiety będą stanowić ponad połowę załogi.",
+   "targetStart": 12,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.constituir.impf.2sg.01",
+   "verbId": "constituir",
+   "formId": "constituir.impf.2sg",
+   "answer": "constituías",
+   "es": "Tú solo constituías la mitad del equipo, con todo lo que hacías.",
+   "pl": "Ty sam stanowiłeś połowę zespołu, tyle rzeczy robiłeś.",
+   "targetStart": 8,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.constituir.perf.1pl.01",
+   "verbId": "constituir",
+   "formId": "constituir.perf.1pl",
+   "answer": "hemos constituido",
+   "es": "Este año hemos constituido una asociación de padres en el colegio.",
+   "pl": "W tym roku założyliśmy w szkole stowarzyszenie rodziców.",
+   "targetStart": 9,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.constituir.plup.1sg.01",
+   "verbId": "constituir",
+   "formId": "constituir.plup.1sg",
+   "answer": "había constituido",
+   "es": "Cuando cumplí treinta años, ya había constituido mi propia empresa.",
+   "pl": "Kiedy skończyłem trzydzieści lat, miałem już założoną własną firmę.",
+   "targetStart": 31,
+   "targetEnd": 48
+  },
+  {
+   "id": "ex-m.constituir.pres.1sg.01",
+   "verbId": "constituir",
+   "formId": "constituir.pres.1sg",
+   "answer": "constituyo",
+   "es": "Vivo solo, así que para las estadísticas constituyo un hogar unipersonal.",
+   "pl": "Mieszkam sam, więc w statystykach stanowię jednoosobowe gospodarstwo domowe.",
+   "targetStart": 41,
+   "targetEnd": 51
+  },
+  {
+   "id": "ex-m.constituir.pret.3sg.01",
+   "verbId": "constituir",
+   "formId": "constituir.pret.3sg",
+   "answer": "constituyó",
+   "es": "Aquella victoria constituyó un momento histórico para el pequeño club.",
+   "pl": "Tamto zwycięstwo stanowiło historyczną chwilę dla małego klubu.",
+   "targetStart": 17,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.constituir.subj.pres.2sg.01",
+   "verbId": "constituir",
+   "formId": "constituir.subj.pres.2sg",
+   "answer": "constituyas",
+   "es": "No creo que tú constituyas ningún problema para el grupo.",
+   "pl": "Nie sądzę, żebyś stanowił dla grupy jakikolwiek problem.",
+   "targetStart": 15,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.contener.cond.2sg.01",
+   "verbId": "contener",
+   "formId": "contener.cond.2sg",
+   "answer": "contendrías",
+   "es": "¿Contendrías la risa si tu jefe se cayera de la silla?",
+   "pl": "Czy powstrzymałbyś śmiech, gdyby twój szef spadł z krzesła?",
+   "targetStart": 1,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.contener.fut.2pl.01",
+   "verbId": "contener",
+   "formId": "contener.fut.2pl",
+   "answer": "contendréis",
+   "es": "Con este consejo contendréis las ganas de picar entre horas.",
+   "pl": "Dzięki tej radzie powstrzymacie chęć podjadania między posiłkami.",
+   "targetStart": 17,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.contener.imp.aff.2pl.01",
+   "verbId": "contener",
+   "formId": "contener.imp.aff.2pl",
+   "answer": "contened",
+   "es": "Contened la respiración unos segundos antes de soltar el aire.",
+   "pl": "Wstrzymajcie oddech na kilka sekund, zanim wypuścicie powietrze.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.contener.imp.neg.1pl.01",
+   "verbId": "contener",
+   "formId": "contener.imp.neg.1pl",
+   "answer": "no contengamos",
+   "es": "No contengamos más la emoción y abramos ya los regalos.",
+   "pl": "Nie powstrzymujmy dłużej emocji i otwórzmy już prezenty.",
+   "targetStart": 0,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.contener.impf.1pl.01",
+   "verbId": "contener",
+   "formId": "contener.impf.1pl",
+   "answer": "conteníamos",
+   "es": "Apenas conteníamos las lágrimas cuando se despidió en el andén.",
+   "pl": "Ledwo powstrzymywaliśmy łzy, kiedy żegnał się na peronie.",
+   "targetStart": 7,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.contener.perf.3pl.01",
+   "verbId": "contener",
+   "formId": "contener.perf.3pl",
+   "answer": "han contenido",
+   "es": "Los antidisturbios han contenido a la multitud a la entrada del estadio.",
+   "pl": "Policja prewencyjna powstrzymała tłum przed wejściem na stadion.",
+   "targetStart": 19,
+   "targetEnd": 32
+  },
+  {
+   "id": "ex-m.contener.plup.3sg.01",
+   "verbId": "contener",
+   "formId": "contener.plup.3sg",
+   "answer": "había contenido",
+   "es": "Mi abuelo había contenido las lágrimas hasta que vio la foto.",
+   "pl": "Dziadek powstrzymywał łzy, dopóki nie zobaczył zdjęcia.",
+   "targetStart": 10,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.contener.pres.3sg.01",
+   "verbId": "contener",
+   "formId": "contener.pres.3sg",
+   "answer": "contiene",
+   "es": "Esta salsa contiene frutos secos, así que ten cuidado.",
+   "pl": "Ten sos zawiera orzechy, więc uważaj.",
+   "targetStart": 11,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.contener.pret.2sg.01",
+   "verbId": "contener",
+   "formId": "contener.pret.2sg",
+   "answer": "contuviste",
+   "es": "Ayer contuviste la risa de milagro en mitad de la reunión.",
+   "pl": "Wczoraj cudem powstrzymałeś śmiech w środku zebrania.",
+   "targetStart": 5,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.contener.subj.pres.1pl.01",
+   "verbId": "contener",
+   "formId": "contener.subj.pres.1pl",
+   "answer": "contengamos",
+   "es": "Es importante que contengamos los gastos hasta final de mes.",
+   "pl": "Ważne, żebyśmy ograniczali wydatki do końca miesiąca.",
+   "targetStart": 18,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.declarar.cond.1pl.01",
+   "verbId": "declarar",
+   "formId": "declarar.cond.1pl",
+   "answer": "declararíamos",
+   "es": "Nosotros declararíamos ese dinero para no tener problemas con Hacienda.",
+   "pl": "My zgłosilibyśmy te pieniądze, żeby nie mieć kłopotów ze skarbówką.",
+   "targetStart": 9,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.declarar.fut.1sg.01",
+   "verbId": "declarar",
+   "formId": "declarar.fut.1sg",
+   "answer": "declararé",
+   "es": "Mañana declararé como testigo del accidente en el juzgado.",
+   "pl": "Jutro będę zeznawać w sądzie jako świadek wypadku.",
+   "targetStart": 7,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.declarar.imp.aff.3sg.01",
+   "verbId": "declarar",
+   "formId": "declarar.imp.aff.3sg",
+   "answer": "declare",
+   "es": "Declare aquí todos los objetos de valor que lleve consigo.",
+   "pl": "Proszę tu zgłosić wszystkie cenne przedmioty, które ma Pan przy sobie.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.declarar.imp.neg.3pl.01",
+   "verbId": "declarar",
+   "formId": "declarar.imp.neg.3pl",
+   "answer": "no declaren",
+   "es": "Si no están seguros de lo que vieron, no declaren todavía.",
+   "pl": "Jeśli nie są Państwo pewni tego, co widzieli, proszę jeszcze nie zeznawać.",
+   "targetStart": 38,
+   "targetEnd": 49
+  },
+  {
+   "id": "ex-m.declarar.impf.3pl.01",
+   "verbId": "declarar",
+   "formId": "declarar.impf.3pl",
+   "answer": "declaraban",
+   "es": "Los testigos declaraban uno por uno ante el juez.",
+   "pl": "Świadkowie zeznawali przed sędzią jeden po drugim.",
+   "targetStart": 13,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.declarar.perf.2pl.01",
+   "verbId": "declarar",
+   "formId": "declarar.perf.2pl",
+   "answer": "habéis declarado",
+   "es": "¿Habéis declarado ya ante el juez o todavía no?",
+   "pl": "Zeznawaliście już przed sędzią czy jeszcze nie?",
+   "targetStart": 1,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.declarar.plup.2sg.01",
+   "verbId": "declarar",
+   "formId": "declarar.plup.2sg",
+   "answer": "habías declarado",
+   "es": "El agente me dijo que ya habías declarado por la mañana.",
+   "pl": "Policjant powiedział mi, że już złożyłeś zeznania rano.",
+   "targetStart": 25,
+   "targetEnd": 41
+  },
+  {
+   "id": "ex-m.declarar.pres.2sg.01",
+   "verbId": "declarar",
+   "formId": "declarar.pres.2sg",
+   "answer": "declaras",
+   "es": "Si declaras esos ingresos, no tendrás problemas con Hacienda.",
+   "pl": "Jeśli zgłosisz te dochody, nie będziesz mieć kłopotów ze skarbówką.",
+   "targetStart": 3,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.declarar.pret.1pl.01",
+   "verbId": "declarar",
+   "formId": "declarar.pret.1pl",
+   "answer": "declaramos",
+   "es": "En la aduana declaramos las botellas que llevábamos en la maleta.",
+   "pl": "Na cle zgłosiliśmy butelki, które mieliśmy w walizce.",
+   "targetStart": 13,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.declarar.subj.pres.3pl.01",
+   "verbId": "declarar",
+   "formId": "declarar.subj.pres.3pl",
+   "answer": "declaren",
+   "es": "El juez quiere que declaren todos los vecinos del portal.",
+   "pl": "Sędzia chce, żeby zeznawali wszyscy mieszkańcy klatki.",
+   "targetStart": 19,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.destacar.cond.3pl.01",
+   "verbId": "destacar",
+   "formId": "destacar.cond.3pl",
+   "answer": "destacarían",
+   "es": "Seguro que los críticos destacarían el postre por encima de los demás platos.",
+   "pl": "Krytycy na pewno wyróżniliby deser spośród wszystkich dań.",
+   "targetStart": 24,
+   "targetEnd": 35
+  },
+  {
+   "id": "ex-m.destacar.fut.3sg.01",
+   "verbId": "destacar",
+   "formId": "destacar.fut.3sg",
+   "answer": "destacará",
+   "es": "Con ese sombrero amarillo, mi tía destacará entre todos los invitados.",
+   "pl": "W tym żółtym kapeluszu moja ciocia będzie się wyróżniać wśród gości.",
+   "targetStart": 34,
+   "targetEnd": 43
+  },
+  {
+   "id": "ex-m.destacar.imp.aff.2sg.01",
+   "verbId": "destacar",
+   "formId": "destacar.imp.aff.2sg",
+   "answer": "destaca",
+   "es": "Destaca en tu currículum los idiomas que hablas.",
+   "pl": "Podkreśl w swoim CV języki, którymi mówisz.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.destacar.imp.neg.2pl.01",
+   "verbId": "destacar",
+   "formId": "destacar.imp.neg.2pl",
+   "answer": "no destaquéis",
+   "es": "No destaquéis todo el texto en amarillo, solo las fechas.",
+   "pl": "Nie zaznaczajcie całego tekstu na żółto, tylko daty.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.destacar.impf.2pl.01",
+   "verbId": "destacar",
+   "formId": "destacar.impf.2pl",
+   "answer": "destacabais",
+   "es": "En el colegio vosotros destacabais siempre en los deportes.",
+   "pl": "W szkole zawsze wyróżnialiście się w sporcie.",
+   "targetStart": 23,
+   "targetEnd": 34
+  },
+  {
+   "id": "ex-m.destacar.perf.1sg.01",
+   "verbId": "destacar",
+   "formId": "destacar.perf.1sg",
+   "answer": "he destacado",
+   "es": "En la entrevista he destacado mi experiencia con clientes extranjeros.",
+   "pl": "Na rozmowie podkreśliłem swoje doświadczenie z zagranicznymi klientami.",
+   "targetStart": 17,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.destacar.plup.1pl.01",
+   "verbId": "destacar",
+   "formId": "destacar.plup.1pl",
+   "answer": "habíamos destacado",
+   "es": "Ya habíamos destacado ese fallo antes de que se quejara el cliente.",
+   "pl": "Zwróciliśmy już uwagę na ten błąd, zanim klient się poskarżył.",
+   "targetStart": 3,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.destacar.pres.1pl.01",
+   "verbId": "destacar",
+   "formId": "destacar.pres.1pl",
+   "answer": "destacamos",
+   "es": "En el informe destacamos la buena atención del personal sanitario.",
+   "pl": "W raporcie podkreślamy dobrą opiekę personelu medycznego.",
+   "targetStart": 14,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.destacar.pret.3pl.01",
+   "verbId": "destacar",
+   "formId": "destacar.pret.3pl",
+   "answer": "destacaron",
+   "es": "Dos estudiantes de mi clase destacaron en el concurso de matemáticas.",
+   "pl": "Dwoje uczniów z mojej klasy wyróżniło się w konkursie matematycznym.",
+   "targetStart": 28,
+   "targetEnd": 38
+  },
+  {
+   "id": "ex-m.destacar.subj.pres.2pl.01",
+   "verbId": "destacar",
+   "formId": "destacar.subj.pres.2pl",
+   "answer": "destaquéis",
+   "es": "Me alegraré mucho cuando destaquéis en vuestro nuevo equipo.",
+   "pl": "Bardzo się ucieszę, kiedy zaczniecie się wyróżniać w nowej drużynie.",
+   "targetStart": 25,
+   "targetEnd": 35
+  },
+  {
+   "id": "ex-m.detener.cond.2pl.01",
+   "verbId": "detener",
+   "formId": "detener.cond.2pl",
+   "answer": "detendríais",
+   "es": "¿Detendríais la obra si el vecino os lo pidiera?",
+   "pl": "Czy wstrzymalibyście remont, gdyby sąsiad was o to poprosił?",
+   "targetStart": 1,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.detener.fut.2sg.01",
+   "verbId": "detener",
+   "formId": "detener.fut.2sg",
+   "answer": "detendrás",
+   "es": "Con ese freno tan gastado no detendrás el coche a tiempo.",
+   "pl": "Przy tak zużytym hamulcu nie zatrzymasz samochodu na czas.",
+   "targetStart": 29,
+   "targetEnd": 38
+  },
+  {
+   "id": "ex-m.detener.imp.aff.1pl.01",
+   "verbId": "detener",
+   "formId": "detener.imp.aff.1pl",
+   "answer": "detengamos",
+   "es": "Detengamos un momento la clase para abrir las ventanas.",
+   "pl": "Przerwijmy na chwilę lekcję, żeby otworzyć okna.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.detener.imp.neg.3sg.01",
+   "verbId": "detener",
+   "formId": "detener.imp.neg.3sg",
+   "answer": "no detenga",
+   "es": "Agente, no detenga a mi hermano, que no ha hecho nada.",
+   "pl": "Panie władzo, proszę nie zatrzymywać mojego brata, bo nic nie zrobił.",
+   "targetStart": 8,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.detener.impf.1sg.01",
+   "verbId": "detener",
+   "formId": "detener.impf.1sg",
+   "answer": "detenía",
+   "es": "Yo detenía el vídeo cada poco para apuntar las palabras nuevas.",
+   "pl": "Co chwilę zatrzymywałem film, żeby zapisać nowe słowa.",
+   "targetStart": 3,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.detener.perf.3sg.01",
+   "verbId": "detener",
+   "formId": "detener.perf.3sg",
+   "answer": "ha detenido",
+   "es": "La policía ha detenido a un sospechoso cerca de la estación.",
+   "pl": "Policja zatrzymała podejrzanego w pobliżu dworca.",
+   "targetStart": 11,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.detener.plup.3pl.01",
+   "verbId": "detener",
+   "formId": "detener.plup.3pl",
+   "answer": "habían detenido",
+   "es": "Cuando dieron la noticia, ya habían detenido al ladrón.",
+   "pl": "Kiedy podali tę wiadomość, złodziej był już zatrzymany.",
+   "targetStart": 29,
+   "targetEnd": 44
+  },
+  {
+   "id": "ex-m.detener.pres.3pl.01",
+   "verbId": "detener",
+   "formId": "detener.pres.3pl",
+   "answer": "detienen",
+   "es": "Los guardias detienen los camiones en el control de la frontera.",
+   "pl": "Strażnicy zatrzymują ciężarówki na kontroli granicznej.",
+   "targetStart": 13,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.detener.pret.2pl.01",
+   "verbId": "detener",
+   "formId": "detener.pret.2pl",
+   "answer": "detuvisteis",
+   "es": "¿Por qué detuvisteis el coche en medio del puente?",
+   "pl": "Dlaczego zatrzymaliście samochód na środku mostu?",
+   "targetStart": 9,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.detener.subj.pres.1sg.01",
+   "verbId": "detener",
+   "formId": "detener.subj.pres.1sg",
+   "answer": "detenga",
+   "es": "Me piden que detenga el autobús delante del colegio.",
+   "pl": "Proszą mnie, żebym zatrzymał autobus przed szkołą.",
+   "targetStart": 13,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.determinar.cond.1sg.01",
+   "verbId": "determinar",
+   "formId": "determinar.cond.1sg",
+   "answer": "determinaría",
+   "es": "Yo primero determinaría cuánto podemos gastar en las vacaciones.",
+   "pl": "Ja najpierw ustaliłbym, ile możemy wydać na wakacje.",
+   "targetStart": 11,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.determinar.fut.1pl.01",
+   "verbId": "determinar",
+   "formId": "determinar.fut.1pl",
+   "answer": "determinaremos",
+   "es": "Después de ver el piso, determinaremos el precio del alquiler.",
+   "pl": "Po obejrzeniu mieszkania ustalimy wysokość czynszu.",
+   "targetStart": 24,
+   "targetEnd": 38
+  },
+  {
+   "id": "ex-m.determinar.imp.aff.3pl.01",
+   "verbId": "determinar",
+   "formId": "determinar.imp.aff.3pl",
+   "answer": "determinen",
+   "es": "Determinen primero la causa de la avería antes de cambiar piezas.",
+   "pl": "Proszę najpierw ustalić przyczynę awarii, zanim zaczną Państwo wymieniać części.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.determinar.imp.neg.2sg.01",
+   "verbId": "determinar",
+   "formId": "determinar.imp.neg.2sg",
+   "answer": "no determines",
+   "es": "No determines el precio sin comparar antes varias ofertas.",
+   "pl": "Nie ustalaj ceny bez wcześniejszego porównania kilku ofert.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.determinar.impf.3sg.01",
+   "verbId": "determinar",
+   "formId": "determinar.impf.3sg",
+   "answer": "determinaba",
+   "es": "El precio del billete determinaba a dónde íbamos de vacaciones.",
+   "pl": "Cena biletu decydowała o tym, dokąd jechaliśmy na wakacje.",
+   "targetStart": 22,
+   "targetEnd": 33
+  },
+  {
+   "id": "ex-m.determinar.perf.2sg.01",
+   "verbId": "determinar",
+   "formId": "determinar.perf.2sg",
+   "answer": "has determinado",
+   "es": "¿Ya has determinado con Lucía la fecha de la boda?",
+   "pl": "Ustaliłeś już z Lucíą datę ślubu?",
+   "targetStart": 4,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.determinar.plup.2pl.01",
+   "verbId": "determinar",
+   "formId": "determinar.plup.2pl",
+   "answer": "habíais determinado",
+   "es": "Antes de la asamblea, ya habíais determinado el orden de los temas.",
+   "pl": "Przed zebraniem mieliście już ustaloną kolejność tematów.",
+   "targetStart": 25,
+   "targetEnd": 44
+  },
+  {
+   "id": "ex-m.determinar.pres.2pl.01",
+   "verbId": "determinar",
+   "formId": "determinar.pres.2pl",
+   "answer": "determináis",
+   "es": "¿Cómo determináis quién friega los platos cada noche?",
+   "pl": "Jak ustalacie, kto co wieczór zmywa naczynia?",
+   "targetStart": 6,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.determinar.pret.1sg.01",
+   "verbId": "determinar",
+   "formId": "determinar.pret.1sg",
+   "answer": "determiné",
+   "es": "Con una cinta métrica determiné el tamaño exacto del armario.",
+   "pl": "Taśmą mierniczą ustaliłem dokładne wymiary szafy.",
+   "targetStart": 22,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.determinar.subj.pres.3sg.01",
+   "verbId": "determinar",
+   "formId": "determinar.subj.pres.3sg",
+   "answer": "determine",
+   "es": "Esperaremos a que el médico determine la causa del dolor.",
+   "pl": "Poczekamy, aż lekarz ustali przyczynę bólu.",
+   "targetStart": 28,
+   "targetEnd": 37
+  },
+  {
+   "id": "ex-m.disponer.cond.3sg.01",
+   "verbId": "disponer",
+   "formId": "disponer.cond.3sg",
+   "answer": "dispondría",
+   "es": "Con un sueldo mejor, mi primo dispondría de más dinero para viajar.",
+   "pl": "Przy lepszej pensji mój kuzyn miałby więcej pieniędzy na podróże.",
+   "targetStart": 30,
+   "targetEnd": 40
+  },
+  {
+   "id": "ex-m.disponer.fut.3pl.01",
+   "verbId": "disponer",
+   "formId": "disponer.fut.3pl",
+   "answer": "dispondrán",
+   "es": "A partir de junio, los alumnos dispondrán de una piscina cubierta.",
+   "pl": "Od czerwca uczniowie będą mieli do dyspozycji krytą pływalnię.",
+   "targetStart": 31,
+   "targetEnd": 41
+  },
+  {
+   "id": "ex-m.disponer.imp.aff.2pl.01",
+   "verbId": "disponer",
+   "formId": "disponer.imp.aff.2pl",
+   "answer": "disponed",
+   "es": "Disponed los platos en la mesa antes de que lleguen todos.",
+   "pl": "Rozłóżcie talerze na stole, zanim wszyscy przyjdą.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.disponer.imp.neg.1pl.01",
+   "verbId": "disponer",
+   "formId": "disponer.imp.neg.1pl",
+   "answer": "no dispongamos",
+   "es": "No dispongamos de sus cosas sin preguntarle primero.",
+   "pl": "Nie rozporządzajmy jego rzeczami, nie zapytawszy go najpierw.",
+   "targetStart": 0,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.disponer.impf.2sg.01",
+   "verbId": "disponer",
+   "formId": "disponer.impf.2sg",
+   "answer": "disponías",
+   "es": "Cuando trabajabas allí, disponías de coche de empresa, ¿verdad?",
+   "pl": "Kiedy tam pracowałeś, dysponowałeś służbowym samochodem, prawda?",
+   "targetStart": 24,
+   "targetEnd": 33
+  },
+  {
+   "id": "ex-m.disponer.perf.1pl.01",
+   "verbId": "disponer",
+   "formId": "disponer.perf.1pl",
+   "answer": "hemos dispuesto",
+   "es": "Hemos dispuesto las mesas en el jardín para la comida.",
+   "pl": "Rozstawiliśmy w ogrodzie stoły na obiad.",
+   "targetStart": 0,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.disponer.plup.1sg.01",
+   "verbId": "disponer",
+   "formId": "disponer.plup.1sg",
+   "answer": "había dispuesto",
+   "es": "Cuando llegaron los invitados, ya había dispuesto los cubiertos en la mesa.",
+   "pl": "Kiedy przyszli goście, miałem już rozłożone sztućce na stole.",
+   "targetStart": 34,
+   "targetEnd": 49
+  },
+  {
+   "id": "ex-m.disponer.pres.1sg.01",
+   "verbId": "disponer",
+   "formId": "disponer.pres.1sg",
+   "answer": "dispongo",
+   "es": "Solo dispongo de diez minutos antes de coger el tren.",
+   "pl": "Mam tylko dziesięć minut, zanim wsiądę do pociągu.",
+   "targetStart": 5,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.disponer.pret.3sg.01",
+   "verbId": "disponer",
+   "formId": "disponer.pret.3sg",
+   "answer": "dispuso",
+   "es": "La anfitriona dispuso las sillas alrededor de la mesa grande.",
+   "pl": "Gospodyni rozstawiła krzesła wokół dużego stołu.",
+   "targetStart": 14,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.disponer.subj.pres.2sg.01",
+   "verbId": "disponer",
+   "formId": "disponer.subj.pres.2sg",
+   "answer": "dispongas",
+   "es": "Ojalá dispongas pronto de una habitación propia para estudiar.",
+   "pl": "Obyś wkrótce miał własny pokój do nauki.",
+   "targetStart": 6,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.enfrentar.cond.2sg.01",
+   "verbId": "enfrentar",
+   "formId": "enfrentar.cond.2sg",
+   "answer": "enfrentarías",
+   "es": "¿Cómo enfrentarías tú una entrevista completamente en inglés?",
+   "pl": "Jak ty podszedłbyś do rozmowy o pracę w całości po angielsku?",
+   "targetStart": 6,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.enfrentar.fut.2pl.01",
+   "verbId": "enfrentar",
+   "formId": "enfrentar.fut.2pl",
+   "answer": "enfrentaréis",
+   "es": "Si abrís un negocio, enfrentaréis gastos que ahora ni imagináis.",
+   "pl": "Jeśli otworzycie firmę, zmierzycie się z kosztami, których teraz sobie nie wyobrażacie.",
+   "targetStart": 21,
+   "targetEnd": 33
+  },
+  {
+   "id": "ex-m.enfrentar.imp.aff.3sg.01",
+   "verbId": "enfrentar",
+   "formId": "enfrentar.imp.aff.3sg",
+   "answer": "enfrente",
+   "es": "Enfrente sus miedos poco a poco, con ayuda de un profesional.",
+   "pl": "Proszę stopniowo stawiać czoła swoim lękom, z pomocą specjalisty.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.enfrentar.imp.neg.3pl.01",
+   "verbId": "enfrentar",
+   "formId": "enfrentar.imp.neg.3pl",
+   "answer": "no enfrenten",
+   "es": "No enfrenten solos la mudanza si pueden pedir ayuda.",
+   "pl": "Proszę nie mierzyć się z przeprowadzką w pojedynkę, jeśli można poprosić o pomoc.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.enfrentar.impf.1pl.01",
+   "verbId": "enfrentar",
+   "formId": "enfrentar.impf.1pl",
+   "answer": "enfrentábamos",
+   "es": "En aquella época enfrentábamos muchos problemas de dinero en casa.",
+   "pl": "W tamtym okresie zmagaliśmy się w domu z wieloma kłopotami finansowymi.",
+   "targetStart": 17,
+   "targetEnd": 30
+  },
+  {
+   "id": "ex-m.enfrentar.perf.3pl.01",
+   "verbId": "enfrentar",
+   "formId": "enfrentar.perf.3pl",
+   "answer": "han enfrentado",
+   "es": "Los agricultores han enfrentado una sequía muy larga este año.",
+   "pl": "Rolnicy stawili w tym roku czoła bardzo długiej suszy.",
+   "targetStart": 17,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.enfrentar.plup.3sg.01",
+   "verbId": "enfrentar",
+   "formId": "enfrentar.plup.3sg",
+   "answer": "había enfrentado",
+   "es": "Antes de aquel verano, mi padre nunca había enfrentado una crisis así.",
+   "pl": "Przed tamtym latem mój tata nigdy nie zmierzył się z takim kryzysem.",
+   "targetStart": 38,
+   "targetEnd": 54
+  },
+  {
+   "id": "ex-m.enfrentar.pres.3sg.01",
+   "verbId": "enfrentar",
+   "formId": "enfrentar.pres.3sg",
+   "answer": "enfrenta",
+   "es": "Mi hermana enfrenta cada examen con mucha tranquilidad.",
+   "pl": "Moja siostra podchodzi do każdego egzaminu z wielkim spokojem.",
+   "targetStart": 11,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.enfrentar.pret.2sg.01",
+   "verbId": "enfrentar",
+   "formId": "enfrentar.pret.2sg",
+   "answer": "enfrentaste",
+   "es": "Tú enfrentaste aquella enfermedad con una valentía admirable.",
+   "pl": "Stawiłeś czoła tamtej chorobie z godną podziwu odwagą.",
+   "targetStart": 3,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.enfrentar.subj.pres.1pl.01",
+   "verbId": "enfrentar",
+   "formId": "enfrentar.subj.pres.1pl",
+   "answer": "enfrentemos",
+   "es": "Es mejor que enfrentemos el problema antes de que crezca.",
+   "pl": "Lepiej, żebyśmy stawili czoła problemowi, zanim urośnie.",
+   "targetStart": 13,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.expresar.cond.1pl.01",
+   "verbId": "expresar",
+   "formId": "expresar.cond.1pl",
+   "answer": "expresaríamos",
+   "es": "Nosotros expresaríamos la queja por escrito, para que quede constancia.",
+   "pl": "My złożylibyśmy skargę na piśmie, żeby został po niej ślad.",
+   "targetStart": 9,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.expresar.fut.1sg.01",
+   "verbId": "expresar",
+   "formId": "expresar.fut.1sg",
+   "answer": "expresaré",
+   "es": "Mañana expresaré mis quejas al encargado de la tienda.",
+   "pl": "Jutro wyrażę swoje zastrzeżenia kierownikowi sklepu.",
+   "targetStart": 7,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.expresar.imp.aff.2sg.01",
+   "verbId": "expresar",
+   "formId": "expresar.imp.aff.2sg",
+   "answer": "expresa",
+   "es": "Expresa lo que sientes, no te lo guardes todo dentro.",
+   "pl": "Wyraź to, co czujesz, nie duś wszystkiego w sobie.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.expresar.imp.neg.2pl.01",
+   "verbId": "expresar",
+   "formId": "expresar.imp.neg.2pl",
+   "answer": "no expreséis",
+   "es": "No expreséis vuestro enfado a gritos delante de los niños.",
+   "pl": "Nie okazujcie złości krzykiem przy dzieciach.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.expresar.impf.3pl.01",
+   "verbId": "expresar",
+   "formId": "expresar.impf.3pl",
+   "answer": "expresaban",
+   "es": "Los alumnos expresaban sus dudas sin ningún miedo en clase.",
+   "pl": "Uczniowie bez żadnych obaw wyrażali na lekcji swoje wątpliwości.",
+   "targetStart": 12,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.expresar.perf.2pl.01",
+   "verbId": "expresar",
+   "formId": "expresar.perf.2pl",
+   "answer": "habéis expresado",
+   "es": "¿Habéis expresado vuestra opinión en la reunión de vecinos?",
+   "pl": "Wyraziliście swoją opinię na zebraniu mieszkańców?",
+   "targetStart": 1,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.expresar.plup.2sg.01",
+   "verbId": "expresar",
+   "formId": "expresar.plup.2sg",
+   "answer": "habías expresado",
+   "es": "Hasta aquella cena nunca habías expresado tus dudas sobre la mudanza.",
+   "pl": "Do tamtej kolacji ani razu nie wyraziłeś wątpliwości co do przeprowadzki.",
+   "targetStart": 25,
+   "targetEnd": 41
+  },
+  {
+   "id": "ex-m.expresar.pres.2sg.01",
+   "verbId": "expresar",
+   "formId": "expresar.pres.2sg",
+   "answer": "expresas",
+   "es": "Expresas muy bien tus ideas cuando hablas sin prisas.",
+   "pl": "Bardzo dobrze wyrażasz swoje myśli, kiedy mówisz bez pośpiechu.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.expresar.pret.1pl.01",
+   "verbId": "expresar",
+   "formId": "expresar.pret.1pl",
+   "answer": "expresamos",
+   "es": "En la carta expresamos nuestro agradecimiento a todo el personal.",
+   "pl": "W liście wyraziliśmy wdzięczność całemu personelowi.",
+   "targetStart": 12,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.expresar.subj.pres.3pl.01",
+   "verbId": "expresar",
+   "formId": "expresar.subj.pres.3pl",
+   "answer": "expresen",
+   "es": "El profesor quiere que los alumnos expresen su opinión con respeto.",
+   "pl": "Nauczyciel chce, żeby uczniowie wyrażali swoje zdanie z szacunkiem.",
+   "targetStart": 35,
+   "targetEnd": 43
+  },
+  {
+   "id": "ex-m.extender.cond.3pl.01",
+   "verbId": "extender",
+   "formId": "extender.cond.3pl",
+   "answer": "extenderían",
+   "es": "Muchas tiendas extenderían su horario si tuvieran más personal.",
+   "pl": "Wiele sklepów wydłużyłoby godziny otwarcia, gdyby miało więcej pracowników.",
+   "targetStart": 15,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.extender.fut.3sg.01",
+   "verbId": "extender",
+   "formId": "extender.fut.3sg",
+   "answer": "extenderá",
+   "es": "El banco extenderá el plazo del préstamo dos años más.",
+   "pl": "Bank wydłuży okres kredytu o kolejne dwa lata.",
+   "targetStart": 9,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.extender.imp.aff.1pl.01",
+   "verbId": "extender",
+   "formId": "extender.imp.aff.1pl",
+   "answer": "extendamos",
+   "es": "Extendamos la manta aquí, a la sombra de este árbol.",
+   "pl": "Rozłóżmy koc tutaj, w cieniu tego drzewa.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.extender.imp.neg.3sg.01",
+   "verbId": "extender",
+   "formId": "extender.imp.neg.3sg",
+   "answer": "no extienda",
+   "es": "No extienda la mantequilla sobre el pan cuando está demasiado fría.",
+   "pl": "Proszę nie smarować chleba masłem, kiedy jest zbyt zimne.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.extender.impf.2pl.01",
+   "verbId": "extender",
+   "formId": "extender.impf.2pl",
+   "answer": "extendíais",
+   "es": "Mientras vosotros extendíais el mapa, yo buscaba las gafas.",
+   "pl": "Kiedy wy rozkładaliście mapę, ja szukałem okularów.",
+   "targetStart": 18,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.extender.perf.1sg.01",
+   "verbId": "extender",
+   "formId": "extender.perf.1sg",
+   "answer": "he extendido",
+   "es": "Ya he extendido la crema solar por la espalda de los niños.",
+   "pl": "Już rozsmarowałem dzieciom krem z filtrem na plecach.",
+   "targetStart": 3,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.extender.plup.1pl.01",
+   "verbId": "extender",
+   "formId": "extender.plup.1pl",
+   "answer": "habíamos extendido",
+   "es": "Ya habíamos extendido las toallas cuando se puso a llover.",
+   "pl": "Już rozłożyliśmy ręczniki, kiedy zaczęło padać.",
+   "targetStart": 3,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.extender.pres.1pl.01",
+   "verbId": "extender",
+   "formId": "extender.pres.1pl",
+   "answer": "extendemos",
+   "es": "En la playa siempre extendemos las toallas lejos de la orilla.",
+   "pl": "Na plaży zawsze rozkładamy ręczniki z dala od brzegu.",
+   "targetStart": 20,
+   "targetEnd": 30
+  },
+  {
+   "id": "ex-m.extender.pret.3pl.01",
+   "verbId": "extender",
+   "formId": "extender.pret.3pl",
+   "answer": "extendieron",
+   "es": "Los camareros extendieron los manteles blancos antes de la boda.",
+   "pl": "Kelnerzy rozłożyli białe obrusy przed weselem.",
+   "targetStart": 14,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.extender.subj.pres.2pl.01",
+   "verbId": "extender",
+   "formId": "extender.subj.pres.2pl",
+   "answer": "extendáis",
+   "es": "Ahora quiero que extendáis los brazos y respiréis hondo.",
+   "pl": "Teraz chcę, żebyście wyciągnęli ramiona i głęboko oddychali.",
+   "targetStart": 17,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.garantizar.cond.2pl.01",
+   "verbId": "garantizar",
+   "formId": "garantizar.cond.2pl",
+   "answer": "garantizaríais",
+   "es": "¿Me garantizaríais dos entradas si os pago ahora mismo?",
+   "pl": "Czy zagwarantowalibyście mi dwa bilety, gdybym zapłacił od razu?",
+   "targetStart": 4,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.garantizar.fut.2sg.01",
+   "verbId": "garantizar",
+   "formId": "garantizar.fut.2sg",
+   "answer": "garantizarás",
+   "es": "¿Garantizarás a los inquilinos que la obra acabará en mayo?",
+   "pl": "Czy zagwarantujesz lokatorom, że remont skończy się w maju?",
+   "targetStart": 1,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.garantizar.imp.aff.3pl.01",
+   "verbId": "garantizar",
+   "formId": "garantizar.imp.aff.3pl",
+   "answer": "garanticen",
+   "es": "Señores, garanticen la seguridad de los niños durante la excursión.",
+   "pl": "Proszę Państwa, proszę zapewnić dzieciom bezpieczeństwo podczas wycieczki.",
+   "targetStart": 9,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.garantizar.imp.neg.2sg.01",
+   "verbId": "garantizar",
+   "formId": "garantizar.imp.neg.2sg",
+   "answer": "no garantices",
+   "es": "No garantices un precio si todavía no conoces los gastos.",
+   "pl": "Nie gwarantuj ceny, jeśli jeszcze nie znasz kosztów.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.garantizar.impf.1sg.01",
+   "verbId": "garantizar",
+   "formId": "garantizar.impf.1sg",
+   "answer": "garantizaba",
+   "es": "Antes yo garantizaba la entrega en veinticuatro horas a mis clientes.",
+   "pl": "Kiedyś gwarantowałem klientom dostawę w dwadzieścia cztery godziny.",
+   "targetStart": 9,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.garantizar.perf.3sg.01",
+   "verbId": "garantizar",
+   "formId": "garantizar.perf.3sg",
+   "answer": "ha garantizado",
+   "es": "El hotel nos ha garantizado una habitación con vistas al mar.",
+   "pl": "Hotel zagwarantował nam pokój z widokiem na morze.",
+   "targetStart": 13,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.garantizar.plup.3pl.01",
+   "verbId": "garantizar",
+   "formId": "garantizar.plup.3pl",
+   "answer": "habían garantizado",
+   "es": "Los vendedores me habían garantizado el envío gratis antes de que pagara.",
+   "pl": "Sprzedawcy zapewnili mnie o darmowej wysyłce, jeszcze zanim zapłaciłem.",
+   "targetStart": 18,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.garantizar.pres.3pl.01",
+   "verbId": "garantizar",
+   "formId": "garantizar.pres.3pl",
+   "answer": "garantizan",
+   "es": "Estas lavadoras garantizan un consumo de agua muy bajo.",
+   "pl": "Te pralki gwarantują bardzo niskie zużycie wody.",
+   "targetStart": 16,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.garantizar.pret.2pl.01",
+   "verbId": "garantizar",
+   "formId": "garantizar.pret.2pl",
+   "answer": "garantizasteis",
+   "es": "Ayer nos garantizasteis que la sala estaría libre.",
+   "pl": "Wczoraj zapewniliście nas, że sala będzie wolna.",
+   "targetStart": 9,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.garantizar.subj.pres.1sg.01",
+   "verbId": "garantizar",
+   "formId": "garantizar.subj.pres.1sg",
+   "answer": "garantice",
+   "es": "Mi jefa no quiere que yo garantice plazos sin consultarle.",
+   "pl": "Moja szefowa nie chce, żebym gwarantował terminy bez konsultacji z nią.",
+   "targetStart": 25,
+   "targetEnd": 34
+  },
+  {
+   "id": "ex-m.generar.cond.1sg.01",
+   "verbId": "generar",
+   "formId": "generar.cond.1sg",
+   "answer": "generaría",
+   "es": "Yo no generaría más deudas antes de pagar la hipoteca.",
+   "pl": "Ja nie zaciągałbym kolejnych długów przed spłatą kredytu hipotecznego.",
+   "targetStart": 6,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.generar.fut.1pl.01",
+   "verbId": "generar",
+   "formId": "generar.fut.1pl",
+   "answer": "generaremos",
+   "es": "Con los paneles nuevos generaremos parte de nuestra propia energía.",
+   "pl": "Dzięki nowym panelom będziemy wytwarzać część własnej energii.",
+   "targetStart": 23,
+   "targetEnd": 34
+  },
+  {
+   "id": "ex-m.generar.imp.aff.2pl.01",
+   "verbId": "generar",
+   "formId": "generar.imp.aff.2pl",
+   "answer": "generad",
+   "es": "Generad la contraseña nueva antes de entrar en el sistema.",
+   "pl": "Wygenerujcie nowe hasło przed zalogowaniem się do systemu.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.generar.imp.neg.1pl.01",
+   "verbId": "generar",
+   "formId": "generar.imp.neg.1pl",
+   "answer": "no generemos",
+   "es": "No generemos falsas esperanzas hasta tener los resultados del médico.",
+   "pl": "Nie rozbudzajmy złudnych nadziei, dopóki nie mamy wyników od lekarza.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.generar.impf.3sg.01",
+   "verbId": "generar",
+   "formId": "generar.impf.3sg",
+   "answer": "generaba",
+   "es": "Aquel molino antiguo generaba electricidad para todo el pueblo.",
+   "pl": "Ten stary młyn wytwarzał prąd dla całej wsi.",
+   "targetStart": 21,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.generar.perf.2sg.01",
+   "verbId": "generar",
+   "formId": "generar.perf.2sg",
+   "answer": "has generado",
+   "es": "Has generado muchas expectativas con ese anuncio en la oficina.",
+   "pl": "Tą zapowiedzią wzbudziłeś w biurze duże oczekiwania.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.generar.plup.2pl.01",
+   "verbId": "generar",
+   "formId": "generar.plup.2pl",
+   "answer": "habíais generado",
+   "es": "Cuando llegó el camión, ya habíais generado una montaña de basura.",
+   "pl": "Kiedy przyjechała śmieciarka, zdążyliście już nagromadzić górę śmieci.",
+   "targetStart": 27,
+   "targetEnd": 43
+  },
+  {
+   "id": "ex-m.generar.pres.2pl.01",
+   "verbId": "generar",
+   "formId": "generar.pres.2pl",
+   "answer": "generáis",
+   "es": "Con tantos gritos generáis un ambiente muy tenso en casa.",
+   "pl": "Tymi ciągłymi krzykami wytwarzacie w domu bardzo napiętą atmosferę.",
+   "targetStart": 18,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.generar.pret.1sg.01",
+   "verbId": "generar",
+   "formId": "generar.pret.1sg",
+   "answer": "generé",
+   "es": "El mes pasado generé más basura de la que pensaba.",
+   "pl": "W zeszłym miesiącu wytworzyłem więcej śmieci, niż myślałem.",
+   "targetStart": 14,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.generar.subj.pres.3sg.01",
+   "verbId": "generar",
+   "formId": "generar.subj.pres.3sg",
+   "answer": "genere",
+   "es": "Es normal que un cambio de horario genere cierta confusión.",
+   "pl": "To normalne, że zmiana godzin powoduje pewne zamieszanie.",
+   "targetStart": 35,
+   "targetEnd": 41
+  },
+  {
+   "id": "ex-m.identificar.cond.3sg.01",
+   "verbId": "identificar",
+   "formId": "identificar.cond.3sg",
+   "answer": "identificaría",
+   "es": "¿Identificaría usted al hombre que le vendió el reloj?",
+   "pl": "Czy rozpoznałby Pan mężczyznę, który sprzedał Panu zegarek?",
+   "targetStart": 1,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.identificar.fut.3pl.01",
+   "verbId": "identificar",
+   "formId": "identificar.fut.3pl",
+   "answer": "identificarán",
+   "es": "En la recepción identificarán a los visitantes con una tarjeta.",
+   "pl": "W recepcji będą identyfikować gości za pomocą karty.",
+   "targetStart": 16,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.identificar.imp.aff.3sg.01",
+   "verbId": "identificar",
+   "formId": "identificar.imp.aff.3sg",
+   "answer": "identifique",
+   "es": "Identifique su maleta antes de subir al autobús, por favor.",
+   "pl": "Proszę wskazać swoją walizkę przed wejściem do autobusu.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.identificar.imp.neg.3pl.01",
+   "verbId": "identificar",
+   "formId": "identificar.imp.neg.3pl",
+   "answer": "no identifiquen",
+   "es": "No identifiquen a los alumnos en las fotos sin permiso.",
+   "pl": "Proszę nie podawać nazwisk uczniów na zdjęciach bez pozwolenia.",
+   "targetStart": 0,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.identificar.impf.2sg.01",
+   "verbId": "identificar",
+   "formId": "identificar.impf.2sg",
+   "answer": "identificabas",
+   "es": "De pequeño, identificabas los coches solo por el ruido del motor.",
+   "pl": "Jako dziecko rozpoznawałeś samochody po samym dźwięku silnika.",
+   "targetStart": 12,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.identificar.perf.1pl.01",
+   "verbId": "identificar",
+   "formId": "identificar.perf.1pl",
+   "answer": "hemos identificado",
+   "es": "Por fin hemos identificado la causa de las goteras del techo.",
+   "pl": "Wreszcie ustaliliśmy, skąd biorą się przecieki w suficie.",
+   "targetStart": 8,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.identificar.plup.1sg.01",
+   "verbId": "identificar",
+   "formId": "identificar.plup.1sg",
+   "answer": "había identificado",
+   "es": "Yo ya había identificado al asesino antes del final del libro.",
+   "pl": "Zidentyfikowałem mordercę, jeszcze zanim książka się skończyła.",
+   "targetStart": 6,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.identificar.pres.1sg.01",
+   "verbId": "identificar",
+   "formId": "identificar.pres.1sg",
+   "answer": "identifico",
+   "es": "Con los ojos cerrados identifico el olor del café recién hecho.",
+   "pl": "Z zamkniętymi oczami rozpoznaję zapach świeżo parzonej kawy.",
+   "targetStart": 22,
+   "targetEnd": 32
+  },
+  {
+   "id": "ex-m.identificar.pret.3sg.01",
+   "verbId": "identificar",
+   "formId": "identificar.pret.3sg",
+   "answer": "identificó",
+   "es": "El veterinario identificó al perro perdido gracias a su chip.",
+   "pl": "Weterynarz zidentyfikował zaginionego psa dzięki czipowi.",
+   "targetStart": 15,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.identificar.subj.pres.2sg.01",
+   "verbId": "identificar",
+   "formId": "identificar.subj.pres.2sg",
+   "answer": "identifiques",
+   "es": "Te enseño las fotos para que identifiques a tus bisabuelos.",
+   "pl": "Pokazuję ci zdjęcia, żebyś rozpoznał swoich pradziadków.",
+   "targetStart": 29,
+   "targetEnd": 41
+  },
+  {
+   "id": "ex-m.imponer.cond.2sg.01",
+   "verbId": "imponer",
+   "formId": "imponer.cond.2sg",
+   "answer": "impondrías",
+   "es": "¿Tú impondrías un horario de uso del móvil a tus hijos?",
+   "pl": "Czy narzuciłbyś swoim dzieciom godziny korzystania z telefonu?",
+   "targetStart": 4,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.imponer.fut.2pl.01",
+   "verbId": "imponer",
+   "formId": "imponer.fut.2pl",
+   "answer": "impondréis",
+   "es": "Si ahora cedéis en todo, luego no impondréis ningún límite.",
+   "pl": "Jeśli teraz we wszystkim ustąpicie, później nie narzucicie żadnych granic.",
+   "targetStart": 34,
+   "targetEnd": 44
+  },
+  {
+   "id": "ex-m.imponer.imp.aff.2sg.01",
+   "verbId": "imponer",
+   "formId": "imponer.imp.aff.2sg",
+   "answer": "impón",
+   "es": "Impón tu criterio en la reunión, que sabes más que nadie.",
+   "pl": "Narzuć na zebraniu swoje zdanie, bo wiesz więcej niż ktokolwiek.",
+   "targetStart": 0,
+   "targetEnd": 5
+  },
+  {
+   "id": "ex-m.imponer.imp.neg.2pl.01",
+   "verbId": "imponer",
+   "formId": "imponer.imp.neg.2pl",
+   "answer": "no impongáis",
+   "es": "No impongáis vuestros gustos musicales a todos los del coche.",
+   "pl": "Nie narzucajcie swoich gustów muzycznych wszystkim w samochodzie.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.imponer.impf.1pl.01",
+   "verbId": "imponer",
+   "formId": "imponer.impf.1pl",
+   "answer": "imponíamos",
+   "es": "En el club imponíamos una pequeña multa a quien llegaba tarde.",
+   "pl": "W klubie nakładaliśmy na spóźnialskich niewielką karę.",
+   "targetStart": 11,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.imponer.perf.3pl.01",
+   "verbId": "imponer",
+   "formId": "imponer.perf.3pl",
+   "answer": "han impuesto",
+   "es": "Este año han impuesto un horario nuevo en la biblioteca.",
+   "pl": "W tym roku narzucili w bibliotece nowe godziny otwarcia.",
+   "targetStart": 9,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.imponer.plup.3sg.01",
+   "verbId": "imponer",
+   "formId": "imponer.plup.3sg",
+   "answer": "había impuesto",
+   "es": "El árbitro ya había impuesto la sanción cuando protestó el entrenador.",
+   "pl": "Sędzia już nałożył karę, kiedy trener zaprotestował.",
+   "targetStart": 14,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.imponer.pres.3sg.01",
+   "verbId": "imponer",
+   "formId": "imponer.pres.3sg",
+   "answer": "impone",
+   "es": "El ayuntamiento impone multas a quien aparca en doble fila.",
+   "pl": "Urząd miasta nakłada mandaty na parkujących na drugiego.",
+   "targetStart": 16,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.imponer.pret.2sg.01",
+   "verbId": "imponer",
+   "formId": "imponer.pret.2sg",
+   "answer": "impusiste",
+   "es": "El año pasado impusiste unas normas demasiado estrictas en casa.",
+   "pl": "W zeszłym roku narzuciłeś w domu zbyt surowe zasady.",
+   "targetStart": 14,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.imponer.subj.pres.1pl.01",
+   "verbId": "imponer",
+   "formId": "imponer.subj.pres.1pl",
+   "answer": "impongamos",
+   "es": "Los alumnos no quieren que les impongamos el tema del proyecto.",
+   "pl": "Uczniowie nie chcą, żebyśmy narzucali im temat projektu.",
+   "targetStart": 31,
+   "targetEnd": 41
+  },
+  {
+   "id": "ex-m.iniciar.cond.1pl.01",
+   "verbId": "iniciar",
+   "formId": "iniciar.cond.1pl",
+   "answer": "iniciaríamos",
+   "es": "Nosotros iniciaríamos la excursión temprano para evitar el calor.",
+   "pl": "My rozpoczęlibyśmy wycieczkę wcześnie, żeby uniknąć upału.",
+   "targetStart": 9,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.iniciar.fut.1sg.01",
+   "verbId": "iniciar",
+   "formId": "iniciar.fut.1sg",
+   "answer": "iniciaré",
+   "es": "En enero iniciaré las prácticas en una clínica veterinaria.",
+   "pl": "W styczniu rozpocznę praktyki w klinice weterynaryjnej.",
+   "targetStart": 9,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.iniciar.imp.aff.1pl.01",
+   "verbId": "iniciar",
+   "formId": "iniciar.imp.aff.1pl",
+   "answer": "iniciemos",
+   "es": "Iniciemos la reunión, que ya son las diez y cuarto.",
+   "pl": "Zacznijmy zebranie, bo jest już kwadrans po dziesiątej.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.iniciar.imp.neg.3sg.01",
+   "verbId": "iniciar",
+   "formId": "iniciar.imp.neg.3sg",
+   "answer": "no inicie",
+   "es": "Señor, no inicie el programa sin guardar antes sus archivos.",
+   "pl": "Proszę Pana, proszę nie uruchamiać programu bez wcześniejszego zapisania plików.",
+   "targetStart": 7,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.iniciar.impf.3pl.01",
+   "verbId": "iniciar",
+   "formId": "iniciar.impf.3pl",
+   "answer": "iniciaban",
+   "es": "En invierno los albañiles iniciaban la jornada antes del amanecer.",
+   "pl": "Zimą murarze rozpoczynali dzień pracy przed świtem.",
+   "targetStart": 26,
+   "targetEnd": 35
+  },
+  {
+   "id": "ex-m.iniciar.perf.2pl.01",
+   "verbId": "iniciar",
+   "formId": "iniciar.perf.2pl",
+   "answer": "habéis iniciado",
+   "es": "¿Ya habéis iniciado los trámites para la beca?",
+   "pl": "Rozpoczęliście już formalności związane ze stypendium?",
+   "targetStart": 4,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.iniciar.plup.2sg.01",
+   "verbId": "iniciar",
+   "formId": "iniciar.plup.2sg",
+   "answer": "habías iniciado",
+   "es": "Cuando entré, ya habías iniciado la videollamada con los abuelos.",
+   "pl": "Kiedy wszedłem, już rozpocząłeś wideorozmowę z dziadkami.",
+   "targetStart": 17,
+   "targetEnd": 32
+  },
+  {
+   "id": "ex-m.iniciar.pres.2sg.01",
+   "verbId": "iniciar",
+   "formId": "iniciar.pres.2sg",
+   "answer": "inicias",
+   "es": "Si inicias sesión con tu correo, verás todas las facturas.",
+   "pl": "Jeśli zalogujesz się swoim mailem, zobaczysz wszystkie faktury.",
+   "targetStart": 3,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.iniciar.pret.1pl.01",
+   "verbId": "iniciar",
+   "formId": "iniciar.pret.1pl",
+   "answer": "iniciamos",
+   "es": "El lunes iniciamos un curso de cocina en el centro cívico.",
+   "pl": "W poniedziałek rozpoczęliśmy kurs gotowania w domu kultury.",
+   "targetStart": 9,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.iniciar.subj.pres.3pl.01",
+   "verbId": "iniciar",
+   "formId": "iniciar.subj.pres.3pl",
+   "answer": "inicien",
+   "es": "Espero que inicien pronto las obras de la piscina municipal.",
+   "pl": "Mam nadzieję, że wkrótce rozpoczną prace przy basenie miejskim.",
+   "targetStart": 11,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.orientar.cond.3pl.01",
+   "verbId": "orientar",
+   "formId": "orientar.cond.3pl",
+   "answer": "orientarían",
+   "es": "En esa oficina os orientarían sobre cómo pedir la beca.",
+   "pl": "W tamtym biurze doradziliby wam, jak ubiegać się o stypendium.",
+   "targetStart": 18,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.orientar.fut.3sg.01",
+   "verbId": "orientar",
+   "formId": "orientar.fut.3sg",
+   "answer": "orientará",
+   "es": "La farmacéutica le orientará sobre cómo tomar el jarabe.",
+   "pl": "Farmaceutka doradzi Panu, jak przyjmować syrop.",
+   "targetStart": 19,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.orientar.imp.aff.3pl.01",
+   "verbId": "orientar",
+   "formId": "orientar.imp.aff.3pl",
+   "answer": "orienten",
+   "es": "Orienten a los turistas que pregunten por la catedral.",
+   "pl": "Proszę pokierować turystów, którzy będą pytać o katedrę.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.orientar.imp.neg.2sg.01",
+   "verbId": "orientar",
+   "formId": "orientar.imp.neg.2sg",
+   "answer": "no orientes",
+   "es": "No orientes el ventilador hacia el bebé mientras duerme.",
+   "pl": "Nie kieruj wentylatora na niemowlę, kiedy śpi.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.orientar.impf.2pl.01",
+   "verbId": "orientar",
+   "formId": "orientar.impf.2pl",
+   "answer": "orientabais",
+   "es": "Vosotros orientabais la antena en el tejado mientras yo miraba la tele en el salón.",
+   "pl": "Wy ustawialiście antenę na dachu, a ja patrzyłem w salonie na telewizor.",
+   "targetStart": 9,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.orientar.perf.1sg.01",
+   "verbId": "orientar",
+   "formId": "orientar.perf.1sg",
+   "answer": "he orientado",
+   "es": "He orientado el escritorio hacia la ventana para tener más luz.",
+   "pl": "Ustawiłem biurko w stronę okna, żeby mieć więcej światła.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.orientar.plup.1pl.01",
+   "verbId": "orientar",
+   "formId": "orientar.plup.1pl",
+   "answer": "habíamos orientado",
+   "es": "Nosotros habíamos orientado el telescopio antes de que anocheciera.",
+   "pl": "Ustawiliśmy teleskop, jeszcze zanim zapadł zmrok.",
+   "targetStart": 9,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.orientar.pres.1pl.01",
+   "verbId": "orientar",
+   "formId": "orientar.pres.1pl",
+   "answer": "orientamos",
+   "es": "En la academia orientamos a los alumnos sobre las becas disponibles.",
+   "pl": "W naszej szkole doradzamos uczniom w sprawie dostępnych stypendiów.",
+   "targetStart": 15,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.orientar.pret.3pl.01",
+   "verbId": "orientar",
+   "formId": "orientar.pret.3pl",
+   "answer": "orientaron",
+   "es": "Los monitores nos orientaron muy bien el primer día de esquí.",
+   "pl": "Instruktorzy bardzo dobrze nas pokierowali pierwszego dnia na nartach.",
+   "targetStart": 18,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.orientar.subj.pres.2pl.01",
+   "verbId": "orientar",
+   "formId": "orientar.subj.pres.2pl",
+   "answer": "orientéis",
+   "es": "Cuando orientéis las placas solares, hacedlo siempre hacia el sur.",
+   "pl": "Kiedy będziecie ustawiać panele słoneczne, skierujcie je zawsze na południe.",
+   "targetStart": 7,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.permanecer.cond.2pl.01",
+   "verbId": "permanecer",
+   "formId": "permanecer.cond.2pl",
+   "answer": "permaneceríais",
+   "es": "¿Permaneceríais en esta empresa si os ofrecieran trabajo en otra?",
+   "pl": "Czy zostalibyście w tej firmie, gdyby zaproponowano wam pracę w innej?",
+   "targetStart": 1,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.permanecer.fut.2sg.01",
+   "verbId": "permanecer",
+   "formId": "permanecer.fut.2sg",
+   "answer": "permanecerás",
+   "es": "Aunque te mudes, permanecerás siempre en nuestro recuerdo.",
+   "pl": "Nawet jeśli się wyprowadzisz, na zawsze zostaniesz w naszej pamięci.",
+   "targetStart": 17,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.permanecer.imp.aff.2pl.01",
+   "verbId": "permanecer",
+   "formId": "permanecer.imp.aff.2pl",
+   "answer": "permaneced",
+   "es": "Permaneced sentados hasta que el autobús se pare del todo.",
+   "pl": "Siedźcie, aż autobus całkiem się zatrzyma.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.permanecer.imp.neg.1pl.01",
+   "verbId": "permanecer",
+   "formId": "permanecer.imp.neg.1pl",
+   "answer": "no permanezcamos",
+   "es": "No permanezcamos al sol a las tres de la tarde.",
+   "pl": "Nie siedźmy na słońcu o trzeciej po południu.",
+   "targetStart": 0,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.permanecer.impf.1sg.01",
+   "verbId": "permanecer",
+   "formId": "permanecer.impf.1sg",
+   "answer": "permanecía",
+   "es": "Mientras todos discutían, yo permanecía callado en un rincón.",
+   "pl": "Kiedy wszyscy się kłócili, siedziałem cicho w kącie.",
+   "targetStart": 29,
+   "targetEnd": 39
+  },
+  {
+   "id": "ex-m.permanecer.perf.3sg.01",
+   "verbId": "permanecer",
+   "formId": "permanecer.perf.3sg",
+   "answer": "ha permanecido",
+   "es": "El paciente ha permanecido estable durante toda la noche.",
+   "pl": "Stan pacjenta był stabilny przez całą noc.",
+   "targetStart": 12,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.permanecer.plup.3pl.01",
+   "verbId": "permanecer",
+   "formId": "permanecer.plup.3pl",
+   "answer": "habían permanecido",
+   "es": "Los archivos habían permanecido cerrados hasta que llegó la nueva directora.",
+   "pl": "Archiwa były zamknięte, dopóki nie przyszła nowa dyrektorka.",
+   "targetStart": 13,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.permanecer.pres.3pl.01",
+   "verbId": "permanecer",
+   "formId": "permanecer.pres.3pl",
+   "answer": "permanecen",
+   "es": "Las tiendas del centro permanecen abiertas hasta las diez en diciembre.",
+   "pl": "Sklepy w centrum są w grudniu otwarte do dziesiątej.",
+   "targetStart": 23,
+   "targetEnd": 33
+  },
+  {
+   "id": "ex-m.permanecer.pret.2pl.01",
+   "verbId": "permanecer",
+   "formId": "permanecer.pret.2pl",
+   "answer": "permanecisteis",
+   "es": "¿Cuánto tiempo permanecisteis encerrados en el ascensor?",
+   "pl": "Jak długo byliście zamknięci w windzie?",
+   "targetStart": 15,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.permanecer.subj.pres.1sg.01",
+   "verbId": "permanecer",
+   "formId": "permanecer.subj.pres.1sg",
+   "answer": "permanezca",
+   "es": "Me han pedido que permanezca en la sala hasta que me llamen.",
+   "pl": "Poprosili mnie, żebym został w sali, dopóki mnie nie zawołają.",
+   "targetStart": 18,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.poseer.cond.1sg.01",
+   "verbId": "poseer",
+   "formId": "poseer.cond.1sg",
+   "answer": "poseería",
+   "es": "Si ganara la lotería, yo poseería una casita junto al mar.",
+   "pl": "Gdybym wygrał na loterii, miałbym domek nad morzem.",
+   "targetStart": 25,
+   "targetEnd": 33
+  },
+  {
+   "id": "ex-m.poseer.fut.1pl.01",
+   "verbId": "poseer",
+   "formId": "poseer.fut.1pl",
+   "answer": "poseeremos",
+   "es": "Con este contrato, poseeremos la mitad del negocio familiar.",
+   "pl": "Dzięki tej umowie będziemy posiadać połowę rodzinnej firmy.",
+   "targetStart": 19,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.poseer.impf.3sg.01",
+   "verbId": "poseer",
+   "formId": "poseer.impf.3sg",
+   "answer": "poseía",
+   "es": "El conde poseía tierras desde el río hasta las montañas.",
+   "pl": "Hrabia posiadał ziemie od rzeki aż po góry.",
+   "targetStart": 9,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.poseer.perf.2sg.01",
+   "verbId": "poseer",
+   "formId": "poseer.perf.2sg",
+   "answer": "has poseído",
+   "es": "Nunca has poseído una casa, pero sabes mucho de hipotecas.",
+   "pl": "Nigdy nie miałeś własnego domu, ale dużo wiesz o kredytach hipotecznych.",
+   "targetStart": 6,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.poseer.plup.2pl.01",
+   "verbId": "poseer",
+   "formId": "poseer.plup.2pl",
+   "answer": "habíais poseído",
+   "es": "Nunca habíais poseído nada tan valioso hasta que heredasteis aquel cuadro.",
+   "pl": "Dopóki nie odziedziczyliście tamtego obrazu, nigdy nie mieliście niczego tak cennego.",
+   "targetStart": 6,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.poseer.pres.2pl.01",
+   "verbId": "poseer",
+   "formId": "poseer.pres.2pl",
+   "answer": "poseéis",
+   "es": "Vosotros poseéis un talento especial para contar historias.",
+   "pl": "Macie szczególny talent do opowiadania historii.",
+   "targetStart": 9,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.poseer.pret.1sg.01",
+   "verbId": "poseer",
+   "formId": "poseer.pret.1sg",
+   "answer": "poseí",
+   "es": "Durante unos meses poseí una pequeña tienda de bicicletas.",
+   "pl": "Przez kilka miesięcy byłem właścicielem małego sklepu rowerowego.",
+   "targetStart": 19,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.poseer.subj.pres.3sg.01",
+   "verbId": "poseer",
+   "formId": "poseer.subj.pres.3sg",
+   "answer": "posea",
+   "es": "Buscan a alguien que posea experiencia en el trato con clientes.",
+   "pl": "Szukają kogoś, kto ma doświadczenie w obsłudze klientów.",
+   "targetStart": 21,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.regresar.cond.3sg.01",
+   "verbId": "regresar",
+   "formId": "regresar.cond.3sg",
+   "answer": "regresaría",
+   "es": "Mi prima regresaría a España si encontrara un buen empleo.",
+   "pl": "Moja kuzynka wróciłaby do Hiszpanii, gdyby znalazła dobrą pracę.",
+   "targetStart": 9,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.regresar.fut.3pl.01",
+   "verbId": "regresar",
+   "formId": "regresar.fut.3pl",
+   "answer": "regresarán",
+   "es": "Los astronautas regresarán a la Tierra dentro de seis meses.",
+   "pl": "Astronauci wrócą na Ziemię za sześć miesięcy.",
+   "targetStart": 16,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.regresar.imp.aff.2sg.01",
+   "verbId": "regresar",
+   "formId": "regresar.imp.aff.2sg",
+   "answer": "regresa",
+   "es": "Regresa pronto, que la cena se está enfriando.",
+   "pl": "Wracaj szybko, bo kolacja stygnie.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.regresar.imp.neg.2pl.01",
+   "verbId": "regresar",
+   "formId": "regresar.imp.neg.2pl",
+   "answer": "no regreséis",
+   "es": "No regreséis muy tarde, que mañana hay que madrugar.",
+   "pl": "Nie wracajcie zbyt późno, bo jutro trzeba wcześnie wstać.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.regresar.impf.2sg.01",
+   "verbId": "regresar",
+   "formId": "regresar.impf.2sg",
+   "answer": "regresabas",
+   "es": "¿A qué hora regresabas del instituto cuando vivías en el pueblo?",
+   "pl": "O której wracałeś ze szkoły, kiedy mieszkałeś na wsi?",
+   "targetStart": 12,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.regresar.perf.1pl.01",
+   "verbId": "regresar",
+   "formId": "regresar.perf.1pl",
+   "answer": "hemos regresado",
+   "es": "Hemos regresado de las vacaciones con muchas ganas de trabajar.",
+   "pl": "Wróciliśmy z urlopu z wielką chęcią do pracy.",
+   "targetStart": 0,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.regresar.plup.1sg.01",
+   "verbId": "regresar",
+   "formId": "regresar.plup.1sg",
+   "answer": "había regresado",
+   "es": "Cuando sonó el teléfono, yo todavía no había regresado del gimnasio.",
+   "pl": "Kiedy zadzwonił telefon, jeszcze nie wróciłem z siłowni.",
+   "targetStart": 39,
+   "targetEnd": 54
+  },
+  {
+   "id": "ex-m.regresar.pres.1sg.01",
+   "verbId": "regresar",
+   "formId": "regresar.pres.1sg",
+   "answer": "regreso",
+   "es": "Regreso de Sevilla el domingo por la noche en el último tren.",
+   "pl": "Wracam z Sewilli w niedzielę wieczorem ostatnim pociągiem.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.regresar.pret.3sg.01",
+   "verbId": "regresar",
+   "formId": "regresar.pret.3sg",
+   "answer": "regresó",
+   "es": "El equipo regresó a casa con la copa y una gran sonrisa.",
+   "pl": "Drużyna wróciła do domu z pucharem i szerokim uśmiechem.",
+   "targetStart": 10,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.regresar.subj.pres.2sg.01",
+   "verbId": "regresar",
+   "formId": "regresar.subj.pres.2sg",
+   "answer": "regreses",
+   "es": "Tus padres están deseando que regreses a casa por Navidad.",
+   "pl": "Twoi rodzice nie mogą się doczekać, aż wrócisz do domu na święta.",
+   "targetStart": 30,
+   "targetEnd": 38
+  },
+  {
+   "id": "ex-m.salvar.cond.2sg.01",
+   "verbId": "salvar",
+   "formId": "salvar.cond.2sg",
+   "answer": "salvarías",
+   "es": "Si hubiera un incendio, ¿qué salvarías primero de tu casa?",
+   "pl": "Gdyby wybuchł pożar, co uratowałbyś najpierw ze swojego domu?",
+   "targetStart": 29,
+   "targetEnd": 38
+  },
+  {
+   "id": "ex-m.salvar.fut.2pl.01",
+   "verbId": "salvar",
+   "formId": "salvar.fut.2pl",
+   "answer": "salvaréis",
+   "es": "Si donáis sangre, salvaréis la vida de otras personas.",
+   "pl": "Jeśli oddacie krew, uratujecie życie innym ludziom.",
+   "targetStart": 18,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.salvar.imp.aff.1pl.01",
+   "verbId": "salvar",
+   "formId": "salvar.imp.aff.1pl",
+   "answer": "salvemos",
+   "es": "Salvemos el viejo cine del barrio antes de que lo cierren.",
+   "pl": "Ratujmy stare kino w naszej dzielnicy, zanim je zamkną.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.salvar.imp.neg.3sg.01",
+   "verbId": "salvar",
+   "formId": "salvar.imp.neg.3sg",
+   "answer": "no salve",
+   "es": "Señor, no salve los muebles, salga de la casa ahora mismo.",
+   "pl": "Proszę pana, proszę nie ratować mebli, tylko natychmiast wyjść z domu.",
+   "targetStart": 7,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.salvar.impf.1pl.01",
+   "verbId": "salvar",
+   "formId": "salvar.impf.1pl",
+   "answer": "salvábamos",
+   "es": "De niños, mi hermana y yo salvábamos caracoles del camino.",
+   "pl": "Jako dzieci ratowaliśmy z siostrą ślimaki ze ścieżki.",
+   "targetStart": 26,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.salvar.perf.3pl.01",
+   "verbId": "salvar",
+   "formId": "salvar.perf.3pl",
+   "answer": "han salvado",
+   "es": "Los bomberos han salvado a un gato atrapado en el tejado.",
+   "pl": "Strażacy uratowali kota uwięzionego na dachu.",
+   "targetStart": 13,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.salvar.plup.3sg.01",
+   "verbId": "salvar",
+   "formId": "salvar.plup.3sg",
+   "answer": "había salvado",
+   "es": "El socorrista ya había salvado al niño cuando llegó la ambulancia.",
+   "pl": "Ratownik zdążył już uratować chłopca, kiedy przyjechała karetka.",
+   "targetStart": 17,
+   "targetEnd": 30
+  },
+  {
+   "id": "ex-m.salvar.pres.3sg.01",
+   "verbId": "salvar",
+   "formId": "salvar.pres.3sg",
+   "answer": "salva",
+   "es": "Este medicamento salva muchas vidas cada año en los hospitales.",
+   "pl": "Ten lek co roku ratuje w szpitalach wiele istnień.",
+   "targetStart": 17,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.salvar.pret.2sg.01",
+   "verbId": "salvar",
+   "formId": "salvar.pret.2sg",
+   "answer": "salvaste",
+   "es": "Ayer me salvaste de llegar tarde a la entrevista.",
+   "pl": "Wczoraj uratowałeś mnie przed spóźnieniem na rozmowę o pracę.",
+   "targetStart": 8,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.salvar.subj.pres.1pl.01",
+   "verbId": "salvar",
+   "formId": "salvar.subj.pres.1pl",
+   "answer": "salvemos",
+   "es": "La vecina quiere que salvemos al gato que está atrapado en el árbol.",
+   "pl": "Sąsiadka chce, żebyśmy uratowali kota, który utknął na drzewie.",
+   "targetStart": 21,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.sostener.cond.1pl.01",
+   "verbId": "sostener",
+   "formId": "sostener.cond.1pl",
+   "answer": "sostendríamos",
+   "es": "Sin tu ayuda, no sostendríamos el negocio ni un mes más.",
+   "pl": "Bez twojej pomocy nie utrzymalibyśmy firmy nawet przez kolejny miesiąc.",
+   "targetStart": 17,
+   "targetEnd": 30
+  },
+  {
+   "id": "ex-m.sostener.fut.1sg.01",
+   "verbId": "sostener",
+   "formId": "sostener.fut.1sg",
+   "answer": "sostendré",
+   "es": "Yo sostendré la puerta mientras vosotros metéis el sofá.",
+   "pl": "Będę przytrzymywać drzwi, kiedy wy będziecie wnosić kanapę.",
+   "targetStart": 3,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.sostener.imp.aff.3pl.01",
+   "verbId": "sostener",
+   "formId": "sostener.imp.aff.3pl",
+   "answer": "sostengan",
+   "es": "Sostengan al bebé con cuidado, sujetando bien la cabeza.",
+   "pl": "Proszę trzymać niemowlę ostrożnie, dobrze podtrzymując główkę.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.sostener.imp.neg.2sg.01",
+   "verbId": "sostener",
+   "formId": "sostener.imp.neg.2sg",
+   "answer": "no sostengas",
+   "es": "No sostengas la sartén caliente sin un trapo en la mano.",
+   "pl": "Nie trzymaj gorącej patelni bez ściereczki w dłoni.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.sostener.impf.3pl.01",
+   "verbId": "sostener",
+   "formId": "sostener.impf.3pl",
+   "answer": "sostenían",
+   "es": "Cuatro columnas de piedra sostenían el techo de la antigua iglesia.",
+   "pl": "Cztery kamienne kolumny podtrzymywały strop dawnego kościoła.",
+   "targetStart": 26,
+   "targetEnd": 35
+  },
+  {
+   "id": "ex-m.sostener.perf.2pl.01",
+   "verbId": "sostener",
+   "formId": "sostener.perf.2pl",
+   "answer": "habéis sostenido",
+   "es": "Siempre habéis sostenido que ese restaurante es el mejor del puerto.",
+   "pl": "Zawsze twierdziliście, że ta restauracja jest najlepsza w porcie.",
+   "targetStart": 8,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.sostener.plup.2sg.01",
+   "verbId": "sostener",
+   "formId": "sostener.plup.2sg",
+   "answer": "habías sostenido",
+   "es": "Antes de aquella conversación siempre habías sostenido lo contrario.",
+   "pl": "Przed tamtą rozmową zawsze twierdziłeś coś przeciwnego.",
+   "targetStart": 38,
+   "targetEnd": 54
+  },
+  {
+   "id": "ex-m.sostener.pres.2sg.01",
+   "verbId": "sostener",
+   "formId": "sostener.pres.2sg",
+   "answer": "sostienes",
+   "es": "¿De verdad sostienes que la tortilla sin cebolla está mejor?",
+   "pl": "Naprawdę twierdzisz, że tortilla bez cebuli jest lepsza?",
+   "targetStart": 11,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.sostener.pret.1pl.01",
+   "verbId": "sostener",
+   "formId": "sostener.pret.1pl",
+   "answer": "sostuvimos",
+   "es": "Sostuvimos la escalera mientras mi padre cambiaba la bombilla.",
+   "pl": "Przytrzymywaliśmy drabinę, kiedy tata wymieniał żarówkę.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.sostener.subj.pres.3pl.01",
+   "verbId": "sostener",
+   "formId": "sostener.subj.pres.3pl",
+   "answer": "sostengan",
+   "es": "Necesito dos voluntarios que sostengan la pancarta durante el desfile.",
+   "pl": "Potrzebuję dwóch ochotników, którzy będą trzymać transparent podczas pochodu.",
+   "targetStart": 29,
+   "targetEnd": 38
+  },
+  {
+   "id": "ex-m.surgir.cond.3pl.01",
+   "verbId": "surgir",
+   "formId": "surgir.cond.3pl",
+   "answer": "surgirían",
+   "es": "Si cambiáramos el horario, surgirían problemas con el transporte escolar.",
+   "pl": "Gdybyśmy zmienili godziny, pojawiłyby się problemy z dowozem dzieci do szkoły.",
+   "targetStart": 27,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.surgir.fut.3sg.01",
+   "verbId": "surgir",
+   "formId": "surgir.fut.3sg",
+   "answer": "surgirá",
+   "es": "Seguro que surgirá alguna duda cuando empiece a trabajar.",
+   "pl": "Na pewno pojawią się jakieś wątpliwości, kiedy zacznie pracować.",
+   "targetStart": 11,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.surgir.impf.2pl.01",
+   "verbId": "surgir",
+   "formId": "surgir.impf.2pl",
+   "answer": "surgíais",
+   "es": "Vosotros surgíais de repente en la cocina cuando olía a tortilla.",
+   "pl": "Zjawialiście się nagle w kuchni, gdy pachniało tortillą.",
+   "targetStart": 9,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.surgir.perf.1sg.01",
+   "verbId": "surgir",
+   "formId": "surgir.perf.1sg",
+   "answer": "he surgido",
+   "es": "Como músico, he surgido de la calle y no lo olvido.",
+   "pl": "Jako muzyk wywodzę się z ulicy i o tym nie zapominam.",
+   "targetStart": 13,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.surgir.plup.1pl.01",
+   "verbId": "surgir",
+   "formId": "surgir.plup.1pl",
+   "answer": "habíamos surgido",
+   "es": "Nosotros habíamos surgido como grupo mucho antes de que existiera internet.",
+   "pl": "Powstaliśmy jako zespół na długo przed tym, jak pojawił się internet.",
+   "targetStart": 9,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.surgir.pres.1pl.01",
+   "verbId": "surgir",
+   "formId": "surgir.pres.1pl",
+   "answer": "surgimos",
+   "es": "Cuando la abuela hace croquetas, surgimos todos de la nada en la cocina.",
+   "pl": "Kiedy babcia robi krokiety, wszyscy wyrastamy w kuchni jak spod ziemi.",
+   "targetStart": 33,
+   "targetEnd": 41
+  },
+  {
+   "id": "ex-m.surgir.pret.3pl.01",
+   "verbId": "surgir",
+   "formId": "surgir.pret.3pl",
+   "answer": "surgieron",
+   "es": "Durante la obra surgieron varios problemas con las tuberías.",
+   "pl": "W trakcie remontu pojawiło się kilka problemów z rurami.",
+   "targetStart": 16,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.surgir.subj.pres.2pl.01",
+   "verbId": "surgir",
+   "formId": "surgir.subj.pres.2pl",
+   "answer": "surjáis",
+   "es": "Me extraña que surjáis siempre justo a la hora de comer.",
+   "pl": "Dziwi mnie, że zjawiacie się zawsze akurat w porze obiadu.",
+   "targetStart": 15,
+   "targetEnd": 22
+  }
+ ]
+}

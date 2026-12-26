@@ -10,7 +10,7 @@ from functools import cache
 from pathlib import Path
 
 from .engine import PRONOUN
-from .examples_export import SILENT, InputError, Library, approved, encoded, listing, parse_json, read_json, saved_items
+from .examples_export import SILENT, InputError, Library, encoded, everything, listing, parse_json, read_json, saved_items
 from .spelling import nfc
 
 RULES = {
@@ -194,7 +194,8 @@ def _spelling(es: str, pl: str) -> list[dict]:
 
 def _pronouns(wanted: dict, answer: str, es: str, span: tuple[int, int] | None) -> list[dict]:
     pronoun, command = PRONOUN[wanted["person"]], wanted["category"] == "imp.aff"
-    if not (answer.endswith(pronoun) if command else answer.startswith(f"{pronoun} ")):
+    start = f"no {pronoun} " if wanted["category"] == "imp.neg" else f"{pronoun} "
+    if not (answer.endswith(pronoun) if command else answer.startswith(start)):
         return [_error("PRONOUN_MISSING", f"Forma czasownika zwrotnego musi mieć zaimek {pronoun}.")]
     if span is None:
         return []
@@ -363,7 +364,7 @@ def validate_files(batch_path: Path, response_path: Path, accepted_out: Path, re
         if not seen_folder.is_dir():
             lines.append(f"Nie ma jeszcze folderu {seen_folder}, więc powtórki sprawdzono tylko w tym batchu.")
         seen = {sentence_key(item["es"]): item["id"] for _, _, item in saved_items(seen_folder, skip=accepted_out)}
-    result = validate(batch, response, approved(with_fifth=True), seen, strip_fences)
+    result = validate(batch, response, everything(), seen, strip_fences)
     head = {key: value for key, value in batch.items() if key != "items"}
     for path, items in ((accepted_out, result.accepted), (retry_out, result.retry)):
         if items:

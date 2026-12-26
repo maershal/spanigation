@@ -534,7 +534,7 @@ class LibraryRepositoryTest {
             verbs(FormFilter(pronominal = FormFilter.NON_PRONOMINAL_OR_UNKNOWN)),
             verbs(FormFilter(pronominal = setOf(true))),
         ) + INFINITIVE_ENDINGS.map { verbs(FormFilter(endings = setOf(it))) }
-        assertEquals(listOf(430, 376, 54, 275, 81, 74), counts())
+        assertEquals(listOf(550, 495, 55, 358, 96, 96), counts())
         assertFalse(db.repository.practiceChoices().hasUnknownRegularity)
 
         val endings = db.repository.search(page = Page(limit = 1000)).first().matches.groupBy({ infinitiveEnding(it.verb.lemma) }, { it.verb.id })
@@ -544,7 +544,7 @@ class LibraryRepositoryTest {
         }
 
         db.execute("UPDATE verbs SET active = 0 WHERE batchId IN (SELECT id FROM import_batches WHERE packId = 'czasowniki-401-430')")
-        assertEquals(listOf(400, 346, 54, 256, 73, 71), counts())
+        assertEquals(listOf(520, 465, 55, 339, 88, 93), counts())
     }
 
     @Test

@@ -45,8 +45,8 @@ class SmartPatternsTest {
             found(pattern).let { ids -> ids.map(verbs::getValue).toSet().size to ids.size }
         }
         val expected = mapOf(
-            SmartPattern.E_IE to (37 to 138), SmartPattern.O_UE to (28 to 107), SmartPattern.E_I to (14 to 55),
-            SmartPattern.C_ZC to (20 to 20), SmartPattern.PLUS_G to (14 to 14), SmartPattern.CAR_GAR_ZAR to (52 to 52),
+            SmartPattern.E_IE to (47 to 176), SmartPattern.O_UE to (30 to 115), SmartPattern.E_I to (16 to 63),
+            SmartPattern.C_ZC to (23 to 23), SmartPattern.PLUS_G to (17 to 17), SmartPattern.CAR_GAR_ZAR to (65 to 65),
         )
         assertEquals(expected, counts)
     }

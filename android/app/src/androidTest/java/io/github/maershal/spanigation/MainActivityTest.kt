@@ -85,7 +85,7 @@ class MainActivityTest {
 
     @Test
     fun newInstallationHasTheWholeApprovedLibrary() {
-        val counts = composeRule.activity.getString(R.string.library_counts, 430, 23512, 23478, 10, 242)
+        val counts = composeRule.activity.getString(R.string.library_counts, 550, 31052, 31018, 10, 370)
         openSettings()
         waitFor(counts)
         composeRule.onNodeWithText(counts).performScrollTo().assertIsDisplayed()
@@ -195,16 +195,16 @@ class MainActivityTest {
     @Test
     fun setChosenOnItsScreenIsUsedAndSurvivesRecreation() {
         tap("Zmień zestaw")
-        waitFor("W zestawie: 23512 kart · 430 czasowników")
+        waitFor("W zestawie: 31052 karty · 550 czasowników")
         openRow("Osoby i zaimki")
         toggle("Wszystkie osoby")
         toggle("tú")
         // In the sheet and in the bar below it.
-        composeRule.waitUntilAtLeastOneExists(hasText("W zestawie: 4029 kart · 425 czasowników"), TIMEOUT)
+        composeRule.waitUntilAtLeastOneExists(hasText("W zestawie: 5327 kart · 545 czasowników"), TIMEOUT)
         composeRule.activityRule.scenario.recreate()
-        composeRule.waitUntilAtLeastOneExists(hasText("W zestawie: 4029 kart · 425 czasowników") and hasAnyAncestor(isDialog()), TIMEOUT)
+        composeRule.waitUntilAtLeastOneExists(hasText("W zestawie: 5327 kart · 545 czasowników") and hasAnyAncestor(isDialog()), TIMEOUT)
         closeSheet()
-        waitFor("W zestawie: 4029 kart · 425 czasowników")
+        waitFor("W zestawie: 5327 kart · 545 czasowników")
         composeRule.onNode(hasText("Ćwicz") and hasClickAction()).performClick()
         composeRule.waitUntilExactlyOneExists(hasText("Karta 1 z", substring = true), TIMEOUT)
         assertEquals(0L, read("SELECT COUNT(*) FROM session_occurrences WHERE itemId NOT LIKE '%.2sg' AND sessionId IN (SELECT id FROM sessions WHERE openKind IS NOT NULL)") {
@@ -215,7 +215,7 @@ class MainActivityTest {
         tap("Zakończ rundę")
         tap("Zmień zestaw")
         tap("Wyczyść ograniczenia")
-        waitFor("W zestawie: 23512 kart · 430 czasowników")
+        waitFor("W zestawie: 31052 karty · 550 czasowników")
         composeRule.onNode(hasText("Ćwicz") and hasClickAction()).performClick()
         composeRule.waitUntilExactlyOneExists(hasText("Karta 1 z", substring = true), TIMEOUT)
         back()
@@ -327,7 +327,7 @@ class MainActivityTest {
 
         openSection("Biblioteka")
         waitForTitle("Biblioteka")
-        waitFor("430 haseł")
+        waitFor("550 haseł")
         composeRule.onNode(hasSetTextAction()).performTextInput("salio")
         waitFor("1 hasło")
         openSection("Dzisiaj")
@@ -451,7 +451,7 @@ class MainActivityTest {
         composeRule.onNode(hasSetTextAction()).performTextInput("przeszly")
         waitFor("Znaleziono: 8 czasów i 1 przewodnik")
         composeRule.onNodeWithText("Szukaj czasownika w Bibliotece").performScrollTo().performClick()
-        waitFor("430 haseł")
+        waitFor("550 haseł")
         composeRule.onNode(section("Biblioteka")).assertIsSelected()
         openSection("Poradnik")
         waitFor("Znaleziono: 8 czasów i 1 przewodnik")
@@ -494,7 +494,7 @@ class MainActivityTest {
         waitFor("Zestaw")
         val before = storedAttempts()
         openSection("Biblioteka")
-        waitFor("430 haseł")
+        waitFor("550 haseł")
         composeRule.onNode(hasSetTextAction()).performTextInput("salio")
         waitFor("1 hasło")
         val row = hasText("salir") and hasClickAction()
@@ -621,7 +621,7 @@ class MainActivityTest {
 
     private fun openVerb(lemma: String) {
         openSection("Biblioteka")
-        waitFor("430 haseł")
+        waitFor("550 haseł")
         composeRule.onNode(hasSetTextAction()).performTextInput(lemma)
         val row = hasText(lemma) and hasClickAction() and hasSetTextAction().not()
         composeRule.waitUntilExactlyOneExists(row, TIMEOUT)
@@ -667,7 +667,7 @@ class MainActivityTest {
     fun turnedPhoneKeepsTheQueryAndTheSections() {
         waitFor("Zestaw")
         openSection("Biblioteka")
-        waitFor("430 haseł")
+        waitFor("550 haseł")
         composeRule.onNode(hasSetTextAction()).performTextInput("salio")
         waitFor("1 hasło")
         try {

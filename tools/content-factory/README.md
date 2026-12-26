@@ -22,6 +22,8 @@ Uruchamiaj je w katalogu `tools/content-factory`.
 | Jeden czas czasowników 106–400 | `.venv\Scripts\python -X utf8 -m factory export czasowniki-106-400-presente` (i pozostałe czasy) |
 | Futuro i rozkazy dla 400 | `.venv\Scripts\python -X utf8 -m factory export czasowniki-1-400-futuro` (lub `czasowniki-1-400-rozkazy`) |
 | Czasowniki 401–430, wszystkie czasy naraz | `.venv\Scripts\python -X utf8 -m factory export czasowniki-401-430` |
+| Cztery nowsze czasy dla 401–430 | `.venv\Scripts\python -X utf8 -m factory export czasowniki-401-430-kolejne-czasy` |
+| Czasowniki 431–550, dziesięć czasów | `.venv\Scripts\python -X utf8 -m factory export czasowniki-431-550` |
 | Miejsca w rankingu dla pierwszych 35 | `.venv\Scripts\python -X utf8 -m factory export miejsca-w-rankingu-1-35` |
 | Kontrola pliku paczki | `.venv\Scripts\python -X utf8 -m factory check <plik> --with <paczki, od których zależy>` |
 | Porównanie z zapisanym Wikisłownikiem | `.venv\Scripts\python -X utf8 -m factory compare ..\..\private-data\wiktionary` |
@@ -43,7 +45,7 @@ Odmiana, eksport, porównanie i plan potrzebują tylko biblioteki standardowej P
 
 ## Budowa
 
-- [lexicon.py](factory/lexicon.py): ręcznie wpisane cechy czasowników. `CORE` to zestaw 25, `SECOND` druga partia, `THIRD` reszta pierwszej setki, `FOURTH` czasowniki 106–400, `FIFTH` czasowniki 401–430. `NO_COMMANDS` i `NO_COMMANDS_FIFTH` to czasowniki bez kart z rozkazem, `NO_PROHIBITIONS` bez kart z zakazem, a `NO_PROGRESSIVE` i `NO_JUST_DONE` bez kart z *estar* + *gerundio* i *acabar de*. `PROBES` tylko sprawdza reguły i nie trafia do paczek.
+- [lexicon.py](factory/lexicon.py): ręcznie wpisane cechy czasowników. `CORE` to zestaw 25, `SECOND` druga partia, `THIRD` reszta pierwszej setki, `FOURTH` czasowniki 106–400, `FIFTH` czasowniki 401–430, `SIXTH` czasowniki 431–550. `NO_COMMANDS` i `NO_COMMANDS_FIFTH` to czasowniki bez kart z rozkazem, `NO_PROHIBITIONS` bez kart z zakazem, a `NO_PROGRESSIVE` i `NO_JUST_DONE` bez kart z *estar* + *gerundio* i *acabar de*. `PROBES` tylko sprawdza reguły i nie trafia do paczek.
 - [engine.py](factory/engine.py): reguły odmiany, bloki i objaśnienia.
 - [whole.py](factory/whole.py): szkice objaśnień dla form, które silnik zostawia bez bloków (*soy*, *voy*), i raport o nich.
 - [spelling.py](factory/spelling.py): sylaby i akcent po dołączeniu zaimka.
@@ -62,7 +64,7 @@ Hasło jest regularne, gdy zmienia się najwyżej pisownia (*busqué*). Zmiana i
 
 Zdania pisze zewnętrzny model. Narzędzie niczego nie wysyła: daje mu pliki z formami i sprawdza to, co wróciło. Formy pochodzą wprost z zatwierdzonych paczek w `content/`.
 
-1. `export-example-batches` zapisuje `batch_001.json` i dalsze, od najczęstszych czasowników. `--tier s` to jedno zdanie w *presente* na czasownik, `m` jedno na każdy czas czasownika, `l` dwa. Osoby się zmieniają, także *vosotros*. `--include-401-430` dodaje czasowniki 401–430 i nie zmienia wyboru dla pozostałych.
+1. `export-example-batches` zapisuje `batch_001.json` i dalsze, od najczęstszych czasowników. `--tier s` to jedno zdanie w *presente* na czasownik, `m` jedno na każdy czas czasownika, `l` dwa. Osoby się zmieniają, także *vosotros*. `--include-401-430` dodaje czasowniki 401–430 i nie zmienia wyboru dla pozostałych. `--later-tenses` bierze tylko *pluscuamperfecto*, *condicional*, *subjuntivo presente* i zakazy, `--top 100` tylko 100 najczęstszych czasowników, a `--pack czasowniki-431-550` tylko formy jednej paczki.
 2. Model odpowiada obiektem `{"batchId": "batch_001", "items": [{"id", "formId", "answer", "es", "pl"}]}`; `register` (`neutral`, `colloquial`, `formal`) jest opcjonalne.
 3. `validate-example-batch` dzieli odpowiedź: przyjęte zdania dostają `targetStart` i `targetEnd`, a odrzucone i brakujące trafiają do kolejki poprawek z powodami. Plik poprawek podaje się w następnej próbie jako `--batch`, z nową nazwą `--accepted-out`.
 4. `build-example-pack` łączy przyjęte pliki, sprawdza paczkę razem z biblioteką i podaje pokrycie oraz SHA-256. Większą niż `--max-bytes` (domyślnie 1 MiB) dzieli na części, a z `--split-by-rank` także według miejsc w rankingu.
