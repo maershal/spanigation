@@ -8,9 +8,9 @@ import {mix, Slab, useSpring, Word} from '../motion';
 import {C} from '../theme';
 
 /** Cuts in frames from the start of the scene. */
-const CUT = {answer: 72, why: 132, table: 246, guide: 348, end: 450};
+const CUT = {answer: 75, why: 135, table: 240, guide: 345, end: 450};
 const REVEAL = CUT.answer;
-const KNOW = 226;
+const KNOW = 225;
 
 export const AppDemo = () => {
   const frame = useCurrentFrame();
@@ -28,7 +28,7 @@ export const AppDemo = () => {
       </Sequence>
       <Sequence name="Dlaczego ta forma" from={CUT.why} durationInFrames={CUT.table - CUT.why}>
         <Backdrop color={C.red} shape="band" />
-        <Camera zoom={1.5} at={0} back={80} focus={522}><PracticeScreen frame={frame} reveal={REVEAL} know={KNOW} explain={CUT.why + 8} /></Camera>
+        <Camera zoom={1.5} at={0} back={75} focus={522}><PracticeScreen frame={frame} reveal={REVEAL} know={KNOW} explain={CUT.why + 15} /></Camera>
         <Heading color={C.yellow} ink={C.ink} words={['Dlaczego', 'ta forma?']} />
       </Sequence>
       <Sequence name="Tabela odmiany" from={CUT.table} durationInFrames={CUT.guide - CUT.table}>
@@ -52,7 +52,7 @@ const Heading = ({color, ink, words}: {color: string; ink: string; words: [strin
   <Slab at={0} color={color} style={{left: 0, right: 0, top: 0, height: HEADING}}>
     <div style={{position: 'absolute', left: 70, top: 92}}>
       <Word at={3} size={138} color={ink}>{words[0]}</Word>
-      <Word at={12} size={138} color={ink}>{words[1]}</Word>
+      <Word at={15} size={138} color={ink}>{words[1]}</Word>
     </div>
   </Slab>
 );

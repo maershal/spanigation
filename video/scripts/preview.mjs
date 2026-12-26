@@ -12,7 +12,7 @@ cpSync(`${root}preview/index.html`, `${root}dist/index.html`);
 
 await build({
   entryPoints: [`${root}preview/app.tsx`], outfile: `${root}dist/app.js`, bundle: true, minify: true, jsx: 'automatic',
-  loader: {'.ttf': 'dataurl', '.png': 'dataurl'}, define: {'process.env.NODE_ENV': '"production"'}, logLevel: 'warning',
+  loader: {'.ttf': 'dataurl', '.png': 'dataurl', '.mp3': 'dataurl'}, define: {'process.env.NODE_ENV': '"production"'}, logLevel: 'warning',
 });
 
 const browser = await openBrowser('chrome', {browserExecutable: process.env.CHROME_PATH ?? null});

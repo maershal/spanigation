@@ -2,7 +2,7 @@
  * Every number and Spanish form in the video. All of it comes from the app;
  * `npm run check` compares this file with ../content and with BundledLibraryTest.
  */
-export const NUMBERS = {verbs: 550, forms: 44725, sentences: 370, price: 0};
+export const NUMBERS = {verbs: 550, forms: 44725, sentences: 370, price: 0, tenses: 16};
 
 export const TENER_PRETERITE: [person: string, form: string][] = [
   ['yo', 'tuve'],

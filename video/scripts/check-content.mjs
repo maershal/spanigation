@@ -26,7 +26,8 @@ if (!packs.some((pack) => pack.builds?.some((b) => b.formId === 'tener.pret.1sg'
 
 const test = read('android/app/src/test/java/io/github/maershal/spanigation/library/BundledLibraryTest.kt');
 const [verbs, formCount, , , sentences] = test.match(/listOf\((\d+(?:, \d+){6})\)/)[1].split(', ').map(Number);
-const expected = {verbs, forms: formCount, sentences, price: 0};
+const tenses = new Set(packs.filter((pack) => pack.packId.startsWith('czasowniki-')).flatMap((pack) => pack.forms).map((form) => form.category)).size;
+const expected = {verbs, forms: formCount, sentences, price: 0, tenses};
 for (const key in expected) if (expected[key] !== video.NUMBERS[key]) problems.push(`${key}: ${video.NUMBERS[key]}, the app has ${expected[key]}`);
 
 if (problems.length) {

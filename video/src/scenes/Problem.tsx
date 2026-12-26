@@ -1,20 +1,20 @@
 import {AbsoluteFill, random, Sequence, useCurrentFrame} from 'remotion';
-import {IRREGULAR, TENER_CHAOS} from '../content';
+import {IRREGULAR, NUMBERS, TENER_CHAOS} from '../content';
 import {mix, Slab, useSpring, Word} from '../motion';
 import {C, DISPLAY, TEXT} from '../theme';
 
 export const Problem = () => (
   <AbsoluteFill style={{background: C.ink, overflow: 'hidden'}}>
-    <Sequence name="tener / tuve / tenía" durationInFrames={66}><ThreeForms /></Sequence>
-    <Sequence name="10 czasów" from={66} durationInFrames={69}><Chaos /></Sequence>
+    <Sequence name="tener / tuve / tenía" durationInFrames={60}><ThreeForms /></Sequence>
+    <Sequence name="16 czasów" from={60} durationInFrames={75}><Chaos /></Sequence>
     <Sequence name="Setki form" from={135}><Hundreds /></Sequence>
   </AbsoluteFill>
 );
 
 const STRIPES = [
   {form: 'tener', pl: 'mieć', at: 0, bg: C.red, ink: C.paper},
-  {form: 'tuve', pl: 'miałem', at: 14, bg: C.yellow, ink: C.ink},
-  {form: 'tenía', pl: 'też miałem', at: 28, bg: C.red, ink: C.paper},
+  {form: 'tuve', pl: 'miałem', at: 15, bg: C.yellow, ink: C.ink},
+  {form: 'tenía', pl: 'też miałem', at: 30, bg: C.red, ink: C.paper},
 ];
 
 const ThreeForms = () => (
@@ -31,14 +31,15 @@ const ThreeForms = () => (
 );
 
 const Chaos = () => {
-  const block = useSpring(24);
+  const block = useSpring(15);
   return (
     <>
       {TENER_CHAOS.map((form, i) => <Falling key={form} form={form} index={i} />)}
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
         <div style={{background: C.yellow, padding: '50px 60px 66px', transform: `scale(${block}) rotate(${mix(block, 14, -4)}deg)`}}>
-          <Word at={25} size={480} color={C.ink} style={{textAlign: 'center'}}>10</Word>
-          <Word at={33} size={196} color={C.ink}>czasów.</Word>
+          <Word at={16} size={440} color={C.ink}>{NUMBERS.tenses}</Word>
+          <Word at={23} size={196} color={C.ink}>czasów</Word>
+          <Word at={30} size={118} color={C.ink}>i konstrukcji.</Word>
         </div>
       </AbsoluteFill>
     </>
@@ -46,7 +47,7 @@ const Chaos = () => {
 };
 
 const Falling = ({form, index}: {form: string; index: number}) => {
-  const s = useSpring(index * 2);
+  const s = useSpring(index);
   const frame = useCurrentFrame();
   const turn = (random(form) - 0.5) * 50;
   const x = 30 + (index % 3) * 330 + random(form + 'x') * 60;
@@ -84,14 +85,14 @@ const Hundreds = () => {
           {IRREGULAR.map((_, i) => <span key={i}>{IRREGULAR[(i + row * 7) % IRREGULAR.length]}</span>)}
         </div>
       ))}
-      <Slab at={3} color={C.red} style={{left: 0, top: 480, width: 1000, height: 330}}>
-        <Word at={5} size={310} style={{position: 'absolute', left: 70, top: -10}}>Setki</Word>
+      <Slab at={0} color={C.red} style={{left: 0, top: 480, width: 1000, height: 330}}>
+        <Word at={2} size={310} style={{position: 'absolute', left: 70, top: -10}}>Setki</Word>
       </Slab>
-      <Slab at={14} from={1} color={C.yellow} style={{left: 0, width: 1080, top: 810, height: 230}}>
-        <Word at={16} size={128} color={C.ink} style={{position: 'absolute', left: 70, top: 44}}>nieregularnych</Word>
+      <Slab at={13} from={1} color={C.yellow} style={{left: 0, width: 1080, top: 810, height: 230}}>
+        <Word at={15} size={128} color={C.ink} style={{position: 'absolute', left: 70, top: 44}}>nieregularnych</Word>
       </Slab>
-      <Slab at={25} color={C.red} style={{left: 0, top: 1040, width: 1000, height: 330}}>
-        <Word at={27} size={310} style={{position: 'absolute', left: 70, top: -30}}>form.</Word>
+      <Slab at={28} color={C.red} style={{left: 0, top: 1040, width: 1000, height: 330}}>
+        <Word at={30} size={310} style={{position: 'absolute', left: 70, top: -30}}>form.</Word>
       </Slab>
     </>
   );

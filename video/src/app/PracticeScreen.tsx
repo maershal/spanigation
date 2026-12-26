@@ -17,7 +17,7 @@ export const PracticeScreen = ({frame, reveal, know, explain}: {frame: number; r
   const answer = at(reveal), panel = at(reveal + 14), known = at(know);
   const part = (i: number) => {
     if (explain === undefined) return {display: 'inline-block'};
-    const hit = Math.sin(Math.min(1, at(explain + i * 13)) * Math.PI);
+    const hit = Math.sin(Math.min(1, at(explain + i * 15)) * Math.PI);
     return {display: 'inline-block', transform: `scale(${1 + hit * 0.5})`};
   };
   return (

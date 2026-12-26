@@ -1,5 +1,5 @@
 import {Player, type PlayerRef} from '@remotion/player';
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Demo} from '../src/Demo';
 import {DURATION, FPS, HEIGHT, WIDTH} from '../src/timeline';
@@ -17,9 +17,9 @@ const App = () => {
     current.addEventListener('frameupdate', update);
     return () => current.removeEventListener('frameupdate', update);
   }, []);
-  const open = (from: number) => {
+  const open = (from: number, event: MouseEvent) => {
     player.current!.seekTo(from);
-    player.current!.play();
+    player.current!.play(event);
   };
   const active = board.findLastIndex((shot) => frame >= shot.from);
   return (
@@ -37,7 +37,7 @@ const App = () => {
         <ol>
           {board.map((shot, i) => (
             <li key={shot.from}>
-              <button onClick={() => open(shot.from)} aria-current={i === active}>
+              <button onClick={(event) => open(shot.from, event)} aria-current={i === active}>
                 <img src={`stills/${shot.frame}.jpg`} alt="" loading="lazy" />
                 <span className="time">{seconds(shot.from)}–{seconds(shot.to)} s</span>
                 <strong>{shot.title}</strong>

@@ -43,8 +43,8 @@ const Beat = ({from = 0, to, suffix = '', size, color, label, labelSize, slab, i
       >
         {digits}
       </div>
-      <Slab at={8} from={1} color={slab} style={{left: 0, right: 0, top: 1040, height: 320}}>
-        <Word at={12} size={labelSize} color={ink} style={{position: 'absolute', left: 70, top: 148 - labelSize * 0.55}}>{label}</Word>
+      <Slab at={12} from={1} color={slab} style={{left: 0, right: 0, top: 1040, height: 320}}>
+        <Word at={15} size={labelSize} color={ink} style={{position: 'absolute', left: 70, top: 148 - labelSize * 0.55}}>{label}</Word>
       </Slab>
     </AbsoluteFill>
   );
@@ -76,7 +76,7 @@ const Bars = () => (
 
 /** A sentence as blocks, with one of them missing. */
 const Gaps = () => {
-  const fill = useSpring(34);
+  const fill = useSpring(30);
   return (
     <>
       {[[60, 210], [300, 130], [770, 250]].map(([left, width], i) => (

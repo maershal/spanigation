@@ -3,23 +3,23 @@ import icon from '../assets/icon.png';
 import {mix, Slab, useSpring, Word} from '../motion';
 import {C} from '../theme';
 
-const ICON_AT = 56;
+const ICON_AT = 60;
 
 export const Hook = () => {
   const frame = useCurrentFrame();
   const enter = useSpring(ICON_AT);
-  const dive = useSpring(78, true);
+  const dive = useSpring(75, true);
   const shake = frame > 34 && frame < ICON_AT ? Math.sin(frame * 2.4) * interpolate(frame, [34, ICON_AT], [16, 0]) : 0;
   return (
     <AbsoluteFill style={{background: C.ink, overflow: 'hidden'}}>
-      <Slab at={30} from={1} color={C.red} style={{left: 0, right: 0, top: 1140, height: 360}} />
+      <Slab at={28} from={1} color={C.red} style={{left: 0, right: 0, top: 1140, height: 360}} />
       <div style={{position: 'absolute', left: 70, top: 420}}>
         <Word at={-4} size={162}>Hiszpańskie</Word>
-        <Word at={9} size={176} color={C.yellow} style={{marginTop: 24}}>czasowniki</Word>
-        <Word at={18} size={330} style={{marginTop: 6}}>Cię</Word>
+        <Word at={7} size={176} color={C.yellow} style={{marginTop: 24}}>czasowniki</Word>
+        <Word at={15} size={330} style={{marginTop: 6}}>Cię</Word>
       </div>
-      <Scribble at={22} />
-      <Word at={32} size={194} style={{position: 'absolute', left: 70 + shake, top: 1218}}>wkurzają?</Word>
+      <Scribble at={20} />
+      <Word at={30} size={194} style={{position: 'absolute', left: 70 + shake, top: 1218}}>wkurzają?</Word>
       {frame >= ICON_AT && (
         <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
           <Img
