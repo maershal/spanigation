@@ -821,6 +821,8 @@ Niewykonane: karta „Ze słuchu” z prawdziwym głosem es-ES, prawdziwa klawia
 |---|---|
 | Testy lokalne i lint | 224 testy i lint bez błędów. Lint ostrzega tylko o nowszych wersjach bibliotek |
 | Testy na emulatorze | Wszystkie 278 testów w trzech przebiegach: 277 przeszło, 1 pominięty (głos es-ES, którego emulator nie ma). W pierwszym przebiegu dwa nowe testy miały błąd w sobie, nie w aplikacji; po poprawce ich klasy przeszły w całości |
+| Po połączeniu z PR 51 i 52 | 286 testów na emulatorze: 264 przeszły, 1 pominięty, 21 z błędem przez okno „System UI isn't responding”, które zabrało aplikacji fokus. Powtórka bez okna: 104 testy, w tym wszystkie z błędami, przeszły. PR 50 scalono przed końcem tych testów; kod aplikacji w `main` działa tak samo jak sprawdzony |
+| Prognoza mieszanej rundy dla innych długości | Zgodna z planem dla 500 losowych pul przy 2, 5, 15, 20 i 30 kartach |
 | Migracja 3 → 4 | Oceny bez zmian. Druga ważna ocena tego samego pytania odrzucona, nowa po cofnięciu przyjęta. Nowa baza ma ten sam indeks co przeniesiona |
 | Cofnięcie oceny | Termin taki sam jak przed oceną, dla samooceny i wpisywania; przelicza się tak samo z całej historii |
 | Rundy 5, 10, 12, 13, 15, 20 i 30 kart | Po 50 ziaren na długość: różne czasowniki, wyrównane osoby, żadnych sąsiadów z tą samą osobą, plan powtarzalny. Plan 10 kart dla ziarna 7 jest taki jak w wersji 1 |
@@ -840,7 +842,7 @@ Niewykonane: telefon właściciela, trzy tempa i samoczynne czytanie prawdziwym 
 | Testy na emulatorze, pełny przebieg (`bdca696`) | 262: 238 przeszło, 1 pominięty (głos es-ES), 23 z błędem. Okno „System UI isn't responding” zasłoniło aplikację i zabrało jej fokus, więc nie działał m.in. schowek. Cztery błędy ekranu startowego to najpewniej zbyt wolne wczytywanie na przeciążonym komputerze |
 | Powtórka na świeżym emulatorze (`8bcf976`, wersja scalona) | 155 testów z 8 klas, w tym wszystkie klasy z błędami: wszystkie przeszły |
 
-Niewykonane: pozostałe 107 testów na `8bcf976` (na `bdca696` przeszły, poza jednym pominiętym), ponowne testy po połączeniu z wygodą rundy (PR #50) i pomiar szybkości. Dla właściciela: karta „Paczki z aplikacji” i szybkość na telefonie ([TODO](TODO.md)).
+Niewykonane: pozostałe 107 testów na `8bcf976` (na `bdca696` przeszły, poza jednym pominiętym) i pomiar szybkości. Testy po połączeniu z PR 50 są opisane przy wygodzie rundy. Dla właściciela: karta „Paczki z aplikacji” i szybkość na telefonie ([TODO](TODO.md)).
 
 ## Sprawdzone przy wyborze zestawu
 

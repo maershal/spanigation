@@ -138,7 +138,7 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         /** Create one store per file; DataStore refuses to open the same file twice. */
         fun createStore(scope: CoroutineScope, file: () -> File): DataStore<Preferences> =
             PreferenceDataStoreFactory.create(
-                // Losing four preferences is better than refusing to start.
+                // Losing the preferences is better than refusing to start.
                 corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
                 scope = scope,
                 produceFile = file,

@@ -344,11 +344,12 @@ class SessionPlannerTest {
     private fun assertForecast(
         name: String,
         pool: List<PlanCandidate>,
-        seeds: Long = 40,
+        seeds: Int = 40,
         kind: ItemKind = ItemKind.FORM,
         size: Int = SessionPlanner.MAX_QUESTIONS,
     ): Boolean {
-        val plans = (0L until seeds).map { seed -> isMixed(plan(pool, seed, kind = kind, size = size).map { it.slot }) }
+        // Neighbouring seeds shuffle a short pool almost the same way, so these are as far apart as those of the app.
+        val plans = Random(1).let { random -> List(seeds) { random.nextLong() } }.map { seed -> isMixed(plan(pool, seed, kind = kind, size = size).map { it.slot }) }
         val forecast = SessionPlanner.willNextRoundBeMixed(pool, today, size)
         assertEquals("$name: ${pool.map { "${it.item.id} ${it.state?.step}" }}", plans.any { it }, forecast)
         if (pool.none { it.slot.person == Person.NONE }) assertEquals("$name depends on the seed", 1, plans.distinct().size)
@@ -403,13 +404,28 @@ class SessionPlannerTest {
             val pool = verbs.flatMap { verb -> categories.flatMap { tense -> tense.persons.filter { it in people }.map { FormSlot(verb, tense, it) } } }
                 .shuffled(random).take(random.nextInt(16))
                 .map { card(it, if (random.nextInt(10) < waits) state(random.nextInt(2), "2026-12-01", 1) else null) }
-            assertForecast(
-                "pool $round",
-                if (round % 2 == 0) pool else pool.filter { it.slot.person != Person.NONE },
-                size = if (round % 3 == 0) 5 else 10,
-            )
+            assertForecast("pool $round", if (round % 2 == 0) pool else pool.filter { it.slot.person != Person.NONE })
         }
         assertTrue("Both answers are common", answers.count { it } in 500..2500)
+    }
+
+    @Test
+    fun forecastFollowsTheLengthOfTheRound() {
+        val random = Random(11)
+        val yo = Person.FIRST_SINGULAR
+        val waiting = List(10) { due("verb$it", yo) }
+        assertEquals(false, assertForecast("ten due", waiting + starter, size = 10))
+        assertEquals(true, assertForecast("room for new cards", waiting + starter, size = 15))
+        for (size in listOf(2, 5, 15, 20, 30)) repeat(100) { round ->
+            val people = persons.shuffled(random).take(1 + random.nextInt(2)) + Person.NONE
+            val waits = random.nextInt(10)
+            val pool = List(1 + random.nextInt(size + 2)) { "verb$it" }
+                .flatMap { verb -> listOf(PRETERITE, VerbCategory.GERUND).flatMap { tense -> tense.persons.filter { it in people }.map { FormSlot(verb, tense, it) } } }
+                .shuffled(random).take(random.nextInt(size * 3 / 2 + 2))
+                .map { card(it, if (random.nextInt(10) < waits) state(random.nextInt(2), "2026-12-01", 1) else null) }
+            val name = "$size cards, pool $round"
+            assertForecast(name, if (round % 2 == 0) pool else pool.filter { it.slot.person != Person.NONE }, size = size)
+        }
     }
 
     @Test
