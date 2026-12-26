@@ -25,7 +25,7 @@ class FormChangeTest {
         val change = FormChange.of(slot, build)
     }
 
-    /** All explanations of the 430 verbs. */
+    /** All explanations of the 550 verbs. */
     private val library: List<Explained> by lazy {
         val packs = with(Packs) { verbTenses + moreVerbTenses + rankedVerbTenses + everydayVerbTenses + future + commands + moreEverydayVerbs + irregularForms }
         packs.map { parsed(it).content }.flatMap { pack ->

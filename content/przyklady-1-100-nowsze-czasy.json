@@ -1,0 +1,3852 @@
+{
+ "schemaVersion": 1,
+ "packId": "przyklady-1-100-nowsze-czasy",
+ "titlePl": "Przykłady zdań – cztery nowsze czasy, 100 czasowników",
+ "locale": "es-ES",
+ "source": "Zdania napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-26.",
+ "verbs": [],
+ "forms": [],
+ "exercises": [],
+ "examples": [
+  {
+   "id": "ex-m.acabar.cond.3sg.01",
+   "verbId": "acabar",
+   "formId": "acabar.cond.3sg",
+   "answer": "acabaría",
+   "es": "Con tu ayuda, Pablo acabaría de pintar antes de cenar.",
+   "pl": "Z twoją pomocą Pablo skończyłby malować przed kolacją.",
+   "targetStart": 20,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.acabar.imp.neg.2pl.01",
+   "verbId": "acabar",
+   "formId": "acabar.imp.neg.2pl",
+   "answer": "no acabéis",
+   "es": "No acabéis con el pan, que faltan los abuelos.",
+   "pl": "Nie zjedzcie całego chleba, dziadków jeszcze nie ma.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.acabar.plup.1sg.01",
+   "verbId": "acabar",
+   "formId": "acabar.plup.1sg",
+   "answer": "había acabado",
+   "es": "Cuando sonó el timbre, aún no había acabado el examen.",
+   "pl": "Gdy zadzwonił dzwonek, jeszcze nie skończyłem egzaminu.",
+   "targetStart": 30,
+   "targetEnd": 43
+  },
+  {
+   "id": "ex-m.acabar.subj.pres.2sg.01",
+   "verbId": "acabar",
+   "formId": "acabar.subj.pres.2sg",
+   "answer": "acabes",
+   "es": "Cuando acabes de ducharte, avísame.",
+   "pl": "Kiedy skończysz brać prysznic, daj mi znać.",
+   "targetStart": 7,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.acordarse.cond.2sg.01",
+   "verbId": "acordarse",
+   "formId": "acordarse.cond.2sg",
+   "answer": "te acordarías",
+   "es": "¿Te acordarías de mí si me fuera a vivir a Canarias?",
+   "pl": "Czy pamiętałbyś o mnie, gdybym wyprowadził się na Wyspy Kanaryjskie?",
+   "targetStart": 1,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.acordarse.imp.neg.3sg.01",
+   "verbId": "acordarse",
+   "formId": "acordarse.imp.neg.3sg",
+   "answer": "no se acuerde",
+   "es": "No se acuerde solo de lo malo, también hubo días preciosos.",
+   "pl": "Proszę nie pamiętać tylko o tym, co złe, były też piękne dni.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.acordarse.plup.3sg.01",
+   "verbId": "acordarse",
+   "formId": "acordarse.plup.3sg",
+   "answer": "se había acordado",
+   "es": "Por suerte, Carmen se había acordado de regar las plantas antes de irse.",
+   "pl": "Na szczęście Carmen pamiętała, żeby przed wyjazdem podlać kwiaty.",
+   "targetStart": 19,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.acordarse.subj.pres.1pl.01",
+   "verbId": "acordarse",
+   "formId": "acordarse.subj.pres.1pl",
+   "answer": "nos acordemos",
+   "es": "Nos ha dejado una nota para que nos acordemos de cerrar el gas.",
+   "pl": "Zostawił nam kartkę, żebyśmy pamiętali o zakręceniu gazu.",
+   "targetStart": 32,
+   "targetEnd": 45
+  },
+  {
+   "id": "ex-m.andar.cond.1pl.01",
+   "verbId": "andar",
+   "formId": "andar.cond.1pl",
+   "answer": "andaríamos",
+   "es": "Si no lloviera, andaríamos hasta la ermita después de comer.",
+   "pl": "Gdyby nie padało, po obiedzie poszlibyśmy pieszo do kapliczki.",
+   "targetStart": 16,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.andar.imp.neg.2sg.01",
+   "verbId": "andar",
+   "formId": "andar.imp.neg.2sg",
+   "answer": "no andes",
+   "es": "No andes descalzo por la terraza, el suelo está ardiendo.",
+   "pl": "Nie chodź boso po tarasie, podłoga parzy.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.andar.plup.2sg.01",
+   "verbId": "andar",
+   "formId": "andar.plup.2sg",
+   "answer": "habías andado",
+   "es": "Nunca habías andado tanto como aquel día en los Pirineos.",
+   "pl": "Nigdy wcześniej nie przeszedłeś tyle, co tamtego dnia w Pirenejach.",
+   "targetStart": 6,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.andar.subj.pres.3pl.01",
+   "verbId": "andar",
+   "formId": "andar.subj.pres.3pl",
+   "answer": "anden",
+   "es": "El fisioterapeuta recomienda que mis padres anden media hora al día.",
+   "pl": "Fizjoterapeuta zaleca, żeby moi rodzice chodzili pół godziny dziennie.",
+   "targetStart": 44,
+   "targetEnd": 49
+  },
+  {
+   "id": "ex-m.aparecer.cond.3pl.01",
+   "verbId": "aparecer",
+   "formId": "aparecer.cond.3pl",
+   "answer": "aparecerían",
+   "es": "Si ordenaras el trastero, aparecerían las botas de esquí.",
+   "pl": "Gdybyś posprzątał schowek, znalazłyby się buty narciarskie.",
+   "targetStart": 26,
+   "targetEnd": 37
+  },
+  {
+   "id": "ex-m.aparecer.plup.1pl.01",
+   "verbId": "aparecer",
+   "formId": "aparecer.plup.1pl",
+   "answer": "habíamos aparecido",
+   "es": "Nunca habíamos aparecido en el periódico hasta que ganamos el concurso.",
+   "pl": "Zanim wygraliśmy konkurs, nigdy nie pojawiliśmy się w gazecie.",
+   "targetStart": 6,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.aparecer.subj.pres.2pl.01",
+   "verbId": "aparecer",
+   "formId": "aparecer.subj.pres.2pl",
+   "answer": "aparezcáis",
+   "es": "Os esperaré en la puerta hasta que aparezcáis.",
+   "pl": "Będę na was czekać przy drzwiach, aż się pojawicie.",
+   "targetStart": 35,
+   "targetEnd": 45
+  },
+  {
+   "id": "ex-m.aprobar.cond.2sg.01",
+   "verbId": "aprobar",
+   "formId": "aprobar.cond.2sg",
+   "answer": "aprobarías",
+   "es": "Estudiando una hora al día, aprobarías sin problemas en junio.",
+   "pl": "Ucząc się godzinę dziennie, bez problemu zdałbyś w czerwcu.",
+   "targetStart": 28,
+   "targetEnd": 38
+  },
+  {
+   "id": "ex-m.aprobar.imp.neg.2sg.01",
+   "verbId": "aprobar",
+   "formId": "aprobar.imp.neg.2sg",
+   "answer": "no apruebes",
+   "es": "No apruebes ningún gasto sin consultarlo antes con tu socia.",
+   "pl": "Nie zatwierdzaj żadnego wydatku bez wcześniejszej konsultacji ze wspólniczką.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.aprobar.plup.3sg.01",
+   "verbId": "aprobar",
+   "formId": "aprobar.plup.3sg",
+   "answer": "había aprobado",
+   "es": "Paula ya había aprobado el examen de conducir cuando empezó la universidad.",
+   "pl": "Paula zdała już egzamin na prawo jazdy, kiedy zaczęła studia.",
+   "targetStart": 9,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.aprobar.subj.pres.1pl.01",
+   "verbId": "aprobar",
+   "formId": "aprobar.subj.pres.1pl",
+   "answer": "aprobemos",
+   "es": "Ojalá aprobemos todos y podamos celebrarlo juntos.",
+   "pl": "Obyśmy wszyscy zdali i mogli to razem uczcić.",
+   "targetStart": 6,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.buscar.cond.2pl.01",
+   "verbId": "buscar",
+   "formId": "buscar.cond.2pl",
+   "answer": "buscaríais",
+   "es": "¿Buscaríais trabajo en el extranjero si os pagaran el doble?",
+   "pl": "Czy szukalibyście pracy za granicą, gdyby płacili wam dwa razy więcej?",
+   "targetStart": 1,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.buscar.imp.neg.1pl.01",
+   "verbId": "buscar",
+   "formId": "buscar.imp.neg.1pl",
+   "answer": "no busquemos",
+   "es": "No busquemos culpables y arreglemos la tubería de una vez.",
+   "pl": "Nie szukajmy winnych i naprawmy wreszcie tę rurę.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.buscar.plup.3pl.01",
+   "verbId": "buscar",
+   "formId": "buscar.plup.3pl",
+   "answer": "habían buscado",
+   "es": "Mis padres ya habían buscado las llaves por todo el salón.",
+   "pl": "Moi rodzice szukali już wcześniej kluczy po całym salonie.",
+   "targetStart": 14,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.buscar.subj.pres.1sg.01",
+   "verbId": "buscar",
+   "formId": "buscar.subj.pres.1sg",
+   "answer": "busque",
+   "es": "Mi jefa me ha pedido que busque un hotel cerca del congreso.",
+   "pl": "Szefowa poprosiła mnie, żebym poszukał hotelu w pobliżu kongresu.",
+   "targetStart": 25,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.cambiar.cond.1sg.01",
+   "verbId": "cambiar",
+   "formId": "cambiar.cond.1sg",
+   "answer": "cambiaría",
+   "es": "Yo que tú, cambiaría la contraseña del correo hoy mismo.",
+   "pl": "Na twoim miejscu jeszcze dziś zmieniłbym hasło do poczty.",
+   "targetStart": 11,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.cambiar.imp.neg.2pl.01",
+   "verbId": "cambiar",
+   "formId": "cambiar.imp.neg.2pl",
+   "answer": "no cambiéis",
+   "es": "No cambiéis de canal, que ahora viene lo más interesante.",
+   "pl": "Nie przełączajcie kanału, bo teraz będzie najciekawsze.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.cambiar.plup.2pl.01",
+   "verbId": "cambiar",
+   "formId": "cambiar.plup.2pl",
+   "answer": "habíais cambiado",
+   "es": "Cuando volví al pueblo, ya habíais cambiado las ventanas de la casa.",
+   "pl": "Kiedy wróciłem na wieś, mieliście już wymienione okna w domu.",
+   "targetStart": 27,
+   "targetEnd": 43
+  },
+  {
+   "id": "ex-m.cambiar.subj.pres.3sg.01",
+   "verbId": "cambiar",
+   "formId": "cambiar.subj.pres.3sg",
+   "answer": "cambie",
+   "es": "Ojalá cambie el tiempo antes del fin de semana.",
+   "pl": "Oby pogoda zmieniła się przed weekendem.",
+   "targetStart": 6,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.coger.cond.3sg.01",
+   "verbId": "coger",
+   "formId": "coger.cond.3sg",
+   "answer": "cogería",
+   "es": "Mi padre nunca cogería un avión si pudiera ir en tren.",
+   "pl": "Mój tata nigdy nie poleciałby samolotem, gdyby mógł pojechać pociągiem.",
+   "targetStart": 15,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.coger.imp.neg.3sg.01",
+   "verbId": "coger",
+   "formId": "coger.imp.neg.3sg",
+   "answer": "no coja",
+   "es": "No coja la primera salida de la rotonda, coja la segunda.",
+   "pl": "Proszę nie skręcać w pierwszy zjazd z ronda, tylko w drugi.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.coger.plup.1sg.01",
+   "verbId": "coger",
+   "formId": "coger.plup.1sg",
+   "answer": "había cogido",
+   "es": "Ya había cogido el autobús cuando me acordé del paraguas.",
+   "pl": "Siedziałem już w autobusie, kiedy przypomniałem sobie o parasolu.",
+   "targetStart": 3,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.coger.subj.pres.2sg.01",
+   "verbId": "coger",
+   "formId": "coger.subj.pres.2sg",
+   "answer": "cojas",
+   "es": "Te recomiendo que cojas el metro, porque el centro está cortado.",
+   "pl": "Radzę ci jechać metrem, bo centrum jest zamknięte dla ruchu.",
+   "targetStart": 18,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.comenzar.cond.2sg.01",
+   "verbId": "comenzar",
+   "formId": "comenzar.cond.2sg",
+   "answer": "comenzarías",
+   "es": "¿Comenzarías por la cocina o por el baño?",
+   "pl": "Czy zacząłbyś od kuchni, czy od łazienki?",
+   "targetStart": 1,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.comenzar.imp.neg.2sg.01",
+   "verbId": "comenzar",
+   "formId": "comenzar.imp.neg.2sg",
+   "answer": "no comiences",
+   "es": "No comiences a pintar sin proteger antes el suelo.",
+   "pl": "Nie zaczynaj malować, zanim nie zabezpieczysz podłogi.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.comenzar.plup.3sg.01",
+   "verbId": "comenzar",
+   "formId": "comenzar.plup.3sg",
+   "answer": "había comenzado",
+   "es": "Cuando encontramos las butacas, la película ya había comenzado.",
+   "pl": "Kiedy znaleźliśmy nasze miejsca, film już się zaczął.",
+   "targetStart": 47,
+   "targetEnd": 62
+  },
+  {
+   "id": "ex-m.comenzar.subj.pres.1pl.01",
+   "verbId": "comenzar",
+   "formId": "comenzar.subj.pres.1pl",
+   "answer": "comencemos",
+   "es": "Es mejor que comencemos la excursión temprano, antes del calor.",
+   "pl": "Lepiej, żebyśmy zaczęli wycieczkę wcześnie, zanim zrobi się gorąco.",
+   "targetStart": 13,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.comer.cond.1pl.01",
+   "verbId": "comer",
+   "formId": "comer.cond.1pl",
+   "answer": "comeríamos",
+   "es": "En Valencia comeríamos arroz junto a la playa todos los domingos.",
+   "pl": "W Walencji jedlibyśmy ryż przy plaży w każdą niedzielę.",
+   "targetStart": 12,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.comer.imp.neg.3sg.01",
+   "verbId": "comer",
+   "formId": "comer.imp.neg.3sg",
+   "answer": "no coma",
+   "es": "No coma nada después de las diez, mañana le hacen el análisis.",
+   "pl": "Proszę nic nie jeść po dziesiątej, jutro ma Pan badanie.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.comer.plup.2sg.01",
+   "verbId": "comer",
+   "formId": "comer.plup.2sg",
+   "answer": "habías comido",
+   "es": "¿Ya habías comido cuando te llamó tu jefa?",
+   "pl": "Czy zdążyłeś już zjeść, kiedy zadzwoniła twoja szefowa?",
+   "targetStart": 4,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.comer.subj.pres.3pl.01",
+   "verbId": "comer",
+   "formId": "comer.subj.pres.3pl",
+   "answer": "coman",
+   "es": "Es importante que los niños coman fruta a media mañana.",
+   "pl": "Ważne, żeby dzieci jadły owoce przed południem.",
+   "targetStart": 28,
+   "targetEnd": 33
+  },
+  {
+   "id": "ex-m.comprar.cond.2sg.01",
+   "verbId": "comprar",
+   "formId": "comprar.cond.2sg",
+   "answer": "comprarías",
+   "es": "¿Comprarías un piso tan pequeño en pleno centro de Madrid?",
+   "pl": "Czy kupiłbyś tak małe mieszkanie w samym centrum Madrytu?",
+   "targetStart": 1,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.comprar.imp.neg.3sg.01",
+   "verbId": "comprar",
+   "formId": "comprar.imp.neg.3sg",
+   "answer": "no compre",
+   "es": "Señora, no compre ese pescado, hoy no está muy fresco.",
+   "pl": "Proszę pani, niech pani nie kupuje tej ryby, dziś nie jest zbyt świeża.",
+   "targetStart": 8,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.comprar.plup.3sg.01",
+   "verbId": "comprar",
+   "formId": "comprar.plup.3sg",
+   "answer": "había comprado",
+   "es": "Mi hermano ya había comprado las entradas cuando las pusieron más baratas.",
+   "pl": "Mój brat kupił już bilety, kiedy je przeceniono.",
+   "targetStart": 14,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.comprar.subj.pres.1pl.01",
+   "verbId": "comprar",
+   "formId": "comprar.subj.pres.1pl",
+   "answer": "compremos",
+   "es": "Tu madre quiere que compremos el pan antes de volver.",
+   "pl": "Twoja mama chce, żebyśmy kupili chleb przed powrotem.",
+   "targetStart": 20,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.conocer.cond.2sg.01",
+   "verbId": "conocer",
+   "formId": "conocer.cond.2sg",
+   "answer": "conocerías",
+   "es": "Si salieras más, conocerías a gente muy interesante.",
+   "pl": "Gdybyś częściej wychodził, poznałbyś bardzo ciekawych ludzi.",
+   "targetStart": 17,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.conocer.imp.neg.2pl.01",
+   "verbId": "conocer",
+   "formId": "conocer.imp.neg.2pl",
+   "answer": "no conozcáis",
+   "es": "No conozcáis la ciudad solo desde el autobús, bajaos y dad un paseo.",
+   "pl": "Nie poznawajcie miasta tylko z okien autobusu, wysiądźcie i się przejdźcie.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.conocer.plup.3sg.01",
+   "verbId": "conocer",
+   "formId": "conocer.plup.3sg",
+   "answer": "había conocido",
+   "es": "Antes de la boda, Raúl solo había conocido a su suegra por videollamada.",
+   "pl": "Przed ślubem Raúl znał swoją teściową tylko z rozmów wideo.",
+   "targetStart": 28,
+   "targetEnd": 42
+  },
+  {
+   "id": "ex-m.conocer.subj.pres.1pl.01",
+   "verbId": "conocer",
+   "formId": "conocer.subj.pres.1pl",
+   "answer": "conozcamos",
+   "es": "Marta quiere que conozcamos a sus padres este verano.",
+   "pl": "Marta chce, żebyśmy tego lata poznali jej rodziców.",
+   "targetStart": 17,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.conseguir.cond.3sg.01",
+   "verbId": "conseguir",
+   "formId": "conseguir.cond.3sg",
+   "answer": "conseguiría",
+   "es": "Con un poco más de paciencia, Lucía conseguiría mejores notas.",
+   "pl": "Mając trochę więcej cierpliwości, Lucía zdobywałaby lepsze oceny.",
+   "targetStart": 36,
+   "targetEnd": 47
+  },
+  {
+   "id": "ex-m.conseguir.imp.neg.3pl.01",
+   "verbId": "conseguir",
+   "formId": "conseguir.imp.neg.3pl",
+   "answer": "no consigan",
+   "es": "Señores, no consigan clientes a base de promesas que no pueden cumplir.",
+   "pl": "Proszę Państwa, proszę nie zdobywać klientów obietnicami, których nie mogą Państwo spełnić.",
+   "targetStart": 9,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.conseguir.plup.1sg.01",
+   "verbId": "conseguir",
+   "formId": "conseguir.plup.1sg",
+   "answer": "había conseguido",
+   "es": "Para entonces yo ya había conseguido un trabajo en una librería.",
+   "pl": "Do tego czasu znalazłem już pracę w księgarni.",
+   "targetStart": 20,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.conseguir.subj.pres.2sg.01",
+   "verbId": "conseguir",
+   "formId": "conseguir.subj.pres.2sg",
+   "answer": "consigas",
+   "es": "Espero que consigas la beca para estudiar en Salamanca.",
+   "pl": "Mam nadzieję, że dostaniesz stypendium na studia w Salamance.",
+   "targetStart": 11,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.considerar.cond.1pl.01",
+   "verbId": "considerar",
+   "formId": "considerar.cond.1pl",
+   "answer": "consideraríamos",
+   "es": "Nosotros consideraríamos cualquier oferta que incluyera plaza de garaje.",
+   "pl": "Rozważylibyśmy każdą ofertę, która obejmowałaby miejsce w garażu.",
+   "targetStart": 9,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.considerar.imp.neg.1pl.01",
+   "verbId": "considerar",
+   "formId": "considerar.imp.neg.1pl",
+   "answer": "no consideremos",
+   "es": "No consideremos cerrado el asunto hasta que conteste el seguro.",
+   "pl": "Nie uważajmy sprawy za zamkniętą, dopóki ubezpieczyciel nie odpowie.",
+   "targetStart": 0,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.considerar.plup.2sg.01",
+   "verbId": "considerar",
+   "formId": "considerar.plup.2sg",
+   "answer": "habías considerado",
+   "es": "¿Habías considerado la posibilidad de estudiar enfermería antes de este verano?",
+   "pl": "Czy rozważałeś możliwość studiowania pielęgniarstwa już przed tym latem?",
+   "targetStart": 1,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.considerar.subj.pres.3pl.01",
+   "verbId": "considerar",
+   "formId": "considerar.subj.pres.3pl",
+   "answer": "consideren",
+   "es": "No creo que mis padres consideren un problema que lleguemos tarde.",
+   "pl": "Nie sądzę, żeby moi rodzice uważali nasz późny powrót za problem.",
+   "targetStart": 23,
+   "targetEnd": 33
+  },
+  {
+   "id": "ex-m.contar.cond.3pl.01",
+   "verbId": "contar",
+   "formId": "contar.cond.3pl",
+   "answer": "contarían",
+   "es": "Si las paredes hablaran, contarían muchas historias de esta casa.",
+   "pl": "Gdyby ściany mówiły, opowiedziałyby wiele historii o tym domu.",
+   "targetStart": 25,
+   "targetEnd": 34
+  },
+  {
+   "id": "ex-m.contar.imp.neg.3pl.01",
+   "verbId": "contar",
+   "formId": "contar.imp.neg.3pl",
+   "answer": "no cuenten",
+   "es": "No cuenten el final, que todavía no he visto la película.",
+   "pl": "Proszę nie opowiadać zakończenia, jeszcze nie widziałem tego filmu.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.contar.plup.1pl.01",
+   "verbId": "contar",
+   "formId": "contar.plup.1pl",
+   "answer": "habíamos contado",
+   "es": "Creíamos que ya os habíamos contado lo de la mudanza.",
+   "pl": "Myśleliśmy, że już wam opowiedzieliśmy o przeprowadzce.",
+   "targetStart": 19,
+   "targetEnd": 35
+  },
+  {
+   "id": "ex-m.contar.subj.pres.2pl.01",
+   "verbId": "contar",
+   "formId": "contar.subj.pres.2pl",
+   "answer": "contéis",
+   "es": "Quedamos el sábado para que me contéis vuestro viaje a Japón.",
+   "pl": "Spotkajmy się w sobotę, żebyście mi opowiedzieli o podróży do Japonii.",
+   "targetStart": 31,
+   "targetEnd": 38
+  },
+  {
+   "id": "ex-m.creer.cond.2pl.01",
+   "verbId": "creer",
+   "formId": "creer.cond.2pl",
+   "answer": "creeríais",
+   "es": "No os creeríais lo que me ha pasado en el metro.",
+   "pl": "Nie uwierzylibyście, co mi się przydarzyło w metrze.",
+   "targetStart": 6,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.creer.imp.neg.2pl.01",
+   "verbId": "creer",
+   "formId": "creer.imp.neg.2pl",
+   "answer": "no creáis",
+   "es": "No creáis todo lo que leéis en internet.",
+   "pl": "Nie wierzcie we wszystko, co czytacie w internecie.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.creer.plup.3pl.01",
+   "verbId": "creer",
+   "formId": "creer.plup.3pl",
+   "answer": "habían creído",
+   "es": "Mis padres nunca habían creído en los horóscopos hasta aquel día.",
+   "pl": "Moi rodzice aż do tamtego dnia nigdy wcześniej nie wierzyli w horoskopy.",
+   "targetStart": 17,
+   "targetEnd": 30
+  },
+  {
+   "id": "ex-m.creer.subj.pres.1sg.01",
+   "verbId": "creer",
+   "formId": "creer.subj.pres.1sg",
+   "answer": "crea",
+   "es": "No esperes que me crea una excusa tan mala.",
+   "pl": "Nie oczekuj, że uwierzę w taką kiepską wymówkę.",
+   "targetStart": 18,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.cumplir.cond.1sg.01",
+   "verbId": "cumplir",
+   "formId": "cumplir.cond.1sg",
+   "answer": "cumpliría",
+   "es": "Yo cumpliría mi promesa aunque me costara mucho.",
+   "pl": "Dotrzymałbym obietnicy, nawet gdyby dużo mnie to kosztowało.",
+   "targetStart": 3,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.cumplir.imp.neg.3sg.01",
+   "verbId": "cumplir",
+   "formId": "cumplir.imp.neg.3sg",
+   "answer": "no cumpla",
+   "es": "Don Ramón, no cumpla el encargo sin cobrar antes la señal.",
+   "pl": "Panie Ramón, proszę nie realizować zamówienia bez pobrania zaliczki.",
+   "targetStart": 11,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.cumplir.plup.2pl.01",
+   "verbId": "cumplir",
+   "formId": "cumplir.plup.2pl",
+   "answer": "habíais cumplido",
+   "es": "Cuando nos conocimos, vosotros ya habíais cumplido los treinta.",
+   "pl": "Kiedy się poznaliśmy, mieliście już skończone trzydzieści lat.",
+   "targetStart": 34,
+   "targetEnd": 50
+  },
+  {
+   "id": "ex-m.cumplir.subj.pres.3sg.01",
+   "verbId": "cumplir",
+   "formId": "cumplir.subj.pres.3sg",
+   "answer": "cumpla",
+   "es": "El día que mi hija cumpla dieciocho, haremos una fiesta enorme.",
+   "pl": "W dniu, w którym moja córka skończy osiemnaście lat, urządzimy wielką imprezę.",
+   "targetStart": 19,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.dar.cond.1sg.01",
+   "verbId": "dar",
+   "formId": "dar.cond.1sg",
+   "answer": "daría",
+   "es": "Daría cualquier cosa por dormir diez horas seguidas.",
+   "pl": "Oddałbym wszystko, żeby przespać dziesięć godzin bez przerwy.",
+   "targetStart": 0,
+   "targetEnd": 5
+  },
+  {
+   "id": "ex-m.dar.imp.neg.1pl.01",
+   "verbId": "dar",
+   "formId": "dar.imp.neg.1pl",
+   "answer": "no demos",
+   "es": "No demos más vueltas y preguntemos a aquel señor dónde está.",
+   "pl": "Nie krążmy już dłużej i zapytajmy tamtego pana, gdzie to jest.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.dar.plup.2pl.01",
+   "verbId": "dar",
+   "formId": "dar.plup.2pl",
+   "answer": "habíais dado",
+   "es": "Pensaba que ya le habíais dado de comer al gato.",
+   "pl": "Myślałam, że już nakarmiliście kota.",
+   "targetStart": 18,
+   "targetEnd": 30
+  },
+  {
+   "id": "ex-m.dar.subj.pres.3sg.01",
+   "verbId": "dar",
+   "formId": "dar.subj.pres.3sg",
+   "answer": "dé",
+   "es": "Espero que el dentista me dé cita para esta semana.",
+   "pl": "Mam nadzieję, że dentysta da mi termin w tym tygodniu.",
+   "targetStart": 26,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.deber.cond.3sg.01",
+   "verbId": "deber",
+   "formId": "deber.cond.3sg",
+   "answer": "debería",
+   "es": "Tu padre debería ir al médico por esa tos.",
+   "pl": "Twój tata powinien iść z tym kaszlem do lekarza.",
+   "targetStart": 9,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.deber.plup.1sg.01",
+   "verbId": "deber",
+   "formId": "deber.plup.1sg",
+   "answer": "había debido",
+   "es": "Hasta aquel mes, nunca había debido dinero a nadie.",
+   "pl": "Do tamtego miesiąca nigdy wcześniej nie byłem nikomu winien pieniędzy.",
+   "targetStart": 23,
+   "targetEnd": 35
+  },
+  {
+   "id": "ex-m.deber.subj.pres.2sg.01",
+   "verbId": "deber",
+   "formId": "deber.subj.pres.2sg",
+   "answer": "debas",
+   "es": "No quiero que me debas nada, es un regalo.",
+   "pl": "Nie chcę, żebyś był mi cokolwiek winien, to prezent.",
+   "targetStart": 17,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.decir.cond.3sg.01",
+   "verbId": "decir",
+   "formId": "decir.cond.3sg",
+   "answer": "diría",
+   "es": "Mi abuelo diría que este pan no sabe a nada.",
+   "pl": "Mój dziadek powiedziałby, że ten chleb nie ma żadnego smaku.",
+   "targetStart": 10,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.decir.imp.neg.2sg.01",
+   "verbId": "decir",
+   "formId": "decir.imp.neg.2sg",
+   "answer": "no digas",
+   "es": "No digas nada de la fiesta, que es una sorpresa.",
+   "pl": "Nie mów nic o imprezie, to ma być niespodzianka.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.decir.plup.1sg.01",
+   "verbId": "decir",
+   "formId": "decir.plup.1sg",
+   "answer": "había dicho",
+   "es": "Yo ya había dicho en la reunión que ese plazo era imposible.",
+   "pl": "Już wcześniej mówiłem na zebraniu, że ten termin jest nierealny.",
+   "targetStart": 6,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.decir.subj.pres.2sg.01",
+   "verbId": "decir",
+   "formId": "decir.subj.pres.2sg",
+   "answer": "digas",
+   "es": "Necesito que me digas a qué hora sale el autobús.",
+   "pl": "Potrzebuję, żebyś mi powiedział, o której odjeżdża autobus.",
+   "targetStart": 16,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.defender.cond.1pl.01",
+   "verbId": "defender",
+   "formId": "defender.cond.1pl",
+   "answer": "defenderíamos",
+   "es": "Defenderíamos a nuestro compañero delante de cualquiera.",
+   "pl": "Bronilibyśmy naszego kolegi przed każdym.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.defender.imp.neg.3pl.01",
+   "verbId": "defender",
+   "formId": "defender.imp.neg.3pl",
+   "answer": "no defiendan",
+   "es": "No defiendan lo indefendible, el servicio ha sido muy malo.",
+   "pl": "Proszę nie bronić tego, czego się nie da obronić, obsługa była fatalna.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.defender.plup.2sg.01",
+   "verbId": "defender",
+   "formId": "defender.plup.2sg",
+   "answer": "habías defendido",
+   "es": "Siempre me habías defendido, por eso me extrañó tu silencio.",
+   "pl": "Zawsze mnie wcześniej broniłeś, dlatego zdziwiło mnie twoje milczenie.",
+   "targetStart": 11,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.defender.subj.pres.3pl.01",
+   "verbId": "defender",
+   "formId": "defender.subj.pres.3pl",
+   "answer": "defiendan",
+   "es": "Ojalá los abogados defiendan bien a los inquilinos en el juicio.",
+   "pl": "Oby prawnicy dobrze bronili lokatorów w sądzie.",
+   "targetStart": 19,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.dejar.cond.3pl.01",
+   "verbId": "dejar",
+   "formId": "dejar.cond.3pl",
+   "answer": "dejarían",
+   "es": "Mis tíos nos dejarían la casa del pueblo si se la pidiéramos.",
+   "pl": "Wujek i ciocia użyczyliby nam domu na wsi, gdybyśmy ich o to poprosili.",
+   "targetStart": 13,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.dejar.imp.neg.2pl.01",
+   "verbId": "dejar",
+   "formId": "dejar.imp.neg.2pl",
+   "answer": "no dejéis",
+   "es": "No dejéis las toallas mojadas encima de la cama.",
+   "pl": "Nie zostawiajcie mokrych ręczników na łóżku.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.dejar.plup.1pl.01",
+   "verbId": "dejar",
+   "formId": "dejar.plup.1pl",
+   "answer": "habíamos dejado",
+   "es": "Cuando volvimos, vimos que habíamos dejado la ventana abierta.",
+   "pl": "Po powrocie zobaczyliśmy, że zostawiliśmy otwarte okno.",
+   "targetStart": 27,
+   "targetEnd": 42
+  },
+  {
+   "id": "ex-m.dejar.subj.pres.2pl.01",
+   "verbId": "dejar",
+   "formId": "dejar.subj.pres.2pl",
+   "answer": "dejéis",
+   "es": "Quiero que dejéis los zapatos en la entrada.",
+   "pl": "Chcę, żebyście zostawiali buty przy wejściu.",
+   "targetStart": 11,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.echar.cond.2pl.01",
+   "verbId": "echar",
+   "formId": "echar.cond.2pl",
+   "answer": "echaríais",
+   "es": "¿Echaríais más caldo al arroz o lo dejaríais así?",
+   "pl": "Czy dolalibyście więcej bulionu do ryżu, czy zostawilibyście go tak, jak jest?",
+   "targetStart": 1,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.echar.imp.neg.3sg.01",
+   "verbId": "echar",
+   "formId": "echar.imp.neg.3sg",
+   "answer": "no eche",
+   "es": "No eche aceite usado por el fregadero, lleve la botella al punto limpio.",
+   "pl": "Proszę nie wylewać zużytego oleju do zlewu, tylko zanieść butelkę do punktu zbiórki.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.echar.plup.3pl.01",
+   "verbId": "echar",
+   "formId": "echar.plup.3pl",
+   "answer": "habían echado",
+   "es": "Mis padres ya habían echado la carta al buzón cuando vi el error.",
+   "pl": "Moi rodzice wrzucili już list do skrzynki, kiedy zauważyłem błąd.",
+   "targetStart": 14,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.echar.subj.pres.1sg.01",
+   "verbId": "echar",
+   "formId": "echar.subj.pres.1sg",
+   "answer": "eche",
+   "es": "Mi abuelo quiere que le eche una mano con la compra.",
+   "pl": "Dziadek chce, żebym pomógł mu z zakupami.",
+   "targetStart": 24,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.empezar.cond.1pl.01",
+   "verbId": "empezar",
+   "formId": "empezar.cond.1pl",
+   "answer": "empezaríamos",
+   "es": "Con un horno más grande, empezaríamos a vender tartas desde casa.",
+   "pl": "Z większym piekarnikiem zaczęlibyśmy sprzedawać torty z domu.",
+   "targetStart": 25,
+   "targetEnd": 37
+  },
+  {
+   "id": "ex-m.empezar.imp.neg.3sg.01",
+   "verbId": "empezar",
+   "formId": "empezar.imp.neg.3sg",
+   "answer": "no empiece",
+   "es": "No empiece a comer todavía, que falta la salsa.",
+   "pl": "Proszę jeszcze nie zaczynać jeść, brakuje sosu.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.empezar.plup.2sg.01",
+   "verbId": "empezar",
+   "formId": "empezar.plup.2sg",
+   "answer": "habías empezado",
+   "es": "No sabía que ya habías empezado las clases de cerámica.",
+   "pl": "Nie wiedziałem, że już zacząłeś zajęcia z ceramiki.",
+   "targetStart": 16,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.empezar.subj.pres.3pl.01",
+   "verbId": "empezar",
+   "formId": "empezar.subj.pres.3pl",
+   "answer": "empiecen",
+   "es": "El director quiere que los ensayos empiecen a las seis.",
+   "pl": "Dyrektor chce, żeby próby zaczynały się o szóstej.",
+   "targetStart": 35,
+   "targetEnd": 43
+  },
+  {
+   "id": "ex-m.encontrar.cond.1sg.01",
+   "verbId": "encontrar",
+   "formId": "encontrar.cond.1sg",
+   "answer": "encontraría",
+   "es": "Sin el mapa del móvil, nunca encontraría la salida.",
+   "pl": "Bez mapy w telefonie nigdy nie znalazłbym wyjścia.",
+   "targetStart": 29,
+   "targetEnd": 40
+  },
+  {
+   "id": "ex-m.encontrar.imp.neg.2sg.01",
+   "verbId": "encontrar",
+   "formId": "encontrar.imp.neg.2sg",
+   "answer": "no encuentres",
+   "es": "No encuentres problemas donde no los hay y disfruta del viaje.",
+   "pl": "Nie doszukuj się problemów tam, gdzie ich nie ma, i ciesz się podróżą.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.encontrar.plup.2pl.01",
+   "verbId": "encontrar",
+   "formId": "encontrar.plup.2pl",
+   "answer": "habíais encontrado",
+   "es": "Me alegré al saber que ya habíais encontrado piso.",
+   "pl": "Ucieszyłem się, gdy się dowiedziałem, że już znaleźliście mieszkanie.",
+   "targetStart": 26,
+   "targetEnd": 44
+  },
+  {
+   "id": "ex-m.encontrar.subj.pres.3sg.01",
+   "verbId": "encontrar",
+   "formId": "encontrar.subj.pres.3sg",
+   "answer": "encuentre",
+   "es": "Ojalá mi hermana encuentre trabajo cerca de casa.",
+   "pl": "Oby moja siostra znalazła pracę blisko domu.",
+   "targetStart": 17,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.encontrarse.cond.1sg.01",
+   "verbId": "encontrarse",
+   "formId": "encontrarse.cond.1sg",
+   "answer": "me encontraría",
+   "es": "Después de una buena siesta me encontraría mucho mejor.",
+   "pl": "Po porządnej drzemce czułbym się o wiele lepiej.",
+   "targetStart": 28,
+   "targetEnd": 42
+  },
+  {
+   "id": "ex-m.encontrarse.imp.neg.3sg.01",
+   "verbId": "encontrarse",
+   "formId": "encontrarse.imp.neg.3sg",
+   "answer": "no se encuentre",
+   "es": "No se encuentre con el cliente sin haber leído el informe.",
+   "pl": "Proszę nie spotykać się z klientem bez przeczytania raportu.",
+   "targetStart": 0,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.encontrarse.plup.2pl.01",
+   "verbId": "encontrarse",
+   "formId": "encontrarse.plup.2pl",
+   "answer": "os habíais encontrado",
+   "es": "No sabía que ya os habíais encontrado en el mercado.",
+   "pl": "Nie wiedziałem, że spotkaliście się już wcześniej na targu.",
+   "targetStart": 16,
+   "targetEnd": 37
+  },
+  {
+   "id": "ex-m.encontrarse.subj.pres.3sg.01",
+   "verbId": "encontrarse",
+   "formId": "encontrarse.subj.pres.3sg",
+   "answer": "se encuentre",
+   "es": "Espero que su madre se encuentre mejor después de la operación.",
+   "pl": "Mam nadzieję, że Pana mama czuje się lepiej po operacji.",
+   "targetStart": 20,
+   "targetEnd": 32
+  },
+  {
+   "id": "ex-m.entender.cond.3sg.01",
+   "verbId": "entender",
+   "formId": "entender.cond.3sg",
+   "answer": "entendería",
+   "es": "Cualquier niño de diez años entendería estas instrucciones.",
+   "pl": "Każde dziesięcioletnie dziecko zrozumiałoby tę instrukcję.",
+   "targetStart": 28,
+   "targetEnd": 38
+  },
+  {
+   "id": "ex-m.entender.imp.neg.1pl.01",
+   "verbId": "entender",
+   "formId": "entender.imp.neg.1pl",
+   "answer": "no entendamos",
+   "es": "No entendamos mal sus palabras, solo quería ayudar.",
+   "pl": "Nie zrozummy źle tych słów, chodziło tylko o pomoc.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.entender.plup.1sg.01",
+   "verbId": "entender",
+   "formId": "entender.plup.1sg",
+   "answer": "había entendido",
+   "es": "Hasta que me hizo un dibujo, no había entendido el problema.",
+   "pl": "Dopóki mi tego nie narysował, nie rozumiałem problemu.",
+   "targetStart": 32,
+   "targetEnd": 47
+  },
+  {
+   "id": "ex-m.entender.subj.pres.2sg.01",
+   "verbId": "entender",
+   "formId": "entender.subj.pres.2sg",
+   "answer": "entiendas",
+   "es": "Te lo repito despacio para que lo entiendas bien.",
+   "pl": "Powtórzę ci to powoli, żebyś dobrze zrozumiał.",
+   "targetStart": 34,
+   "targetEnd": 43
+  },
+  {
+   "id": "ex-m.entrar.cond.2sg.01",
+   "verbId": "entrar",
+   "formId": "entrar.cond.2sg",
+   "answer": "entrarías",
+   "es": "¿Tú entrarías solo en esa cueva sin linterna?",
+   "pl": "Czy wszedłbyś sam do tej jaskini bez latarki?",
+   "targetStart": 4,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.entrar.imp.neg.3pl.01",
+   "verbId": "entrar",
+   "formId": "entrar.imp.neg.3pl",
+   "answer": "no entren",
+   "es": "Por favor, no entren en la sala hasta que les avisemos.",
+   "pl": "Proszę nie wchodzić na salę, dopóki Państwa nie zawiadomimy.",
+   "targetStart": 11,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.entrar.plup.3sg.01",
+   "verbId": "entrar",
+   "formId": "entrar.plup.3sg",
+   "answer": "había entrado",
+   "es": "Cuando empezó a llover, mi abuela ya había entrado en casa.",
+   "pl": "Kiedy zaczęło padać, moja babcia weszła już do domu.",
+   "targetStart": 37,
+   "targetEnd": 50
+  },
+  {
+   "id": "ex-m.entrar.subj.pres.1pl.01",
+   "verbId": "entrar",
+   "formId": "entrar.subj.pres.1pl",
+   "answer": "entremos",
+   "es": "La dependienta nos hace señas para que entremos a ver las rebajas.",
+   "pl": "Ekspedientka daje nam znaki, żebyśmy weszli obejrzeć przeceny.",
+   "targetStart": 39,
+   "targetEnd": 47
+  },
+  {
+   "id": "ex-m.escuchar.cond.1pl.01",
+   "verbId": "escuchar",
+   "formId": "escuchar.cond.1pl",
+   "answer": "escucharíamos",
+   "es": "Si el vecino tocara mejor el violín, lo escucharíamos con gusto.",
+   "pl": "Gdyby sąsiad lepiej grał na skrzypcach, słuchalibyśmy go z przyjemnością.",
+   "targetStart": 40,
+   "targetEnd": 53
+  },
+  {
+   "id": "ex-m.escuchar.imp.neg.2pl.01",
+   "verbId": "escuchar",
+   "formId": "escuchar.imp.neg.2pl",
+   "answer": "no escuchéis",
+   "es": "No escuchéis a Javi, que siempre exagera con las historias.",
+   "pl": "Nie słuchajcie Javiego, bo zawsze przesadza w swoich opowieściach.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.escuchar.plup.2sg.01",
+   "verbId": "escuchar",
+   "formId": "escuchar.plup.2sg",
+   "answer": "habías escuchado",
+   "es": "¿Habías escuchado esa canción antes de que sonara en la radio?",
+   "pl": "Czy słyszałeś już tę piosenkę, zanim poleciała w radiu?",
+   "targetStart": 1,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.escuchar.subj.pres.3pl.01",
+   "verbId": "escuchar",
+   "formId": "escuchar.subj.pres.3pl",
+   "answer": "escuchen",
+   "es": "El entrenador pide a los chavales que escuchen antes de protestar.",
+   "pl": "Trener prosi chłopaków, żeby najpierw posłuchali, zanim zaczną protestować.",
+   "targetStart": 38,
+   "targetEnd": 46
+  },
+  {
+   "id": "ex-m.esperar.cond.3pl.01",
+   "verbId": "esperar",
+   "formId": "esperar.cond.3pl",
+   "answer": "esperarían",
+   "es": "Con este frío, mis amigos no me esperarían tanto rato.",
+   "pl": "W taki ziąb przyjaciele nie czekaliby na mnie tak długo.",
+   "targetStart": 32,
+   "targetEnd": 42
+  },
+  {
+   "id": "ex-m.esperar.imp.neg.3sg.01",
+   "verbId": "esperar",
+   "formId": "esperar.imp.neg.3sg",
+   "answer": "no espere",
+   "es": "No espere más, caballero, la oficina ya ha cerrado.",
+   "pl": "Proszę dłużej nie czekać, biuro jest już zamknięte.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.esperar.plup.1pl.01",
+   "verbId": "esperar",
+   "formId": "esperar.plup.1pl",
+   "answer": "habíamos esperado",
+   "es": "Ya habíamos esperado una hora cuando anunciaron el retraso.",
+   "pl": "Czekaliśmy już godzinę, kiedy ogłosili opóźnienie.",
+   "targetStart": 3,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.esperar.subj.pres.2pl.01",
+   "verbId": "esperar",
+   "formId": "esperar.subj.pres.2pl",
+   "answer": "esperéis",
+   "es": "No hace falta que me esperéis para cenar.",
+   "pl": "Nie musicie na mnie czekać z kolacją.",
+   "targetStart": 21,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.estar.cond.2sg.01",
+   "verbId": "estar",
+   "formId": "estar.cond.2sg",
+   "answer": "estarías",
+   "es": "En la playa estarías mucho más a gusto que en la oficina.",
+   "pl": "Na plaży czułbyś się o wiele lepiej niż w biurze.",
+   "targetStart": 12,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.estar.imp.neg.2sg.01",
+   "verbId": "estar",
+   "formId": "estar.imp.neg.2sg",
+   "answer": "no estés",
+   "es": "No estés tan nervioso, que la entrevista va a salir bien.",
+   "pl": "Nie denerwuj się tak, rozmowa o pracę pójdzie dobrze.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.estar.plup.3sg.01",
+   "verbId": "estar",
+   "formId": "estar.plup.3sg",
+   "answer": "había estado",
+   "es": "Cuando reservó el viaje, Lucía ya había estado dos veces en Lisboa.",
+   "pl": "Kiedy Lucía rezerwowała wyjazd, była już wcześniej dwa razy w Lizbonie.",
+   "targetStart": 34,
+   "targetEnd": 46
+  },
+  {
+   "id": "ex-m.estar.subj.pres.1pl.01",
+   "verbId": "estar",
+   "formId": "estar.subj.pres.1pl",
+   "answer": "estemos",
+   "es": "El fotógrafo quiere que estemos en la iglesia antes de las doce.",
+   "pl": "Fotograf chce, żebyśmy byli w kościele przed dwunastą.",
+   "targetStart": 24,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.existir.cond.1sg.01",
+   "verbId": "existir",
+   "formId": "existir.cond.1sg",
+   "answer": "existiría",
+   "es": "Sin mis amigos del barrio, yo no existiría como artista.",
+   "pl": "Bez moich przyjaciół z osiedla nie istniałbym jako artysta.",
+   "targetStart": 33,
+   "targetEnd": 42
+  },
+  {
+   "id": "ex-m.existir.plup.2pl.01",
+   "verbId": "existir",
+   "formId": "existir.plup.2pl",
+   "answer": "habíais existido",
+   "es": "Hasta que publicasteis el primer disco, para la prensa no habíais existido.",
+   "pl": "Dopóki nie wydaliście pierwszej płyty, dla prasy nie istnieliście.",
+   "targetStart": 58,
+   "targetEnd": 74
+  },
+  {
+   "id": "ex-m.existir.subj.pres.3sg.01",
+   "verbId": "existir",
+   "formId": "existir.subj.pres.3sg",
+   "answer": "exista",
+   "es": "No creo que exista una paella mejor que la de mi tía.",
+   "pl": "Nie sądzę, żeby istniała lepsza paella niż paella mojej cioci.",
+   "targetStart": 12,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.explicar.cond.3sg.01",
+   "verbId": "explicar",
+   "formId": "explicar.cond.3sg",
+   "answer": "explicaría",
+   "es": "Un buen médico te explicaría los riesgos antes de operarte.",
+   "pl": "Dobry lekarz wyjaśniłby ci ryzyko przed operacją.",
+   "targetStart": 18,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.explicar.imp.neg.3pl.01",
+   "verbId": "explicar",
+   "formId": "explicar.imp.neg.3pl",
+   "answer": "no expliquen",
+   "es": "No expliquen todas las normas de golpe, la gente se pierde.",
+   "pl": "Proszę nie tłumaczyć wszystkich zasad naraz, ludzie się gubią.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.explicar.plup.1sg.01",
+   "verbId": "explicar",
+   "formId": "explicar.plup.1sg",
+   "answer": "había explicado",
+   "es": "Creía que ya había explicado bien las normas del juego.",
+   "pl": "Myślałem, że już dobrze wytłumaczyłem zasady gry.",
+   "targetStart": 13,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.explicar.subj.pres.2sg.01",
+   "verbId": "explicar",
+   "formId": "explicar.subj.pres.2sg",
+   "answer": "expliques",
+   "es": "No tengo prisa, pero quiero que me expliques lo del seguro.",
+   "pl": "Nie spieszy mi się, ale chcę, żebyś mi wyjaśnił sprawę z ubezpieczeniem.",
+   "targetStart": 35,
+   "targetEnd": 44
+  },
+  {
+   "id": "ex-m.fijarse.cond.2sg.01",
+   "verbId": "fijarse",
+   "formId": "fijarse.cond.2sg",
+   "answer": "te fijarías",
+   "es": "Si fueras un poco más despacio, te fijarías en los detalles.",
+   "pl": "Gdybyś szedł trochę wolniej, zwróciłbyś uwagę na szczegóły.",
+   "targetStart": 32,
+   "targetEnd": 43
+  },
+  {
+   "id": "ex-m.fijarse.imp.neg.2pl.01",
+   "verbId": "fijarse",
+   "formId": "fijarse.imp.neg.2pl",
+   "answer": "no os fijéis",
+   "es": "No os fijéis en el desorden, estamos pintando el salón.",
+   "pl": "Nie zwracajcie uwagi na bałagan, malujemy salon.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.fijarse.plup.3sg.01",
+   "verbId": "fijarse",
+   "formId": "fijarse.plup.3sg",
+   "answer": "se había fijado",
+   "es": "El profesor dijo que no se había fijado en ese error.",
+   "pl": "Nauczyciel powiedział, że wcześniej nie zwrócił uwagi na ten błąd.",
+   "targetStart": 24,
+   "targetEnd": 39
+  },
+  {
+   "id": "ex-m.fijarse.subj.pres.1pl.01",
+   "verbId": "fijarse",
+   "formId": "fijarse.subj.pres.1pl",
+   "answer": "nos fijemos",
+   "es": "La guía insiste en que nos fijemos en los azulejos del patio.",
+   "pl": "Przewodniczka nalega, żebyśmy zwrócili uwagę na płytki na dziedzińcu.",
+   "targetStart": 23,
+   "targetEnd": 34
+  },
+  {
+   "id": "ex-m.ganar.cond.1pl.01",
+   "verbId": "ganar",
+   "formId": "ganar.cond.1pl",
+   "answer": "ganaríamos",
+   "es": "Si abriéramos también por las tardes, ganaríamos bastante más.",
+   "pl": "Gdybyśmy otwierali też po południu, zarabialibyśmy sporo więcej.",
+   "targetStart": 38,
+   "targetEnd": 48
+  },
+  {
+   "id": "ex-m.ganar.imp.neg.3sg.01",
+   "verbId": "ganar",
+   "formId": "ganar.imp.neg.3sg",
+   "answer": "no gane",
+   "es": "No gane peso antes de la operación, se lo pido.",
+   "pl": "Proszę nie przytyć przed operacją, bardzo o to proszę.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.ganar.plup.2sg.01",
+   "verbId": "ganar",
+   "formId": "ganar.plup.2sg",
+   "answer": "habías ganado",
+   "es": "¿Alguna vez habías ganado un premio antes de ese sorteo?",
+   "pl": "Czy wygrałeś kiedyś jakąś nagrodę przed tym losowaniem?",
+   "targetStart": 12,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.ganar.subj.pres.3pl.01",
+   "verbId": "ganar",
+   "formId": "ganar.subj.pres.3pl",
+   "answer": "ganen",
+   "es": "Quiero que ganen ellos, porque se lo han currado mucho.",
+   "pl": "Chcę, żeby to oni wygrali, bo bardzo się napracowali.",
+   "targetStart": 11,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.gustar.cond.3pl.01",
+   "verbId": "gustar",
+   "formId": "gustar.cond.3pl",
+   "answer": "gustarían",
+   "es": "Creo que te gustarían mis vecinos, son muy divertidos.",
+   "pl": "Myślę, że polubiłbyś moich sąsiadów, są bardzo zabawni.",
+   "targetStart": 12,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.gustar.plup.1pl.01",
+   "verbId": "gustar",
+   "formId": "gustar.plup.1pl",
+   "answer": "habíamos gustado",
+   "es": "Luis me contó que le habíamos gustado mucho a su madre.",
+   "pl": "Luis powiedział mi, że bardzo spodobaliśmy się jego mamie.",
+   "targetStart": 21,
+   "targetEnd": 37
+  },
+  {
+   "id": "ex-m.gustar.subj.pres.2pl.01",
+   "verbId": "gustar",
+   "formId": "gustar.subj.pres.2pl",
+   "answer": "gustéis",
+   "es": "No creo que le gustéis si llegáis tarde el primer día.",
+   "pl": "Nie sądzę, żebyście mu się spodobali, jeśli spóźnicie się pierwszego dnia.",
+   "targetStart": 15,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.haber.cond.3sg.01",
+   "verbId": "haber",
+   "formId": "haber.cond.3sg",
+   "answer": "habría",
+   "es": "Sin tu aviso, Marta habría perdido el último tren a Toledo.",
+   "pl": "Gdyby nie twoje ostrzeżenie, Marta nie zdążyłaby na ostatni pociąg do Toledo.",
+   "targetStart": 20,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.haber.subj.pres.2sg.01",
+   "verbId": "haber",
+   "formId": "haber.subj.pres.2sg",
+   "answer": "hayas",
+   "es": "Me alegro mucho de que hayas aprobado el examen de conducir.",
+   "pl": "Bardzo się cieszę, że zdałeś egzamin na prawo jazdy.",
+   "targetStart": 23,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.hablar.cond.2sg.01",
+   "verbId": "hablar",
+   "formId": "hablar.cond.2sg",
+   "answer": "hablarías",
+   "es": "¿Hablarías tú con la vecina sobre su perro?",
+   "pl": "Czy mógłbyś porozmawiać z sąsiadką o jej psie?",
+   "targetStart": 1,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.hablar.imp.neg.2pl.01",
+   "verbId": "hablar",
+   "formId": "hablar.imp.neg.2pl",
+   "answer": "no habléis",
+   "es": "No habléis tan alto, que estamos en la biblioteca.",
+   "pl": "Nie mówcie tak głośno, jesteśmy w bibliotece.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.hablar.plup.3sg.01",
+   "verbId": "hablar",
+   "formId": "hablar.plup.3sg",
+   "answer": "había hablado",
+   "es": "Javier me dijo que ya había hablado con el casero.",
+   "pl": "Javier powiedział mi, że już rozmawiał z właścicielem mieszkania.",
+   "targetStart": 22,
+   "targetEnd": 35
+  },
+  {
+   "id": "ex-m.hablar.subj.pres.1pl.01",
+   "verbId": "hablar",
+   "formId": "hablar.subj.pres.1pl",
+   "answer": "hablemos",
+   "es": "Es importante que hablemos de las vacaciones antes de mayo.",
+   "pl": "Ważne, żebyśmy porozmawiali o wakacjach przed majem.",
+   "targetStart": 18,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.hacer.cond.3pl.01",
+   "verbId": "hacer",
+   "formId": "hacer.cond.3pl",
+   "answer": "harían",
+   "es": "Con más tiempo, mis vecinos harían la reforma ellos mismos.",
+   "pl": "Mając więcej czasu, moi sąsiedzi sami zrobiliby remont.",
+   "targetStart": 28,
+   "targetEnd": 34
+  },
+  {
+   "id": "ex-m.hacer.imp.neg.2sg.01",
+   "verbId": "hacer",
+   "formId": "hacer.imp.neg.2sg",
+   "answer": "no hagas",
+   "es": "No hagas ruido al entrar, el bebé acaba de dormirse.",
+   "pl": "Nie hałasuj, kiedy będziesz wchodzić, dziecko właśnie zasnęło.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.hacer.plup.1pl.01",
+   "verbId": "hacer",
+   "formId": "hacer.plup.1pl",
+   "answer": "habíamos hecho",
+   "es": "Antes de que sonara el timbre, ya habíamos hecho las camas.",
+   "pl": "Zanim zadzwonił dzwonek do drzwi, pościeliliśmy już łóżka.",
+   "targetStart": 34,
+   "targetEnd": 48
+  },
+  {
+   "id": "ex-m.hacer.subj.pres.2pl.01",
+   "verbId": "hacer",
+   "formId": "hacer.subj.pres.2pl",
+   "answer": "hagáis",
+   "es": "Os dejo la consola cuando hagáis los deberes.",
+   "pl": "Dam wam konsolę, kiedy odrobicie lekcje.",
+   "targetStart": 26,
+   "targetEnd": 32
+  },
+  {
+   "id": "ex-m.imaginar.cond.2pl.01",
+   "verbId": "imaginar",
+   "formId": "imaginar.cond.2pl",
+   "answer": "imaginaríais",
+   "es": "¿Qué imaginaríais si oyerais pasos en una casa vacía?",
+   "pl": "Co byście sobie wyobrazili, gdybyście usłyszeli kroki w pustym domu?",
+   "targetStart": 5,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.imaginar.imp.neg.1pl.01",
+   "verbId": "imaginar",
+   "formId": "imaginar.imp.neg.1pl",
+   "answer": "no imaginemos",
+   "es": "No imaginemos lo peor, seguro que se ha quedado sin batería.",
+   "pl": "Nie wyobrażajmy sobie najgorszego, na pewno padła mu bateria.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.imaginar.plup.3pl.01",
+   "verbId": "imaginar",
+   "formId": "imaginar.plup.3pl",
+   "answer": "habían imaginado",
+   "es": "Mis tíos nunca habían imaginado que acabarían viviendo en la montaña.",
+   "pl": "Moi wujostwo nigdy wcześniej nie wyobrażali sobie, że zamieszkają w górach.",
+   "targetStart": 15,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.imaginar.subj.pres.1sg.01",
+   "verbId": "imaginar",
+   "formId": "imaginar.subj.pres.1sg",
+   "answer": "imagine",
+   "es": "Me piden que imagine cómo será el barrio dentro de veinte años.",
+   "pl": "Proszą mnie, żebym wyobraził sobie, jak będzie wyglądać dzielnica za dwadzieścia lat.",
+   "targetStart": 13,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.intentar.cond.1sg.01",
+   "verbId": "intentar",
+   "formId": "intentar.cond.1sg",
+   "answer": "intentaría",
+   "es": "Yo intentaría hablar con el casero antes de buscar otro piso.",
+   "pl": "Spróbowałbym porozmawiać z właścicielem mieszkania, zanim zacząłbym szukać innego.",
+   "targetStart": 3,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.intentar.imp.neg.3pl.01",
+   "verbId": "intentar",
+   "formId": "intentar.imp.neg.3pl",
+   "answer": "no intenten",
+   "es": "No intenten abrir las puertas mientras el tren está en marcha.",
+   "pl": "Proszę nie próbować otwierać drzwi, gdy pociąg jest w ruchu.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.intentar.plup.2pl.01",
+   "verbId": "intentar",
+   "formId": "intentar.plup.2pl",
+   "answer": "habíais intentado",
+   "es": "Me contaron que ya habíais intentado arreglar la lavadora sin éxito.",
+   "pl": "Powiedziano mi, że próbowaliście już bez powodzenia naprawić pralkę.",
+   "targetStart": 19,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.intentar.subj.pres.3sg.01",
+   "verbId": "intentar",
+   "formId": "intentar.subj.pres.3sg",
+   "answer": "intente",
+   "es": "Basta con que intente pronunciar bien las erres.",
+   "pl": "Wystarczy, żeby spróbował dobrze wymawiać r.",
+   "targetStart": 14,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.ir.cond.1pl.01",
+   "verbId": "ir",
+   "formId": "ir.cond.1pl",
+   "answer": "iríamos",
+   "es": "Si no lloviera tanto, iríamos andando hasta el mercado.",
+   "pl": "Gdyby tak nie padało, poszlibyśmy na targ pieszo.",
+   "targetStart": 22,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.ir.imp.neg.1pl.01",
+   "verbId": "ir",
+   "formId": "ir.imp.neg.1pl",
+   "answer": "no vayamos",
+   "es": "No vayamos al centro hoy, que están las calles llenas.",
+   "pl": "Nie jedźmy dziś do centrum, bo na ulicach są tłumy.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.ir.plup.2sg.01",
+   "verbId": "ir",
+   "formId": "ir.plup.2sg",
+   "answer": "habías ido",
+   "es": "Me contaste que de pequeño habías ido a un colegio de monjas.",
+   "pl": "Opowiadałeś mi, że jako dziecko chodziłeś do szkoły prowadzonej przez zakonnice.",
+   "targetStart": 27,
+   "targetEnd": 37
+  },
+  {
+   "id": "ex-m.ir.subj.pres.3pl.01",
+   "verbId": "ir",
+   "formId": "ir.subj.pres.3pl",
+   "answer": "vayan",
+   "es": "Es mejor que vayan ustedes en metro, porque hay mucho atasco.",
+   "pl": "Lepiej, żeby Państwo pojechali metrem, bo są duże korki.",
+   "targetStart": 13,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.irse.cond.2sg.01",
+   "verbId": "irse",
+   "formId": "irse.cond.2sg",
+   "answer": "te irías",
+   "es": "¿Te irías a vivir a un pueblo sin internet?",
+   "pl": "Przeprowadziłbyś się na wieś bez internetu?",
+   "targetStart": 1,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.irse.imp.neg.2pl.01",
+   "verbId": "irse",
+   "formId": "irse.imp.neg.2pl",
+   "answer": "no os vayáis",
+   "es": "No os vayáis todavía, que falta sacar la tarta.",
+   "pl": "Nie idźcie jeszcze, został do podania tort.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.irse.plup.3sg.01",
+   "verbId": "irse",
+   "formId": "irse.plup.3sg",
+   "answer": "se había ido",
+   "es": "Cuando llegué a la estación, mi hermano ya se había ido.",
+   "pl": "Kiedy dotarłem na dworzec, mój brat już odjechał.",
+   "targetStart": 43,
+   "targetEnd": 55
+  },
+  {
+   "id": "ex-m.irse.subj.pres.1pl.01",
+   "verbId": "irse",
+   "formId": "irse.subj.pres.1pl",
+   "answer": "nos vayamos",
+   "es": "El camarero está esperando a que nos vayamos para cerrar.",
+   "pl": "Kelner czeka, aż sobie pójdziemy, żeby zamknąć.",
+   "targetStart": 33,
+   "targetEnd": 44
+  },
+  {
+   "id": "ex-m.jugar.cond.3sg.01",
+   "verbId": "jugar",
+   "formId": "jugar.cond.3sg",
+   "answer": "jugaría",
+   "es": "Con la rodilla sana, Pablo jugaría la final del domingo.",
+   "pl": "Ze zdrowym kolanem Pablo zagrałby w niedzielnym finale.",
+   "targetStart": 27,
+   "targetEnd": 34
+  },
+  {
+   "id": "ex-m.jugar.imp.neg.2pl.01",
+   "verbId": "jugar",
+   "formId": "jugar.imp.neg.2pl",
+   "answer": "no juguéis",
+   "es": "No juguéis con la pelota dentro de casa, por favor.",
+   "pl": "Nie bawcie się piłką w domu, proszę.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.jugar.plup.1sg.01",
+   "verbId": "jugar",
+   "formId": "jugar.plup.1sg",
+   "answer": "había jugado",
+   "es": "Cuando me apunté al club, ya había jugado al ajedrez muchas veces con mi abuelo.",
+   "pl": "Kiedy zapisałem się do klubu, grałem już wcześniej wiele razy w szachy z dziadkiem.",
+   "targetStart": 29,
+   "targetEnd": 41
+  },
+  {
+   "id": "ex-m.jugar.subj.pres.2sg.01",
+   "verbId": "jugar",
+   "formId": "jugar.subj.pres.2sg",
+   "answer": "juegues",
+   "es": "Me alegra que juegues con tu hermana en vez de pelearte.",
+   "pl": "Cieszę się, że bawisz się z siostrą, zamiast się kłócić.",
+   "targetStart": 14,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.leer.cond.1sg.01",
+   "verbId": "leer",
+   "formId": "leer.cond.1sg",
+   "answer": "leería",
+   "es": "Con más tiempo libre, yo leería una novela cada semana.",
+   "pl": "Mając więcej wolnego czasu, czytałbym jedną powieść tygodniowo.",
+   "targetStart": 25,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.leer.imp.neg.2sg.01",
+   "verbId": "leer",
+   "formId": "leer.imp.neg.2sg",
+   "answer": "no leas",
+   "es": "No leas en el coche, que luego te mareas.",
+   "pl": "Nie czytaj w samochodzie, bo potem robi ci się niedobrze.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.leer.plup.2pl.01",
+   "verbId": "leer",
+   "formId": "leer.plup.2pl",
+   "answer": "habíais leído",
+   "es": "¿Habíais leído el contrato antes de firmarlo en la agencia?",
+   "pl": "Czy przeczytaliście umowę, zanim podpisaliście ją w agencji?",
+   "targetStart": 1,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.leer.subj.pres.3sg.01",
+   "verbId": "leer",
+   "formId": "leer.subj.pres.3sg",
+   "answer": "lea",
+   "es": "La profesora quiere que Hugo lea el poema en voz alta.",
+   "pl": "Nauczycielka chce, żeby Hugo przeczytał wiersz na głos.",
+   "targetStart": 29,
+   "targetEnd": 32
+  },
+  {
+   "id": "ex-m.llamar.cond.2sg.01",
+   "verbId": "llamar",
+   "formId": "llamar.cond.2sg",
+   "answer": "llamarías",
+   "es": "¿Cómo llamarías a un gato completamente negro?",
+   "pl": "Jak nazwałbyś całkiem czarnego kota?",
+   "targetStart": 6,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.llamar.imp.neg.3sg.01",
+   "verbId": "llamar",
+   "formId": "llamar.imp.neg.3sg",
+   "answer": "no llame",
+   "es": "No llame usted después de las diez, los niños duermen.",
+   "pl": "Proszę nie dzwonić po dziesiątej, dzieci śpią.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.llamar.plup.3sg.01",
+   "verbId": "llamar",
+   "formId": "llamar.plup.3sg",
+   "answer": "había llamado",
+   "es": "La secretaria me dijo que un tal Gómez había llamado dos veces.",
+   "pl": "Sekretarka powiedziała mi, że jakiś Gómez dzwonił dwa razy.",
+   "targetStart": 39,
+   "targetEnd": 52
+  },
+  {
+   "id": "ex-m.llamar.subj.pres.1pl.01",
+   "verbId": "llamar",
+   "formId": "llamar.subj.pres.1pl",
+   "answer": "llamemos",
+   "es": "Es mejor que llamemos a un fontanero antes de que empeore.",
+   "pl": "Lepiej wezwijmy hydraulika, zanim będzie gorzej.",
+   "targetStart": 13,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.llamarse.cond.2sg.01",
+   "verbId": "llamarse",
+   "formId": "llamarse.cond.2sg",
+   "answer": "te llamarías",
+   "es": "Si fueras chica, te llamarías Carmen, como tu abuela.",
+   "pl": "Gdybyś była dziewczynką, miałabyś na imię Carmen, jak twoja babcia.",
+   "targetStart": 17,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.llamarse.plup.3sg.01",
+   "verbId": "llamarse",
+   "formId": "llamarse.plup.3sg",
+   "answer": "se había llamado",
+   "es": "Me enteré de que el bar de abajo antes se había llamado La Parada.",
+   "pl": "Dowiedziałem się, że bar na dole nazywał się wcześniej La Parada.",
+   "targetStart": 39,
+   "targetEnd": 55
+  },
+  {
+   "id": "ex-m.llamarse.subj.pres.1pl.01",
+   "verbId": "llamarse",
+   "formId": "llamarse.subj.pres.1pl",
+   "answer": "nos llamemos",
+   "es": "Aunque nos llamemos igual, no somos familia.",
+   "pl": "Chociaż nazywamy się tak samo, nie jesteśmy rodziną.",
+   "targetStart": 7,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.llegar.cond.3pl.01",
+   "verbId": "llegar",
+   "formId": "llegar.cond.3pl",
+   "answer": "llegarían",
+   "es": "Si salieran ahora, llegarían a Valencia antes de comer.",
+   "pl": "Gdyby wyjechali teraz, dotarliby do Walencji przed obiadem.",
+   "targetStart": 19,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.llegar.imp.neg.2sg.01",
+   "verbId": "llegar",
+   "formId": "llegar.imp.neg.2sg",
+   "answer": "no llegues",
+   "es": "No llegues tarde, que el médico no espera a nadie.",
+   "pl": "Nie spóźnij się, lekarz na nikogo nie czeka.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.llegar.plup.1pl.01",
+   "verbId": "llegar",
+   "formId": "llegar.plup.1pl",
+   "answer": "habíamos llegado",
+   "es": "Cuando empezó la película, todavía no habíamos llegado al cine.",
+   "pl": "Kiedy zaczął się film, nie dotarliśmy jeszcze do kina.",
+   "targetStart": 38,
+   "targetEnd": 54
+  },
+  {
+   "id": "ex-m.llegar.subj.pres.2pl.01",
+   "verbId": "llegar",
+   "formId": "llegar.subj.pres.2pl",
+   "answer": "lleguéis",
+   "es": "Avisadme cuando lleguéis al hotel, por favor.",
+   "pl": "Dajcie mi znać, kiedy dotrzecie do hotelu, proszę.",
+   "targetStart": 16,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.llevar.cond.1pl.01",
+   "verbId": "llevar",
+   "formId": "llevar.cond.1pl",
+   "answer": "llevaríamos",
+   "es": "Te llevaríamos al aeropuerto, pero solo tenemos la moto.",
+   "pl": "Zawieźlibyśmy cię na lotnisko, ale mamy tylko motocykl.",
+   "targetStart": 3,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.llevar.imp.neg.2sg.01",
+   "verbId": "llevar",
+   "formId": "llevar.imp.neg.2sg",
+   "answer": "no lleves",
+   "es": "No lleves tanta ropa, que solo vamos dos días.",
+   "pl": "Nie bierz tylu ubrań, jedziemy tylko na dwa dni.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.llevar.plup.2sg.01",
+   "verbId": "llevar",
+   "formId": "llevar.plup.2sg",
+   "answer": "habías llevado",
+   "es": "¿No me dijiste que ya habías llevado el coche al taller?",
+   "pl": "Czy nie mówiłeś mi, że już odstawiłeś samochód do warsztatu?",
+   "targetStart": 22,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.llevar.subj.pres.3pl.01",
+   "verbId": "llevar",
+   "formId": "llevar.subj.pres.3pl",
+   "answer": "lleven",
+   "es": "Para la excursión es necesario que lleven calzado cómodo.",
+   "pl": "Na wycieczkę muszą Państwo mieć wygodne buty.",
+   "targetStart": 35,
+   "targetEnd": 41
+  },
+  {
+   "id": "ex-m.mantener.cond.3pl.01",
+   "verbId": "mantener",
+   "formId": "mantener.cond.3pl",
+   "answer": "mantendrían",
+   "es": "Mis abuelos mantendrían el huerto si les respondieran las piernas.",
+   "pl": "Moi dziadkowie nadal uprawialiby ogródek, gdyby nogi im na to pozwalały.",
+   "targetStart": 12,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.mantener.imp.neg.1pl.01",
+   "verbId": "mantener",
+   "formId": "mantener.imp.neg.1pl",
+   "answer": "no mantengamos",
+   "es": "No mantengamos la nevera abierta tanto rato, gasta mucha luz.",
+   "pl": "Nie trzymajmy tak długo otwartej lodówki, zużywa dużo prądu.",
+   "targetStart": 0,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.mantener.plup.1pl.01",
+   "verbId": "mantener",
+   "formId": "mantener.plup.1pl",
+   "answer": "habíamos mantenido",
+   "es": "Hasta aquel verano, habíamos mantenido el contacto por carta.",
+   "pl": "Aż do tamtego lata utrzymywaliśmy kontakt listownie.",
+   "targetStart": 20,
+   "targetEnd": 38
+  },
+  {
+   "id": "ex-m.mantener.subj.pres.2pl.01",
+   "verbId": "mantener",
+   "formId": "mantener.subj.pres.2pl",
+   "answer": "mantengáis",
+   "es": "Es fundamental que mantengáis la calma durante el simulacro.",
+   "pl": "To kluczowe, żebyście zachowali spokój podczas próbnej ewakuacji.",
+   "targetStart": 19,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.meter.cond.2pl.01",
+   "verbId": "meter",
+   "formId": "meter.cond.2pl",
+   "answer": "meteríais",
+   "es": "¿Meteríais una tarta de nata en el maletero con este calor?",
+   "pl": "Czy włożylibyście tort ze śmietaną do bagażnika w taki upał?",
+   "targetStart": 1,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.meter.imp.neg.3pl.01",
+   "verbId": "meter",
+   "formId": "meter.imp.neg.3pl",
+   "answer": "no metan",
+   "es": "No metan las manos en la jaula, los loros muerden.",
+   "pl": "Proszę nie wkładać rąk do klatki, papugi gryzą.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.meter.plup.3pl.01",
+   "verbId": "meter",
+   "formId": "meter.plup.3pl",
+   "answer": "habían metido",
+   "es": "Cuando llegó su padre, los niños ya habían metido los juguetes en la caja.",
+   "pl": "Kiedy przyszedł ich tata, dzieci włożyły już zabawki do pudełka.",
+   "targetStart": 36,
+   "targetEnd": 49
+  },
+  {
+   "id": "ex-m.meter.subj.pres.1sg.01",
+   "verbId": "meter",
+   "formId": "meter.subj.pres.1sg",
+   "answer": "meta",
+   "es": "Mi madre insiste en que meta un jersey en la maleta.",
+   "pl": "Mama nalega, żebym włożył sweter do walizki.",
+   "targetStart": 24,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.mirar.cond.1sg.01",
+   "verbId": "mirar",
+   "formId": "mirar.cond.1sg",
+   "answer": "miraría",
+   "es": "Yo en tu lugar miraría bien el contrato antes de firmarlo.",
+   "pl": "Na twoim miejscu dokładnie przejrzałbym umowę przed jej podpisaniem.",
+   "targetStart": 15,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.mirar.imp.neg.2pl.01",
+   "verbId": "mirar",
+   "formId": "mirar.imp.neg.2pl",
+   "answer": "no miréis",
+   "es": "No miréis todavía, que estoy envolviendo vuestros regalos.",
+   "pl": "Nie patrzcie jeszcze, bo pakuję wasze prezenty.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.mirar.plup.2pl.01",
+   "verbId": "mirar",
+   "formId": "mirar.plup.2pl",
+   "answer": "habíais mirado",
+   "es": "¿De verdad no habíais mirado el precio antes de pedir el vino?",
+   "pl": "Naprawdę nie sprawdziliście ceny przed zamówieniem wina?",
+   "targetStart": 14,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.mirar.subj.pres.3sg.01",
+   "verbId": "mirar",
+   "formId": "mirar.subj.pres.3sg",
+   "answer": "mire",
+   "es": "Quiero que mire usted esta mancha del techo.",
+   "pl": "Chcę, żeby Pan spojrzał na tę plamę na suficie.",
+   "targetStart": 11,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.necesitar.cond.3sg.01",
+   "verbId": "necesitar",
+   "formId": "necesitar.cond.3sg",
+   "answer": "necesitaría",
+   "es": "Para pintar todo el piso, Marta necesitaría por lo menos dos días.",
+   "pl": "Na pomalowanie całego mieszkania Marta potrzebowałaby co najmniej dwóch dni.",
+   "targetStart": 32,
+   "targetEnd": 43
+  },
+  {
+   "id": "ex-m.necesitar.plup.1sg.01",
+   "verbId": "necesitar",
+   "formId": "necesitar.plup.1sg",
+   "answer": "había necesitado",
+   "es": "Nunca había necesitado gafas hasta que empecé a trabajar de noche.",
+   "pl": "Zanim zacząłem pracować nocami, nigdy nie potrzebowałem okularów.",
+   "targetStart": 6,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.necesitar.subj.pres.2sg.01",
+   "verbId": "necesitar",
+   "formId": "necesitar.subj.pres.2sg",
+   "answer": "necesites",
+   "es": "Llámame cuando necesites que te recoja en el aeropuerto.",
+   "pl": "Zadzwoń do mnie, kiedy będziesz potrzebować, żebym odebrał cię z lotniska.",
+   "targetStart": 15,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.ocurrir.cond.3sg.01",
+   "verbId": "ocurrir",
+   "formId": "ocurrir.cond.3sg",
+   "answer": "ocurriría",
+   "es": "Si apagáramos las alarmas, nadie sabe lo que ocurriría en la fábrica.",
+   "pl": "Gdybyśmy wyłączyli alarmy, nie wiadomo, co by się stało w fabryce.",
+   "targetStart": 45,
+   "targetEnd": 54
+  },
+  {
+   "id": "ex-m.ocurrir.plup.3pl.01",
+   "verbId": "ocurrir",
+   "formId": "ocurrir.plup.3pl",
+   "answer": "habían ocurrido",
+   "es": "El periódico contaba que ya habían ocurrido varios accidentes en ese cruce.",
+   "pl": "Gazeta pisała, że na tym skrzyżowaniu doszło już wcześniej do kilku wypadków.",
+   "targetStart": 28,
+   "targetEnd": 43
+  },
+  {
+   "id": "ex-m.ocurrir.subj.pres.3pl.01",
+   "verbId": "ocurrir",
+   "formId": "ocurrir.subj.pres.3pl",
+   "answer": "ocurran",
+   "es": "El ayuntamiento ha puesto un semáforo para que no ocurran más accidentes.",
+   "pl": "Urząd miasta postawił światła, żeby nie dochodziło do kolejnych wypadków.",
+   "targetStart": 50,
+   "targetEnd": 57
+  },
+  {
+   "id": "ex-m.oir.cond.2pl.01",
+   "verbId": "oir",
+   "formId": "oir.cond.2pl",
+   "answer": "oiríais",
+   "es": "Con las ventanas cerradas no oiríais tanto el tráfico.",
+   "pl": "Przy zamkniętych oknach nie słyszelibyście tak bardzo ruchu ulicznego.",
+   "targetStart": 29,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.oir.imp.neg.3sg.01",
+   "verbId": "oir",
+   "formId": "oir.imp.neg.3sg",
+   "answer": "no oiga",
+   "es": "No oiga el audio que le he enviado, me he equivocado de persona.",
+   "pl": "Proszę nie odsłuchiwać nagrania, które Panu wysłałem, pomyliłem odbiorcę.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.oir.plup.3pl.01",
+   "verbId": "oir",
+   "formId": "oir.plup.3pl",
+   "answer": "habían oído",
+   "es": "Mis primos nunca habían oído una gaita hasta que fueron a Galicia.",
+   "pl": "Moi kuzyni nigdy wcześniej nie słyszeli dud, dopóki nie pojechali do Galicji.",
+   "targetStart": 17,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.oir.subj.pres.1sg.01",
+   "verbId": "oir",
+   "formId": "oir.subj.pres.1sg",
+   "answer": "oiga",
+   "es": "Habla más alto para que yo te oiga bien.",
+   "pl": "Mów głośniej, żebym dobrze cię słyszał.",
+   "targetStart": 30,
+   "targetEnd": 34
+  },
+  {
+   "id": "ex-m.pagar.cond.1pl.01",
+   "verbId": "pagar",
+   "formId": "pagar.cond.1pl",
+   "answer": "pagaríamos",
+   "es": "Si el alquiler fuera más bajo, pagaríamos la reforma sin problemas.",
+   "pl": "Gdyby czynsz był niższy, bez problemu zapłacilibyśmy za remont.",
+   "targetStart": 31,
+   "targetEnd": 41
+  },
+  {
+   "id": "ex-m.pagar.imp.neg.1pl.01",
+   "verbId": "pagar",
+   "formId": "pagar.imp.neg.1pl",
+   "answer": "no paguemos",
+   "es": "No paguemos en efectivo, que necesito el cambio para el aparcamiento.",
+   "pl": "Nie płaćmy gotówką, bo potrzebuję drobnych na parking.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.pagar.plup.2sg.01",
+   "verbId": "pagar",
+   "formId": "pagar.plup.2sg",
+   "answer": "habías pagado",
+   "es": "El camarero me explicó que tú ya habías pagado la cuenta.",
+   "pl": "Kelner wyjaśnił mi, że zapłaciłeś już rachunek.",
+   "targetStart": 33,
+   "targetEnd": 46
+  },
+  {
+   "id": "ex-m.pagar.subj.pres.3pl.01",
+   "verbId": "pagar",
+   "formId": "pagar.subj.pres.3pl",
+   "answer": "paguen",
+   "es": "Hasta que no paguen la fianza, no les darán las llaves.",
+   "pl": "Dopóki nie wpłacą kaucji, nie dostaną kluczy.",
+   "targetStart": 13,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.parecer.cond.3pl.01",
+   "verbId": "parecer",
+   "formId": "parecer.cond.3pl",
+   "answer": "parecerían",
+   "es": "Con otra mano de pintura, estas sillas parecerían nuevas.",
+   "pl": "Po nałożeniu jeszcze jednej warstwy farby te krzesła wyglądałyby jak nowe.",
+   "targetStart": 39,
+   "targetEnd": 49
+  },
+  {
+   "id": "ex-m.parecer.plup.1pl.01",
+   "verbId": "parecer",
+   "formId": "parecer.plup.1pl",
+   "answer": "habíamos parecido",
+   "es": "Nunca habíamos parecido tan cansados como después de aquella guardia.",
+   "pl": "Nigdy wcześniej nie wyglądaliśmy na tak zmęczonych jak po tamtym dyżurze.",
+   "targetStart": 6,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.parecer.subj.pres.2pl.01",
+   "verbId": "parecer",
+   "formId": "parecer.subj.pres.2pl",
+   "answer": "parezcáis",
+   "es": "Peinaos un poco para que no parezcáis recién levantados.",
+   "pl": "Uczeszcie się trochę, żebyście nie wyglądali jak prosto z łóżka.",
+   "targetStart": 28,
+   "targetEnd": 37
+  },
+  {
+   "id": "ex-m.parecerse.cond.1sg.01",
+   "verbId": "parecerse",
+   "formId": "parecerse.cond.1sg",
+   "answer": "me parecería",
+   "es": "Si me dejara barba, me parecería mucho a mi abuelo.",
+   "pl": "Gdybym zapuścił brodę, byłbym bardzo podobny do dziadka.",
+   "targetStart": 20,
+   "targetEnd": 32
+  },
+  {
+   "id": "ex-m.parecerse.plup.2pl.01",
+   "verbId": "parecerse",
+   "formId": "parecerse.plup.2pl",
+   "answer": "os habíais parecido",
+   "es": "Nunca os habíais parecido tanto como en aquella foto de la boda.",
+   "pl": "Nigdy wcześniej nie byliście do siebie tak podobni jak na tamtym zdjęciu ze ślubu.",
+   "targetStart": 6,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.parecerse.subj.pres.3sg.01",
+   "verbId": "parecerse",
+   "formId": "parecerse.subj.pres.3sg",
+   "answer": "se parezca",
+   "es": "Mi marido quiere que el niño se parezca a él.",
+   "pl": "Mój mąż chce, żeby dziecko było do niego podobne.",
+   "targetStart": 29,
+   "targetEnd": 39
+  },
+  {
+   "id": "ex-m.pasar.cond.2pl.01",
+   "verbId": "pasar",
+   "formId": "pasar.cond.2pl",
+   "answer": "pasaríais",
+   "es": "¿Pasaríais la Nochevieja con nosotros en la sierra?",
+   "pl": "Czy spędzilibyście z nami sylwestra w górach?",
+   "targetStart": 1,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.pasar.imp.neg.2pl.01",
+   "verbId": "pasar",
+   "formId": "pasar.imp.neg.2pl",
+   "answer": "no paséis",
+   "es": "No paséis todavía, que el suelo está mojado.",
+   "pl": "Nie wchodźcie jeszcze, bo podłoga jest mokra.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.pasar.plup.3pl.01",
+   "verbId": "pasar",
+   "formId": "pasar.plup.3pl",
+   "answer": "habían pasado",
+   "es": "Cuando volvimos a vernos, ya habían pasado quince años.",
+   "pl": "Kiedy znowu się spotkaliśmy, minęło już piętnaście lat.",
+   "targetStart": 29,
+   "targetEnd": 42
+  },
+  {
+   "id": "ex-m.pasar.subj.pres.1sg.01",
+   "verbId": "pasar",
+   "formId": "pasar.subj.pres.1sg",
+   "answer": "pase",
+   "es": "Mi abuela quiere que pase el fin de semana con ella.",
+   "pl": "Babcia chce, żebym spędził z nią weekend.",
+   "targetStart": 21,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.pedir.cond.2pl.01",
+   "verbId": "pedir",
+   "formId": "pedir.cond.2pl",
+   "answer": "pediríais",
+   "es": "¿Qué pediríais si pudierais cenar en cualquier restaurante del mundo?",
+   "pl": "Co byście zamówili, gdybyście mogli zjeść kolację w dowolnej restauracji świata?",
+   "targetStart": 5,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.pedir.imp.neg.2pl.01",
+   "verbId": "pedir",
+   "formId": "pedir.imp.neg.2pl",
+   "answer": "no pidáis",
+   "es": "No pidáis tanto pan, que luego no coméis nada.",
+   "pl": "Nie zamawiajcie tyle chleba, bo potem nic nie jecie.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.pedir.plup.3pl.01",
+   "verbId": "pedir",
+   "formId": "pedir.plup.3pl",
+   "answer": "habían pedido",
+   "es": "Cuando llegué al restaurante, mis amigos ya habían pedido la comida.",
+   "pl": "Kiedy dotarłem do restauracji, przyjaciele już zamówili jedzenie.",
+   "targetStart": 44,
+   "targetEnd": 57
+  },
+  {
+   "id": "ex-m.pedir.subj.pres.1sg.01",
+   "verbId": "pedir",
+   "formId": "pedir.subj.pres.1sg",
+   "answer": "pida",
+   "es": "Mi madre insiste en que pida cita con el oculista.",
+   "pl": "Mama nalega, żebym umówił się do okulisty.",
+   "targetStart": 24,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.pensar.cond.1sg.01",
+   "verbId": "pensar",
+   "formId": "pensar.cond.1sg",
+   "answer": "pensaría",
+   "es": "Yo pensaría un poco más antes de comprar un coche tan caro.",
+   "pl": "Ja zastanowiłbym się jeszcze trochę przed kupnem tak drogiego samochodu.",
+   "targetStart": 3,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.pensar.imp.neg.3sg.01",
+   "verbId": "pensar",
+   "formId": "pensar.imp.neg.3sg",
+   "answer": "no piense",
+   "es": "No piense más en ello, señora, ya está arreglado.",
+   "pl": "Proszę już o tym nie myśleć, proszę pani, wszystko jest załatwione.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.pensar.plup.2pl.01",
+   "verbId": "pensar",
+   "formId": "pensar.plup.2pl",
+   "answer": "habíais pensado",
+   "es": "No sabía que ya habíais pensado en un nombre para la niña.",
+   "pl": "Nie wiedziałem, że już wymyśliliście imię dla córeczki.",
+   "targetStart": 16,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.pensar.subj.pres.3sg.01",
+   "verbId": "pensar",
+   "formId": "pensar.subj.pres.3sg",
+   "answer": "piense",
+   "es": "El jefe quiere que Laura piense en otra solución.",
+   "pl": "Szef chce, żeby Laura pomyślała nad innym rozwiązaniem.",
+   "targetStart": 25,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.perder.cond.3sg.01",
+   "verbId": "perder",
+   "formId": "perder.cond.3sg",
+   "answer": "perdería",
+   "es": "Si bajara la guardia, el campeón perdería el partido.",
+   "pl": "Gdyby mistrz stracił czujność, przegrałby mecz.",
+   "targetStart": 33,
+   "targetEnd": 41
+  },
+  {
+   "id": "ex-m.perder.imp.neg.2sg.01",
+   "verbId": "perder",
+   "formId": "perder.imp.neg.2sg",
+   "answer": "no pierdas",
+   "es": "No pierdas el tiempo con ese formulario, ya no sirve.",
+   "pl": "Nie trać czasu na ten formularz, jest już nieaktualny.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.perder.plup.1sg.01",
+   "verbId": "perder",
+   "formId": "perder.plup.1sg",
+   "answer": "había perdido",
+   "es": "Ya había perdido dos trenes cuando decidí coger un taxi.",
+   "pl": "Uciekły mi już dwa pociągi, kiedy postanowiłem wziąć taksówkę.",
+   "targetStart": 3,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.perder.subj.pres.2sg.01",
+   "verbId": "perder",
+   "formId": "perder.subj.pres.2sg",
+   "answer": "pierdas",
+   "es": "Te guardo el número en el móvil para que no lo pierdas.",
+   "pl": "Zapiszę ci ten numer w komórce, żebyś go nie zgubił.",
+   "targetStart": 47,
+   "targetEnd": 54
+  },
+  {
+   "id": "ex-m.perderse.cond.1sg.01",
+   "verbId": "perderse",
+   "formId": "perderse.cond.1sg",
+   "answer": "me perdería",
+   "es": "Sin el mapa del móvil, yo me perdería en este barrio.",
+   "pl": "Bez mapy w telefonie zgubiłbym się w tej dzielnicy.",
+   "targetStart": 26,
+   "targetEnd": 37
+  },
+  {
+   "id": "ex-m.perderse.imp.neg.2sg.01",
+   "verbId": "perderse",
+   "formId": "perderse.imp.neg.2sg",
+   "answer": "no te pierdas",
+   "es": "No te pierdas el concierto del viernes, va a ser genial.",
+   "pl": "Nie przegap piątkowego koncertu, będzie świetny.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.perderse.plup.2pl.01",
+   "verbId": "perderse",
+   "formId": "perderse.plup.2pl",
+   "answer": "os habíais perdido",
+   "es": "Me dijeron que os habíais perdido por las calles de Toledo.",
+   "pl": "Powiedziano mi, że zgubiliście się na uliczkach Toledo.",
+   "targetStart": 15,
+   "targetEnd": 33
+  },
+  {
+   "id": "ex-m.perderse.subj.pres.3sg.01",
+   "verbId": "perderse",
+   "formId": "perderse.subj.pres.3sg",
+   "answer": "se pierda",
+   "es": "Dale la dirección escrita, no vaya a ser que se pierda.",
+   "pl": "Daj mu adres na kartce, bo jeszcze się zgubi.",
+   "targetStart": 45,
+   "targetEnd": 54
+  },
+  {
+   "id": "ex-m.permitir.cond.2sg.01",
+   "verbId": "permitir",
+   "formId": "permitir.cond.2sg",
+   "answer": "permitirías",
+   "es": "¿Permitirías que tu hijo se tiñera el pelo de azul?",
+   "pl": "Czy pozwoliłbyś synowi ufarbować włosy na niebiesko?",
+   "targetStart": 1,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.permitir.imp.neg.1pl.01",
+   "verbId": "permitir",
+   "formId": "permitir.imp.neg.1pl",
+   "answer": "no permitamos",
+   "es": "No permitamos que una tontería nos estropee las vacaciones.",
+   "pl": "Nie pozwólmy, żeby jakaś głupota zepsuła nam wakacje.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.permitir.plup.3sg.01",
+   "verbId": "permitir",
+   "formId": "permitir.plup.3sg",
+   "answer": "había permitido",
+   "es": "Hasta ese año, el casero nunca había permitido tener mascotas.",
+   "pl": "Aż do tamtego roku właściciel nigdy wcześniej nie pozwalał trzymać zwierząt.",
+   "targetStart": 31,
+   "targetEnd": 46
+  },
+  {
+   "id": "ex-m.permitir.subj.pres.1pl.01",
+   "verbId": "permitir",
+   "formId": "permitir.subj.pres.1pl",
+   "answer": "permitamos",
+   "es": "No es bueno que permitamos a los niños cenar viendo dibujos.",
+   "pl": "Niedobrze, że pozwalamy dzieciom jeść kolację przy bajkach.",
+   "targetStart": 16,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.plantear.cond.1pl.01",
+   "verbId": "plantear",
+   "formId": "plantear.cond.1pl",
+   "answer": "plantearíamos",
+   "es": "Nosotros plantearíamos el problema de otra manera, con ejemplos.",
+   "pl": "My przedstawilibyśmy ten problem inaczej, na przykładach.",
+   "targetStart": 9,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.plantear.imp.neg.3pl.01",
+   "verbId": "plantear",
+   "formId": "plantear.imp.neg.3pl",
+   "answer": "no planteen",
+   "es": "Por favor, no planteen preguntas hasta el final de la charla.",
+   "pl": "Proszę nie zadawać pytań przed końcem wykładu.",
+   "targetStart": 11,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.plantear.plup.2sg.01",
+   "verbId": "plantear",
+   "formId": "plantear.plup.2sg",
+   "answer": "habías planteado",
+   "es": "Ya habías planteado esa duda en la reunión anterior.",
+   "pl": "Zgłosiłeś już tę wątpliwość na poprzednim zebraniu.",
+   "targetStart": 3,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.plantear.subj.pres.3pl.01",
+   "verbId": "plantear",
+   "formId": "plantear.subj.pres.3pl",
+   "answer": "planteen",
+   "es": "El director deja que los alumnos planteen cambios en el horario.",
+   "pl": "Dyrektor pozwala, żeby uczniowie proponowali zmiany w planie lekcji.",
+   "targetStart": 33,
+   "targetEnd": 41
+  },
+  {
+   "id": "ex-m.poder.cond.2sg.01",
+   "verbId": "poder",
+   "formId": "poder.cond.2sg",
+   "answer": "podrías",
+   "es": "¿Podrías bajar un poco la música, por favor?",
+   "pl": "Czy mógłbyś trochę ściszyć muzykę?",
+   "targetStart": 1,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.poder.plup.3sg.01",
+   "verbId": "poder",
+   "formId": "poder.plup.3sg",
+   "answer": "había podido",
+   "es": "Ana me explicó que no había podido llamarme por falta de batería.",
+   "pl": "Ana wyjaśniła mi, że nie mogła zadzwonić, bo padła jej bateria.",
+   "targetStart": 22,
+   "targetEnd": 34
+  },
+  {
+   "id": "ex-m.poder.subj.pres.1pl.01",
+   "verbId": "poder",
+   "formId": "poder.subj.pres.1pl",
+   "answer": "podamos",
+   "es": "Ojalá podamos ver la catedral antes de que cierre.",
+   "pl": "Oby udało nam się zobaczyć katedrę, zanim ją zamkną.",
+   "targetStart": 6,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.ponerse.cond.3pl.01",
+   "verbId": "ponerse",
+   "formId": "ponerse.cond.3pl",
+   "answer": "se pondrían",
+   "es": "Mis abuelos se pondrían muy contentos si los llamaras.",
+   "pl": "Moi dziadkowie bardzo by się ucieszyli, gdybyś do nich zadzwonił.",
+   "targetStart": 12,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.ponerse.imp.neg.2pl.01",
+   "verbId": "ponerse",
+   "formId": "ponerse.imp.neg.2pl",
+   "answer": "no os pongáis",
+   "es": "No os pongáis nerviosos, que el examen es facilísimo.",
+   "pl": "Nie denerwujcie się, egzamin jest bardzo łatwy.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.ponerse.plup.1pl.01",
+   "verbId": "ponerse",
+   "formId": "ponerse.plup.1pl",
+   "answer": "nos habíamos puesto",
+   "es": "Cuando empezó a llover, ya nos habíamos puesto las botas de agua.",
+   "pl": "Kiedy zaczęło padać, zdążyliśmy już włożyć kalosze.",
+   "targetStart": 27,
+   "targetEnd": 46
+  },
+  {
+   "id": "ex-m.ponerse.subj.pres.2pl.01",
+   "verbId": "ponerse",
+   "formId": "ponerse.subj.pres.2pl",
+   "answer": "os pongáis",
+   "es": "Quiero que os pongáis crema antes de ir a la playa.",
+   "pl": "Chcę, żebyście posmarowali się kremem przed pójściem na plażę.",
+   "targetStart": 11,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.preguntar.cond.3pl.01",
+   "verbId": "preguntar",
+   "formId": "preguntar.cond.3pl",
+   "answer": "preguntarían",
+   "es": "Mis padres te preguntarían dónde has estado si te vieran llegar a estas horas.",
+   "pl": "Moi rodzice zapytaliby cię, gdzie byłeś, gdyby zobaczyli, że wracasz o tej porze.",
+   "targetStart": 14,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.preguntar.imp.neg.2pl.01",
+   "verbId": "preguntar",
+   "formId": "preguntar.imp.neg.2pl",
+   "answer": "no preguntéis",
+   "es": "Chicos, no preguntéis a la abuela cuántos años tiene.",
+   "pl": "Dzieci, nie pytajcie babci, ile ma lat.",
+   "targetStart": 8,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.preguntar.plup.1pl.01",
+   "verbId": "preguntar",
+   "formId": "preguntar.plup.1pl",
+   "answer": "habíamos preguntado",
+   "es": "Ya habíamos preguntado el precio cuando apareció el dueño de la tienda.",
+   "pl": "Zapytaliśmy już o cenę, kiedy pojawił się właściciel sklepu.",
+   "targetStart": 3,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.preguntar.subj.pres.2pl.01",
+   "verbId": "preguntar",
+   "formId": "preguntar.subj.pres.2pl",
+   "answer": "preguntéis",
+   "es": "Cuando preguntéis en la recepción, decid que venís de mi parte.",
+   "pl": "Kiedy będziecie pytać w recepcji, powiedzcie, że przychodzicie ode mnie.",
+   "targetStart": 7,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.presentar.cond.2pl.01",
+   "verbId": "presentar",
+   "formId": "presentar.cond.2pl",
+   "answer": "presentaríais",
+   "es": "¿Me presentaríais a vuestra prima en la fiesta?",
+   "pl": "Czy przedstawilibyście mnie na imprezie swojej kuzynce?",
+   "targetStart": 4,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.presentar.imp.neg.3sg.01",
+   "verbId": "presentar",
+   "formId": "presentar.imp.neg.3sg",
+   "answer": "no presente",
+   "es": "No presente la solicitud sin firmarla, porque se la devolverán.",
+   "pl": "Proszę nie składać wniosku bez podpisu, bo go Panu zwrócą.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.presentar.plup.3pl.01",
+   "verbId": "presentar",
+   "formId": "presentar.plup.3pl",
+   "answer": "habían presentado",
+   "es": "Cuando entré, ya habían presentado a los nuevos compañeros.",
+   "pl": "Kiedy wszedłem, nowi koledzy zostali już przedstawieni.",
+   "targetStart": 17,
+   "targetEnd": 34
+  },
+  {
+   "id": "ex-m.presentar.subj.pres.1sg.01",
+   "verbId": "presentar",
+   "formId": "presentar.subj.pres.1sg",
+   "answer": "presente",
+   "es": "El profesor quiere que presente el trabajo el lunes.",
+   "pl": "Nauczyciel chce, żebym przedstawił pracę w poniedziałek.",
+   "targetStart": 23,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.producir.cond.3pl.01",
+   "verbId": "producir",
+   "formId": "producir.cond.3pl",
+   "answer": "producirían",
+   "es": "Con paneles nuevos, las granjas producirían su propia electricidad.",
+   "pl": "Z nowymi panelami gospodarstwa wytwarzałyby własny prąd.",
+   "targetStart": 32,
+   "targetEnd": 43
+  },
+  {
+   "id": "ex-m.producir.imp.neg.3pl.01",
+   "verbId": "producir",
+   "formId": "producir.imp.neg.3pl",
+   "answer": "no produzcan",
+   "es": "No produzcan más cajas de este modelo, por favor.",
+   "pl": "Proszę nie produkować więcej pudełek tego modelu.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.producir.plup.1pl.01",
+   "verbId": "producir",
+   "formId": "producir.plup.1pl",
+   "answer": "habíamos producido",
+   "es": "El año anterior a la sequía habíamos producido el doble de aceite.",
+   "pl": "Rok przed suszą wyprodukowaliśmy dwa razy więcej oliwy.",
+   "targetStart": 28,
+   "targetEnd": 46
+  },
+  {
+   "id": "ex-m.producir.subj.pres.2pl.01",
+   "verbId": "producir",
+   "formId": "producir.subj.pres.2pl",
+   "answer": "produzcáis",
+   "es": "Quizá os paguen más cuando produzcáis suficientes piezas al día.",
+   "pl": "Może zapłacą wam więcej, kiedy będziecie produkować dość części dziennie.",
+   "targetStart": 27,
+   "targetEnd": 37
+  },
+  {
+   "id": "ex-m.quedar.cond.1sg.01",
+   "verbId": "quedar",
+   "formId": "quedar.cond.1sg",
+   "answer": "quedaría",
+   "es": "Yo quedaría con ellos otro día, que hoy estás agotado.",
+   "pl": "Ja umówiłbym się z nimi innego dnia, dziś jesteś wykończony.",
+   "targetStart": 3,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.quedar.imp.neg.2sg.01",
+   "verbId": "quedar",
+   "formId": "quedar.imp.neg.2sg",
+   "answer": "no quedes",
+   "es": "No quedes con nadie el domingo, que tenemos comida familiar.",
+   "pl": "Nie umawiaj się z nikim na niedzielę, mamy rodzinny obiad.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.quedar.plup.2pl.01",
+   "verbId": "quedar",
+   "formId": "quedar.plup.2pl",
+   "answer": "habíais quedado",
+   "es": "Pensaba que habíais quedado a las siete, no a las ocho.",
+   "pl": "Myślałem, że umówiliście się na siódmą, a nie na ósmą.",
+   "targetStart": 12,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.quedar.subj.pres.3sg.01",
+   "verbId": "quedar",
+   "formId": "quedar.subj.pres.3sg",
+   "answer": "quede",
+   "es": "Espero que quede algo de tortilla para la cena.",
+   "pl": "Mam nadzieję, że zostanie trochę tortilli na kolację.",
+   "targetStart": 11,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.quedarse.cond.1pl.01",
+   "verbId": "quedarse",
+   "formId": "quedarse.cond.1pl",
+   "answer": "nos quedaríamos",
+   "es": "Si tuviéramos más días, nos quedaríamos en Cádiz otra semana.",
+   "pl": "Gdybyśmy mieli więcej dni, zostalibyśmy w Kadyksie jeszcze tydzień.",
+   "targetStart": 24,
+   "targetEnd": 39
+  },
+  {
+   "id": "ex-m.quedarse.imp.neg.1pl.01",
+   "verbId": "quedarse",
+   "formId": "quedarse.imp.neg.1pl",
+   "answer": "no nos quedemos",
+   "es": "No nos quedemos en casa con el día tan bueno que hace.",
+   "pl": "Nie siedźmy w domu, kiedy jest taka piękna pogoda.",
+   "targetStart": 0,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.quedarse.plup.2sg.01",
+   "verbId": "quedarse",
+   "formId": "quedarse.plup.2sg",
+   "answer": "te habías quedado",
+   "es": "Me dijeron que te habías quedado en la oficina hasta medianoche.",
+   "pl": "Powiedzieli mi, że zostałeś w biurze do północy.",
+   "targetStart": 15,
+   "targetEnd": 32
+  },
+  {
+   "id": "ex-m.quedarse.subj.pres.3pl.01",
+   "verbId": "quedarse",
+   "formId": "quedarse.subj.pres.3pl",
+   "answer": "se queden",
+   "es": "Es muy tarde, mejor que se queden ustedes a dormir.",
+   "pl": "Jest bardzo późno, lepiej niech Państwo zostaną na noc.",
+   "targetStart": 24,
+   "targetEnd": 33
+  },
+  {
+   "id": "ex-m.querer.cond.1pl.01",
+   "verbId": "querer",
+   "formId": "querer.cond.1pl",
+   "answer": "querríamos",
+   "es": "Querríamos una mesa junto a la ventana, si es posible.",
+   "pl": "Chcielibyśmy stolik przy oknie, jeśli to możliwe.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.querer.plup.2sg.01",
+   "verbId": "querer",
+   "formId": "querer.plup.2sg",
+   "answer": "habías querido",
+   "es": "Me confesaste que siempre habías querido aprender a tocar el piano.",
+   "pl": "Wyznałeś mi, że zawsze chciałeś się nauczyć grać na pianinie.",
+   "targetStart": 26,
+   "targetEnd": 40
+  },
+  {
+   "id": "ex-m.querer.subj.pres.3pl.01",
+   "verbId": "querer",
+   "formId": "querer.subj.pres.3pl",
+   "answer": "quieran",
+   "es": "Puede que los niños quieran quedarse a dormir en casa de Pablo.",
+   "pl": "Możliwe, że dzieci będą chciały zostać na noc u Pabla.",
+   "targetStart": 20,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.quitar.cond.3sg.01",
+   "verbId": "quitar",
+   "formId": "quitar.cond.3sg",
+   "answer": "quitaría",
+   "es": "Mi hermana quitaría ese cuadro del salón ahora mismo.",
+   "pl": "Moja siostra natychmiast zdjęłaby ten obraz ze ściany w salonie.",
+   "targetStart": 11,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.quitar.imp.neg.1pl.01",
+   "verbId": "quitar",
+   "formId": "quitar.imp.neg.1pl",
+   "answer": "no quitemos",
+   "es": "No quitemos las luces de Navidad hasta después de Reyes.",
+   "pl": "Nie zdejmujmy światełek świątecznych wcześniej niż po Trzech Królach.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.quitar.plup.1sg.01",
+   "verbId": "quitar",
+   "formId": "quitar.plup.1sg",
+   "answer": "había quitado",
+   "es": "Ya había quitado la mesa cuando llegó mi cuñado con hambre.",
+   "pl": "Sprzątnąłem już ze stołu, kiedy przyszedł głodny szwagier.",
+   "targetStart": 3,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.quitar.subj.pres.2sg.01",
+   "verbId": "quitar",
+   "formId": "quitar.subj.pres.2sg",
+   "answer": "quites",
+   "es": "La mochila está en mi silla y necesito que la quites.",
+   "pl": "Plecak leży na moim krześle i potrzebuję, żebyś go stamtąd zabrał.",
+   "targetStart": 46,
+   "targetEnd": 52
+  },
+  {
+   "id": "ex-m.quitarse.cond.1sg.01",
+   "verbId": "quitarse",
+   "formId": "quitarse.cond.1sg",
+   "answer": "me quitaría",
+   "es": "Yo me quitaría el abrigo, aquí dentro hace muchísimo calor.",
+   "pl": "Ja bym zdjął płaszcz, tu w środku jest strasznie gorąco.",
+   "targetStart": 3,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.quitarse.imp.neg.3sg.01",
+   "verbId": "quitarse",
+   "formId": "quitarse.imp.neg.3sg",
+   "answer": "no se quite",
+   "es": "No se quite la venda hasta que lo vea el médico.",
+   "pl": "Proszę nie zdejmować bandaża, dopóki nie obejrzy Pana lekarz.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.quitarse.plup.2pl.01",
+   "verbId": "quitarse",
+   "formId": "quitarse.plup.2pl",
+   "answer": "os habíais quitado",
+   "es": "Cuando sonó la alarma, ya os habíais quitado los zapatos.",
+   "pl": "Kiedy włączył się alarm, mieliście już zdjęte buty.",
+   "targetStart": 26,
+   "targetEnd": 44
+  },
+  {
+   "id": "ex-m.quitarse.subj.pres.3sg.01",
+   "verbId": "quitarse",
+   "formId": "quitarse.subj.pres.3sg",
+   "answer": "se quite",
+   "es": "Dile al niño que se quite las botas antes de entrar.",
+   "pl": "Powiedz dziecku, żeby zdjęło buty przed wejściem.",
+   "targetStart": 17,
+   "targetEnd": 25
+  },
+  {
+   "id": "ex-m.recibir.cond.1pl.01",
+   "verbId": "recibir",
+   "formId": "recibir.cond.1pl",
+   "answer": "recibiríamos",
+   "es": "Con la casa arreglada, recibiríamos a los amigos más a menudo.",
+   "pl": "Mając wyremontowany dom, częściej przyjmowalibyśmy przyjaciół.",
+   "targetStart": 23,
+   "targetEnd": 35
+  },
+  {
+   "id": "ex-m.recibir.imp.neg.2pl.01",
+   "verbId": "recibir",
+   "formId": "recibir.imp.neg.2pl",
+   "answer": "no recibáis",
+   "es": "No recibáis a los clientes con esa cara de sueño, por favor.",
+   "pl": "Nie witajcie klientów z taką zaspaną miną, proszę.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.recibir.plup.2sg.01",
+   "verbId": "recibir",
+   "formId": "recibir.plup.2sg",
+   "answer": "habías recibido",
+   "es": "¿Ya habías recibido el paquete cuando te llamó el repartidor?",
+   "pl": "Czy dostałeś już paczkę, kiedy zadzwonił do ciebie kurier?",
+   "targetStart": 4,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.recibir.subj.pres.3pl.01",
+   "verbId": "recibir",
+   "formId": "recibir.subj.pres.3pl",
+   "answer": "reciban",
+   "es": "Ojalá los niños reciban los regalos que han pedido.",
+   "pl": "Oby dzieci dostały prezenty, o które prosiły.",
+   "targetStart": 16,
+   "targetEnd": 23
+  },
+  {
+   "id": "ex-m.recordar.cond.2pl.01",
+   "verbId": "recordar",
+   "formId": "recordar.cond.2pl",
+   "answer": "recordaríais",
+   "es": "Sin las fotos, no recordaríais casi nada de aquel viaje.",
+   "pl": "Bez zdjęć nie pamiętalibyście prawie nic z tamtej podróży.",
+   "targetStart": 18,
+   "targetEnd": 30
+  },
+  {
+   "id": "ex-m.recordar.imp.neg.2sg.01",
+   "verbId": "recordar",
+   "formId": "recordar.imp.neg.2sg",
+   "answer": "no recuerdes",
+   "es": "No recuerdes cosas tristes hoy, que estamos de celebración.",
+   "pl": "Nie wspominaj dziś smutnych rzeczy, przecież świętujemy.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.recordar.plup.3pl.01",
+   "verbId": "recordar",
+   "formId": "recordar.plup.3pl",
+   "answer": "habían recordado",
+   "es": "Mis padres ya me habían recordado la cita dos veces cuando llamó el dentista.",
+   "pl": "Rodzice już dwa razy przypomnieli mi o wizycie, kiedy zadzwonił dentysta.",
+   "targetStart": 17,
+   "targetEnd": 33
+  },
+  {
+   "id": "ex-m.recordar.subj.pres.1sg.01",
+   "verbId": "recordar",
+   "formId": "recordar.subj.pres.1sg",
+   "answer": "recuerde",
+   "es": "¿Quieres que te recuerde la cita mañana por la mañana?",
+   "pl": "Chcesz, żebym jutro rano przypomniał ci o wizycie?",
+   "targetStart": 16,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.referirse.cond.1sg.01",
+   "verbId": "referirse",
+   "formId": "referirse.cond.1sg",
+   "answer": "me referiría",
+   "es": "Yo me referiría primero a los horarios y luego al sueldo.",
+   "pl": "Ja odniósłbym się najpierw do godzin pracy, a potem do pensji.",
+   "targetStart": 3,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.referirse.plup.2pl.01",
+   "verbId": "referirse",
+   "formId": "referirse.plup.2pl",
+   "answer": "os habíais referido",
+   "es": "Protesté porque en el correo anterior os habíais referido a otro precio.",
+   "pl": "Zaprotestowałem, bo w poprzednim mailu mówiliście o innej cenie.",
+   "targetStart": 38,
+   "targetEnd": 57
+  },
+  {
+   "id": "ex-m.referirse.subj.pres.3sg.01",
+   "verbId": "referirse",
+   "formId": "referirse.subj.pres.3sg",
+   "answer": "se refiera",
+   "es": "Cuando mi madre se refiera a la herencia, cambia de tema.",
+   "pl": "Kiedy mama wspomni o spadku, zmień temat.",
+   "targetStart": 16,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.saber.cond.3pl.01",
+   "verbId": "saber",
+   "formId": "saber.cond.3pl",
+   "answer": "sabrían",
+   "es": "Mis padres no sabrían usar esa aplicación sin ayuda.",
+   "pl": "Moi rodzice nie umieliby bez pomocy korzystać z tej aplikacji.",
+   "targetStart": 14,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.saber.plup.1pl.01",
+   "verbId": "saber",
+   "formId": "saber.plup.1pl",
+   "answer": "habíamos sabido",
+   "es": "Antes de hablar con Pedro, nunca habíamos sabido nada de aquella herencia.",
+   "pl": "Przed rozmową z Pedrem nic nigdy nie wiedzieliśmy o tamtym spadku.",
+   "targetStart": 33,
+   "targetEnd": 48
+  },
+  {
+   "id": "ex-m.saber.subj.pres.2pl.01",
+   "verbId": "saber",
+   "formId": "saber.subj.pres.2pl",
+   "answer": "sepáis",
+   "es": "Os lo cuento para que sepáis lo que ha decidido la casera.",
+   "pl": "Mówię wam to, żebyście wiedzieli, co postanowiła właścicielka mieszkania.",
+   "targetStart": 22,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.sacar.cond.2sg.01",
+   "verbId": "sacar",
+   "formId": "sacar.cond.2sg",
+   "answer": "sacarías",
+   "es": "¿Sacarías al perro un momento mientras preparo la cena?",
+   "pl": "Czy wyprowadziłbyś na chwilę psa, kiedy będę szykować kolację?",
+   "targetStart": 1,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.sacar.imp.neg.2pl.01",
+   "verbId": "sacar",
+   "formId": "sacar.imp.neg.2pl",
+   "answer": "no saquéis",
+   "es": "No saquéis los pies de la manta, que hace frío.",
+   "pl": "Nie wystawiajcie stóp spod koca, bo jest zimno.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.sacar.plup.3sg.01",
+   "verbId": "sacar",
+   "formId": "sacar.plup.3sg",
+   "answer": "había sacado",
+   "es": "Mi padre ya había sacado dinero del cajero antes del viaje.",
+   "pl": "Mój tata wypłacił już pieniądze z bankomatu przed podróżą.",
+   "targetStart": 12,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.sacar.subj.pres.1pl.01",
+   "verbId": "sacar",
+   "formId": "sacar.subj.pres.1pl",
+   "answer": "saquemos",
+   "es": "Antes de que saquemos las maletas, busca un sitio para aparcar.",
+   "pl": "Zanim wyjmiemy walizki, poszukaj miejsca do zaparkowania.",
+   "targetStart": 13,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.salir.cond.1pl.01",
+   "verbId": "salir",
+   "formId": "salir.cond.1pl",
+   "answer": "saldríamos",
+   "es": "Acordamos que saldríamos temprano para evitar el atasco.",
+   "pl": "Ustaliliśmy, że wyjedziemy wcześnie, żeby uniknąć korków.",
+   "targetStart": 14,
+   "targetEnd": 24
+  },
+  {
+   "id": "ex-m.salir.imp.neg.2sg.01",
+   "verbId": "salir",
+   "formId": "salir.imp.neg.2sg",
+   "answer": "no salgas",
+   "es": "No salgas sin abrigo, que hace un frío horrible.",
+   "pl": "Nie wychodź bez płaszcza, bo jest okropnie zimno.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.salir.plup.2sg.01",
+   "verbId": "salir",
+   "formId": "salir.plup.2sg",
+   "answer": "habías salido",
+   "es": "Te llamé a las nueve, pero ya habías salido de casa.",
+   "pl": "Dzwoniłem do ciebie o dziewiątej, ale już wyszedłeś z domu.",
+   "targetStart": 30,
+   "targetEnd": 43
+  },
+  {
+   "id": "ex-m.salir.subj.pres.3pl.01",
+   "verbId": "salir",
+   "formId": "salir.subj.pres.3pl",
+   "answer": "salgan",
+   "es": "Cuando salgan del teatro, podemos tomar algo juntos.",
+   "pl": "Kiedy wyjdą z teatru, możemy się razem czegoś napić.",
+   "targetStart": 7,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.seguir.cond.1pl.01",
+   "verbId": "seguir",
+   "formId": "seguir.cond.1pl",
+   "answer": "seguiríamos",
+   "es": "Si no estuviéramos tan cansados, seguiríamos hasta la cima.",
+   "pl": "Gdybyśmy nie byli tak zmęczeni, szlibyśmy dalej aż na szczyt.",
+   "targetStart": 33,
+   "targetEnd": 44
+  },
+  {
+   "id": "ex-m.seguir.imp.neg.3sg.01",
+   "verbId": "seguir",
+   "formId": "seguir.imp.neg.3sg",
+   "answer": "no siga",
+   "es": "No siga por esa calle, que está cortada por obras.",
+   "pl": "Proszę nie iść dalej tą ulicą, jest zamknięta z powodu robót.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.seguir.plup.2sg.01",
+   "verbId": "seguir",
+   "formId": "seguir.plup.2sg",
+   "answer": "habías seguido",
+   "es": "Dijiste que habías seguido las instrucciones al pie de la letra.",
+   "pl": "Powiedziałeś, że postąpiłeś dokładnie według instrukcji.",
+   "targetStart": 12,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.seguir.subj.pres.3pl.01",
+   "verbId": "seguir",
+   "formId": "seguir.subj.pres.3pl",
+   "answer": "sigan",
+   "es": "Para llegar al museo, es mejor que sigan ustedes esta avenida.",
+   "pl": "Żeby dojść do muzeum, najlepiej niech Państwo idą dalej tą aleją.",
+   "targetStart": 35,
+   "targetEnd": 40
+  },
+  {
+   "id": "ex-m.ser.cond.3sg.01",
+   "verbId": "ser",
+   "formId": "ser.cond.3sg",
+   "answer": "sería",
+   "es": "Con un poco más de luz, este salón sería perfecto.",
+   "pl": "Przy odrobinie więcej światła ten salon byłby idealny.",
+   "targetStart": 35,
+   "targetEnd": 40
+  },
+  {
+   "id": "ex-m.ser.imp.neg.3sg.01",
+   "verbId": "ser",
+   "formId": "ser.imp.neg.3sg",
+   "answer": "no sea",
+   "es": "No sea tan duro consigo mismo, usted hizo lo que pudo.",
+   "pl": "Proszę nie być dla siebie tak surowym, zrobił Pan, co mógł.",
+   "targetStart": 0,
+   "targetEnd": 6
+  },
+  {
+   "id": "ex-m.ser.plup.1sg.01",
+   "verbId": "ser",
+   "formId": "ser.plup.1sg",
+   "answer": "había sido",
+   "es": "Antes de abrir la panadería, yo había sido profesora durante diez años.",
+   "pl": "Zanim otworzyłam piekarnię, przez dziesięć lat byłam nauczycielką.",
+   "targetStart": 32,
+   "targetEnd": 42
+  },
+  {
+   "id": "ex-m.ser.subj.pres.2sg.01",
+   "verbId": "ser",
+   "formId": "ser.subj.pres.2sg",
+   "answer": "seas",
+   "es": "Quiero que seas sincero conmigo sobre lo que pasó anoche.",
+   "pl": "Chcę, żebyś był ze mną szczery w sprawie wczorajszego wieczoru.",
+   "targetStart": 11,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.subir.cond.2pl.01",
+   "verbId": "subir",
+   "formId": "subir.cond.2pl",
+   "answer": "subiríais",
+   "es": "¿Subiríais andando hasta el castillo con este sol?",
+   "pl": "Czy weszlibyście pieszo na zamek w takim słońcu?",
+   "targetStart": 1,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.subir.imp.neg.1pl.01",
+   "verbId": "subir",
+   "formId": "subir.imp.neg.1pl",
+   "answer": "no subamos",
+   "es": "No subamos más el volumen, que el bebé está dormido.",
+   "pl": "Nie podgłaśniajmy już, bo dziecko śpi.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.subir.plup.3pl.01",
+   "verbId": "subir",
+   "formId": "subir.plup.3pl",
+   "answer": "habían subido",
+   "es": "Cuando el revisor llegó, todos los pasajeros ya habían subido al tren.",
+   "pl": "Kiedy przyszedł konduktor, wszyscy pasażerowie wsiedli już do pociągu.",
+   "targetStart": 48,
+   "targetEnd": 61
+  },
+  {
+   "id": "ex-m.subir.subj.pres.1sg.01",
+   "verbId": "subir",
+   "formId": "subir.subj.pres.1sg",
+   "answer": "suba",
+   "es": "Mi vecina me pide que suba las bolsas hasta su piso.",
+   "pl": "Sąsiadka prosi mnie, żebym wniósł torby do jej mieszkania.",
+   "targetStart": 22,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.suponer.cond.1sg.01",
+   "verbId": "suponer",
+   "formId": "suponer.cond.1sg",
+   "answer": "supondría",
+   "es": "Yo supondría que el paquete llega mañana, pero no es seguro.",
+   "pl": "Przypuszczałbym, że paczka przyjdzie jutro, ale to nie jest pewne.",
+   "targetStart": 3,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.suponer.imp.neg.3pl.01",
+   "verbId": "suponer",
+   "formId": "suponer.imp.neg.3pl",
+   "answer": "no supongan",
+   "es": "Señores, no supongan que el precio incluye el desayuno.",
+   "pl": "Proszę Państwa, proszę nie zakładać, że cena obejmuje śniadanie.",
+   "targetStart": 9,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.suponer.plup.2pl.01",
+   "verbId": "suponer",
+   "formId": "suponer.plup.2pl",
+   "answer": "habíais supuesto",
+   "es": "Habíais supuesto que la tienda abriría, pero la encontrasteis cerrada.",
+   "pl": "Założyliście z góry, że sklep będzie otwarty, a zastaliście zamknięte drzwi.",
+   "targetStart": 0,
+   "targetEnd": 16
+  },
+  {
+   "id": "ex-m.suponer.subj.pres.3sg.01",
+   "verbId": "suponer",
+   "formId": "suponer.subj.pres.3sg",
+   "answer": "suponga",
+   "es": "No creo que la mudanza suponga un gran problema para ellos.",
+   "pl": "Nie sądzę, żeby przeprowadzka była dla nich dużym problemem.",
+   "targetStart": 23,
+   "targetEnd": 30
+  },
+  {
+   "id": "ex-m.tener.cond.1sg.01",
+   "verbId": "tener",
+   "formId": "tener.cond.1sg",
+   "answer": "tendría",
+   "es": "Si viviera cerca del mar, tendría una barca pequeña.",
+   "pl": "Gdybym mieszkał blisko morza, miałbym małą łódkę.",
+   "targetStart": 26,
+   "targetEnd": 33
+  },
+  {
+   "id": "ex-m.tener.imp.neg.3pl.01",
+   "verbId": "tener",
+   "formId": "tener.imp.neg.3pl",
+   "answer": "no tengan",
+   "es": "No tengan prisa, la visita al museo no acaba hasta las dos.",
+   "pl": "Proszę się nie spieszyć, zwiedzanie muzeum kończy się dopiero o drugiej.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.tener.plup.2pl.01",
+   "verbId": "tener",
+   "formId": "tener.plup.2pl",
+   "answer": "habíais tenido",
+   "es": "Me dijisteis que nunca habíais tenido perro antes de Toby.",
+   "pl": "Powiedzieliście mi, że przed Tobym nigdy nie mieliście psa.",
+   "targetStart": 23,
+   "targetEnd": 37
+  },
+  {
+   "id": "ex-m.tener.subj.pres.3sg.01",
+   "verbId": "tener",
+   "formId": "tener.subj.pres.3sg",
+   "answer": "tenga",
+   "es": "Buscamos un piso que tenga ascensor y mucha luz.",
+   "pl": "Szukamy mieszkania, które ma windę i dużo światła.",
+   "targetStart": 21,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.terminar.cond.3sg.01",
+   "verbId": "terminar",
+   "formId": "terminar.cond.3sg",
+   "answer": "terminaría",
+   "es": "Con un compañero más, Sergio terminaría el informe esta misma tarde.",
+   "pl": "Z jeszcze jednym kolegą do pomocy Sergio skończyłby raport jeszcze dziś po południu.",
+   "targetStart": 29,
+   "targetEnd": 39
+  },
+  {
+   "id": "ex-m.terminar.imp.neg.2pl.01",
+   "verbId": "terminar",
+   "formId": "terminar.imp.neg.2pl",
+   "answer": "no terminéis",
+   "es": "No terminéis el trabajo con prisas, todavía os quedan dos días.",
+   "pl": "Nie kończcie pracy w pośpiechu, macie jeszcze dwa dni.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.terminar.plup.1sg.01",
+   "verbId": "terminar",
+   "formId": "terminar.plup.1sg",
+   "answer": "había terminado",
+   "es": "A las ocho ya había terminado los deberes y puse la tele.",
+   "pl": "O ósmej miałem już odrobione lekcje i włączyłem telewizor.",
+   "targetStart": 14,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.terminar.subj.pres.2sg.01",
+   "verbId": "terminar",
+   "formId": "terminar.subj.pres.2sg",
+   "answer": "termines",
+   "es": "Avísame en cuanto termines de ducharte, que tengo prisa.",
+   "pl": "Daj mi znać, jak tylko skończysz brać prysznic, bo się spieszę.",
+   "targetStart": 18,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.tocar.cond.2sg.01",
+   "verbId": "tocar",
+   "formId": "tocar.cond.2sg",
+   "answer": "tocarías",
+   "es": "¿Tocarías algo con la guitarra para animar la fiesta?",
+   "pl": "Czy zagrałbyś coś na gitarze, żeby rozkręcić imprezę?",
+   "targetStart": 1,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.tocar.imp.neg.3sg.01",
+   "verbId": "tocar",
+   "formId": "tocar.imp.neg.3sg",
+   "answer": "no toque",
+   "es": "Señor, no toque la barandilla, la pintura todavía está fresca.",
+   "pl": "Proszę pana, proszę nie dotykać poręczy, farba jest jeszcze świeża.",
+   "targetStart": 7,
+   "targetEnd": 15
+  },
+  {
+   "id": "ex-m.tocar.plup.3sg.01",
+   "verbId": "tocar",
+   "formId": "tocar.plup.3sg",
+   "answer": "había tocado",
+   "es": "Antes de la boda, Elena nunca había tocado el piano en público.",
+   "pl": "Przed ślubem Elena nigdy jeszcze nie grała publicznie na pianinie.",
+   "targetStart": 30,
+   "targetEnd": 42
+  },
+  {
+   "id": "ex-m.tocar.subj.pres.1pl.01",
+   "verbId": "tocar",
+   "formId": "tocar.subj.pres.1pl",
+   "answer": "toquemos",
+   "es": "El guardia del museo vigila para que no toquemos las esculturas.",
+   "pl": "Strażnik w muzeum pilnuje, żebyśmy nie dotykali rzeźb.",
+   "targetStart": 40,
+   "targetEnd": 48
+  },
+  {
+   "id": "ex-m.tomar.cond.1pl.01",
+   "verbId": "tomar",
+   "formId": "tomar.cond.1pl",
+   "answer": "tomaríamos",
+   "es": "Nosotros tomaríamos dos cafés con leche, si no es molestia.",
+   "pl": "Poprosilibyśmy dwie kawy z mlekiem, jeśli to nie kłopot.",
+   "targetStart": 9,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.tomar.imp.neg.2sg.01",
+   "verbId": "tomar",
+   "formId": "tomar.imp.neg.2sg",
+   "answer": "no tomes",
+   "es": "No tomes café tan tarde, que luego no duermes.",
+   "pl": "Nie pij kawy tak późno, bo potem nie śpisz.",
+   "targetStart": 0,
+   "targetEnd": 8
+  },
+  {
+   "id": "ex-m.tomar.plup.2sg.01",
+   "verbId": "tomar",
+   "formId": "tomar.plup.2sg",
+   "answer": "habías tomado",
+   "es": "El médico preguntó si habías tomado algo para la fiebre.",
+   "pl": "Lekarz zapytał, czy brałeś już coś na gorączkę.",
+   "targetStart": 22,
+   "targetEnd": 35
+  },
+  {
+   "id": "ex-m.tomar.subj.pres.3pl.01",
+   "verbId": "tomar",
+   "formId": "tomar.subj.pres.3pl",
+   "answer": "tomen",
+   "es": "El médico recomienda que tomen ustedes mucha agua.",
+   "pl": "Lekarz zaleca, żeby Państwo pili dużo wody.",
+   "targetStart": 25,
+   "targetEnd": 30
+  },
+  {
+   "id": "ex-m.trabajar.cond.2pl.01",
+   "verbId": "trabajar",
+   "formId": "trabajar.cond.2pl",
+   "answer": "trabajaríais",
+   "es": "¿Trabajaríais un domingo si os pagaran el doble?",
+   "pl": "Czy pracowalibyście w niedzielę, gdyby płacili wam podwójnie?",
+   "targetStart": 1,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.trabajar.imp.neg.1pl.01",
+   "verbId": "trabajar",
+   "formId": "trabajar.imp.neg.1pl",
+   "answer": "no trabajemos",
+   "es": "No trabajemos más por hoy, que ya es de noche.",
+   "pl": "Nie pracujmy już dzisiaj, jest już ciemno.",
+   "targetStart": 0,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.trabajar.plup.3pl.01",
+   "verbId": "trabajar",
+   "formId": "trabajar.plup.3pl",
+   "answer": "habían trabajado",
+   "es": "Mis dos tíos habían trabajado en la mina antes de emigrar.",
+   "pl": "Moi dwaj wujkowie przed emigracją pracowali w kopalni.",
+   "targetStart": 13,
+   "targetEnd": 29
+  },
+  {
+   "id": "ex-m.trabajar.subj.pres.1sg.01",
+   "verbId": "trabajar",
+   "formId": "trabajar.subj.pres.1sg",
+   "answer": "trabaje",
+   "es": "Mi jefa quiere que trabaje desde casa los viernes.",
+   "pl": "Szefowa chce, żebym w piątki pracował z domu.",
+   "targetStart": 19,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.traer.cond.3pl.01",
+   "verbId": "traer",
+   "formId": "traer.cond.3pl",
+   "answer": "traerían",
+   "es": "Mis primos dijeron que traerían el postre el sábado.",
+   "pl": "Moi kuzyni powiedzieli, że przyniosą deser w sobotę.",
+   "targetStart": 23,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.traer.imp.neg.1pl.01",
+   "verbId": "traer",
+   "formId": "traer.imp.neg.1pl",
+   "answer": "no traigamos",
+   "es": "No traigamos más sillas al salón, que ya no cabe nadie.",
+   "pl": "Nie przynośmy więcej krzeseł do salonu, bo już nikt się nie zmieści.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.traer.plup.1pl.01",
+   "verbId": "traer",
+   "formId": "traer.plup.1pl",
+   "answer": "habíamos traído",
+   "es": "Cuando los invitados llegaron, ya habíamos traído las sillas del garaje.",
+   "pl": "Kiedy goście przyszli, przynieśliśmy już krzesła z garażu.",
+   "targetStart": 34,
+   "targetEnd": 49
+  },
+  {
+   "id": "ex-m.traer.subj.pres.2pl.01",
+   "verbId": "traer",
+   "formId": "traer.subj.pres.2pl",
+   "answer": "traigáis",
+   "es": "Necesito que traigáis el pasaporte a la oficina mañana.",
+   "pl": "Potrzebuję, żebyście jutro przynieśli paszporty do biura.",
+   "targetStart": 13,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.tratar.cond.2pl.01",
+   "verbId": "tratar",
+   "formId": "tratar.cond.2pl",
+   "answer": "trataríais",
+   "es": "Si fuera vuestro hijo, lo trataríais con más paciencia.",
+   "pl": "Gdyby to był wasz syn, traktowalibyście go z większą cierpliwością.",
+   "targetStart": 26,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.tratar.imp.neg.3pl.01",
+   "verbId": "tratar",
+   "formId": "tratar.imp.neg.3pl",
+   "answer": "no traten",
+   "es": "No traten de abrir esa puerta, está rota por dentro.",
+   "pl": "Proszę nie próbować otwierać tych drzwi, są zepsute od środka.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.tratar.plup.3pl.01",
+   "verbId": "tratar",
+   "formId": "tratar.plup.3pl",
+   "answer": "habían tratado",
+   "es": "Mis vecinos habían tratado de arreglar la tubería antes de llamarme.",
+   "pl": "Sąsiedzi próbowali naprawić rurę, zanim do mnie zadzwonili.",
+   "targetStart": 12,
+   "targetEnd": 26
+  },
+  {
+   "id": "ex-m.tratar.subj.pres.1sg.01",
+   "verbId": "tratar",
+   "formId": "tratar.subj.pres.1sg",
+   "answer": "trate",
+   "es": "Mi hermana me pide que trate mejor a su novio.",
+   "pl": "Siostra prosi mnie, żebym lepiej traktował jej chłopaka.",
+   "targetStart": 23,
+   "targetEnd": 28
+  },
+  {
+   "id": "ex-m.utilizar.cond.1sg.01",
+   "verbId": "utilizar",
+   "formId": "utilizar.cond.1sg",
+   "answer": "utilizaría",
+   "es": "Yo utilizaría menos sal en la tortilla la próxima vez.",
+   "pl": "Następnym razem dodałbym do tortilli mniej soli.",
+   "targetStart": 3,
+   "targetEnd": 13
+  },
+  {
+   "id": "ex-m.utilizar.imp.neg.2pl.01",
+   "verbId": "utilizar",
+   "formId": "utilizar.imp.neg.2pl",
+   "answer": "no utilicéis",
+   "es": "No utilicéis el ascensor mientras estén pintando la escalera.",
+   "pl": "Nie korzystajcie z windy, dopóki malują klatkę schodową.",
+   "targetStart": 0,
+   "targetEnd": 12
+  },
+  {
+   "id": "ex-m.utilizar.plup.2pl.01",
+   "verbId": "utilizar",
+   "formId": "utilizar.plup.2pl",
+   "answer": "habíais utilizado",
+   "es": "El técnico vio que habíais utilizado un cable que no servía.",
+   "pl": "Technik zauważył, że użyliście kabla, który się nie nadawał.",
+   "targetStart": 19,
+   "targetEnd": 36
+  },
+  {
+   "id": "ex-m.utilizar.subj.pres.3sg.01",
+   "verbId": "utilizar",
+   "formId": "utilizar.subj.pres.3sg",
+   "answer": "utilice",
+   "es": "El manual recomienda que se utilice solo agua destilada.",
+   "pl": "Instrukcja zaleca, żeby używać wyłącznie wody destylowanej.",
+   "targetStart": 28,
+   "targetEnd": 35
+  },
+  {
+   "id": "ex-m.valer.cond.3sg.01",
+   "verbId": "valer",
+   "formId": "valer.cond.3sg",
+   "answer": "valdría",
+   "es": "Hoy este piso valdría el doble que hace diez años.",
+   "pl": "Dziś to mieszkanie byłoby warte dwa razy więcej niż dziesięć lat temu.",
+   "targetStart": 14,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.valer.plup.1sg.01",
+   "verbId": "valer",
+   "formId": "valer.plup.1sg",
+   "answer": "había valido",
+   "es": "Yo nunca había valido para los deportes hasta que probé la natación.",
+   "pl": "Dopóki nie spróbowałem pływania, zupełnie nie nadawałem się do sportu.",
+   "targetStart": 9,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.valer.subj.pres.2sg.01",
+   "verbId": "valer",
+   "formId": "valer.subj.pres.2sg",
+   "answer": "valgas",
+   "es": "No creo que valgas menos que ellos por no tener carrera.",
+   "pl": "Nie uważam, żebyś był mniej wart od nich przez brak studiów.",
+   "targetStart": 12,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.vender.cond.2sg.01",
+   "verbId": "vender",
+   "formId": "vender.cond.2sg",
+   "answer": "venderías",
+   "es": "¿Venderías la casa del pueblo si te ofrecieran un buen precio?",
+   "pl": "Czy sprzedałbyś dom na wsi, gdyby zaproponowali ci dobrą cenę?",
+   "targetStart": 1,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.vender.imp.neg.2sg.01",
+   "verbId": "vender",
+   "formId": "vender.imp.neg.2sg",
+   "answer": "no vendas",
+   "es": "No vendas la moto sin comparar primero varias ofertas.",
+   "pl": "Nie sprzedawaj motocykla bez wcześniejszego porównania kilku ofert.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.vender.plup.3sg.01",
+   "verbId": "vender",
+   "formId": "vender.plup.3sg",
+   "answer": "había vendido",
+   "es": "Cuando fui a por la bici, el dueño ya la había vendido.",
+   "pl": "Kiedy poszedłem po rower, właściciel już go sprzedał.",
+   "targetStart": 41,
+   "targetEnd": 54
+  },
+  {
+   "id": "ex-m.vender.subj.pres.1pl.01",
+   "verbId": "vender",
+   "formId": "vender.subj.pres.1pl",
+   "answer": "vendamos",
+   "es": "No creo que vendamos todas las rosquillas antes del mediodía.",
+   "pl": "Nie sądzę, żebyśmy sprzedali wszystkie obwarzanki przed południem.",
+   "targetStart": 12,
+   "targetEnd": 20
+  },
+  {
+   "id": "ex-m.venir.cond.2pl.01",
+   "verbId": "venir",
+   "formId": "venir.cond.2pl",
+   "answer": "vendríais",
+   "es": "¿Vendríais al cine con nosotros el viernes por la noche?",
+   "pl": "Czy poszlibyście z nami do kina w piątek wieczorem?",
+   "targetStart": 1,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.venir.imp.neg.2sg.01",
+   "verbId": "venir",
+   "formId": "venir.imp.neg.2sg",
+   "answer": "no vengas",
+   "es": "No vengas en coche, que aquí no se puede aparcar.",
+   "pl": "Nie przyjeżdżaj samochodem, bo tu nie da się zaparkować.",
+   "targetStart": 0,
+   "targetEnd": 9
+  },
+  {
+   "id": "ex-m.venir.plup.3pl.01",
+   "verbId": "venir",
+   "formId": "venir.plup.3pl",
+   "answer": "habían venido",
+   "es": "Me sorprendió saber que mis primos habían venido desde Canarias.",
+   "pl": "Zdziwiło mnie, że moi kuzyni przyjechali aż z Wysp Kanaryjskich.",
+   "targetStart": 35,
+   "targetEnd": 48
+  },
+  {
+   "id": "ex-m.venir.subj.pres.1sg.01",
+   "verbId": "venir",
+   "formId": "venir.subj.pres.1sg",
+   "answer": "venga",
+   "es": "¿Quieres que venga mañana a ayudarte con la mudanza?",
+   "pl": "Chcesz, żebym przyszedł jutro pomóc ci w przeprowadzce?",
+   "targetStart": 13,
+   "targetEnd": 18
+  },
+  {
+   "id": "ex-m.ver.cond.3sg.01",
+   "verbId": "ver",
+   "formId": "ver.cond.3sg",
+   "answer": "vería",
+   "es": "Cualquier médico vería que necesitas descansar unos días.",
+   "pl": "Każdy lekarz zauważyłby, że potrzebujesz kilku dni odpoczynku.",
+   "targetStart": 17,
+   "targetEnd": 22
+  },
+  {
+   "id": "ex-m.ver.imp.neg.3pl.01",
+   "verbId": "ver",
+   "formId": "ver.imp.neg.3pl",
+   "answer": "no vean",
+   "es": "No vean el final sin mí, vuelvo en cinco minutos.",
+   "pl": "Proszę nie oglądać zakończenia beze mnie, wracam za pięć minut.",
+   "targetStart": 0,
+   "targetEnd": 7
+  },
+  {
+   "id": "ex-m.ver.plup.1sg.01",
+   "verbId": "ver",
+   "formId": "ver.plup.1sg",
+   "answer": "había visto",
+   "es": "Hasta aquel verano, yo nunca había visto una ballena de cerca.",
+   "pl": "Do tamtego lata nigdy wcześniej nie widziałem wieloryba z bliska.",
+   "targetStart": 29,
+   "targetEnd": 40
+  },
+  {
+   "id": "ex-m.ver.subj.pres.2sg.01",
+   "verbId": "ver",
+   "formId": "ver.subj.pres.2sg",
+   "answer": "veas",
+   "es": "Te mando una foto para que veas cómo ha quedado la cocina.",
+   "pl": "Wysyłam ci zdjęcie, żebyś zobaczył, jak wyszła kuchnia.",
+   "targetStart": 27,
+   "targetEnd": 31
+  },
+  {
+   "id": "ex-m.vivir.cond.2pl.01",
+   "verbId": "vivir",
+   "formId": "vivir.cond.2pl",
+   "answer": "viviríais",
+   "es": "¿Viviríais en un barco si pudierais?",
+   "pl": "Czy mieszkalibyście na łodzi, gdybyście mogli?",
+   "targetStart": 1,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.vivir.imp.neg.3pl.01",
+   "verbId": "vivir",
+   "formId": "vivir.imp.neg.3pl",
+   "answer": "no vivan",
+   "es": "Disfruten de la jubilación y no vivan pendientes del reloj.",
+   "pl": "Proszę cieszyć się emeryturą i nie żyć z zegarkiem w ręku.",
+   "targetStart": 29,
+   "targetEnd": 37
+  },
+  {
+   "id": "ex-m.vivir.plup.3pl.01",
+   "verbId": "vivir",
+   "formId": "vivir.plup.3pl",
+   "answer": "habían vivido",
+   "es": "Antes de mudarse a Madrid, habían vivido en un pueblo diminuto.",
+   "pl": "Przed przeprowadzką do Madrytu mieszkali w maleńkiej wiosce.",
+   "targetStart": 27,
+   "targetEnd": 40
+  },
+  {
+   "id": "ex-m.vivir.subj.pres.1sg.01",
+   "verbId": "vivir",
+   "formId": "vivir.subj.pres.1sg",
+   "answer": "viva",
+   "es": "Mi madre no quiere que viva tan lejos de ella.",
+   "pl": "Mama nie chce, żebym mieszkał tak daleko od niej.",
+   "targetStart": 23,
+   "targetEnd": 27
+  },
+  {
+   "id": "ex-m.volver.cond.3sg.01",
+   "verbId": "volver",
+   "formId": "volver.cond.3sg",
+   "answer": "volvería",
+   "es": "Prometió que volvería antes de la hora de cenar.",
+   "pl": "Obiecał, że wróci przed kolacją.",
+   "targetStart": 13,
+   "targetEnd": 21
+  },
+  {
+   "id": "ex-m.volver.imp.neg.1pl.01",
+   "verbId": "volver",
+   "formId": "volver.imp.neg.1pl",
+   "answer": "no volvamos",
+   "es": "No volvamos a ese hotel, que las camas eran malísimas.",
+   "pl": "Nie wracajmy do tego hotelu, łóżka były fatalne.",
+   "targetStart": 0,
+   "targetEnd": 11
+  },
+  {
+   "id": "ex-m.volver.plup.1sg.01",
+   "verbId": "volver",
+   "formId": "volver.plup.1sg",
+   "answer": "había vuelto",
+   "es": "Hasta la boda de mi prima, no había vuelto al pueblo.",
+   "pl": "Aż do ślubu kuzynki ani razu wcześniej nie wróciłem na wieś.",
+   "targetStart": 30,
+   "targetEnd": 42
+  },
+  {
+   "id": "ex-m.volver.subj.pres.2sg.01",
+   "verbId": "volver",
+   "formId": "volver.subj.pres.2sg",
+   "answer": "vuelvas",
+   "es": "Cuando vuelvas del trabajo, compra leche y huevos.",
+   "pl": "Kiedy będziesz wracać z pracy, kup mleko i jajka.",
+   "targetStart": 7,
+   "targetEnd": 14
+  },
+  {
+   "id": "ex-m.votar.cond.1pl.01",
+   "verbId": "votar",
+   "formId": "votar.cond.1pl",
+   "answer": "votaríamos",
+   "es": "Nosotros votaríamos por la paella, pero manda la mayoría.",
+   "pl": "My głosowalibyśmy za paellą, ale decyduje większość.",
+   "targetStart": 9,
+   "targetEnd": 19
+  },
+  {
+   "id": "ex-m.votar.imp.neg.1pl.01",
+   "verbId": "votar",
+   "formId": "votar.imp.neg.1pl",
+   "answer": "no votemos",
+   "es": "No votemos todavía, que falta por llegar la vecina del tercero.",
+   "pl": "Nie głosujmy jeszcze, bo brakuje sąsiadki z trzeciego piętra.",
+   "targetStart": 0,
+   "targetEnd": 10
+  },
+  {
+   "id": "ex-m.votar.plup.2sg.01",
+   "verbId": "votar",
+   "formId": "votar.plup.2sg",
+   "answer": "habías votado",
+   "es": "¿Ya habías votado cuando cerraron el colegio electoral?",
+   "pl": "Czy zdążyłeś już zagłosować, kiedy zamknęli lokal wyborczy?",
+   "targetStart": 4,
+   "targetEnd": 17
+  },
+  {
+   "id": "ex-m.votar.subj.pres.3pl.01",
+   "verbId": "votar",
+   "formId": "votar.subj.pres.3pl",
+   "answer": "voten",
+   "es": "El presidente de la comunidad quiere que todos los vecinos voten hoy.",
+   "pl": "Przewodniczący wspólnoty chce, żeby wszyscy sąsiedzi zagłosowali dzisiaj.",
+   "targetStart": 59,
+   "targetEnd": 64
+  }
+ ]
+}

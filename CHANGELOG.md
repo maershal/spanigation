@@ -161,3 +161,5 @@
 - Suwak czasu po przesunięciu przewija do zdania, a „Domino” po zmianie wraca do zmienionego kafelka.
 - Po błędnym wpisie w ćwiczeniach i quizach widać różnicę litera pod literą, przyczynę błędu i „Krok po kroku” do budowy formy.
 - W „Mówię”, gdy telefon nie rozpozna formy, można wybrać „Powiedziałem dobrze”.
+- Biblioteka ma 550 czasowników. 120 nowych i czasowniki 401–430 mają dziesięć czasów i zdania w każdym z nich.
+- 100 najczęstszych czasowników ma zdania także w *condicional*, zakazach, *subjuntivo presente* i *pluscuamperfecto*, a quizy 128 nowych pytań o te czasy.

@@ -18,7 +18,7 @@ class BundledLibraryTest {
         for (release in APPROVED_LIBRARY) {
             assertEquals(release.packId, release.contentHash, contentHash(Packs.bundled(release.packId)))
         }
-        assertEquals(35, APPROVED_LIBRARY.map { it.packId }.distinct().size)
+        assertEquals(41, APPROVED_LIBRARY.map { it.packId }.distinct().size)
     }
 
     @Test
@@ -33,7 +33,7 @@ class BundledLibraryTest {
             assertEquals("Nothing twice", it.size, it.distinct().size)
         }.size
         assertEquals(
-            listOf(430, 23512, 23478, 10, 108, 508, 2338),
+            listOf(550, 31052, 31018, 10, 236, 563, 4196),
             listOf(
                 total { it.verbs }, total { it.forms }, total { it.builds }, total { it.notes }, total { it.exercises },
                 total { it.notApplicable }, total { it.examples },
@@ -41,7 +41,7 @@ class BundledLibraryTest {
         )
         val placedLater = additions.flatMap { it.ranks.keys }.toSet()
         assertEquals("The deck gives its verbs without places", starter.verbs.map { it.id }.toSet(), placedLater)
-        val everyVerb = valid(Packs.future).verbs + valid(Packs.moreEverydayVerbs).verbs
+        val everyVerb = valid(Packs.future).verbs + valid(Packs.moreEverydayVerbs).verbs + valid(Packs.bundled("czasowniki-431-550")).verbs
         assertEquals(everyVerb.associate { it.id to it.rank }, joiner.known.verbs.mapValues { it.value.rank })
     }
 

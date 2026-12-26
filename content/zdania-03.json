@@ -1,0 +1,1419 @@
+{
+ "schemaVersion": 1,
+ "packId": "zdania-03",
+ "titlePl": "Zdania z luką – cztery nowsze czasy",
+ "locale": "es-ES",
+ "source": "Zdania z paczki „Przykłady zdań – cztery nowsze czasy, 100 czasowników”, objaśnienia napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-26.",
+ "verbs": [],
+ "forms": [],
+ "exercises": [
+  {
+   "id": "zdania-03.001",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ser.plup.1sg"
+   ],
+   "es": "Antes de abrir la panadería, yo ___ profesora durante diez años.",
+   "pl": "Zanim otworzyłam piekarnię, przez dziesięć lat byłam nauczycielką.",
+   "whyPl": "Bycie nauczycielką skończyło się przed otwarciem piekarni, które też jest w przeszłości, więc pluscuamperfecto: había sido."
+  },
+  {
+   "id": "zdania-03.002",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ser.imp.neg.3sg"
+   ],
+   "es": "___ tan duro consigo mismo, usted hizo lo que pudo.",
+   "pl": "Proszę nie być dla siebie tak surowym, zrobił Pan, co mógł.",
+   "whyPl": "To uprzejmy zakaz skierowany do usted, więc po no stoi subjuntivo: no sea."
+  },
+  {
+   "id": "zdania-03.003",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "tener.plup.2pl"
+   ],
+   "es": "Me dijisteis que nunca ___ perro antes de Toby.",
+   "pl": "Powiedzieliście mi, że przed Tobym nigdy nie mieliście psa.",
+   "whyPl": "Brak psa dotyczy czasu wcześniejszego niż moment, w którym o tym mówiliście, więc pluscuamperfecto: habíais tenido."
+  },
+  {
+   "id": "zdania-03.004",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "tener.imp.neg.3pl"
+   ],
+   "es": "___ prisa, la visita al museo no acaba hasta las dos.",
+   "pl": "Proszę się nie spieszyć, zwiedzanie muzeum kończy się dopiero o drugiej.",
+   "whyPl": "To grzeczny zakaz do ustedes, dlatego po no stoi subjuntivo: no tengan."
+  },
+  {
+   "id": "zdania-03.005",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "estar.subj.pres.1pl"
+   ],
+   "es": "El fotógrafo quiere que ___ en la iglesia antes de las doce.",
+   "pl": "Fotograf chce, żebyśmy byli w kościele przed dwunastą.",
+   "whyPl": "Po quiere que, gdy chodzi o inne osoby niż fotograf, stoi subjuntivo: estemos."
+  },
+  {
+   "id": "zdania-03.006",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ir.cond.1pl"
+   ],
+   "es": "Si no lloviera tanto, ___ andando hasta el mercado.",
+   "pl": "Gdyby tak nie padało, poszlibyśmy na targ pieszo.",
+   "whyPl": "Zdanie z si i imperfecto de subjuntivo opisuje sytuację wyobrażoną, więc skutek jest w condicional: iríamos."
+  },
+  {
+   "id": "zdania-03.007",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "irse.plup.3sg"
+   ],
+   "es": "Cuando llegué a la estación, mi hermano ya ___.",
+   "pl": "Kiedy dotarłem na dworzec, mój brat już odjechał.",
+   "whyPl": "Brat odjechał, zanim dotarłem na dworzec. Wcześniejsze z dwóch przeszłych zdarzeń to pluscuamperfecto: se había ido."
+  },
+  {
+   "id": "zdania-03.008",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "irse.imp.neg.2pl"
+   ],
+   "es": "___ todavía, que falta sacar la tarta.",
+   "pl": "Nie idźcie jeszcze, został do podania tort.",
+   "whyPl": "To zakaz dla vosotros, więc po no stoi subjuntivo, a zaimek os jest przed czasownikiem: no os vayáis."
+  },
+  {
+   "id": "zdania-03.009",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "decir.subj.pres.2sg"
+   ],
+   "es": "Necesito que me ___ a qué hora sale el autobús.",
+   "pl": "Potrzebuję, żebyś mi powiedział, o której odjeżdża autobus.",
+   "whyPl": "Po necesito que, gdy podmioty są różne, stoi subjuntivo: digas."
+  },
+  {
+   "id": "zdania-03.010",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "hacer.cond.3pl"
+   ],
+   "es": "Con más tiempo, mis vecinos ___ la reforma ellos mismos.",
+   "pl": "Mając więcej czasu, moi sąsiedzi sami zrobiliby remont.",
+   "whyPl": "To przypuszczenie o sytuacji, której nie ma, bo sąsiedzi nie mają tyle czasu, więc condicional: harían."
+  },
+  {
+   "id": "zdania-03.011",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "poder.plup.3sg"
+   ],
+   "es": "Ana me explicó que no ___ llamarme por falta de batería.",
+   "pl": "Ana wyjaśniła mi, że nie mogła zadzwonić, bo padła jej bateria.",
+   "whyPl": "Niemożność zadzwonienia była wcześniej niż wyjaśnienie Any, więc pluscuamperfecto: había podido."
+  },
+  {
+   "id": "zdania-03.012",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ver.plup.1sg"
+   ],
+   "es": "Hasta aquel verano, yo nunca ___ una ballena de cerca.",
+   "pl": "Do tamtego lata nigdy wcześniej nie widziałem wieloryba z bliska.",
+   "whyPl": "Chodzi o czas przed tamtym latem, które samo należy do przeszłości, więc pluscuamperfecto: había visto."
+  },
+  {
+   "id": "zdania-03.013",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ver.imp.neg.3pl"
+   ],
+   "es": "___ el final sin mí, vuelvo en cinco minutos.",
+   "pl": "Proszę nie oglądać zakończenia beze mnie, wracam za pięć minut.",
+   "whyPl": "To zakaz skierowany do ustedes, więc po no stoi subjuntivo: no vean."
+  },
+  {
+   "id": "zdania-03.014",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "saber.subj.pres.2pl"
+   ],
+   "es": "Os lo cuento para que ___ lo que ha decidido la casera.",
+   "pl": "Mówię wam to, żebyście wiedzieli, co postanowiła właścicielka mieszkania.",
+   "whyPl": "Po para que, wyrażającym cel, stoi subjuntivo: sepáis."
+  },
+  {
+   "id": "zdania-03.015",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "dar.subj.pres.3sg"
+   ],
+   "es": "Espero que el dentista me ___ cita para esta semana.",
+   "pl": "Mam nadzieję, że dentysta da mi termin w tym tygodniu.",
+   "whyPl": "Espero que wyraża nadzieję na działanie innej osoby, więc stoi po nim subjuntivo: dé."
+  },
+  {
+   "id": "zdania-03.016",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "querer.cond.1pl"
+   ],
+   "es": "___ una mesa junto a la ventana, si es posible.",
+   "pl": "Chcielibyśmy stolik przy oknie, jeśli to możliwe.",
+   "whyPl": "To uprzejma prośba w restauracji lub kawiarni, więc zamiast queremos stoi condicional: querríamos."
+  },
+  {
+   "id": "zdania-03.017",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "creer.cond.2pl"
+   ],
+   "es": "No os ___ lo que me ha pasado en el metro.",
+   "pl": "Nie uwierzylibyście, co mi się przydarzyło w metrze.",
+   "whyPl": "To przypuszczenie o reakcji słuchaczy na historię, której jeszcze nie znają, więc condicional: creeríais."
+  },
+  {
+   "id": "zdania-03.018",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ponerse.plup.1pl"
+   ],
+   "es": "Cuando empezó a llover, ya ___ las botas de agua.",
+   "pl": "Kiedy zaczęło padać, zdążyliśmy już włożyć kalosze.",
+   "whyPl": "Włożyliśmy kalosze, zanim zaczęło padać, a oba zdarzenia są przeszłe, więc pluscuamperfecto: nos habíamos puesto."
+  },
+  {
+   "id": "zdania-03.019",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ponerse.imp.neg.2pl"
+   ],
+   "es": "___ nerviosos, que el examen es facilísimo.",
+   "pl": "Nie denerwujcie się, egzamin jest bardzo łatwy.",
+   "whyPl": "To zakaz dla vosotros, więc po no stoi subjuntivo, a zaimek os jest przed czasownikiem: no os pongáis."
+  },
+  {
+   "id": "zdania-03.020",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "hablar.subj.pres.1pl"
+   ],
+   "es": "Es importante que ___ de las vacaciones antes de mayo.",
+   "pl": "Ważne, żebyśmy porozmawiali o wakacjach przed majem.",
+   "whyPl": "Po es importante que, gdy chodzi o konkretne osoby, stoi subjuntivo: hablemos."
+  },
+  {
+   "id": "zdania-03.021",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "pasar.cond.2pl"
+   ],
+   "es": "¿___ la Nochevieja con nosotros en la sierra?",
+   "pl": "Czy spędzilibyście z nami sylwestra w górach?",
+   "whyPl": "To uprzejme zaproszenie, które brzmi łagodniej niż w czasie teraźniejszym, więc condicional: pasaríais."
+  },
+  {
+   "id": "zdania-03.022",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "venir.plup.3pl"
+   ],
+   "es": "Me sorprendió saber que mis primos ___ desde Canarias.",
+   "pl": "Zdziwiło mnie, że moi kuzyni przyjechali aż z Wysp Kanaryjskich.",
+   "whyPl": "Przyjazd kuzynów nastąpił przed chwilą, w której się o nim dowiedziałem, więc pluscuamperfecto: habían venido."
+  },
+  {
+   "id": "zdania-03.023",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "venir.imp.neg.2sg"
+   ],
+   "es": "___ en coche, que aquí no se puede aparcar.",
+   "pl": "Nie przyjeżdżaj samochodem, bo tu nie da się zaparkować.",
+   "whyPl": "To zakaz skierowany do tú, więc po no stoi forma subjuntivo: no vengas."
+  },
+  {
+   "id": "zdania-03.024",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "parecer.subj.pres.2pl"
+   ],
+   "es": "Peinaos un poco para que no ___ recién levantados.",
+   "pl": "Uczeszcie się trochę, żebyście nie wyglądali jak prosto z łóżka.",
+   "whyPl": "Po para que, wyrażającym cel, stoi subjuntivo: parezcáis."
+  },
+  {
+   "id": "zdania-03.025",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "parecerse.subj.pres.3sg"
+   ],
+   "es": "Mi marido quiere que el niño ___ a él.",
+   "pl": "Mój mąż chce, żeby dziecko było do niego podobne.",
+   "whyPl": "Po quiere que, gdy podmioty są różne, stoi subjuntivo: se parezca."
+  },
+  {
+   "id": "zdania-03.026",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "quedar.subj.pres.3sg"
+   ],
+   "es": "Espero que ___ algo de tortilla para la cena.",
+   "pl": "Mam nadzieję, że zostanie trochę tortilli na kolację.",
+   "whyPl": "Espero que wyraża nadzieję na coś, co nie jest pewne, więc stoi po nim subjuntivo: quede."
+  },
+  {
+   "id": "zdania-03.027",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "quedarse.cond.1pl"
+   ],
+   "es": "Si tuviéramos más días, ___ en Cádiz otra semana.",
+   "pl": "Gdybyśmy mieli więcej dni, zostalibyśmy w Kadyksie jeszcze tydzień.",
+   "whyPl": "Warunek z si i imperfecto de subjuntivo jest hipotetyczny, więc skutek stoi w condicional: nos quedaríamos."
+  },
+  {
+   "id": "zdania-03.028",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "llevar.plup.2sg"
+   ],
+   "es": "¿No me dijiste que ya ___ el coche al taller?",
+   "pl": "Czy nie mówiłeś mi, że już odstawiłeś samochód do warsztatu?",
+   "whyPl": "Odstawienie samochodu miało być wcześniejsze niż rozmowa o nim, więc pluscuamperfecto: habías llevado."
+  },
+  {
+   "id": "zdania-03.029",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "llevar.imp.neg.2sg"
+   ],
+   "es": "___ tanta ropa, que solo vamos dos días.",
+   "pl": "Nie bierz tylu ubrań, jedziemy tylko na dwa dni.",
+   "whyPl": "To zakaz dla tú, więc po no stoi forma subjuntivo: no lleves."
+  },
+  {
+   "id": "zdania-03.030",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "deber.subj.pres.2sg"
+   ],
+   "es": "No quiero que me ___ nada, es un regalo.",
+   "pl": "Nie chcę, żebyś był mi cokolwiek winien, to prezent.",
+   "whyPl": "Po no quiero que, gdy podmioty są różne, stoi subjuntivo: debas."
+  },
+  {
+   "id": "zdania-03.031",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "llegar.subj.pres.2pl"
+   ],
+   "es": "Avisadme cuando ___ al hotel, por favor.",
+   "pl": "Dajcie mi znać, kiedy dotrzecie do hotelu, proszę.",
+   "whyPl": "Po cuando odnoszącym się do przyszłości stoi subjuntivo: lleguéis."
+  },
+  {
+   "id": "zdania-03.032",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "llamar.cond.2sg"
+   ],
+   "es": "¿Cómo ___ a un gato completamente negro?",
+   "pl": "Jak nazwałbyś całkiem czarnego kota?",
+   "whyPl": "To pytanie o sytuację wyobrażoną, bo takiego kota jeszcze nie ma, więc condicional: llamarías."
+  },
+  {
+   "id": "zdania-03.033",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "llamarse.plup.3sg"
+   ],
+   "es": "Me enteré de que el bar de abajo antes ___ La Parada.",
+   "pl": "Dowiedziałem się, że bar na dole nazywał się wcześniej La Parada.",
+   "whyPl": "Dawna nazwa jest wcześniejsza niż chwila, w której się o niej dowiedziałem, więc pluscuamperfecto: se había llamado."
+  },
+  {
+   "id": "zdania-03.034",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "mirar.plup.2pl"
+   ],
+   "es": "¿De verdad no ___ el precio antes de pedir el vino?",
+   "pl": "Naprawdę nie sprawdziliście ceny przed zamówieniem wina?",
+   "whyPl": "Sprawdzenie ceny miało nastąpić przed zamówieniem, które już się odbyło, więc pluscuamperfecto: habíais mirado."
+  },
+  {
+   "id": "zdania-03.035",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "mirar.imp.neg.2pl"
+   ],
+   "es": "___ todavía, que estoy envolviendo vuestros regalos.",
+   "pl": "Nie patrzcie jeszcze, bo pakuję wasze prezenty.",
+   "whyPl": "To zakaz dla vosotros, więc po no stoi forma subjuntivo: no miréis."
+  },
+  {
+   "id": "zdania-03.036",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "seguir.subj.pres.3pl"
+   ],
+   "es": "Para llegar al museo, es mejor que ___ ustedes esta avenida.",
+   "pl": "Żeby dojść do muzeum, najlepiej niech Państwo idą dalej tą aleją.",
+   "whyPl": "Po es mejor que, skierowanym do konkretnych osób, stoi subjuntivo: sigan."
+  },
+  {
+   "id": "zdania-03.037",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "dejar.cond.3pl"
+   ],
+   "es": "Mis tíos nos ___ la casa del pueblo si se la pidiéramos.",
+   "pl": "Wujek i ciocia użyczyliby nam domu na wsi, gdybyśmy ich o to poprosili.",
+   "whyPl": "Warunek z si i imperfecto de subjuntivo jest tylko hipotezą, więc jego skutek stoi w condicional: dejarían."
+  },
+  {
+   "id": "zdania-03.038",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "salir.plup.2sg"
+   ],
+   "es": "Te llamé a las nueve, pero ya ___ de casa.",
+   "pl": "Dzwoniłem do ciebie o dziewiątej, ale już wyszedłeś z domu.",
+   "whyPl": "Wyjście z domu nastąpiło przed telefonem, który też jest w przeszłości, więc pluscuamperfecto: habías salido."
+  },
+  {
+   "id": "zdania-03.039",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "salir.imp.neg.2sg"
+   ],
+   "es": "___ sin abrigo, que hace un frío horrible.",
+   "pl": "Nie wychodź bez płaszcza, bo jest okropnie zimno.",
+   "whyPl": "To zakaz skierowany do tú, więc po no stoi forma subjuntivo: no salgas."
+  },
+  {
+   "id": "zdania-03.040",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "pensar.subj.pres.3sg"
+   ],
+   "es": "El jefe quiere que Laura ___ en otra solución.",
+   "pl": "Szef chce, żeby Laura pomyślała nad innym rozwiązaniem.",
+   "whyPl": "Szef oczekuje czegoś od innej osoby, więc po quiere que stoi subjuntivo: piense."
+  },
+  {
+   "id": "zdania-03.041",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "oir.cond.2pl"
+   ],
+   "es": "Con las ventanas cerradas no ___ tanto el tráfico.",
+   "pl": "Przy zamkniętych oknach nie słyszelibyście tak bardzo ruchu ulicznego.",
+   "whyPl": "To przypuszczenie, co byłoby słychać po zamknięciu okien, więc condicional: oiríais."
+  },
+  {
+   "id": "zdania-03.042",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "gustar.plup.1pl"
+   ],
+   "es": "Luis me contó que le ___ mucho a su madre.",
+   "pl": "Luis powiedział mi, że bardzo spodobaliśmy się jego mamie.",
+   "whyPl": "Spodobanie się mamie było wcześniej niż relacja Luisa, więc pluscuamperfecto: habíamos gustado."
+  },
+  {
+   "id": "zdania-03.043",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "valer.plup.1sg"
+   ],
+   "es": "Yo nunca ___ para los deportes hasta que probé la natación.",
+   "pl": "Dopóki nie spróbowałem pływania, zupełnie nie nadawałem się do sportu.",
+   "whyPl": "Brak talentu do sportu dotyczy czasu przed pierwszą próbą pływania, która też jest przeszła, więc pluscuamperfecto: había valido."
+  },
+  {
+   "id": "zdania-03.044",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "pedir.plup.3pl"
+   ],
+   "es": "Cuando llegué al restaurante, mis amigos ya ___ la comida.",
+   "pl": "Kiedy dotarłem do restauracji, przyjaciele już zamówili jedzenie.",
+   "whyPl": "Zamówienie nastąpiło przed moim przyjściem, a oba zdarzenia są przeszłe, więc pluscuamperfecto: habían pedido."
+  },
+  {
+   "id": "zdania-03.045",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "pedir.imp.neg.2pl"
+   ],
+   "es": "___ tanto pan, que luego no coméis nada.",
+   "pl": "Nie zamawiajcie tyle chleba, bo potem nic nie jecie.",
+   "whyPl": "To zakaz dla vosotros, dlatego po no stoi forma subjuntivo: no pidáis."
+  },
+  {
+   "id": "zdania-03.046",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "contar.subj.pres.2pl"
+   ],
+   "es": "Quedamos el sábado para que me ___ vuestro viaje a Japón.",
+   "pl": "Spotkajmy się w sobotę, żebyście mi opowiedzieli o podróży do Japonii.",
+   "whyPl": "Po para que, wyrażającym cel, stoi subjuntivo: contéis."
+  },
+  {
+   "id": "zdania-03.047",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "volver.cond.3sg"
+   ],
+   "es": "Prometió que ___ antes de la hora de cenar.",
+   "pl": "Obiecał, że wróci przed kolacją.",
+   "whyPl": "Powrót był przyszły względem chwili obietnicy, która jest przeszła, więc condicional: volvería."
+  },
+  {
+   "id": "zdania-03.048",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "entender.plup.1sg"
+   ],
+   "es": "Hasta que me hizo un dibujo, no ___ el problema.",
+   "pl": "Dopóki mi tego nie narysował, nie rozumiałem problemu.",
+   "whyPl": "Brak zrozumienia trwał przed narysowaniem, które też jest przeszłe, więc pluscuamperfecto: había entendido."
+  },
+  {
+   "id": "zdania-03.049",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "entender.imp.neg.1pl"
+   ],
+   "es": "___ mal sus palabras, solo quería ayudar.",
+   "pl": "Nie zrozummy źle tych słów, chodziło tylko o pomoc.",
+   "whyPl": "To zakaz dla nosotros, więc po no stoi forma subjuntivo: no entendamos."
+  },
+  {
+   "id": "zdania-03.050",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "empezar.subj.pres.3pl"
+   ],
+   "es": "El director quiere que los ensayos ___ a las seis.",
+   "pl": "Dyrektor chce, żeby próby zaczynały się o szóstej.",
+   "whyPl": "Po quiere que, gdy podmioty są różne, stoi subjuntivo: empiecen."
+  },
+  {
+   "id": "zdania-03.051",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "esperar.cond.3pl"
+   ],
+   "es": "Con este frío, mis amigos no me ___ tanto rato.",
+   "pl": "W taki ziąb przyjaciele nie czekaliby na mnie tak długo.",
+   "whyPl": "To przypuszczenie, jak zachowaliby się przyjaciele w takim mrozie, więc condicional: esperarían."
+  },
+  {
+   "id": "zdania-03.052",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "encontrar.plup.2pl"
+   ],
+   "es": "Me alegré al saber que ya ___ piso.",
+   "pl": "Ucieszyłem się, gdy się dowiedziałem, że już znaleźliście mieszkanie.",
+   "whyPl": "Znalezienie mieszkania było wcześniejsze niż moja radość, która też jest przeszła, więc pluscuamperfecto: habíais encontrado."
+  },
+  {
+   "id": "zdania-03.053",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "encontrar.imp.neg.2sg"
+   ],
+   "es": "___ problemas donde no los hay y disfruta del viaje.",
+   "pl": "Nie doszukuj się problemów tam, gdzie ich nie ma, i ciesz się podróżą.",
+   "whyPl": "To zakaz skierowany do tú, więc po no stoi forma subjuntivo: no encuentres."
+  },
+  {
+   "id": "zdania-03.054",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "encontrarse.subj.pres.3sg"
+   ],
+   "es": "Espero que su madre ___ mejor después de la operación.",
+   "pl": "Mam nadzieję, że Pana mama czuje się lepiej po operacji.",
+   "whyPl": "Espero que wyraża nadzieję, a nie pewność, dlatego stoi po nim subjuntivo: se encuentre."
+  },
+  {
+   "id": "zdania-03.055",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "conocer.cond.2sg"
+   ],
+   "es": "Si salieras más, ___ a gente muy interesante.",
+   "pl": "Gdybyś częściej wychodził, poznałbyś bardzo ciekawych ludzi.",
+   "whyPl": "Zdanie z si i imperfecto de subjuntivo jest hipotetyczne, więc skutek stoi w condicional: conocerías."
+  },
+  {
+   "id": "zdania-03.056",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "vivir.plup.3pl"
+   ],
+   "es": "Antes de mudarse a Madrid, ___ en un pueblo diminuto.",
+   "pl": "Przed przeprowadzką do Madrytu mieszkali w maleńkiej wiosce.",
+   "whyPl": "Życie w wiosce było przed przeprowadzką, która też należy do przeszłości, więc pluscuamperfecto: habían vivido."
+  },
+  {
+   "id": "zdania-03.057",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "vivir.imp.neg.3pl"
+   ],
+   "es": "Disfruten de la jubilación y ___ pendientes del reloj.",
+   "pl": "Proszę cieszyć się emeryturą i nie żyć z zegarkiem w ręku.",
+   "whyPl": "To grzeczny zakaz dla ustedes, więc po no stoi subjuntivo: no vivan."
+  },
+  {
+   "id": "zdania-03.058",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "trabajar.subj.pres.1sg"
+   ],
+   "es": "Mi jefa quiere que ___ desde casa los viernes.",
+   "pl": "Szefowa chce, żebym w piątki pracował z domu.",
+   "whyPl": "Po quiere que, gdy podmioty są różne, stoi subjuntivo: trabaje."
+  },
+  {
+   "id": "zdania-03.059",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "acabar.cond.3sg"
+   ],
+   "es": "Con tu ayuda, Pablo ___ de pintar antes de cenar.",
+   "pl": "Z twoją pomocą Pablo skończyłby malować przed kolacją.",
+   "whyPl": "To przypuszczenie pod warunkiem, że pomożesz, wyrażonym przez con tu ayuda, więc condicional: acabaría."
+  },
+  {
+   "id": "zdania-03.060",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "presentar.plup.3pl"
+   ],
+   "es": "Cuando entré, ya ___ a los nuevos compañeros.",
+   "pl": "Kiedy wszedłem, nowi koledzy zostali już przedstawieni.",
+   "whyPl": "Przedstawienie nowych osób nastąpiło przed moim wejściem, więc pluscuamperfecto: habían presentado."
+  },
+  {
+   "id": "zdania-03.061",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "presentar.imp.neg.3sg"
+   ],
+   "es": "___ la solicitud sin firmarla, porque se la devolverán.",
+   "pl": "Proszę nie składać wniosku bez podpisu, bo go Panu zwrócą.",
+   "whyPl": "To uprzejmy zakaz dla usted, więc po no stoi subjuntivo: no presente."
+  },
+  {
+   "id": "zdania-03.062",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "permitir.subj.pres.1pl"
+   ],
+   "es": "No es bueno que ___ a los niños cenar viendo dibujos.",
+   "pl": "Niedobrze, że pozwalamy dzieciom jeść kolację przy bajkach.",
+   "whyPl": "Po no es bueno que, wyrażającym ocenę, stoi subjuntivo: permitamos."
+  },
+  {
+   "id": "zdania-03.063",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "tratar.cond.2pl"
+   ],
+   "es": "Si fuera vuestro hijo, lo ___ con más paciencia.",
+   "pl": "Gdyby to był wasz syn, traktowalibyście go z większą cierpliwością.",
+   "whyPl": "Sytuacja po si jest nieprawdziwa, bo to nie ich syn, więc skutek stoi w condicional: trataríais."
+  },
+  {
+   "id": "zdania-03.064",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "recordar.plup.3pl"
+   ],
+   "es": "Mis padres ya me ___ la cita dos veces cuando llamó el dentista.",
+   "pl": "Rodzice już dwa razy przypomnieli mi o wizycie, kiedy zadzwonił dentysta.",
+   "whyPl": "Przypomnienia były przed telefonem dentysty, który też jest przeszły, więc pluscuamperfecto: habían recordado."
+  },
+  {
+   "id": "zdania-03.065",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "recordar.imp.neg.2sg"
+   ],
+   "es": "___ cosas tristes hoy, que estamos de celebración.",
+   "pl": "Nie wspominaj dziś smutnych rzeczy, przecież świętujemy.",
+   "whyPl": "To zakaz skierowany do tú, więc po no stoi forma subjuntivo: no recuerdes."
+  },
+  {
+   "id": "zdania-03.066",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "tomar.subj.pres.3pl"
+   ],
+   "es": "El médico recomienda que ___ ustedes mucha agua.",
+   "pl": "Lekarz zaleca, żeby Państwo pili dużo wody.",
+   "whyPl": "Po recomienda que, gdy zalecenie dotyczy innych osób, stoi subjuntivo: tomen."
+  },
+  {
+   "id": "zdania-03.067",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "entrar.cond.2sg"
+   ],
+   "es": "¿Tú ___ solo en esa cueva sin linterna?",
+   "pl": "Czy wszedłbyś sam do tej jaskini bez latarki?",
+   "whyPl": "To pytanie o hipotetyczne zachowanie w wyobrażonej sytuacji, więc condicional: entrarías."
+  },
+  {
+   "id": "zdania-03.068",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "existir.plup.2pl"
+   ],
+   "es": "Hasta que publicasteis el primer disco, para la prensa no ___.",
+   "pl": "Dopóki nie wydaliście pierwszej płyty, dla prasy nie istnieliście.",
+   "whyPl": "Ten stan dotyczy czasu sprzed wydania płyty, które też należy do przeszłości, więc pluscuamperfecto: habíais existido."
+  },
+  {
+   "id": "zdania-03.069",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ocurrir.plup.3pl"
+   ],
+   "es": "El periódico contaba que ya ___ varios accidentes en ese cruce.",
+   "pl": "Gazeta pisała, że na tym skrzyżowaniu doszło już wcześniej do kilku wypadków.",
+   "whyPl": "Wypadki wydarzyły się przed publikacją tekstu, który też należy do przeszłości, więc pluscuamperfecto: habían ocurrido."
+  },
+  {
+   "id": "zdania-03.070",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "preguntar.plup.1pl"
+   ],
+   "es": "Ya ___ el precio cuando apareció el dueño de la tienda.",
+   "pl": "Zapytaliśmy już o cenę, kiedy pojawił się właściciel sklepu.",
+   "whyPl": "Pytanie o cenę padło przed pojawieniem się właściciela, więc pluscuamperfecto: habíamos preguntado."
+  },
+  {
+   "id": "zdania-03.071",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "preguntar.imp.neg.2pl"
+   ],
+   "es": "Chicos, ___ a la abuela cuántos años tiene.",
+   "pl": "Dzieci, nie pytajcie babci, ile ma lat.",
+   "whyPl": "To polecenie, żeby czegoś nie robić, skierowane do vosotros, więc no i forma subjuntivo: no preguntéis."
+  },
+  {
+   "id": "zdania-03.072",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "comprar.subj.pres.1pl"
+   ],
+   "es": "Tu madre quiere que ___ el pan antes de volver.",
+   "pl": "Twoja mama chce, żebyśmy kupili chleb przed powrotem.",
+   "whyPl": "Po quiere que, gdy podmioty są różne, stoi subjuntivo: compremos."
+  },
+  {
+   "id": "zdania-03.073",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "cambiar.cond.1sg"
+   ],
+   "es": "Yo que tú, ___ la contraseña del correo hoy mismo.",
+   "pl": "Na twoim miejscu jeszcze dziś zmieniłbym hasło do poczty.",
+   "whyPl": "To rada, a yo que tú pokazuje sytuację wyobrażoną, więc condicional: cambiaría."
+  },
+  {
+   "id": "zdania-03.074",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "coger.plup.1sg"
+   ],
+   "es": "Ya ___ el autobús cuando me acordé del paraguas.",
+   "pl": "Siedziałem już w autobusie, kiedy przypomniałem sobie o parasolu.",
+   "whyPl": "Wsiadłem do autobusu, zanim przypomniałem sobie o parasolu, więc wcześniejsza czynność jest w pluscuamperfecto: había cogido."
+  },
+  {
+   "id": "zdania-03.075",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "coger.imp.neg.3sg"
+   ],
+   "es": "___ la primera salida de la rotonda, coja la segunda.",
+   "pl": "Proszę nie skręcać w pierwszy zjazd z ronda, tylko w drugi.",
+   "whyPl": "To grzeczny zakaz skierowany do usted, więc no i forma subjuntivo: no coja."
+  },
+  {
+   "id": "zdania-03.076",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "fijarse.subj.pres.1pl"
+   ],
+   "es": "La guía insiste en que ___ en los azulejos del patio.",
+   "pl": "Przewodniczka nalega, żebyśmy zwrócili uwagę na płytki na dziedzińcu.",
+   "whyPl": "Po insiste en que, gdy to prośba o działanie innych osób, stoi subjuntivo: nos fijemos."
+  },
+  {
+   "id": "zdania-03.077",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "conseguir.cond.3sg"
+   ],
+   "es": "Con un poco más de paciencia, Lucía ___ mejores notas.",
+   "pl": "Mając trochę więcej cierpliwości, Lucía zdobywałaby lepsze oceny.",
+   "whyPl": "To przypuszczenie pod warunkiem, że byłoby więcej cierpliwości, więc condicional: conseguiría."
+  },
+  {
+   "id": "zdania-03.078",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "intentar.plup.2pl"
+   ],
+   "es": "Me contaron que ya ___ arreglar la lavadora sin éxito.",
+   "pl": "Powiedziano mi, że próbowaliście już bez powodzenia naprawić pralkę.",
+   "whyPl": "Próby naprawy były wcześniejsze niż chwila, gdy mi o nich opowiedziano, więc pluscuamperfecto: habíais intentado."
+  },
+  {
+   "id": "zdania-03.079",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "intentar.imp.neg.3pl"
+   ],
+   "es": "___ abrir las puertas mientras el tren está en marcha.",
+   "pl": "Proszę nie próbować otwierać drzwi, gdy pociąg jest w ruchu.",
+   "whyPl": "To grzeczny zakaz skierowany do ustedes, więc no i forma subjuntivo: no intenten."
+  },
+  {
+   "id": "zdania-03.080",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "producir.subj.pres.2pl"
+   ],
+   "es": "Quizá os paguen más cuando ___ suficientes piezas al día.",
+   "pl": "Może zapłacą wam więcej, kiedy będziecie produkować dość części dziennie.",
+   "whyPl": "Po cuando mówiącym o przyszłości stoi subjuntivo: produzcáis."
+  },
+  {
+   "id": "zdania-03.081",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "comer.cond.1pl"
+   ],
+   "es": "En Valencia ___ arroz junto a la playa todos los domingos.",
+   "pl": "W Walencji jedlibyśmy ryż przy plaży w każdą niedzielę.",
+   "whyPl": "To wyobrażenie o życiu w Walencji, a nie fakt, więc condicional: comeríamos."
+  },
+  {
+   "id": "zdania-03.082",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "pagar.plup.2sg"
+   ],
+   "es": "El camarero me explicó que tú ya ___ la cuenta.",
+   "pl": "Kelner wyjaśnił mi, że zapłaciłeś już rachunek.",
+   "whyPl": "Zapłata nastąpiła przed wyjaśnieniem kelnera, więc pluscuamperfecto: habías pagado."
+  },
+  {
+   "id": "zdania-03.083",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "pagar.imp.neg.1pl"
+   ],
+   "es": "___ en efectivo, que necesito el cambio para el aparcamiento.",
+   "pl": "Nie płaćmy gotówką, bo potrzebuję drobnych na parking.",
+   "whyPl": "To zakaz obejmujący też mówiącego, więc no i forma subjuntivo dla nosotros: no paguemos."
+  },
+  {
+   "id": "zdania-03.084",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "escuchar.subj.pres.3pl"
+   ],
+   "es": "El entrenador pide a los chavales que ___ antes de protestar.",
+   "pl": "Trener prosi chłopaków, żeby najpierw posłuchali, zanim zaczną protestować.",
+   "whyPl": "Po pide que, gdy to prośba o działanie innych osób, stoi subjuntivo: escuchen."
+  },
+  {
+   "id": "zdania-03.085",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "necesitar.cond.3sg"
+   ],
+   "es": "Para pintar todo el piso, Marta ___ por lo menos dos días.",
+   "pl": "Na pomalowanie całego mieszkania Marta potrzebowałaby co najmniej dwóch dni.",
+   "whyPl": "To szacunek dotyczący wyobrażonej sytuacji, w której Marta maluje mieszkanie, więc condicional: necesitaría."
+  },
+  {
+   "id": "zdania-03.086",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "suponer.cond.1sg"
+   ],
+   "es": "Yo ___ que el paquete llega mañana, pero no es seguro.",
+   "pl": "Przypuszczałbym, że paczka przyjdzie jutro, ale to nie jest pewne.",
+   "whyPl": "To ostrożne przypuszczenie, które mówiący łagodzi, więc condicional: supondría."
+  },
+  {
+   "id": "zdania-03.087",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "traer.plup.1pl"
+   ],
+   "es": "Cuando los invitados llegaron, ya ___ las sillas del garaje.",
+   "pl": "Kiedy goście przyszli, przynieśliśmy już krzesła z garażu.",
+   "whyPl": "Krzesła przynieśliśmy przed przyjściem gości, więc wcześniejsza czynność jest w pluscuamperfecto: habíamos traído."
+  },
+  {
+   "id": "zdania-03.088",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "traer.imp.neg.1pl"
+   ],
+   "es": "___ más sillas al salón, que ya no cabe nadie.",
+   "pl": "Nie przynośmy więcej krzeseł do salonu, bo już nikt się nie zmieści.",
+   "whyPl": "To zakaz obejmujący też mówiącego, więc no i forma subjuntivo dla nosotros: no traigamos."
+  },
+  {
+   "id": "zdania-03.089",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "perder.subj.pres.2sg"
+   ],
+   "es": "Te guardo el número en el móvil para que no lo ___.",
+   "pl": "Zapiszę ci ten numer w komórce, żebyś go nie zgubił.",
+   "whyPl": "Po para que, które wyraża cel, stoi subjuntivo: pierdas."
+  },
+  {
+   "id": "zdania-03.090",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "perderse.cond.1sg"
+   ],
+   "es": "Sin el mapa del móvil, yo ___ en este barrio.",
+   "pl": "Bez mapy w telefonie zgubiłbym się w tej dzielnicy.",
+   "whyPl": "To przypuszczenie, co by się stało bez mapy, czyli w sytuacji wyobrażonej, więc condicional: me perdería."
+  },
+  {
+   "id": "zdania-03.091",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "votar.plup.2sg"
+   ],
+   "es": "¿Ya ___ cuando cerraron el colegio electoral?",
+   "pl": "Czy zdążyłeś już zagłosować, kiedy zamknęli lokal wyborczy?",
+   "whyPl": "Pytanie dotyczy głosowania wcześniejszego niż zamknięcie lokalu, więc pluscuamperfecto: habías votado."
+  },
+  {
+   "id": "zdania-03.092",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "votar.imp.neg.1pl"
+   ],
+   "es": "___ todavía, que falta por llegar la vecina del tercero.",
+   "pl": "Nie głosujmy jeszcze, bo brakuje sąsiadki z trzeciego piętra.",
+   "whyPl": "To zakaz obejmujący też mówiącego, więc no i forma subjuntivo dla nosotros: no votemos."
+  },
+  {
+   "id": "zdania-03.093",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "jugar.subj.pres.2sg"
+   ],
+   "es": "Me alegra que ___ con tu hermana en vez de pelearte.",
+   "pl": "Cieszę się, że bawisz się z siostrą, zamiast się kłócić.",
+   "whyPl": "Po me alegra que, które wyraża uczucie wobec czyjegoś zachowania, stoi subjuntivo: juegues."
+  },
+  {
+   "id": "zdania-03.094",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "buscar.cond.2pl"
+   ],
+   "es": "¿___ trabajo en el extranjero si os pagaran el doble?",
+   "pl": "Czy szukalibyście pracy za granicą, gdyby płacili wam dwa razy więcej?",
+   "whyPl": "To pytanie o hipotezę z si i imperfecto de subjuntivo, więc w zdaniu głównym jest condicional: buscaríais."
+  },
+  {
+   "id": "zdania-03.095",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "defender.plup.2sg"
+   ],
+   "es": "Siempre me ___, por eso me extrañó tu silencio.",
+   "pl": "Zawsze mnie wcześniej broniłeś, dlatego zdziwiło mnie twoje milczenie.",
+   "whyPl": "Obrona trwała przed chwilą w przeszłości, w której pojawiło się zdziwienie, więc pluscuamperfecto: habías defendido."
+  },
+  {
+   "id": "zdania-03.096",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "defender.imp.neg.3pl"
+   ],
+   "es": "___ lo indefendible, el servicio ha sido muy malo.",
+   "pl": "Proszę nie bronić tego, czego się nie da obronić, obsługa była fatalna.",
+   "whyPl": "To grzeczny zakaz skierowany do ustedes, więc no i forma subjuntivo: no defiendan."
+  },
+  {
+   "id": "zdania-03.097",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "cumplir.subj.pres.3sg"
+   ],
+   "es": "El día que mi hija ___ dieciocho, haremos una fiesta enorme.",
+   "pl": "W dniu, w którym moja córka skończy osiemnaście lat, urządzimy wielką imprezę.",
+   "whyPl": "Po el día que mówiącym o przyszłości, podobnie jak po cuando, stoi subjuntivo: cumpla."
+  },
+  {
+   "id": "zdania-03.098",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "ganar.cond.1pl"
+   ],
+   "es": "Si abriéramos también por las tardes, ___ bastante más.",
+   "pl": "Gdybyśmy otwierali też po południu, zarabialibyśmy sporo więcej.",
+   "whyPl": "Warunek z si i imperfecto de subjuntivo wymaga w zdaniu głównym condicional: ganaríamos."
+  },
+  {
+   "id": "zdania-03.099",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "meter.plup.3pl"
+   ],
+   "es": "Cuando llegó su padre, los niños ya ___ los juguetes en la caja.",
+   "pl": "Kiedy przyszedł ich tata, dzieci włożyły już zabawki do pudełka.",
+   "whyPl": "Zabawki trafiły do pudełka przed przyjściem taty, więc wcześniejsza czynność jest w pluscuamperfecto: habían metido."
+  },
+  {
+   "id": "zdania-03.100",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "meter.imp.neg.3pl"
+   ],
+   "es": "___ las manos en la jaula, los loros muerden.",
+   "pl": "Proszę nie wkładać rąk do klatki, papugi gryzą.",
+   "whyPl": "To grzeczny zakaz skierowany do ustedes, więc no i forma subjuntivo: no metan."
+  },
+  {
+   "id": "zdania-03.101",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "terminar.subj.pres.2sg"
+   ],
+   "es": "Avísame en cuanto ___ de ducharte, que tengo prisa.",
+   "pl": "Daj mi znać, jak tylko skończysz brać prysznic, bo się spieszę.",
+   "whyPl": "Po en cuanto mówiącym o przyszłości stoi subjuntivo: termines."
+  },
+  {
+   "id": "zdania-03.102",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "utilizar.cond.1sg"
+   ],
+   "es": "Yo ___ menos sal en la tortilla la próxima vez.",
+   "pl": "Następnym razem dodałbym do tortilli mniej soli.",
+   "whyPl": "To delikatna rada dotycząca następnego razu, więc condicional: utilizaría."
+  },
+  {
+   "id": "zdania-03.103",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "mantener.plup.1pl"
+   ],
+   "es": "Hasta aquel verano, ___ el contacto por carta.",
+   "pl": "Aż do tamtego lata utrzymywaliśmy kontakt listownie.",
+   "whyPl": "Kontakt trwał do pewnego momentu w przeszłości, więc pluscuamperfecto: habíamos mantenido."
+  },
+  {
+   "id": "zdania-03.104",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "mantener.imp.neg.1pl"
+   ],
+   "es": "___ la nevera abierta tanto rato, gasta mucha luz.",
+   "pl": "Nie trzymajmy tak długo otwartej lodówki, zużywa dużo prądu.",
+   "whyPl": "To zakaz obejmujący też mówiącego, więc no i forma subjuntivo dla nosotros: no mantengamos."
+  },
+  {
+   "id": "zdania-03.105",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "plantear.subj.pres.3pl"
+   ],
+   "es": "El director deja que los alumnos ___ cambios en el horario.",
+   "pl": "Dyrektor pozwala, żeby uczniowie proponowali zmiany w planie lekcji.",
+   "whyPl": "Po deja que, które wyraża pozwolenie dla innych osób, stoi subjuntivo: planteen."
+  },
+  {
+   "id": "zdania-03.106",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "sacar.cond.2sg"
+   ],
+   "es": "¿___ al perro un momento mientras preparo la cena?",
+   "pl": "Czy wyprowadziłbyś na chwilę psa, kiedy będę szykować kolację?",
+   "whyPl": "To uprzejma prośba w formie pytania, więc condicional: sacarías."
+  },
+  {
+   "id": "zdania-03.107",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "subir.plup.3pl"
+   ],
+   "es": "Cuando el revisor llegó, todos los pasajeros ya ___ al tren.",
+   "pl": "Kiedy przyszedł konduktor, wszyscy pasażerowie wsiedli już do pociągu.",
+   "whyPl": "Pasażerowie wsiedli przed przyjściem konduktora, więc wcześniejsza czynność jest w pluscuamperfecto: habían subido."
+  },
+  {
+   "id": "zdania-03.108",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "subir.imp.neg.1pl"
+   ],
+   "es": "___ más el volumen, que el bebé está dormido.",
+   "pl": "Nie podgłaśniajmy już, bo dziecko śpi.",
+   "whyPl": "To zakaz obejmujący też mówiącego, więc no i forma subjuntivo dla nosotros: no subamos."
+  },
+  {
+   "id": "zdania-03.109",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "tocar.subj.pres.1pl"
+   ],
+   "es": "El guardia del museo vigila para que no ___ las esculturas.",
+   "pl": "Strażnik w muzeum pilnuje, żebyśmy nie dotykali rzeźb.",
+   "whyPl": "Po para que, które wyraża cel, stoi subjuntivo: toquemos."
+  },
+  {
+   "id": "zdania-03.110",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "explicar.cond.3sg"
+   ],
+   "es": "Un buen médico te ___ los riesgos antes de operarte.",
+   "pl": "Dobry lekarz wyjaśniłby ci ryzyko przed operacją.",
+   "whyPl": "To przypuszczenie, jak postąpiłby wyobrażony dobry lekarz, więc condicional: explicaría."
+  },
+  {
+   "id": "zdania-03.111",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "vender.plup.3sg"
+   ],
+   "es": "Cuando fui a por la bici, el dueño ya la ___.",
+   "pl": "Kiedy poszedłem po rower, właściciel już go sprzedał.",
+   "whyPl": "Sprzedaż nastąpiła przed moim przyjściem po rower, więc pluscuamperfecto: había vendido."
+  },
+  {
+   "id": "zdania-03.112",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "vender.imp.neg.2sg"
+   ],
+   "es": "___ la moto sin comparar primero varias ofertas.",
+   "pl": "Nie sprzedawaj motocykla bez wcześniejszego porównania kilku ofert.",
+   "whyPl": "Zakaz dla tú to no i forma subjuntivo: no vendas."
+  },
+  {
+   "id": "zdania-03.113",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "leer.subj.pres.3sg"
+   ],
+   "es": "La profesora quiere que Hugo ___ el poema en voz alta.",
+   "pl": "Nauczycielka chce, żeby Hugo przeczytał wiersz na głos.",
+   "whyPl": "Po quiere que, gdy podmioty są różne, stoi subjuntivo: lea."
+  },
+  {
+   "id": "zdania-03.114",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "aparecer.cond.3pl"
+   ],
+   "es": "Si ordenaras el trastero, ___ las botas de esquí.",
+   "pl": "Gdybyś posprzątał schowek, znalazłyby się buty narciarskie.",
+   "whyPl": "Warunek z si i imperfecto de subjuntivo wymaga w zdaniu głównym condicional: aparecerían."
+  },
+  {
+   "id": "zdania-03.115",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "quitar.cond.3sg"
+   ],
+   "es": "Mi hermana ___ ese cuadro del salón ahora mismo.",
+   "pl": "Moja siostra natychmiast zdjęłaby ten obraz ze ściany w salonie.",
+   "whyPl": "To przypuszczenie, co siostra zrobiłaby, gdyby to od niej zależało, więc condicional: quitaría."
+  },
+  {
+   "id": "zdania-03.116",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "quitarse.plup.2pl"
+   ],
+   "es": "Cuando sonó la alarma, ya ___ los zapatos.",
+   "pl": "Kiedy włączył się alarm, mieliście już zdjęte buty.",
+   "whyPl": "Zdjęcie butów nastąpiło przed alarmem, więc wcześniejsza czynność jest w pluscuamperfecto: os habíais quitado."
+  },
+  {
+   "id": "zdania-03.117",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "quitarse.imp.neg.3sg"
+   ],
+   "es": "___ la venda hasta que lo vea el médico.",
+   "pl": "Proszę nie zdejmować bandaża, dopóki nie obejrzy Pana lekarz.",
+   "whyPl": "To grzeczny zakaz skierowany do usted, więc no i forma subjuntivo: no se quite."
+  },
+  {
+   "id": "zdania-03.118",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "acordarse.subj.pres.1pl"
+   ],
+   "es": "Nos ha dejado una nota para que ___ de cerrar el gas.",
+   "pl": "Zostawił nam kartkę, żebyśmy pamiętali o zakręceniu gazu.",
+   "whyPl": "Po para que, które wyraża cel, stoi subjuntivo: nos acordemos."
+  },
+  {
+   "id": "zdania-03.119",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "aprobar.cond.2sg"
+   ],
+   "es": "Estudiando una hora al día, ___ sin problemas en junio.",
+   "pl": "Ucząc się godzinę dziennie, bez problemu zdałbyś w czerwcu.",
+   "whyPl": "To przypuszczenie pod warunkiem codziennej nauki, więc condicional: aprobarías."
+  },
+  {
+   "id": "zdania-03.120",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "echar.plup.3pl"
+   ],
+   "es": "Mis padres ya ___ la carta al buzón cuando vi el error.",
+   "pl": "Moi rodzice wrzucili już list do skrzynki, kiedy zauważyłem błąd.",
+   "whyPl": "Wrzucenie listu było wcześniejsze niż zauważenie błędu, więc pluscuamperfecto: habían echado."
+  },
+  {
+   "id": "zdania-03.121",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "echar.imp.neg.3sg"
+   ],
+   "es": "___ aceite usado por el fregadero, lleve la botella al punto limpio.",
+   "pl": "Proszę nie wylewać zużytego oleju do zlewu, tylko zanieść butelkę do punktu zbiórki.",
+   "whyPl": "To grzeczny zakaz skierowany do usted, więc no i forma subjuntivo: no eche."
+  },
+  {
+   "id": "zdania-03.122",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "considerar.subj.pres.3pl"
+   ],
+   "es": "No creo que mis padres ___ un problema que lleguemos tarde.",
+   "pl": "Nie sądzę, żeby moi rodzice uważali nasz późny powrót za problem.",
+   "whyPl": "Po no creo que, które wyraża wątpliwość, stoi subjuntivo: consideren."
+  },
+  {
+   "id": "zdania-03.123",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "comenzar.cond.2sg"
+   ],
+   "es": "¿___ por la cocina o por el baño?",
+   "pl": "Czy zacząłbyś od kuchni, czy od łazienki?",
+   "whyPl": "To pytanie o wybór w sytuacji jeszcze tylko rozważanej, więc condicional: comenzarías."
+  },
+  {
+   "id": "zdania-03.124",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "imaginar.plup.3pl"
+   ],
+   "es": "Mis tíos nunca ___ que acabarían viviendo en la montaña.",
+   "pl": "Moi wujostwo nigdy wcześniej nie wyobrażali sobie, że zamieszkają w górach.",
+   "whyPl": "Wyobrażenia dotyczą czasu sprzed przeprowadzki, która też należy do przeszłości, więc pluscuamperfecto: habían imaginado."
+  },
+  {
+   "id": "zdania-03.125",
+   "level": "A2",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "imaginar.imp.neg.1pl"
+   ],
+   "es": "___ lo peor, seguro que se ha quedado sin batería.",
+   "pl": "Nie wyobrażajmy sobie najgorszego, na pewno padła mu bateria.",
+   "whyPl": "To zakaz obejmujący też mówiącego, więc no i forma subjuntivo dla nosotros: no imaginemos."
+  },
+  {
+   "id": "zdania-03.126",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "referirse.subj.pres.3sg"
+   ],
+   "es": "Cuando mi madre ___ a la herencia, cambia de tema.",
+   "pl": "Kiedy mama wspomni o spadku, zmień temat.",
+   "whyPl": "Po cuando mówiącym o przyszłości stoi subjuntivo: se refiera."
+  },
+  {
+   "id": "zdania-03.127",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "recibir.subj.pres.3pl"
+   ],
+   "es": "Ojalá los niños ___ los regalos que han pedido.",
+   "pl": "Oby dzieci dostały prezenty, o które prosiły.",
+   "whyPl": "Po ojalá, które wyraża życzenie, stoi subjuntivo: reciban."
+  },
+  {
+   "id": "zdania-03.128",
+   "level": "B1",
+   "topic": "Codzienne sytuacje",
+   "formIds": [
+    "andar.cond.1pl"
+   ],
+   "es": "Si no lloviera, ___ hasta la ermita después de comer.",
+   "pl": "Gdyby nie padało, po obiedzie poszlibyśmy pieszo do kapliczki.",
+   "whyPl": "Warunek z si i imperfecto de subjuntivo wymaga w zdaniu głównym condicional: andaríamos."
+  }
+ ]
+}

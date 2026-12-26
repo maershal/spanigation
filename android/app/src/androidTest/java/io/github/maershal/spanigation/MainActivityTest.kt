@@ -78,7 +78,7 @@ class MainActivityTest {
 
     @Test
     fun newInstallationHasTheWholeApprovedLibrary() {
-        val counts = composeRule.activity.getString(R.string.library_counts, 430, 23512, 23478, 10, 108)
+        val counts = composeRule.activity.getString(R.string.library_counts, 550, 31052, 31018, 10, 236)
         openSettings()
         waitFor(counts)
         composeRule.onNodeWithText(counts).performScrollTo().assertIsDisplayed()
@@ -188,7 +188,7 @@ class MainActivityTest {
     @Test
     fun setChosenOnItsScreenIsUsedAndSurvivesRecreation() {
         tap("Zmień zestaw")
-        waitFor("W zestawie: 23512 kart · 430 czasowników")
+        waitFor("W zestawie: 31052 kart · 550 czasowników")
         tap("Wszystkie osoby")
         tap("tú")
         waitFor("W zestawie: 4029 kart · 425 czasowników")
@@ -210,7 +210,7 @@ class MainActivityTest {
         tap("Zakończ rundę")
         tap("Zmień zestaw")
         tap("Wyczyść ograniczenia")
-        waitFor("W zestawie: 23512 kart · 430 czasowników")
+        waitFor("W zestawie: 31052 kart · 550 czasowników")
         composeRule.onNodeWithText("Zastosuj").performClick()
         waitFor("Wszystkie osoby")
     }
@@ -303,7 +303,7 @@ class MainActivityTest {
 
         openSection("Biblioteka")
         waitForTitle("Biblioteka")
-        waitFor("430 haseł")
+        waitFor("550 haseł")
         composeRule.onNode(hasSetTextAction()).performTextInput("salio")
         waitFor("1 hasło")
         openSection("Dzisiaj")
@@ -399,7 +399,7 @@ class MainActivityTest {
         composeRule.onNode(hasSetTextAction()).performTextInput("przeszly")
         waitFor("Znaleziono: 8 czasów i 1 przewodnik")
         composeRule.onNodeWithText("Szukaj czasownika w Bibliotece").performScrollTo().performClick()
-        waitFor("430 haseł")
+        waitFor("550 haseł")
         composeRule.onNode(section("Biblioteka")).assertIsSelected()
         openSection("Poradnik")
         waitFor("Znaleziono: 8 czasów i 1 przewodnik")
@@ -442,7 +442,7 @@ class MainActivityTest {
         waitFor("Zestaw")
         val before = storedAttempts()
         openSection("Biblioteka")
-        waitFor("430 haseł")
+        waitFor("550 haseł")
         composeRule.onNode(hasSetTextAction()).performTextInput("salio")
         waitFor("1 hasło")
         val row = hasText("salir") and hasClickAction()
@@ -522,7 +522,7 @@ class MainActivityTest {
 
     private fun openVerb(lemma: String) {
         openSection("Biblioteka")
-        waitFor("430 haseł")
+        waitFor("550 haseł")
         composeRule.onNode(hasSetTextAction()).performTextInput(lemma)
         val row = hasText(lemma) and hasClickAction() and hasSetTextAction().not()
         composeRule.waitUntilExactlyOneExists(row, TIMEOUT)
@@ -568,7 +568,7 @@ class MainActivityTest {
     fun turnedPhoneKeepsTheQueryAndTheSections() {
         waitFor("Zestaw")
         openSection("Biblioteka")
-        waitFor("430 haseł")
+        waitFor("550 haseł")
         composeRule.onNode(hasSetTextAction()).performTextInput("salio")
         waitFor("1 hasło")
         try {

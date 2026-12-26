@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator
 from factory.check import problems
 from factory.export import COMMANDS_IN_USE, LEARNT, PUBLISHED_WAVES, RELEASES, WAVES, build_pack, pack_bytes, write_pack
 from factory.engine import COMPOUND, PERIPHRASES, conjugate
-from factory.lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH, NO_PROHIBITIONS, PROHIBITIONS_IN_USE
+from factory.lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH, NO_COMMANDS_SIXTH, NO_PROHIBITIONS, PROHIBITIONS_IN_USE
 from factory.ranking import TABLE
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -21,7 +21,7 @@ BATCH = [r for r in RELEASES.values() if r.folder.name == "content"]
 @pytest.mark.parametrize("release", WHOLE_TABLES, ids=lambda r: r.id)
 def test_pack_matches_schema_v1_and_covers_every_cell(release):
     persons = sum(5 if c.startswith("imp.") else 1 if c.startswith("nf.") else 6 for c in release.categories)
-    cells = len(release.verbs) * persons - len(release.no_commands) * 5
+    cells = len(release.verbs) * persons - (0 if release.says_no_commands else len(release.no_commands) * 5) - len(release.no_prohibitions) * 5
     pack = build_pack(release)
     errors = list(Draft202012Validator(json.loads(SCHEMA.read_text("utf-8"))).iter_errors(pack))
     assert not errors, errors[:3]
@@ -97,7 +97,7 @@ def approved() -> tuple[dict, ...]:
     """The six tenses that came first, without the packs that fill their gaps."""
     # The sentences for the grammar guides borrow five forms of the drafts, see test_grammar_quiz.
     left_out = {"walencja-01", "talia-12", "grammar-quiz-01", "objasnienia-form-nieregularnych", "rozkazy-nie-dotyczy"}
-    left_out |= {f"czasowniki-1-400-{name}" for _, name, _, _ in WAVES}
+    left_out |= {f"czasowniki-1-400-{name}" for _, name, _, _ in WAVES} | {"czasowniki-401-430-kolejne-czasy", "czasowniki-431-550"}
     packs = [json.loads(path.read_text("utf-8")) for path in sorted((ROOT / "content").glob("*.json"))]
     return tuple(pack for pack in packs if pack["packId"] not in left_out)
 
@@ -113,6 +113,19 @@ def test_explanations_fill_every_gap_of_the_approved_library_and_nothing_else():
     assert all(forms[f["id"]] == f for f in draft["forms"])
     places = {v["id"]: v for p in packs for v in p["verbs"] if "rank" in v}
     assert all(places[v["id"]] == v for v in draft["verbs"])
+
+
+def test_newer_verbs_have_every_tense_in_use():
+    """The same ten tenses as the first 400 verbs, and an explanation for every form."""
+    names = ("czasowniki-401-430", "czasowniki-401-430-kolejne-czasy", "czasowniki-431-550")
+    fifth, later, sixth = (build_pack(RELEASES[name]) for name in names)
+    tenses = {pack["packId"]: {f["category"] for f in pack["forms"]} for pack in (fifth, later, sixth)}
+    assert not tenses[names[0]] & tenses[names[1]] and tenses[names[0]] | tenses[names[1]] == tenses[names[2]]
+    assert len(tenses[names[2]]) == 10 and fifth["verbs"] == later["verbs"] and len(sixth["verbs"]) == 120
+    for pack in (later, sixth):
+        assert {(f["id"], a) for f in pack["forms"] for a in f["answers"]} == {(b["formId"], b["answer"]) for b in pack["builds"]}
+    assert {g["verbId"] for g in sixth["notApplicable"]} == NO_COMMANDS_SIXTH
+    assert problems(pack_bytes(RELEASES[names[2]])) == []
 
 
 def test_commands_that_are_not_taught_do_not_overlap_with_any_form():

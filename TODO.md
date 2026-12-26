@@ -187,7 +187,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po usunięciu wąskich gardeł
 - [x] P05: filtr „bez zwrotnych” ma użyć `FormFilter.NON_PRONOMINAL_OR_UNKNOWN`, nie samego `false` (decyzja 158).
 - [ ] Właściciel: obejrzeć w „Importuj paczkę” kartę „Paczki z aplikacji”. Pokazuje identyfikatory paczek, bo lista wydań nie zawiera ich tytułów.
-- [ ] Zmierzyć na telefonie „Dzisiaj” i „Zmień zestaw” przy 430 czasownikach.
+- [ ] Zmierzyć na telefonie „Dzisiaj” i „Zmień zestaw” przy 550 czasownikach.
 - [ ] Obejrzeć kartę „Paczki z aplikacji” na 320 dp z tekstem 200% i z TalkBackiem.
 
 ## Po filtrach, wyłączeniach i ulubionych (P05)
@@ -259,12 +259,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Testy na emulatorze: siedem klas dotkniętych tą zmianą przeszło we wspólnym przebiegu z kolejnymi PR (2026-12-24).
 - [x] Fala A (*pluscuamperfecto*, *condicional*, zakazy, *subjuntivo presente*) w aplikacji za zgodą właściciela, po kontroli każdej paczki (decyzja 256).
 - [ ] Fale B i C, 10 paczek: kontrola `spanish-checker` każdej paczki i zgoda właściciela, potem dopisanie fali do `PUBLISHED_WAVES` i `APPROVED_LIBRARY`.
-- [ ] Przykłady zdań (E02) nie obejmują jeszcze czasów z fali A (`APPROVED` w `examples_export.py`).
+- [x] Przykłady zdań (E02) obejmują czasy z fali A (`LATER_PACKS` w `examples_export.py`, 2026-12-26).
 - [ ] Od nowej paczki zdanie „Wymowa się nie zmienia” mogłoby brzmieć „Wymowa tej spółgłoski się nie zmienia”. Wspólne z zatwierdzonymi paczkami, więc osobna decyzja.
 - [ ] Uruchomić `factory compare` na komputerze z `private-data/wiktionary`. W chmurze tych plików nie ma. Czasów złożonych i konstrukcji to porównanie nie obejmuje.
 - [x] Decyzja właściciela: osobna, krótsza lista pominięć dla zakazów (decyzja 199).
 - [ ] Sprawdzić w dle.rae.es *friais*, *riais* i *imprimido*.
-- [ ] Czasowniki 401–430 nie mają jeszcze tych 14 czasów.
+- [ ] Czasowniki 401–550 nie mają jeszcze 10 czasów z fal B i C (cztery z fali A mają od 2026-12-26).
 - [ ] Na telefonie z TalkBackiem: czy wiersz tabeli końcówek jest jednym przystankiem i czyta go głos hiszpański.
 - [ ] Budżet pamięci przed wbudowaniem fal B i C; pomiary po fali A. Wszystkie 14 paczek to 17,7 MiB JSON, ok. 0,9 MiB po spakowaniu i 28 311 form:
   - [x] rozmiar APK: fala A dodaje 0,35 MiB,
@@ -286,7 +286,11 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po przykładach zdań (E01)
 - [x] Testy na emulatorze: cały zestaw, razem z PR 58, 60–62, 65 i 66 (wyniki w [PROGRESS.md](PROGRESS.md)).
 - [x] Zdania dla 400 czasowników: 2338 w pięciu paczkach `content/przyklady-*.json` (2026-12-24).
-- [ ] Zdania dla 30 haseł z paczki `czasowniki-401-430`.
+- [x] Zdania dla 30 haseł z paczki `czasowniki-401-430` i dla 120 nowych czasowników (2026-12-26).
+- [ ] Zdania w *condicional*, zakazach, *subjuntivo presente* i *pluscuamperfecto* dla pozostałych 300 z pierwszych 400 czasowników (`export-example-batches --later-tenses`).
+- [ ] Emulator: `StarterDeckTest`, `MainActivityTest` i `LibraryRepositoryTest` z biblioteką 550 czasowników.
+- [ ] Porównać czasowniki 431–550 z Wikisłownikiem (`factory compare`), gdy będą jego pliki.
+- [ ] Telefon właściciela: przyjąć sześć nowych paczek w „Importuj paczkę”.
 - [x] Pole `examples` opisane w `docs/01-Wymagania.md` (format v1), za zgodą właściciela z 2026-12-24.
 - [ ] Na telefonie: rozwinąć „Przykłady”, przefiltrować czas, posłuchać zdania na karcie i przejść oba miejsca z TalkBackiem.
 

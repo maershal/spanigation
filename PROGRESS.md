@@ -4,7 +4,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
-- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 23 512 form, 23 478 objaśnień, 10 notek, 108 zdań z luką i 2338 przykładów. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
+- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 550 haseł, 31 052 formy, 31 018 objaśnień, 10 notek, 236 zdań z luką i 4196 przykładów. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Na górze ma cel dnia ułożony z płytek, a pod nim zestaw, skróty i najtrudniejszą formę. Motyw, zawartość biblioteki, import, cofanie zmian i szczegóły wersji są w „Ustawieniach” pod kołem zębatym. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby lub pojedyncze zaimki, miejsca w rankingu, regularność, końcówkę bezokolicznika, czasowniki zwrotne i ulubione. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
@@ -27,7 +27,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Biblioteka” na dolnym pasku pokazuje wszystkie hasła A–Z z polskim znaczeniem. Szuka po bezokoliczniku, formie i znaczeniu, także w środku słowa, a przy trafieniu przez odmianę podaje znalezioną formę i otwiera hasło na jej czasie. Listę można zamienić na siatkę, a „Przejdź do…” prowadzi do litery. Stąd też otwiera się import.
 - Stuknięcie hasła otwiera jego tabele czasów w zakładkach „Oznajmujący”, „Łączący” i „Inne”. Można rozwinąć kilka czasów i osób naraz. Czasy bez danych są wymienione z nazwy, a „? O czasie” przy każdym czasie pokazuje tabelę końcówek i notkę, jeśli jest w bibliotece. Rzadsze czasy odsłania „Pokaż czasy zaawansowane”. Powrót z notki, obrót i ponowne uruchomienie wracają w to samo miejsce.
 - Pod czasami hasła jest karta „Przykłady (N)” ze zdaniami ze wszystkich czasów i filtrem czasu, gdy biblioteka jakieś ma. Zdanie ma wyróżnioną formę, osobę i czas, przekład, „Dlaczego?” i „Posłuchaj”.
-- Karta ćwiczenia pokazuje po odpowiedzi zdanie z formą, o którą pytała, gdy biblioteka ma do niej przykład. Przykłady ma 400 czasowników, po jednym zdaniu na każdy z pierwszych sześciu czasów. Bez przykładów są cztery czasy dodane 2026-12-24 i 30 haseł z paczki `czasowniki-401-430`.
+- Karta ćwiczenia pokazuje po odpowiedzi zdanie z formą, o którą pytała, gdy biblioteka ma do niej przykład. Przykłady ma wszystkie 550 czasowników, po jednym zdaniu na czas. Czterech czasów dodanych 2026-12-24 (*condicional*, zakazy, *subjuntivo presente*, *pluscuamperfecto*) brakuje jeszcze w przykładach czasowników od 101. do 400. w kolejności listy.
 - Strzałki, powrót, „Posłuchaj” i sekcje wyglądają tak samo na wszystkich ekranach. W telefonie trzymanym poziomo sekcje stoją w kolumnie z lewej strony.
 - Rozwinięta forma pokazuje znaczek typu zmiany, działanie od bezokolicznika do formy, regułę i do czterech podobnych form, np. przy *tengo*: *me pongo, vengo, salgo, valgo*. Tak samo w książce i w tabelach czasów.
 - Listę można ułożyć A–Z albo według częstości użycia, z numerem miejsca i nagłówkami co 100.
@@ -444,6 +444,29 @@ Niewykonane: tryb samolotowy, pomiar skuteczności (np. *hablo* i *habló*), odm
 | `ReviewRepositoryTest`, `PracticeFlowTest`, `MainActivityTest` na emulatorze, commit ac12846 | 129 ze 130 od razu, bez pominiętych. `tenMixedCardsGiveExactlyTenAttempts` nie zdążył zamknąć ekranu, a w dwóch powtórkach przeszedł. Ten sam komunikat dał wcześniej inny test tej klasy przy PR 73; przyczyny nie ustalono. W logu bez awarii aplikacji |
 
 Dla właściciela na Pixelu 8 Pro: czy „Mówię” widać od razu na pierwszej karcie i jak często trzeba powtarzać odpowiedź.
+
+## 550 czasowników i zdania w dziesięciu czasach
+
+2026-12-26 ([decyzje](DECISIONS.md) 320 i 321), na polecenie właściciela. Kod aplikacji i schemat bez zmian: doszły paczki, a w narzędziu wybór czasów i paczki do zdań.
+
+| Paczka | Zawartość |
+|---|---|
+| `czasowniki-401-430-kolejne-czasy` | 30 czasowników, 675 form w czterech nowszych czasach |
+| `czasowniki-431-550` | 120 nowych czasowników, 6865 form w dziesięciu czasach |
+| `przyklady-1-100-nowsze-czasy` | 384 zdania: 100 najczęstszych czasowników, cztery nowsze czasy |
+| `przyklady-401-430` | 293 zdania, dziesięć czasów |
+| `przyklady-431-550` | 1181 zdań, dziesięć czasów |
+| `zdania-03` | 128 zdań z luką z objaśnieniem, wybranych z pierwszych 384 |
+
+Wykonane testy:
+- `spanish-checker` (Opus) przeczytał wszystkie 1858 zdań i 128 objaśnień napisanych przez Sonneta. Ok. 175 poprawiono, a zmienione zdania przeczytał drugi raz. Zostało jedno graniczne, ale poprawne: *No detecte los billetes falsos a ojo*.
+- Znaczenia i nieregularności 120 czasowników: jeden błąd, *manifestar* bez zmiany e na ie. Poprawiony, a 21 nieregularnych tabel jest wpisanych ręcznie w testach.
+- Testy narzędzia, testy lokalne aplikacji, lint i kompilacja testów ekranowych bez błędów. Po pierwszym przebiegu powtórzono tylko testy, które nie przeszły przez zmienione liczby.
+
+Niewykonane:
+- Testy na emulatorze, w tym nowe liczby w `StarterDeckTest`, `MainActivityTest` i `LibraryRepositoryTest`.
+- Porównanie 120 czasowników z Wikisłownikiem: strona jest zablokowana w chmurze.
+- Czas pierwszego wczytania większej biblioteki na telefonie. Ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## Przykłady zdań dla 400 czasowników
 
