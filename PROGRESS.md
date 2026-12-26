@@ -422,6 +422,7 @@ Różnice względem polecenia:
 Wykonane w chmurze:
 - 496 testów lokalnych, lint bez błędów i nowych ostrzeżeń, kompilacja wersji próbnej i testów na emulator.
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `CourseFlowTest`, `SessionRepositoryTest`, `ReviewRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest` i `MainActivityTest`, 137 ze 138 testów. Nie działa tam `MainActivityTest.turnedPhoneKeepsTheQueryAndTheSections`, tak samo jak przed tą zmianą. Cztery inne testy zawiodły w pierwszym pełnym przebiegu i przeszły w powtórce: trzy po poprawieniu samych testów, a `startScreenSurvivesRecreation` bez zmian, więc zapewne przez obciążenie. Zrzuty obejrzano w obu motywach oraz przy 320 dp z tekstem 200%.
+- Po połączeniu z PR 98, 100 i 101: 528 testów lokalnych, lint i kompilacja bez błędów, a na symulowanym Androidzie te same klasy i `SmartPracticeFlowTest`. Nie działa nadal tylko `turnedPhoneKeepsTheQueryAndTheSections`. `accentFollowsTheSettingAndTheGuideOpens` przeszedł po poprawieniu testu, a `restoredBackupBringsTheRoundBack` w powtórce bez zmian.
 
 Niewykonane: testy na emulatorze, w tym migracja 8 → 9, telefon i TalkBack.
 

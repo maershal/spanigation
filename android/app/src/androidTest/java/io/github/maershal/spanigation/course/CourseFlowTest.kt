@@ -76,6 +76,7 @@ import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import java.time.ZoneOffset
+import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -340,10 +341,11 @@ class CourseFlowTest {
         waitFor("Pytanie $number z 10")
         type(plain(question().answers.first()))
         tap("Sprawdź")
+        waitFor("Prawie! Sprawdź akcent i spróbuj jeszcze raz.")
         assertEquals("One more try", number - 1L, db.long("SELECT COUNT(*) FROM attempts"))
         type(question().answers.first())
         tap("Sprawdź")
-        waitFor("Dalej")
+        waitFor(if (number == 10) "Podsumowanie" else "Dalej")
         assertEquals(number.toLong(), db.long("SELECT COUNT(*) FROM attempts"))
     }
 
@@ -464,7 +466,7 @@ class CourseFlowTest {
                 val model = viewModel {
                     CourseRoundViewModel(
                         checkNotNull(CourseCatalog.step(place.id)), place.mode, sessions, reviews, db.repository, settings, grammar, pool(),
-                        progress, drafts, speaker, page.saved,
+                        progress, drafts, speaker, page.saved, Random(7),
                     )
                 }
                 val state by model.state.collectAsStateWithLifecycle()
