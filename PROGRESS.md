@@ -86,7 +86,11 @@ Wykonane w chmurze:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `ImportFlowTest` 18 z 18, `StarterDeckTest` 21 z 21, `PackApprovalTest` 12 z 12. Jeden z nowych testów dokłada 15 paczek z wersji 0.2.0 do biblioteki z 0.1.0: żadna nie wymaga decyzji i wynik ma 550 haseł oraz 44 725 form.
 - Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
 
-Niewykonane: emulator, telefon (w tym czas dodawania), TalkBack.
+Emulator na `5eee665`: `ImportFlowTest`, `StarterDeckTest`, `PackApprovalTest` i `MainActivityTest`, 73 z 73. Ręcznie, po aktualizacji z buildu debug odpowiadającego 0.1.0: 15 z 15 paczek w ok. 2 min 15 s, 550 haseł i 44 725 form. Po „Przerwij” przy ósmej paczce siedem zostało, a ponowne dodawanie dołożyło pozostałe osiem.
+
+Po tym przebiegu przycisk „Przerwij” stoi nad tytułem paczki, żeby się nie przesuwał, a ekran nie gaśnie w trakcie dodawania. Tę zmianę sprawdzono tylko w Robolectric (`ImportFlowTest` 18 z 18).
+
+Niewykonane: telefon (w tym czas dodawania), TalkBack.
 
 ## Sudoku czasowników (2026-12-26)
 

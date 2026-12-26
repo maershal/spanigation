@@ -31,6 +31,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.res.stringResource
@@ -137,10 +138,12 @@ private fun AddAllButton(count: Int, actions: ImportActions) {
 @Composable
 private fun AddingAllCard(step: ImportStep.AddingAll, actions: ImportActions) {
     InfoCard(stringResource(R.string.import_adding_all_progress, step.number, step.total)) {
-        CircularProgressIndicator(Modifier.clearAndSetSemantics {})
-        Notice(step.titlePl)
+        // It takes a few minutes, and a phone that falls asleep may pause the app.
+        CircularProgressIndicator(Modifier.keepScreenOn().clearAndSetSemantics {})
         Text(stringResource(R.string.import_adding_all_body))
         SideButton(stringResource(R.string.import_adding_all_stop), actions::back)
+        // Last, because titles differ in height and must not move the button away from under a finger.
+        Notice(step.titlePl)
     }
 }
 
