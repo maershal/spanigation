@@ -4,7 +4,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
-- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 550 haseł, 31 052 formy, 31 018 objaśnień, 10 notek, 370 zdań z luką i 4196 przykładów. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
+- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 550 haseł, 31 052 formy, 31 018 objaśnień, 10 notek, 370 zdań z luką i 5366 przykładów. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Na górze ma cel dnia ułożony z płytek, a pod nim zestaw, skróty i najtrudniejszą formę. Motyw, zawartość biblioteki, import, cofanie zmian i szczegóły wersji są w „Ustawieniach” pod kołem zębatym. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” ma dwa kroki. W pierwszym wybiera się czasy, osoby lub pojedyncze zaimki, czasowniki (miejsca w rankingu, ulubione, własne listy, pojedyncze hasła), typ zmiany, regularność, końcówkę i liczbę pytań, w drugim sposób odpowiadania. Pasek na dole od razu liczy karty i ma „Zapisane”, „Zapisz” i „Ćwicz”, a z Quizów „Zastosuj”. Liczba pytań i sposób dotyczą jednej rundy. Wyjście strzałką niczego nie zmienia, a otwartą rundę aplikacja kończy dopiero po pytaniu.
 - Zestaw można zapisać pod nazwą, wczytać, nadpisać, usunąć i od razu ćwiczyć. Czasownik dodaje się do własnych list także na jego ekranie.
@@ -511,6 +511,18 @@ Niewykonane: tryb samolotowy, pomiar skuteczności (np. *hablo* i *habló*), odm
 | `ReviewRepositoryTest`, `PracticeFlowTest`, `MainActivityTest` na emulatorze, commit ac12846 | 129 ze 130 od razu, bez pominiętych. `tenMixedCardsGiveExactlyTenAttempts` nie zdążył zamknąć ekranu, a w dwóch powtórkach przeszedł. Ten sam komunikat dał wcześniej inny test tej klasy przy PR 73; przyczyny nie ustalono. W logu bez awarii aplikacji |
 
 Dla właściciela na Pixelu 8 Pro: czy „Mówię” widać od razu na pierwszej karcie i jak często trzeba powtarzać odpowiedź.
+
+## Cztery nowsze czasy w zdaniach dla czasowników 101–400
+
+2026-12-26 ([decyzja](DECISIONS.md) 321), na polecenie właściciela. Paczka `przyklady-101-400-nowsze-czasy`: 1170 zdań w *pluscuamperfecto*, *condicional*, *subjuntivo presente* i zakazach dla 300 czasowników, które ich nie miały. Kod aplikacji i schemat bez zmian.
+
+- Zdania napisał Sonnet, a `spanish-checker` (Opus) przeczytał wszystkie. 99 zmieniono i przeczytano drugi raz, bez błędów. Dwie ostatnie uwagi naniesiono bez trzeciego czytania.
+- *Apetecer*, *consistir*, *costar*, *significar*, *afectar* i *sonar* mają zdania w 3. osobie, bo w innych brzmiały sztucznie.
+- *Notar* nie ma zdania z zakazem: *no noten* nie występuje naturalnie. To jedyna taka para w bibliotece.
+- Testy zdań w narzędziu (122), testy lokalne aplikacji (535 z 535), lint i kompilacja testów ekranowych bez błędów.
+- Emulator, na `88e67e3`: `StarterDeckTest` i `MainActivityTest`, 42 z 42. Baza ma 28,3 MB (wcześniej 27,8), próbny APK 20,7 MB, a pierwsze wczytanie trwa 30–32 s, tyle co przed zmianą.
+
+Niewykonane: telefon właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## 550 czasowników i zdania w dziesięciu czasach
 

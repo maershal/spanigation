@@ -18,7 +18,7 @@ class BundledLibraryTest {
         for (release in APPROVED_LIBRARY) {
             assertEquals(release.packId, release.contentHash, contentHash(Packs.bundled(release.packId)))
         }
-        assertEquals(42, APPROVED_LIBRARY.map { it.packId }.distinct().size)
+        assertEquals(43, APPROVED_LIBRARY.map { it.packId }.distinct().size)
     }
 
     @Test
@@ -33,7 +33,7 @@ class BundledLibraryTest {
             assertEquals("Nothing twice", it.size, it.distinct().size)
         }.size
         assertEquals(
-            listOf(550, 31052, 31018, 10, 370, 563, 4196),
+            listOf(550, 31052, 31018, 10, 370, 563, 5366),
             listOf(
                 total { it.verbs }, total { it.forms }, total { it.builds }, total { it.notes }, total { it.exercises },
                 total { it.notApplicable }, total { it.examples },
