@@ -29,8 +29,9 @@ Uruchamiaj je w katalogu `tools/content-factory`.
 | Porównanie z zapisanym Wikisłownikiem | `.venv\Scripts\python -X utf8 -m factory compare ..\..\private-data\wiktionary` |
 | Plan kolejnej partii, bez zapisu | `.venv\Scripts\python -X utf8 -m factory plan --verbs 50 --sentences 10` |
 | Szkic jednej paczki w `out/drafts/` | `.venv\Scripts\python -X utf8 -m factory draft czasowniki-26-35-presente` |
-| Cztery czasy z fali A dla 400 (nazwy w `WAVES`) | `.venv\Scripts\python -X utf8 -m factory export czasowniki-1-400-condicional` |
-| Szkic jednego z dziesięciu czasów z fal B i C | `.venv\Scripts\python -X utf8 -m factory draft czasowniki-1-400-gerundio` |
+| Czasy z fal A i B dla 400 (nazwy w `WAVES`) | `.venv\Scripts\python -X utf8 -m factory export czasowniki-1-400-condicional` |
+| Sześć czasów z fali B dla 401–550 | `.venv\Scripts\python -X utf8 -m factory export czasowniki-401-550-kolejne-czasy` |
+| Szkic jednego z czterech czasów z fali C | `.venv\Scripts\python -X utf8 -m factory draft czasowniki-1-400-futuro-compuesto` |
 | 25 zdań do przewodników gramatycznych, `content/grammar-quiz-01.json` | `.venv\Scripts\python -X utf8 -m factory grammar-quiz` |
 | Zdania rundy „W zdaniu” z wyboru w `in-sentence-01.tsv`, `content/w-zdaniu-01.json` | `.venv\Scripts\python -X utf8 -m factory.in_sentence` |
 | Raport o objaśnieniach form nieregularnych i rozkazach, których nie uczymy, w `out/missing_builds_report.md` | `.venv\Scripts\python -X utf8 -m factory gaps` |

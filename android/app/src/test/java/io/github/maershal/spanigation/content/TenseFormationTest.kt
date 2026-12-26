@@ -84,11 +84,12 @@ class TenseFormationTest {
             for (example in formation.groups.flatMap { it.examples }) {
                 assertEquals("${formation.category}", example.lemma, everyVerb[example.verbId])
                 val known = formation.category.persons.mapNotNull { answers[FormSlot(example.verbId, formation.category, it).formId] }
-                // A compound tense shows the participle alone, which ends its answers.
+                // A compound tense shows the participle alone and *estar* the gerundio, which end their answers.
                 val shown = example.answer.split(" / ")
                 if (known.isEmpty()) continue
                 compared++
-                val isKnown = known.any { form -> shown.all { part -> form.any { it == part || formation.category.usesHaber && it.endsWith(" $part") } } }
+                val endsItsAnswers = formation.category.usesHaber || formation.category == VerbCategory.PROGRESSIVE
+                val isKnown = known.any { form -> shown.all { part -> form.any { it == part || endsItsAnswers && it.endsWith(" $part") } } }
                 assertTrue("${formation.category} ${example.lemma} ${example.answer}: $known", isKnown)
             }
         }

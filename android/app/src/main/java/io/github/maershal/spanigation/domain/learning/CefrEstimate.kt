@@ -44,7 +44,7 @@ data class CefrEstimate(
         private val A2_TENSES = setOf(PRETERITE, IMPERFECT, PERFECT, COMMAND)
         private val B1_TENSES = setOf(FUTURE, CONDITIONAL, SUBJUNCTIVE_PRESENT, PROHIBITION, PLUPERFECT)
 
-        /** Not in the library yet. They count as unknown, so that B2 never looks complete without them. */
+        /** Those that the library does not have yet count as unknown, so that B2 never looks complete without them. */
         private val LATER_TENSES =
             setOf(SUBJUNCTIVE_IMPERFECT, FUTURE_PERFECT, CONDITIONAL_PERFECT, SUBJUNCTIVE_PERFECT, SUBJUNCTIVE_PLUPERFECT)
 

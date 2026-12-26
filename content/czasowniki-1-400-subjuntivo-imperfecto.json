@@ -3,7 +3,7 @@
  "packId": "czasowniki-1-400-subjuntivo-imperfecto",
  "titlePl": "400 czasowników – subjuntivo imperfecto",
  "locale": "es-ES",
- "source": "Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka napisane przez AI. Szkic, niezatwierdzony do nauki. Kolejność: częstość w wybranych źródłach, własne obliczenie z korpusów COR92 (Språkbanken) i ParlaMint-ES 5.0 (CLARIN.SI), oba CC BY 4.0.",
+ "source": "Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-26. Kolejność: częstość w wybranych źródłach, własne obliczenie z korpusów COR92 (Språkbanken) i ParlaMint-ES 5.0 (CLARIN.SI), oba CC BY 4.0.",
  "verbs": [
   {
    "id": "conseguir",
@@ -26740,7 +26740,7 @@
   {
    "formId": "conseguir.subj.impf.1pl",
    "answer": "consiguiéramos",
-   "rulePl": "Od formy ellos w indefinido (consiguieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (consiguieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -26768,7 +26768,7 @@
   {
    "formId": "conseguir.subj.impf.1pl",
    "answer": "consiguiésemos",
-   "rulePl": "Od formy ellos w indefinido (consiguieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (consiguieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -27484,7 +27484,7 @@
   {
    "formId": "hacer.subj.impf.1pl",
    "answer": "hiciéramos",
-   "rulePl": "Od formy ellos w indefinido (hicieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (hicieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -27504,7 +27504,7 @@
   {
    "formId": "hacer.subj.impf.1pl",
    "answer": "hiciésemos",
-   "rulePl": "Od formy ellos w indefinido (hicieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (hicieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -27952,7 +27952,7 @@
   {
    "formId": "tener.subj.impf.1pl",
    "answer": "tuviéramos",
-   "rulePl": "Od formy ellos w indefinido (tuvieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (tuvieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -27972,7 +27972,7 @@
   {
    "formId": "tener.subj.impf.1pl",
    "answer": "tuviésemos",
-   "rulePl": "Od formy ellos w indefinido (tuvieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (tuvieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -29560,7 +29560,7 @@
   {
    "formId": "estar.subj.impf.1pl",
    "answer": "estuviéramos",
-   "rulePl": "Od formy ellos w indefinido (estuvieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (estuvieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -29580,7 +29580,7 @@
   {
    "formId": "estar.subj.impf.1pl",
    "answer": "estuviésemos",
-   "rulePl": "Od formy ellos w indefinido (estuvieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (estuvieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -29800,7 +29800,7 @@
   {
    "formId": "producir.subj.impf.1pl",
    "answer": "produjéramos",
-   "rulePl": "Od formy ellos w indefinido (produjeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (produjeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -29820,7 +29820,7 @@
   {
    "formId": "producir.subj.impf.1pl",
    "answer": "produjésemos",
-   "rulePl": "Od formy ellos w indefinido (produjeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (produjeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -30088,7 +30088,7 @@
   {
    "formId": "pedir.subj.impf.1pl",
    "answer": "pidiéramos",
-   "rulePl": "Od formy ellos w indefinido (pidieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (pidieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -30116,7 +30116,7 @@
   {
    "formId": "pedir.subj.impf.1pl",
    "answer": "pidiésemos",
-   "rulePl": "Od formy ellos w indefinido (pidieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (pidieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -30424,7 +30424,7 @@
   {
    "formId": "dormir.subj.impf.1pl",
    "answer": "durmiéramos",
-   "rulePl": "Od formy ellos w indefinido (durmieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (durmieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -30452,7 +30452,7 @@
   {
    "formId": "dormir.subj.impf.1pl",
    "answer": "durmiésemos",
-   "rulePl": "Od formy ellos w indefinido (durmieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (durmieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -30712,7 +30712,7 @@
   {
    "formId": "decir.subj.impf.1pl",
    "answer": "dijéramos",
-   "rulePl": "Od formy ellos w indefinido (dijeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (dijeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -30732,7 +30732,7 @@
   {
    "formId": "decir.subj.impf.1pl",
    "answer": "dijésemos",
-   "rulePl": "Od formy ellos w indefinido (dijeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (dijeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -30952,7 +30952,7 @@
   {
    "formId": "haber.subj.impf.1pl",
    "answer": "hubiéramos",
-   "rulePl": "Od formy ellos w indefinido (hubieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (hubieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -30972,7 +30972,7 @@
   {
    "formId": "haber.subj.impf.1pl",
    "answer": "hubiésemos",
-   "rulePl": "Od formy ellos w indefinido (hubieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (hubieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -31564,7 +31564,7 @@
   {
    "formId": "ponerse.subj.impf.1pl",
    "answer": "nos pusiéramos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (pusieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (pusieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -31592,7 +31592,7 @@
   {
    "formId": "ponerse.subj.impf.1pl",
    "answer": "nos pusiésemos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (pusieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (pusieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -31846,7 +31846,7 @@
   {
    "formId": "oir.subj.impf.1pl",
    "answer": "oyéramos",
-   "rulePl": "Od formy ellos w indefinido (oyeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (oyeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -31865,7 +31865,7 @@
   {
    "formId": "oir.subj.impf.1pl",
    "answer": "oyésemos",
-   "rulePl": "Od formy ellos w indefinido (oyeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (oyeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -32074,7 +32074,7 @@
   {
    "formId": "leer.subj.impf.1pl",
    "answer": "leyéramos",
-   "rulePl": "Od formy ellos w indefinido (leyeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (leyeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -32093,7 +32093,7 @@
   {
    "formId": "leer.subj.impf.1pl",
    "answer": "leyésemos",
-   "rulePl": "Od formy ellos w indefinido (leyeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (leyeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -32632,7 +32632,7 @@
   {
    "formId": "poder.subj.impf.1pl",
    "answer": "pudiéramos",
-   "rulePl": "Od formy ellos w indefinido (pudieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (pudieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -32652,7 +32652,7 @@
   {
    "formId": "poder.subj.impf.1pl",
    "answer": "pudiésemos",
-   "rulePl": "Od formy ellos w indefinido (pudieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (pudieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -32872,7 +32872,7 @@
   {
    "formId": "querer.subj.impf.1pl",
    "answer": "quisiéramos",
-   "rulePl": "Od formy ellos w indefinido (quisieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (quisieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -32892,7 +32892,7 @@
   {
    "formId": "querer.subj.impf.1pl",
    "answer": "quisiésemos",
-   "rulePl": "Od formy ellos w indefinido (quisieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (quisieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -33112,7 +33112,7 @@
   {
    "formId": "saber.subj.impf.1pl",
    "answer": "supiéramos",
-   "rulePl": "Od formy ellos w indefinido (supieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (supieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -33132,7 +33132,7 @@
   {
    "formId": "saber.subj.impf.1pl",
    "answer": "supiésemos",
-   "rulePl": "Od formy ellos w indefinido (supieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (supieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -33352,7 +33352,7 @@
   {
    "formId": "venir.subj.impf.1pl",
    "answer": "viniéramos",
-   "rulePl": "Od formy ellos w indefinido (vinieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (vinieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -33372,7 +33372,7 @@
   {
    "formId": "venir.subj.impf.1pl",
    "answer": "viniésemos",
-   "rulePl": "Od formy ellos w indefinido (vinieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (vinieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -33586,7 +33586,7 @@
   {
    "formId": "dar.subj.impf.1pl",
    "answer": "diéramos",
-   "rulePl": "Od formy ellos w indefinido (dieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (dieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -33605,7 +33605,7 @@
   {
    "formId": "dar.subj.impf.1pl",
    "answer": "diésemos",
-   "rulePl": "Od formy ellos w indefinido (dieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (dieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -35932,7 +35932,7 @@
   {
    "formId": "andar.subj.impf.1pl",
    "answer": "anduviéramos",
-   "rulePl": "Od formy ellos w indefinido (anduvieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (anduvieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -35952,7 +35952,7 @@
   {
    "formId": "andar.subj.impf.1pl",
    "answer": "anduviésemos",
-   "rulePl": "Od formy ellos w indefinido (anduvieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (anduvieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -36394,7 +36394,7 @@
   {
    "formId": "caer.subj.impf.1pl",
    "answer": "cayéramos",
-   "rulePl": "Od formy ellos w indefinido (cayeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (cayeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -36413,7 +36413,7 @@
   {
    "formId": "caer.subj.impf.1pl",
    "answer": "cayésemos",
-   "rulePl": "Od formy ellos w indefinido (cayeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (cayeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -37954,7 +37954,7 @@
   {
    "formId": "creer.subj.impf.1pl",
    "answer": "creyéramos",
-   "rulePl": "Od formy ellos w indefinido (creyeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (creyeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -37973,7 +37973,7 @@
   {
    "formId": "creer.subj.impf.1pl",
    "answer": "creyésemos",
-   "rulePl": "Od formy ellos w indefinido (creyeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (creyeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -43684,7 +43684,7 @@
   {
    "formId": "mantener.subj.impf.1pl",
    "answer": "mantuviéramos",
-   "rulePl": "Od formy ellos w indefinido (mantuvieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (mantuvieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -43704,7 +43704,7 @@
   {
    "formId": "mantener.subj.impf.1pl",
    "answer": "mantuviésemos",
-   "rulePl": "Od formy ellos w indefinido (mantuvieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (mantuvieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -48488,7 +48488,7 @@
   {
    "formId": "referirse.subj.impf.1pl",
    "answer": "nos refiriéramos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (refirieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (refirieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -48524,7 +48524,7 @@
   {
    "formId": "referirse.subj.impf.1pl",
    "answer": "nos refiriésemos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (refirieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (refirieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -49328,7 +49328,7 @@
   {
    "formId": "seguir.subj.impf.1pl",
    "answer": "siguiéramos",
-   "rulePl": "Od formy ellos w indefinido (siguieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (siguieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -49356,7 +49356,7 @@
   {
    "formId": "seguir.subj.impf.1pl",
    "answer": "siguiésemos",
-   "rulePl": "Od formy ellos w indefinido (siguieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (siguieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -49664,7 +49664,7 @@
   {
    "formId": "servir.subj.impf.1pl",
    "answer": "sirviéramos",
-   "rulePl": "Od formy ellos w indefinido (sirvieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (sirvieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -49692,7 +49692,7 @@
   {
    "formId": "servir.subj.impf.1pl",
    "answer": "sirviésemos",
-   "rulePl": "Od formy ellos w indefinido (sirvieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (sirvieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -50180,7 +50180,7 @@
   {
    "formId": "suponer.subj.impf.1pl",
    "answer": "supusiéramos",
-   "rulePl": "Od formy ellos w indefinido (supusieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (supusieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -50200,7 +50200,7 @@
   {
    "formId": "suponer.subj.impf.1pl",
    "answer": "supusiésemos",
-   "rulePl": "Od formy ellos w indefinido (supusieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (supusieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -51104,7 +51104,7 @@
   {
    "formId": "traer.subj.impf.1pl",
    "answer": "trajéramos",
-   "rulePl": "Od formy ellos w indefinido (trajeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (trajeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -51124,7 +51124,7 @@
   {
    "formId": "traer.subj.impf.1pl",
    "answer": "trajésemos",
-   "rulePl": "Od formy ellos w indefinido (trajeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (trajeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -60692,7 +60692,7 @@
   {
    "formId": "arrepentirse.subj.impf.1pl",
    "answer": "nos arrepintiéramos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (arrepintieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (arrepintieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -60728,7 +60728,7 @@
   {
    "formId": "arrepentirse.subj.impf.1pl",
    "answer": "nos arrepintiésemos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (arrepintieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (arrepintieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -64052,7 +64052,7 @@
   {
    "formId": "caber.subj.impf.1pl",
    "answer": "cupiéramos",
-   "rulePl": "Od formy ellos w indefinido (cupieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (cupieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -64072,7 +64072,7 @@
   {
    "formId": "caber.subj.impf.1pl",
    "answer": "cupiésemos",
-   "rulePl": "Od formy ellos w indefinido (cupieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (cupieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -64334,7 +64334,7 @@
   {
    "formId": "caerse.subj.impf.1pl",
    "answer": "nos cayéramos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (cayeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (cayeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -64361,7 +64361,7 @@
   {
    "formId": "caerse.subj.impf.1pl",
    "answer": "nos cayésemos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (cayeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (cayeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -70076,7 +70076,7 @@
   {
    "formId": "conducir.subj.impf.1pl",
    "answer": "condujéramos",
-   "rulePl": "Od formy ellos w indefinido (condujeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (condujeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -70096,7 +70096,7 @@
   {
    "formId": "conducir.subj.impf.1pl",
    "answer": "condujésemos",
-   "rulePl": "Od formy ellos w indefinido (condujeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (condujeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -71270,7 +71270,7 @@
   {
    "formId": "construir.subj.impf.1pl",
    "answer": "construyéramos",
-   "rulePl": "Od formy ellos w indefinido (construyeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (construyeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -71289,7 +71289,7 @@
   {
    "formId": "construir.subj.impf.1pl",
    "answer": "construyésemos",
-   "rulePl": "Od formy ellos w indefinido (construyeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (construyeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -72560,7 +72560,7 @@
   {
    "formId": "convertirse.subj.impf.1pl",
    "answer": "nos convirtiéramos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (convirtieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (convirtieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -72596,7 +72596,7 @@
   {
    "formId": "convertirse.subj.impf.1pl",
    "answer": "nos convirtiésemos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (convirtieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (convirtieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -73172,7 +73172,7 @@
   {
    "formId": "corregir.subj.impf.1pl",
    "answer": "corrigiéramos",
-   "rulePl": "Od formy ellos w indefinido (corrigieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (corrigieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -73200,7 +73200,7 @@
   {
    "formId": "corregir.subj.impf.1pl",
    "answer": "corrigiésemos",
-   "rulePl": "Od formy ellos w indefinido (corrigieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (corrigieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -78632,7 +78632,7 @@
   {
    "formId": "despedirse.subj.impf.1pl",
    "answer": "nos despidiéramos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (despidieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (despidieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -78668,7 +78668,7 @@
   {
    "formId": "despedirse.subj.impf.1pl",
    "answer": "nos despidiésemos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (despidieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (despidieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -79382,7 +79382,7 @@
   {
    "formId": "destruir.subj.impf.1pl",
    "answer": "destruyéramos",
-   "rulePl": "Od formy ellos w indefinido (destruyeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (destruyeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -79401,7 +79401,7 @@
   {
    "formId": "destruir.subj.impf.1pl",
    "answer": "destruyésemos",
-   "rulePl": "Od formy ellos w indefinido (destruyeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (destruyeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -80948,7 +80948,7 @@
   {
    "formId": "divertirse.subj.impf.1pl",
    "answer": "nos divirtiéramos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (divirtieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (divirtieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -80984,7 +80984,7 @@
   {
    "formId": "divertirse.subj.impf.1pl",
    "answer": "nos divirtiésemos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (divirtieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (divirtieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -81716,7 +81716,7 @@
   {
    "formId": "dormirse.subj.impf.1pl",
    "answer": "nos durmiéramos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (durmieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (durmieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -81752,7 +81752,7 @@
   {
    "formId": "dormirse.subj.impf.1pl",
    "answer": "nos durmiésemos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (durmieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (durmieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -82880,7 +82880,7 @@
   {
    "formId": "elegir.subj.impf.1pl",
    "answer": "eligiéramos",
-   "rulePl": "Od formy ellos w indefinido (eligieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (eligieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -82908,7 +82908,7 @@
   {
    "formId": "elegir.subj.impf.1pl",
    "answer": "eligiésemos",
-   "rulePl": "Od formy ellos w indefinido (eligieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (eligieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -90632,7 +90632,7 @@
   {
    "formId": "freir.subj.impf.1pl",
    "answer": "friéramos",
-   "rulePl": "Od formy ellos w indefinido (frieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (frieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -90656,7 +90656,7 @@
   {
    "formId": "freir.subj.impf.1pl",
    "answer": "friésemos",
-   "rulePl": "Od formy ellos w indefinido (frieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (frieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -92540,7 +92540,7 @@
   {
    "formId": "hervir.subj.impf.1pl",
    "answer": "hirviéramos",
-   "rulePl": "Od formy ellos w indefinido (hirvieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (hirvieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -92568,7 +92568,7 @@
   {
    "formId": "hervir.subj.impf.1pl",
    "answer": "hirviésemos",
-   "rulePl": "Od formy ellos w indefinido (hirvieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (hirvieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -93278,7 +93278,7 @@
   {
    "formId": "incluir.subj.impf.1pl",
    "answer": "incluyéramos",
-   "rulePl": "Od formy ellos w indefinido (incluyeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (incluyeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -93297,7 +93297,7 @@
   {
    "formId": "incluir.subj.impf.1pl",
    "answer": "incluyésemos",
-   "rulePl": "Od formy ellos w indefinido (incluyeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (incluyeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -93734,7 +93734,7 @@
   {
    "formId": "influir.subj.impf.1pl",
    "answer": "influyéramos",
-   "rulePl": "Od formy ellos w indefinido (influyeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (influyeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -93753,7 +93753,7 @@
   {
    "formId": "influir.subj.impf.1pl",
    "answer": "influyésemos",
-   "rulePl": "Od formy ellos w indefinido (influyeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (influyeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -94652,7 +94652,7 @@
   {
    "formId": "introducir.subj.impf.1pl",
    "answer": "introdujéramos",
-   "rulePl": "Od formy ellos w indefinido (introdujeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (introdujeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -94672,7 +94672,7 @@
   {
    "formId": "introducir.subj.impf.1pl",
    "answer": "introdujésemos",
-   "rulePl": "Od formy ellos w indefinido (introdujeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (introdujeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -99350,7 +99350,7 @@
   {
    "formId": "medir.subj.impf.1pl",
    "answer": "midiéramos",
-   "rulePl": "Od formy ellos w indefinido (midieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (midieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -99378,7 +99378,7 @@
   {
    "formId": "medir.subj.impf.1pl",
    "answer": "midiésemos",
-   "rulePl": "Od formy ellos w indefinido (midieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (midieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -99914,7 +99914,7 @@
   {
    "formId": "mentir.subj.impf.1pl",
    "answer": "mintiéramos",
-   "rulePl": "Od formy ellos w indefinido (mintieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (mintieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -99942,7 +99942,7 @@
   {
    "formId": "mentir.subj.impf.1pl",
    "answer": "mintiésemos",
-   "rulePl": "Od formy ellos w indefinido (mintieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (mintieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -101486,7 +101486,7 @@
   {
    "formId": "morir.subj.impf.1pl",
    "answer": "muriéramos",
-   "rulePl": "Od formy ellos w indefinido (murieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (murieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -101514,7 +101514,7 @@
   {
    "formId": "morir.subj.impf.1pl",
    "answer": "muriésemos",
-   "rulePl": "Od formy ellos w indefinido (murieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (murieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -104492,7 +104492,7 @@
   {
    "formId": "obtener.subj.impf.1pl",
    "answer": "obtuviéramos",
-   "rulePl": "Od formy ellos w indefinido (obtuvieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (obtuvieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -104512,7 +104512,7 @@
   {
    "formId": "obtener.subj.impf.1pl",
    "answer": "obtuviésemos",
-   "rulePl": "Od formy ellos w indefinido (obtuvieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (obtuvieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -110228,7 +110228,7 @@
   {
    "formId": "preferir.subj.impf.1pl",
    "answer": "prefiriéramos",
-   "rulePl": "Od formy ellos w indefinido (prefirieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (prefirieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -110256,7 +110256,7 @@
   {
    "formId": "preferir.subj.impf.1pl",
    "answer": "prefiriésemos",
-   "rulePl": "Od formy ellos w indefinido (prefirieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (prefirieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -112628,7 +112628,7 @@
   {
    "formId": "proponer.subj.impf.1pl",
    "answer": "propusiéramos",
-   "rulePl": "Od formy ellos w indefinido (propusieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (propusieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -112648,7 +112648,7 @@
   {
    "formId": "proponer.subj.impf.1pl",
    "answer": "propusiésemos",
-   "rulePl": "Od formy ellos w indefinido (propusieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (propusieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -115532,7 +115532,7 @@
   {
    "formId": "reducir.subj.impf.1pl",
    "answer": "redujéramos",
-   "rulePl": "Od formy ellos w indefinido (redujeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (redujeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -115552,7 +115552,7 @@
   {
    "formId": "reducir.subj.impf.1pl",
    "answer": "redujésemos",
-   "rulePl": "Od formy ellos w indefinido (redujeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (redujeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -116396,7 +116396,7 @@
   {
    "formId": "reirse.subj.impf.1pl",
    "answer": "nos riéramos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (rieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (rieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -116428,7 +116428,7 @@
   {
    "formId": "reirse.subj.impf.1pl",
    "answer": "nos riésemos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (rieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (rieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -117308,7 +117308,7 @@
   {
    "formId": "repetir.subj.impf.1pl",
    "answer": "repitiéramos",
-   "rulePl": "Od formy ellos w indefinido (repitieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (repitieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -117336,7 +117336,7 @@
   {
    "formId": "repetir.subj.impf.1pl",
    "answer": "repitiésemos",
-   "rulePl": "Od formy ellos w indefinido (repitieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (repitieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -122144,7 +122144,7 @@
   {
    "formId": "sentir.subj.impf.1pl",
    "answer": "sintiéramos",
-   "rulePl": "Od formy ellos w indefinido (sintieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (sintieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -122172,7 +122172,7 @@
   {
    "formId": "sentir.subj.impf.1pl",
    "answer": "sintiésemos",
-   "rulePl": "Od formy ellos w indefinido (sintieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (sintieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -122528,7 +122528,7 @@
   {
    "formId": "sentirse.subj.impf.1pl",
    "answer": "nos sintiéramos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (sintieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (sintieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -122564,7 +122564,7 @@
   {
    "formId": "sentirse.subj.impf.1pl",
    "answer": "nos sintiésemos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (sintieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (sintieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -124316,7 +124316,7 @@
   {
    "formId": "sonreir.subj.impf.1pl",
    "answer": "sonriéramos",
-   "rulePl": "Od formy ellos w indefinido (sonrieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (sonrieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -124340,7 +124340,7 @@
   {
    "formId": "sonreir.subj.impf.1pl",
    "answer": "sonriésemos",
-   "rulePl": "Od formy ellos w indefinido (sonrieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (sonrieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -125562,7 +125562,7 @@
   {
    "formId": "sustituir.subj.impf.1pl",
    "answer": "sustituyéramos",
-   "rulePl": "Od formy ellos w indefinido (sustituyeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (sustituyeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -125581,7 +125581,7 @@
   {
    "formId": "sustituir.subj.impf.1pl",
    "answer": "sustituyésemos",
-   "rulePl": "Od formy ellos w indefinido (sustituyeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (sustituyeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "keep",
@@ -126252,7 +126252,7 @@
   {
    "formId": "traducir.subj.impf.1pl",
    "answer": "tradujéramos",
-   "rulePl": "Od formy ellos w indefinido (tradujeron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (tradujeron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -126272,7 +126272,7 @@
   {
    "formId": "traducir.subj.impf.1pl",
    "answer": "tradujésemos",
-   "rulePl": "Od formy ellos w indefinido (tradujeron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Od formy ellos w indefinido (tradujeron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "replace",
@@ -127368,7 +127368,7 @@
   {
    "formId": "vestirse.subj.impf.1pl",
    "answer": "nos vistiéramos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (vistieron) odrzuć -ron i dodaj -ramos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (vistieron) odrzuć -ron i dodaj -ramos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -127404,7 +127404,7 @@
   {
    "formId": "vestirse.subj.impf.1pl",
    "answer": "nos vistiésemos",
-   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (vistieron) odrzuć -ron i dodaj -semos. Akcent pada na é. Temat jest taki sam jak w tamtej formie.",
+   "rulePl": "Zaimek nos stoi przed czasownikiem. Od formy ellos w indefinido (vistieron) odrzuć -ron i dodaj -semos. Temat jest taki sam jak w tamtej formie. Akcent pada na é.",
    "blocks": [
     {
      "op": "add",
@@ -128475,37 +128475,37 @@
    "verbId": "soler",
    "category": "subj.impf",
    "person": "1sg",
-   "reasonPl": "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
+   "reasonPl": "Soler używa się głównie w presente i imperfecto trybu oznajmującego: suelo, solía. Formy soliera i soliese istnieją, ale są rzadkie, dlatego ich tu nie ćwiczysz."
   },
   {
    "verbId": "soler",
    "category": "subj.impf",
    "person": "2sg",
-   "reasonPl": "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
+   "reasonPl": "Soler używa się głównie w presente i imperfecto trybu oznajmującego: suelo, solía. Formy soliera i soliese istnieją, ale są rzadkie, dlatego ich tu nie ćwiczysz."
   },
   {
    "verbId": "soler",
    "category": "subj.impf",
    "person": "3sg",
-   "reasonPl": "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
+   "reasonPl": "Soler używa się głównie w presente i imperfecto trybu oznajmującego: suelo, solía. Formy soliera i soliese istnieją, ale są rzadkie, dlatego ich tu nie ćwiczysz."
   },
   {
    "verbId": "soler",
    "category": "subj.impf",
    "person": "1pl",
-   "reasonPl": "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
+   "reasonPl": "Soler używa się głównie w presente i imperfecto trybu oznajmującego: suelo, solía. Formy soliera i soliese istnieją, ale są rzadkie, dlatego ich tu nie ćwiczysz."
   },
   {
    "verbId": "soler",
    "category": "subj.impf",
    "person": "2pl",
-   "reasonPl": "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
+   "reasonPl": "Soler używa się głównie w presente i imperfecto trybu oznajmującego: suelo, solía. Formy soliera i soliese istnieją, ale są rzadkie, dlatego ich tu nie ćwiczysz."
   },
   {
    "verbId": "soler",
    "category": "subj.impf",
    "person": "3pl",
-   "reasonPl": "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
+   "reasonPl": "Soler używa się głównie w presente i imperfecto trybu oznajmującego: suelo, solía. Formy soliera i soliese istnieją, ale są rzadkie, dlatego ich tu nie ćwiczysz."
   },
   {
    "verbId": "suceder",

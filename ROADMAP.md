@@ -58,7 +58,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 36. **Postępy i „Mądre powtórki”.** Trzy wskaźniki, orientacyjny pasek A1–C2, sortowanie czasów z rundą po stuknięciu oraz ekran „Mądre powtórki” ([decyzja](DECISIONS.md) 314) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 37. **Runda „W zdaniu”.** Zdania z luką i ukrytym czasem, z objaśnieniem, skąd go poznać ([decyzja](DECISIONS.md) 318). Jest w kodzie, po testach na emulatorze, a paczkę przyjął właściciel. Czeka na jego odbiór.
 38. **Kreator i zapisane zestawy.** Dwa kroki „Zmień zestaw”, wybór wielu czasowników i typu zmiany, zapisane zestawy i własne listy ([decyzje](DECISIONS.md) 315–317) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
-39. **Ścieżka nauki.** 32 poziomy i 7 kamieni milowych bez kłódek, z osobną rundą i postępem w bazie ([decyzja](DECISIONS.md) 319), są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
+39. **Ścieżka nauki.** 46 poziomów i 7 kamieni milowych bez kłódek, z osobną rundą i postępem w bazie ([decyzja](DECISIONS.md) 319), są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 
 ## Przygotowanie treści
 
@@ -75,7 +75,7 @@ Osobny tor, niezależny od ekranów. Zasady: [decyzje](DECISIONS.md) 116–128 i
 | CF-3 | Ranking 100 czasowników | Ukończony; ranking na podstawie COR92 i ParlaMint-ES |
 | Partia 3 | 70 czasowników z pozycjami, razem 105 | Zatwierdzona na telefonie właściciela |
 | Partia 4 | 295 czasowników do A2 i wczesnego B1, futuro i rozkazy, razem 400 | Zatwierdzona na telefonie właściciela |
-| P09 | 14 brakujących czasów dla 400 czasowników, paczka na czas, z notkami | Fala A (4 czasy) w aplikacji, decyzja 256; fale B i C jako szkice w `out/` |
+| P09 | 14 brakujących czasów dla 400 czasowników, paczka na czas, z notkami | Fala A (4 czasy) w aplikacji, decyzja 256; fala B (6 paczek) w aplikacji także dla 401–550, decyzja 322; fala C jako szkice w `drafts/` |
 | P10 | Pięć przewodników gramatycznych i paczka 25 zdań do nich | Przyjęte przez właściciela i wbudowane w aplikację |
 | CF-4 | Znaczenia, zdania i notki dla 100 czasowników | Znaczenia i cztery notki gotowe; 75 zdań dla 25 najczęstszych czasowników zatwierdzone i wbudowane; zostają zdania dla miejsc 26–100 |
 | CF-5 | Pomiary i projekt formatu v2 przed progiem 500 | Po CF-4 |

@@ -370,13 +370,13 @@ def _past_subjunctive(verb: Verb, ellos: Answer) -> dict[str, tuple[Answer, ...]
             ending = set_[i]
             stem = base[:-1] + base[-1].translate(str.maketrans("ae", "áé")) if person == "1pl" else base
             how = f"Od formy ellos w indefinido ({ellos.text}) odrzuć -ron i dodaj -{ending}."
-            if person == "1pl":
-                how += f" Akcent pada na {stem[-1]}."
             blocks = None
             if ellos.blocks:
                 added = ellos.blocks[-1][1]
                 blocks = (*ellos.blocks[:-1], ("add", stem[len(base) - len(added) + 3 :] + ending))
             why = "" if ellos.kinds == {"regular"} else "Temat jest taki sam jak w tamtej formie."
+            if person == "1pl":
+                why = f"{why} Akcent pada na {stem[-1]}.".strip()
             answers.append(Answer(stem + ending, blocks, how, why, ellos.kinds))
         out[person] = tuple(answers)
     return out

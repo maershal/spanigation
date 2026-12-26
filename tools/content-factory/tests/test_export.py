@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator
 from factory.check import problems
 from factory.export import COMMANDS_IN_USE, LEARNT, PUBLISHED_WAVES, RELEASES, WAVES, build_pack, pack_bytes, write_pack
 from factory.engine import COMPOUND, PERIPHRASES, conjugate
-from factory.lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH, NO_COMMANDS_SIXTH, NO_PROHIBITIONS, PROHIBITIONS_IN_USE
+from factory.lexicon import FIFTH, NO_JUST_DONE_LATER, NO_PROGRESSIVE_LATER, SIXTH, NO_COMMANDS, NO_COMMANDS_FIFTH, NO_COMMANDS_SIXTH, NO_PROHIBITIONS, PROHIBITIONS_IN_USE
 from factory.ranking import TABLE
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -21,7 +21,7 @@ BATCH = [r for r in RELEASES.values() if r.folder.name == "content"]
 @pytest.mark.parametrize("release", WHOLE_TABLES, ids=lambda r: r.id)
 def test_pack_matches_schema_v1_and_covers_every_cell(release):
     persons = sum(5 if c.startswith("imp.") else 1 if c.startswith("nf.") else 6 for c in release.categories)
-    cells = len(release.verbs) * persons - (0 if release.says_no_commands else len(release.no_commands) * 5) - len(release.no_prohibitions) * 5
+    cells = len(release.verbs) * persons - (0 if release.says_no_commands else len(release.no_commands) * 5) - len(release.no_prohibitions) * 5 - len(release.left_out) * 6
     pack = build_pack(release)
     errors = list(Draft202012Validator(json.loads(SCHEMA.read_text("utf-8"))).iter_errors(pack))
     assert not errors, errors[:3]
@@ -98,6 +98,7 @@ def approved() -> tuple[dict, ...]:
     # The sentences for the grammar guides borrow five forms of the drafts, see test_grammar_quiz.
     left_out = {"walencja-01", "talia-12", "grammar-quiz-01", "objasnienia-form-nieregularnych", "rozkazy-nie-dotyczy"}
     left_out |= {f"czasowniki-1-400-{name}" for _, name, _, _ in WAVES} | {"czasowniki-401-430-kolejne-czasy", "czasowniki-431-550"}
+    left_out.add("czasowniki-401-550-kolejne-czasy")
     packs = [json.loads(path.read_text("utf-8")) for path in sorted((ROOT / "content").glob("*.json"))]
     return tuple(pack for pack in packs if pack["packId"] not in left_out)
 
@@ -184,7 +185,7 @@ def test_waves_cover_every_missing_category_once_with_its_note():
 
 def test_only_accepted_waves_are_published():
     folders = {wave: {RELEASES[f"czasowniki-1-400-{name}"].folder.name for w, name, _, _ in WAVES if w == wave} for wave in "ABC"}
-    assert PUBLISHED_WAVES == {"A"} and folders == {"A": {"content"}, "B": {"out"}, "C": {"out"}}
+    assert set(PUBLISHED_WAVES) == {"A", "B"} and folders == {"A": {"content"}, "B": {"content"}, "C": {"out"}}
 
 
 @pytest.mark.parametrize("name", [name for _, name, _, _ in WAVES])
@@ -230,3 +231,12 @@ def test_unnatural_cards_are_left_out():
     assert "saber" not in verbs["peri.estar_ger"] | verbs["peri.acabar_de"] and "saber" in verbs["peri.ir_a"]
     assert {c for c in NEW if "soler" in verbs[c]} == {"subj.pres"}
     assert set(PERIPHRASES) <= NEW.keys()
+
+
+def test_later_verbs_have_the_second_wave_without_unnatural_cards():
+    pack = build_pack(RELEASES["czasowniki-401-550-kolejne-czasy"])
+    verbs = {c: {f["verbId"] for f in pack["forms"] if f["category"] == c} for c in {f["category"] for f in pack["forms"]}}
+    everyone = {v.id for v in FIFTH + SIXTH}
+    assert verbs.keys() == {c for wave, _, c, _ in WAVES if wave == "B"} and len(everyone) == 150
+    assert everyone - verbs.pop("peri.estar_ger") == NO_PROGRESSIVE_LATER and everyone - verbs.pop("peri.acabar_de") == NO_JUST_DONE_LATER
+    assert all(found == everyone for found in verbs.values())

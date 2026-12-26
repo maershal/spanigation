@@ -4,7 +4,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
-- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 550 haseł, 31 052 formy, 31 018 objaśnień, 10 notek, 370 zdań z luką i 4196 przykładów. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
+- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 550 haseł, 44 725 form, 48 874 objaśnienia, 16 notek, 370 zdań z luką i 4196 przykładów. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Na górze ma cel dnia ułożony z płytek, a pod nim zestaw, skróty i najtrudniejszą formę. Motyw, zawartość biblioteki, import, cofanie zmian i szczegóły wersji są w „Ustawieniach” pod kołem zębatym. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” ma dwa kroki. W pierwszym wybiera się czasy, osoby lub pojedyncze zaimki, czasowniki (miejsca w rankingu, ulubione, własne listy, pojedyncze hasła), typ zmiany, regularność, końcówkę i liczbę pytań, w drugim sposób odpowiadania. Pasek na dole od razu liczy karty i ma „Zapisane”, „Zapisz” i „Ćwicz”, a z Quizów „Zastosuj”. Liczba pytań i sposób dotyczą jednej rundy. Wyjście strzałką niczego nie zmienia, a otwartą rundę aplikacja kończy dopiero po pytaniu.
 - Zestaw można zapisać pod nazwą, wczytać, nadpisać, usunąć i od razu ćwiczyć. Czasownik dodaje się do własnych list także na jego ekranie.
@@ -69,7 +69,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Odtwórz kopię” w tej samej karcie czyta taki plik, sprawdza go w całości na boku i pokazuje „obecnie → po odtworzeniu”. Dopiero po potwierdzeniu zastępuje bibliotekę, oceny, terminy, szkice, trwającą rundę, przeczytane przewodniki i ustawienia. Zły plik niczego nie zmienia, a przerwane odtworzenie kończy się przy następnym uruchomieniu, zanim pokaże się nauka.
 
-- „Ścieżka nauki” z karty na „Dzisiaj” prowadzi przez 32 poziomy i 7 kamieni milowych. Można zacząć od dowolnego. Poziom ma lekcję, quizy po 5 pytań i zaliczenie z 10 pytań od 80%, a kamień sprawdza zdania z luką. Gdy nie ma paczki, krok prowadzi do importu. Runda ścieżki nie rusza otwartej rundy „Ćwicz” ani quizu.
+- „Ścieżka nauki” z karty na „Dzisiaj” prowadzi przez 46 poziomów i 7 kamieni milowych. Można zacząć od dowolnego. Poziom ma lekcję, quizy po 5 pytań i zaliczenie z 10 pytań od 80%, a kamień sprawdza zdania z luką. Gdy nie ma paczki, krok prowadzi do importu. Runda ścieżki nie rusza otwartej rundy „Ćwicz” ani quizu.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
@@ -644,6 +644,17 @@ Wykonane:
 - Paczki zajmują w APK 0,35 MiB (4,79 MiB przed spakowaniem).
 - Emulator (API 37): `MainActivityTest` 17 z 17 na c21db50. Na db315d7, przed dołączeniem PR 73 i 74, przeszło bez błędów siedem innych klas, w tym `StarterDeckTest`; razem z `MainActivityTest` 126 z 127, a jedyny błąd to stara liczba kart w teście, poprawiona w c21db50.
 - Pomiar na emulatorze, wersja próbna, czysta instalacja, po trzy przebiegi bez fali A i z nią (a8b7717, db315d7). Baza bez pliku `-wal` rośnie z 12,1 do 19,9 MB (ok. 65%). Najwyższa zauważona pamięć to 122–130 i 131–134 MB; krótszy szczyt mógł umknąć. Zapis całej biblioteki w teście trwał 8,7–24,2 s i 13,4–21,2 s. Czasy tej samej wersji różnią się prawie trzykrotnie, więc nie wiadomo, czy wczytywanie, start rundy i „Zmień zestaw” zwolniły.
+
+Niewykonane: `factory compare`, ocena osoby biegłej w hiszpańskim, telefon właściciela.
+
+### Fala B w aplikacji
+
+2026-12-26 ([decyzja](DECISIONS.md) 322). *Gerundio*, *participio*, *subjuntivo imperfecto*, *ir a*, *estar* + *gerundio* i *acabar de* są w `content/` i na liście `APPROVED_LIBRARY`: sześć paczek dla czasowników 1–400 i jedna, `czasowniki-401-550-kolejne-czasy`, dla pozostałych 150. Razem 13 673 nowe formy, 17 856 objaśnień i 6 notek. „Ścieżka nauki” ma poziomy 33–46. Baza bez migracji.
+
+Wykonane:
+- `spanish-checker` przeczytał wszystkie formy i wzorce objaśnień z siedmiu paczek: żadnej błędnej formy. Poprawiono uzasadnienie przy *soler* i listy czasowników bez naturalnych kart, a poprawki i lekcje nowych poziomów sprawdził ponownie. Bloki budowy oglądał wyrywkowo. Część ocen to osąd modelu, bo wiele stron się nie otworzyło.
+- Testy narzędzia, testy lokalne aplikacji, lint i kompilacja bez błędów.
+- Paczki zajmują w APK 0,65 MiB (8,65 MiB przed spakowaniem).
 
 Niewykonane: `factory compare`, ocena osoby biegłej w hiszpańskim, telefon właściciela.
 
