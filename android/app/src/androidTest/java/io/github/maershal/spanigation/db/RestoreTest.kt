@@ -351,6 +351,24 @@ class RestoreTest {
         assertEquals(first.lists.first(), second.lists.first())
     }
 
+    /** The version before the path had neither its table nor its rounds. */
+    @Test
+    fun backupFromBeforeThePathLeavesItEmpty() = runBlocking {
+        fillA()
+        a.execute("DELETE FROM session_occurrences WHERE sessionId IN (SELECT id FROM sessions WHERE kind = 'COURSE')")
+        a.execute("DELETE FROM sessions WHERE kind = 'COURSE'")
+        save()
+        documents.content = edited(documents.content!!, dropped = setOf("course_progress")) { lines ->
+            lines.filterNot { it.kind == "course_progress" }.map { line ->
+                if (line.kind == "personal-backup") line.replace(VERSION, "\"databaseVersion\":${SpanigationDatabase.VERSION - 1}") else line
+            }
+        }
+        accepted(restore())
+        assertDone()
+        assertEquals(0, b.long("SELECT COUNT(*) FROM course_progress"))
+        assertEquals(a.dump().getValue("attempts"), b.dump().getValue("attempts"))
+    }
+
     @Test
     fun everydayBuildRefusesExamples() = runBlocking {
         a.loadStarterDeck()

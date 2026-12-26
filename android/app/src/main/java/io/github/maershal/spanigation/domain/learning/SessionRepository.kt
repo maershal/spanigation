@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.Flow
  * [exerciseIds] narrow exercises to the ones named, and [formIds] do the same with forms.
  * [verbChoice] are infinitives shown together until the answer, where the right one is among them.
  * [hideCategory] and [hidePerson] leave no sentence out. They hide a hint where the owner has allowed it for the sentence.
+ * [courseStepId] names the step of the path that the round belongs to, and [isCourseCheck] says that it may pass the step.
  */
 data class SessionFilter(
     val forms: FormFilter = FormFilter(),
@@ -22,9 +23,11 @@ data class SessionFilter(
     val exerciseIds: Set<String> = emptySet(),
     val verbChoice: Set<String> = emptySet(),
     val formIds: Set<String> = emptySet(),
+    val courseStepId: String? = null,
+    val isCourseCheck: Boolean = false,
 ) {
     /** The round trains named forms that are mistaken for each other. One with a pattern of a tense names its tense too. */
-    val isSniper: Boolean get() = forms.categories.isEmpty() && formIds.isNotEmpty()
+    val isSniper: Boolean get() = forms.categories.isEmpty() && formIds.isNotEmpty() && courseStepId == null
 }
 
 data class SessionRequest(
@@ -147,6 +150,23 @@ interface SessionRepository {
      * [formIds] must name from 1 to [SessionPlanner.MAX_QUESTIONS] different forms.
      */
     suspend fun startSniper(formIds: List<String>, answerMethod: AnswerMethod): StartResult
+
+    /**
+     * Plans a round of the path with exactly these forms or sentences, whatever their due days. It is a kind of its own, so
+     * an open round of practice or a quiz stays as it is. Withdrawn items are left out; without any other
+     * [StartResult.NothingToAsk] is returned. [itemIds] must name from 1 to [SessionPlanner.MAX_QUESTIONS] different items.
+     * [isCheck] is stored with the round and says that its result may pass the step.
+     */
+    suspend fun startCourse(
+        kind: ItemKind,
+        itemIds: List<String>,
+        stepId: String,
+        answerMethod: AnswerMethod,
+        isCheck: Boolean = false,
+    ): StartResult
+
+    /** The open round of the path, or null. Skips withdrawn questions as [resume] does. */
+    suspend fun resumeCourse(): Session?
 
     /**
      * The open round of [kind], or null. Call it before showing any question: it first skips the current

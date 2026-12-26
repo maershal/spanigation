@@ -2,6 +2,7 @@ package io.github.maershal.spanigation.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.maershal.spanigation.domain.course.CourseSummary
 import io.github.maershal.spanigation.domain.learning.HardForm
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
@@ -45,6 +47,8 @@ data class HomeState(
     val wall: GoalWall? = null,
     /** Null until they have been counted, which takes longer than the rest, or when they cannot be. */
     val recent: Recent? = null,
+    /** Null until it has been read, or when the library has no forms for the path. */
+    val course: CourseSummary? = null,
 )
 
 /** Days in a row with an answer, and the form that went worst in the last week, if any did. */
@@ -77,6 +81,7 @@ class HomeViewModel(
     private val sessions: SessionRepository,
     private val settings: SettingsRepository,
     progress: ProgressRepository,
+    course: Flow<CourseSummary?> = flowOf(null),
 ) : ViewModel() {
     private val deck: Flow<Pair<StarterDeckState, Boolean>> =
         combine(starterDeck, availableUpdates.onStart { emit(emptyList()) }.catch { emit(emptyList()) }) { state, updates ->
@@ -121,7 +126,8 @@ class HomeViewModel(
     val state: StateFlow<HomeState> =
         combine(deck, practice, command, wall, recent) { deck, practice, command, wall, recent ->
             HomeState(deck.first, deck.second, practice, command, wall, recent)
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
+        }.combine(course.onStart { emit(null) }.catch { emit(null) }) { state, course -> state.copy(course = course) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
 
     /** Opens the stored round; a second tap finds the round planned by the first one. */
     fun start(correctionsOnly: Boolean) = execute {

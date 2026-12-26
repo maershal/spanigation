@@ -105,7 +105,7 @@ Docelowo dolny pasek ma pięć pozycji z ikoną i podpisem. Pojawia się dopiero
 
 | Sekcja | Co użytkownik może zrobić |
 |---|---|
-| **Dzisiaj** | Ćwicz → karta ↔ Książka → powrót do tej samej karty. Po ostatniej ocenie: podsumowanie. Osobno: Powtórz błędy, Zmień zestaw, Ustawienia. |
+| **Dzisiaj** | Ćwicz → karta ↔ Książka → powrót do tej samej karty. Po ostatniej ocenie: podsumowanie. Osobno: Powtórz błędy, Zmień zestaw, Ustawienia. Opcjonalnie: Ścieżka nauki (poziomy i kamienie milowe bez blokowania ręcznego «Ćwicz»). |
 | **Quizy** | Zdania z lukami → poziom i zestaw → pytanie → wyjaśnienie → następne pytanie lub podsumowanie. Osobno: lista dodatkowych ćwiczeń offline. |
 | **Poradnik** | Wyszukiwarka tematów (także ramek i tabel od 3 znaków, ze skokiem do sekcji) i 20 czasów, wyróżniona karta „Koniugacje i czasy” (Mapa czasów i lista czasów), zbiorczy postęp czytania i filtr nieprzeczytanych, przewodniki gramatyczne według działu lub poziomu (ze skokiem do sekcji, paskiem czytania i kartą „Dalej w dziale”) oraz oznaczanie przeczytanych. |
 | **Biblioteka** | Szukaj → hasło → wszystkie czasy lub przykłady → powrót do tej samej listy. Dodaj → ręcznie lub z paczki → podgląd → szkic → zatwierdzenie. |
@@ -115,7 +115,7 @@ Docelowo dolny pasek ma pięć pozycji z ikoną i podpisem. Pojawia się dopiero
 
 Ekran powitalny pokazuje jedną przykładową kartę i opis „Odpowiedz w myślach, odkryj formę, oceń się". Bez rejestracji. **Zrób krótki test** prowadzi do proponowanych 12 pytań, od prostych form po wybór czasu w kontekście. Licznik pokazuje rzeczywistą długość testu. Przy niepełnej bibliotece aplikacja proponuje krótszy test z dostępnego materiału. „Pomiń i wybierz poziom" jest widoczne od początku. Na czystej instalacji można też wybrać „Odtwórz kopię".
 
-Po teście użytkownik widzi konkretne zalecenie, np. „Zacznij od presente i indefinido. W quizach pokażemy nazwę czasu", oraz uzasadnienie z odpowiedzi. „Zastosuj" prowadzi do Dzisiaj, „Zmień" otwiera ręczny wybór poziomu. To propozycja ustawień, nie ocena CEFR. Ustawienia pozwalają powtórzyć test, zmienić poziom, sposób odpowiadania i motyw oraz zarządzać kopiami.
+Po teście użytkownik widzi konkretne zalecenie, np. „Zacznij od presente i indefinido. W quizach pokażemy nazwę czasu", oraz uzasadnienie z odpowiedzi. „Zastosuj" prowadzi do Dzisiaj, „Zmień" otwiera ręczny wybór poziomu. To propozycja ustawień, nie ocena CEFR. Ustawienia pozwalają powtórzyć test, zmienić poziom, sposób odpowiadania i motyw oraz zarządzać kopiami. Karta «Ścieżka nauki» na ekranie Dzisiaj prowadzi do opcjonalnego kursu krok po kroku; użytkownik może zacząć od dowolnego poziomu lub korzystać wyłącznie z ręcznego zestawu.
 
 ```text
 Dzisiaj                                          [⚙]

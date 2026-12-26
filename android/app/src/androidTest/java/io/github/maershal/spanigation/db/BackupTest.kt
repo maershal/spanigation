@@ -112,7 +112,7 @@ class BackupTest {
         val (valid, records) = readPending()
         assertEquals(BackupHeader(Instant.parse("2026-12-20T10:00:00Z"), "test", true, SpanigationDatabase.VERSION, 2, 1), valid.header)
         assertEquals(SampleData.TABLES + "settings" + "guide_progress", valid.counts.perKind.keys)
-        assertEquals(24, SampleData.TABLES.size)
+        assertEquals(25, SampleData.TABLES.size)
         for (table in SampleData.TABLES) {
             assertEquals(table, db.long("SELECT COUNT(*) FROM `$table`"), valid.counts.perKind[table]!!.toLong())
             assertTrue("$table has nothing to check", valid.counts.perKind[table]!! > 0)
@@ -120,6 +120,8 @@ class BackupTest {
         }
         assertTrue(records.rows("attempts").any { it["matchedFormIds"] != null })
         assertTrue(records.rows("attempts").any { it["answerMethod"] == "SPOKEN" })
+        assertEquals(listOf("L12"), records.rows("course_progress").map { it["stepId"] })
+        assertTrue(records.rows("sessions").any { it["openKind"] == "COURSE" })
         assertEquals(listOf(SampleData.SETTINGS), records.filterIsInstance<BackupRecord.Settings>().map { it.values })
         assertEquals(
             listOf(mapOf("read_ids" to StringSetValue(setOf("ser-vs-estar", "por-vs-para")))),

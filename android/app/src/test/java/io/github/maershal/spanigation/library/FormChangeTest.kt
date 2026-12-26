@@ -56,6 +56,20 @@ class FormChangeTest {
         assertKind(ChangeKind.IRREGULAR, "tuve", "haré", "anduve", "traje", "he hecho", "di", "haz", "ten", "quepo")
     }
 
+    /** Levels of the path are divided by these codes. */
+    @Test
+    fun changesOfTheStemAreNamed() {
+        val expected = mapOf(
+            "pienso" to setOf("e->ie"), "puedo" to setOf("o->ue"), "pidió" to setOf("e->i"), "tengo" to setOf("+g"),
+            "conozco" to setOf("c->zc"), "consigo" to setOf("e->i"), "durmió" to setOf("o->u"), "huele" to setOf("o->hue"),
+            // Neither an ending, a spelling nor a whole new form changes the stem.
+            "hablo" to emptySet(), "busqué" to emptySet(), "tuve" to emptySet(), "confío" to emptySet(),
+        )
+        val found = expected.mapValues { (answer, _) -> library.filter { it.build.answer == answer }.map { it.change.stemTags }.distinct() }
+        assertEquals(expected.mapValues { listOf(it.value) }, found)
+        assertTrue(library.all { it.change.stemTags.isEmpty() || it.change.kind >= ChangeKind.STEM })
+    }
+
     /** The rules were written with the blocks, so both have to say the same. */
     @Test
     fun kindAgreesWithTheRuleOfEveryForm() {
