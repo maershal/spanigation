@@ -186,9 +186,10 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Po usunięciu wąskich gardeł
 - [x] P05: filtr „bez zwrotnych” ma użyć `FormFilter.NON_PRONOMINAL_OR_UNKNOWN`, nie samego `false` (decyzja 158).
-- [ ] Właściciel: obejrzeć w „Importuj paczkę” kartę „Paczki z aplikacji”. Pokazuje identyfikatory paczek, bo lista wydań nie zawiera ich tytułów.
+- [x] Karta „Paczki z aplikacji” pokazuje tytuły paczek i ma „Dodaj wszystkie” (decyzja 342).
+- [ ] Właściciel, przy następnym wydaniu z nowymi paczkami: „Dodaj wszystkie” na telefonie i czas dodawania.
 - [ ] Zmierzyć na telefonie „Dzisiaj” i „Zmień zestaw” przy 550 czasownikach.
-- [ ] Obejrzeć kartę „Paczki z aplikacji” na 320 dp z tekstem 200% i z TalkBackiem.
+- [ ] Karta „Paczki z aplikacji” i postęp dodawania z TalkBackiem.
 
 ## Po filtrach, wyłączeniach i ulubionych (P05)
 - [ ] Właściciel: wypróbować na telefonie nowe filtry, przełączniki „W ćwiczeniach” i gwiazdkę. Aktualizacja przenosi bazę do wersji 5 i starsza wersja aplikacji już jej nie otworzy.

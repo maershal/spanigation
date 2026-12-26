@@ -4,7 +4,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
-- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 550 haseł, 44 725 form, 48 874 objaśnienia, 16 notek, 370 zdań z luką i 5366 przykładów. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
+- Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 550 haseł, 44 725 form, 48 874 objaśnienia, 16 notek, 370 zdań z luką i 5366 przykładów. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”: pojedynczo z podglądem albo razem przez „Dodaj wszystkie”, zawsze za zgodą.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Na górze ma cel dnia ułożony z płytek, a pod nim zestaw, skróty i najtrudniejszą formę. Motyw, zawartość biblioteki, import, cofanie zmian i szczegóły wersji są w „Ustawieniach” pod kołem zębatym. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” ma dwa kroki. W pierwszym wybiera się czasy, osoby lub pojedyncze zaimki, czasowniki (miejsca w rankingu, ulubione, własne listy, pojedyncze hasła), typ zmiany, regularność, końcówkę i liczbę pytań, w drugim sposób odpowiadania. Pasek na dole od razu liczy karty i ma „Zapisane”, „Zapisz” i „Ćwicz”, a z Quizów „Zastosuj”. Liczba pytań i sposób dotyczą jednej rundy. Wyjście strzałką niczego nie zmienia, a otwartą rundę aplikacja kończy dopiero po pytaniu.
 - Zestaw można zapisać pod nazwą, wczytać, nadpisać, usunąć i od razu ćwiczyć. Czasownik dodaje się do własnych list także na jego ekranie.
@@ -76,6 +76,17 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Ścieżka nauki” z karty na „Dzisiaj” prowadzi przez 46 poziomów i 7 kamieni milowych. Można zacząć od dowolnego. Poziom ma lekcję, quizy po 5 pytań i zaliczenie z 10 pytań od 80%, a kamień sprawdza zdania z luką. Gdy nie ma paczki, krok prowadzi do importu. Runda ścieżki nie rusza otwartej rundy „Ćwicz” ani quizu.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
+
+## „Dodaj wszystkie” w imporcie (2026-12-26)
+
+[Decyzja](DECISIONS.md) 342. Baza, treść paczek, `docs/`, biblioteki i uprawnienia bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Wykonane w chmurze:
+- 565 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `ImportFlowTest` 18 z 18, `StarterDeckTest` 21 z 21, `PackApprovalTest` 12 z 12. Jeden z nowych testów dokłada 15 paczek z wersji 0.2.0 do biblioteki z 0.1.0: żadna nie wymaga decyzji i wynik ma 550 haseł oraz 44 725 form.
+- Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
+
+Niewykonane: emulator, telefon (w tym czas dodawania), TalkBack.
 
 ## Sudoku czasowników (2026-12-26)
 

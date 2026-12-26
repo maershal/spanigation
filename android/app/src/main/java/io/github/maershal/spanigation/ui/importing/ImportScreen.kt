@@ -49,7 +49,6 @@ import io.github.maershal.spanigation.domain.library.ConflictId
 import io.github.maershal.spanigation.domain.library.Decision
 import io.github.maershal.spanigation.domain.library.ImportDraft
 import io.github.maershal.spanigation.domain.library.PackComparison
-import io.github.maershal.spanigation.domain.library.PackRelease
 import io.github.maershal.spanigation.domain.library.RecordStatus
 import io.github.maershal.spanigation.domain.library.RecordType
 import io.github.maershal.spanigation.domain.library.Resolution
@@ -88,22 +87,81 @@ fun ImportScreen(state: ImportState, actions: ImportActions, onBack: () -> Unit,
         is ImportStep.Approved -> StepList(R.string.import_approved_title, goBack, modifier) {
             item { ApprovedCard(step, actions) }
         }
+        is ImportStep.AddingAll -> StepList(R.string.import_adding_all, goBack, modifier) {
+            item { AddingAllCard(step, actions) }
+        }
+        is ImportStep.AddedAll -> StepList(R.string.import_added_all_title, goBack, modifier) {
+            item { AddedAllCard(step, actions) }
+        }
     }
 }
 
 @Composable
-private fun UpdatesCard(updates: List<PackRelease>, actions: ImportActions) {
+private fun UpdatesCard(updates: List<PackUpdate>, actions: ImportActions) {
     InfoCard(stringResource(R.string.import_updates_title)) {
         Text(stringResource(R.string.import_updates_body))
-        for (release in updates) {
+        if (updates.size > 1) AddAllButton(updates.size, actions)
+        for (update in updates) {
             SideButton(
-                text = release.packId,
-                onClick = { actions.openUpdate(release) },
-                name = AnnotatedString(stringResource(R.string.import_updates_open, release.packId)),
+                text = update.titlePl,
+                onClick = { actions.openUpdate(update.release) },
+                name = AnnotatedString(stringResource(R.string.import_updates_open, update.titlePl)),
             )
         }
     }
 }
+
+@Composable
+private fun AddAllButton(count: Int, actions: ImportActions) {
+    var isAsking by rememberSaveable { mutableStateOf(false) }
+    MainButton(stringResource(R.string.import_add_all), onClick = { isAsking = true })
+    if (!isAsking) return
+    AlertDialog(
+        onDismissRequest = { isAsking = false },
+        title = { Text(stringResource(R.string.import_add_all_question)) },
+        text = { Text(stringResource(R.string.import_add_all_body, count)) },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    isAsking = false
+                    actions.addAllUpdates()
+                },
+            ) { Text(stringResource(R.string.import_add_all_confirm)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { isAsking = false }) { Text(stringResource(R.string.import_cancel)) }
+        },
+    )
+}
+
+@Composable
+private fun AddingAllCard(step: ImportStep.AddingAll, actions: ImportActions) {
+    InfoCard(stringResource(R.string.import_adding_all_progress, step.number, step.total)) {
+        CircularProgressIndicator(Modifier.clearAndSetSemantics {})
+        Notice(step.titlePl)
+        Text(stringResource(R.string.import_adding_all_body))
+        SideButton(stringResource(R.string.import_adding_all_stop), actions::back)
+    }
+}
+
+@Composable
+private fun AddedAllCard(step: ImportStep.AddedAll, actions: ImportActions) {
+    InfoCard(stringResource(R.string.import_added_all_count, step.packs, step.total)) {
+        if (step.packs > 0) {
+            Notice(changesText(step.added, step.changed))
+            Text(stringResource(R.string.import_added_all_history))
+        }
+        for (pack in step.skipped) Notice(stringResource(pack.reason.text, pack.titlePl), isError = true)
+        MainButton(stringResource(R.string.import_approved_done), actions::back)
+    }
+}
+
+private val SkipReason.text: Int
+    get() = when (this) {
+        SkipReason.NEEDS_DECISION -> R.string.import_skipped_decision
+        SkipReason.REFUSED -> R.string.import_skipped_refused
+        SkipReason.FAILED -> R.string.import_skipped_failed
+    }
 
 @Composable
 private fun StartCard(notice: StartNotice?, actions: ImportActions) {

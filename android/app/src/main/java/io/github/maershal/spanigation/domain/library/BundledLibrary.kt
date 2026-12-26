@@ -87,6 +87,9 @@ interface BundledPacks {
 
     /** The text of [release] for [PackImport.check]. Throws [java.io.IOException] unless it is that very release. */
     suspend fun read(release: PackRelease): String
+
+    /** What the pack calls itself, only to show it on a list. Null when the file cannot be read. */
+    suspend fun titlePl(release: PackRelease): String?
 }
 
 /**

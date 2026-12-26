@@ -22,6 +22,7 @@ import io.github.maershal.spanigation.domain.library.Conflict
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.LibrarySummary
 import io.github.maershal.spanigation.domain.library.PackRelease
+import io.github.maershal.spanigation.domain.library.Resolution
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.library.UndoResult
 import io.github.maershal.spanigation.domain.library.starterDeckTrust
@@ -221,6 +222,26 @@ class StarterDeckTest {
         val history = RoomChangeHistory(db.database, TestDatabase.clock)
         assertTrue(history.undo(checkNotNull(history.preview(history.undoable.first().first().batchId))) is UndoResult.Undone)
         assertEquals("An undone one does", listOf(present) + left, restarted.availableUpdates.first())
+    }
+
+    /** The library of version 0.1.0 with the fifteen packs that came in 0.2.0. */
+    @Test
+    fun packsOfTheUpdateJoinTheLibraryWithoutAnyDecision() = runBlocking {
+        db.wholeLibraryLoader(APPROVED_LIBRARY.take(35)).load()
+        val loader = db.wholeLibraryLoader().apply { lookForUpdates() }
+        val offered = loader.availableUpdates.first()
+        assertEquals(APPROVED_LIBRARY.drop(35), offered)
+        for (release in offered) {
+            val pack = TestDatabase.accepted(imports.check(loader.read(release)))
+            val plan = (pack.resolve(emptyMap()) as Resolution.Ready).plan
+            assertEquals(release.packId, 0, plan.withdrawn)
+            assertEquals(pack.comparison.titlePl, loader.titlePl(release))
+            assertEquals(ApprovalResult.Approved(plan.added, plan.changed), imports.saveAndApprove(pack))
+        }
+        assertEquals(emptyList<PackRelease>(), loader.availableUpdates.first())
+        val joined = db.repository.summary.first()
+        assertEquals(550, joined.verbs)
+        assertEquals(44_725, joined.forms)
     }
 
     @Test

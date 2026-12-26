@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
@@ -202,6 +203,8 @@ class PackApprovalTest {
         )
         val draft = save(command)
         val before = db.dump()
+        assertThrows(IllegalStateException::class.java) { runBlocking { imports.saveAndApprove(draft.second) } }
+        assertEquals("Not even refreshed", before, db.dump())
         assertEquals(Resolution.Undecided(1), (approve(draft) as ApprovalResult.NotReady).resolution)
         assertEquals(before, db.dump())
 

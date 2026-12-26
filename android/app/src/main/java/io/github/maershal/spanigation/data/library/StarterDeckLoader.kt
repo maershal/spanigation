@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.data.library
 
 import android.database.sqlite.SQLiteException
+import android.util.JsonReader
 import android.util.Log
 import androidx.room.withTransaction
 import io.github.maershal.spanigation.data.db.BatchOrigin
@@ -61,6 +62,8 @@ class StarterDeckLoader(
     /** By ID of the draft. The text of a draft never changes, so it is read only once. */
     private val draftHashes = ConcurrentHashMap<String, String>()
 
+    private val titles = ConcurrentHashMap<PackRelease, String>()
+
     // Only names and hashes are kept: the texts together take several megabytes.
     @OptIn(ExperimentalCoroutinesApi::class)
     override val availableUpdates: Flow<List<PackRelease>> = approved.flatMapLatest { releases ->
@@ -86,10 +89,34 @@ class StarterDeckLoader(
     }
 
     override suspend fun read(release: PackRelease): String = withContext(Dispatchers.IO) {
-        val text = readText { if (release.packId == PACK_ID) openDeck() else openPack(release) }
+        val text = readText { open(release) }
         if (contentHash(text) != release.contentHash) throw IOException("Not the approved release")
         text
     }
+
+    override suspend fun titlePl(release: PackRelease): String? = titles[release] ?: withContext(Dispatchers.IO) {
+        try {
+            open(release).use { titleIn(it) }?.also { titles[release] = it }
+        } catch (_: IOException) {
+            null
+        } catch (_: IllegalStateException) {
+            // The reader reports a value of another type this way.
+            null
+        }
+    }
+
+    /** Stops at the title, which stands near the start, so the megabytes after it are not read. */
+    private fun titleIn(pack: InputStream): String? {
+        val json = JsonReader(pack.reader())
+        json.beginObject()
+        while (json.hasNext()) {
+            if (json.nextName() == "titlePl") return json.nextString()
+            json.skipValue()
+        }
+        return null
+    }
+
+    private fun open(release: PackRelease) = if (release.packId == PACK_ID) openDeck() else openPack(release)
 
     suspend fun load(): StarterDeckState {
         return try {

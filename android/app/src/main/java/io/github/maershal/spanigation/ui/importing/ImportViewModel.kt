@@ -34,8 +34,10 @@ data class ImportState(
     val step: ImportStep = ImportStep.Start(),
     val drafts: List<ImportDraft>? = emptyList(),
     /** Approved packs of the app that the library lacks, in the order in which to add them. */
-    val updates: List<PackRelease> = emptyList(),
+    val updates: List<PackUpdate> = emptyList(),
 )
+
+data class PackUpdate(val release: PackRelease, val titlePl: String)
 
 sealed interface ImportStep {
     data class Start(val notice: StartNotice? = null) : ImportStep
@@ -66,6 +68,31 @@ sealed interface ImportStep {
     ) : ImportStep
 
     data class Approved(val titlePl: String, val result: ApprovalResult.Approved) : ImportStep
+
+    /** Packs of the app are being added one by one. [number] counts from 1. */
+    data class AddingAll(val titlePl: String, val number: Int, val total: Int) : ImportStep
+
+    /** [packs] of [total] were added, with [added] and [changed] records. The [skipped] ones are still offered. */
+    data class AddedAll(
+        val total: Int,
+        val packs: Int = 0,
+        val added: Int = 0,
+        val changed: Int = 0,
+        val skipped: List<SkippedPack> = emptyList(),
+    ) : ImportStep
+}
+
+data class SkippedPack(val titlePl: String, val reason: SkipReason)
+
+enum class SkipReason {
+    /** It meets a conflict or would withdraw something, so the user has to see it first. */
+    NEEDS_DECISION,
+
+    /** It did not pass the check, e.g. because it refers to a pack that the library lacks. */
+    REFUSED,
+
+    /** It could not be read or stored. The packs after it were not tried. */
+    FAILED,
 }
 
 enum class StartNotice { NO_TEXT, NO_PICKER, FAILED, DRAFT_GONE, DRAFT_REJECTED }
@@ -79,6 +106,12 @@ interface ImportActions {
 
     /** Shows what a pack of the app would change. It goes the same way as any other pack. */
     fun openUpdate(release: PackRelease)
+
+    /**
+     * Adds all the offered packs of the app in their order. Only for a tap that follows a confirmation. A pack that
+     * needs a decision is left for [openUpdate].
+     */
+    fun addAllUpdates()
     fun save()
     fun decide(conflict: ConflictId, decision: Decision)
 
@@ -86,7 +119,10 @@ interface ImportActions {
     fun approve()
     fun reject()
 
-    /** Returns to the start; stops a check on its way and forgets a pack that was not saved. */
+    /**
+     * Returns to the start; stops a check on its way and forgets a pack that was not saved. It also stops adding all
+     * packs: those already added stay, and the current one is added whole or not at all.
+     */
     fun back()
 }
 
@@ -104,7 +140,9 @@ class ImportViewModel(
     val state: StateFlow<ImportState> = combine(
         step,
         packs.drafts.map<List<ImportDraft>, List<ImportDraft>?> { it }.catch { emit(null) },
-        bundled.availableUpdates.onStart { emit(emptyList()) }.catch { emit(emptyList()) },
+        bundled.availableUpdates.map { releases ->
+            releases.map { PackUpdate(it, bundled.titlePl(it) ?: it.packId) }
+        }.onStart { emit(emptyList()) }.catch { emit(emptyList()) },
         ::ImportState,
     ).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ImportState())
 
@@ -127,6 +165,49 @@ class ImportViewModel(
     }
 
     override fun openUpdate(release: PackRelease) = check { check(bundled.read(release)) }
+
+    override fun addAllUpdates() {
+        val updates = state.value.updates
+        if (step.value !is ImportStep.Start || updates.isEmpty()) return
+        step.value = ImportStep.AddingAll(updates.first().titlePl, number = 1, total = updates.size)
+        checking = viewModelScope.launch { step.value = addAll(updates) }
+    }
+
+    private suspend fun addAll(updates: List<PackUpdate>): ImportStep.AddedAll {
+        var result = ImportStep.AddedAll(total = updates.size)
+        updates.forEachIndexed { index, update ->
+            step.value = ImportStep.AddingAll(update.titlePl, index + 1, updates.size)
+            val reason = try {
+                when (val pack = packs.check(bundled.read(update.release))) {
+                    is PackResult.Rejected -> SkipReason.REFUSED
+                    is PackResult.Accepted -> if (needsDecision(pack.value)) {
+                        SkipReason.NEEDS_DECISION
+                    } else {
+                        val stored = packs.saveAndApprove(pack.value)
+                        result = result.copy(
+                            packs = result.packs + 1,
+                            added = result.added + stored.added,
+                            changed = result.changed + stored.changed,
+                        )
+                        null
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                SkipReason.FAILED
+            }
+            if (reason != null) result = result.copy(skipped = result.skipped + SkippedPack(update.titlePl, reason))
+            // Trouble with reading or storing would most likely meet the next packs as well.
+            if (reason == SkipReason.FAILED) return result
+        }
+        return result
+    }
+
+    private suspend fun needsDecision(pack: CheckedPack): Boolean = withContext(Dispatchers.Default) {
+        val resolution = pack.resolve(emptyMap())
+        resolution !is Resolution.Ready || resolution.plan.withdrawn > 0
+    }
 
     override fun save() {
         val shown = step.value as? ImportStep.Preview ?: return

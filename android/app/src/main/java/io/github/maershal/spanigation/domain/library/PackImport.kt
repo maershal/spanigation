@@ -45,7 +45,7 @@ sealed interface ApprovalResult {
     data object Gone : ApprovalResult
 }
 
-/** Checks packs and keeps drafts. Only [approve] changes the library. */
+/** Checks packs and keeps drafts. Only [approve] and [saveAndApprove] change the library. */
 interface PackImport {
     /** Drafts that wait for a decision, the newest first. */
     val drafts: Flow<List<ImportDraft>>
@@ -60,10 +60,17 @@ interface PackImport {
     suspend fun open(draftId: String): OpenedDraft?
 
     /**
-     * The one way from a draft to the library, all or nothing. Call it only when the user has asked for it after
+     * The way from a draft to the library, all or nothing. Call it only when the user has asked for it after
      * seeing [seen], which must come from this draft. Learning history is never touched.
      */
     suspend fun approve(draftId: String, seen: CheckedPack, decisions: Map<ConflictId, Decision>): ApprovalResult
+
+    /**
+     * [save] and [approve] in one step, for a pack that leaves nothing to decide. Call it only for an approved release
+     * of the app, when the user has agreed to add it without a preview. Unless the pack is approved it throws and
+     * stores nothing, not even a draft.
+     */
+    suspend fun saveAndApprove(pack: CheckedPack): ApprovalResult.Approved
 
     /** The draft is no longer offered. Rejecting it again, or after it was approved, changes nothing. */
     suspend fun reject(draftId: String)
