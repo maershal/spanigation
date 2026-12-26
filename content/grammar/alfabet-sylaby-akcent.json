@@ -772,6 +772,63 @@
      ]
     },
     {
+     "type": "syllables",
+     "titlePl": "Na którą sylabę pada akcent",
+     "groups": [
+      {
+       "titlePl": "Bez znaku: słowo trzyma się reguły",
+       "words": [
+        {
+         "labelPl": "koniec: samogłoska, -n, -s",
+         "syllables": [
+          "ca",
+          "sa"
+         ],
+         "stressed": 0
+        },
+        {
+         "labelPl": "koniec: inna spółgłoska",
+         "syllables": [
+          "ha",
+          "blar"
+         ],
+         "stressed": 1
+        }
+       ]
+      },
+      {
+       "titlePl": "Ze znakiem: zwykle łamie regułę",
+       "words": [
+        {
+         "labelPl": "koniec: samogłoska, -n, -s",
+         "syllables": [
+          "ca",
+          "fé"
+         ],
+         "stressed": 1
+        },
+        {
+         "labelPl": "koniec: inna spółgłoska",
+         "syllables": [
+          "ár",
+          "bol"
+         ],
+         "stressed": 0
+        },
+        {
+         "labelPl": "akcent na trzeciej od końca",
+         "syllables": [
+          "mú",
+          "si",
+          "ca"
+         ],
+         "stressed": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
      "type": "callout",
      "kind": "TIP",
      "titlePl": "Jeden znak, inny czas",

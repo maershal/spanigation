@@ -284,6 +284,78 @@
    "titlePl": "Gdy po polsku mówisz „znam”",
    "blocks": [
     {
+     "type": "border",
+     "titlePl": "Granica biegnie przez „znam”",
+     "sides": [
+      {
+       "word": "saber",
+       "notePl": "informacja, umiejętność",
+       "example": [
+        {
+         "text": "Sé",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " la respuesta.",
+         "es": true
+        }
+       ],
+       "uses": [
+        {
+         "wordPl": "wiem",
+         "itemsPl": [
+          "że…",
+          "gdzie…",
+          "kiedy…"
+         ]
+        },
+        {
+         "wordPl": "umiem",
+         "itemsPl": [
+          "pływać",
+          "gotować",
+          "prowadzić"
+         ]
+        },
+        {
+         "wordPl": "znam",
+         "itemsPl": [
+          "odpowiedź",
+          "numer",
+          "język"
+         ]
+        }
+       ]
+      },
+      {
+       "word": "conocer",
+       "notePl": "doświadczenie",
+       "example": [
+        {
+         "text": "Conozco",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " a Marta.",
+         "es": true
+        }
+       ],
+       "uses": [
+        {
+         "wordPl": "znam",
+         "itemsPl": [
+          "Martę",
+          "Toledo",
+          "dobry bar"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
      "type": "table",
      "headersPl": [
       [

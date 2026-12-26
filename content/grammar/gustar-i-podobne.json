@@ -50,6 +50,69 @@
      ]
     },
     {
+     "type": "scenes",
+     "titlePl": "Kawa działa, ja odbieram",
+     "scenes": [
+      {
+       "art": "coffee-to-me",
+       "tiles": [
+        {
+         "text": "Me",
+         "tone": "person"
+        },
+        {
+         "text": "gusta"
+        },
+        {
+         "text": "el café",
+         "tone": "thing"
+        }
+       ],
+       "pl": "Lubię kawę. Zbudowane jak: smakuje mi kawa."
+      },
+      {
+       "art": "house",
+       "labelPl": "jedna rzecz",
+       "text": [
+        {
+         "text": "Me ",
+         "es": true
+        },
+        {
+         "text": "gusta",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " esta casa.",
+         "es": true
+        }
+       ],
+       "pl": "Podoba mi się ten dom."
+      },
+      {
+       "art": "houses",
+       "labelPl": "kilka rzeczy",
+       "text": [
+        {
+         "text": "Me ",
+         "es": true
+        },
+        {
+         "text": "gustan",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " estas casas.",
+         "es": true
+        }
+       ],
+       "pl": "Podobają mi się te domy."
+      }
+     ]
+    },
+    {
      "type": "table",
      "headersPl": [
       [

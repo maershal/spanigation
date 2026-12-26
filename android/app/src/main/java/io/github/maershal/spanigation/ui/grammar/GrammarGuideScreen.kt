@@ -219,6 +219,7 @@ private fun Guide(
                             Example(example.es, example.pl, example.whyPl, listen) { Text(highlighted(example)) }
                         }
                         is GrammarBlock.TimeSlider -> TimeSliderBlock(block, listen, actions::stopListening)
+                        is GrammarBlock.Picture -> PictureBlock(block)
                         is GrammarBlock.InlineQuizRef -> QuizCard(block, content.quiz, state.startFailed, actions, navigation)
                         is GrammarBlock.CrossLink -> {
                             Text(block.text.annotated())

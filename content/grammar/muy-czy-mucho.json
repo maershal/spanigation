@@ -55,6 +55,86 @@
      ]
     },
     {
+     "type": "branches",
+     "titlePl": "Spójrz na słowo obok",
+     "startPl": "bardzo, dużo",
+     "questionPl": "Co stoi obok?",
+     "branches": [
+      {
+       "answer": "muy",
+       "cases": [
+        {
+         "labelPl": "przymiotnik",
+         "text": [
+          {
+           "text": "muy",
+           "es": true,
+           "bold": true
+          },
+          {
+           "text": " caliente",
+           "es": true
+          }
+         ]
+        },
+        {
+         "labelPl": "przysłówek",
+         "text": [
+          {
+           "text": "hablas ",
+           "es": true
+          },
+          {
+           "text": "muy",
+           "es": true,
+           "bold": true
+          },
+          {
+           "text": " rápido",
+           "es": true
+          }
+         ]
+        }
+       ],
+       "notePl": "nigdy się nie zmienia"
+      },
+      {
+       "answer": "mucho",
+       "cases": [
+        {
+         "labelPl": "czasownik",
+         "text": [
+          {
+           "text": "trabajo ",
+           "es": true
+          },
+          {
+           "text": "mucho",
+           "es": true,
+           "bold": true
+          }
+         ]
+        },
+        {
+         "labelPl": "rzeczownik",
+         "text": [
+          {
+           "text": "muchos",
+           "es": true,
+           "bold": true
+          },
+          {
+           "text": " amigos",
+           "es": true
+          }
+         ]
+        }
+       ],
+       "notePl": "zmienia się tylko przy rzeczowniku"
+      }
+     ]
+    },
+    {
      "type": "table",
      "headersPl": [
       [

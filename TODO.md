@@ -492,6 +492,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Po quizach „Jakie słowo pasuje?”
 - [x] Właściciel przyjął 80 zdań (2026-12-26).
-- [ ] Testy na emulatorze: `GapQuizFlowTest`, `GapQuizNavigationTest`, `GrammarFlowTest`, `QuizFlowTest`.
+- [x] Testy na emulatorze (2026-12-26): 92 z 92.
+- [ ] Obejrzeć na 320 dp z tekstem 200% dół ekranu wyniku pod listą błędów.
 - [ ] Na telefonie z TalkBackiem: zdanie z luką, odpowiedzi i objaśnienie.
 - [ ] Nowe przewodniki, każdy od razu z quizem: *mi / mío* i *este / ese / aquel*, zwroty z *tener*, *que / quien / lo que / donde*, *conmigo* i *para mí*, liczby, godziny i daty.
+
+## Po grafikach w przewodnikach
+- [ ] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`.
+- [ ] Na telefonie z TalkBackiem: czy każda scenka jest czytana jako całość, a hiszpańskie słowa czyta głos hiszpański.
+- [ ] Pomysły na kolejne grafiki, bez szkiców: rozkazy z zaimkami (klocki), stopniowanie (słupki), *tú* i *usted* (siatka), *subjuntivo* (drzewko wyboru).
