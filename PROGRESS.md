@@ -77,6 +77,12 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
+## Demo wideo (2026-12-26)
+
+Pionowy film o aplikacji (1080 × 1920, 60 s, 30 kl./s) jest w [video/](video/README.md), zrobiony w Remotion ([decyzja](DECISIONS.md) 342). Właściciel zatwierdził podgląd, a MP4 dostał poza repozytorium. Kod aplikacji, `content/` i `docs/` bez zmian.
+
+Wykonane: kontrola typów, `npm run check` (liczby, formy i zdania zgodne z `content/` i `BundledLibraryTest`), przegląd klatek gotowego pliku co 2 sekundy, pomiar głośności muzyki. Testów aplikacji nie uruchamiano, bo jej kod się nie zmienił. `spanish-checker` nie był potrzebny: hiszpańskie formy i zdania pochodzą z zatwierdzonych plików.
+
 ## Sudoku czasowników (2026-12-26)
 
 [Decyzja](DECISIONS.md) 341. Baza zostaje w wersji 10. Treść hiszpańska, zatwierdzone paczki, `docs/`, biblioteki i uprawnienia bez zmian.
