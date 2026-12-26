@@ -49,6 +49,7 @@ import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.content.PackResult
+import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
 import io.github.maershal.spanigation.domain.library.BundledPacks
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.PackFiles
@@ -62,9 +63,11 @@ import io.github.maershal.spanigation.ui.importing.ImportScreen
 import io.github.maershal.spanigation.ui.importing.ImportViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -93,7 +96,27 @@ class ImportFlowTest {
     private var bundled: BundledPacks = object : BundledPacks {
         override val availableUpdates = flowOf(emptyList<PackRelease>())
         override suspend fun read(release: PackRelease) = error("Nothing is offered")
+        override suspend fun titlePl(release: PackRelease) = null
     }
+
+    /** Offers [texts] by the ID of the pack until each is in force, as the app does with its own packs. */
+    private inner class Offered(
+        private val texts: Map<String, String>,
+        private val beforeReading: suspend (String) -> Unit = {},
+    ) : BundledPacks {
+        override val availableUpdates = db.database.invalidationTracker.createFlow("import_batches").map {
+            val inForce = db.database.draftDao().releasesInForce().map { it.packId }
+            (texts.keys - inForce.toSet()).map { PackRelease(it, contentHash = "") }
+        }
+
+        override suspend fun read(release: PackRelease): String {
+            beforeReading(release.packId)
+            return texts.getValue(release.packId)
+        }
+
+        override suspend fun titlePl(release: PackRelease) = "Tytuł ${release.packId}"
+    }
+
     private var owner by mutableStateOf(Owner())
     private lateinit var viewModel: ImportViewModel
     private var left = 0
@@ -212,6 +235,7 @@ class ImportFlowTest {
         bundled = loader
         open()
         val before = db.dump()
+        waitFor("Paczki z aplikacji")
         tap(OPEN_DECK)
         waitFor("Podgląd paczki")
         scrollTo(hasText("mieć, posiadać", substring = true))
@@ -226,6 +250,84 @@ class ImportFlowTest {
         waitFor("Szkic odrzucony. Biblioteka bez zmian.")
         compose.waitUntilDoesNotExist(hasText("Paczki z aplikacji"), TIMEOUT)
         assertEquals(before - "drafts", db.dump() - "drafts")
+    }
+
+    private fun addAll() {
+        waitFor("Paczki z aplikacji")
+        tap("Dodaj wszystkie")
+        tapInDialog("Dodaj")
+    }
+
+    private fun batches() = db.long("SELECT COUNT(*) FROM import_batches")
+
+    @Test
+    fun allPacksOfTheAppAreAddedInOrderAfterOneConfirmation() {
+        // Both packs of forms need the verbs of the first one or of the deck.
+        bundled = db.wholeLibraryLoader(APPROVED_LIBRARY.take(3)).apply { lookForUpdates() }
+        open()
+        val before = db.dump()
+        waitFor("Paczki z aplikacji")
+        tap("Dodaj wszystkie")
+        compose.onNodeWithText("Liczba paczek: 3.", substring = true).assertIsDisplayed()
+        tapInDialog("Anuluj")
+        assertEquals(before, db.dump())
+
+        addAll()
+        waitFor("Koniec dodawania")
+        compose.onNodeWithText("Dodane paczki: 3 z 3").assertIsDisplayed()
+        assertEquals("Each can be undone by itself", 4L, batches())
+        assertEquals(0L, db.long("SELECT COUNT(*) FROM drafts WHERE id NOT IN (SELECT draftId FROM import_batches WHERE draftId IS NOT NULL)"))
+        tap("Gotowe")
+        waitFor("Nowa paczka")
+        compose.waitUntilDoesNotExist(hasText("Paczki z aplikacji"), TIMEOUT)
+    }
+
+    @Test
+    fun packsThatCannotJoinByThemselvesStayOnTheList() {
+        runBlocking { db.import(MIXED_PACK) }
+        bundled = Offered(mapOf("fix-01" to CONFLICTING_PACK, "gone-01" to ORPHAN_PACK, "madryt-demo-01" to madrid))
+        open()
+        addAll()
+        waitFor("Koniec dodawania")
+        compose.onNodeWithText("Dodane paczki: 1 z 3").assertIsDisplayed()
+        scrollTo(hasText("„Tytuł fix-01” wymaga Twojej decyzji.", substring = true))
+        scrollTo(hasText("„Tytuł gone-01” nie pasuje do Twojej biblioteki.", substring = true))
+        assertEquals("The answer of the library stays", 1L, db.long("SELECT COUNT(*) FROM answers WHERE text = 'iba'"))
+        assertEquals(10L, db.long("SELECT COUNT(*) FROM exercises WHERE id LIKE 'madryt%'"))
+        tap("Gotowe")
+        waitFor("Paczki z aplikacji")
+        tap("Zobacz różnice: Tytuł fix-01")
+        waitFor("Podgląd paczki")
+    }
+
+    @Test
+    fun addingAllCanBeStoppedBetweenPacks() {
+        val never = CompletableDeferred<Unit>()
+        bundled = Offered(mapOf("madryt-demo-01" to madrid, "examples-01" to EXAMPLES_PACK)) {
+            if (it == "examples-01") never.await()
+        }
+        open()
+        addAll()
+        waitFor("Paczka 2 z 2")
+        compose.onNodeWithText("Tytuł examples-01").assertIsDisplayed()
+        val before = db.dump()
+        tap("Przerwij")
+        waitFor("Nowa paczka")
+        assertEquals("The first one stays", 2L, batches())
+        assertEquals(before, db.dump())
+        scrollTo(hasText("Zobacz różnice: Tytuł examples-01"))
+    }
+
+    @Test
+    fun packThatCannotBeReadStopsAddingAll() {
+        bundled = Offered(mapOf("madryt-demo-01" to madrid, "examples-01" to EXAMPLES_PACK)) { throw IOException() }
+        open()
+        val before = db.dump()
+        addAll()
+        waitFor("Nie udało się dodać „Tytuł madryt-demo-01”.")
+        compose.onNodeWithText("Dodane paczki: 0 z 2").assertIsDisplayed()
+        compose.onNodeWithText("Tytuł examples-01", substring = true).assertDoesNotExist()
+        assertEquals(before, db.dump())
     }
 
     @Test
@@ -440,15 +542,7 @@ class ImportFlowTest {
         runBlocking { db.import(MIXED_PACK) }
         open()
         // The pack explains its own new answer, so it cannot be taken without that answer.
-        saveDraft(
-            """
-            {"schemaVersion": 1, "packId": "fix-01", "titlePl": "Poprawka", "locale": "es-ES", "source": "test",
-             "verbs": [], "exercises": [],
-             "forms": [{"id": "ir.impf.1sg", "verbId": "ir", "category": "ind.impf", "person": "1sg", "answers": ["iba yo"]}],
-             "builds": [{"formId": "ir.impf.1sg", "answer": "iba yo", "rulePl": "Próba",
-                         "blocks": [{"op": "replace", "from": "ir", "to": "iba yo"}]}]}
-            """.trimIndent(),
-        )
+        saveDraft(CONFLICTING_PACK)
         scrollTo(hasText("W bibliotece z: Mieszana\nPodane źródło: test"))
         tap("Przejdź do zatwierdzenia")
         waitFor("Konflikty bez decyzji: 1.")
@@ -507,6 +601,22 @@ class ImportFlowTest {
 
     private companion object {
         const val TIMEOUT = 15_000L
-        const val OPEN_DECK = "Zobacz różnice: talia-startowa-01"
+
+        /** Another answer than the one of [MIXED_PACK]. */
+        val CONFLICTING_PACK = """
+            {"schemaVersion": 1, "packId": "fix-01", "titlePl": "Poprawka", "locale": "es-ES", "source": "test",
+             "verbs": [], "exercises": [],
+             "forms": [{"id": "ir.impf.1sg", "verbId": "ir", "category": "ind.impf", "person": "1sg", "answers": ["iba yo"]}],
+             "builds": [{"formId": "ir.impf.1sg", "answer": "iba yo", "rulePl": "Próba",
+                         "blocks": [{"op": "replace", "from": "ir", "to": "iba yo"}]}]}
+        """.trimIndent()
+
+        /** Its verb is not in any library. */
+        val ORPHAN_PACK = """
+            {"schemaVersion": 1, "packId": "gone-01", "titlePl": "Bez hasła", "locale": "es-ES", "source": "test",
+             "verbs": [], "exercises": [],
+             "forms": [{"id": "gone.impf.1sg", "verbId": "gone", "category": "ind.impf", "person": "1sg", "answers": ["iba"]}]}
+        """.trimIndent()
+        const val OPEN_DECK = "Zobacz różnice: Talia startowa – 12 czasowników w indefinido"
     }
 }

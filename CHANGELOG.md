@@ -1,5 +1,10 @@
 # Historia zmian
 
+## Po 0.2.0
+
+- „Dodaj wszystkie” w „Importuj paczkę” dodaje po jednym potwierdzeniu wszystkie brakujące paczki z aplikacji, we właściwej kolejności. Paczka, która wymaga decyzji, zostaje na liście.
+- Karta „Paczki z aplikacji” pokazuje tytuły paczek zamiast nazw plików.
+
 ## 0.2.0 — 2026-12-26
 
 Wydanie oznaczone tagiem `v0.2.0`. Lista niżej jest wspólna z 0.1.0, bo zmian nie dzielono na wydania.

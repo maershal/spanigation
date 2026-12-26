@@ -185,7 +185,7 @@ class AppContainer(context: Context) {
     )
     val starterDeck: StateFlow<StarterDeckState> = starterDeckState
 
-    /** Approved packs of the app that the library lacks. Only the importer may store them, after a preview. */
+    /** Approved packs of the app that the library lacks. Only the importer may store them, after the user agrees. */
     val bundledPacks: BundledPacks = starterDeckLoader
 
     /** Call it whenever the app returns to the front. */

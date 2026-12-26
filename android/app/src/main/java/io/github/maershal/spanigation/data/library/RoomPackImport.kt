@@ -128,6 +128,11 @@ class RoomPackImport(
         }
     }
 
+    override suspend fun saveAndApprove(pack: CheckedPack): ApprovalResult.Approved = database.withTransaction {
+        // Throwing takes the draft back too: a draft that waits would hide the pack from the list of missing ones.
+        checkNotNull(approve(save(pack).id, pack, emptyMap()) as? ApprovalResult.Approved) { "Not approved" }
+    }
+
     /** Read from the log, so the first call and any later one give the same result. */
     private suspend fun approved(batchId: Long): ApprovalResult =
         dao.changeCounts(batchId).let { ApprovalResult.Approved(it.added, it.changed) }
