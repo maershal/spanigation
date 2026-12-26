@@ -181,3 +181,4 @@
 - „Ścieżka nauki” ma 14 nowych poziomów, 33–46, z tymi czasami i konstrukcjami.
 - Quizy „Jakie słowo pasuje?” do siedmiu przewodników gramatycznych: zaimki, *gustar*, przyimki, *saber* i *conocer*, *muy* i *mucho*, *hace* i *desde*.
 - Jedenaście przewodników w Poradniku ma grafikę, która pokazuje regułę: m.in. *por* i *para* w parku, *hace* i *desde* na osi czasu, kierunek przy *gustar* i obrazki fałszywych przyjaciół.
+- „Sudoku czasowników” w „Ćwiczeniach”: dzienna i dowolna plansza z ukrytymi osobami, czasownikami i czasami, ze stoperem, podpowiedziami i rundą z błędnych form.

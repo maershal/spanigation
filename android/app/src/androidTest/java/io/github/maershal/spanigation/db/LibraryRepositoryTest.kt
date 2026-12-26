@@ -18,6 +18,7 @@ import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.exercises.SUDOKU_PERSONS
 import io.github.maershal.spanigation.domain.library.AffectedExercise
 import io.github.maershal.spanigation.domain.library.ApprovalResult
 import io.github.maershal.spanigation.domain.library.BookRow
@@ -791,6 +792,26 @@ class LibraryRepositoryTest {
 
         db.execute("UPDATE verbs SET active = 0 WHERE id = 'mantener'")
         assertEquals(SIMILAR_TO_TENGO - "mantengo", yo("tener").similar)
+    }
+
+    @Test
+    fun sudokuTakesOnlyTensesWithEveryPerson() = runBlocking {
+        fun forms(verb: String, words: String) = SUDOKU_PERSONS.zip(words.split(' ')) { person, answers ->
+            val id = FormSlot(verb, VerbCategory.PRESENT, person).formId
+            """{"id": "$id", "verbId": "$verb", "category": "${VerbCategory.PRESENT.code}", "person": "${person.code}",
+                "answers": [${answers.split('/').joinToString { "\"$it\"" }}]}"""
+        }
+        fun verb(id: String, rank: Int) = """{"id": "$id", "lemma": "$id", "pl": "$id", "rank": $rank}"""
+        val all = forms("hablar", "hablo hablas habla hablamos habláis hablan") + forms("comer", "como comes come comemos/comidos coméis comen") +
+            forms("vivir", "vivo vives vive vivimos vivís viven").dropLast(1)
+        db.import(pack(verbs = listOf(verb("hablar", 5), verb("comer", 150), verb("vivir", 6)).joinToString(), forms = all.joinToString()))
+        suspend fun columns(maxRank: Int? = null) = db.repository.sudokuColumns(setOf(VerbCategory.PRESENT), maxRank)
+        assertEquals("The sixth person of vivir is missing", setOf("hablar", "comer"), columns().map { it.verbId }.toSet())
+        assertEquals(listOf("hablar"), columns(maxRank = 100).map { it.verbId })
+        assertEquals(listOf("comemos", "comidos"), columns().first { it.verbId == "comer" }.forms.getValue(Person.FIRST_PLURAL).answers)
+        assertEquals(emptyList<String>(), db.repository.sudokuColumns(setOf(VerbCategory.FUTURE)).map { it.verbId })
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'hablar.pres.1sg'")
+        assertEquals("Withdrawn forms do not count", listOf("comer"), columns().map { it.verbId })
     }
 
     @Test

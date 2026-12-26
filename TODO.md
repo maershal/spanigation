@@ -508,3 +508,11 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Test na emulatorze: `GuideHubFlowTest`.
 - [ ] Na telefonie z TalkBackiem: czy każda scenka jest czytana jako całość, a hiszpańskie słowa czyta głos hiszpański.
 - [ ] Pomysły na kolejne grafiki, bez szkiców: rozkazy z zaimkami (klocki), stopniowanie (słupki), *tú* i *usted* (siatka), *subjuntivo* (drzewko wyboru).
+
+## Po Sudoku czasowników
+- [ ] Testy na emulatorze: `VerbSudokuFlowTest`, `VerbSudokuNavigationTest`, `DataStoreVerbSudokuRepositoryTest`, `LibraryRepositoryTest`, `ConfusionFlowTest`.
+- [ ] Na telefonie: wygoda przewijania siatki w bok, zwłaszcza 6 × 4, i TalkBack w siatce (kolejność komórek, stany, hiszpański głos).
+- [ ] Rozważyć wariant 5-wierszowy dla `imp.aff` i `imp.neg`.
+- [ ] Rozważyć siatki z 5–6 kolumnami.
+- [ ] Rozważyć dołączenie pliku `verb_sudoku` do kopii prywatnej.
+- [ ] Przy 320 dp i tekście 200% nagłówek ekranu łamie słowo „czasowników”. Dotyczy wspólnego `ScreenHeader`.

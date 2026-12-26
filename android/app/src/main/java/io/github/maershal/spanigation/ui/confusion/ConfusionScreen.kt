@@ -79,7 +79,7 @@ fun ConfusionScreen(
         val hasGrid = maxWidth >= GRID_SCREEN && LocalDensity.current.fontScale <= STACKING_SCALE
         Content(state, actions, guides, hasGrid)
     }
-    StartNotice(state.start, actions)
+    StartNotice(state.start, actions.onResume, actions.onSettled)
 }
 
 @Composable
@@ -225,7 +225,7 @@ private fun LegacyCard(content: ConfusionContent.Ready) {
 
 /** A dialog, because the button of a pair may be far below the top of the screen. */
 @Composable
-private fun StartNotice(start: SniperStart, actions: ConfusionActions) {
+internal fun StartNotice(start: SniperStart, onResume: () -> Unit, onSettled: () -> Unit) {
     val message = when (start) {
         SniperStart.READY, SniperStart.OPENED -> return
         SniperStart.BLOCKED -> R.string.sniper_blocked_about
@@ -234,23 +234,23 @@ private fun StartNotice(start: SniperStart, actions: ConfusionActions) {
     }
     val isBlocked = start == SniperStart.BLOCKED
     AlertDialog(
-        onDismissRequest = actions.onSettled,
+        onDismissRequest = onSettled,
         title = { Text(stringResource(if (isBlocked) R.string.sniper_blocked else R.string.sniper_not_started)) },
         text = { Text(stringResource(message)) },
         confirmButton = {
             if (isBlocked) {
                 TextButton(
                     onClick = {
-                        actions.onSettled()
-                        actions.onResume()
+                        onSettled()
+                        onResume()
                     },
                 ) { Text(stringResource(R.string.sniper_resume)) }
             } else {
-                TextButton(actions.onSettled) { Text(stringResource(R.string.sniper_close)) }
+                TextButton(onSettled) { Text(stringResource(R.string.sniper_close)) }
             }
         },
         dismissButton = if (isBlocked) {
-            { TextButton(actions.onSettled) { Text(stringResource(R.string.sniper_close)) } }
+            { TextButton(onSettled) { Text(stringResource(R.string.sniper_close)) } }
         } else {
             null
         },

@@ -178,7 +178,7 @@ private fun PinnedTable(
 
 /** [style] made smaller if the longest word of [texts] would not fit in [width]. */
 @Composable
-private fun fitWords(texts: List<String>, style: TextStyle, width: Dp): TextStyle {
+internal fun fitWords(texts: List<String>, style: TextStyle, width: Dp): TextStyle {
     val measurer = rememberTextMeasurer()
     val longest = texts.flatMap { it.split(' ', '\u200B') }.maxOf { measurer.measure(it, style, softWrap = false).size.width }
     return with(LocalDensity.current) {

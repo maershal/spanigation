@@ -216,6 +216,18 @@ interface LibraryDao {
     )
     suspend fun courseForms(category: String): List<CourseFormRow>
 
+    /** Every answer in these tenses and persons, without explanations. The verbs may be narrowed to a place in the ranking. */
+    @Query(
+        """
+        SELECT f.id AS formId, f.verbId, v.lemma, v.rank, v.pronominal, f.category, f.person, a.text AS answer
+        FROM forms f JOIN verbs v ON v.id = f.verbId JOIN answers a ON a.formId = f.id
+        WHERE f.active AND v.active AND f.category IN (:categories) AND f.person IN (:persons)
+            AND (:maxRank IS NULL OR v.rank <= :maxRank)
+        ORDER BY f.id, a.position
+        """,
+    )
+    suspend fun sudokuForms(categories: Collection<String>, persons: Collection<String>, maxRank: Int?): List<SudokuFormRow>
+
     @Query(
         """
         SELECT f.category, COUNT(*) AS count FROM forms f JOIN verbs v ON v.id = f.verbId
@@ -492,6 +504,17 @@ data class CourseFormRow(
     val lemma: String,
     val pronominal: Boolean?,
     val rank: Int?,
+)
+
+data class SudokuFormRow(
+    val formId: String,
+    val verbId: String,
+    val lemma: String,
+    val rank: Int?,
+    val pronominal: Boolean?,
+    val category: String,
+    val person: String,
+    val answer: String,
 )
 
 data class CategoryCountRow(val category: String, val count: Int)
