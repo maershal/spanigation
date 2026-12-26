@@ -64,6 +64,8 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("zdania-03", "5de206bbe3a53f5d2838f38d9d3cf1beccad53506d9fb8a92d0215f8daede13a"),
     // The round "W zdaniu": 134 of the example sentences with new explanations, approved by the owner on 2026-12-25.
     PackRelease("w-zdaniu-01", "f8e132b63629553ecf87f74e074fa8e8dfe3c40e1b1af84f4972e9b5fcae74f6"),
+    // The same day: the four later tenses for the other 300 of the first 400 verbs, on the owner's order and on the same terms.
+    PackRelease("przyklady-101-400-nowsze-czasy", "c7ee0444862706245b9a4429b314cbf7d36c9f8d4c14e2794d0092917734530c"),
     // Six more tenses and constructions for all 550 verbs, ordered by the owner on 2026-12-26 as the second of three waves.
     PackRelease("czasowniki-1-400-ir-a", "d81b22acf9458a12c0e53fb174e5584ed876396d7cdaae0a578e3f4ef7272a82"),
     PackRelease("czasowniki-1-400-acabar-de", "fd4474cfcaf96066f5aed4fddfd5e9bf9a58e1fb614cf0f084e0b6d7f3e0b27a"),
