@@ -457,7 +457,14 @@ class PracticeSetFlowTest {
 
     @Test
     fun aListOpensAtItsNameAfterASearch() {
-        runBlocking { saved.saveList("Ruch", listOf("ir")) }
+        runBlocking {
+            // More lists and verbs than fit on the screen, so that the sheet has to be scrolled to the buttons.
+            for (number in 1..8) saved.saveList("Lista $number", listOf("ser"))
+            saved.saveList("Ruch", listOf("ir"))
+            val verbs = (1..40).joinToString { """{"id": "ver$it", "lemma": "ver$it", "pl": "widzieć"}""" }
+            db.import("""{"schemaVersion": 1, "packId": "many-01", "titlePl": "Dużo", "locale": "es-ES", "source": "test",
+                "verbs": [$verbs], "forms": [], "exercises": []}""")
+        }
         open()
         waitFor("W zestawie: 6 kart")
         openSheet("Czasowniki i listy")
@@ -465,6 +472,7 @@ class PracticeSetFlowTest {
             sheetList().performScrollToNode(hasSetTextAction())
             compose.onNode(hasSetTextAction()).performTextReplacement("r")
             compose.waitUntil(TIMEOUT) { compose.onAllNodes(hasText("oír") and isToggleable()).fetchSemanticsNodes().isNotEmpty() }
+            sheetList().performScrollToNode(hasText(open))
             button(open).performScrollTo().performClick()
             val name = compose.onNode(hasSetTextAction() and hasText("Nazwa listy"))
             compose.waitUntil(TIMEOUT) { name.isDisplayed() }
