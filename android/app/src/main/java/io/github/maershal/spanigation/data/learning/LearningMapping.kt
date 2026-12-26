@@ -94,7 +94,8 @@ internal fun FormMistakeRow.typedForms(): List<FormSlot>? = matchedFormIds
 
 internal fun SessionEntity.toDomain(questions: List<OccurrenceEntity>, position: Int) = Session(
     id = id,
-    kind = if (kind == SessionKind.QUIZ) ItemKind.EXERCISE else ItemKind.FORM,
+    // A round of the path may hold either, so its questions decide.
+    kind = questions.firstOrNull()?.kind ?: if (kind == SessionKind.QUIZ) ItemKind.EXERCISE else ItemKind.FORM,
     // The questions are frozen, so a round stays usable without its filter. Only "Repeat mistakes" then takes them all.
     filter = FilterSnapshot.decodeOrNull(filters) ?: SessionFilter(),
     correctionsOnly = correctionsOnly,

@@ -2,12 +2,16 @@ package io.github.maershal.spanigation.db
 
 import android.database.sqlite.SQLiteException
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.maershal.spanigation.data.course.RoomCourseProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.course.CourseMode
+import io.github.maershal.spanigation.domain.course.CourseProgress
+import io.github.maershal.spanigation.domain.course.CourseScore
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.Grade
 import io.github.maershal.spanigation.domain.learning.GradingResult
@@ -126,6 +130,70 @@ class SessionRepositoryTest {
         assertEquals(1, sessions.overview(ItemKind.FORM, round.filter).first().toFix)
         val again = started(practice.copy(filter = round.filter, correctionsOnly = true))
         assertEquals(listOf("hablar.pret.1sg"), again.questions.map { it.item.id })
+    }
+
+    // The path
+
+    @Test
+    fun roundOfThePathStaysOpenBesidePracticeAndAQuiz() = runBlocking {
+        db.import(MIXED_PACK)
+        val round = started(practice)
+        val sentence = started(quiz)
+        val step = (sessions.startCourse(ItemKind.FORM, listOf("ir.pret.1sg", "ser.pret.1sg"), "L16", AnswerMethod.TYPED) as StartResult.Started).session
+        assertEquals(listOf("L16", false, false), step.filter.run { listOf(courseStepId, isCourseCheck, isSniper) })
+        assertEquals(setOf("ir.pret.1sg", "ser.pret.1sg"), step.questions.map { it.item.id }.toSet())
+        assertEquals(StartResult.AlreadyOpen(step), sessions.startCourse(ItemKind.FORM, listOf("ir.impf.1sg"), "L18", AnswerMethod.TYPED))
+
+        reviews.grade(checkNotNull(step.current).key, Answer.Typed("fui"))
+        db.reopen()
+        assertEquals(1, sessions.resumeCourse()?.let { sessions.attempts(it.id).size })
+        assertEquals(round, sessions.resume(ItemKind.FORM))
+        assertEquals(sentence, sessions.resume(ItemKind.EXERCISE))
+        sessions.close(step.id)
+        assertNull(sessions.resumeCourse())
+    }
+
+    @Test
+    fun milestoneAsksForItsSentencesAlsoAfterARestart() = runBlocking {
+        db.import(MIXED_PACK)
+        val result = sessions.startCourse(ItemKind.EXERCISE, listOf("mixed-01.01"), "M2", AnswerMethod.TYPED, isCheck = true)
+        val round = (result as StartResult.Started).session
+        assertEquals(ItemKind.EXERCISE, round.kind)
+        assertEquals(exercise("mixed-01.01"), round.questions.single().item)
+        db.reopen()
+        assertEquals(round, sessions.resumeCourse())
+        assertTrue(round.filter.isCourseCheck)
+        assertNull("Not a quiz", sessions.resume(ItemKind.EXERCISE))
+    }
+
+    @Test
+    fun answeredRoundOfThePathDoesNotBlockTheNext() = runBlocking {
+        db.import(MIXED_PACK)
+        assertEquals(StartResult.NothingToAsk(null), sessions.startCourse(ItemKind.FORM, listOf("none.pres.1sg"), "L01", AnswerMethod.TYPED))
+        val first = (sessions.startCourse(ItemKind.FORM, listOf("ir.pret.1sg"), "L16", AnswerMethod.TYPED) as StartResult.Started).session
+        val question = checkNotNull(first.current).key
+        reviews.grade(question, Answer.Typed("fui"))
+        sessions.advance(question)
+        assertTrue(sessions.startCourse(ItemKind.FORM, listOf("ir.impf.1sg"), "L18", AnswerMethod.TYPED) is StartResult.Started)
+    }
+
+    /** The result and the end of the round are one step, so no round can count twice. */
+    @Test
+    fun resultOfARoundIsStoredOnce() = runBlocking {
+        db.import(MIXED_PACK)
+        val progress = RoomCourseProgressRepository(db.database, sessions, clock)
+        suspend fun finish(mode: CourseMode, score: CourseScore): Boolean {
+            val round = (sessions.startCourse(ItemKind.FORM, listOf("ir.pret.1sg"), "L16", AnswerMethod.TYPED) as StartResult.Started).session
+            return progress.finish(round.id, "L16", mode, score).also {
+                assertFalse("Closed already", progress.finish(round.id, "L16", mode, score))
+            }
+        }
+        assertTrue(finish(CourseMode.QUIZ, CourseScore(1, 5)))
+        assertTrue(finish(CourseMode.CHECK, CourseScore(7, 10)))
+        assertEquals(mapOf("L16" to CourseProgress(quizzesDone = 1)), progress.progress.first())
+        assertTrue(finish(CourseMode.CHECK, CourseScore(9, 10)))
+        assertTrue(finish(CourseMode.CHECK, CourseScore(8, 10)))
+        assertEquals(mapOf("L16" to CourseProgress(1, now, CourseScore(9, 10))), progress.progress.first())
     }
 
     // Practice

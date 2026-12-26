@@ -12,7 +12,8 @@ import io.github.maershal.spanigation.domain.settings.AnswerMethod
 // Learning history. `itemId` is a stable form or exercise ID, not a foreign key: which table it
 // belongs to depends on the kind, and changes of content must never touch results.
 
-enum class SessionKind { PRACTICE, QUIZ, PLACEMENT_TEST }
+/** Every kind may have an open round of its own. [COURSE] is a step of the path, with forms or with sentences. */
+enum class SessionKind { PRACTICE, QUIZ, PLACEMENT_TEST, COURSE }
 
 /** [dueDay] is a local calendar day counted from 1970-01-01. No row means the item is new. */
 @Entity(

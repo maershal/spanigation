@@ -23,6 +23,10 @@ import io.github.maershal.spanigation.AppContainer
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.course.CourseCatalog
+import io.github.maershal.spanigation.domain.course.CourseMode
+import io.github.maershal.spanigation.domain.course.CourseSelector
+import io.github.maershal.spanigation.domain.course.CourseStep
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
 import io.github.maershal.spanigation.domain.grammar.GuideCatalog
@@ -34,6 +38,15 @@ import io.github.maershal.spanigation.ui.confusion.ConfusionActions
 import io.github.maershal.spanigation.ui.confusion.ConfusionScreen
 import io.github.maershal.spanigation.ui.confusion.ConfusionViewModel
 import io.github.maershal.spanigation.ui.confusion.SniperStart
+import io.github.maershal.spanigation.ui.course.CoursePathScreen
+import io.github.maershal.spanigation.ui.course.CoursePathViewModel
+import io.github.maershal.spanigation.ui.course.CourseRoundNavigation
+import io.github.maershal.spanigation.ui.course.CourseRoundScreen
+import io.github.maershal.spanigation.ui.course.CourseRoundViewModel
+import io.github.maershal.spanigation.ui.course.CourseStepActions
+import io.github.maershal.spanigation.ui.course.CourseStepScreen
+import io.github.maershal.spanigation.ui.course.CourseStepViewModel
+import io.github.maershal.spanigation.ui.course.RoundStep
 import io.github.maershal.spanigation.ui.domino.DominoScreen
 import io.github.maershal.spanigation.ui.domino.DominoStep
 import io.github.maershal.spanigation.ui.domino.DominoViewModel
@@ -145,6 +158,13 @@ private const val GRAMMAR_VERB_ROUTE = "{$BASE}/grammar/verb/{$VERB_ID}?$TENSE={
 private const val GRAMMAR_TENSE_ROUTE = "{$BASE}/grammar/tense/{$TENSE}"
 private val GRAMMAR_ROUTES = setOf(GRAMMAR_GUIDE_ROUTE, GRAMMAR_VERB_ROUTE, GRAMMAR_TENSE_ROUTE)
 private const val SETTINGS_ROUTE = "settings"
+
+/** The path opened from "Dzisiaj", one of its steps, and a round of that step. */
+private const val STEP_ID = "stepId"
+private const val MODE = "mode"
+private const val COURSE_PATH_ROUTE = "today/path"
+private const val COURSE_STEP_ROUTE = "$COURSE_PATH_ROUTE/{$STEP_ID}"
+private const val COURSE_ROUND_ROUTE = "$COURSE_PATH_ROUTE/{$STEP_ID}/{$MODE}"
 private const val IMPORT_ROUTE = "import"
 private const val UNDO_ROUTE = "undo"
 private const val SET_ROUTE = "set"
@@ -228,6 +248,7 @@ fun SpanigationApp(container: AppContainer) {
                     HomeViewModel(
                         container.library, container.starterDeck, container.bundledPacks.availableUpdates,
                         container.sessions, container.settings, container.progress,
+                        CourseSelector.summary(container.courseProgress, container.coursePool),
                     )
                 }
                 val state by viewModel.state.collectAsStateWithLifecycle()
@@ -253,6 +274,7 @@ fun SpanigationApp(container: AppContainer) {
                             ) { launchSingleTop = true }
                         },
                         onShowSwitchedOff = openSwitchedOff,
+                        onCoursePath = { navigation.navigate(COURSE_PATH_ROUTE) { launchSingleTop = true } },
                     ),
                 )
             }
@@ -260,6 +282,64 @@ fun SpanigationApp(container: AppContainer) {
                 VerbDestination(container, entry, R.string.practice_back, guidesIn(HOME_ROUTE), openPractice) {
                     navigation.popBackStack(HOME_VERB_ROUTE, inclusive = true)
                 }
+            }
+            composable(COURSE_PATH_ROUTE) {
+                val viewModel = viewModel { CoursePathViewModel(container.courseProgress, container.coursePool) }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                CoursePathScreen(
+                    state = state,
+                    onOpen = { navigation.navigate("$COURSE_PATH_ROUTE/${it.id}") { launchSingleTop = true } },
+                    onBack = { navigation.popBackStack(COURSE_PATH_ROUTE, inclusive = true) },
+                )
+            }
+            composable(COURSE_STEP_ROUTE) { entry ->
+                val step = entry.courseStep
+                val viewModel = viewModel {
+                    CourseStepViewModel(step, container.courseProgress, container.coursePool, container.speaker)
+                }
+                ListeningWhileResumed(container.speaker)
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                CourseStepScreen(
+                    state = state,
+                    guide = shelf.refs.find { it.id == step.guideId },
+                    actions = CourseStepActions(
+                        onStart = { navigation.navigate("$COURSE_PATH_ROUTE/${step.id}/${it.code}") { launchSingleTop = true } },
+                        onImport = openImport,
+                        onOpenGuide = { openGuide(ROUND, it, null) },
+                        onListen = viewModel::listen,
+                        onBack = { navigation.popBackStack(COURSE_STEP_ROUTE, inclusive = true) },
+                    ),
+                )
+            }
+            composable(COURSE_ROUND_ROUTE) { entry ->
+                val mode = checkNotNull(CourseMode.fromCode(entry.arguments?.getString(MODE)))
+                val viewModel = viewModel {
+                    CourseRoundViewModel(
+                        entry.courseStep, mode, container.sessions, container.reviews, container.library, container.settings,
+                        container.grammar, container.coursePool, container.courseProgress, container.courseDrafts, container.speaker,
+                        createSavedStateHandle(),
+                    )
+                }
+                ListeningWhileResumed(container.speaker)
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                val goBack: () -> Unit = { navigation.popBackStack(COURSE_ROUND_ROUTE, inclusive = true) }
+                LaunchedEffect(state.step == RoundStep.Closed) {
+                    if (state.step == RoundStep.Closed) goBack()
+                }
+                CourseRoundScreen(
+                    state = state,
+                    actions = viewModel,
+                    navigation = CourseRoundNavigation(
+                        onBack = goBack,
+                        onPath = { navigation.popBackStack(COURSE_PATH_ROUTE, inclusive = false) },
+                        onOpenStep = {
+                            navigation.navigate("$COURSE_PATH_ROUTE/${it.id}") {
+                                popUpTo(COURSE_PATH_ROUTE)
+                                launchSingleTop = true
+                            }
+                        },
+                    ),
+                )
             }
             composable(SETTINGS_ROUTE) {
                 val viewModel = viewModel {
@@ -733,6 +813,8 @@ private class GuideShelf(val guides: List<GrammarGuide>? = null, val failed: Boo
     val links = GrammarLinks(guides.orEmpty())
 }
 
+private val NavBackStackEntry.courseStep: CourseStep get() = checkNotNull(CourseCatalog.step(arguments?.getString(STEP_ID)))
+
 private val NavBackStackEntry.base: String get() = checkNotNull(arguments?.getString(BASE))
 
 /** Only the card in a guide names one in the route of an exercise. */
@@ -752,7 +834,7 @@ private fun sectionOf(entry: NavBackStackEntry?): Section? = when (val route = e
     LIBRARY_VERB_ROUTE -> Section.LIBRARY
     TENSES_ROUTE, TENSE_GUIDE_ROUTE, GUIDE_VERB_ROUTE -> Section.GUIDE
     in GRAMMAR_ROUTES -> Section.entries.find { it.route == entry?.base }
-    HOME_VERB_ROUTE -> Section.TODAY
+    HOME_VERB_ROUTE, COURSE_PATH_ROUTE -> Section.TODAY
     SMART_ROUTE, PROGRESS_VERB_ROUTE, CONFUSION_ROUTE -> Section.PROGRESS
     else -> Section.entries.find { it.route == route }
 }

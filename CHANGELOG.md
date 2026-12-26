@@ -170,3 +170,5 @@
 - Do zestawu można wybrać kilka czasowników, własną listę albo typ zmiany formy, np. samą zmianę pisowni.
 - Zestawy można zapisać pod nazwą, wczytać, nadpisać, usunąć i od razu ćwiczyć. Własne listy czasowników zmienia się w kreatorze i na ekranie czasownika.
 - Baza przechodzi z wersji 8 do 9 bez utraty danych. Zapisane zestawy i listy wchodzą do kopii prywatnej, a starsze kopie nadal dają się odtworzyć.
+- „Ścieżka nauki” na ekranie „Dzisiaj”: 32 poziomy i 7 kamieni milowych od *presente* do *pluscuamperfecto*, każdy z krótką lekcją, quizem po 5 pytań i zaliczeniem od 80%. Jest opcjonalna, nic nie jest zablokowane, a „Ćwicz” działa jak dotąd.
+- Baza przechodzi do wersji 10 z tabelą postępu ścieżki. Postęp wchodzi do kopii prywatnej.

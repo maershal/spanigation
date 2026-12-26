@@ -194,6 +194,16 @@ class ReviewRepositoryTest {
     }
 
     @Test
+    fun answerOnThePathMovesTheSameSchedule() = runBlocking {
+        reviews.grade(question(), knewIt)
+        val result = reviews.grade(question(sessionKind = "COURSE", typed = true), Answer.DontKnow) as GradingResult.Recorded
+        assertEquals(state(0, "2027-03-26", 2), result.state)
+        assertEquals(result.state, reviews.state(form))
+        reviews.rebuildStates()
+        assertEquals(result.state, reviews.state(form))
+    }
+
+    @Test
     fun placementTestDoesNotTouchTheSchedule() = runBlocking {
         reviews.grade(question(), knewIt)
         val test = question(sessionKind = "PLACEMENT_TEST", typed = true)

@@ -287,7 +287,7 @@ private fun Progress(question: QuizStep.Question) {
 
 /** A screen reader hears a word in place of the gap, because it passes over spaces in silence. */
 @Composable
-private fun SentenceWithGap(before: String, after: String, modifier: Modifier = Modifier) {
+internal fun SentenceWithGap(before: String, after: String, modifier: Modifier = Modifier) {
     val gapName = stringResource(R.string.quiz_gap)
     val spoken = buildAnnotatedString {
         append(spanish(before))
@@ -312,7 +312,7 @@ private fun SentenceWithGap(before: String, after: String, modifier: Modifier = 
 }
 
 @Composable
-private fun WholeSentence(sentence: FilledSentence, modifier: Modifier = Modifier) {
+internal fun WholeSentence(sentence: FilledSentence, modifier: Modifier = Modifier) {
     val answer = SpanStyle(
         color = LocalPalette.current.accent,
         fontWeight = FontWeight.Bold,

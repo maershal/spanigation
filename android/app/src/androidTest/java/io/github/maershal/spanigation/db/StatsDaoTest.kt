@@ -88,6 +88,16 @@ class StatsDaoTest {
     }
 
     @Test
+    fun answersOnThePathCountLikeAnyOther() {
+        attempt("CORRECT", method = "TYPED", sessionKind = "COURSE")
+        attempt("WRONG", EXERCISE, method = "TYPED", sessionKind = "COURSE")
+        val stats = stats()
+        assertEquals(listOf(2, 1), listOf(stats.answersToday, stats.streak.current))
+        assertEquals(mapOf(AnswerSource.TYPED to Score(1, 1), AnswerSource.QUIZ to Score(0, 1)), stats.results.bySource)
+        assertEquals(mapOf(VerbCategory.PRETERITE to Score(1, 2)), stats.results.byTense)
+    }
+
+    @Test
     fun everyWayOfAnsweringHasItsOwnRow() {
         attempt("CORRECT", method = "MULTIPLE_CHOICE")
         attempt("CORRECT", method = "AUDIO_ONLY")

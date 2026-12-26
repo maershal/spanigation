@@ -37,6 +37,8 @@ internal data class FilterSnapshot(
     val formIds: List<String> = emptyList(),
     val verbIds: List<String> = emptyList(),
     val changeKinds: List<String> = emptyList(),
+    val courseStepId: String? = null,
+    val isCourseCheck: Boolean = false,
 ) {
     fun toDomain() = SessionFilter(
         forms = FormFilter(
@@ -61,6 +63,8 @@ internal data class FilterSnapshot(
         exerciseIds = exerciseIds.toSet(),
         verbChoice = verbChoice.toSet(),
         formIds = formIds.toSet(),
+        courseStepId = courseStepId,
+        isCourseCheck = isCourseCheck,
     )
 
     private fun <T : Any> known(code: String, value: T?): T = checkNotNull(value) { "Unknown code in a stored filter: $code" }
@@ -88,6 +92,8 @@ internal data class FilterSnapshot(
                 formIds = filter.formIds.toList(),
                 verbIds = filter.forms.verbIds.sorted(),
                 changeKinds = filter.forms.changeKinds.map { it.name }.sorted(),
+                courseStepId = filter.courseStepId,
+                isCourseCheck = filter.isCourseCheck,
             ),
         )
 

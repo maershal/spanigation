@@ -8,6 +8,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.AttemptResult
+import io.github.maershal.spanigation.data.db.CourseProgressEntity
 import io.github.maershal.spanigation.data.db.PendingRestoreEntity
 import io.github.maershal.spanigation.data.db.ReviewStateEntity
 import io.github.maershal.spanigation.data.db.SessionKind
@@ -361,6 +362,42 @@ class MigrationTest {
                 val row = PendingRestoreEntity("current", settings = "{}", guideProgress = "{}")
                 opened.restoreDao().insert(row)
                 assertEquals(row, opened.restoreDao().pending())
+            }
+        } finally {
+            opened.close()
+            db.context.deleteDatabase(name)
+        }
+    }
+
+    /** The version before the path. Nothing that has been learned may change, and nothing is passed yet. */
+    @Test
+    fun pathStartsEmptyAndNothingElseChanges() {
+        val before = SpanigationDatabase.VERSION - 1
+        val name = "migration-course.db"
+        db.context.deleteDatabase(name)
+        val tables = listOf("sessions", "session_occurrences", "attempts", "review_states", "favorites", "practice_exclusions")
+        fun SupportSQLiteDatabase.rows() = tables.associateWith { table ->
+            query("SELECT * FROM $table ORDER BY rowid").use { rows ->
+                buildList { while (rows.moveToNext()) add(List(rows.columnCount) { rows.getString(it) }) }
+            }
+        }
+        val old = helper.createDatabase(name, before).use {
+            fillWithRounds(it, before)
+            it.execSQL("INSERT INTO favorites(verbId, addedAt) VALUES ('hacer', 5)")
+            it.execSQL("INSERT INTO practice_exclusions(kind, itemId) VALUES ('FORM', 'hacer.pret.1sg')")
+            it.rows()
+        }
+        assertEquals(emptyList<String>(), old.filterValues { it.isEmpty() }.keys.toList())
+        helper.runMigrationsAndValidate(name, SpanigationDatabase.VERSION, true, *SpanigationDatabase.MIGRATIONS)
+            .use { assertEquals(old, it.rows()) }
+
+        val opened = SpanigationDatabase.open(db.context, name)
+        try {
+            runBlocking {
+                val row = CourseProgressEntity("L01", quizzesDone = 1, passedAt = null, bestCorrect = null, bestTotal = null, updatedAt = 5)
+                assertEquals(null, opened.courseProgressDao().get("L01"))
+                opened.courseProgressDao().upsert(row)
+                assertEquals(row, opened.courseProgressDao().get("L01"))
             }
         } finally {
             opened.close()
