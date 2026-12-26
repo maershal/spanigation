@@ -439,7 +439,9 @@ Wykonane w chmurze:
 - Po połączeniu z PR 98, 100 i 101: 528 testów lokalnych, lint i kompilacja bez błędów, a na symulowanym Androidzie te same klasy i `SmartPracticeFlowTest`. Nie działa nadal tylko `turnedPhoneKeepsTheQueryAndTheSections`. `accentFollowsTheSettingAndTheGuideOpens` przeszedł po poprawieniu testu, a `restoredBackupBringsTheRoundBack` w powtórce bez zmian.
 - Po połączeniu z PR 102 i 103, z migracją 9 → 10: 534 testów lokalnych, lint i kompilacja bez błędów. Na symulowanym Androidzie te same klasy i `SavedSetsRepositoryTest`: nie działa tylko wspomniany test obrotu.
 
-Niewykonane: testy na emulatorze, w tym migracja 9 → 10, telefon i TalkBack.
+Emulator, na `6bb71d7` (2026-12-26): 277 z 277 testów w dziesięciu klasach, w tym `MigrationTest` 12 z 12 z migracją 9 → 10.
+
+Niewykonane: telefon i TalkBack.
 
 ## Poradnik i ćwiczenia
 
