@@ -209,6 +209,7 @@ private fun sentences(texts: List<AnnotatedString>): AnnotatedString = buildAnno
     }
 }
 
+/** What the tiles turn into stays in one line together with its arrow. */
 @Composable
 private fun Tiles(tiles: List<WordTile>, becomes: List<WordTile>) {
     FlowRow(
@@ -218,18 +219,22 @@ private fun Tiles(tiles: List<WordTile>, becomes: List<WordTile>) {
     ) {
         for (tile in tiles) Tile(tile.text, tile.tone)
         if (becomes.isNotEmpty()) {
-            val color = MaterialTheme.colorScheme.primary
-            Canvas(Modifier.size(32.dp, 14.dp)) {
-                val end = Offset(size.width - 2.dp.toPx(), center.y)
-                val wing = 6.dp.toPx()
-                for ((from, to) in listOf(
-                    Offset(2.dp.toPx(), center.y) to end,
-                    Offset(end.x - wing, center.y - wing) to end,
-                    Offset(end.x - wing, center.y + wing) to end,
-                )) drawLine(color, from, to, 3.dp.toPx(), StrokeCap.Round)
+            Row(horizontalArrangement = Arrangement.spacedBy(TILE_GAP), verticalAlignment = Alignment.CenterVertically) {
+                BecomesArrow()
+                for (tile in becomes) Tile(tile.text, tile.tone)
             }
         }
-        for (tile in becomes) Tile(tile.text, tile.tone)
+    }
+}
+
+@Composable
+private fun BecomesArrow() {
+    val color = MaterialTheme.colorScheme.primary
+    Canvas(Modifier.size(32.dp, 14.dp)) {
+        val end = Offset(size.width - 2.dp.toPx(), center.y)
+        val wing = 6.dp.toPx()
+        val starts = listOf(Offset(2.dp.toPx(), center.y), Offset(end.x - wing, center.y - wing), Offset(end.x - wing, center.y + wing))
+        for (start in starts) drawLine(color, start, end, 3.dp.toPx(), StrokeCap.Round)
     }
 }
 
