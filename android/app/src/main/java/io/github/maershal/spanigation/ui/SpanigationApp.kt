@@ -405,6 +405,7 @@ fun SpanigationApp(container: AppContainer) {
                     state = state,
                     actions = QuizHomeActions(
                         onStart = viewModel::start,
+                        onStartInSentence = viewModel::startInSentence,
                         onResume = openQuiz,
                         onEndRound = viewModel::endRound,
                         onChoose = viewModel::choose,

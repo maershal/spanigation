@@ -195,7 +195,7 @@ object CourseCatalog {
         ),
         Milestone(
             4, "Kamień 4: *Futuro simple* w zdaniach", listOf(VerbCategory.FUTURE), ItemKind.EXERCISE,
-            "Teraz *futuro simple* w całych zdaniach. Ta próba ma mniej pytań niż inne, bo dla *futuro simple* biblioteka ma osiem zdań.",
+            "Teraz *futuro simple* w całych zdaniach. Ta próba ma mniej pytań niż inne, bo zdań do *futuro simple* na ścieżce jest na razie osiem.",
         ),
         Level(
             21, "Rozkazy: regularne", VerbCategory.COMMAND,

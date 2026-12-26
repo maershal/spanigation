@@ -458,6 +458,14 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Przy rundzie z „Postępów” „Dzisiaj” pisze „Ta runda ma jeszcze poprzedni zestaw”, choć zestawu nikt nie zmieniał. Potrzebny osobny tekst.
 - [ ] Po dodaniu czasów spoza obecnych 10 albo przewodników B2 i wyżej: zaktualizować zakres w `CefrEstimate`.
 
+## Po rundzie „W zdaniu”
+- [x] Zgoda właściciela na paczkę `w-zdaniu-01` (134 zdania z nowymi objaśnieniami, 2026-12-25).
+- [x] Testy na emulatorze: `QuizFlowTest`, `StarterDeckTest`, `MainActivityTest` (2026-12-26).
+- [ ] Właściciel, na telefonie: runda „W zdaniu” po dodaniu paczki z karty „Paczki z aplikacji”, także z TalkBackiem.
+- [ ] Trudniejszy wariant bez bezokolicznika: wymaga zdań, do których pasuje tylko jeden czasownik.
+- [ ] Kolejne zdania z przykładów dla czasowników 101–400.
+- [ ] Odpowiedź z „ir a” w zdaniach o przyszłości jest dziś błędem. Karta rundy o tym uprzedza.
+
 ## Po Ścieżce nauki
 - [ ] Testy na emulatorze: `MigrationTest`, `SessionRepositoryTest`, `ReviewRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest`, `CourseFlowTest`, `MainActivityTest`, `PracticeFlowTest`.
 - [ ] Na telefonie z TalkBackiem: lista poziomów (stan „Ukończony” i „Bieżący”), pytanie, wynik i okno o otwartej rundzie.
