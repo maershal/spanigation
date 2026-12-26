@@ -531,10 +531,10 @@ Wykonane testy:
 - Testy narzędzia, testy lokalne aplikacji, lint i kompilacja testów ekranowych bez błędów. Po pierwszym przebiegu powtórzono tylko testy, które nie przeszły przez zmienione liczby.
 - Po połączeniu z PR 102, 103 i 105: 534 z 534 testów lokalnych i lint bez błędów.
 - Emulator, na `8f076fe`: 78 z 79, w tym `LibraryRepositoryTest`. `MainActivityTest` miał błędny oczekiwany tekst. Na `e7012a5`, po poprawce i połączeniu: `MainActivityTest`, `StarterDeckTest`, `QuizFlowTest` i `CourseFlowTest`, 83 z 83.
+- Porównanie z Wikisłownikiem (pliki Kaikki z 2026-12-26): czasowniki 401–430, 1620 pozycji, i 431–550, 6475 pozycji, bez niewyjaśnionych różnic. Jedyne 14 różnic to *colar*: Wikisłownik podaje też *colo*, *cola* z innego czasownika „nadać beneficjum”. Nie obejmuje czasów złożonych (ich imiesłowy są porównane) ani rozkazów twierdzących *comportarse*.
 - Pomiary na emulatorze, na `8f076fe`: baza ma 27,8 MB (wcześniej 20,7), próbny APK 19,7 MB (wcześniej 19,5), a pierwsze wczytanie na spokojnym komputerze trwa 31,8 s (wcześniej 24,1 i 24,9 s). Na obciążonym komputerze było to 75–85 s.
 
 Niewykonane:
-- Porównanie 120 czasowników z Wikisłownikiem: strona jest zablokowana w chmurze.
 - Czas pierwszego wczytania większej biblioteki na telefonie. Ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## Przykłady zdań dla 400 czasowników

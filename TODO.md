@@ -289,7 +289,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Zdania dla 30 haseł z paczki `czasowniki-401-430` i dla 120 nowych czasowników (2026-12-26).
 - [ ] Zdania w *condicional*, zakazach, *subjuntivo presente* i *pluscuamperfecto* dla pozostałych 300 z pierwszych 400 czasowników (`export-example-batches --later-tenses`).
 - [x] Emulator: `StarterDeckTest`, `MainActivityTest` i `LibraryRepositoryTest` z biblioteką 550 czasowników.
-- [ ] Porównać czasowniki 431–550 z Wikisłownikiem (`factory compare`), gdy będą jego pliki.
+- [x] Porównać czasowniki 401–550 z Wikisłownikiem (`factory compare`): bez błędów (2026-12-26).
 - [ ] Telefon właściciela: przyjąć sześć nowych paczek w „Importuj paczkę”.
 - [x] Pole `examples` opisane w `docs/01-Wymagania.md` (format v1), za zgodą właściciela z 2026-12-24.
 - [ ] Na telefonie: rozwinąć „Przykłady”, przefiltrować czas, posłuchać zdania na karcie i przejść oba miejsca z TalkBackiem.

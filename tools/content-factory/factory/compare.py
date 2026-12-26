@@ -23,6 +23,7 @@ ACCEPTED = {
 }
 # The source also lists the form with a plain vowel, which we do not teach: (taught, also listed).
 PLAIN_TOO = {
+    "colar": ("uel", "ol"),  # colo belongs to colar "to confer a benefice", another verb
     "acostarse": ("uest", "ost"),  # acosta belongs to acostar "to come alongside"
     "fregar": ("ieg", "eg"),  # frega is regional, not used in Spain
 }
