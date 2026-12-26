@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.content.Level
+import io.github.maershal.spanigation.domain.exercises.InSentence
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.SessionFilter
@@ -53,8 +54,16 @@ sealed interface QuizContent {
     /** The library has no sentence that could be asked. */
     data object Empty : QuizContent
 
-    /** [overview] describes the sentences that pass [filter]. */
-    data class Ready(val choices: ExerciseChoices, val filter: SessionFilter, val overview: PracticeOverview) : QuizContent {
+    /**
+     * [overview] describes the sentences that pass [filter], and [inSentence] those of the round "W zdaniu". It is null
+     * until the library has their pack.
+     */
+    data class Ready(
+        val choices: ExerciseChoices,
+        val filter: SessionFilter,
+        val overview: PracticeOverview,
+        val inSentence: PracticeOverview? = null,
+    ) : QuizContent {
         val shortage: Shortage?
             get() = when {
                 overview.available > 0 || overview.nextDueDay != null -> null
@@ -128,7 +137,13 @@ class QuizHomeViewModel(
             if (choices.sentences == 0) {
                 flowOf(QuizContent.Empty)
             } else {
-                sessions.overview(ItemKind.EXERCISE, filter, roundSize).map { QuizContent.Ready(choices, filter, it) }
+                val overview = sessions.overview(ItemKind.EXERCISE, filter, roundSize)
+                if (InSentence.TOPIC in choices.topics) {
+                    val own = sessions.overview(ItemKind.EXERCISE, inSentence(filter.forms), roundSize)
+                    combine(overview, own) { all, inSentence -> QuizContent.Ready(choices, filter, all, inSentence) }
+                } else {
+                    overview.map { QuizContent.Ready(choices, filter, it) }
+                }
             }
         }.catch { emit(QuizContent.Failed) }
 
@@ -159,6 +174,17 @@ class QuizHomeViewModel(
         )
         sessions.start(request) !is StartResult.NothingToAsk
     }
+
+    /** Always typed, and from every level: what the user picks for other quizzes does not apply here. */
+    fun startInSentence() = execute {
+        val chosen = settings.settings.first()
+        val request = SessionRequest(
+            ItemKind.EXERCISE, inSentence(chosen.practiceSet), answerMethod = AnswerMethod.TYPED, maxQuestions = chosen.roundSize,
+        )
+        sessions.start(request) !is StartResult.NothingToAsk
+    }
+
+    private fun inSentence(set: FormFilter) = SessionFilter(set, topics = setOf(InSentence.TOPIC))
 
     fun endRound(sessionId: String) = execute {
         sessions.close(sessionId)

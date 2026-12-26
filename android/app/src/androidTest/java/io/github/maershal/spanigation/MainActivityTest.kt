@@ -79,7 +79,7 @@ class MainActivityTest {
 
     @Test
     fun newInstallationHasTheWholeApprovedLibrary() {
-        val counts = composeRule.activity.getString(R.string.library_counts, 550, 31052, 31018, 10, 236)
+        val counts = composeRule.activity.getString(R.string.library_counts, 550, 31052, 31018, 10, 370)
         openSettings()
         waitFor(counts)
         composeRule.onNodeWithText(counts).performScrollTo().assertIsDisplayed()
@@ -189,12 +189,12 @@ class MainActivityTest {
     @Test
     fun setChosenOnItsScreenIsUsedAndSurvivesRecreation() {
         tap("Zmień zestaw")
-        waitFor("W zestawie: 31052 kart · 550 czasowników")
+        waitFor("W zestawie: 31052 karty · 550 czasowników")
         tap("Wszystkie osoby")
         tap("tú")
-        waitFor("W zestawie: 4029 kart · 425 czasowników")
+        waitFor("W zestawie: 5327 kart · 545 czasowników")
         composeRule.activityRule.scenario.recreate()
-        waitFor("W zestawie: 4029 kart · 425 czasowników")
+        waitFor("W zestawie: 5327 kart · 545 czasowników")
         composeRule.onNodeWithText("Zastosuj").performClick()
         waitForTitle("Dzisiaj")
         // Earlier tests may have graded some of these cards, and a button for fewer than ten says how many.
@@ -211,7 +211,7 @@ class MainActivityTest {
         tap("Zakończ rundę")
         tap("Zmień zestaw")
         tap("Wyczyść ograniczenia")
-        waitFor("W zestawie: 31052 kart · 550 czasowników")
+        waitFor("W zestawie: 31052 karty · 550 czasowników")
         composeRule.onNodeWithText("Zastosuj").performClick()
         waitFor("Wszystkie osoby")
     }

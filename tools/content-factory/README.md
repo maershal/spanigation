@@ -32,6 +32,7 @@ Uruchamiaj je w katalogu `tools/content-factory`.
 | Cztery czasy z fali A dla 400 (nazwy w `WAVES`) | `.venv\Scripts\python -X utf8 -m factory export czasowniki-1-400-condicional` |
 | Szkic jednego z dziesięciu czasów z fal B i C | `.venv\Scripts\python -X utf8 -m factory draft czasowniki-1-400-gerundio` |
 | 25 zdań do przewodników gramatycznych, `content/grammar-quiz-01.json` | `.venv\Scripts\python -X utf8 -m factory grammar-quiz` |
+| Zdania rundy „W zdaniu” z wyboru w `in-sentence-01.tsv`, `content/w-zdaniu-01.json` | `.venv\Scripts\python -X utf8 -m factory.in_sentence` |
 | Raport o objaśnieniach form nieregularnych i rozkazach, których nie uczymy, w `out/missing_builds_report.md` | `.venv\Scripts\python -X utf8 -m factory gaps` |
 | Batche form do zdań: `s` 400, `m` 2338, `l` 4676 zdań | `.venv\Scripts\python -X utf8 -m factory export-example-batches --tier m --out out/examples/batches` |
 | Kontrola odpowiedzi modelu | `.venv\Scripts\python -X utf8 -m factory validate-example-batch --batch <batch> --response <odpowiedź> --accepted-out <przyjęte> --retry-out <poprawki>` |

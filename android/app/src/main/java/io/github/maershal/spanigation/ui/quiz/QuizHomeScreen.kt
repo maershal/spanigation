@@ -34,6 +34,7 @@ import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 
 class QuizHomeActions(
     val onStart: (correctionsOnly: Boolean) -> Unit = {},
+    val onStartInSentence: () -> Unit = {},
     val onResume: () -> Unit = {},
     val onEndRound: (sessionId: String) -> Unit = {},
     val onChoose: (QuizPicks) -> Unit = {},
@@ -72,6 +73,7 @@ fun QuizHomeScreen(
             }
             is QuizContent.Ready -> {
                 RoundCard(content, state.failed, actions)
+                content.inSentence?.let { InSentenceCard(it, actions.onStartInSentence) }
                 PicksCard(content, state.picks, actions.onChoose)
                 if (exercises.isNotEmpty()) ExercisesCard(exercises)
             }
@@ -104,6 +106,31 @@ private fun RoundCard(content: QuizContent.Ready, failed: Boolean, actions: Quiz
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
+        }
+    }
+}
+
+/** The way back to an open quiz stands in the card above, because there is only one at a time. */
+@Composable
+private fun InSentenceCard(overview: PracticeOverview, onStart: () -> Unit) {
+    InfoCard(title = stringResource(R.string.in_sentence_title)) {
+        Text(stringResource(R.string.in_sentence_about))
+        val nextDueDay = overview.nextDueDay
+        val size = overview.nextRoundSize
+        when {
+            overview.open != null -> Secondary(stringResource(R.string.in_sentence_quiz_open))
+            size > 0 -> {
+                Secondary(stringResource(R.string.in_sentence_counts, overview.available, overview.toFix))
+                MainButton(
+                    text = stringResource(
+                        polishPlural(size, R.string.in_sentence_start_one, R.string.in_sentence_start_few, R.string.in_sentence_start_many),
+                        size,
+                    ),
+                    onClick = onStart,
+                )
+            }
+            nextDueDay != null -> Text(stringResource(R.string.in_sentence_all_done, polishDay(nextDueDay)))
+            else -> Text(stringResource(R.string.in_sentence_shortage))
         }
     }
 }
