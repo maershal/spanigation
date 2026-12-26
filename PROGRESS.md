@@ -276,7 +276,7 @@ Wykonane w chmurze:
 - Obejrzane zrzuty każdej grafiki: 411 dp w obu motywach, 360 dp z tekstem 115% i 320 dp z tekstem 200%.
 - `spanish-checker`: 2 błędy i 5 uwag, poprawione poza jedną (*la carpeta* zostaje wśród słów podobnych do polskich, z dopiskiem „ang.”); ponowna kontrola bez błędów.
 
-Niewykonane: testy na emulatorze.
+Na emulatorze (2026-12-26, po scaleniu): `GrammarFlowTest` i `GrammarNavigationTest` bez błędów. `GuideHubFlowTest` nie był tam uruchamiany.
 
 Wymagające właściciela: obejrzenie grafik na Pixelu 8 Pro w obu motywach i TalkBack.
 
