@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .check import problems
 from .drafts import digest
-from .examples_export import InputError, Library, approved, read_json, saved_items
+from .examples_export import InputError, Library, approved, everything, read_json, saved_items
 from .examples_validate import sentence_key
 from .export import LIMIT
 
@@ -108,8 +108,8 @@ def build_files(accepted: Path, pack_id: str, title: str, source: str, out: Path
     """Writes the packs and returns a summary."""
     items = read_accepted(accepted)
     library = approved()
-    if any(item["verbId"] not in library.verbs for item in items):
-        library = approved(with_fifth=True)
+    if any(item["formId"] not in library.forms for item in items):
+        library = everything()
     packs = build(items, library, pack_id, title, source, by_rank, max_bytes)
     out.mkdir(parents=True, exist_ok=True)
     for name, data in packs.items():
