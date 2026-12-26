@@ -85,7 +85,7 @@ class MainActivityTest {
 
     @Test
     fun newInstallationHasTheWholeApprovedLibrary() {
-        val counts = composeRule.activity.getString(R.string.library_counts, 550, 44725, 48874, 16, 370)
+        val counts = composeRule.activity.getString(R.string.library_counts, 550, 44725, 48874, 16, 495)
         openSettings()
         waitFor(counts)
         composeRule.onNodeWithText(counts).performScrollTo().assertIsDisplayed()

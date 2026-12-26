@@ -74,6 +74,9 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("czasowniki-1-400-participio", "7751fd7ef9f955fe5be4918f167639f104a05bd0302bfd1c285a8c2125d5630b"),
     PackRelease("czasowniki-1-400-subjuntivo-imperfecto", "45a82f6f17f4c394bd623e88faf402e3a7b24fcbb78c0ad97dc826d6aaaff896"),
     PackRelease("czasowniki-401-550-kolejne-czasy", "4b2f0825f8554ca94560fc150498a960668976635404c81cc938e86869429b1d"),
+    // The same day: sentences for the six newest tenses and constructions, for the 200 most frequent verbs, again on the owner's order.
+    PackRelease("przyklady-1-200-najnowsze-czasy", "381235ef123519ab0bb07174ff88c03048b2bc27712bf7087bc85b21f570d068"),
+    PackRelease("zdania-04", "e4deb88c3a365b4627df7dcf494c7bce54d990ec859b2d24d2686e4e7a125e87"),
 )
 
 /** Approved packs that come with the app but are not in the library, e.g. because it is older than they are. */

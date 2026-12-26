@@ -193,8 +193,13 @@ def _spelling(es: str, pl: str) -> list[dict]:
 
 
 def _pronouns(wanted: dict, answer: str, es: str, span: tuple[int, int] | None) -> list[dict]:
-    pronoun, command = PRONOUN[wanted["person"]], wanted["category"] == "imp.aff"
-    start = f"no {pronoun} " if wanted["category"] == "imp.neg" else f"{pronoun} "
+    category = wanted["category"]
+    if category == "nf.part":
+        return []  # levantado has no pronoun of its own
+    # Levantándose stands without a person. In a periphrasis the pronoun has two right places: me voy a levantar, voy a levantarme.
+    pronoun = "se" if category == "nf.ger" else PRONOUN[wanted["person"]]
+    command = category in ("imp.aff", "nf.ger") or category.startswith("peri.") and not answer.startswith(f"{pronoun} ")
+    start = f"no {pronoun} " if category == "imp.neg" else f"{pronoun} "
     if not (answer.endswith(pronoun) if command else answer.startswith(start)):
         return [_error("PRONOUN_MISSING", f"Forma czasownika zwrotnego musi mieć zaimek {pronoun}.")]
     if span is None:
@@ -336,7 +341,8 @@ def read_batch(path: Path) -> dict:
     if not isinstance(items, list) or not items or not isinstance(batch.get("batchId"), str):
         raise InputError(f"{path} nie jest plikiem batcha")
     for item in items:
-        if not (isinstance(item, dict) and all(key in item for key in KEPT) and item["person"] in PRONOUN
+        if not (isinstance(item, dict) and all(key in item for key in KEPT)
+                and (item["person"] in PRONOUN or item["person"] == "none" and item["category"] in ("nf.ger", "nf.part"))
                 and all(isinstance(item[key], str) for key in ("id", "verbId", "lemma", "category", "formId", "answer"))
                 and isinstance(item["allowedAnswers"], list) and item["answer"] in item["allowedAnswers"]
                 and all(isinstance(a, str) for a in item["allowedAnswers"]) and type(item.get("attempt", 1)) is int):

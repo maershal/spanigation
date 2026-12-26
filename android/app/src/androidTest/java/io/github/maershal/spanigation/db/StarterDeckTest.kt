@@ -160,7 +160,7 @@ class StarterDeckTest {
         }
         Log.i("BundledLibrary", "Stored in $time ms")
         db.reopen()
-        val whole = LibrarySummary(verbs = 550, forms = 44725, builds = 48874, notes = 16, exercises = 370, hasExamples = false, examples = 5366)
+        val whole = LibrarySummary(verbs = 550, forms = 44725, builds = 48874, notes = 16, exercises = 495, hasExamples = false, examples = 6507)
         assertEquals(whole, db.repository.summary.first())
         assertEquals(0L, db.long("SELECT COUNT(*) FROM verbs WHERE id IN ('ser', 'tener', 'garantizar') AND rank IS NULL"))
         assertEquals(StarterDeckState.Ready(loadedNow = false), db.wholeLibraryLoader().load())
