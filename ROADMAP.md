@@ -56,7 +56,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 34. **Szlify UX i podgląd dnia na mapie aktywności.** Przypięte osoby w tabeli końcówek, zwarty dolny pasek, przewijanie w Suwaku czasu i Domino, nazwa czasu przy polu „Wpisuję” i brakujące znaki czasów ([decyzja](DECISIONS.md) 312) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 35. **Wyjaśnianie błędów.** Porównanie liter, przyczyna błędu, „Krok po kroku” i „Powiedziałem dobrze” ([decyzja](DECISIONS.md) 313) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 36. **Postępy i „Mądre powtórki”.** Trzy wskaźniki, orientacyjny pasek A1–C2, sortowanie czasów z rundą po stuknięciu oraz ekran „Mądre powtórki” ([decyzja](DECISIONS.md) 314) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
-37. **Runda „W zdaniu”.** Zdania z luką i ukrytym czasem, z objaśnieniem, skąd go poznać ([decyzja](DECISIONS.md) 318). Jest w kodzie, a paczkę przyjął właściciel. Czeka na testy na emulatorze.
+37. **Runda „W zdaniu”.** Zdania z luką i ukrytym czasem, z objaśnieniem, skąd go poznać ([decyzja](DECISIONS.md) 318). Jest w kodzie, po testach na emulatorze, a paczkę przyjął właściciel. Czeka na jego odbiór.
 
 ## Przygotowanie treści
 
