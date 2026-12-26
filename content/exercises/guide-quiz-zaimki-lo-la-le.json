@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-zaimki-lo-la-le",
+  "guideId": "zaimki-lo-la-le",
+  "questions": [
+    {
+      "id": "zaimki-lo-la-le.gafas",
+      "es": "¿Has visto mis gafas? No ___ encuentro.",
+      "answer": "las",
+      "distractors": ["los", "les", "la"],
+      "pl": "Widziałeś/widziałaś moje okulary? Nie mogę ich znaleźć.",
+      "whyPl": [
+        {"text": "Pytasz „kogo? co?”, a "},
+        {"text": "las gafas", "es": true, "bold": true},
+        {"text": " to rodzaj żeński w liczbie mnogiej, więc "},
+        {"text": "las", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zaimki-lo-la-le.libro",
+      "es": "El libro es buenísimo, ___ leí en dos días.",
+      "answer": "lo",
+      "distractors": ["la", "le", "se"],
+      "pl": "Książka jest świetna, przeczytałem/przeczytałam ją w dwa dni.",
+      "whyPl": [
+        {"text": "Rodzaj bierzesz z hiszpańskiego: "},
+        {"text": "el libro", "es": true, "bold": true},
+        {"text": " jest męski, więc "},
+        {"text": "lo", "es": true, "bold": true},
+        {"text": ", choć po polsku mówisz „ją”."}
+      ]
+    },
+    {
+      "id": "zaimki-lo-la-le.pendientes",
+      "es": "A mi hermana ___ he regalado unos pendientes.",
+      "answer": "le",
+      "distractors": ["la", "lo", "se"],
+      "pl": "Podarowałem/podarowałam siostrze kolczyki.",
+      "whyPl": [
+        {"text": "Komu? Siostrze, więc "},
+        {"text": "le", "es": true, "bold": true},
+        {"text": ". Zaimek zostaje, choć osoba jest już nazwana."}
+      ]
+    },
+    {
+      "id": "zaimki-lo-la-le.estacion",
+      "es": "Marta llega a las ocho y yo ___ espero en la estación.",
+      "answer": "la",
+      "distractors": ["le", "lo", "se"],
+      "pl": "Marta przyjeżdża o ósmej, a ja czekam na nią na dworcu.",
+      "whyPl": [
+        {"text": "Esperar", "es": true, "bold": true},
+        {"text": " pyta „kogo?”, a Marta to kobieta, więc "},
+        {"text": "la", "es": true, "bold": true},
+        {"text": ". Polskiego „na” nie tłumaczysz."}
+      ]
+    },
+    {
+      "id": "zaimki-lo-la-le.coche",
+      "es": "Si necesitas el coche, ___ dejo esta tarde.",
+      "answer": "te lo",
+      "distractors": ["lo te", "te la", "le lo"],
+      "pl": "Jeśli potrzebujesz samochodu, pożyczę ci go dziś po południu.",
+      "whyPl": [
+        {"text": "Najpierw komu, potem co: "},
+        {"text": "te", "es": true, "bold": true},
+        {"text": " i "},
+        {"text": "lo", "es": true, "bold": true},
+        {"text": ", bo "},
+        {"text": "el coche", "es": true, "bold": true},
+        {"text": " jest męski."}
+      ]
+    },
+    {
+      "id": "zaimki-lo-la-le.fotos",
+      "es": "Mi madre quiere ver las fotos. ¿___ mandas tú?",
+      "answer": "Se las",
+      "distractors": ["Le las", "Las le", "Se la"],
+      "pl": "Mama chce zobaczyć zdjęcia. Ty jej je wyślesz?",
+      "whyPl": [
+        {"text": "Przed "},
+        {"text": "las", "es": true, "bold": true},
+        {"text": " zaimek "},
+        {"text": "le", "es": true, "bold": true},
+        {"text": " zmienia się w "},
+        {"text": "se", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "Las", "es": true, "bold": true},
+        {"text": ", bo "},
+        {"text": "las fotos", "es": true, "bold": true},
+        {"text": " to rodzaj żeński w liczbie mnogiej."}
+      ]
+    },
+    {
+      "id": "zaimki-lo-la-le.decirselo",
+      "es": "Ana y Pablo no saben nada. Tienes que ___.",
+      "answer": "decírselo",
+      "distractors": ["decírleslo", "decirlos"],
+      "pl": "Ana i Pablo nic nie wiedzą. Musisz im to powiedzieć.",
+      "whyPl": [
+        {"text": "Les", "es": true, "bold": true},
+        {"text": " przed "},
+        {"text": "lo", "es": true, "bold": true},
+        {"text": " zmienia się w "},
+        {"text": "se", "es": true, "bold": true},
+        {"text": ". Oba zaimki dopisujesz do bezokolicznika: "},
+        {"text": "decírselo", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zaimki-lo-la-le.cuenta",
+      "es": "¿La cuenta? ___ acabo de pedir.",
+      "answer": "La",
+      "distractors": ["Le", "Lo", "Se"],
+      "pl": "Rachunek? Właśnie o niego poprosiłem/poprosiłam.",
+      "whyPl": [
+        {"text": "Pedir", "es": true, "bold": true},
+        {"text": " pyta „co?”, a "},
+        {"text": "la cuenta", "es": true, "bold": true},
+        {"text": " jest żeńska, więc "},
+        {"text": "la", "es": true, "bold": true},
+        {"text": ". Po polsku rachunek jest męski i to myli."}
+      ]
+    },
+    {
+      "id": "zaimki-lo-la-le.ninos",
+      "es": "A los niños no ___ digas nada todavía.",
+      "answer": "les",
+      "distractors": ["los", "las", "se"],
+      "pl": "Nie mów jeszcze nic dzieciom.",
+      "whyPl": [
+        {"text": "Komu? Dzieciom, więc "},
+        {"text": "les", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "Los", "es": true, "bold": true},
+        {"text": " odpowiadałoby na „kogo? co?”."}
+      ]
+    },
+    {
+      "id": "zaimki-lo-la-le.casa",
+      "es": "¡Qué casa tan bonita! ¿___ enseñas?",
+      "answer": "Nos la",
+      "distractors": ["La nos", "Nos lo", "Nos le"],
+      "pl": "Jaki ładny dom! Pokażesz nam go?",
+      "whyPl": [
+        {"text": "Najpierw komu, potem co: "},
+        {"text": "nos", "es": true, "bold": true},
+        {"text": " i "},
+        {"text": "la", "es": true, "bold": true},
+        {"text": ", bo "},
+        {"text": "la casa", "es": true, "bold": true},
+        {"text": " jest żeńska."}
+      ]
+    },
+    {
+      "id": "zaimki-lo-la-le.secreto",
+      "es": "Es un secreto. ___ a nadie.",
+      "answer": "No se lo digas",
+      "distractors": ["Se lo no digas", "No le lo digas", "No digas se lo"],
+      "pl": "To tajemnica. Nikomu tego nie mów.",
+      "whyPl": [
+        {"text": "No", "es": true, "bold": true},
+        {"text": " stoi przed oboma zaimkami, a "},
+        {"text": "le", "es": true, "bold": true},
+        {"text": " przed "},
+        {"text": "lo", "es": true, "bold": true},
+        {"text": " zmienia się w "},
+        {"text": "se", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zaimki-lo-la-le.usted",
+      "es": "Señora Ruiz, ¿___ llevo al aeropuerto?",
+      "answer": "la",
+      "distractors": ["lo", "los", "se"],
+      "pl": "Pani Ruiz, zawieźć panią na lotnisko?",
+      "whyPl": [
+        {"text": "Kogo? Panią. Do kobiety, z którą jesteś na "},
+        {"text": "usted", "es": true, "bold": true},
+        {"text": ", mówisz "},
+        {"text": "la", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    }
+  ]
+}

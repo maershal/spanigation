@@ -50,6 +50,8 @@ import io.github.maershal.spanigation.ui.course.RoundStep
 import io.github.maershal.spanigation.ui.domino.DominoScreen
 import io.github.maershal.spanigation.ui.domino.DominoStep
 import io.github.maershal.spanigation.ui.domino.DominoViewModel
+import io.github.maershal.spanigation.ui.gapquiz.GapQuizScreen
+import io.github.maershal.spanigation.ui.gapquiz.GapQuizViewModel
 import io.github.maershal.spanigation.ui.grammar.GrammarGuideScreen
 import io.github.maershal.spanigation.ui.grammar.GrammarNavigation
 import io.github.maershal.spanigation.ui.grammar.GrammarViewModel
@@ -138,6 +140,8 @@ private const val ALLY_PATH = "quizzes/ally"
 private const val ALLY_ROUTE = "$ALLY_PATH?$GUIDE_ID={$GUIDE_ID}"
 private const val DOMINO_PATH = "quizzes/domino"
 private const val DOMINO_ROUTE = "$DOMINO_PATH?$GUIDE_ID={$GUIDE_ID}"
+private const val GAPS_PATH = "quizzes/gaps"
+private const val GAPS_ROUTE = "$GAPS_PATH?$GUIDE_ID={$GUIDE_ID}"
 
 /** Pages about tenses and the verbs opened from them, all a part of the guides. The list may start as a map. */
 private const val TENSES_PATH = "tenses"
@@ -421,6 +425,9 @@ fun SpanigationApp(container: AppContainer) {
                         ExerciseEntry("domino", R.string.domino_title, R.string.domino_summary) {
                             navigation.navigate(DOMINO_PATH) { launchSingleTop = true }
                         },
+                        ExerciseEntry("gaps", R.string.gap_quiz_title, R.string.gap_quiz_summary) {
+                            navigation.navigate(GAPS_PATH) { launchSingleTop = true }
+                        },
                     ),
                 )
             }
@@ -434,6 +441,21 @@ fun SpanigationApp(container: AppContainer) {
                     state = state,
                     actions = viewModel,
                     onBack = { navigation.popBackStack(ALLY_ROUTE, inclusive = true) },
+                    guides = shelf.refs,
+                    onOpenGuide = { openGuideFromExercise(entry, it) },
+                    backLabel = entry.backFromExercise,
+                )
+            }
+            composable(GAPS_ROUTE, listOf(optional(GUIDE_ID))) { entry ->
+                val viewModel = viewModel {
+                    GapQuizViewModel(container.gapQuizzes, container.speaker, createSavedStateHandle(), Random.Default::nextLong)
+                }
+                ListeningWhileResumed(container.speaker)
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                GapQuizScreen(
+                    state = state,
+                    actions = viewModel,
+                    onBack = { navigation.popBackStack(GAPS_ROUTE, inclusive = true) },
                     guides = shelf.refs,
                     onOpenGuide = { openGuideFromExercise(entry, it) },
                     backLabel = entry.backFromExercise,
@@ -600,6 +622,7 @@ fun SpanigationApp(container: AppContainer) {
                         onOpenGuide = { openGuide(base, it, null) },
                         onResumeQuiz = openQuiz,
                         onImport = openImport,
+                        onOpenGaps = { navigation.navigate("$GAPS_PATH?$GUIDE_ID=$it") { launchSingleTop = true } },
                         onOpenAlly = { navigation.navigate("$ALLY_PATH?$GUIDE_ID=$it") { launchSingleTop = true } },
                         onOpenDomino = { navigation.navigate("$DOMINO_PATH?$GUIDE_ID=$it") { launchSingleTop = true } },
                     ),

@@ -488,3 +488,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Właściciel: potwierdzić, że poziomy regularne pomijają czasowniki z obocznością, np. *demostramos* (na razie decyzja koordynatora z 2026-12-26).
 - [x] Kamienie 6 i 7 pytają zdaniami z paczki `zdania-03` (2026-12-26).
 - [ ] Po zatwierdzeniu fal B i C dopisać poziomy na końcu `CourseCatalog`. Identyfikatory obecnych nie mogą się zmienić, bo są zapisane w bazie.
+
+## Po quizach „Jakie słowo pasuje?”
+- [ ] Właściciel: przeczytać 80 zdań. Po zgodzie dopisać skróty siedmiu plików do `APPROVED_EXERCISES`; do tego czasu quiz pokazuje „Szkic do sprawdzenia”.
+- [ ] Testy na emulatorze: `GapQuizFlowTest`, `GapQuizNavigationTest`, `GrammarFlowTest`, `QuizFlowTest`.
+- [ ] Na telefonie z TalkBackiem: zdanie z luką, odpowiedzi i objaśnienie.
+- [ ] Nowe przewodniki, każdy od razu z quizem: *mi / mío* i *este / ese / aquel*, zwroty z *tener*, *que / quien / lo que / donde*, *conmigo* i *para mí*, liczby, godziny i daty.

@@ -581,6 +581,8 @@
     <string name="grammar_tenses">Powiązane czasy</string>
     <string name="grammar_open_verb">Otwórz odmianę: %1$s</string>
     <string name="grammar_open_tense">Otwórz przewodnik po czasie: %1$s</string>
+    <string name="grammar_check_yourself">Sprawdź się</string>
+    <string name="grammar_start_gaps">Rozpocznij quiz</string>
     <string name="grammar_quiz_one">Sprawdź się · %1$d zdanie</string>
     <string name="grammar_quiz_few">Sprawdź się · %1$d zdania</string>
     <string name="grammar_quiz_many">Sprawdź się · %1$d zdań</string>
@@ -665,6 +667,11 @@
     <string name="ally_repeat_one">Powtórz trudne · %1$d karta</string>
     <string name="ally_repeat_few">Powtórz trudne · %1$d karty</string>
     <string name="ally_repeat_many">Powtórz trudne · %1$d kart</string>
+    <string name="gap_quiz_title">Jakie słowo pasuje?</string>
+    <string name="gap_quiz_summary">Uzupełnij zdania zaimkiem, przyimkiem lub czasownikiem.</string>
+    <string name="gap_quiz_failed">Nie udało się wczytać zdań.</string>
+    <string name="gap_quiz_badge">Wybierz słowo</string>
+    <string name="gap_quiz_result">Poprawne: %1$d z %2$d</string>
     <string name="domino_title">Domino</string>
     <string name="domino_summary">Zmień osobę w całym zdaniu. Które słowa zmienią się razem z nią?</string>
     <string name="domino_failed">Nie udało się wczytać zdań.</string>

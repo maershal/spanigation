@@ -16,6 +16,7 @@ import io.github.maershal.spanigation.data.course.RoomCourseProgressRepository
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.domino.AssetDominoRepository
 import io.github.maershal.spanigation.data.exercises.FOLDER
+import io.github.maershal.spanigation.data.gapquiz.AssetGapQuizRepository
 import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
 import io.github.maershal.spanigation.data.grammar.DataStoreGuideProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
@@ -43,6 +44,7 @@ import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.course.CoursePool
 import io.github.maershal.spanigation.domain.course.CourseProgressRepository
 import io.github.maershal.spanigation.domain.domino.DominoRepository
+import io.github.maershal.spanigation.domain.gapquiz.GapQuizRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
@@ -105,6 +107,7 @@ class AppContainer(context: Context) {
     )
     val allyDeck: AllyRepository = AssetAllyRepository { appContext.assets.open("$FOLDER/${AssetAllyRepository.FILE_NAME}") }
     val domino: DominoRepository = AssetDominoRepository { appContext.assets.open("$FOLDER/${AssetDominoRepository.FILE_NAME}") }
+    val gapQuizzes: GapQuizRepository = AssetGapQuizRepository { appContext.assets.open("$FOLDER/$it") }
     val packFiles: PackFiles = AndroidPackFiles(appContext.contentResolver, packReader)
     val packImport: PackImport = RoomPackImport(database, library, packReader, Clock.systemUTC())
     val changeHistory: ChangeHistory = RoomChangeHistory(database, Clock.systemUTC())

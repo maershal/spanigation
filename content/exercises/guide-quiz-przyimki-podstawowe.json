@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-przyimki-podstawowe",
+  "guideId": "przyimki-podstawowe",
+  "questions": [
+    {
+      "id": "przyimki-podstawowe.playa",
+      "es": "Esta tarde vamos ___ playa.",
+      "answer": "a la",
+      "distractors": ["al", "en la", "a"],
+      "pl": "Dziś po południu idziemy na plażę.",
+      "whyPl": [
+        {"text": "Dokąd? Kierunek to "},
+        {"text": "a", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "A", "es": true, "bold": true},
+        {"text": " i "},
+        {"text": "la", "es": true, "bold": true},
+        {"text": " się nie łączą, więc "},
+        {"text": "a la", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przyimki-podstawowe.valencia",
+      "es": "Mi primo vive ___ Valencia desde enero.",
+      "answer": "en",
+      "distractors": ["a", "de", "con"],
+      "pl": "Mój kuzyn mieszka w Walencji od stycznia.",
+      "whyPl": [
+        {"text": "Gdzie? Miejsce to "},
+        {"text": "en", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przyimki-podstawowe.gimnasio",
+      "es": "Vengo ___ gimnasio y tengo mucha hambre.",
+      "answer": "del",
+      "distractors": ["de el", "de la", "en el"],
+      "pl": "Wracam z siłowni i jestem bardzo głodny/głodna.",
+      "whyPl": [
+        {"text": "Skąd? To "},
+        {"text": "de", "es": true, "bold": true},
+        {"text": ", a "},
+        {"text": "de", "es": true, "bold": true},
+        {"text": " i "},
+        {"text": "el", "es": true, "bold": true},
+        {"text": " łączą się w "},
+        {"text": "del", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przyimki-podstawowe.novia",
+      "es": "¿Conoces ___ mi novia?",
+      "answer": "a",
+      "distractors": ["de", "en", "con"],
+      "pl": "Znasz moją dziewczynę?",
+      "whyPl": [
+        {"text": "Kogo znasz? Przed konkretną osobą stoi wtedy "},
+        {"text": "a", "es": true, "bold": true},
+        {"text": ". Polski pokazuje to końcówką."}
+      ]
+    },
+    {
+      "id": "przyimki-podstawowe.pie",
+      "es": "Prefiero ir al centro ___ pie.",
+      "answer": "a",
+      "distractors": ["en", "de", "con"],
+      "pl": "Wolę iść do centrum pieszo.",
+      "whyPl": [
+        {"text": "Pieszo to "},
+        {"text": "a pie", "es": true, "bold": true},
+        {"text": ", choć przy pojazdach mówisz "},
+        {"text": "en", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "en metro", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przyimki-podstawowe.concierto",
+      "es": "¿Quieres venir ___ al concierto?",
+      "answer": "conmigo",
+      "distractors": ["con mí", "con yo", "a mí"],
+      "pl": "Chcesz iść ze mną na koncert?",
+      "whyPl": [
+        {"text": "„Ze mną” to jedno słowo: "},
+        {"text": "conmigo", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przyimki-podstawowe.cuchillo",
+      "es": "He cortado el pan ___ este cuchillo.",
+      "answer": "con",
+      "distractors": ["de", "en", "a"],
+      "pl": "Pokroiłem/pokroiłam chleb tym nożem.",
+      "whyPl": [
+        {"text": "Narzędzie to "},
+        {"text": "con", "es": true, "bold": true},
+        {"text": ". Po polsku wystarcza końcówka: „nożem”."}
+      ]
+    },
+    {
+      "id": "przyimki-podstawowe.abrigo",
+      "es": "Este abrigo es ___ mi hermana.",
+      "answer": "de",
+      "distractors": ["a", "con", "en"],
+      "pl": "Ten płaszcz jest mojej siostry.",
+      "whyPl": [
+        {"text": "Czyj? Przynależność to "},
+        {"text": "de", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przyimki-podstawowe.avion",
+      "es": "El avión sale ___ las siete y media.",
+      "answer": "a",
+      "distractors": ["en", "de", "con"],
+      "pl": "Samolot odlatuje o wpół do ósmej.",
+      "whyPl": [
+        {"text": "O której? Godzina to "},
+        {"text": "a", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "a las siete y media", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przyimki-podstawowe.metro",
+      "es": "Siempre voy al trabajo ___ metro.",
+      "answer": "en",
+      "distractors": ["con", "a", "de"],
+      "pl": "Zawsze jeżdżę do pracy metrem.",
+      "whyPl": [
+        {"text": "Środek transportu to "},
+        {"text": "en", "es": true, "bold": true},
+        {"text": ". Polskie „metrem” kusi, żeby powiedzieć "},
+        {"text": "con", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przyimki-podstawowe.restaurante",
+      "es": "Es el mejor restaurante ___ la ciudad.",
+      "answer": "de",
+      "distractors": ["a", "con", "por"],
+      "pl": "To najlepsza restauracja w mieście.",
+      "whyPl": [
+        {"text": "Po "},
+        {"text": "el mejor", "es": true, "bold": true},
+        {"text": " grupę, z której wybierasz, podajesz z "},
+        {"text": "de", "es": true, "bold": true},
+        {"text": ", choć po polsku mówisz „w”."}
+      ]
+    },
+    {
+      "id": "przyimki-podstawowe.nadie",
+      "es": "No he visto ___ nadie en la oficina.",
+      "answer": "a",
+      "distractors": ["con", "de", "en"],
+      "pl": "Nikogo nie widziałem/widziałam w biurze.",
+      "whyPl": [
+        {"text": "Kogo? "},
+        {"text": "Nadie", "es": true, "bold": true},
+        {"text": " oznacza osobę, więc też ma przed sobą "},
+        {"text": "a", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    }
+  ]
+}

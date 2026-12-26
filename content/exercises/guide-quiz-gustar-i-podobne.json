@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-gustar-i-podobne",
+  "guideId": "gustar-i-podobne",
+  "questions": [
+    {
+      "id": "gustar-i-podobne.chocolate",
+      "es": "A mis hijos ___ el chocolate.",
+      "answer": "les gusta",
+      "distractors": ["les gustan", "le gusta", "gustan"],
+      "pl": "Moje dzieci lubią czekoladę.",
+      "whyPl": [
+        {"text": "Podoba się jedna rzecz, czekolada, więc "},
+        {"text": "gusta", "es": true, "bold": true},
+        {"text": ". Komu? Dzieciom, więc "},
+        {"text": "les", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "gustar-i-podobne.miedo",
+      "es": "No me ___ las películas de miedo.",
+      "answer": "gustan",
+      "distractors": ["gusta", "gusto", "gustas"],
+      "pl": "Nie lubię horrorów.",
+      "whyPl": [
+        {"text": "Podmiotem są filmy, a jest ich wiele, więc "},
+        {"text": "gustan", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "gustar-i-podobne.bailar",
+      "es": "A Carmen ___ encanta bailar.",
+      "answer": "le",
+      "distractors": ["la", "lo", "se"],
+      "pl": "Carmen uwielbia tańczyć.",
+      "whyPl": [
+        {"text": "Komu? Carmen, więc "},
+        {"text": "le", "es": true, "bold": true},
+        {"text": ". Imię nie zastępuje zaimka."}
+      ]
+    },
+    {
+      "id": "gustar-i-podobne.cenar",
+      "es": "¿Os ___ salir a cenar esta noche?",
+      "answer": "apetece",
+      "distractors": ["apetecen", "apetecéis", "apetezco"],
+      "pl": "Macie ochotę wyjść dziś wieczorem na kolację?",
+      "whyPl": [
+        {"text": "Podmiotem jest czynność, "},
+        {"text": "salir", "es": true, "bold": true},
+        {"text": ", więc forma pojedyncza: "},
+        {"text": "apetece", "es": true, "bold": true},
+        {"text": ". Osobę pokazuje "},
+        {"text": "os", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "gustar-i-podobne.piernas",
+      "es": "He corrido mucho y me ___ las piernas.",
+      "answer": "duelen",
+      "distractors": ["duele", "duelo", "dolemos"],
+      "pl": "Dużo biegałem/biegałam i bolą mnie nogi.",
+      "whyPl": [
+        {"text": "Bolą nogi, a są dwie, więc "},
+        {"text": "duelen", "es": true, "bold": true},
+        {"text": ". Kogo bolą, mówi "},
+        {"text": "me", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "gustar-i-podobne.sillas",
+      "es": "Nos ___ dos sillas para la cena.",
+      "answer": "faltan",
+      "distractors": ["falta", "faltamos", "faltáis"],
+      "pl": "Brakuje nam dwóch krzeseł na kolację.",
+      "whyPl": [
+        {"text": "Podmiotem są krzesła, więc "},
+        {"text": "faltan", "es": true, "bold": true},
+        {"text": ". Polskie „brakuje” stoi w liczbie pojedynczej i to myli."}
+      ]
+    },
+    {
+      "id": "gustar-i-podobne.futbol",
+      "es": "A mí no ___ interesa el fútbol.",
+      "answer": "me",
+      "distractors": ["mí", "yo", "se"],
+      "pl": "Mnie piłka nożna nie interesuje.",
+      "whyPl": [
+        {"text": "A mí", "es": true, "bold": true},
+        {"text": " tylko dodaje nacisk. Zaimek "},
+        {"text": "me", "es": true, "bold": true},
+        {"text": " i tak musi stać przed czasownikiem."}
+      ]
+    },
+    {
+      "id": "gustar-i-podobne.hotel",
+      "es": "A nosotros ___ encantó el hotel.",
+      "answer": "nos",
+      "distractors": ["os", "les", "se"],
+      "pl": "Nam hotel bardzo się spodobał.",
+      "whyPl": [
+        {"text": "A nosotros", "es": true, "bold": true},
+        {"text": " łączy się z "},
+        {"text": "nos", "es": true, "bold": true},
+        {"text": ". Samo "},
+        {"text": "a nosotros", "es": true, "bold": true},
+        {"text": " nie wystarczy."}
+      ]
+    },
+    {
+      "id": "gustar-i-podobne.cocinar",
+      "es": "A Luis y a mí nos gusta ___ los domingos.",
+      "answer": "cocinar",
+      "distractors": ["cocinamos", "cocinando", "que cocinamos"],
+      "pl": "Luis i ja lubimy gotować w niedziele.",
+      "whyPl": [
+        {"text": "Czynność, która się podoba, stoi w bezokoliczniku: "},
+        {"text": "cocinar", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "gustar-i-podobne.zapatos",
+      "es": "¿A ti qué te ___ estos zapatos?",
+      "answer": "parecen",
+      "distractors": ["parece", "pareces", "parezco"],
+      "pl": "A ty co sądzisz o tych butach?",
+      "whyPl": [
+        {"text": "Podmiotem są buty, więc "},
+        {"text": "parecen", "es": true, "bold": true},
+        {"text": ". Dosłownie: „jakie ci się wydają te buty?”."}
+      ]
+    },
+    {
+      "id": "gustar-i-podobne.botellas",
+      "es": "Compramos demasiado y nos ___ tres botellas de vino.",
+      "answer": "sobraron",
+      "distractors": ["sobró", "sobramos"],
+      "pl": "Kupiliśmy/kupiłyśmy za dużo i zostały nam trzy butelki wina.",
+      "whyPl": [
+        {"text": "Sobrar", "es": true, "bold": true},
+        {"text": ", „zostawać w nadmiarze”, działa jak "},
+        {"text": "gustar", "es": true, "bold": true},
+        {"text": ". Podmiotem są butelki, więc "},
+        {"text": "sobraron", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "gustar-i-podobne.ventana",
+      "es": "¿Te ___ si abro la ventana?",
+      "answer": "molesta",
+      "distractors": ["molestan", "molestáis"],
+      "pl": "Będzie ci przeszkadzać, jeśli otworzę okno?",
+      "whyPl": [
+        {"text": "Podmiotem nie jest osoba, tylko cała sytuacja, więc 3. osoba liczby pojedynczej: "},
+        {"text": "molesta", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    }
+  ]
+}
