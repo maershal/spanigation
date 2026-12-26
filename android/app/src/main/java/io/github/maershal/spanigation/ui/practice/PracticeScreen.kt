@@ -890,13 +890,13 @@ private fun AudioHeading(
     }
 }
 
-private data class OptionsResult(val right: String, val picked: String)
+internal data class OptionsResult(val right: String, val picked: String)
 
 /**
  * With a [result] the options stay in their places and only show which was right and which was picked.
  */
 @Composable
-private fun Options(options: List<String>, columns: Int, result: OptionsResult? = null, onChoose: (String) -> Unit = {}) {
+internal fun Options(options: List<String>, columns: Int, result: OptionsResult? = null, onChoose: (String) -> Unit = {}) {
     val style = MaterialTheme.typography.titleMedium
     Column(verticalArrangement = Arrangement.spacedBy(OPTION_GAP)) {
         for (row in options.chunked(columns)) {
@@ -911,7 +911,7 @@ private fun Options(options: List<String>, columns: Int, result: OptionsResult? 
 
 /** Two when every option fits in one line there. */
 @Composable
-private fun optionColumns(options: List<String>, width: Dp): Int {
+internal fun optionColumns(options: List<String>, width: Dp): Int {
     val style = MaterialTheme.typography.titleMedium
     val half = (width - OPTION_GAP) / 2
     val fitsInHalf = options.all { fitInOneRow(listOf(it), style, half, gap = 0.dp, padding = OPTION_PADDING + OPTION_ICON) }

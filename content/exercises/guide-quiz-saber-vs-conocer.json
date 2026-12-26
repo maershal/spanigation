@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-saber-vs-conocer",
+  "guideId": "saber-vs-conocer",
+  "questions": [
+    {
+      "id": "saber-vs-conocer.tren",
+      "es": "¿___ a qué hora sale el último tren?",
+      "answer": "Sabes",
+      "distractors": ["Conoces", "Puedes"],
+      "pl": "Wiesz, o której odjeżdża ostatni pociąg?",
+      "whyPl": [
+        {"text": "Pytasz o informację, a dalej stoi słowo pytające, więc "},
+        {"text": "saber", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "saber-vs-conocer.ciudad",
+      "es": "No ___ a nadie en esta ciudad.",
+      "answer": "conozco",
+      "distractors": ["sé", "puedo"],
+      "pl": "Nie znam nikogo w tym mieście.",
+      "whyPl": [
+        {"text": "Chodzi o osoby, więc "},
+        {"text": "conocer", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "saber-vs-conocer.piano",
+      "es": "Mi abuela ___ tocar el piano.",
+      "answer": "sabe",
+      "distractors": ["conoce"],
+      "pl": "Moja babcia umie grać na pianinie.",
+      "whyPl": [
+        {"text": "Umiejętność to "},
+        {"text": "saber", "es": true, "bold": true},
+        {"text": " i bezokolicznik."}
+      ]
+    },
+    {
+      "id": "saber-vs-conocer.hombro",
+      "es": "Hoy no ___ nadar, me duele el hombro.",
+      "answer": "puedo",
+      "distractors": ["sé", "conozco"],
+      "pl": "Dziś nie mogę pływać, boli mnie bark.",
+      "whyPl": [
+        {"text": "Umiesz, ale dziś nie masz możliwości, więc "},
+        {"text": "poder", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "No sé nadar", "es": true, "bold": true},
+        {"text": " znaczy „nie umiem pływać”."}
+      ]
+    },
+    {
+      "id": "saber-vs-conocer.portugal",
+      "es": "¿___ Portugal? Es precioso.",
+      "answer": "Conoces",
+      "distractors": ["Sabes", "Conoces a"],
+      "pl": "Znasz Portugalię? Jest przepiękna.",
+      "whyPl": [
+        {"text": "Miejsce znane z doświadczenia to "},
+        {"text": "conocer", "es": true, "bold": true},
+        {"text": ". Po "},
+        {"text": "conocer", "es": true, "bold": true},
+        {"text": " nie stawiasz "},
+        {"text": "a", "es": true, "bold": true},
+        {"text": " przed nazwą kraju."}
+      ]
+    },
+    {
+      "id": "saber-vs-conocer.profesora",
+      "es": "¿Conoces ___ profesora nueva?",
+      "answer": "a la",
+      "distractors": ["la", "con la", "de la"],
+      "pl": "Znasz nową nauczycielkę?",
+      "whyPl": [
+        {"text": "Po "},
+        {"text": "conocer", "es": true, "bold": true},
+        {"text": " przed konkretną osobą stoi "},
+        {"text": "a", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "saber-vs-conocer.leche",
+      "es": "No ___ si queda leche.",
+      "answer": "sé",
+      "distractors": ["conozco", "puedo"],
+      "pl": "Nie wiem, czy zostało jeszcze mleko.",
+      "whyPl": [
+        {"text": "Przed "},
+        {"text": "si", "es": true, "bold": true},
+        {"text": ", czyli „czy”, stoi "},
+        {"text": "saber", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "saber-vs-conocer.familia",
+      "es": "Quiero ___ a tu familia.",
+      "answer": "conocer",
+      "distractors": ["saber", "poder"],
+      "pl": "Chcę poznać twoją rodzinę.",
+      "whyPl": [
+        {"text": "Conocer", "es": true, "bold": true},
+        {"text": " to nie tylko „znać”, ale i „poznać kogoś”."}
+      ]
+    },
+    {
+      "id": "saber-vs-conocer.aleman",
+      "es": "¿___ alemán? Necesito traducir esto.",
+      "answer": "Sabes",
+      "distractors": ["Conoces a", "Puedes"],
+      "pl": "Znasz niemiecki? Muszę to przetłumaczyć.",
+      "whyPl": [
+        {"text": "Język to umiejętność, więc "},
+        {"text": "saber", "es": true, "bold": true},
+        {"text": ", choć po polsku mówisz „znam”."}
+      ]
+    },
+    {
+      "id": "saber-vs-conocer.razon",
+      "es": "Todos ___ que Marta tiene razón.",
+      "answer": "saben",
+      "distractors": ["conocen", "pueden"],
+      "pl": "Wszyscy wiedzą, że Marta ma rację.",
+      "whyPl": [
+        {"text": "Przed "},
+        {"text": "que", "es": true, "bold": true},
+        {"text": ", czyli „że”, stoi "},
+        {"text": "saber", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "saber-vs-conocer.noticia",
+      "es": "Ayer ___ que Ana está embarazada.",
+      "answer": "supe",
+      "distractors": ["conocí", "pude"],
+      "pl": "Wczoraj dowiedziałem/dowiedziałam się, że Ana jest w ciąży.",
+      "whyPl": [
+        {"text": "Przed "},
+        {"text": "que", "es": true, "bold": true},
+        {"text": " stoi "},
+        {"text": "saber", "es": true, "bold": true},
+        {"text": ", a w "},
+        {"text": "indefinido", "es": true, "bold": true},
+        {"text": " znaczy zwykle „dowiedzieć się”: "},
+        {"text": "supe", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "saber-vs-conocer.boda",
+      "es": "Mis padres se ___ en una boda.",
+      "answer": "conocieron",
+      "distractors": ["supieron", "pudieron"],
+      "pl": "Moi rodzice poznali się na weselu.",
+      "whyPl": [
+        {"text": "Chodzi o osoby, więc "},
+        {"text": "conocer", "es": true, "bold": true},
+        {"text": ". W "},
+        {"text": "indefinido", "es": true, "bold": true},
+        {"text": " znaczy zwykle „poznać”: "},
+        {"text": "se conocieron", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    }
+  ]
+}

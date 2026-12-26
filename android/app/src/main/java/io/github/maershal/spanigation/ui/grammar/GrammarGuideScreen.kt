@@ -50,6 +50,7 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.exercises.ExerciseGuideLinks
+import io.github.maershal.spanigation.domain.gapquiz.GUIDES_WITH_GAPS
 import io.github.maershal.spanigation.domain.grammar.CalloutKind
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarExample
@@ -84,6 +85,7 @@ class GrammarNavigation(
     val onOpenGuide: (guideId: String) -> Unit = {},
     val onResumeQuiz: () -> Unit = {},
     val onImport: () -> Unit = {},
+    val onOpenGaps: (guideId: String) -> Unit = {},
     val onOpenAlly: (guideId: String) -> Unit = {},
     val onOpenDomino: (guideId: String) -> Unit = {},
 )
@@ -229,6 +231,12 @@ private fun Guide(
                     }
                 }
             }
+        }
+    }
+    if (guide.id in GUIDES_WITH_GAPS) {
+        InfoCard(stringResource(R.string.grammar_check_yourself)) {
+            Quiet(stringResource(R.string.gap_quiz_summary))
+            MainButton(stringResource(R.string.grammar_start_gaps), { navigation.onOpenGaps(guide.id) })
         }
     }
     ExercisesCard(guide.id, navigation)

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-od-kiedy-hace-desde",
+  "guideId": "od-kiedy-hace-desde",
+  "questions": [
+    {
+      "id": "od-kiedy-hace-desde.marzo",
+      "es": "Trabajo en esta empresa ___ marzo.",
+      "answer": "desde",
+      "distractors": ["desde hace", "hace"],
+      "pl": "Pracuję w tej firmie od marca.",
+      "whyPl": [
+        {"text": "Marzec to początek, więc samo "},
+        {"text": "desde", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "od-kiedy-hace-desde.barrio",
+      "es": "Vivo en este barrio ___ diez años.",
+      "answer": "desde hace",
+      "distractors": ["desde", "hace que", "por"],
+      "pl": "Mieszkam w tej dzielnicy od dziesięciu lat.",
+      "whyPl": [
+        {"text": "Dziesięć lat to długość, więc "},
+        {"text": "desde hace", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "od-kiedy-hace-desde.mudarse",
+      "es": "Me mudé a Madrid ___ tres años.",
+      "answer": "hace",
+      "distractors": ["desde", "desde hace"],
+      "pl": "Przeprowadziłem/przeprowadziłam się do Madrytu trzy lata temu.",
+      "whyPl": [
+        {"text": "„Temu” to samo "},
+        {"text": "hace", "es": true, "bold": true},
+        {"text": ". Przeprowadzka jest zamkniętym zdarzeniem."}
+      ]
+    },
+    {
+      "id": "od-kiedy-hace-desde.espero",
+      "es": "___ dos horas que te espero.",
+      "answer": "Hace",
+      "distractors": ["Desde", "Llevo"],
+      "pl": "Czekam na ciebie od dwóch godzin.",
+      "whyPl": [
+        {"text": "Gdy długość stoi na początku, a dalej jest "},
+        {"text": "que", "es": true, "bold": true},
+        {"text": ", używasz "},
+        {"text": "hace", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "od-kiedy-hace-desde.aprendiendo",
+      "es": "___ tres años aprendiendo español.",
+      "answer": "Llevo",
+      "distractors": ["Hace", "Desde hace"],
+      "pl": "Uczę się hiszpańskiego od trzech lat.",
+      "whyPl": [
+        {"text": "Dalej stoi gerundio, "},
+        {"text": "aprendiendo", "es": true, "bold": true},
+        {"text": ", więc "},
+        {"text": "llevar", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "llevo", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "od-kiedy-hace-desde.carlos",
+      "es": "Llevamos una hora ___ a Carlos.",
+      "answer": "esperando",
+      "distractors": ["esperar", "esperamos", "a esperar"],
+      "pl": "Czekamy na Carlosa od godziny.",
+      "whyPl": [
+        {"text": "Po "},
+        {"text": "llevar", "es": true, "bold": true},
+        {"text": " i długości czasu stoi gerundio: "},
+        {"text": "esperando", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "od-kiedy-hace-desde.cadiz",
+      "es": "Cuando nos conocimos, Julia vivía en Cádiz ___ un año.",
+      "answer": "desde hacía",
+      "distractors": ["desde", "hace"],
+      "pl": "Kiedy się poznaliśmy/poznałyśmy, Julia mieszkała w Kadyksie od roku.",
+      "whyPl": [
+        {"text": "Liczysz rok do chwili z przeszłości, a nie do teraz, więc zamiast "},
+        {"text": "desde hace", "es": true, "bold": true},
+        {"text": " mówisz "},
+        {"text": "desde hacía", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "od-kiedy-hace-desde.amigos",
+      "es": "¿___ cuándo sois amigos?",
+      "answer": "Desde",
+      "distractors": ["Hace", "Desde hace"],
+      "pl": "Od kiedy jesteście przyjaciółmi?",
+      "whyPl": [
+        {"text": "Pytasz o początek, więc "},
+        {"text": "desde cuándo", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "od-kiedy-hace-desde.oficina",
+      "es": "Hace un mes que ___ en esta oficina.",
+      "answer": "trabajo",
+      "distractors": ["he trabajado", "trabajaré"],
+      "pl": "Pracuję w tym biurze od miesiąca.",
+      "whyPl": [
+        {"text": "Dalej tu pracujesz, więc "},
+        {"text": "presente", "es": true, "bold": true},
+        {"text": ", tak jak po polsku."}
+      ]
+    },
+    {
+      "id": "od-kiedy-hace-desde.salir",
+      "es": "El tren ha salido ___ cinco minutos.",
+      "answer": "hace",
+      "distractors": ["desde", "desde hace"],
+      "pl": "Pociąg odjechał pięć minut temu.",
+      "whyPl": [
+        {"text": "„Pięć minut temu” to "},
+        {"text": "hace cinco minutos", "es": true, "bold": true},
+        {"text": ". Po polsku „temu” stoi na końcu, a "},
+        {"text": "hace", "es": true, "bold": true},
+        {"text": " z przodu."}
+      ]
+    },
+    {
+      "id": "od-kiedy-hace-desde.fumar",
+      "es": "Hace dos años que ___ de fumar.",
+      "answer": "dejé",
+      "distractors": ["dejo", "dejaré"],
+      "pl": "Rzuciłem/rzuciłam palenie dwa lata temu.",
+      "whyPl": [
+        {"text": "Mówisz, ile czasu minęło od zamkniętego zdarzenia, więc po "},
+        {"text": "hace … que", "es": true, "bold": true},
+        {"text": " stoi "},
+        {"text": "indefinido", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "dejé", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "od-kiedy-hace-desde.autobus",
+      "es": "___ una hora que esperábamos cuando llegó el autobús.",
+      "answer": "Hacía",
+      "distractors": ["Desde", "Llevábamos"],
+      "pl": "Czekaliśmy/czekałyśmy już od godziny, kiedy przyjechał autobus.",
+      "whyPl": [
+        {"text": "Godzina minęła do chwili w przeszłości, a nie do teraz, więc "},
+        {"text": "hace … que", "es": true, "bold": true},
+        {"text": " zmienia się w "},
+        {"text": "hacía … que", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    }
+  ]
+}

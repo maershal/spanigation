@@ -53,11 +53,12 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - Ikona w nagłówku „Przewodnika po czasach” zamienia listę na „Mapę czasów”: 18 czasów osobowych wokół linii „teraz”, a niżej *gerundio* i *participio*. Czasy wybrane w „Zmień zestaw” mają znacznik. Znak czasu jest też na karcie, w „Postępach” i w „Mapie opanowania”, a osoby stoją tam w siatce 2×3.
 
-- Poradnik ma dwadzieścia przewodników gramatycznych z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Piętnaście z nich nie ma quizu, bo ich tematem nie są formy czasowników. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
+- Poradnik ma dwadzieścia przewodników gramatycznych z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Pięć ma quiz z form czasowników, a siedem quiz „Jakie słowo pasuje?”. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
 
 - „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
 
 - „Ćwiczenia” w „Quizach” mają pierwszą pozycję, „Sojusznik czy zdrajca?”. Karta pokazuje polską podpowiedź i zdanie, a użytkownik decyduje, czy jej ufa, mówi zdanie i dopiero potem je odsłania. Wynik rundy nie zmienia powtórek ani celu dziennego.
+- „Jakie słowo pasuje?” pyta zdaniami z luką o zaimek, przyimek lub czasownik, z wyborem spośród dwóch do czterech odpowiedzi, i od razu wyjaśnia regułę. Z siedmiu przewodników otwiera się quiz do danego tematu, a z „Ćwiczeń” w „Quizach” runda ze wszystkich. Wynik nie zmienia powtórek ani celu dziennego.
 
 - „Domino”, druga pozycja w „Ćwiczeniach”, prosi o zmianę osoby w całym zdaniu, np. *yo* na *vosotros*. Użytkownik sam znajduje kafelki do zmiany. Sprawdzenie i podpowiedź wskazują kafelek, a nie właściwą formę.
 
@@ -73,6 +74,19 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Ścieżka nauki” z karty na „Dzisiaj” prowadzi przez 32 poziomy i 7 kamieni milowych. Można zacząć od dowolnego. Poziom ma lekcję, quizy po 5 pytań i zaliczenie z 10 pytań od 80%, a kamień sprawdza zdania z luką. Gdy nie ma paczki, krok prowadzi do importu. Runda ścieżki nie rusza otwartej rundy „Ćwicz” ani quizu.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
+
+## Quizy „Jakie słowo pasuje?” (2026-12-26)
+
+[Decyzje](DECISIONS.md) 330 i 331. Siedem plików, 80 zdań. Baza, schemat paczki, przewodniki i uprawnienia bez zmian. Treść wszystkich 80 zdań właściciel przyjął 2026-12-26.
+
+Wykonane:
+- Testy lokalne (545): jeden nowy nie przeszedł i wykrył, że poprawna odpowiedź stała zawsze w tym samym miejscu. Po poprawce nowe testy powtórzono i przeszły. Lint i kompilacja, także testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `GapQuizFlowTest`, `GapQuizNavigationTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`, `QuizFlowTest` i `AllyNavigationTest` przeszły. Zrzuty w obu motywach i na 320 dp z tekstem 200% obejrzano.
+- `spanish-checker`: 80 pytań z każdą błędną odpowiedzią wstawioną w lukę, a poprawki przeczytane ponownie. Zmieniono cztery zestawy odpowiedzi oraz kilka objaśnień i przekładów. Dwie ostatnie zmiany w zdaniu o oknie wpisano dokładnie tak, jak podał trzeci raport.
+
+- Emulator, na `100ea43`: `GapQuizFlowTest`, `GapQuizNavigationTest`, `GrammarFlowTest`, `GrammarNavigationTest`, `QuizFlowTest` i `SectionBarTest`, 92 z 92. Quiz „Muy czy mucho” przejrzano ręcznie na 320 dp z tekstem 200% w obu motywach.
+
+Niewykonane: telefon, TalkBack.
 
 ## Przygotowanie treści
 
