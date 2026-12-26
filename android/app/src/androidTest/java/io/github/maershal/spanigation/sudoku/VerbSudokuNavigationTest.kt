@@ -67,7 +67,8 @@ class VerbSudokuNavigationTest {
         // Leaves no open round to other tests.
         val sessions = (compose.activity.application as SpanigationApplication).container.sessions
         runBlocking { sessions.resume(ItemKind.FORM)?.let { sessions.close(it.id) } }
-        compose.onNode(hasContentDescription("Wróć do quizów")).performClick()
+        // The screen returns scrolled down to the result.
+        compose.onNode(hasContentDescription("Wróć do quizów")).performScrollTo().performClick()
         waitFor(hasText("Ćwiczenia") and isHeading())
     }
 
