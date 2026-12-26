@@ -520,8 +520,9 @@ Dla właściciela na Pixelu 8 Pro: czy „Mówię” widać od razu na pierwszej
 - *Apetecer*, *consistir*, *costar*, *significar*, *afectar* i *sonar* mają zdania w 3. osobie, bo w innych brzmiały sztucznie.
 - *Notar* nie ma zdania z zakazem: *no noten* nie występuje naturalnie. To jedyna taka para w bibliotece.
 - Testy zdań w narzędziu (122), testy lokalne aplikacji (535 z 535), lint i kompilacja testów ekranowych bez błędów.
+- Emulator, na `88e67e3`: `StarterDeckTest` i `MainActivityTest`, 42 z 42. Baza ma 28,3 MB (wcześniej 27,8), próbny APK 20,7 MB, a pierwsze wczytanie trwa 30–32 s, tyle co przed zmianą.
 
-Niewykonane: `StarterDeckTest` na emulatorze z nową liczbą przykładów, telefon właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
+Niewykonane: telefon właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## 550 czasowników i zdania w dziesięciu czasach
 
