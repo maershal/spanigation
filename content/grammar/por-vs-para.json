@@ -38,6 +38,52 @@
      ]
     },
     {
+     "type": "scenes",
+     "titlePl": "Do celu czy przez środek",
+     "scenes": [
+      {
+       "art": "towards-park",
+       "labelPl": "para: kierunek, cel, odbiorca, termin",
+       "text": [
+        {
+         "text": "Voy ",
+         "es": true
+        },
+        {
+         "text": "para",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " el parque.",
+         "es": true
+        }
+       ],
+       "pl": "Idę w stronę parku."
+      },
+      {
+       "art": "through-park",
+       "labelPl": "por: trasa, powód, wymiana",
+       "text": [
+        {
+         "text": "Voy ",
+         "es": true
+        },
+        {
+         "text": "por",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " el parque.",
+         "es": true
+        }
+       ],
+       "pl": "Idę przez park."
+      }
+     ]
+    },
+    {
      "type": "table",
      "headersPl": [
       [

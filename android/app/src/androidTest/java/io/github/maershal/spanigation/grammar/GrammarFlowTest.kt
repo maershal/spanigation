@@ -29,6 +29,7 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -55,6 +56,7 @@ import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarSection
 import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
+import io.github.maershal.spanigation.domain.grammar.PictureContent
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.domain.grammar.TimelineScene
 import io.github.maershal.spanigation.domain.grammar.TimelineVariant
@@ -169,6 +171,34 @@ class GrammarFlowTest {
         compose.onNodeWithText("Importuj paczkę").assertDoesNotExist()
     }
 
+    @Test
+    fun scenesOnAnAxisAreReadWithLargeText() = pictureIsReachable("od-kiedy-hace-desde")
+
+    @Test
+    fun tilesAreReadWithLargeText() = pictureIsReachable("zaimki-lo-la-le")
+
+    @Test
+    fun branchesAreReadWithLargeText() = pictureIsReachable("muy-czy-mucho")
+
+    @Test
+    fun borderIsReadWithLargeText() = pictureIsReachable("saber-vs-conocer")
+
+    private fun pictureIsReachable(id: String) {
+        guideId = id
+        assertTrue(guide.blocks.any { it is GrammarBlock.Picture })
+        everythingIsReachable(darkTheme = true)
+    }
+
+    /** The drawings themselves say nothing, so a screen reader has to find their meaning in these texts. */
+    private fun GrammarBlock.Picture.spokenParts(): List<String> = listOf(titlePl) + when (val picture = content) {
+        is PictureContent.Scenes -> picture.scenes.map { it.pl } + picture.scenes.filter { it.becomes.isNotEmpty() }.map { scene ->
+            "${scene.tiles.joinToString(" ") { it.text }} zmienia się w ${scene.becomes.joinToString(" ") { it.text }}"
+        }
+        is PictureContent.Syllables -> picture.groups.flatMap { it.words }.map { "${it.word}, akcent na sylabie ${it.syllables[it.stressed]}" }
+        is PictureContent.Branches -> picture.branches.flatMap { branch -> branch.cases.map { it.text.whole() } + branch.notePl }
+        is PictureContent.Border -> picture.sides.map { it.example.whole() }
+    }
+
     /** 320 dp with text at 200%. A row of a table is read as one text with the names of its columns. */
     private fun everythingIsReachable(darkTheme: Boolean) {
         open(darkTheme = darkTheme, width = 320, fontScale = 2f)
@@ -180,6 +210,10 @@ class GrammarFlowTest {
                     compose.onNodeWithText(spoken).performScrollTo().assertIsDisplayed()
                 }
                 is GrammarBlock.Callout -> compose.onNode(hasText(block.titlePl)).performScrollTo().assertIsDisplayed()
+                is GrammarBlock.Picture -> for (text in block.spokenParts()) {
+                    // A table may repeat the text.
+                    compose.onAllNodes(hasText(text, substring = true)).onFirst().performScrollTo().assertIsDisplayed()
+                }
                 else -> Unit
             }
         }

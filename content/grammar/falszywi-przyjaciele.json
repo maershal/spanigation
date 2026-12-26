@@ -34,6 +34,72 @@
    "titlePl": "Wyglądają po polsku",
    "blocks": [
     {
+     "type": "scenes",
+     "titlePl": "Obrazek zamiast skojarzenia",
+     "scenes": [
+      {
+       "art": "bread",
+       "text": [
+        {
+         "text": "el pan",
+         "es": true
+        }
+       ],
+       "pl": "nie pan, tylko chleb"
+      },
+      {
+       "art": "can",
+       "text": [
+        {
+         "text": "la lata",
+         "es": true
+        }
+       ],
+       "pl": "nie lata, tylko puszka"
+      },
+      {
+       "art": "bend",
+       "text": [
+        {
+         "text": "la curva",
+         "es": true
+        }
+       ],
+       "pl": "nie przekleństwo, tylko zakręt"
+      },
+      {
+       "art": "signature",
+       "text": [
+        {
+         "text": "la firma",
+         "es": true
+        }
+       ],
+       "pl": "nie firma, tylko podpis"
+      },
+      {
+       "art": "folder",
+       "text": [
+        {
+         "text": "la carpeta",
+         "es": true
+        }
+       ],
+       "pl": "nie dywan (ang. carpet), tylko teczka"
+      },
+      {
+       "art": "clothes",
+       "text": [
+        {
+         "text": "la ropa",
+         "es": true
+        }
+       ],
+       "pl": "nie ropa, tylko ubrania"
+      }
+     ]
+    },
+    {
      "type": "table",
      "headersPl": [
       [

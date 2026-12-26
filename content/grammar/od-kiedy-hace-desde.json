@@ -162,6 +162,76 @@
    "titlePl": "Który wzór wybrać",
    "blocks": [
     {
+     "type": "scenes",
+     "titlePl": "Trwa czy już się stało",
+     "axis": {
+      "beforePl": "wcześniej",
+      "nowPl": "teraz"
+     },
+     "scenes": [
+      {
+       "art": "since-moment",
+       "labelPl": "początek, nadal trwa",
+       "text": [
+        {
+         "text": "Estudio español ",
+         "es": true
+        },
+        {
+         "text": "desde enero",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ],
+       "pl": "Uczę się hiszpańskiego od stycznia."
+      },
+      {
+       "art": "since-length",
+       "labelPl": "długość, nadal trwa",
+       "text": [
+        {
+         "text": "Estudio español ",
+         "es": true
+        },
+        {
+         "text": "desde hace un año",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ],
+       "pl": "Uczę się hiszpańskiego od roku."
+      },
+      {
+       "art": "ago",
+       "labelPl": "już się stało",
+       "text": [
+        {
+         "text": "Llegué ",
+         "es": true
+        },
+        {
+         "text": "hace un año",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ".",
+         "es": true
+        }
+       ],
+       "pl": "Przyjechałem/przyjechałam rok temu."
+      }
+     ]
+    },
+    {
      "type": "table",
      "headersPl": [
       [
