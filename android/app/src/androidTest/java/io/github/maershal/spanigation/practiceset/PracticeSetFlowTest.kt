@@ -32,6 +32,7 @@ import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
@@ -472,8 +473,14 @@ class PracticeSetFlowTest {
             sheetList().performScrollToNode(hasSetTextAction())
             compose.onNode(hasSetTextAction()).performTextReplacement("r")
             compose.waitUntil(TIMEOUT) { compose.onAllNodes(hasText("oír") and isToggleable()).fetchSemanticsNodes().isNotEmpty() }
-            sheetList().performScrollToNode(hasText(open))
-            button(open).performScrollTo().performClick()
+            // Hides the keyboard. While that one still moves, the sheet goes back to the search field.
+            compose.onNode(hasSetTextAction()).performImeAction()
+            compose.waitUntil(TIMEOUT) {
+                runCatching {
+                    sheetList().performScrollToNode(hasText(open))
+                    button(open).performScrollTo().assertIsDisplayed().performClick()
+                }.isSuccess
+            }
             val name = compose.onNode(hasSetTextAction() and hasText("Nazwa listy"))
             compose.waitUntil(TIMEOUT) { name.isDisplayed() }
             button("Zapisz", inSheet = true).assertIsDisplayed()
