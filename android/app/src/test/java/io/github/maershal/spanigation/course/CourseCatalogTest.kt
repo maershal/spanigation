@@ -18,14 +18,14 @@ import org.junit.Test
 /** Runs on the whole library that comes with the app. */
 class CourseCatalogTest {
     @Test
-    fun thereAre46LevelsAnd7MilestonesWithTheirOwnIds() {
+    fun thereAre46LevelsAnd9MilestonesWithTheirOwnIds() {
         assertEquals((1..46).toList(), CourseCatalog.levels.map { it.number })
-        assertEquals((1..7).toList(), CourseCatalog.milestones.map { it.number })
-        assertEquals(53, CourseCatalog.steps.map { it.id }.toSet().size)
+        assertEquals((1..9).toList(), CourseCatalog.milestones.map { it.number })
+        assertEquals(55, CourseCatalog.steps.map { it.id }.toSet().size)
         assertEquals("L01", CourseCatalog.steps.first().id)
-        assertEquals("L46", CourseCatalog.steps.last().id)
+        assertEquals("M9", CourseCatalog.steps.last().id)
         assertEquals(
-            listOf("L09" to "M1", "L16" to "M2", "L18" to "M3", "L20" to "M4", "L23" to "M5", "L27" to "M6", "L32" to "M7"),
+            listOf("L09" to "M1", "L16" to "M2", "L18" to "M3", "L20" to "M4", "L23" to "M5", "L27" to "M6", "L32" to "M7", "L43" to "M8", "L46" to "M9"),
             CourseCatalog.milestones.map { CourseCatalog.steps[CourseCatalog.steps.indexOf(it) - 1].id to it.id },
         )
     }
@@ -102,7 +102,7 @@ class CourseCatalogTest {
             packs.flatMap { it.exercises }
                 .count { categoryOf[it.formIds.first()] in step.categories && it.topic !in CourseCatalog.OTHER_TOPICS }
         }
-        assertEquals(listOf(30, 34, 17, 8, 13, 61, 68), sentences)
+        assertEquals(listOf(30, 34, 17, 8, 13, 61, 68, 103, 22), sentences)
     }
 
     /** What the path shows under the name of a level is asked for in that level. */

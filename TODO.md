@@ -262,7 +262,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Fala B (sześć paczek dla 1–400 i jedna dla 401–550) w aplikacji na polecenie właściciela, po kontroli każdej paczki (decyzja 322).
 - [ ] Fala C, 4 paczki: kontrola `spanish-checker` każdej paczki i zgoda właściciela, potem dopisanie fali do `PUBLISHED_WAVES` i `APPROVED_LIBRARY`.
 - [ ] Objaśnienia budowy dla 33 form z fali B, których wzorzec nie tłumaczy: *yendo*, *yéndose*, *estar* + *yendo*, *pudiendo*, *fuera*. Z fali A brakuje ich 61.
-- [ ] Zdania w czasach z fali B, a po nich kamień milowy za poziomem 46.
+- [x] Kamienie milowe 8 i 9 pytają zdaniami z paczki `zdania-04` (2026-12-26).
 - [x] Przykłady zdań (E02) obejmują czasy z fali A (`LATER_PACKS` w `examples_export.py`, 2026-12-26).
 - [ ] Od nowej paczki zdanie „Wymowa się nie zmienia” mogłoby brzmieć „Wymowa tej spółgłoski się nie zmienia”. Wspólne z zatwierdzonymi paczkami, więc osobna decyzja.
 - [ ] Uruchomić `factory compare` na komputerze z `private-data/wiktionary`. W chmurze tych plików nie ma. Czasów złożonych i konstrukcji to porównanie nie obejmuje.

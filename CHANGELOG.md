@@ -191,3 +191,4 @@ Wydanie oznaczone tagiem `v0.2.0`. Lista niżej jest wspólna z 0.1.0, bo zmian 
 - Quizy „Jakie słowo pasuje?” do siedmiu przewodników gramatycznych: zaimki, *gustar*, przyimki, *saber* i *conocer*, *muy* i *mucho*, *hace* i *desde*.
 - Jedenaście przewodników w Poradniku ma grafikę, która pokazuje regułę: m.in. *por* i *para* w parku, *hace* i *desde* na osi czasu, kierunek przy *gustar* i obrazki fałszywych przyjaciół.
 - „Sudoku czasowników” w „Ćwiczeniach”: dzienna i dowolna plansza z ukrytymi osobami, czasownikami i czasami, ze stoperem, podpowiedziami i rundą z błędnych form.
+- „Ścieżka nauki” ma dwa nowe kamienie milowe ze zdaniami: po poziomie 43 z konstrukcjami i formami nieosobowymi, po poziomie 46 z *subjuntivo imperfecto*.
