@@ -532,7 +532,7 @@ class QuizFlowTest {
         if (sentence == "w-zdaniu-01.001") waitFor("Czas ukryty") else waitFor("Indicativo · Pretérito indefinido")
         isPlaying = false
         waitFor("Najpierw dokończ albo zakończ otwarty quiz.")
-        compose.onNodeWithText("Rozpoznaj czas", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Rozpoznaj czas ·", substring = true).assertDoesNotExist()
     }
 
     @Test

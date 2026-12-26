@@ -1400,6 +1400,6 @@ Wykonane lokalnie:
 - 884 testy narzędzia do treści przed ostatnią poprawką jednego objaśnienia, po niej 4 testy tej paczki.
 - `spanish-checker` dwa razy. Po pierwszym odpadło 19 zdań, w tym wszystkie, w których czas miało wskazywać samo *ya*. Dwie poprawki z drugiego raportu naniesiono dokładnie według jego propozycji, bez trzeciego sprawdzenia.
 
-Na emulatorze, na `3e0e118`: 70 z 71 testów z `StarterDeckTest`, `QuizFlowTest` i `MainActivityTest`. Jeden nowy test szukał objaśnienia bez słowa „Dlaczego?”; test poprawiono. Karta na 320 dp z tekstem 200% w obu motywach się nie ucina, a jej opis po tej próbie skrócono.
+Na emulatorze, na `3e0e118`: 70 z 71 testów z `StarterDeckTest`, `QuizFlowTest` i `MainActivityTest`. Jeden nowy test szukał objaśnienia bez słowa „Dlaczego?”; test poprawiono. Karta na 320 dp z tekstem 200% w obu motywach się nie ucina, a jej opis po tej próbie skrócono. Na `f28545f`: 51 z 52 testów z `QuizFlowTest` i `MainActivityTest`; drugi nowy test mylił przycisk z nowym opisem i też jest poprawiony.
 
 Niewykonane: TalkBack, próba na telefonie.
