@@ -503,6 +503,47 @@ class QuizFlowTest {
     }
 
     @Test
+    fun roundInSentenceHidesTheTenseAndExplainsIt() {
+        runBlocking { db.import(IN_SENTENCE_PACK) }
+        show()
+        waitFor("Dostępne: 1 · do poprawy: 0")
+        tap("Rozpoznaj czas · 1 zdanie")
+        waitFor("Zdanie 1 z 1")
+        assertHint(shown = "Czas ukryty", hidden = "Pretérito")
+        waitFor("ver · yo")
+        type("veía")
+        tap("Sprawdź")
+        waitFor("Indicativo · Pretérito indefinido")
+        waitFor("Dlaczego? Ayer wskazuje miniony dzień.")
+        // The tense is always hidden here, so only the person can be decided on.
+        tap("Podpowiedzi w tym zdaniu")
+        waitFor("Można ukryć osobę")
+        compose.onNodeWithText("Można ukryć czas").assertDoesNotExist()
+    }
+
+    @Test
+    fun ordinaryQuizHidesTheTenseOfTheseSentencesToo() {
+        runBlocking { db.import(IN_SENTENCE_PACK) }
+        show()
+        tap("W myślach")
+        tap("Rozpocznij quiz · 2 zdania")
+        waitFor("Zdanie 1 z 2")
+        val sentence = question().item.id
+        if (sentence == "w-zdaniu-01.001") waitFor("Czas ukryty") else waitFor("Indicativo · Pretérito indefinido")
+        isPlaying = false
+        waitFor("Najpierw dokończ albo zakończ otwarty quiz.")
+        compose.onNodeWithText("Rozpoznaj czas ·", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun withoutThePackThereIsNoRoundInSentence() {
+        runBlocking { db.import(CONTRAST_PACK) }
+        show()
+        waitFor("Zdania z luką")
+        compose.onNodeWithText("Rozpoznaj czas", substring = true).assertDoesNotExist()
+    }
+
+    @Test
     fun choiceOfTensesFitsWithLargeTextInTheLightTheme() = choiceFits("grammar-quiz-01.17", "Indefinido / Imperfecto", isDark = false)
 
     @Test
@@ -617,6 +658,7 @@ class QuizFlowTest {
             state = state,
             actions = QuizHomeActions(
                 onStart = model::start,
+                onStartInSentence = model::startInSentence,
                 onResume = { isPlaying = true },
                 onEndRound = model::endRound,
                 onChoose = model::choose,
@@ -699,6 +741,17 @@ class QuizFlowTest {
                 "es": "No creo que la farmacia ___ abierta.", "pl": "Nie sądzę, żeby apteka była otwarta.", "whyPl": "Zaprzeczona opinia."},
               {"id": "grammar-quiz-01.17", "level": "A2", "topic": "Indefinido vs imperfecto", "formIds": ["ver.pret.1sg"],
                 "es": "Ayer ___ a Marta.", "pl": "Wczoraj widziałem Martę.", "whyPl": "Jedno wydarzenie."}],
+            "notes": [], "builds": [], "notApplicable": []}"""
+
+        /** One sentence of the round "W zdaniu" and one of any other topic. */
+        const val IN_SENTENCE_PACK = """{"schemaVersion": 1, "packId": "in-sentence-test", "titlePl": "Test", "locale": "es-ES", "source": "test",
+            "verbs": [{"id": "ver", "lemma": "ver", "pl": "widzieć"}],
+            "forms": [{"id": "ver.pret.1sg", "verbId": "ver", "category": "ind.pret", "person": "1sg", "answers": ["vi"]}],
+            "exercises": [
+              {"id": "w-zdaniu-01.001", "level": "A2", "topic": "W zdaniu", "formIds": ["ver.pret.1sg"],
+                "es": "Ayer ___ a Marta.", "pl": "Wczoraj widziałem Martę.", "whyPl": "Ayer wskazuje miniony dzień."},
+              {"id": "other.01", "level": "A2", "topic": "Inne", "formIds": ["ver.pret.1sg"],
+                "es": "Anoche ___ a Luis.", "pl": "Wczoraj wieczorem widziałem Luisa.", "whyPl": "Jedno wydarzenie."}],
             "notes": [], "builds": [], "notApplicable": []}"""
 
         /** From madryt-demo.json: the sentence and its explanation. */
