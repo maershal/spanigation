@@ -49,12 +49,12 @@ class CourseCatalogTest {
     @Test
     fun everyLevelHasItsForms() {
         val expected = listOf(
-            550, 318, 242, 242, 28, 40, 142, 115, 131, 1096, 174, 646, 359, 105, 50, 186,
-            1192, 24, 1114, 150, 527, 220, 455, 1096, 120, 498, 672, 668, 526, 416, 1078, 156,
+            558, 397, 345, 248, 28, 46, 180, 123, 159, 1120, 180, 657, 365, 120, 58, 204,
+            1216, 24, 1132, 168, 537, 225, 563, 1132, 168, 510, 881, 682, 748, 492, 1120, 180,
         )
         val verbs = listOf(
-            102, 73, 61, 53, 9, 40, 38, 30, 40, 184, 29, 111, 70, 68, 25, 31,
-            200, 4, 187, 25, 151, 44, 138, 184, 20, 111, 150, 128, 93, 89, 181, 26,
+            104, 88, 83, 54, 9, 46, 48, 32, 50, 188, 30, 113, 71, 82, 29, 34,
+            204, 4, 190, 28, 155, 45, 172, 190, 28, 114, 197, 131, 130, 106, 188, 30,
         )
         val found = CourseCatalog.levels.associateWith { formsOf(it) }
         assertEquals(expected, found.values.map { it.size })
@@ -88,7 +88,7 @@ class CourseCatalogTest {
         val forms = CourseCatalog.milestones.filter { it.itemKind == ItemKind.FORM }.map { step ->
             library.count { it.slot.category in step.categories }
         }
-        assertEquals(listOf(4162, 4744), forms)
+        assertEquals(listOf(5757, 6544), forms)
     }
 
     /** What the path shows under the name of a level is asked for in that level. */
