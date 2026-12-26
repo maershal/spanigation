@@ -8,6 +8,9 @@ interface ProgressRepository {
     /** Emits again after every change of grades, content, exclusions from practice or the local date. */
     fun progress(period: ProgressPeriod): Flow<ProgressStats>
 
+    /** The first of [PeriodResults.hardForms] alone, without reading the rest of [progress]. Emits again as [progress]. */
+    fun hardestForm(period: ProgressPeriod): Flow<HardForm?>
+
     /** Only the number of answers graded today, for the daily goal. */
     val answersToday: Flow<Int>
 
@@ -22,4 +25,10 @@ interface ProgressRepository {
 
     /** Emits again after every change of grades, content, exclusions from practice or the local date. */
     val confusions: Flow<ConfusionHistory>
+
+    /** Emits again as [progress]. */
+    val smartSummary: Flow<SmartPracticeSummary>
+
+    /** Forms of one tense that change something besides the ending, those switched off in practice too. */
+    suspend fun changedForms(category: VerbCategory): List<ChangedForm>
 }
