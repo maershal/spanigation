@@ -682,7 +682,7 @@ Wykonane:
 - `spanish-checker` przeczytał wszystkie formy i wzorce objaśnień z siedmiu paczek: żadnej błędnej formy. Poprawiono uzasadnienie przy *soler* i listy czasowników bez naturalnych kart, a poprawki i lekcje nowych poziomów sprawdził ponownie. Bloki budowy oglądał wyrywkowo. Część ocen to osąd modelu, bo wiele stron się nie otworzyło.
 - Testy narzędzia, testy lokalne aplikacji, lint i kompilacja bez błędów.
 - Paczki zajmują w APK 0,65 MiB (8,65 MiB przed spakowaniem).
-- Emulator, efe3b92 (razem z PR 109): osiem klas, 166 ze 167. Jedyny błąd to stara liczba form bez objaśnienia w `LibraryRepositoryTest`, poprawiona potem na 94.
+- Emulator, efe3b92 (razem z PR 109): osiem klas, 166 ze 167. Jedyny błąd to stara liczba form bez objaśnienia w `LibraryRepositoryTest`, poprawiona potem na 94. Na 92a9ba7 `LibraryRepositoryTest` i `MainActivityTest` przechodzą, 65 z 65.
 - Pomiar na tym emulatorze: baza po czystej instalacji rośnie z 28,3 do 44,7 MB (ok. 58%), tak samo na jeden rekord jak przy fali A. Pierwsze wczytanie trwa ok. 41–43 s, o jedną trzecią dłużej. Raz trwało 129 s, gdy cały emulator działał wolno, więc testy czekają teraz do 240 s.
 
 Niewykonane: `factory compare`, ocena osoby biegłej w hiszpańskim, telefon właściciela.
