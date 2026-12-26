@@ -1,3 +1,4 @@
+import type {CSSProperties, ReactNode} from 'react';
 import {spring, useVideoConfig} from 'remotion';
 import {RULE} from '../content';
 import {mix} from '../motion';
@@ -22,29 +23,7 @@ export const PracticeScreen = ({frame, reveal, know, explain}: {frame: number; r
   };
   return (
     <>
-      <div style={{display: 'flex', alignItems: 'center', gap: 12, padding: '10px 16px 0'}}>
-        <Icon name="back" />
-        <span style={{...bold, fontSize: 25}}>Ćwicz</span>
-        <span style={{marginLeft: 'auto', background: APP.card, borderRadius: 16, padding: '8px 14px', color: APP.secondary, fontWeight: 600, fontSize: 14}}>W myślach</span>
-      </div>
-      <div style={{display: 'flex', justifyContent: 'space-between', padding: '8px 16px 4px', fontSize: 14}}>
-        <span>Karta 1 z 10</span><span style={{color: APP.secondary}}>Oceniono: {frame >= know ? 1 : 0}</span>
-      </div>
-      <div style={{display: 'flex', gap: 4, padding: '0 16px'}}>
-        {Array.from({length: 10}, (_, i) => (
-          <span key={i} style={{flex: 1, height: 8, borderRadius: 4, boxSizing: 'border-box', background: i ? APP.idle : frame >= know ? APP.primary : APP.card, border: i ? 0 : `2px solid ${APP.primary}`}} />
-        ))}
-      </div>
-      <div style={{textAlign: 'center', marginTop: 10, color: APP.secondary}}>mieć</div>
-      <div style={{...bold, textAlign: 'center', fontSize: 44, lineHeight: 1.05}}>tener</div>
-
-      <div style={{position: 'absolute', left: 16, right: 16, top: 226, height: 354, borderRadius: 32, background: APP.primary, color: '#fff', textAlign: 'center'}}>
-        <span style={{position: 'absolute', left: '50%', top: -15, transform: 'translateX(-50%)', background: APP.card, color: APP.primary, border: `2px solid ${APP.primary}`, borderRadius: 16, padding: '2px 13px', fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap'}}>
-          Indicativo · Pretérito indefinido
-        </span>
-        <span style={{position: 'absolute', left: 14, top: 22}}><TenseTile tense="preterite" /></span>
-        <PersonDots />
-        <div style={{...bold, fontSize: 34, marginTop: 34}}>yo</div>
+      <PracticeCard mode="W myślach" card={1} rated={frame >= know} pl="mieć" verb="tener" person="yo" place={0}>
         {shown ? (
           <>
             <div style={{...bold, fontSize: 54, lineHeight: 1.1, color: APP.accent, marginTop: 6, transform: `scale(${mix(answer, 0.4, 1)})`}}>
@@ -65,7 +44,7 @@ export const PracticeScreen = ({frame, reveal, know, explain}: {frame: number; r
             <div style={{fontSize: 13.5, marginTop: 6, whiteSpace: 'nowrap'}}>Najpierw odpowiedz w myślach lub na głos.</div>
           </div>
         )}
-      </div>
+      </PracticeCard>
       {shown && (
         <div style={{position: 'absolute', left: 16, right: 16, top: 588, textAlign: 'center', fontSize: 15}}>
           Czy Twoja odpowiedź była poprawna?
@@ -80,10 +59,54 @@ export const PracticeScreen = ({frame, reveal, know, explain}: {frame: number; r
   );
 };
 
-/** The place of the person among the six. */
-const PersonDots = () => (
-  <span style={{position: 'absolute', right: 16, top: 22, display: 'grid', gridTemplateColumns: '10px 10px', gap: 3}}>
-    {Array.from({length: 6}, (_, i) => <i key={i} style={{height: 10, borderRadius: 3, background: i ? '#6F82F2' : APP.accent}} />)}
+/** The frame of every practice card: the round, the verb and the blue card with the person. */
+export const PracticeCard = ({mode, card, rated, pl, verb, person, place, children}: {
+  mode: string; card: number; rated: boolean; pl: string; verb: string; person: string; place: number; children: ReactNode;
+}) => (
+  <>
+    <div style={{display: 'flex', alignItems: 'center', gap: 12, padding: '10px 16px 0'}}>
+      <Icon name="back" />
+      <span style={{...bold, fontSize: 25}}>Ćwicz</span>
+      <span style={{marginLeft: 'auto', background: APP.card, borderRadius: 16, padding: '8px 14px', color: APP.secondary, fontWeight: 600, fontSize: 14}}>{mode}</span>
+    </div>
+    <RoundBar label={`Karta ${card} z 10`} score={`Oceniono: ${rated ? card : card - 1}`} total={10} current={card} done={rated} />
+    <div style={{textAlign: 'center', marginTop: 10, color: APP.secondary}}>{pl}</div>
+    <div style={{...bold, textAlign: 'center', fontSize: 44, lineHeight: 1.05}}>{verb}</div>
+    <div style={{position: 'absolute', left: 16, right: 16, top: 226, height: 354, borderRadius: 32, background: APP.primary, color: '#fff', textAlign: 'center'}}>
+      <Badge>Indicativo · Pretérito indefinido</Badge>
+      <span style={{position: 'absolute', left: 14, top: 22}}><TenseTile tense="preterite" /></span>
+      <PersonDots place={place} style={{position: 'absolute', right: 16, top: 22}} />
+      <div style={{...bold, fontSize: 34, marginTop: 34}}>{person}</div>
+      {children}
+    </div>
+  </>
+);
+
+export const RoundBar = ({label, score, total, current, done}: {label: string; score: string; total: number; current: number; done: boolean}) => (
+  <>
+    <div style={{display: 'flex', justifyContent: 'space-between', padding: '8px 16px 4px', fontSize: 14}}>
+      <span>{label}</span><span style={{color: APP.secondary}}>{score}</span>
+    </div>
+    <div style={{display: 'flex', gap: 4, padding: '0 16px'}}>
+      {Array.from({length: total}, (_, i) => {
+        const full = i < current - 1 || (i === current - 1 && done);
+        const open = i === current - 1 && !done;
+        return <span key={i} style={{flex: 1, height: 8, borderRadius: 4, boxSizing: 'border-box', background: full ? APP.primary : open ? APP.card : APP.idle, border: open ? `2px solid ${APP.primary}` : 0}} />;
+      })}
+    </div>
+  </>
+);
+
+export const Badge = ({children}: {children: ReactNode}) => (
+  <span style={{position: 'absolute', left: '50%', top: -15, transform: 'translateX(-50%)', background: APP.card, color: APP.primary, border: `2px solid ${APP.primary}`, borderRadius: 16, padding: '2px 13px', fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap'}}>
+    {children}
+  </span>
+);
+
+/** The place of the person among the six: singular on the left, plural on the right. */
+export const PersonDots = ({place, style}: {place: number; style?: CSSProperties}) => (
+  <span style={{display: 'grid', gridTemplateColumns: '10px 10px', gap: 3, ...style}}>
+    {Array.from({length: 6}, (_, i) => <i key={i} style={{height: 10, borderRadius: 3, background: i === place ? APP.accent : '#6F82F2'}} />)}
   </span>
 );
 

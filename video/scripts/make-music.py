@@ -1,7 +1,7 @@
 """Composes and synthesises the soundtrack: python scripts/make-music.py (needs numpy and ffmpeg).
 
 Everything is generated here, without samples or borrowed melodies. 120 BPM means 15 video frames per beat,
-so the cuts in src/timeline.ts and the scenes fall on beats. Section starts, in beats: 0, 6, 20, 50, 70, end 90.
+so the cuts in src/timeline.ts and the scenes fall on beats. Section starts, in beats: 0, 6, 20, 50, 80, 100, end 120.
 """
 import subprocess
 from pathlib import Path
@@ -10,7 +10,7 @@ import numpy as np
 
 RATE = 44100
 BEAT = RATE // 2
-BEATS = 90
+BEATS = 120
 rng = np.random.default_rng(7)
 dry = np.zeros((BEATS * BEAT + RATE, 2))
 wet = np.zeros_like(dry)
@@ -184,9 +184,37 @@ SECOND = [(0, 'A4', .5), (.5, 'C5', .5), (1, 'E5', 1.5), (2.5, 'D5', .5), (3, 'C
 melody(20, FIRST)
 melody(36, SECOND)
 
-# 50–70, counters: each takes five beats and one step of the cadence down.
+# 50–80, minigames and the rest of the app. Cuts at 50, 53, 58, 62, 66, 70, 73 and 76.
+hit('E', 50)
+hit('F', 50.75, 0.3)
+hit('E', 51.5, 0.3)
+for i, note in enumerate(['B3', 'C4', 'D4', 'E4', 'F4', 'G#4', 'B4', 'D5']):
+    put(pluck(note, 0.4, 0.9), 52 + i * 0.125, 0.45, -0.2 + i * 0.06, 0.4)
+# The sniper: a held breath over ticking hands, then one shot.
+put(bass('E2', 3.5), 53, 0.45)
+for i in range(14):
+    put(clap(True), 53 + i / 4, 0.09 + 0.012 * i, (-1) ** i * 0.6, 0.3)
+for i in range(7):
+    put(pluck('E4' if i % 2 else 'F4', 0.25, 0.8), 53 + i / 2, 0.32, 0.2, 0.5)
+hit('E', 57, 0.6)
+put(noise(0.5, 200, 7000) * decay(0.5, 14), 57, 0.4, 0, 0.7)
+# The three boards: a faster hand on the same cadence, with a hit on each reveal.
+for start, chord, beats in ((58, 'Am', 4), (62, 'G', 4), (66, 'F', 2), (68, 'E', 2), (70, 'Am', 3), (73, 'G', 3), (76, 'F', 2), (78, 'E', 2)):
+    groove(start, chord, beats)
+hit('E', 68, 0.4)
+for start in (58, 62, 66, 70, 73, 76):
+    put(cajon(), start, 0.5)
+    put(clap(), start, 0.4, 0, 0.4)
+palmas(58, 79.5, 0.22)
+melody(58, [(0, 'A4', .25), (.25, 'B4', .25), (.5, 'C5', .5), (1, 'E5', .5), (1.5, 'C5', .5), (2, 'A4', .5), (2.5, 'C5', .5), (3, 'E5', 1),
+            (4, 'D5', .25), (4.25, 'C5', .25), (4.5, 'B4', .5), (5, 'D5', .5), (5.5, 'B4', .5), (6, 'G4', .5), (6.5, 'B4', .5), (7, 'D5', 1),
+            (8, 'C5', .5), (8.5, 'A4', .5), (9, 'F5', 1), (10, 'E5', 1), (11, 'D5', .5), (11.5, 'B4', .5),
+            (12, 'C5', 1), (13, 'E5', .5), (13.5, 'A5', 1.5), (15, 'G5', 1), (16, 'D5', .5), (16.5, 'B4', 1.5),
+            (18, 'C5', .5), (18.5, 'A4', .5), (19, 'F4', 1), (20, 'G#4', .5), (20.5, 'B4', .5), (21, 'E5', 1)])
+
+# 80–100, counters: each takes five beats and one step of the cadence down.
 for i, chord in enumerate(('Am', 'G', 'F', 'E')):
-    start = 50 + i * 5
+    start = 80 + i * 5
     hit(chord, start)
     root = CHORDS[chord]
     for k in range(8):  # the counter runs up
@@ -200,21 +228,21 @@ for i, chord in enumerate(('Am', 'G', 'F', 'E')):
     for k in range(4):
         put(slap(), start + 4 + k / 4, 0.14 + 0.05 * k)
 
-# 70–90, finale: home, in the major.
-hit('A', 70, 0.46)
-strum('A', 72, 0.2)
-hit('D', 74)
-groove(75, 'A', 2)
-groove(77, 'D', 2)
-palmas(75, 79, 0.2)
-melody(75, [(0, 'E4', .5), (.5, 'A4', .5), (1, 'C#5', .5), (1.5, 'E5', .5), (2, 'F#5', 1), (3, 'E5', .5), (3.5, 'D5', .5)])
-for beat, chord in ((79, 'D'), (80, 'E'), (81, 'A')):
+# 100–120, finale: home, in the major.
+hit('A', 100, 0.46)
+strum('A', 102, 0.2)
+hit('D', 104)
+groove(105, 'A', 2)
+groove(107, 'D', 2)
+palmas(105, 109, 0.2)
+melody(105, [(0, 'E4', .5), (.5, 'A4', .5), (1, 'C#5', .5), (1.5, 'E5', .5), (2, 'F#5', 1), (3, 'E5', .5), (3.5, 'D5', .5)])
+for beat, chord in ((109, 'D'), (110, 'E'), (111, 'A')):
     hit(chord, beat, 0.46)
-groove(82, 'A', 4)
-palmas(82, 86, 0.18)
-melody(82, [(0, 'C#5', .5), (.5, 'E5', .5), (1, 'A5', 1), (2, 'G#5', .5), (2.5, 'F#5', .5), (3, 'E5', 1)])
-hit('A', 86, 0.5)
-put(pluck('A4', 2.5, 0.9, 0.998), 86, 0.4, 0.2, 0.5)
+groove(112, 'A', 4)
+palmas(112, 116, 0.18)
+melody(112, [(0, 'C#5', .5), (.5, 'E5', .5), (1, 'A5', 1), (2, 'G#5', .5), (2.5, 'F#5', .5), (3, 'E5', 1)])
+hit('A', 116, 0.5)
+put(pluck('A4', 2.5, 0.9, 0.998), 116, 0.4, 0.2, 0.5)
 
 # A short room, a soft limiter and a fade at the very end.
 n = len(dry) + RATE

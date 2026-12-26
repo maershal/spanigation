@@ -24,6 +24,16 @@ for (const form of video.TENER_CHAOS) if (!tener.has(form)) problems.push(`Not a
 const rule = packs.flatMap((pack) => pack.builds ?? []).find((build) => build.formId === 'tener.pret.1sg').rulePl;
 if (!packs.some((pack) => pack.builds?.some((b) => b.formId === 'tener.pret.1sg' && b.rulePl === video.RULE))) problems.push(`Rule is: ${rule}`);
 
+const answers = new Map(forms.map((form) => [form.id, form.answers]));
+for (const {form, formId} of [video.SNIPER, video.SPOKEN]) if (!answers.get(formId)?.includes(form)) problems.push(`${formId} is not ${form}`);
+video.SUDOKU.rows.forEach(({id, forms: row}) => row.forEach((form, i) => {
+  const [verb, , tense] = video.SUDOKU.columns[i];
+  if (!answers.get(`${verb}.${tense}.${id}`)?.includes(form)) problems.push(`${verb}.${tense}.${id} is not ${form}`);
+}));
+const traitor = JSON.parse(read('content/exercises/ally-or-traitor.json')).cards.find((card) => card.id === 'desde-01');
+if (traitor.answerEs !== video.TRAITOR.before + video.TRAITOR.form + video.TRAITOR.after) problems.push(`Card: ${traitor.answerEs}`);
+if (!answers.get('despedirse.pres.2pl').includes(`os ${video.DOMINO[1][1]}`) || !answers.get('volver.pres.2pl').includes(video.DOMINO[6][1])) problems.push('Domino has other forms');
+
 const test = read('android/app/src/test/java/io/github/maershal/spanigation/library/BundledLibraryTest.kt');
 const [verbs, formCount, , , sentences] = test.match(/listOf\((\d+(?:, \d+){6})\)/)[1].split(', ').map(Number);
 const tenses = new Set(packs.filter((pack) => pack.packId.startsWith('czasowniki-')).flatMap((pack) => pack.forms).map((form) => form.category)).size;

@@ -1,7 +1,7 @@
 {
   "name": "spanigation-video",
   "private": true,
-  "description": "Vertical 45-second demo video of Spanigation, made with Remotion",
+  "description": "Vertical 60-second demo video of Spanigation, made with Remotion",
   "scripts": {
     "studio": "remotion studio",
     "typecheck": "tsc --noEmit",

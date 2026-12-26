@@ -25,3 +25,27 @@ export const IRREGULAR = [
 ];
 
 export const RULE = 'W tym czasie tener przyjmuje nieregularny temat tuv-. Odrzuć -er, do tuv- dodaj -e.';
+
+/** A board of Sudoku: persons in rows, a verb in one tense in each column. */
+export const SUDOKU = {
+  columns: [['tener', 'Presente', 'pres'], ['ser', 'Imperfecto', 'impf'], ['ir', 'Futuro', 'fut']],
+  rows: [
+    {person: 'tú', id: '2sg', forms: ['tienes', 'eras', 'irás']},
+    {person: 'ellos', id: '3pl', forms: ['tienen', 'eran', 'irán']},
+    {person: 'yo', id: '1sg', forms: ['tengo', 'era', 'iré']},
+    {person: 'vosotros', id: '2pl', forms: ['tenéis', 'erais', 'iréis']},
+    {person: 'él', id: '3sg', forms: ['tiene', 'era', 'irá']},
+    {person: 'nosotros', id: '1pl', forms: ['tenemos', 'éramos', 'iremos']},
+  ],
+};
+
+/** From content/exercises/domino.json, despedirse-amigos: yo to vosotros. */
+export const DOMINO: [before: string, after?: string][] = [
+  ['Me', 'Os'], ['despido', 'despedís'], ['de'], ['mis', 'vuestros'], ['amigos'], ['y'], ['vuelvo', 'volvéis'], ['a'], ['mi', 'vuestro'], ['hotel.'],
+];
+
+/** From content/exercises/ally-or-traitor.json, desde-01. */
+export const TRAITOR = {cue: 'desde', before: 'Vivo aquí ', form: 'desde hace', after: ' cinco años.'};
+
+export const SNIPER = {verb: 'hacer', pl: 'robić', form: 'hice', formId: 'hacer.pret.1sg'};
+export const SPOKEN = {verb: 'ir', pl: 'iść, jechać', form: 'fuimos', formId: 'ir.pret.1pl'};

@@ -1,6 +1,6 @@
 # Demo wideo
 
-Pionowy film o aplikacji: 1080 × 1920, 45 s, 30 kl./s, zrobiony w [Remotion](https://www.remotion.dev). Nie jest częścią aplikacji na Androida.
+Pionowy film o aplikacji: 1080 × 1920, 60 s, 30 kl./s, zrobiony w [Remotion](https://www.remotion.dev). Nie jest częścią aplikacji na Androida.
 
 ```
 npm install

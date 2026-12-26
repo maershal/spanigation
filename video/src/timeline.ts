@@ -2,6 +2,8 @@ import type {FC} from 'react';
 import {Hook} from './scenes/Hook';
 import {Problem} from './scenes/Problem';
 import {AppDemo} from './scenes/AppDemo';
+import {Games} from './scenes/Games';
+import {More} from './scenes/More';
 import {Numbers} from './scenes/Numbers';
 import {Finale} from './scenes/Finale';
 
@@ -14,6 +16,8 @@ export const SCENES: {id: string; component: FC; duration: number}[] = [
   {id: 'Hook', component: Hook, duration: 90},
   {id: 'Problem', component: Problem, duration: 210},
   {id: 'AppDemo', component: AppDemo, duration: 450},
+  {id: 'Games', component: Games, duration: 300},
+  {id: 'More', component: More, duration: 150},
   {id: 'Numbers', component: Numbers, duration: 300},
   {id: 'Finale', component: Finale, duration: 300},
 ];
