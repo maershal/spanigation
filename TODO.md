@@ -272,6 +272,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Budżet pamięci przed wbudowaniem fali C; pomiary po fali A. Wszystkie 14 paczek to 17,7 MiB JSON, ok. 0,9 MiB po spakowaniu i 28 311 form:
   - [x] rozmiar APK: fala A dodaje 0,35 MiB, fala B 0,65 MiB,
   - [x] rozmiar bazy (emulator): fala A dodaje ok. 65%, z 12,1 do 19,9 MB,
+  - [x] rozmiar bazy (emulator): fala B dodaje ok. 58%, z 28,3 do 44,7 MB; o tyle rośnie też kopia prywatna,
+  - [ ] czas zapisu i odtworzenia kopii prywatnej z większą biblioteką, na telefonie,
   - [ ] czas i szczyt pamięci pierwszego wczytania na telefonie; na emulatorze czasy są zbyt rozrzucone, żeby porównać wersje,
   - [ ] czas ułożenia rundy i otwarcia „Zmień zestaw” przy ok. 43 tysiącach form,
   - [ ] czas otwarcia czasownika ze wszystkimi 20 czasami.

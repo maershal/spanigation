@@ -7,7 +7,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertTrue
 
-private const val FIRST_LOAD = 120_000L
+private const val FIRST_LOAD = 240_000L
 
 /**
  * The first test after an installation stores the whole library, which takes long on a busy emulator. Only this wait is
