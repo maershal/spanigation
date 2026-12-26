@@ -47,6 +47,7 @@ def main() -> None:
     batches.add_argument("--include-401-430", dest="with_fifth", action="store_true")
     batches.add_argument("--later-tenses", dest="later", action="store_true",
                          help="only pluscuamperfecto, condicional, presente de subjuntivo and prohibitions")
+    batches.add_argument("--pack", help="only forms of one approved pack, e.g. czasowniki-431-550")
     batches.add_argument("--top", type=int, help="only the given number of the most frequent verbs")
     batches.add_argument("--pack-prefix", help="start of every ID, ex-<tier> by default")
     batches.add_argument("--resume-dir", type=Path, help="leave out sentences accepted in this folder")
@@ -114,7 +115,7 @@ def run(args: argparse.Namespace) -> None:
         print(path)
     elif args.command == "export-example-batches":
         print("\n".join(export_batches(args.tier, args.out, args.batch_verbs, args.max_items, args.with_fifth, args.pack_prefix,
-                                       args.resume_dir, args.force, args.later, args.top)))
+                                       args.resume_dir, args.force, args.later, args.top, args.pack)))
     elif args.command == "validate-example-batch":
         print("\n".join(validate_files(args.batch, args.response, args.accepted_out, args.retry_out, args.seen_sentences,
                                        args.report_out, args.strip_fences, args.force)))

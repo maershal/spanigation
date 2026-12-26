@@ -5,7 +5,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .engine import CATEGORIES, FIVE, conjugate, is_regular
-from .lexicon import CORE, FIFTH, FOURTH, NO_COMMANDS, NO_COMMANDS_FIFTH, NO_JUST_DONE, NO_PROGRESSIVE, NO_PROHIBITIONS, SECOND, THIRD, Verb
+from .lexicon import (
+    CORE, FIFTH, FOURTH, NO_COMMANDS, NO_COMMANDS_FIFTH, NO_COMMANDS_SIXTH, NO_JUST_DONE, NO_PROGRESSIVE, NO_PROHIBITIONS,
+    NO_PROHIBITIONS_FIFTH, NO_PROHIBITIONS_SIXTH, SECOND, SIXTH, THIRD, Verb,
+)
 from .notes import NOTES
 from .ranking import ranks
 from .whole import explain
@@ -27,6 +30,8 @@ DRAFT = "Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka nap
 # Every form comes from the engine. The simple tenses were compared with Wiktionary once, these packs were not.
 ACCEPTED = ("Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka napisane przez AI. "
             "Sprawdzone przez AI (spanish-checker) 2026-12-24. ")
+NEWEST = ("Formy i objaśnienia z własnego silnika odmiany. Znaczenia napisane przez AI. "
+          "Sprawdzone przez AI (spanish-checker) 2026-12-26. ")
 PUBLISHED_WAVES = frozenset({"A"})  # the owner's word from 2026-12-24
 # One category in one pack, from the most useful to the rarest: wave, name, category, verbs without natural cards.
 WAVES = (
@@ -58,6 +63,8 @@ class Release:
     notes: bool = False
     ranked: bool = False
     no_commands: frozenset[str] = frozenset()  # verbs of this pack that get no cards with commands
+    no_prohibitions: frozenset[str] = frozenset()  # the same for prohibitions
+    says_no_commands: bool = False  # this pack itself says why verbs in no_commands have no commands
     only_gaps: bool = False  # instead of forms, says why verbs in no_commands have no commands
     only_unexplained: bool = False  # only forms that the engine leaves without blocks, with explanations written by hand
 
@@ -94,6 +101,12 @@ RELEASES = {release.id: release for release in (
     Release("czasowniki-401-430", "Czasowniki 401–430 – sześć czasów i trybów", CHECKED.format("Znaczenia"),
             TOOL.parents[1] / "content", tuple(c for _, c in START) + ("ind.fut", "imp.aff"), FIFTH, ranked=True,
             no_commands=NO_COMMANDS_FIFTH),
+    Release("czasowniki-401-430-kolejne-czasy", "Czasowniki 401–430 – cztery kolejne czasy i tryby", NEWEST + FREQUENCY,
+            TOOL.parents[1] / "content", tuple(c for wave, _, c, _ in WAVES if wave == "A"), FIFTH, ranked=True,
+            no_prohibitions=NO_PROHIBITIONS_FIFTH),
+    Release("czasowniki-431-550", "Czasowniki 431–550 – dziesięć czasów i trybów", NEWEST + FREQUENCY, TOOL.parents[1] / "content",
+            tuple(c for _, c in START) + ("ind.fut", "imp.aff") + tuple(c for wave, _, c, _ in WAVES if wave == "A"), SIXTH, ranked=True,
+            no_commands=NO_COMMANDS_SIXTH, no_prohibitions=NO_PROHIBITIONS_SIXTH, says_no_commands=True),
     # The older packs stay as they are; this one only adds places to their verbs.
     Release("miejsca-w-rankingu-1-35", "Miejsca w rankingu – pierwsze 35 czasowników", FREQUENCY,
             TOOL.parents[1] / "content", (), CORE + SECOND, ranked=True),
@@ -174,13 +187,16 @@ def build_pack(release: Release) -> dict:
                         pack["builds"].append(_build(form, answer.text, rule, blocks))
             continue
         for form in forms:
-            if form.category not in release.categories or (form.category == "imp.aff" and verb.lemma in release.no_commands):
+            if (form.category not in release.categories or (form.category == "imp.aff" and verb.lemma in release.no_commands)
+                    or (form.category == "imp.neg" and verb.lemma in release.no_prohibitions)):
                 continue
             pack["forms"].append(_form(form))
             pack["builds"] += [_build(form, a.text, a.rule, a.blocks) for a in form.answers if a.blocks]
         pack["notApplicable"] += [
             {"verbId": verb.id, "category": c, "person": p, "reasonPl": reason} for (c, p), reason in gaps.items()
             if c in release.categories]
+        if release.says_no_commands and verb.lemma in release.no_commands:
+            pack["notApplicable"] += [{"verbId": verb.id, "category": "imp.aff", "person": p, "reasonPl": NOT_TAUGHT} for p in FIVE]
     return pack
 
 

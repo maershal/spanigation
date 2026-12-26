@@ -10,7 +10,7 @@ from pathlib import Path
 from .check import _unique
 from .engine import CATEGORIES
 from .export import TOOL
-from .lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH
+from .lexicon import NO_COMMANDS, NO_COMMANDS_FIFTH, NO_COMMANDS_SIXTH
 
 CONTENT = TOOL.parents[1] / "content"
 STARTS = ("presente", "indefinido", "imperfecto", "perfecto")
@@ -23,9 +23,10 @@ APPROVED = (
     "czasowniki-1-400-futuro", "czasowniki-1-400-rozkazy", "granada-01",
 )
 FIFTH_PACK = "czasowniki-401-430"
-LATER_PACKS = tuple(f"czasowniki-1-400-{name}" for name in ("pluscuamperfecto", "condicional", "zakazy", "subjuntivo-presente"))
+LATER_PACKS = tuple(f"czasowniki-1-400-{name}" for name in ("pluscuamperfecto", "condicional", "zakazy", "subjuntivo-presente")) + (
+    "czasowniki-401-430-kolejne-czasy", "czasowniki-431-550")
 LATER = ("ind.plup", "ind.cond", "subj.pres", "imp.neg")
-SILENT = NO_COMMANDS | NO_COMMANDS_FIFTH
+SILENT = NO_COMMANDS | NO_COMMANDS_FIFTH | NO_COMMANDS_SIXTH
 SIMPLE = ("1sg", "3sg", "3pl", "2sg", "1pl", "2pl")  # which person the smallest set prefers
 CYCLE = ("1sg", "3sg", "2sg", "1pl", "3pl", "2pl")
 TIERS = {"s": 1, "m": 1, "l": 2}  # sentences for one verb in one category; "s" has the present tense only
@@ -170,7 +171,7 @@ def cut(items: list[dict], verbs: int, limit: int) -> list[list[dict]]:
 
 def export_batches(tier: str, out: Path, batch_verbs: int = 12, max_items: int = 72, with_fifth: bool = False,
                    prefix: str | None = None, resume: Path | None = None, force: bool = False, later: bool = False,
-                   top: int | None = None) -> list[str]:
+                   top: int | None = None, pack: str | None = None) -> list[str]:
     """Writes batch_NNN.json files and returns a summary."""
     prefix = prefix or f"ex-{tier}"
     if batch_verbs < 1 or max_items < 1:
@@ -181,7 +182,15 @@ def export_batches(tier: str, out: Path, batch_verbs: int = 12, max_items: int =
         raise InputError("--later-tenses nie łączy się z --tier s, bo ten zestaw ma tylko presente")
     if top is not None and top < 1:
         raise InputError("--top musi być dodatnie")
-    wanted = targets(approved(with_fifth, later), tier, prefix, LATER if later else CATEGORIES)
+    if pack is not None:
+        library = everything()
+        if pack not in {p["packId"] for p in library.packs}:
+            raise InputError(f"Nie ma zatwierdzonej paczki {pack} z formami")
+        inside = {form["id"] for p in library.packs if p["packId"] == pack for form in p["forms"]}
+        library = Library(library.packs, library.verbs, {i: f for i, f in library.forms.items() if i in inside}, library.gaps)
+        wanted = targets(library, tier, prefix, LATER if later else CATEGORIES)
+    else:
+        wanted = targets(approved(with_fifth, later), tier, prefix, LATER if later else CATEGORIES)
     if top is not None:
         chosen = set(list(dict.fromkeys(item["verbId"] for item in wanted))[:top])
         wanted = [item for item in wanted if item["verbId"] in chosen]
