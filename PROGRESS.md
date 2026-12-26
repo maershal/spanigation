@@ -1477,6 +1477,10 @@ Emulator API 37, tryb samolotowy, wersja próbna.
 
 Release z `6bf04af`, podpisany stałym kluczem, stoi na Pixelu 8 Pro obok wersji próbnej, z pustą historią. Sprawdzono na telefonie: instalację, pierwsze wczytanie biblioteki (430 haseł, 23 512 kart), listę haseł i otwarcie rundy, bez awarii. Nie sprawdzano oceniania, głosu, importu ani aktualizacji z release na release.
 
+## Wydanie 0.2.0 (2026-12-26)
+
+Release z `67d1907`, tag `v0.2.0`, zainstalowany na Pixelu 8 Pro jako aktualizacja 0.1.0 (baza 7 → 10). Najpierw ta sama aktualizacja przeszła na emulatorze: 5 odpowiedzi, przerwana runda i seria zostały. Na telefonie liczba odpowiedzi, formy do poprawy, zaległe, seria i zestaw są takie same jak przed aktualizacją, bez awarii. Porównano ekrany „Dzisiaj” i „Postępy”; bazy release nie da się skopiować. Nowych paczek na telefonie nie importowano.
+
 ## Uwaga o środowisku
 Po kilku godzinach testów emulator potrafi zgubić usługi systemu (`Can't find service: activity`), a testy zaczynają wtedy przypadkowo nie przechodzić. Pomaga `adb emu kill` i ponowne uruchomienie.
 
