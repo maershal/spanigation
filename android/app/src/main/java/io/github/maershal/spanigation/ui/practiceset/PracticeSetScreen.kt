@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -35,7 +34,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -75,6 +73,7 @@ import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.library.FocusStart
+import io.github.maershal.spanigation.ui.library.ReplaceRoundDialog
 import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
@@ -144,7 +143,7 @@ fun PracticeSetScreen(
     if (draft == null || state.readFailed) return
     sheet?.let { OpenSheet(it, state, draft, actions, isFromQuizzes, onClose = { sheet = null }) }
     if (isSaving) SaveDialog(state.loadedSet, actions::save, onClose = { isSaving = false })
-    if (state.start == FocusStart.AsksToReplace) ReplaceQuestion({ actions.start(replaceOpen = true) }, actions::settle)
+    ReplaceRoundDialog(state.start, onReplace = { actions.start(replaceOpen = true) }, onDismiss = actions::settle)
 }
 
 /** As in a round, a method is offered only when this phone can do it. */
@@ -415,18 +414,6 @@ private fun sizeText(size: PoolSize, isShort: Boolean): String {
     if (isShort) return stringResource(R.string.set_size_cards, stringResource(cards, size.cards))
     val verbs = polishPlural(size.verbs, R.string.verbs_one, R.string.verbs_few, R.string.verbs_many)
     return stringResource(R.string.set_size, stringResource(cards, size.cards), stringResource(verbs, size.verbs))
-}
-
-/** The same question as before a round with one verb. */
-@Composable
-private fun ReplaceQuestion(onReplace: () -> Unit, onCancel: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onCancel,
-        title = { Text(stringResource(R.string.focus_replace_question)) },
-        text = { Text(stringResource(R.string.focus_replace_about)) },
-        confirmButton = { TextButton(onReplace) { Text(stringResource(R.string.focus_replace_confirm)) } },
-        dismissButton = { TextButton(onCancel) { Text(stringResource(R.string.import_cancel)) } },
-    )
 }
 
 private val MissingChoice.message: Int

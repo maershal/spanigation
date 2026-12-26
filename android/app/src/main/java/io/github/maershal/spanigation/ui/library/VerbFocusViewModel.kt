@@ -8,7 +8,6 @@ import io.github.maershal.spanigation.domain.learning.ProgressRepository
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
-import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import java.time.LocalDate
@@ -82,27 +81,15 @@ class VerbFocusViewModel(
     fun settle() = start.update { FocusStart.Ready }
 
     private suspend fun startRound(replaceOpen: Boolean): FocusStart {
-        val open = sessions.resume(ItemKind.FORM)?.takeIf { it.current != null }
-        if (open?.filter?.forms?.verbId == verbId) return FocusStart.Opened
         val chosen = settings.settings.first()
         // Tenses and persons that the user does not learn yet are left out here too.
         val set = chosen.practiceSet
         val filter = SessionFilter(
             FormFilter(set.categories, set.persons, set.pronouns, withAdvanced = set.withAdvanced, verbId = verbId),
         )
-        // Checked first, so that no open round is ended in vain.
-        val overview = sessions.overview(ItemKind.FORM, filter, chosen.roundSize).first()
-        if (overview.available == 0) return FocusStart.NothingToAsk(overview.nextDueDay)
-        if (open != null) {
-            if (!replaceOpen) return FocusStart.AsksToReplace
-            sessions.close(open.id)
-        }
         val request = SessionRequest(
             ItemKind.FORM, filter, answerMethod = chosen.answerMethod, maxQuestions = chosen.roundSize,
         )
-        return when (val result = sessions.start(request)) {
-            is StartResult.NothingToAsk -> FocusStart.NothingToAsk(result.nextDueDay)
-            else -> FocusStart.Opened
-        }
+        return sessions.startOrAsk(request, replaceOpen) { it.filter.forms.verbId == verbId }
     }
 }

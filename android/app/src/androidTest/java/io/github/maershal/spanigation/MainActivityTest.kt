@@ -34,6 +34,7 @@ import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -265,7 +266,7 @@ class MainActivityTest {
         openSettings()
         withPickerAnswering(Intent.ACTION_CREATE_DOCUMENT, copy) {
             tap("Zapisz kopię")
-            composeRule.waitUntilExactlyOneExists(hasText("Kopia zapisana i sprawdzona", substring = true), TIMEOUT)
+            composeRule.waitUntilExactlyOneExists(hasText("Kopia zapisana i sprawdzona", substring = true), COPY_TIMEOUT)
         }
         back()
         // Today differs from the copy: the round goes on and ends.
@@ -280,14 +281,14 @@ class MainActivityTest {
         openSettings()
         withPickerAnswering(Intent.ACTION_OPEN_DOCUMENT, copy) {
             tap("Odtwórz kopię")
-            waitFor("Co się zmieni")
+            waitFor("Co się zmieni", COPY_TIMEOUT)
         }
         waitFor("Oceny: ${before + 1} → $before")
         waitFor("Trwająca runda: Nie → Tak")
         tap("Zastąp moje dane")
         waitFor("Zastąp")
         composeRule.onNodeWithText("Zastąp").performClick()
-        waitFor("Dane odtworzone z kopii.")
+        waitFor("Dane odtworzone z kopii.", COPY_TIMEOUT)
         assertEquals(before, storedAttempts())
         back()
         tap("Wznów · karta 3/10")
@@ -536,6 +537,53 @@ class MainActivityTest {
         waitFor("Ćwicz")
     }
 
+    /** Every round started from the progress leads back to the screen it was started from. */
+    @Test
+    fun roundsStartFromTheProgressAndLeadBackToIt() {
+        startRound()
+        knowIt(1)
+        waitFor("Karta 2 z 10")
+        back()
+        openSection("Postępy")
+        waitFor("Skuteczność według czasu")
+        val before = storedAttempts()
+        val tense = hasText("Ostatnio: dzisiaj") and hasClickAction()
+        composeRule.waitUntilAtLeastOneExists(tense, TIMEOUT)
+        composeRule.onAllNodes(tense).onFirst().performScrollTo().performClick()
+        waitFor("Zakończ i ćwicz")
+        composeRule.onNodeWithText("Zakończ i ćwicz").performClick()
+        waitFor("Karta 1 z 10")
+        composeRule.onNodeWithContentDescription("Wróć do postępów").performScrollTo().performClick()
+        waitFor("Skuteczność według czasu")
+
+        tap("Otwórz mądre powtórki")
+        waitForTitle("Mądre powtórki")
+        composeRule.onNode(section("Postępy")).assertIsSelected()
+        waitFor("-car / -gar / -zar")
+        tap("e → ie")
+        waitFor("Zakończ i ćwicz")
+        composeRule.onNodeWithText("Zakończ i ćwicz").performClick()
+        waitFor("Karta 1 z 10")
+        assertEquals("One tense only", 0L, read("$OPEN_QUESTIONS AND itemId NOT LIKE '%.pres._%'") { it.getLong(0) })
+        waitUntilNone("Runda snajperska")
+        composeRule.onNodeWithContentDescription("Wróć do mądrych powtórek").performScrollTo().performClick()
+        waitForTitle("Mądre powtórki")
+        // The same pattern resumes its round without a question.
+        tap("e → ie")
+        waitFor("Karta 1 z 10")
+        back()
+        waitForTitle("Mądre powtórki")
+        back()
+        waitFor("Skuteczność według czasu")
+        assertEquals("Grades of the ended rounds stay", before, storedAttempts())
+        openSection("Dzisiaj")
+        // At once, while the screen may still show a round that has been replaced since.
+        tap("Zakończ rundę")
+        waitFor("Ćwicz")
+    }
+
+    private fun waitUntilNone(text: String) = composeRule.waitUntilDoesNotExist(hasText(text), TIMEOUT)
+
     /** Below the tenses of a verb, in a list that builds only what is visible. */
     private fun scrollToItem(text: String) = composeRule.waitUntil(TIMEOUT) {
         runCatching { composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(text)) }.isSuccess
@@ -766,10 +814,13 @@ class MainActivityTest {
     }
 
     /** Settings and the library are read from disk, which the Compose test clock does not wait for. */
-    private fun waitFor(text: String) = composeRule.waitUntilExactlyOneExists(hasText(text), TIMEOUT)
+    private fun waitFor(text: String, timeout: Long = TIMEOUT) = composeRule.waitUntilExactlyOneExists(hasText(text), timeout)
 
     private companion object {
         const val TIMEOUT = 30_000L
+
+        /** The whole library is written or read, which alone takes from 26 to 30 s on an emulator. */
+        const val COPY_TIMEOUT = 90_000L
         const val OPEN_QUESTIONS = "SELECT COUNT(*) FROM session_occurrences WHERE sessionId IN (SELECT id FROM sessions WHERE openKind = 'PRACTICE')"
         const val PRETERITE = "Pretérito perfecto simple (indefinido)"
     }

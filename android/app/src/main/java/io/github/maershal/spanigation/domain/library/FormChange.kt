@@ -102,7 +102,7 @@ data class FormChange(val kind: ChangeKind, val parts: List<BuildBlock>, val cha
         }
 
         /** Nothing is cut when one side would be left empty: *e → ie* says more than an added *i*. */
-        private fun narrowed(block: BuildBlock): List<BuildBlock> {
+        internal fun narrowed(block: BuildBlock): List<BuildBlock> {
             if (block !is BuildBlock.Replace) return listOf(block)
             val common = block.from.commonPrefixWith(block.to)
             val from = block.from.removePrefix(common)

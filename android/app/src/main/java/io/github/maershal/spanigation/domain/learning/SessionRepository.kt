@@ -23,8 +23,8 @@ data class SessionFilter(
     val verbChoice: Set<String> = emptySet(),
     val formIds: Set<String> = emptySet(),
 ) {
-    /** The round trains named forms that are mistaken for each other. */
-    val isSniper: Boolean get() = formIds.isNotEmpty()
+    /** The round trains named forms that are mistaken for each other. One with a pattern of a tense names its tense too. */
+    val isSniper: Boolean get() = forms.categories.isEmpty() && formIds.isNotEmpty()
 }
 
 data class SessionRequest(
