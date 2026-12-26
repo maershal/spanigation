@@ -431,6 +431,67 @@
      ]
     },
     {
+     "type": "scenes",
+     "titlePl": "Komu i co",
+     "scenes": [
+      {
+       "art": "book-to-ana",
+       "tiles": [
+        {
+         "text": "Le",
+         "tone": "person"
+        },
+        {
+         "text": "doy"
+        },
+        {
+         "text": "el libro",
+         "tone": "thing"
+        },
+        {
+         "text": "a Ana",
+         "tone": "person"
+        }
+       ],
+       "pl": "Daję Anie książkę."
+      },
+      {
+       "tiles": [
+        {
+         "text": "le",
+         "tone": "person"
+        },
+        {
+         "text": "lo",
+         "tone": "thing"
+        }
+       ],
+       "becomes": [
+        {
+         "text": "se",
+         "tone": "person"
+        },
+        {
+         "text": "lo",
+         "tone": "thing"
+        }
+       ],
+       "text": [
+        {
+         "text": "Se lo",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " doy.",
+         "es": true
+        }
+       ],
+       "pl": "Daję jej to."
+      }
+     ]
+    },
+    {
      "type": "table",
      "headersPl": [
       [

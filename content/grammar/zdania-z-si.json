@@ -28,6 +28,104 @@
    "titlePl": "Trzy warunki",
    "blocks": [
     {
+     "type": "scenes",
+     "titlePl": "Jak realny jest deszcz",
+     "axis": {
+      "beforePl": "wcześniej",
+      "nowPl": "teraz",
+      "afterPl": "później"
+     },
+     "scenes": [
+      {
+       "art": "rain-possible",
+       "labelPl": "możliwe",
+       "text": [
+        {
+         "text": "Si ",
+         "es": true
+        },
+        {
+         "text": "llueve",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ", ",
+         "es": true
+        },
+        {
+         "text": "me quedaré",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " en casa.",
+         "es": true
+        }
+       ],
+       "pl": "Jeśli będzie padać, zostanę w domu."
+      },
+      {
+       "art": "rain-imagined",
+       "labelPl": "wymyślone, teraz lub później",
+       "text": [
+        {
+         "text": "Si ",
+         "es": true
+        },
+        {
+         "text": "lloviera",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ", ",
+         "es": true
+        },
+        {
+         "text": "me quedaría",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " en casa.",
+         "es": true
+        }
+       ],
+       "pl": "Gdyby padało, zostałbym/zostałabym w domu."
+      },
+      {
+       "art": "rain-past",
+       "labelPl": "za późno, już po fakcie",
+       "text": [
+        {
+         "text": "Si ",
+         "es": true
+        },
+        {
+         "text": "hubiera llovido",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": ", ",
+         "es": true
+        },
+        {
+         "text": "me habría quedado",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " en casa.",
+         "es": true
+        }
+       ],
+       "pl": "Gdyby wtedy padało, zostałbym/zostałabym w domu."
+      }
+     ]
+    },
+    {
      "type": "table",
      "headersPl": [
       [

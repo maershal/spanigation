@@ -489,3 +489,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Właściciel: potwierdzić, że poziomy regularne pomijają czasowniki z obocznością, np. *demostramos* (na razie decyzja koordynatora z 2026-12-26).
 - [x] Kamienie 6 i 7 pytają zdaniami z paczki `zdania-03` (2026-12-26).
 - [ ] Po zatwierdzeniu fal B i C dopisać poziomy na końcu `CourseCatalog`. Identyfikatory obecnych nie mogą się zmienić, bo są zapisane w bazie.
+
+## Po grafikach w przewodnikach
+- [ ] Testy na emulatorze: `GrammarFlowTest`, `GrammarNavigationTest`, `GuideHubFlowTest`.
+- [ ] Na telefonie z TalkBackiem: czy każda scenka jest czytana jako całość, a hiszpańskie słowa czyta głos hiszpański.
+- [ ] Pomysły na kolejne grafiki, bez szkiców: rozkazy z zaimkami (klocki), stopniowanie (słupki), *tú* i *usted* (siatka), *subjuntivo* (drzewko wyboru).

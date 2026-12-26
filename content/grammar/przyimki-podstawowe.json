@@ -74,6 +74,88 @@
      ]
     },
     {
+     "type": "scenes",
+     "titlePl": "Skąd, dokąd, gdzie i z kim",
+     "scenes": [
+      {
+       "art": "into-house",
+       "text": [
+        {
+         "text": "Voy ",
+         "es": true
+        },
+        {
+         "text": "a",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " casa.",
+         "es": true
+        }
+       ],
+       "pl": "Idę do domu."
+      },
+      {
+       "art": "in-house",
+       "text": [
+        {
+         "text": "Estoy ",
+         "es": true
+        },
+        {
+         "text": "en",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " casa.",
+         "es": true
+        }
+       ],
+       "pl": "Jestem w domu."
+      },
+      {
+       "art": "out-of-house",
+       "text": [
+        {
+         "text": "Salgo ",
+         "es": true
+        },
+        {
+         "text": "de",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " casa.",
+         "es": true
+        }
+       ],
+       "pl": "Wychodzę z domu."
+      },
+      {
+       "art": "together",
+       "text": [
+        {
+         "text": "Ceno ",
+         "es": true
+        },
+        {
+         "text": "con",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " mis padres.",
+         "es": true
+        }
+       ],
+       "pl": "Jem kolację z rodzicami."
+      }
+     ]
+    },
+    {
      "type": "table",
      "headersPl": [
       [

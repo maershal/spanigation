@@ -177,3 +177,4 @@
 - Baza przechodzi do wersji 10 z tabelą postępu ścieżki. Postęp wchodzi do kopii prywatnej.
 - Kamienie 6 i 7 „Ścieżki nauki” pytają całymi zdaniami, tak jak pozostałe. Bez paczki `zdania-03` prowadzą do importu.
 - Poziomy regularne „Ścieżki nauki” nie pytają o czasowniki z obocznością, np. *demostramos*.
+- Jedenaście przewodników w Poradniku ma grafikę, która pokazuje regułę: m.in. *por* i *para* w parku, *hace* i *desde* na osi czasu, kierunek przy *gustar* i obrazki fałszywych przyjaciół.

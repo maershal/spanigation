@@ -629,6 +629,52 @@
      ]
     },
     {
+     "type": "scenes",
+     "titlePl": "Budynek stoi, koncert się odbywa",
+     "scenes": [
+      {
+       "art": "building",
+       "labelPl": "gdzie stoi",
+       "text": [
+        {
+         "text": "El teatro ",
+         "es": true
+        },
+        {
+         "text": "está",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " en el centro.",
+         "es": true
+        }
+       ],
+       "pl": "Teatr jest w centrum."
+      },
+      {
+       "art": "concert",
+       "labelPl": "gdzie się odbywa",
+       "text": [
+        {
+         "text": "El concierto ",
+         "es": true
+        },
+        {
+         "text": "es",
+         "es": true,
+         "bold": true
+        },
+        {
+         "text": " en el teatro.",
+         "es": true
+        }
+       ],
+       "pl": "Koncert jest w teatrze."
+      }
+     ]
+    },
+    {
      "type": "callout",
      "kind": "TRAP",
      "titlePl": "„Dobry” i „w porządku”",
