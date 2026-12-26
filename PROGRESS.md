@@ -523,9 +523,11 @@ Wykonane testy:
 - `spanish-checker` (Opus) przeczytał wszystkie 1858 zdań i 128 objaśnień napisanych przez Sonneta. Ok. 175 poprawiono, a zmienione zdania przeczytał drugi raz. Zostało jedno graniczne, ale poprawne: *No detecte los billetes falsos a ojo*.
 - Znaczenia i nieregularności 120 czasowników: jeden błąd, *manifestar* bez zmiany e na ie. Poprawiony, a 21 nieregularnych tabel jest wpisanych ręcznie w testach.
 - Testy narzędzia, testy lokalne aplikacji, lint i kompilacja testów ekranowych bez błędów. Po pierwszym przebiegu powtórzono tylko testy, które nie przeszły przez zmienione liczby.
+- Po połączeniu z PR 102, 103 i 105: 534 z 534 testów lokalnych i lint bez błędów.
+- Emulator, na `8f076fe`: 78 z 79, w tym `LibraryRepositoryTest`. `MainActivityTest` miał błędny oczekiwany tekst. Na `e7012a5`, po poprawce i połączeniu: `MainActivityTest`, `StarterDeckTest`, `QuizFlowTest` i `CourseFlowTest`, 83 z 83.
+- Pomiary na emulatorze, na `8f076fe`: baza ma 27,8 MB (wcześniej 20,7), próbny APK 19,7 MB (wcześniej 19,5), a pierwsze wczytanie na spokojnym komputerze trwa 31,8 s (wcześniej 24,1 i 24,9 s). Na obciążonym komputerze było to 75–85 s.
 
 Niewykonane:
-- Testy na emulatorze, w tym nowe liczby w `StarterDeckTest`, `MainActivityTest` i `LibraryRepositoryTest`.
 - Porównanie 120 czasowników z Wikisłownikiem: strona jest zablokowana w chmurze.
 - Czas pierwszego wczytania większej biblioteki na telefonie. Ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
