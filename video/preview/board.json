@@ -1,7 +1,7 @@
 [
   {"frame": 50, "from": 0, "to": 60, "title": "Pytanie zaczepne", "text": "Hiszpańskie czasowniki Cię wkurzają?", "motion": "Słowa wpadają jedno po drugim, czerwony pas dobija ostatnie."},
   {"frame": 71, "from": 60, "to": 90, "title": "Zoom na ikonę", "text": "Bez napisów", "motion": "Ikona wskakuje i kamera wjeżdża prosto w nią."},
-  {"frame": 150, "from": 90, "to": 150, "title": "Trzy formy", "text": "tener, tuve, tenía", "motion": "Trzy pasy wjeżdżają z boków: mieć, miałem, też miałem."},
+  {"frame": 146, "from": 90, "to": 150, "title": "Trzy formy", "text": "tener, tuve, tenía", "motion": "Trzy pasy wjeżdżają z boków: mieć, miałem, też miałem."},
   {"frame": 213, "from": 150, "to": 225, "title": "Chaos", "text": "16 czasów i konstrukcji.", "motion": "Osiemnaście form tener spada na ekran, żółta tablica ląduje na wierzchu."},
   {"frame": 285, "from": 225, "to": 300, "title": "Skala problemu", "text": "Setki nieregularnych form.", "motion": "W tle przesuwają się rzędy nieregularnych form."},
   {"frame": 345, "from": 300, "to": 375, "title": "Karta z pytaniem", "text": "Runda: 10 kart.", "motion": "Telefon z ekranem Ćwicz: tener, yo, Pretérito indefinido. Na końcu stuknięcie."},
