@@ -401,7 +401,7 @@
   {
    "id": "dominar",
    "lemma": "dominar",
-   "pl": "opanować, dobrze znać; dominować",
+   "pl": "biegle znać, mieć opanowane; dominować",
    "regularity": "regular",
    "rank": 502
   },
@@ -464,7 +464,7 @@
   {
    "id": "estrenar",
    "lemma": "estrenar",
-   "pl": "używać pierwszy raz; mieć premierę",
+   "pl": "używać (nosić) pierwszy raz; wystawiać premierowo",
    "regularity": "regular",
    "rank": 612
   },
@@ -591,7 +591,7 @@
    "id": "manifestar",
    "lemma": "manifestar",
    "pl": "wyrażać, okazywać",
-   "regularity": "regular",
+   "regularity": "irregular",
    "rank": 249
   },
   {
@@ -702,7 +702,7 @@
   {
    "id": "recurrir",
    "lemma": "recurrir",
-   "pl": "uciekać się, sięgać (po coś); odwoływać się",
+   "pl": "uciekać się (do czegoś), sięgać (po coś); odwoływać się (od decyzji)",
    "regularity": "regular",
    "rank": 341
   },
@@ -43730,7 +43730,7 @@
    "category": "ind.pres",
    "person": "1sg",
    "answers": [
-    "manifesto"
+    "manifiesto"
    ]
   },
   {
@@ -43739,7 +43739,7 @@
    "category": "ind.pres",
    "person": "2sg",
    "answers": [
-    "manifestas"
+    "manifiestas"
    ]
   },
   {
@@ -43748,7 +43748,7 @@
    "category": "ind.pres",
    "person": "3sg",
    "answers": [
-    "manifesta"
+    "manifiesta"
    ]
   },
   {
@@ -43775,7 +43775,7 @@
    "category": "ind.pres",
    "person": "3pl",
    "answers": [
-    "manifestan"
+    "manifiestan"
    ]
   },
   {
@@ -44108,7 +44108,7 @@
    "category": "subj.pres",
    "person": "1sg",
    "answers": [
-    "manifeste"
+    "manifieste"
    ]
   },
   {
@@ -44117,7 +44117,7 @@
    "category": "subj.pres",
    "person": "2sg",
    "answers": [
-    "manifestes"
+    "manifiestes"
    ]
   },
   {
@@ -44126,7 +44126,7 @@
    "category": "subj.pres",
    "person": "3sg",
    "answers": [
-    "manifeste"
+    "manifieste"
    ]
   },
   {
@@ -44153,7 +44153,7 @@
    "category": "subj.pres",
    "person": "3pl",
    "answers": [
-    "manifesten"
+    "manifiesten"
    ]
   },
   {
@@ -44162,7 +44162,7 @@
    "category": "imp.aff",
    "person": "2sg",
    "answers": [
-    "manifesta"
+    "manifiesta"
    ]
   },
   {
@@ -44171,7 +44171,7 @@
    "category": "imp.aff",
    "person": "3sg",
    "answers": [
-    "manifeste"
+    "manifieste"
    ]
   },
   {
@@ -44198,7 +44198,7 @@
    "category": "imp.aff",
    "person": "3pl",
    "answers": [
-    "manifesten"
+    "manifiesten"
    ]
   },
   {
@@ -44207,7 +44207,7 @@
    "category": "imp.neg",
    "person": "2sg",
    "answers": [
-    "no manifestes"
+    "no manifiestes"
    ]
   },
   {
@@ -44216,7 +44216,7 @@
    "category": "imp.neg",
    "person": "3sg",
    "answers": [
-    "no manifeste"
+    "no manifieste"
    ]
   },
   {
@@ -44243,7 +44243,7 @@
    "category": "imp.neg",
    "person": "3pl",
    "answers": [
-    "no manifesten"
+    "no manifiesten"
    ]
   },
   {
@@ -158373,12 +158373,21 @@
   },
   {
    "formId": "manifestar.pres.1sg",
-   "answer": "manifesto",
-   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do manifest- dodaj -o.",
+   "answer": "manifiesto",
+   "rulePl": "W tym czasie manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -o.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -158392,12 +158401,21 @@
   },
   {
    "formId": "manifestar.pres.2sg",
-   "answer": "manifestas",
-   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do manifest- dodaj -as.",
+   "answer": "manifiestas",
+   "rulePl": "W tym czasie manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -as.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -158411,12 +158429,21 @@
   },
   {
    "formId": "manifestar.pres.3sg",
-   "answer": "manifesta",
-   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do manifest- dodaj -a.",
+   "answer": "manifiesta",
+   "rulePl": "W tym czasie manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -a.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -158431,11 +158458,19 @@
   {
    "formId": "manifestar.pres.1pl",
    "answer": "manifestamos",
-   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do manifest- dodaj -amos.",
+   "rulePl": "Tutaj e zostaje. W tym czasie manifestar zmienia e na ie tylko w formach yo, tú, él i ellos. Odrzuć -ar, do manifest- dodaj -amos.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -158450,11 +158485,19 @@
   {
    "formId": "manifestar.pres.2pl",
    "answer": "manifestáis",
-   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do manifest- dodaj -áis.",
+   "rulePl": "Tutaj e zostaje. W tym czasie manifestar zmienia e na ie tylko w formach yo, tú, él i ellos. Odrzuć -ar, do manifest- dodaj -áis.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -158468,12 +158511,21 @@
   },
   {
    "formId": "manifestar.pres.3pl",
-   "answer": "manifestan",
-   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do manifest- dodaj -an.",
+   "answer": "manifiestan",
+   "rulePl": "W tym czasie manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -an.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -158492,7 +158544,15 @@
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -158511,7 +158571,15 @@
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -158530,7 +158598,15 @@
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -158549,7 +158625,15 @@
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -158568,7 +158652,15 @@
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -158587,7 +158679,15 @@
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159171,12 +159271,21 @@
   },
   {
    "formId": "manifestar.subj.pres.1sg",
-   "answer": "manifeste",
-   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do manifest- dodaj -e.",
+   "answer": "manifieste",
+   "rulePl": "W tym czasie manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -e.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159190,12 +159299,21 @@
   },
   {
    "formId": "manifestar.subj.pres.2sg",
-   "answer": "manifestes",
-   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do manifest- dodaj -es.",
+   "answer": "manifiestes",
+   "rulePl": "W tym czasie manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -es.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159209,12 +159327,21 @@
   },
   {
    "formId": "manifestar.subj.pres.3sg",
-   "answer": "manifeste",
-   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do manifest- dodaj -e.",
+   "answer": "manifieste",
+   "rulePl": "W tym czasie manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -e.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159229,11 +159356,19 @@
   {
    "formId": "manifestar.subj.pres.1pl",
    "answer": "manifestemos",
-   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do manifest- dodaj -emos.",
+   "rulePl": "Tutaj e zostaje. W tym czasie manifestar zmienia e na ie, ale nie dla nosotros i vosotros. Odrzuć -ar, do manifest- dodaj -emos.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159248,11 +159383,19 @@
   {
    "formId": "manifestar.subj.pres.2pl",
    "answer": "manifestéis",
-   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do manifest- dodaj -éis.",
+   "rulePl": "Tutaj e zostaje. W tym czasie manifestar zmienia e na ie, ale nie dla nosotros i vosotros. Odrzuć -ar, do manifest- dodaj -éis.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159266,12 +159409,21 @@
   },
   {
    "formId": "manifestar.subj.pres.3pl",
-   "answer": "manifesten",
-   "rulePl": "Odmiana regularna w tym czasie. Odrzuć -ar, do manifest- dodaj -en.",
+   "answer": "manifiesten",
+   "rulePl": "W tym czasie manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -en.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159285,12 +159437,21 @@
   },
   {
    "formId": "manifestar.imp.aff.2sg",
-   "answer": "manifesta",
-   "rulePl": "Rozkaz dla tú wygląda jak forma él w presente. Odrzuć -ar, do manifest- dodaj -a.",
+   "answer": "manifiesta",
+   "rulePl": "Rozkaz dla tú wygląda jak forma él w presente. W presente manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -a.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159304,12 +159465,21 @@
   },
   {
    "formId": "manifestar.imp.aff.3sg",
-   "answer": "manifeste",
-   "rulePl": "Rozkaz dla usted to forma z presente de subjuntivo. Odrzuć -ar, do manifest- dodaj -e.",
+   "answer": "manifieste",
+   "rulePl": "Rozkaz dla usted to forma z presente de subjuntivo. W presente de subjuntivo manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -e.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159324,11 +159494,19 @@
   {
    "formId": "manifestar.imp.aff.1pl",
    "answer": "manifestemos",
-   "rulePl": "Rozkaz dla nosotros to forma z presente de subjuntivo. Odrzuć -ar, do manifest- dodaj -emos.",
+   "rulePl": "Rozkaz dla nosotros to forma z presente de subjuntivo. Tutaj e zostaje. W presente de subjuntivo manifestar zmienia e na ie, ale nie dla nosotros i vosotros. Odrzuć -ar, do manifest- dodaj -emos.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159361,12 +159539,21 @@
   },
   {
    "formId": "manifestar.imp.aff.3pl",
-   "answer": "manifesten",
-   "rulePl": "Rozkaz dla ustedes to forma z presente de subjuntivo. Odrzuć -ar, do manifest- dodaj -en.",
+   "answer": "manifiesten",
+   "rulePl": "Rozkaz dla ustedes to forma z presente de subjuntivo. W presente de subjuntivo manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -en.",
    "blocks": [
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159380,8 +159567,8 @@
   },
   {
    "formId": "manifestar.imp.neg.2sg",
-   "answer": "no manifestes",
-   "rulePl": "Zakaz to no i forma z presente de subjuntivo. Odrzuć -ar, do manifest- dodaj -es.",
+   "answer": "no manifiestes",
+   "rulePl": "Zakaz to no i forma z presente de subjuntivo. W presente de subjuntivo manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -es.",
    "blocks": [
     {
      "op": "add",
@@ -159389,7 +159576,16 @@
     },
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159403,8 +159599,8 @@
   },
   {
    "formId": "manifestar.imp.neg.3sg",
-   "answer": "no manifeste",
-   "rulePl": "Zakaz to no i forma z presente de subjuntivo. Odrzuć -ar, do manifest- dodaj -e.",
+   "answer": "no manifieste",
+   "rulePl": "Zakaz to no i forma z presente de subjuntivo. W presente de subjuntivo manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -e.",
    "blocks": [
     {
      "op": "add",
@@ -159412,7 +159608,16 @@
     },
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159427,7 +159632,7 @@
   {
    "formId": "manifestar.imp.neg.1pl",
    "answer": "no manifestemos",
-   "rulePl": "Zakaz to no i forma z presente de subjuntivo. Odrzuć -ar, do manifest- dodaj -emos.",
+   "rulePl": "Zakaz to no i forma z presente de subjuntivo. Tutaj e zostaje. W presente de subjuntivo manifestar zmienia e na ie, ale nie dla nosotros i vosotros. Odrzuć -ar, do manifest- dodaj -emos.",
    "blocks": [
     {
      "op": "add",
@@ -159435,7 +159640,15 @@
     },
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159450,7 +159663,7 @@
   {
    "formId": "manifestar.imp.neg.2pl",
    "answer": "no manifestéis",
-   "rulePl": "Zakaz to no i forma z presente de subjuntivo. Odrzuć -ar, do manifest- dodaj -éis.",
+   "rulePl": "Zakaz to no i forma z presente de subjuntivo. Tutaj e zostaje. W presente de subjuntivo manifestar zmienia e na ie, ale nie dla nosotros i vosotros. Odrzuć -ar, do manifest- dodaj -éis.",
    "blocks": [
     {
      "op": "add",
@@ -159458,7 +159671,15 @@
     },
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "keep",
+     "text": "e"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
@@ -159472,8 +159693,8 @@
   },
   {
    "formId": "manifestar.imp.neg.3pl",
-   "answer": "no manifesten",
-   "rulePl": "Zakaz to no i forma z presente de subjuntivo. Odrzuć -ar, do manifest- dodaj -en.",
+   "answer": "no manifiesten",
+   "rulePl": "Zakaz to no i forma z presente de subjuntivo. W presente de subjuntivo manifestar zmienia e na ie w formach yo, tú, él i ellos. Odrzuć -ar, do manifiest- dodaj -en.",
    "blocks": [
     {
      "op": "add",
@@ -159481,7 +159702,16 @@
     },
     {
      "op": "keep",
-     "text": "manifest"
+     "text": "manif"
+    },
+    {
+     "op": "replace",
+     "from": "e",
+     "to": "ie"
+    },
+    {
+     "op": "keep",
+     "text": "st"
     },
     {
      "op": "remove",
