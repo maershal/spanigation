@@ -445,6 +445,8 @@ Kamienie 6 i 7 (2026-12-26): po rozbudowie biblioteki pytają zdaniami, mają ic
 
 Poziomy regularne (2026-12-26) pomijają czasowniki, które w danym czasie mają oboczność, np. *demostramos*, *enviamos*, *pedí*. Forma jest regularna, ale jej objaśnienie mówi o zmianie, której początkujący jeszcze nie zna. Tych form ścieżka nie pyta na żadnym poziomie, są nadal w „Ćwicz”. To wybór koordynatora, czeka na potwierdzenie właściciela.
 
+Emulator, na `afefbe7` (2026-12-26): `CourseFlowTest` 10 z 10, a ręcznie kamień 6 na pełnej bibliotece (pięć zakazów i pięć zdań z *condicional*) oraz zaliczenie poziomu 1.
+
 Niewykonane: telefon i TalkBack.
 
 ## Poradnik i ćwiczenia
