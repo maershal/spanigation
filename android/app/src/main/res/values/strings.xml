@@ -587,7 +587,7 @@
     <string name="quiz_hide_person">Ukryj osobę</string>
     <string name="quiz_hide_scope">Dotyczy tylko zdań, w których na to pozwolono.</string>
     <string name="in_sentence_title">W zdaniu</string>
-    <string name="in_sentence_about">Widzisz bezokolicznik, osobę i tłumaczenie. Czas rozpoznajesz sam po zdaniu i jego tłumaczeniu, a potem wpisujesz formę. Zamiast „ir a” z bezokolicznikiem wpisz futuro. Po odpowiedzi zobaczysz, po czym poznać ten czas.</string>
+    <string name="in_sentence_about">Rozpoznaj czas po zdaniu i tłumaczeniu, a potem wpisz formę. Zamiast „ir a” z bezokolicznikiem wpisz futuro.</string>
     <string name="in_sentence_counts">Dostępne: %1$d · do poprawy: %2$d</string>
     <string name="in_sentence_start_one">Rozpoznaj czas · %1$d zdanie</string>
     <string name="in_sentence_start_few">Rozpoznaj czas · %1$d zdania</string>

@@ -514,7 +514,7 @@ class QuizFlowTest {
         type("veía")
         tap("Sprawdź")
         waitFor("Indicativo · Pretérito indefinido")
-        waitFor("Ayer wskazuje miniony dzień.")
+        waitFor("Dlaczego? Ayer wskazuje miniony dzień.")
         // The tense is always hidden here, so only the person can be decided on.
         tap("Podpowiedzi w tym zdaniu")
         waitFor("Można ukryć osobę")
