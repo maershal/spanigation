@@ -112,7 +112,7 @@ class BackupTest {
         val (valid, records) = readPending()
         assertEquals(BackupHeader(Instant.parse("2026-12-20T10:00:00Z"), "test", true, SpanigationDatabase.VERSION, 2, 1), valid.header)
         assertEquals(SampleData.TABLES + "settings" + "guide_progress", valid.counts.perKind.keys)
-        assertEquals(23, SampleData.TABLES.size)
+        assertEquals(25, SampleData.TABLES.size)
         for (table in SampleData.TABLES) {
             assertEquals(table, db.long("SELECT COUNT(*) FROM `$table`"), valid.counts.perKind[table]!!.toLong())
             assertTrue("$table has nothing to check", valid.counts.perKind[table]!! > 0)

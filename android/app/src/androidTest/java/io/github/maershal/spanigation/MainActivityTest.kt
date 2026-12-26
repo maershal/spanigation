@@ -27,10 +27,12 @@ import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.isSelected
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -43,8 +45,10 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextInputSelection
+import androidx.compose.ui.test.waitUntilAtLeastOneExists
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.dp
+import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
@@ -192,30 +196,47 @@ class MainActivityTest {
     fun setChosenOnItsScreenIsUsedAndSurvivesRecreation() {
         tap("Zmień zestaw")
         waitFor("W zestawie: 23512 kart · 430 czasowników")
-        tap("Wszystkie osoby")
-        tap("tú")
-        waitFor("W zestawie: 4029 kart · 425 czasowników")
+        openRow("Osoby i zaimki")
+        toggle("Wszystkie osoby")
+        toggle("tú")
+        // In the sheet and in the bar below it.
+        composeRule.waitUntilAtLeastOneExists(hasText("W zestawie: 4029 kart · 425 czasowników"), TIMEOUT)
         composeRule.activityRule.scenario.recreate()
+        composeRule.waitUntilAtLeastOneExists(hasText("W zestawie: 4029 kart · 425 czasowników") and hasAnyAncestor(isDialog()), TIMEOUT)
+        closeSheet()
         waitFor("W zestawie: 4029 kart · 425 czasowników")
-        composeRule.onNodeWithText("Zastosuj").performClick()
-        waitForTitle("Dzisiaj")
-        // Earlier tests may have graded some of these cards, and a button for fewer than ten says how many.
-        val start = hasText("Ćwicz", substring = true) and hasClickAction()
-        composeRule.waitUntilExactlyOneExists(start, TIMEOUT)
-        Thread.sleep(350)
-        composeRule.onNode(start).performScrollTo().performClick()
+        composeRule.onNode(hasText("Ćwicz") and hasClickAction()).performClick()
         composeRule.waitUntilExactlyOneExists(hasText("Karta 1 z", substring = true), TIMEOUT)
         assertEquals(0L, read("SELECT COUNT(*) FROM session_occurrences WHERE itemId NOT LIKE '%.2sg' AND sessionId IN (SELECT id FROM sessions WHERE openKind IS NOT NULL)") {
             it.getLong(0)
         })
-        waitFor("Tylko tú")
         back()
+        waitFor("tú")
         tap("Zakończ rundę")
         tap("Zmień zestaw")
         tap("Wyczyść ograniczenia")
         waitFor("W zestawie: 23512 kart · 430 czasowników")
-        composeRule.onNodeWithText("Zastosuj").performClick()
+        composeRule.onNode(hasText("Ćwicz") and hasClickAction()).performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("Karta 1 z", substring = true), TIMEOUT)
+        back()
         waitFor("Wszystkie osoby")
+        tap("Zakończ rundę")
+    }
+
+    /** One of the rows with choices, which open in a sheet. */
+    private fun openRow(title: String) {
+        val row = hasText(title) and hasClickAction()
+        composeRule.waitUntilExactlyOneExists(row, TIMEOUT)
+        composeRule.onNode(row).performScrollTo().performClick()
+        composeRule.waitUntilExactlyOneExists(hasText(title) and isHeading(), TIMEOUT)
+    }
+
+    private fun toggle(text: String) =
+        composeRule.onNode(hasText(text) and isToggleable()).performScrollTo().performClick()
+
+    private fun closeSheet() {
+        Espresso.pressBack()
+        composeRule.waitUntil(TIMEOUT) { composeRule.onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty() }
     }
 
     @Test

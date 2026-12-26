@@ -1,12 +1,13 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 9) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 10) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
 - Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 430 haseł, 23 512 form, 23 478 objaśnień, 10 notek, 242 zdania z luką i 2338 przykładów. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”, zawsze z podglądem i zgodą.
 - Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Na górze ma cel dnia ułożony z płytek, a pod nim zestaw, skróty i najtrudniejszą formę. Motyw, zawartość biblioteki, import, cofanie zmian i szczegóły wersji są w „Ustawieniach” pod kołem zębatym. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
-- „Zmień zestaw” na ekranie „Dzisiaj” wybiera czasy, osoby lub pojedyncze zaimki, miejsca w rankingu, regularność, końcówkę bezokolicznika, czasowniki zwrotne i ulubione. Od razu liczy pasujące karty. „Zastosuj” zapisuje zestaw dla następnych rund, a wyjście strzałką niczego nie zmienia. Rozpoczęta runda, oceny i terminy zostają.
+- „Zmień zestaw” na ekranie „Dzisiaj” ma dwa kroki. W pierwszym wybiera się czasy, osoby lub pojedyncze zaimki, czasowniki (miejsca w rankingu, ulubione, własne listy, pojedyncze hasła), typ zmiany, regularność, końcówkę i liczbę pytań, w drugim sposób odpowiadania. Pasek na dole od razu liczy karty i ma „Zapisane”, „Zapisz” i „Ćwicz”, a z Quizów „Zastosuj”. Liczba pytań i sposób dotyczą jednej rundy. Wyjście strzałką niczego nie zmienia, a otwartą rundę aplikacja kończy dopiero po pytaniu.
+- Zestaw można zapisać pod nazwą, wczytać, nadpisać, usunąć i od razu ćwiczyć. Czasownik dodaje się do własnych list także na jego ekranie.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
 - „Wybieram” daje najwyżej cztery opcje, a „Ze słuchu” czyta bezokolicznik zamiast go pokazywać. Gdy opcji lub głosu es-ES brakuje, karta jest zadana w myślach i mówi o tym. Z klawiaturą sprzętową działają skróty.
 - „Mówię” rozpoznaje odpowiedź na głos, tylko na telefonie i bez zapisywania nagrania. Zalicza poprawną formę, a po każdym innym wyniku można mówić ponownie, wybrać „Powiedziałem dobrze” albo odkryć odpowiedź i ocenić się samemu. Gdy telefon nie rozpoznaje hiszpańskiego bez internetu, tego sposobu nie ma, a opcje ćwiczeń mówią dlaczego.
@@ -288,6 +289,19 @@ Niewykonane: ciemny motyw, telefon, TalkBack.
 
 Różnica wobec opisu etapu: *el puente* i „ten most” mają ten sam rodzaj, więc w tabeli różnic z polskim stoi jako wyjątek, a zamiast „ten samochód” jest „to auto”.
 
+## Kreator i zapisane zestawy
+
+2026-12-25, [decyzje](DECISIONS.md) 315–317. „Zmień zestaw” w dwóch krokach, wybór wielu czasowników i typu zmiany formy, zapisane zestawy i własne listy. Baza przechodzi z wersji 8 do 9: dochodzą tylko puste tabele `saved_sets` i `verb_lists`. Bez nowych uprawnień, bibliotek i treści hiszpańskiej.
+
+Wykonane testy:
+- 484 testów lokalnych, lint oraz kompilacja wersji próbnej i codziennej.
+- Próba ekranów i bazy bez emulatora, w kopii poza repozytorium (Robolectric): `SavedSetsRepositoryTest`, `LibraryRepositoryTest`, `BackupTest`, `RestoreTest`, `PracticeSetFlowTest`, `VerbFlowTest` oraz test zestawu z `MainActivityTest`. Okno nazwy było tam zastąpione arkuszem, bo to środowisko zawiesza się na polu tekstowym w oknie. Jeden test `VerbFlowTest` nie przechodzi tam od dawna.
+- Zrzuty ekranu w obu motywach oraz przy 320 dp i tekście 200%.
+- Emulator (2026-12-26): 273 z 276 testów, w tym migracja 8 → 9 i okno nazwy. Jeden błąd był prawdziwy: klawiatura zasłaniała znaleziony czasownik w arkuszu, co poprawiono. Dwa miały zbyt ostry próg wysokości.
+- Po poprawkach na emulatorze przeszły `PracticeSetFlowTest` i `MainActivityTest`. Dwa niestabilne testy czekają teraz na koniec ruchu klawiatury i przeszły po 5 razy z rzędu. Szukanie, „Nowa lista” i „Edytuj” sprawdzono też ręcznie.
+
+Wymagają właściciela: TalkBack i wygoda arkuszy na telefonie ([TODO](TODO.md)).
+
 ## Kopia prywatna: odtwarzanie
 
 2026-12-25 ([decyzje](DECISIONS.md) 303–306). Baza przechodzi z wersji 7 do 8: dochodzi tylko pusta tabela `pending_restore`. `docs/01-Wymagania.md`, `content/`, uprawnienia i biblioteki bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
@@ -409,7 +423,7 @@ Niewykonane: telefon, TalkBack, odsłuch prawdziwym głosem.
 
 ## Ścieżka nauki
 
-2026-12-25 ([decyzja](DECISIONS.md) 319). Baza przechodzi z wersji 8 do 9: nowa tabela `course_progress`, pozostałe bez zmian. Uprawnienia, biblioteki, `content/` i skróty `APPROVED_*` bez zmian. W specyfikacji są tylko dwa dopisane zdania z polecenia.
+2026-12-25 ([decyzja](DECISIONS.md) 319). Baza przechodzi z wersji 9 do 10: nowa tabela `course_progress`, pozostałe bez zmian. Uprawnienia, biblioteki, `content/` i skróty `APPROVED_*` bez zmian. W specyfikacji są tylko dwa dopisane zdania z polecenia.
 
 Różnice względem polecenia:
 - Poziom 30 nazywa się „oboczności i wyjątki”, a nie „i 6 wyjątków”, bo wyjątkiem jest też *saber* (*sepa*).
@@ -423,8 +437,9 @@ Wykonane w chmurze:
 - 496 testów lokalnych, lint bez błędów i nowych ostrzeżeń, kompilacja wersji próbnej i testów na emulator.
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `CourseFlowTest`, `SessionRepositoryTest`, `ReviewRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest` i `MainActivityTest`, 137 ze 138 testów. Nie działa tam `MainActivityTest.turnedPhoneKeepsTheQueryAndTheSections`, tak samo jak przed tą zmianą. Cztery inne testy zawiodły w pierwszym pełnym przebiegu i przeszły w powtórce: trzy po poprawieniu samych testów, a `startScreenSurvivesRecreation` bez zmian, więc zapewne przez obciążenie. Zrzuty obejrzano w obu motywach oraz przy 320 dp z tekstem 200%.
 - Po połączeniu z PR 98, 100 i 101: 528 testów lokalnych, lint i kompilacja bez błędów, a na symulowanym Androidzie te same klasy i `SmartPracticeFlowTest`. Nie działa nadal tylko `turnedPhoneKeepsTheQueryAndTheSections`. `accentFollowsTheSettingAndTheGuideOpens` przeszedł po poprawieniu testu, a `restoredBackupBringsTheRoundBack` w powtórce bez zmian.
+- Po połączeniu z PR 102 i 103, z migracją 9 → 10: 534 testów lokalnych, lint i kompilacja bez błędów. Na symulowanym Androidzie te same klasy i `SavedSetsRepositoryTest`: nie działa tylko wspomniany test obrotu.
 
-Niewykonane: testy na emulatorze, w tym migracja 8 → 9, telefon i TalkBack.
+Niewykonane: testy na emulatorze, w tym migracja 9 → 10, telefon i TalkBack.
 
 ## Poradnik i ćwiczenia
 

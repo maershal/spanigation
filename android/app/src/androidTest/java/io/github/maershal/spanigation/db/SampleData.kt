@@ -9,6 +9,7 @@ import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.data.library.RoomChangeHistory
 import io.github.maershal.spanigation.data.library.RoomPackImport
+import io.github.maershal.spanigation.data.library.RoomSavedSetsRepository
 import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
 import io.github.maershal.spanigation.domain.backup.StoredPreference
 import io.github.maershal.spanigation.domain.backup.StoredPreference.BooleanValue
@@ -25,6 +26,7 @@ import io.github.maershal.spanigation.domain.learning.Session
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.ApprovalResult
+import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.ImportDraft
 import io.github.maershal.spanigation.domain.library.PracticeTarget
@@ -74,6 +76,13 @@ class SampleData(private val db: TestDatabase) {
             """,
         )
         db.repository.setFavorite("salir", true)
+        with(RoomSavedSetsRepository(db.database.savedSetsDao(), TestDatabase.clock)) {
+            // The second verb has never been in the library.
+            saveList("Na zajęcia", listOf("salir", "gone"))
+            val filter = FormFilter(verbIds = setOf("salir", "gone"), changeKinds = setOf(ChangeKind.STEM))
+            saveSet("Trudne", filter, AnswerMethod.TYPED, questionCount = 15)
+            saveSet("Zwykłe", FormFilter())
+        }
         db.repository.setInPractice(PracticeTarget.VERB, "salir", false)
 
         val round = start(SessionRequest(ItemKind.FORM))
@@ -142,7 +151,8 @@ class SampleData(private val db: TestDatabase) {
         val TABLES = setOf(
             "answers", "attempts", "build_blocks", "builds", "categories", "changes", "course_progress", "drafts", "exercise_forms", "exercises",
             "favorites", "forms", "hint_permissions", "import_batches", "not_applicable", "note_examples", "notes",
-            "practice_exclusions", "review_states", "session_occurrences", "sessions", "verb_examples", "verbs",
+            "practice_exclusions", "review_states", "saved_sets", "session_occurrences", "sessions", "verb_examples", "verb_lists",
+            "verbs",
         )
 
         /** All 13 keys. The practice set is compared as text, so a new filter field has to be added here. */

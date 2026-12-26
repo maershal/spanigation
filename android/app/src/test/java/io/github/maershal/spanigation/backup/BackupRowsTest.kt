@@ -92,6 +92,24 @@ class BackupRowsTest {
     }
 
     @Test
+    fun savedSetsAndListsMustBeReadable() {
+        fun set(vararg changes: Pair<String, String>) = with(
+            """{"id": "a", "name": "Na zajęcia", "filterJson": "{}", "answerMethod": null, "questionCount": null, "updatedAt": 1}""", changes,
+        )
+        accepts("saved_sets", set())
+        accepts("saved_sets", set("answerMethod" to "SPOKEN", "filterJson" to """{"verbIds":["tener"],"changeKinds":["STEM"]}"""))
+        refuses("saved_sets", set("answerMethod" to "INVALID"))
+        refuses("saved_sets", set("filterJson" to "{"))
+        refuses("saved_sets", set("filterJson" to """{"changeKinds":["stem"]}"""))
+        accepts("saved_sets", """{"filterJson": "{}", "questionCount": 15}""")
+        refuses("saved_sets", """{"filterJson": "{}", "questionCount": 0}""")
+        accepts("verb_lists", """{"verbIdsJson": "[\"tener\"]"}""")
+        accepts("verb_lists", """{"verbIdsJson": "[]"}""")
+        refuses("verb_lists", """{"verbIdsJson": "[1]"}""")
+        refuses("verb_lists", """{"verbIdsJson": "tener"}""")
+    }
+
+    @Test
     fun changesNeedReadableVersions() {
         fun change(after: String) = JsonObject(
             Json.parseToJsonElement("""{"recordType": "VERB", "before": null}""").jsonObject +

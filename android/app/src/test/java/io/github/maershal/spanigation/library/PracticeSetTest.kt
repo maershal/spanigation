@@ -4,6 +4,7 @@ import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.INFINITIVE_ENDINGS
 import io.github.maershal.spanigation.domain.library.MissingChoice
@@ -238,5 +239,26 @@ class PracticeSetTest {
         assertEquals(Variety.Other, Variety.of(gerunds))
         val commands = listOf("ir", "ser").map { slot(it, Person.THIRD_SINGULAR, VerbCategory.COMMAND) }
         assertEquals(Variety.OnePerson(listOf("usted")), Variety.of(commands))
+    }
+
+    @Test
+    fun chosenVerbsAndKindsOfChangesNarrowOnlyWhenThereAreAny() {
+        val filter = FormFilter(verbIds = setOf("ser", "gone"), changeKinds = setOf(ChangeKind.STEM), favoritesOnly = true)
+        val draft = PracticeSetDraft.of(filter, choices)
+        assertEquals(filter, draft.toFilter())
+        assertEquals(FormFilter(), draft.cleared().toFilter())
+        assertNull("No kind is missing", everything.missing)
+
+        val chosen = everything.withVerbs(listOf("ser", "ir"), isSelected = true).withVerbs(listOf("ir"), isSelected = false)
+        assertEquals(FormFilter(verbIds = setOf("ser")), chosen.toFilter())
+        assertEquals(FormFilter(), everything.withChangeKind(ChangeKind.STEM, true).withChangeKind(ChangeKind.STEM, false).toFilter())
+    }
+
+    /** Forms without an explanation have no kind at all, so every kind is still a restriction. */
+    @Test
+    fun allKindsOfChangesAreNotTheSameAsNone() {
+        val all = ChangeKind.entries.fold(everything) { draft, kind -> draft.withChangeKind(kind, isSelected = true) }
+        assertEquals(FormFilter(changeKinds = ChangeKind.entries.toSet()), all.toFilter())
+        assertEquals(false, all.isUnrestricted)
     }
 }

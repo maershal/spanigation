@@ -166,5 +166,9 @@
 - „Mądre powtórki” w „Postępach”: poprawianie błędów, odświeżanie dawno niećwiczonych czasów oraz rundy z wzorców zmian, np. *e → ie*. Gdy trwa inna runda, aplikacja najpierw pyta, czy ją zakończyć.
 - Runda rozpoczęta w „Postępach” wraca po zakończeniu do „Postępów”.
 - Runda „W zdaniu” w „Quizach”: zdanie z luką, bezokolicznik, osoba i tłumaczenie, a czas trzeba rozpoznać samemu. Po odpowiedzi widać, które słowa go wskazują.
+- „Zmień zestaw” ma dwa kroki: „Co ćwiczyć” z krótkim opisem każdego wyboru i „Jak ćwiczyć” ze sposobem odpowiadania. Liczba pytań i sposób wybrane tutaj dotyczą jednej rundy.
+- Do zestawu można wybrać kilka czasowników, własną listę albo typ zmiany formy, np. samą zmianę pisowni.
+- Zestawy można zapisać pod nazwą, wczytać, nadpisać, usunąć i od razu ćwiczyć. Własne listy czasowników zmienia się w kreatorze i na ekranie czasownika.
+- Baza przechodzi z wersji 8 do 9 bez utraty danych. Zapisane zestawy i listy wchodzą do kopii prywatnej, a starsze kopie nadal dają się odtworzyć.
 - „Ścieżka nauki” na ekranie „Dzisiaj”: 32 poziomy i 7 kamieni milowych od *presente* do *pluscuamperfecto*, każdy z krótką lekcją, quizem po 5 pytań i zaliczeniem od 80%. Jest opcjonalna, nic nie jest zablokowane, a „Ćwicz” działa jak dotąd.
-- Baza przechodzi do wersji 9 z tabelą postępu ścieżki. Postęp wchodzi do kopii prywatnej.
+- Baza przechodzi do wersji 10 z tabelą postępu ścieżki. Postęp wchodzi do kopii prywatnej.

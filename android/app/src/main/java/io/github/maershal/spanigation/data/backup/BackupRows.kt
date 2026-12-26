@@ -65,6 +65,7 @@ internal val ENUM_COLUMNS: Map<Pair<String, String>, Set<String>> = run {
         ("sessions" to "answerMethod") to answerMethods,
         ("session_occurrences" to "answerMethod") to answerMethods,
         ("attempts" to "answerMethod") to answerMethods,
+        ("saved_sets" to "answerMethod") to answerMethods,
         ("session_occurrences" to "phase") to OccurrencePhase.entries.codes { it.name },
         ("attempts" to "result") to AttemptResult.entries.codes { it.name },
         ("practice_exclusions" to "kind") to PracticeTarget.entries.codes { it.name },
@@ -102,6 +103,12 @@ internal fun checkRow(table: String, row: Map<String, Any?>) {
             val previous = row.long("previousSeq")
             if (previous != null && previous >= (row.long("seq") ?: 0)) unfit(table, "wrong order")
         }
+        "saved_sets" -> {
+            if (row.text("filterJson")?.let(FilterSnapshot::decodeOrNull) == null) unfit(table, "unreadable filter")
+            val questionCount = row.long("questionCount")
+            if (questionCount != null && questionCount <= 0) unfit(table, "a round without questions")
+        }
+        "verb_lists" -> if (!isListOfTexts(row.text("verbIdsJson"))) unfit(table, "unreadable verbs")
         "changes" -> if (row.text("recordType") != ChangeEntity.DECISION) {
             val type = RecordType.valueOf(row.text("recordType") ?: unfit(table, "no type"))
             if (row.text("after") == null) unfit(table, "no new version")

@@ -108,6 +108,7 @@ fun VerbScreen(
     modifier: Modifier = Modifier,
     guides: GuideLinks = GuideLinks(),
     focus: VerbFocus = VerbFocus(),
+    lists: VerbLists = VerbLists(),
 ) {
     val listState = rememberLazyListState()
     var isStarted by rememberSaveable { mutableStateOf(false) }
@@ -204,6 +205,7 @@ fun VerbScreen(
                     item(key = "practice") {
                         PracticeSwitch(content.practice, actions::setVerbInPractice, actions::switchEverythingOn)
                     }
+                    item(key = "lists") { VerbListsButton(content.entry.verb.id, lists) }
                 }
             }
         }

@@ -19,6 +19,7 @@ import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
 import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.RoomPackImport
+import io.github.maershal.spanigation.data.library.RoomSavedSetsRepository
 import io.github.maershal.spanigation.domain.learning.Draft
 import io.github.maershal.spanigation.domain.learning.ItemKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
@@ -397,6 +398,40 @@ class MigrationTest {
                 assertEquals(null, opened.courseProgressDao().get("L01"))
                 opened.courseProgressDao().upsert(row)
                 assertEquals(row, opened.courseProgressDao().get("L01"))
+            }
+        } finally {
+            opened.close()
+            db.context.deleteDatabase(name)
+        }
+    }
+
+    /** Version 9 only adds saved sets and lists of verbs. Both start empty and take rows at once. */
+    @Test
+    fun savedSetsStartEmptyAfterVersion8() {
+        val name = "migration-sets.db"
+        db.context.deleteDatabase(name)
+        fun SupportSQLiteDatabase.rows() =
+            listOf("verbs", "forms", "answers", "sessions", "session_occurrences", "attempts", "review_states", "favorites")
+                .associateWith { table ->
+                    query("SELECT * FROM $table ORDER BY rowid").use { rows ->
+                        buildList { while (rows.moveToNext()) add(List(rows.columnCount) { rows.getString(it) }) }
+                    }
+                }
+        val before = helper.createDatabase(name, 8).use {
+            fillWithRounds(it, 8)
+            it.execSQL("INSERT INTO favorites(verbId, addedAt) VALUES ('hacer', 5)")
+            it.rows()
+        }
+        assertEquals(emptyList<String>(), before.filterValues { it.isEmpty() }.keys.toList())
+        helper.runMigrationsAndValidate(name, 9, true, *SpanigationDatabase.MIGRATIONS).use { assertEquals(before, it.rows()) }
+
+        val opened = SpanigationDatabase.open(db.context, name)
+        try {
+            runBlocking {
+                val saved = RoomSavedSetsRepository(opened.savedSetsDao(), TestDatabase.clock)
+                assertEquals(0 to 0, saved.sets.first().size to saved.lists.first().size)
+                saved.saveList("Lista", listOf("hacer"))
+                assertEquals(setOf("hacer"), saved.lists.first().single().verbIds)
             }
         } finally {
             opened.close()
