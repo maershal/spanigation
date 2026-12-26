@@ -109,6 +109,7 @@ import io.github.maershal.spanigation.domain.learning.SessionQuestion
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.library.ApprovalResult
+import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.PracticeExclusions
@@ -1973,6 +1974,15 @@ class PracticeFlowTest {
         tap("Zakończ rundę")
         waitFor("Brak pasujących kart.")
         compose.onNodeWithText("Ćwicz").assertDoesNotExist()
+    }
+
+    @Test
+    fun chosenVerbsAndKindsOfChangesAreNamedOnTheStartScreen() {
+        runBlocking { db.loadStarterDeck() }
+        val set = FormFilter(verbIds = setOf("hacer", "tener"), changeKinds = setOf(ChangeKind.STEM, ChangeKind.IRREGULAR))
+        settings.settings.update { it.copy(practiceSet = set) }
+        showHome()
+        waitFor("Zmiana w temacie, Silnie nieregularna · 2 wybrane czasowniki")
     }
 
     @Test

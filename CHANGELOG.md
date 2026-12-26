@@ -168,3 +168,7 @@
 - Biblioteka ma 550 czasowników. 120 nowych i czasowniki 401–430 mają dziesięć czasów i zdania w każdym z nich.
 - 100 najczęstszych czasowników ma zdania także w *condicional*, zakazach, *subjuntivo presente* i *pluscuamperfecto*, a quizy 128 nowych pytań o te czasy.
 - Runda „W zdaniu” w „Quizach”: zdanie z luką, bezokolicznik, osoba i tłumaczenie, a czas trzeba rozpoznać samemu. Po odpowiedzi widać, które słowa go wskazują.
+- „Zmień zestaw” ma dwa kroki: „Co ćwiczyć” z krótkim opisem każdego wyboru i „Jak ćwiczyć” ze sposobem odpowiadania. Liczba pytań i sposób wybrane tutaj dotyczą jednej rundy.
+- Do zestawu można wybrać kilka czasowników, własną listę albo typ zmiany formy, np. samą zmianę pisowni.
+- Zestawy można zapisać pod nazwą, wczytać, nadpisać, usunąć i od razu ćwiczyć. Własne listy czasowników zmienia się w kreatorze i na ekranie czasownika.
+- Baza przechodzi z wersji 8 do 9 bez utraty danych. Zapisane zestawy i listy wchodzą do kopii prywatnej, a starsze kopie nadal dają się odtworzyć.

@@ -7,7 +7,10 @@ import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import java.text.Normalizer
 
-/** How far a form is from the regular pattern of its tense, from the smallest difference to the largest. */
+/**
+ * How far a form is from the regular pattern of its tense, from the smallest difference to the largest. The names are stored
+ * with filters, so they must never change.
+ */
 enum class ChangeKind {
     REGULAR,
 
