@@ -22,6 +22,9 @@ import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.content.searchKey
+import io.github.maershal.spanigation.domain.exercises.SUDOKU_PERSONS
+import io.github.maershal.spanigation.domain.exercises.SudokuColumnSource
+import io.github.maershal.spanigation.domain.exercises.SudokuForm
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.ExerciseCandidate
@@ -354,6 +357,20 @@ class RoomLibraryRepository(
         }
         return kinds
     }
+
+    override suspend fun sudokuColumns(categories: Set<VerbCategory>, maxRank: Int?): List<SudokuColumnSource> =
+        dao.sudokuForms(categories.map { it.code }, SUDOKU_PERSONS.map { it.code }, maxRank)
+            .groupBy { it.verbId to it.category }.values
+            .mapNotNull { rows ->
+                val first = rows.first()
+                val forms = rows.groupBy { it.formId }.values.associate { answers ->
+                    val slot = slotOf(first.verbId, first.category, answers.first().person)
+                    slot.person to SudokuForm(answers.first().formId, answers.map { it.answer })
+                }
+                if (forms.size < SUDOKU_PERSONS.size) return@mapNotNull null
+                val category = slotOf(first.verbId, first.category, first.person).category
+                SudokuColumnSource(first.verbId, category, first.lemma, first.rank, first.pronominal == true, forms)
+            }
 
     override suspend fun verbNames(): List<VerbName> = dao.verbNames()
 

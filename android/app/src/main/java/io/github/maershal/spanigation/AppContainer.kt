@@ -15,6 +15,7 @@ import io.github.maershal.spanigation.data.course.RoomCoursePool
 import io.github.maershal.spanigation.data.course.RoomCourseProgressRepository
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.domino.AssetDominoRepository
+import io.github.maershal.spanigation.data.exercises.DataStoreVerbSudokuRepository
 import io.github.maershal.spanigation.data.exercises.FOLDER
 import io.github.maershal.spanigation.data.gapquiz.AssetGapQuizRepository
 import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
@@ -44,6 +45,7 @@ import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.course.CoursePool
 import io.github.maershal.spanigation.domain.course.CourseProgressRepository
 import io.github.maershal.spanigation.domain.domino.DominoRepository
+import io.github.maershal.spanigation.domain.exercises.VerbSudokuRepository
 import io.github.maershal.spanigation.domain.gapquiz.GapQuizRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
@@ -114,7 +116,7 @@ class AppContainer(context: Context) {
     val reviews: ReviewRepository = RoomReviewRepository(database, Clock.systemUTC(), ZoneId::systemDefault)
 
     // A broadcast can be late or missed in the background, so returning to the app checks the date again.
-    private val timeSignals = merge(resumes, appContext.timeChanges())
+    internal val timeSignals = merge(resumes, appContext.timeChanges())
     val sessions: SessionRepository = RoomSessionRepository(
         database, library, Clock.systemUTC(), ZoneId::systemDefault, timeSignals, newSeed = Random.Default::nextLong,
     )
@@ -137,6 +139,11 @@ class AppContainer(context: Context) {
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("guide_progress") },
     )
     val guideProgress: GuideProgressRepository = dataStoreGuideProgress
+
+    /** Also a file of its own, which the private backup deliberately leaves out. */
+    val verbSudoku: VerbSudokuRepository = DataStoreVerbSudokuRepository(
+        DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("verb_sudoku") },
+    )
     private val roomBackup = RoomPersonalBackup(
         database, dataStoreSettings, dataStoreGuideProgress, listOf(drafts, quizDrafts, courseDrafts),
         AndroidBackupDocuments(appContext.contentResolver), appContext.cacheDir.resolve("backup"),

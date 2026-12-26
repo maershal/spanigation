@@ -64,6 +64,8 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - Ćwiczenia i Poradnik prowadzą do siebie nawzajem. „Sojusznik czy zdrajca?” i „Domino” po odsłonięciu rozwiązania pokazują pasujący przewodnik, a przewodnik ma kartę „Poćwicz w ćwiczeniach”. Runda otwarta z przewodnika bierze najpierw jego karty lub zdania i dopełnia się pozostałymi, a „Nowa runda” losuje już ze wszystkich.
 
+- „Sudoku czasowników” w „Ćwiczeniach” to plansza z sześcioma wymieszanymi osobami i trzema lub czterema kolumnami, w której osoby, czasowniki i czasy są ukryte. Codziennie jest nowa plansza, a w „Dowolne” użytkownik wybiera rodzaj, rozmiar, trudność i pulę czasowników. Podpowiedzi dodają 30 sekund do czasu. Formy z błędem można od razu poćwiczyć w zwykłej rundzie. Samo Sudoku nie zmienia powtórek, statystyk ani celu dziennego.
+
 - „Suwak czasu” w przewodniku „Indefinido vs imperfecto” zmienia czas zdania razem z położeniem zdarzenia na osi. W „Ćwicz” użytkownik ustawia pasek do podanego zdania. Wynik zostaje tylko na ekranie.
 - Jedenaście przewodników ma grafikę: scenki, oś czasu, słowa pocięte na sylaby, drzewko wyboru *muy* lub *mucho* albo granicę między *saber* i *conocer*. Przy dużym tekście części stają jedna pod drugą.
 
@@ -74,6 +76,24 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Ścieżka nauki” z karty na „Dzisiaj” prowadzi przez 46 poziomów i 7 kamieni milowych. Można zacząć od dowolnego. Poziom ma lekcję, quizy po 5 pytań i zaliczenie z 10 pytań od 80%, a kamień sprawdza zdania z luką. Gdy nie ma paczki, krok prowadzi do importu. Runda ścieżki nie rusza otwartej rundy „Ćwicz” ani quizu.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
+
+## Sudoku czasowników (2026-12-26)
+
+[Decyzja](DECISIONS.md) 341. Baza zostaje w wersji 10. Treść hiszpańska, zatwierdzone paczki, `docs/`, biblioteki i uprawnienia bez zmian.
+
+Różnice względem polecenia:
+- Solver sprawdza jednoznaczność wobec całej biblioteki, a nie tylko wybranej puli, i nie zakłada, że gracz zna kolidujące pary. To mocniejsza gwarancja.
+- W 8 czasach kolidują tylko trzy z siedmiu par: *crear/creer*, *ir/ser* i *sentarse/sentirse*. Reguła obejmuje wszystkie siedem.
+- Niesprawdzone i błędne wpisy przetrwają zamknięcie aplikacji przez system, ale nie wyjście z ekranu, bo nie trafiają na dysk.
+
+Wykonane w chmurze:
+- 565 testów jednostkowych, lint (bez ostrzeżeń w nowych plikach), `assembleDebug` i kompilacja testów na emulator, bez błędów. Generator sprawdzono dla każdego rozmiaru, rodzaju, trudności i puli, po 12 ziaren.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `VerbSudokuFlowTest` 15 z 15, `VerbSudokuNavigationTest` 1 z 1 na wbudowanej bibliotece, `DataStoreVerbSudokuRepositoryTest` 3 z 3, `LibraryRepositoryTest` 44 z 44, `DominoFlowTest` 16 z 16 i `ConfusionFlowTest` 10 z 10. W kopii testu zegar Androida przesuwa sam test.
+- Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
+
+Emulator na `ed3fb76` (2026-12-26): 88 z 89 testów z `VerbSudokuFlowTest`, `VerbSudokuNavigationTest`, `DataStoreVerbSudokuRepositoryTest`, `LibraryRepositoryTest`, `ConfusionFlowTest` i `DominoFlowTest`. `VerbSudokuNavigationTest` stukał strzałkę powrotu poza widokiem, bez przewinięcia do niej; test poprawiono, a na `c0c49d7` trzy klasy Sudoku przeszły 19 z 19. Ręcznie: stoper staje w tle i przy zgaszonym ekranie, a pole, „Wstaw” i akcenty widać nad klawiaturą przy 411 dp i przy 320 dp z tekstem 200%.
+
+Niewykonane: telefon, TalkBack. `spanish-checker` nie był uruchamiany, bo nie ma nowej treści hiszpańskiej.
 
 ## Quizy „Jakie słowo pasuje?” (2026-12-26)
 

@@ -60,6 +60,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 38. **Kreator i zapisane zestawy.** Dwa kroki „Zmień zestaw”, wybór wielu czasowników i typu zmiany, zapisane zestawy i własne listy ([decyzje](DECISIONS.md) 315–317) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 39. **Ścieżka nauki.** 46 poziomów i 7 kamieni milowych bez kłódek, z osobną rundą i postępem w bazie ([decyzja](DECISIONS.md) 319), są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 40. **Grafiki w przewodnikach.** Jedenaście schematów i rysunków ([decyzja](DECISIONS.md) 340) wybranych przez właściciela ze szkiców jest w kodzie. Po testach na emulatorze czekają na odbiór właściciela.
+41. **Sudoku czasowników.** Dzienna i dowolna łamigłówka z ukrytymi osobami, czasownikami i czasami ([decyzja](DECISIONS.md) 341) jest w kodzie, po testach na emulatorze, i czeka na odbiór właściciela.
 
 ## Przygotowanie treści
 

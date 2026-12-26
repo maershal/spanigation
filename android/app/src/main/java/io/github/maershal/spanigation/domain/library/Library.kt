@@ -15,6 +15,7 @@ import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
+import io.github.maershal.spanigation.domain.exercises.SudokuColumnSource
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -111,6 +112,12 @@ interface LibraryRepository {
      * At most [limit].
      */
     suspend fun formsLike(slot: FormSlot, limit: Int): List<VerbForm>
+
+    /**
+     * Verbs in [categories] that have all six persons there, of at most [maxRank] in the ranking if it is given. Only their
+     * answers are read, no explanations.
+     */
+    suspend fun sudokuColumns(categories: Set<VerbCategory>, maxRank: Int? = null): List<SudokuColumnSource>
 
     /** Every verb by its infinitive, in the order of the alphabet, without its forms. */
     suspend fun verbNames(): List<VerbName>

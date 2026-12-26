@@ -9,6 +9,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -103,11 +104,15 @@ import io.github.maershal.spanigation.ui.settings.SettingsActions
 import io.github.maershal.spanigation.ui.settings.SettingsScreen
 import io.github.maershal.spanigation.ui.settings.SettingsViewModel
 import io.github.maershal.spanigation.ui.settings.rememberNotificationAccess
+import io.github.maershal.spanigation.ui.sudoku.VerbSudokuScreen
+import io.github.maershal.spanigation.ui.sudoku.VerbSudokuViewModel
 import io.github.maershal.spanigation.ui.tenses.TenseGuideScreen
 import io.github.maershal.spanigation.ui.tenses.TenseGuideViewModel
 import io.github.maershal.spanigation.ui.tenses.TenseGuidesScreen
 import io.github.maershal.spanigation.ui.undo.UndoScreen
 import io.github.maershal.spanigation.ui.undo.UndoViewModel
+import java.time.Clock
+import java.time.ZoneId
 import kotlin.random.Random
 import kotlin.system.exitProcess
 import kotlinx.coroutines.CancellationException
@@ -142,6 +147,7 @@ private const val DOMINO_PATH = "quizzes/domino"
 private const val DOMINO_ROUTE = "$DOMINO_PATH?$GUIDE_ID={$GUIDE_ID}"
 private const val GAPS_PATH = "quizzes/gaps"
 private const val GAPS_ROUTE = "$GAPS_PATH?$GUIDE_ID={$GUIDE_ID}"
+private const val SUDOKU_ROUTE = "quizzes/sudoku"
 
 /** Pages about tenses and the verbs opened from them, all a part of the guides. The list may start as a map. */
 private const val TENSES_PATH = "tenses"
@@ -428,6 +434,9 @@ fun SpanigationApp(container: AppContainer) {
                         ExerciseEntry("gaps", R.string.gap_quiz_title, R.string.gap_quiz_summary) {
                             navigation.navigate(GAPS_PATH) { launchSingleTop = true }
                         },
+                        ExerciseEntry("sudoku", R.string.sudoku_title, R.string.sudoku_summary) {
+                            navigation.navigate(SUDOKU_ROUTE) { launchSingleTop = true }
+                        },
                     ),
                 )
             }
@@ -480,6 +489,34 @@ fun SpanigationApp(container: AppContainer) {
                     guides = shelf.refs,
                     onOpenGuide = { openGuideFromExercise(entry, it) },
                     backLabel = entry.backFromExercise,
+                )
+            }
+            composable(SUDOKU_ROUTE) {
+                val viewModel = viewModel {
+                    VerbSudokuViewModel(
+                        container.library, container.verbSudoku, container.sessions, container.speaker, container.starterDeck,
+                        container.timeSignals, Clock.systemUTC(), ZoneId::systemDefault, createSavedStateHandle(),
+                        container.storageScope, Random.Default::nextLong,
+                    )
+                }
+                ListeningWhileResumed(container.speaker)
+                LifecycleResumeEffect(viewModel) {
+                    viewModel.resume()
+                    onPauseOrDispose { viewModel.pause() }
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                LaunchedEffect(state.start) {
+                    if (state.start == SniperStart.OPENED) {
+                        viewModel.settle()
+                        openPractice()
+                    }
+                }
+                VerbSudokuScreen(
+                    state = state,
+                    actions = viewModel,
+                    onBack = { navigation.popBackStack(SUDOKU_ROUTE, inclusive = true) },
+                    onImport = openImport,
+                    onResumeRound = openPractice,
                 )
             }
             composable(QUIZ_ROUTE) {
@@ -747,14 +784,15 @@ fun SpanigationApp(container: AppContainer) {
                 ListeningWhileResumed(container.speaker)
                 SpeakingWhileResumed(container.speechInput, onPause = viewModel::stopMicrophone)
                 val state by viewModel.state.collectAsStateWithLifecycle()
-                // A round returns to the verb, the confusions or the progress it was started from, every other one to "Dzisiaj".
+                // A round returns to the verb, the confusions, the progress or the sudoku it was started from, every other one to "Dzisiaj".
                 val isFromVerb = remember { navigation.previousBackStackEntry?.arguments?.getString(VERB_ID) != null }
                 val isFromConfusions = remember { navigation.previousBackStackEntry?.destination?.route == CONFUSION_ROUTE }
                 val isFromProgress = remember { navigation.previousBackStackEntry?.destination?.route == Section.PROGRESS.route }
+                val isFromSudoku = remember { navigation.previousBackStackEntry?.destination?.route == SUDOKU_ROUTE }
                 val isFromSmart = remember { navigation.previousBackStackEntry?.destination?.route == SMART_ROUTE }
                 // Names the target, so a double tap cannot leave the app without any screen.
                 val leave: () -> Unit = {
-                    if (isFromVerb || isFromConfusions || isFromProgress || isFromSmart) {
+                    if (isFromVerb || isFromConfusions || isFromProgress || isFromSmart || isFromSudoku) {
                         navigation.popBackStack(PRACTICE_ROUTE, inclusive = true)
                     } else {
                         navigation.popBackStack(HOME_ROUTE, inclusive = false)
@@ -771,6 +809,7 @@ fun SpanigationApp(container: AppContainer) {
                         isFromVerb -> R.string.focus_back
                         isFromConfusions -> R.string.confusion_back
                         isFromSmart -> R.string.smart_back
+                        isFromSudoku -> R.string.sudoku_back
                         isFromProgress -> R.string.progress_back
                         else -> R.string.practice_back
                     },

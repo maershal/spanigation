@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import io.github.maershal.spanigation.domain.grammar.GuideTopic
 import io.github.maershal.spanigation.ui.confusion.cellColors
@@ -55,6 +56,17 @@ class PaletteContrastTest {
             for (colors in steps.distinct()) {
                 val ratio = contrast(colors.digit, colors.fill)
                 assertTrue("$name: number on ${colors.fill} is $ratio:1", ratio >= 4.5f && colors.fill.alpha == 1f)
+            }
+        }
+    }
+
+    /** Checked cells of the sudoku lie on a tenth of their own colour. */
+    @Test
+    fun checkedCellsReachRequiredContrast() {
+        for ((name, palette) in mapOf("light" to LightPalette, "dark" to DarkPalette)) {
+            for (color in listOf(palette.success, palette.help, palette.error)) {
+                val ratio = contrast(color, color.copy(alpha = 0.10f).compositeOver(palette.card))
+                assertTrue("$name: $color is $ratio:1", ratio >= 5.5f)
             }
         }
     }
