@@ -165,9 +165,9 @@ class CourseFlowTest {
     @Test
     fun levelIsPassedFromTheStartScreenAndLeadsToTheNext() {
         show()
-        waitFor("Poziom 1 z 32 · Presente: regularne -ar")
+        waitFor("Poziom 1 z 46 · Presente: regularne -ar")
         tap("Ścieżka nauki", isPart = true)
-        waitFor("Ukończone: 0 z 32 poziomów")
+        waitFor("Ukończone: 0 z 46 poziomów")
         openStep("Poziom 1 ·")
         waitFor("Presente: regularne -ar")
         tap("Zacznij quiz (5 pytań)")
@@ -176,7 +176,7 @@ class CourseFlowTest {
         waitFor("Samodzielnie poprawne: 5 z 5")
         assertEquals(listOf(1L, 0L), progressOf("L01"))
         tap("Wróć do ścieżki")
-        waitFor("Ukończone: 0 z 32 poziomów")
+        waitFor("Ukończone: 0 z 46 poziomów")
 
         openStep("Poziom 1 ·")
         waitFor("Ukończone quizy: 1")
@@ -191,14 +191,14 @@ class CourseFlowTest {
         tap("Następny krok")
         waitFor("Presente: regularne -er")
         go(Place.Path)
-        waitFor("Ukończone: 1 z 32 poziomów")
+        waitFor("Ukończone: 1 z 46 poziomów")
         compose.onNode(hasText("Poziom 1 ·", substring = true) and hasStateDescription("Ukończony")).assertExists()
         compose.onNode(hasText("Poziom 2 ·", substring = true) and hasStateDescription("Bieżący")).assertExists()
         openStep("Poziom 1 ·")
         waitFor("Ukończone quizy: 1 · Najlepszy wynik testu: 8/10")
         waitFor("Powtórz poziom")
         go(Place.Today)
-        waitFor("Poziom 2 z 32 · Presente: regularne -er")
+        waitFor("Poziom 2 z 46 · Presente: regularne -er")
     }
 
     @Test
@@ -321,7 +321,7 @@ class CourseFlowTest {
         go(Place.Round("L01", CourseMode.QUIZ))
         waitFor("Wszystkie karty tego kroku są wyłączone z ćwiczeń. Możesz je włączyć w Bibliotece.")
         tap("Wróć do ścieżki")
-        waitFor("Ukończone: 0 z 32 poziomów")
+        waitFor("Ukończone: 0 z 46 poziomów")
     }
 
     @Test

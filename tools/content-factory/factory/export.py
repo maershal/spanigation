@@ -6,7 +6,8 @@ from pathlib import Path
 
 from .engine import CATEGORIES, FIVE, conjugate, is_regular
 from .lexicon import (
-    CORE, FIFTH, FOURTH, NO_COMMANDS, NO_COMMANDS_FIFTH, NO_COMMANDS_SIXTH, NO_JUST_DONE, NO_PROGRESSIVE, NO_PROHIBITIONS,
+    CORE, FIFTH, FOURTH, NO_COMMANDS, NO_COMMANDS_FIFTH, NO_COMMANDS_SIXTH, NO_JUST_DONE,
+    NO_JUST_DONE_LATER, NO_PROGRESSIVE, NO_PROGRESSIVE_LATER, NO_PROHIBITIONS,
     NO_PROHIBITIONS_FIFTH, NO_PROHIBITIONS_SIXTH, SECOND, SIXTH, THIRD, Verb,
 )
 from .notes import NOTES
@@ -32,7 +33,9 @@ ACCEPTED = ("Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka
             "Sprawdzone przez AI (spanish-checker) 2026-12-24. ")
 NEWEST = ("Formy i objaśnienia z własnego silnika odmiany. Znaczenia napisane przez AI. "
           "Sprawdzone przez AI (spanish-checker) 2026-12-26. ")
-PUBLISHED_WAVES = frozenset({"A"})  # the owner's word from 2026-12-24
+# The owner's word from 2026-12-24 and 2026-12-26. The text stands in every pack of the wave.
+PUBLISHED_WAVES = {"A": ACCEPTED, "B": ACCEPTED.replace("2026-12-24", "2026-12-26")}
+TITLES = {"estar-gerundio": "estar + gerundio"}
 # One category in one pack, from the most useful to the rarest: wave, name, category, verbs without natural cards.
 WAVES = (
     ("A", "pluscuamperfecto", "ind.plup", frozenset()),
@@ -64,6 +67,7 @@ class Release:
     ranked: bool = False
     no_commands: frozenset[str] = frozenset()  # verbs of this pack that get no cards with commands
     no_prohibitions: frozenset[str] = frozenset()  # the same for prohibitions
+    left_out: frozenset[tuple[str, str]] = frozenset()  # the same for any category: its code and a verb
     says_no_commands: bool = False  # this pack itself says why verbs in no_commands have no commands
     only_gaps: bool = False  # instead of forms, says why verbs in no_commands have no commands
     only_unexplained: bool = False  # only forms that the engine leaves without blocks, with explanations written by hand
@@ -107,13 +111,17 @@ RELEASES = {release.id: release for release in (
     Release("czasowniki-431-550", "Czasowniki 431–550 – dziesięć czasów i trybów", NEWEST + FREQUENCY, TOOL.parents[1] / "content",
             tuple(c for _, c in START) + ("ind.fut", "imp.aff") + tuple(c for wave, _, c, _ in WAVES if wave == "A"), SIXTH, ranked=True,
             no_commands=NO_COMMANDS_SIXTH, no_prohibitions=NO_PROHIBITIONS_SIXTH, says_no_commands=True),
+    Release("czasowniki-401-550-kolejne-czasy", "Czasowniki 401–550 – sześć kolejnych czasów i konstrukcji", NEWEST + FREQUENCY,
+            TOOL.parents[1] / "content", tuple(c for wave, _, c, _ in WAVES if wave == "B"), FIFTH + SIXTH, ranked=True,
+            left_out=frozenset((c, v) for c, verbs in (("peri.estar_ger", NO_PROGRESSIVE_LATER), ("peri.acabar_de", NO_JUST_DONE_LATER))
+                               for v in verbs)),
     # The older packs stay as they are; this one only adds places to their verbs.
     Release("miejsca-w-rankingu-1-35", "Miejsca w rankingu – pierwsze 35 czasowników", FREQUENCY,
             TOOL.parents[1] / "content", (), CORE + SECOND, ranked=True),
     # The remaining fourteen categories. A wave moves from drafts to content/ only after the owner accepts it.
     *(Release(f"czasowniki-1-400-{name}",
-              "Zakazy – imperativo negativo" if category == "imp.neg" else f"400 czasowników – {name.replace('-', ' ')}",
-              (ACCEPTED if wave in PUBLISHED_WAVES else DRAFT) + FREQUENCY,
+              "Zakazy – imperativo negativo" if category == "imp.neg" else f"400 czasowników – {TITLES.get(name, name.replace('-', ' '))}",
+              PUBLISHED_WAVES.get(wave, DRAFT) + FREQUENCY,
               TOOL.parents[1] / "content" if wave in PUBLISHED_WAVES else TOOL / "out",
               (category,), tuple(v for v in LEARNT if v.lemma not in left_out), notes=True, ranked=True)
       for wave, name, category, left_out in WAVES),
@@ -188,7 +196,8 @@ def build_pack(release: Release) -> dict:
             continue
         for form in forms:
             if (form.category not in release.categories or (form.category == "imp.aff" and verb.lemma in release.no_commands)
-                    or (form.category == "imp.neg" and verb.lemma in release.no_prohibitions)):
+                    or (form.category == "imp.neg" and verb.lemma in release.no_prohibitions)
+                    or (form.category, verb.lemma) in release.left_out):
                 continue
             pack["forms"].append(_form(form))
             pack["builds"] += [_build(form, a.text, a.rule, a.blocks) for a in form.answers if a.blocks]

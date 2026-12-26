@@ -311,6 +311,117 @@ object CourseCatalog {
                 "a *pluscuamperfecto* mówi o tym, co stało się wcześniej niż inne zdarzenie w przeszłości.",
             guideId = "subjuntivo",
         ),
+        // No milestone after these: the library has no sentences with them yet.
+        Level(
+            33, "*Ir a* + bezokolicznik", VerbCategory.GOING_TO,
+            CourseRule(setOf(REGULAR), isPronominal = false, maxRank = FREQUENT),
+            "voy a hablar, vas a comer",
+            "Tak mówisz o planach i o tym, co zaraz się stanie. " +
+                "Odmieniasz tylko *ir* w *presente*: *voy, vas, va, vamos, vais, van*. Potem stoi *a* i bezokolicznik: *voy a hablar*.",
+        ),
+        Level(
+            34, "*Ir a*: czasowniki zwrotne", VerbCategory.GOING_TO,
+            CourseRule(setOf(REGULAR), isPronominal = true),
+            "me voy a levantar, voy a levantarme",
+            "Zaimek ma dwa poprawne miejsca: przed *ir* albo na końcu bezokolicznika. " +
+                "*Me voy a levantar* i *voy a levantarme* znaczą to samo. Zaimek nigdy nie stoi w środku: ani przed *a*, ani zaraz po nim.",
+            guideId = "zaimki-osobowe-i-ty",
+        ),
+        Level(
+            35, "*Acabar de* + bezokolicznik", VerbCategory.JUST_DONE,
+            CourseRule(setOf(REGULAR), maxRank = FREQUENT),
+            "acabo de llegar, acabas de comer",
+            "Tak mówisz, że coś stało się przed chwilą: *acabo de llegar* znaczy „właśnie przyszedłem” albo „właśnie przyszłam”. " +
+                "Odmieniasz tylko *acabar* w *presente*, chociaż po polsku jest czas przeszły.",
+        ),
+        Level(
+            36, "*Gerundio*: regularne", VerbCategory.GERUND,
+            CourseRule(setOf(REGULAR), isPronominal = false, maxRank = FREQUENT),
+            "hablando, comiendo",
+            "*Gerundio* mówi, że czynność trwa. Nie odmienia się przez osoby. " +
+                "Zamiast *-ar* jest *-ando*, a zamiast *-er* i *-ir* jest *-iendo*: *hablar* → *hablando*, *comer* → *comiendo*.",
+        ),
+        Level(
+            37, "*Gerundio*: nieregularne", VerbCategory.GERUND,
+            CourseRule(setOf(STEM, SPELLING), withUnexplained = true),
+            "pidiendo, leyendo, yendo",
+            "W części czasowników na *-ir* zmienia się samogłoska: *pedir* → *pidiendo*, *dormir* → *durmiendo*. " +
+                "Między samogłoskami zamiast *i* pisze się *y*: *leer* → *leyendo*. " +
+                "Osobno zapamiętaj *poder* → *pudiendo*, *ir* → *yendo* i *irse* → *yéndose*.",
+        ),
+        Level(
+            38, "*Gerundio*: czasowniki zwrotne", VerbCategory.GERUND,
+            CourseRule(setOf(IRREGULAR), isPronominal = true),
+            "levantándose, poniéndose",
+            "Zaimek dołącza się na końcu, dlatego pojawia się znak akcentu: *levantando* → *levantándose*. " +
+                "Tu ćwiczysz formę z *se*. Dla innych osób zmienia się zaimek: *levantándome*. " +
+                "Zmiany z poprzedniego poziomu zostają: *sintiéndose*.",
+            guideId = "zaimki-osobowe-i-ty",
+        ),
+        Level(
+            39, "*Estar* + *gerundio*: regularne", VerbCategory.PROGRESSIVE,
+            CourseRule(setOf(REGULAR), isPronominal = false, maxRank = FREQUENT),
+            "estoy hablando, estás comiendo",
+            "Tak mówisz o tym, co dzieje się właśnie teraz albo w ostatnich dniach: *estoy comiendo* znaczy „właśnie jem”. " +
+                "Odmieniasz tylko *estar*: *estoy, estás, está, estamos, estáis, están*. " +
+                "O planach na przyszłość tak się nie mówi.",
+        ),
+        Level(
+            40, "*Estar* + *gerundio*: czasowniki zwrotne", VerbCategory.PROGRESSIVE,
+            CourseRule(setOf(REGULAR), isPronominal = true),
+            "me estoy duchando, estoy duchándome",
+            "Zaimek stoi przed *estar* albo na końcu *gerundio*. " +
+                "W drugim przypadku potrzebny jest znak akcentu: *me estoy duchando*, ale *estoy duchándome*.",
+            guideId = "zaimki-osobowe-i-ty",
+        ),
+        Level(
+            41, "*Estar* + *gerundio*: nieregularne", VerbCategory.PROGRESSIVE,
+            CourseRule(setOf(STEM, SPELLING), withUnexplained = true),
+            "estoy durmiendo, estás leyendo",
+            "*Estar* odmienia się tak jak dotąd, a zmienia się tylko *gerundio*: *pidiendo, durmiendo, leyendo, yendo*. " +
+                "Zmiana jest ta sama we wszystkich osobach.",
+        ),
+        Level(
+            42, "*Participio*: regularne", VerbCategory.PARTICIPLE,
+            CourseRule(setOf(REGULAR), maxRank = FREQUENT),
+            "hablado, comido, vivido",
+            "Imiesłów znasz już z *perfecto*: *he hablado*. " +
+                "Zamiast *-ar* jest *-ado*, a zamiast *-er* i *-ir* jest *-ido*. " +
+                "Po *haber* się nie zmienia, a jako przymiotnik tak: *una puerta cerrada*.",
+        ),
+        Level(
+            43, "*Participio*: nieregularne", VerbCategory.PARTICIPLE,
+            CourseRule(setOf(IRREGULAR, ACCENT)),
+            "hecho, visto, leído",
+            "Nieregularnych imiesłowów jest niewiele, ale są częste: *hecho, dicho, visto, puesto, escrito, abierto, vuelto*. " +
+                "Gdy przed *-ido* stoi *a*, *e* lub *o*, na *í* jest znak akcentu: *leído*.",
+        ),
+        Level(
+            44, "*Subjuntivo imperfecto*: regularne", VerbCategory.SUBJUNCTIVE_IMPERFECT,
+            CourseRule(setOf(REGULAR), maxRank = FREQUENT),
+            "hablara, comieras",
+            "Weź formę *ellos* z *indefinido*, odrzuć *-ron* i dodaj *-ra*: *hablaron* → *hablara*. " +
+                "Formy na *-se* są tak samo poprawne: *hablase*. " +
+                "Dla *nosotros* jest znak akcentu: *habláramos*.",
+            guideId = "zdania-z-si",
+        ),
+        Level(
+            45, "*Subjuntivo imperfecto*: mocne rdzenie i wyjątki", VerbCategory.SUBJUNCTIVE_IMPERFECT,
+            CourseRule(setOf(IRREGULAR), withUnexplained = true),
+            "tuviera, hiciera, fuera",
+            "Reguła się nie zmienia, więc wystarczy znać *indefinido*: *tuvieron* → *tuviera*, *dijeron* → *dijera*. " +
+                "*Ser* i *ir* mają te same formy: *fuera*. " +
+                "Często spotkasz je po *si*: *si tuviera tiempo*.",
+            guideId = "zdania-z-si",
+        ),
+        Level(
+            46, "*Subjuntivo imperfecto*: *e → i, o → u, -y-*", VerbCategory.SUBJUNCTIVE_IMPERFECT,
+            CourseRule(setOf(STEM, SPELLING)),
+            "pidiera, durmiera, leyera",
+            "W *indefinido* te zmiany są tylko w trzeciej osobie, a tutaj we wszystkich: *pidieron* → *pidiera, pidieras, pidiéramos*. " +
+                "Tak samo jest z *y*: *leyeron* → *leyera*.",
+            guideId = "zdania-z-si",
+        ),
     )
 
     val levels: List<Level> = steps.filterIsInstance<Level>()

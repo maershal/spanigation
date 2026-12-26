@@ -18,25 +18,31 @@ import org.junit.Test
 /** Runs on the whole library that comes with the app. */
 class CourseCatalogTest {
     @Test
-    fun thereAre32LevelsAnd7MilestonesWithTheirOwnIds() {
-        assertEquals((1..32).toList(), CourseCatalog.levels.map { it.number })
+    fun thereAre46LevelsAnd7MilestonesWithTheirOwnIds() {
+        assertEquals((1..46).toList(), CourseCatalog.levels.map { it.number })
         assertEquals((1..7).toList(), CourseCatalog.milestones.map { it.number })
-        assertEquals(39, CourseCatalog.steps.map { it.id }.toSet().size)
+        assertEquals(53, CourseCatalog.steps.map { it.id }.toSet().size)
         assertEquals("L01", CourseCatalog.steps.first().id)
-        assertEquals("M7", CourseCatalog.steps.last().id)
+        assertEquals("L46", CourseCatalog.steps.last().id)
         assertEquals(
             listOf("L09" to "M1", "L16" to "M2", "L18" to "M3", "L20" to "M4", "L23" to "M5", "L27" to "M6", "L32" to "M7"),
             CourseCatalog.milestones.map { CourseCatalog.steps[CourseCatalog.steps.indexOf(it) - 1].id to it.id },
         )
     }
 
-    /** An older library without the four later tenses has no gap before them. */
+    /** An older library without the later tenses has no gap before them. */
     @Test
     fun laterTensesStandAtTheEnd() {
-        val later = setOf(VerbCategory.CONDITIONAL, VerbCategory.PROHIBITION, VerbCategory.SUBJUNCTIVE_PRESENT, VerbCategory.PLUPERFECT)
-        val first = CourseCatalog.steps.indexOfFirst { step -> step.categories.any { it in later } }
-        assertEquals("L24", CourseCatalog.steps[first].id)
-        assertTrue(CourseCatalog.steps.drop(first).all { step -> step.categories.all { it in later } })
+        val second = setOf(
+            VerbCategory.GOING_TO, VerbCategory.JUST_DONE, VerbCategory.GERUND, VerbCategory.PROGRESSIVE, VerbCategory.PARTICIPLE,
+            VerbCategory.SUBJUNCTIVE_IMPERFECT,
+        )
+        val first = setOf(VerbCategory.CONDITIONAL, VerbCategory.PROHIBITION, VerbCategory.SUBJUNCTIVE_PRESENT, VerbCategory.PLUPERFECT)
+        for ((later, start) in listOf(first + second to "L24", second to "L33")) {
+            val index = CourseCatalog.steps.indexOfFirst { step -> step.categories.any { it in later } }
+            assertEquals(start, CourseCatalog.steps[index].id)
+            assertTrue(CourseCatalog.steps.drop(index).all { step -> step.categories.all { it in later } })
+        }
     }
 
     @Test
@@ -50,10 +56,12 @@ class CourseCatalogTest {
         val expected = listOf(
             526, 355, 280, 213, 28, 46, 180, 123, 159, 1120, 180, 657, 313, 120, 58, 204,
             1216, 24, 1132, 168, 456, 225, 563, 1132, 168, 470, 881, 634, 748, 492, 1120, 180,
+            1108, 330, 1084, 167, 40, 54, 886, 252, 264, 188, 30, 988, 204, 252,
         )
         val verbs = listOf(
             88, 67, 49, 36, 9, 46, 48, 32, 50, 188, 30, 113, 58, 82, 29, 34,
             204, 4, 190, 28, 105, 45, 172, 190, 28, 94, 197, 107, 130, 106, 188, 30,
+            186, 55, 182, 167, 40, 54, 149, 42, 44, 188, 30, 166, 34, 42,
         )
         val found = CourseCatalog.levels.associateWith { formsOf(it) }
         assertEquals(expected, found.values.map { it.size })
@@ -82,9 +90,9 @@ class CourseCatalogTest {
     fun formsWithoutAnExplanationAreNotLost() {
         val categories = CourseCatalog.steps.flatMap { it.categories }.toSet()
         val unexplained = library.filter { !it.hasBuild && it.slot.category in categories }
-        assertEquals(61, unexplained.size)
+        assertEquals(94, unexplained.size)
         val byLevel = CourseCatalog.levels.associate { level -> level.id to formsOf(level).count { !it.hasBuild } }.filterValues { it > 0 }
-        assertEquals(mapOf("L27" to 25, "L30" to 36), byLevel)
+        assertEquals(mapOf("L27" to 25, "L30" to 36, "L37" to 3, "L41" to 12, "L45" to 18), byLevel)
     }
 
     @Test

@@ -258,17 +258,23 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 ## Po przewodnikach i szkicach 14 czasów (P09)
 - [x] Testy na emulatorze: siedem klas dotkniętych tą zmianą przeszło we wspólnym przebiegu z kolejnymi PR (2026-12-24).
 - [x] Fala A (*pluscuamperfecto*, *condicional*, zakazy, *subjuntivo presente*) w aplikacji za zgodą właściciela, po kontroli każdej paczki (decyzja 256).
-- [ ] Fale B i C, 10 paczek: kontrola `spanish-checker` każdej paczki i zgoda właściciela, potem dopisanie fali do `PUBLISHED_WAVES` i `APPROVED_LIBRARY`.
+- [x] Fala B (sześć paczek dla 1–400 i jedna dla 401–550) w aplikacji na polecenie właściciela, po kontroli każdej paczki (decyzja 322).
+- [ ] Fala C, 4 paczki: kontrola `spanish-checker` każdej paczki i zgoda właściciela, potem dopisanie fali do `PUBLISHED_WAVES` i `APPROVED_LIBRARY`.
+- [ ] Objaśnienia budowy dla 33 form z fali B, których wzorzec nie tłumaczy: *yendo*, *yéndose*, *estar* + *yendo*, *pudiendo*, *fuera*. Z fali A brakuje ich 61.
+- [ ] Zdania w czasach z fali B, a po nich kamień milowy za poziomem 46.
 - [x] Przykłady zdań (E02) obejmują czasy z fali A (`LATER_PACKS` w `examples_export.py`, 2026-12-26).
 - [ ] Od nowej paczki zdanie „Wymowa się nie zmienia” mogłoby brzmieć „Wymowa tej spółgłoski się nie zmienia”. Wspólne z zatwierdzonymi paczkami, więc osobna decyzja.
 - [ ] Uruchomić `factory compare` na komputerze z `private-data/wiktionary`. W chmurze tych plików nie ma. Czasów złożonych i konstrukcji to porównanie nie obejmuje.
 - [x] Decyzja właściciela: osobna, krótsza lista pominięć dla zakazów (decyzja 199).
 - [ ] Sprawdzić w dle.rae.es *friais*, *riais* i *imprimido*.
-- [ ] Czasowniki 401–550 nie mają jeszcze 10 czasów z fal B i C (cztery z fali A mają od 2026-12-26).
+- [ ] Czasowniki 401–550 nie mają jeszcze czterech czasów z fali C (pozostałe mają od 2026-12-26).
 - [ ] Na telefonie z TalkBackiem: czy wiersz tabeli końcówek jest jednym przystankiem i czyta go głos hiszpański.
-- [ ] Budżet pamięci przed wbudowaniem fal B i C; pomiary po fali A. Wszystkie 14 paczek to 17,7 MiB JSON, ok. 0,9 MiB po spakowaniu i 28 311 form:
-  - [x] rozmiar APK: fala A dodaje 0,35 MiB,
+- [ ] Budżet pamięci przed wbudowaniem fali C; pomiary po fali A. Wszystkie 14 paczek to 17,7 MiB JSON, ok. 0,9 MiB po spakowaniu i 28 311 form:
+  - [x] rozmiar APK: fala A dodaje 0,35 MiB, fala B 0,65 MiB,
   - [x] rozmiar bazy (emulator): fala A dodaje ok. 65%, z 12,1 do 19,9 MB,
+  - [x] rozmiar bazy (emulator): fala B dodaje ok. 58%, z 28,3 do 44,7 MB; kopia prywatna ma 51,4 MB zamiast ok. 25 MB, a zapis, sprawdzenie i odtworzenie trwają po ok. 40 s,
+  - [ ] Decyzja właściciela: czy kopia prywatna ma zapisywać tylko dane użytkownika, bez biblioteki, która jest w aplikacji (zmiana formatu),
+  - [ ] czas zapisu i odtworzenia kopii prywatnej z większą biblioteką, na telefonie,
   - [ ] czas i szczyt pamięci pierwszego wczytania na telefonie; na emulatorze czasy są zbyt rozrzucone, żeby porównać wersje,
   - [ ] czas ułożenia rundy i otwarcia „Zmień zestaw” przy ok. 43 tysiącach form,
   - [ ] czas otwarcia czasownika ze wszystkimi 20 czasami.
@@ -488,7 +494,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Przy zakazach dopisać do podpowiedzi pod pytaniem, że formę wpisuje się razem z *no*. Dziś mówi o tym tylko opis kroku.
 - [ ] Właściciel: potwierdzić, że poziomy regularne pomijają czasowniki z obocznością, np. *demostramos* (na razie decyzja koordynatora z 2026-12-26).
 - [x] Kamienie 6 i 7 pytają zdaniami z paczki `zdania-03` (2026-12-26).
-- [ ] Po zatwierdzeniu fal B i C dopisać poziomy na końcu `CourseCatalog`. Identyfikatory obecnych nie mogą się zmienić, bo są zapisane w bazie.
+- [ ] Po zatwierdzeniu fali C dopisać poziomy na końcu `CourseCatalog`. Identyfikatory obecnych nie mogą się zmienić, bo są zapisane w bazie.
 
 ## Po quizach „Jakie słowo pasuje?”
 - [x] Właściciel przyjął 80 zdań (2026-12-26).

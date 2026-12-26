@@ -201,6 +201,9 @@ _WEATHER = dict.fromkeys((*_NOT_THIRD, "3pl", "imp.aff", "imp.neg"), _ONLY_THIRD
 _SOLER = "Soler używa się prawie tylko w presente i imperfecto: suelo, solía."
 _NOT_SOLER = ("ind.pret", "ind.perf", "ind.plup", "ind.fut", "ind.futperf", "ind.cond", "ind.condperf", "imp.aff", "imp.neg",
               "peri.ir_a", "peri.estar_ger", "peri.acabar_de", "subj.perf", "subj.impf", "subj.plup", "nf.ger", "nf.part")
+# "Imperfecto" alone would deny itself in the table of imperfecto de subjuntivo, and the forms do exist.
+_SOLER_SUBJUNCTIVE = ("Soler używa się głównie w presente i imperfecto trybu oznajmującego: suelo, solía. "
+                      "Formy soliera i soliese istnieją, ale są rzadkie, dlatego ich tu nie ćwiczysz.")
 _IR = next(verb for verb in CORE if verb.lemma == "ir").full
 
 # Verbs up to A2 and early B1: the next families of the ranking and everyday words that rank low or not at all
@@ -480,7 +483,7 @@ FOURTH = (
     Verb("sentirse", "czuć się", change=("e", "ie")),
     Verb("separarse", "rozstawać się, oddzielać się"),
     Verb("significar", "znaczyć, oznaczać"),
-    Verb("soler", "mieć zwyczaj, zwykle (coś robić)", change=("o", "ue"), gaps=dict.fromkeys(_NOT_SOLER, _SOLER)),
+    Verb("soler", "mieć zwyczaj, zwykle (coś robić)", change=("o", "ue"), gaps=dict.fromkeys(_NOT_SOLER, _SOLER) | {"subj.impf": _SOLER_SUBJUNCTIVE}),
     Verb("solucionar", "rozwiązywać (problem)"),
     Verb("sonar", "brzmieć; dzwonić (np. o telefonie)", change=("o", "ue")),
     Verb("soñar", "śnić, marzyć", change=("o", "ue")),
@@ -682,13 +685,20 @@ NO_PROGRESSIVE = frozenset("""
     merecer parecer parecerse pertenecer poder preferir querer saber significar valer
 """.split())
 # Nor have they just happened: acabo de costar. Acabo de saberlo is natural, but it means that somebody has found out.
-NO_JUST_DONE = NO_PROGRESSIVE | {"desear", "doler", "durar", "necesitar", "pretender", "tardar"}
+NO_JUST_DONE = NO_PROGRESSIVE | {"confiar", "conservar", "creer", "desear", "doler", "durar", "necesitar", "pretender", "suponer", "tardar"}
 NO_COMMANDS_FIFTH = frozenset({"causar", "constituir", "poseer", "surgir"})
 NO_PROHIBITIONS_FIFTH = NO_COMMANDS_FIFTH - {"causar"}  # no causes problemas
 NO_COMMANDS_SIXTH = frozenset("""
     cometer convenir desconocer fallecer heredar lamentar padecer percibir requerir sobrar temer
 """.split())
 NO_PROHIBITIONS_SIXTH = NO_COMMANDS_SIXTH - {"cometer", "lamentar", "temer"}  # no temas
+# Of the verbs 401-550, in the same sense as above.
+NO_PROGRESSIVE_LATER = frozenset("""
+    constituir convenir desconocer disponer permanecer poseer requerir sobrar temer
+""".split())
+NO_JUST_DONE_LATER = (NO_PROGRESSIVE_LATER - {"constituir"}) | {
+    "amar", "contener", "lamentar", "padecer", "proceder", "procurar", "soportar",
+}
 
 # Verbs that only test the rules. They have no meanings and are never exported.
 PROBES = (

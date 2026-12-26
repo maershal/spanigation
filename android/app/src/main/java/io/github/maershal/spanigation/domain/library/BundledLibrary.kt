@@ -66,6 +66,14 @@ val APPROVED_LIBRARY = listOf(
     PackRelease("w-zdaniu-01", "f8e132b63629553ecf87f74e074fa8e8dfe3c40e1b1af84f4972e9b5fcae74f6"),
     // The same day: the four later tenses for the other 300 of the first 400 verbs, on the owner's order and on the same terms.
     PackRelease("przyklady-101-400-nowsze-czasy", "c7ee0444862706245b9a4429b314cbf7d36c9f8d4c14e2794d0092917734530c"),
+    // Six more tenses and constructions for all 550 verbs, ordered by the owner on 2026-12-26 as the second of three waves.
+    PackRelease("czasowniki-1-400-ir-a", "d81b22acf9458a12c0e53fb174e5584ed876396d7cdaae0a578e3f4ef7272a82"),
+    PackRelease("czasowniki-1-400-acabar-de", "fd4474cfcaf96066f5aed4fddfd5e9bf9a58e1fb614cf0f084e0b6d7f3e0b27a"),
+    PackRelease("czasowniki-1-400-gerundio", "44f40febaf83eaa7fbfb594566303b849c2d7294d3988868e2af4d7158d1641d"),
+    PackRelease("czasowniki-1-400-estar-gerundio", "698ef5f13d149b30d95fc115d6c620caa2baf6906ff631677770fcf65e7411c7"),
+    PackRelease("czasowniki-1-400-participio", "7751fd7ef9f955fe5be4918f167639f104a05bd0302bfd1c285a8c2125d5630b"),
+    PackRelease("czasowniki-1-400-subjuntivo-imperfecto", "45a82f6f17f4c394bd623e88faf402e3a7b24fcbb78c0ad97dc826d6aaaff896"),
+    PackRelease("czasowniki-401-550-kolejne-czasy", "4b2f0825f8554ca94560fc150498a960668976635404c81cc938e86869429b1d"),
 )
 
 /** Approved packs that come with the app but are not in the library, e.g. because it is older than they are. */

@@ -3,7 +3,7 @@
  "packId": "czasowniki-1-400-acabar-de",
  "titlePl": "400 czasowników – acabar de",
  "locale": "es-ES",
- "source": "Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka napisane przez AI. Szkic, niezatwierdzony do nauki. Kolejność: częstość w wybranych źródłach, własne obliczenie z korpusów COR92 (Språkbanken) i ParlaMint-ES 5.0 (CLARIN.SI), oba CC BY 4.0.",
+ "source": "Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-26. Kolejność: częstość w wybranych źródłach, własne obliczenie z korpusów COR92 (Språkbanken) i ParlaMint-ES 5.0 (CLARIN.SI), oba CC BY 4.0.",
  "verbs": [
   {
    "id": "conseguir",
@@ -310,13 +310,6 @@
    "rank": 33
   },
   {
-   "id": "creer",
-   "lemma": "creer",
-   "pl": "wierzyć; sądzić, uważać",
-   "regularity": "irregular",
-   "rank": 13
-  },
-  {
    "id": "cumplir",
    "lemma": "cumplir",
    "pl": "spełniać; kończyć (lata)",
@@ -618,13 +611,6 @@
    "pl": "wchodzić (na górę), wsiadać; podnosić",
    "regularity": "regular",
    "rank": 78
-  },
-  {
-   "id": "suponer",
-   "lemma": "suponer",
-   "pl": "przypuszczać, zakładać; oznaczać, pociągać za sobą",
-   "regularity": "irregular",
-   "rank": 63
   },
   {
    "id": "terminar",
@@ -1162,25 +1148,11 @@
    "rank": 353
   },
   {
-   "id": "confiar",
-   "lemma": "confiar",
-   "pl": "ufać",
-   "regularity": "irregular",
-   "rank": 352
-  },
-  {
    "id": "confirmar",
    "lemma": "confirmar",
    "pl": "potwierdzać",
    "regularity": "regular",
    "rank": 305
-  },
-  {
-   "id": "conservar",
-   "lemma": "conservar",
-   "pl": "zachowywać, przechowywać",
-   "regularity": "regular",
-   "rank": 392
   },
   {
    "id": "construir",
@@ -4921,60 +4893,6 @@
    ]
   },
   {
-   "id": "creer.peri.acabar_de.1sg",
-   "verbId": "creer",
-   "category": "peri.acabar_de",
-   "person": "1sg",
-   "answers": [
-    "acabo de creer"
-   ]
-  },
-  {
-   "id": "creer.peri.acabar_de.2sg",
-   "verbId": "creer",
-   "category": "peri.acabar_de",
-   "person": "2sg",
-   "answers": [
-    "acabas de creer"
-   ]
-  },
-  {
-   "id": "creer.peri.acabar_de.3sg",
-   "verbId": "creer",
-   "category": "peri.acabar_de",
-   "person": "3sg",
-   "answers": [
-    "acaba de creer"
-   ]
-  },
-  {
-   "id": "creer.peri.acabar_de.1pl",
-   "verbId": "creer",
-   "category": "peri.acabar_de",
-   "person": "1pl",
-   "answers": [
-    "acabamos de creer"
-   ]
-  },
-  {
-   "id": "creer.peri.acabar_de.2pl",
-   "verbId": "creer",
-   "category": "peri.acabar_de",
-   "person": "2pl",
-   "answers": [
-    "acabáis de creer"
-   ]
-  },
-  {
-   "id": "creer.peri.acabar_de.3pl",
-   "verbId": "creer",
-   "category": "peri.acabar_de",
-   "person": "3pl",
-   "answers": [
-    "acaban de creer"
-   ]
-  },
-  {
    "id": "cumplir.peri.acabar_de.1sg",
    "verbId": "cumplir",
    "category": "peri.acabar_de",
@@ -7270,60 +7188,6 @@
    "person": "3pl",
    "answers": [
     "acaban de subir"
-   ]
-  },
-  {
-   "id": "suponer.peri.acabar_de.1sg",
-   "verbId": "suponer",
-   "category": "peri.acabar_de",
-   "person": "1sg",
-   "answers": [
-    "acabo de suponer"
-   ]
-  },
-  {
-   "id": "suponer.peri.acabar_de.2sg",
-   "verbId": "suponer",
-   "category": "peri.acabar_de",
-   "person": "2sg",
-   "answers": [
-    "acabas de suponer"
-   ]
-  },
-  {
-   "id": "suponer.peri.acabar_de.3sg",
-   "verbId": "suponer",
-   "category": "peri.acabar_de",
-   "person": "3sg",
-   "answers": [
-    "acaba de suponer"
-   ]
-  },
-  {
-   "id": "suponer.peri.acabar_de.1pl",
-   "verbId": "suponer",
-   "category": "peri.acabar_de",
-   "person": "1pl",
-   "answers": [
-    "acabamos de suponer"
-   ]
-  },
-  {
-   "id": "suponer.peri.acabar_de.2pl",
-   "verbId": "suponer",
-   "category": "peri.acabar_de",
-   "person": "2pl",
-   "answers": [
-    "acabáis de suponer"
-   ]
-  },
-  {
-   "id": "suponer.peri.acabar_de.3pl",
-   "verbId": "suponer",
-   "category": "peri.acabar_de",
-   "person": "3pl",
-   "answers": [
-    "acaban de suponer"
    ]
   },
   {
@@ -11455,60 +11319,6 @@
    ]
   },
   {
-   "id": "confiar.peri.acabar_de.1sg",
-   "verbId": "confiar",
-   "category": "peri.acabar_de",
-   "person": "1sg",
-   "answers": [
-    "acabo de confiar"
-   ]
-  },
-  {
-   "id": "confiar.peri.acabar_de.2sg",
-   "verbId": "confiar",
-   "category": "peri.acabar_de",
-   "person": "2sg",
-   "answers": [
-    "acabas de confiar"
-   ]
-  },
-  {
-   "id": "confiar.peri.acabar_de.3sg",
-   "verbId": "confiar",
-   "category": "peri.acabar_de",
-   "person": "3sg",
-   "answers": [
-    "acaba de confiar"
-   ]
-  },
-  {
-   "id": "confiar.peri.acabar_de.1pl",
-   "verbId": "confiar",
-   "category": "peri.acabar_de",
-   "person": "1pl",
-   "answers": [
-    "acabamos de confiar"
-   ]
-  },
-  {
-   "id": "confiar.peri.acabar_de.2pl",
-   "verbId": "confiar",
-   "category": "peri.acabar_de",
-   "person": "2pl",
-   "answers": [
-    "acabáis de confiar"
-   ]
-  },
-  {
-   "id": "confiar.peri.acabar_de.3pl",
-   "verbId": "confiar",
-   "category": "peri.acabar_de",
-   "person": "3pl",
-   "answers": [
-    "acaban de confiar"
-   ]
-  },
-  {
    "id": "confirmar.peri.acabar_de.1sg",
    "verbId": "confirmar",
    "category": "peri.acabar_de",
@@ -11560,60 +11370,6 @@
    "person": "3pl",
    "answers": [
     "acaban de confirmar"
-   ]
-  },
-  {
-   "id": "conservar.peri.acabar_de.1sg",
-   "verbId": "conservar",
-   "category": "peri.acabar_de",
-   "person": "1sg",
-   "answers": [
-    "acabo de conservar"
-   ]
-  },
-  {
-   "id": "conservar.peri.acabar_de.2sg",
-   "verbId": "conservar",
-   "category": "peri.acabar_de",
-   "person": "2sg",
-   "answers": [
-    "acabas de conservar"
-   ]
-  },
-  {
-   "id": "conservar.peri.acabar_de.3sg",
-   "verbId": "conservar",
-   "category": "peri.acabar_de",
-   "person": "3sg",
-   "answers": [
-    "acaba de conservar"
-   ]
-  },
-  {
-   "id": "conservar.peri.acabar_de.1pl",
-   "verbId": "conservar",
-   "category": "peri.acabar_de",
-   "person": "1pl",
-   "answers": [
-    "acabamos de conservar"
-   ]
-  },
-  {
-   "id": "conservar.peri.acabar_de.2pl",
-   "verbId": "conservar",
-   "category": "peri.acabar_de",
-   "person": "2pl",
-   "answers": [
-    "acabáis de conservar"
-   ]
-  },
-  {
-   "id": "conservar.peri.acabar_de.3pl",
-   "verbId": "conservar",
-   "category": "peri.acabar_de",
-   "person": "3pl",
-   "answers": [
-    "acaban de conservar"
    ]
   },
   {
@@ -26842,96 +26598,6 @@
    ]
   },
   {
-   "formId": "creer.peri.acabar_de.1sg",
-   "answer": "acabo de creer",
-   "rulePl": "Połącz acabo (forma acabar), przyimek de i bezokolicznik creer.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabo de "
-    },
-    {
-     "op": "keep",
-     "text": "creer"
-    }
-   ]
-  },
-  {
-   "formId": "creer.peri.acabar_de.2sg",
-   "answer": "acabas de creer",
-   "rulePl": "Połącz acabas (forma acabar), przyimek de i bezokolicznik creer.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabas de "
-    },
-    {
-     "op": "keep",
-     "text": "creer"
-    }
-   ]
-  },
-  {
-   "formId": "creer.peri.acabar_de.3sg",
-   "answer": "acaba de creer",
-   "rulePl": "Połącz acaba (forma acabar), przyimek de i bezokolicznik creer.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acaba de "
-    },
-    {
-     "op": "keep",
-     "text": "creer"
-    }
-   ]
-  },
-  {
-   "formId": "creer.peri.acabar_de.1pl",
-   "answer": "acabamos de creer",
-   "rulePl": "Połącz acabamos (forma acabar), przyimek de i bezokolicznik creer.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabamos de "
-    },
-    {
-     "op": "keep",
-     "text": "creer"
-    }
-   ]
-  },
-  {
-   "formId": "creer.peri.acabar_de.2pl",
-   "answer": "acabáis de creer",
-   "rulePl": "Połącz acabáis (forma acabar), przyimek de i bezokolicznik creer.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabáis de "
-    },
-    {
-     "op": "keep",
-     "text": "creer"
-    }
-   ]
-  },
-  {
-   "formId": "creer.peri.acabar_de.3pl",
-   "answer": "acaban de creer",
-   "rulePl": "Połącz acaban (forma acabar), przyimek de i bezokolicznik creer.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acaban de "
-    },
-    {
-     "op": "keep",
-     "text": "creer"
-    }
-   ]
-  },
-  {
    "formId": "cumplir.peri.acabar_de.1sg",
    "answer": "acabo de cumplir",
    "rulePl": "Połącz acabo (forma acabar), przyimek de i bezokolicznik cumplir.",
@@ -31006,96 +30672,6 @@
     {
      "op": "keep",
      "text": "subir"
-    }
-   ]
-  },
-  {
-   "formId": "suponer.peri.acabar_de.1sg",
-   "answer": "acabo de suponer",
-   "rulePl": "Połącz acabo (forma acabar), przyimek de i bezokolicznik suponer.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabo de "
-    },
-    {
-     "op": "keep",
-     "text": "suponer"
-    }
-   ]
-  },
-  {
-   "formId": "suponer.peri.acabar_de.2sg",
-   "answer": "acabas de suponer",
-   "rulePl": "Połącz acabas (forma acabar), przyimek de i bezokolicznik suponer.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabas de "
-    },
-    {
-     "op": "keep",
-     "text": "suponer"
-    }
-   ]
-  },
-  {
-   "formId": "suponer.peri.acabar_de.3sg",
-   "answer": "acaba de suponer",
-   "rulePl": "Połącz acaba (forma acabar), przyimek de i bezokolicznik suponer.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acaba de "
-    },
-    {
-     "op": "keep",
-     "text": "suponer"
-    }
-   ]
-  },
-  {
-   "formId": "suponer.peri.acabar_de.1pl",
-   "answer": "acabamos de suponer",
-   "rulePl": "Połącz acabamos (forma acabar), przyimek de i bezokolicznik suponer.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabamos de "
-    },
-    {
-     "op": "keep",
-     "text": "suponer"
-    }
-   ]
-  },
-  {
-   "formId": "suponer.peri.acabar_de.2pl",
-   "answer": "acabáis de suponer",
-   "rulePl": "Połącz acabáis (forma acabar), przyimek de i bezokolicznik suponer.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabáis de "
-    },
-    {
-     "op": "keep",
-     "text": "suponer"
-    }
-   ]
-  },
-  {
-   "formId": "suponer.peri.acabar_de.3pl",
-   "answer": "acaban de suponer",
-   "rulePl": "Połącz acaban (forma acabar), przyimek de i bezokolicznik suponer.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acaban de "
-    },
-    {
-     "op": "keep",
-     "text": "suponer"
     }
    ]
   },
@@ -39592,96 +39168,6 @@
    ]
   },
   {
-   "formId": "confiar.peri.acabar_de.1sg",
-   "answer": "acabo de confiar",
-   "rulePl": "Połącz acabo (forma acabar), przyimek de i bezokolicznik confiar.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabo de "
-    },
-    {
-     "op": "keep",
-     "text": "confiar"
-    }
-   ]
-  },
-  {
-   "formId": "confiar.peri.acabar_de.2sg",
-   "answer": "acabas de confiar",
-   "rulePl": "Połącz acabas (forma acabar), przyimek de i bezokolicznik confiar.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabas de "
-    },
-    {
-     "op": "keep",
-     "text": "confiar"
-    }
-   ]
-  },
-  {
-   "formId": "confiar.peri.acabar_de.3sg",
-   "answer": "acaba de confiar",
-   "rulePl": "Połącz acaba (forma acabar), przyimek de i bezokolicznik confiar.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acaba de "
-    },
-    {
-     "op": "keep",
-     "text": "confiar"
-    }
-   ]
-  },
-  {
-   "formId": "confiar.peri.acabar_de.1pl",
-   "answer": "acabamos de confiar",
-   "rulePl": "Połącz acabamos (forma acabar), przyimek de i bezokolicznik confiar.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabamos de "
-    },
-    {
-     "op": "keep",
-     "text": "confiar"
-    }
-   ]
-  },
-  {
-   "formId": "confiar.peri.acabar_de.2pl",
-   "answer": "acabáis de confiar",
-   "rulePl": "Połącz acabáis (forma acabar), przyimek de i bezokolicznik confiar.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabáis de "
-    },
-    {
-     "op": "keep",
-     "text": "confiar"
-    }
-   ]
-  },
-  {
-   "formId": "confiar.peri.acabar_de.3pl",
-   "answer": "acaban de confiar",
-   "rulePl": "Połącz acaban (forma acabar), przyimek de i bezokolicznik confiar.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acaban de "
-    },
-    {
-     "op": "keep",
-     "text": "confiar"
-    }
-   ]
-  },
-  {
    "formId": "confirmar.peri.acabar_de.1sg",
    "answer": "acabo de confirmar",
    "rulePl": "Połącz acabo (forma acabar), przyimek de i bezokolicznik confirmar.",
@@ -39768,96 +39254,6 @@
     {
      "op": "keep",
      "text": "confirmar"
-    }
-   ]
-  },
-  {
-   "formId": "conservar.peri.acabar_de.1sg",
-   "answer": "acabo de conservar",
-   "rulePl": "Połącz acabo (forma acabar), przyimek de i bezokolicznik conservar.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabo de "
-    },
-    {
-     "op": "keep",
-     "text": "conservar"
-    }
-   ]
-  },
-  {
-   "formId": "conservar.peri.acabar_de.2sg",
-   "answer": "acabas de conservar",
-   "rulePl": "Połącz acabas (forma acabar), przyimek de i bezokolicznik conservar.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabas de "
-    },
-    {
-     "op": "keep",
-     "text": "conservar"
-    }
-   ]
-  },
-  {
-   "formId": "conservar.peri.acabar_de.3sg",
-   "answer": "acaba de conservar",
-   "rulePl": "Połącz acaba (forma acabar), przyimek de i bezokolicznik conservar.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acaba de "
-    },
-    {
-     "op": "keep",
-     "text": "conservar"
-    }
-   ]
-  },
-  {
-   "formId": "conservar.peri.acabar_de.1pl",
-   "answer": "acabamos de conservar",
-   "rulePl": "Połącz acabamos (forma acabar), przyimek de i bezokolicznik conservar.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabamos de "
-    },
-    {
-     "op": "keep",
-     "text": "conservar"
-    }
-   ]
-  },
-  {
-   "formId": "conservar.peri.acabar_de.2pl",
-   "answer": "acabáis de conservar",
-   "rulePl": "Połącz acabáis (forma acabar), przyimek de i bezokolicznik conservar.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acabáis de "
-    },
-    {
-     "op": "keep",
-     "text": "conservar"
-    }
-   ]
-  },
-  {
-   "formId": "conservar.peri.acabar_de.3pl",
-   "answer": "acaban de conservar",
-   "rulePl": "Połącz acaban (forma acabar), przyimek de i bezokolicznik conservar.",
-   "blocks": [
-    {
-     "op": "add",
-     "text": "acaban de "
-    },
-    {
-     "op": "keep",
-     "text": "conservar"
     }
    ]
   },

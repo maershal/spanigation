@@ -10,6 +10,7 @@ import pytest
 from factory.check import problems
 from factory.drafts import digest
 from factory.examples_build import build, build_files, read_accepted, split
+from factory.export import WAVES
 from factory.examples_export import APPROVED, CONTENT, FIFTH_PACK, SILENT, InputError, LATER, LATER_PACKS, Library, approved, cut, everything, export_batches, join, targets
 from factory.examples_validate import RULE_OF, RULES, check_item, read_batch, sentence_key, validate, validate_files, voseo
 from factory.export import TOOL
@@ -59,10 +60,12 @@ def test_library_has_the_same_packs_in_the_same_order_as_the_app():
     listed = re.findall(r'PackRelease\("([^"]+)"', KOTLIN.read_text("utf-8"))
     used = [*APPROVED, FIFTH_PACK, *LATER_PACKS]
     assert [name for name in ["talia-startowa-01", *listed] if name in used] == used
-    # A pack left out here must not know any other verb or form.
+    # A pack left out here must not know any other verb, nor a form of a tense that has sentences.
     whole = join(json.loads((CONTENT / f"{name}.json").read_text("utf-8")) for name in ["talia-startowa-01", *listed])
     exported = everything()
-    assert whole.verbs == exported.verbs and whole.forms == exported.forms
+    silent = {category for wave, _, category, _ in WAVES if wave == "B"}
+    forms = {id_: form for id_, form in whole.forms.items() if form["category"] not in silent}
+    assert whole.verbs == exported.verbs and forms == exported.forms
     assert len(APPROVED) == 21
 
 

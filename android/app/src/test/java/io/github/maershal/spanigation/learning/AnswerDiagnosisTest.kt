@@ -83,7 +83,7 @@ class AnswerDiagnosisTest {
         val rules = forms.values.flatMap { it.answers }.flatMap { answerKey(it).split(' ') }.filter(AccentRule::hasMark)
             .groupBy(AccentRule::of)
         assertEquals(
-            mapOf(AccentRule.DIACRITIC_MONO to 6, AccentRule.HIATUS to 8036, AccentRule.AGUDA to 5878, AccentRule.ESDRUJULA to 533),
+            mapOf(AccentRule.DIACRITIC_MONO to 6, AccentRule.HIATUS to 8106, AccentRule.AGUDA to 8682, AccentRule.ESDRUJULA to 1994),
             rules.mapValues { it.value.size }.toSortedMap(),
         )
         assertEquals(setOf("dé", "sé"), rules.getValue(AccentRule.DIACRITIC_MONO).toSet())

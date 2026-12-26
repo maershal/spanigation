@@ -3,7 +3,7 @@
  "packId": "czasowniki-1-400-ir-a",
  "titlePl": "400 czasowników – ir a",
  "locale": "es-ES",
- "source": "Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka napisane przez AI. Szkic, niezatwierdzony do nauki. Kolejność: częstość w wybranych źródłach, własne obliczenie z korpusów COR92 (Språkbanken) i ParlaMint-ES 5.0 (CLARIN.SI), oba CC BY 4.0.",
+ "source": "Formy i objaśnienia z własnego silnika odmiany. Znaczenia i notka napisane przez AI. Sprawdzone przez AI (spanish-checker) 2026-12-26. Kolejność: częstość w wybranych źródłach, własne obliczenie z korpusów COR92 (Språkbanken) i ParlaMint-ES 5.0 (CLARIN.SI), oba CC BY 4.0.",
  "verbs": [
   {
    "id": "conseguir",

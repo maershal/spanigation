@@ -473,8 +473,8 @@ class LibraryRepositoryTest {
         val all = ids(*ChangeKind.entries.toTypedArray())
         assertEquals(all, each.flatten().toSet())
         val unexplained = repository.formCandidates(FormFilter(withAdvanced = true)).map { it.formId } - all
-        assertEquals(61, unexplained.size)
-        assertEquals(setOf("dar", "estar", "haber", "ir", "irse", "ser"), unexplained.map { it.substringBefore('.') }.toSet())
+        assertEquals(94, unexplained.size)
+        assertEquals(setOf("dar", "estar", "haber", "ir", "irse", "poder", "ser"), unexplained.map { it.substringBefore('.') }.toSet())
         assertEquals(all.size, repository.countFormPool(FormFilter(changeKinds = ChangeKind.entries.toSet(), withAdvanced = true)).cards)
     }
 

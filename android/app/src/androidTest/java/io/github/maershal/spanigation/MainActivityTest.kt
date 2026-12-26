@@ -85,7 +85,7 @@ class MainActivityTest {
 
     @Test
     fun newInstallationHasTheWholeApprovedLibrary() {
-        val counts = composeRule.activity.getString(R.string.library_counts, 550, 31052, 31018, 10, 370)
+        val counts = composeRule.activity.getString(R.string.library_counts, 550, 44725, 48874, 16, 370)
         openSettings()
         waitFor(counts)
         composeRule.onNodeWithText(counts).performScrollTo().assertIsDisplayed()
@@ -195,16 +195,16 @@ class MainActivityTest {
     @Test
     fun setChosenOnItsScreenIsUsedAndSurvivesRecreation() {
         tap("Zmień zestaw")
-        waitFor("W zestawie: 31052 karty · 550 czasowników")
+        waitFor("W zestawie: 44725 kart · 550 czasowników")
         openRow("Osoby i zaimki")
         toggle("Wszystkie osoby")
         toggle("tú")
         // In the sheet and in the bar below it.
-        composeRule.waitUntilAtLeastOneExists(hasText("W zestawie: 5327 kart · 545 czasowników"), TIMEOUT)
+        composeRule.waitUntilAtLeastOneExists(hasText("W zestawie: 7418 kart · 545 czasowników"), TIMEOUT)
         composeRule.activityRule.scenario.recreate()
-        composeRule.waitUntilAtLeastOneExists(hasText("W zestawie: 5327 kart · 545 czasowników") and hasAnyAncestor(isDialog()), TIMEOUT)
+        composeRule.waitUntilAtLeastOneExists(hasText("W zestawie: 7418 kart · 545 czasowników") and hasAnyAncestor(isDialog()), TIMEOUT)
         closeSheet()
-        waitFor("W zestawie: 5327 kart · 545 czasowników")
+        waitFor("W zestawie: 7418 kart · 545 czasowników")
         composeRule.onNode(hasText("Ćwicz") and hasClickAction()).performClick()
         composeRule.waitUntilExactlyOneExists(hasText("Karta 1 z", substring = true), TIMEOUT)
         assertEquals(0L, read("SELECT COUNT(*) FROM session_occurrences WHERE itemId NOT LIKE '%.2sg' AND sessionId IN (SELECT id FROM sessions WHERE openKind IS NOT NULL)") {
@@ -215,7 +215,7 @@ class MainActivityTest {
         tap("Zakończ rundę")
         tap("Zmień zestaw")
         tap("Wyczyść ograniczenia")
-        waitFor("W zestawie: 31052 karty · 550 czasowników")
+        waitFor("W zestawie: 44725 kart · 550 czasowników")
         composeRule.onNode(hasText("Ćwicz") and hasClickAction()).performClick()
         composeRule.waitUntilExactlyOneExists(hasText("Karta 1 z", substring = true), TIMEOUT)
         back()
@@ -390,7 +390,7 @@ class MainActivityTest {
         composeRule.waitUntilExactlyOneExists(card, TIMEOUT)
         composeRule.onNode(card).performScrollTo().performClick()
         composeRule.waitUntilExactlyOneExists(section("Dzisiaj") and isSelected(), TIMEOUT)
-        val step = hasText("Poziom 32", substring = true) and hasClickAction()
+        val step = hasText("Poziom 46", substring = true) and hasClickAction()
         composeRule.waitUntilExactlyOneExists(hasScrollToNodeAction(), TIMEOUT)
         composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(step)
         composeRule.onNode(step).performClick()
