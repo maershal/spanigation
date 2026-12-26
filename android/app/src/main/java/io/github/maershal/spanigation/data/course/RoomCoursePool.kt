@@ -13,7 +13,6 @@ import io.github.maershal.spanigation.domain.course.CourseForm
 import io.github.maershal.spanigation.domain.course.CourseItem
 import io.github.maershal.spanigation.domain.course.CoursePool
 import io.github.maershal.spanigation.domain.course.CourseStep
-import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import java.util.concurrent.ConcurrentHashMap
@@ -52,21 +51,16 @@ class RoomCoursePool(
             }
         }.distinctUntilChanged()
 
-    override suspend fun items(step: CourseStep): List<CourseItem> = when (step.itemKind) {
-        ItemKind.EXERCISE -> {
+    override suspend fun items(step: CourseStep): List<CourseItem> = when (step) {
+        is CourseStep.Milestone -> {
             val sentences = library.exerciseCandidates(filterOf(step))
             val topics = library.exercisesById(sentences.map { it.exerciseId }).mapValues { it.value.exercise.topic }
             sentences.filter { topics[it.exerciseId] !in CourseCatalog.OTHER_TOPICS }.map { CourseItem(it.exerciseId, it.target) }
         }
-        ItemKind.FORM -> {
+        is CourseStep.Level -> {
             val candidates = library.formCandidates(filterOf(step))
-            when (step) {
-                is CourseStep.Milestone -> candidates
-                is CourseStep.Level -> {
-                    val forms = classified(step.category, candidates.map { it.formId })
-                    candidates.filter { forms[it.formId]?.let(step.rule::accepts) == true }
-                }
-            }.map { CourseItem(it.formId, it.slot) }
+            val forms = classified(step.category, candidates.map { it.formId })
+            candidates.filter { forms[it.formId]?.let(step.rule::accepts) == true }.map { CourseItem(it.formId, it.slot) }
         }
     }
 
@@ -83,10 +77,11 @@ class RoomCoursePool(
             dao.courseForms(category.code) to builds.groupBy { it.formId }
         }
         return withContext(Dispatchers.Default) {
-            forms.associate {
+            val explained = forms.map {
                 val form = VerbForm(it.id, slotOf(it.verbId, category.code, it.person), listOf(it.answer))
-                it.id to CourseForm.of(form, it.lemma, it.pronominal == true, it.rank, builds[it.id].orEmpty())
+                CourseForm.of(form, it.lemma, it.pronominal == true, it.rank, builds[it.id].orEmpty())
             }
+            forms.map { it.id }.zip(CourseForm.withAlternations(explained)).toMap()
         }
     }
 }

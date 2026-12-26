@@ -9,7 +9,6 @@ import io.github.maershal.spanigation.domain.content.mixedParts
 import io.github.maershal.spanigation.domain.course.CourseCatalog
 import io.github.maershal.spanigation.domain.course.CourseForm
 import io.github.maershal.spanigation.domain.course.CourseStep
-import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.library.APPROVED_LIBRARY
 import io.github.maershal.spanigation.domain.library.PackJoiner
 import org.junit.Assert.assertEquals
@@ -49,17 +48,28 @@ class CourseCatalogTest {
     @Test
     fun everyLevelHasItsForms() {
         val expected = listOf(
-            558, 397, 345, 248, 28, 46, 180, 123, 159, 1120, 180, 657, 365, 120, 58, 204,
-            1216, 24, 1132, 168, 537, 225, 563, 1132, 168, 510, 881, 682, 748, 492, 1120, 180,
+            526, 355, 280, 213, 28, 46, 180, 123, 159, 1120, 180, 657, 313, 120, 58, 204,
+            1216, 24, 1132, 168, 456, 225, 563, 1132, 168, 470, 881, 634, 748, 492, 1120, 180,
         )
         val verbs = listOf(
-            104, 88, 83, 54, 9, 46, 48, 32, 50, 188, 30, 113, 71, 82, 29, 34,
-            204, 4, 190, 28, 155, 45, 172, 190, 28, 114, 197, 131, 130, 106, 188, 30,
+            88, 67, 49, 36, 9, 46, 48, 32, 50, 188, 30, 113, 58, 82, 29, 34,
+            204, 4, 190, 28, 105, 45, 172, 190, 28, 94, 197, 107, 130, 106, 188, 30,
         )
         val found = CourseCatalog.levels.associateWith { formsOf(it) }
         assertEquals(expected, found.values.map { it.size })
         assertEquals(verbs, found.values.map { forms -> forms.distinctBy { it.slot.verbId }.size })
         assertTrue(found.values.all { it.size >= 24 })
+    }
+
+    /** Their explanations speak of a change that a beginner has not met yet. Those of *hacemos* and *leí* do not. */
+    @Test
+    fun regularLevelsLeaveOutVerbsThatAlternate() {
+        fun levelsOf(vararg forms: String) = forms.map { id ->
+            CourseCatalog.levels.filter { level -> formsOf(level).any { it.slot.formId == id } }.map { it.id }
+        }
+        val left = levelsOf("demostrar.pres.1pl", "enviar.pres.1pl", "acostarse.pres.1pl", "pedir.pret.1sg", "poder.subj.pres.1pl")
+        assertEquals(List(5) { emptyList<String>() }, left)
+        assertEquals(listOf("L08", "L02", "L02", "L13").map(::listOf), levelsOf("demostrar.pres.3sg", "hacer.pres.1pl", "coger.pres.1pl", "leer.pret.1sg"))
     }
 
     @Test
@@ -78,17 +88,13 @@ class CourseCatalogTest {
     }
 
     @Test
-    fun milestonesHaveTheirSentencesOrForms() {
+    fun milestonesHaveTheirSentences() {
         val categoryOf = library.associate { it.slot.formId to it.slot.category }
-        val sentences = CourseCatalog.milestones.filter { it.itemKind == ItemKind.EXERCISE }.map { step ->
+        val sentences = CourseCatalog.milestones.map { step ->
             packs.flatMap { it.exercises }
                 .count { categoryOf[it.formIds.first()] in step.categories && it.topic !in CourseCatalog.OTHER_TOPICS }
         }
-        assertEquals(listOf(30, 34, 17, 8, 13), sentences)
-        val forms = CourseCatalog.milestones.filter { it.itemKind == ItemKind.FORM }.map { step ->
-            library.count { it.slot.category in step.categories }
-        }
-        assertEquals(listOf(5757, 6544), forms)
+        assertEquals(listOf(30, 34, 17, 8, 13, 61, 68), sentences)
     }
 
     /** What the path shows under the name of a level is asked for in that level. */
@@ -128,6 +134,6 @@ class CourseCatalogTest {
                 val verb = verbs.getValue(form.slot.verbId)
                 CourseForm.of(form, verb.lemma, verb.pronominal == true, verb.rank, builds[form.id].orEmpty())
             }
-        }
+        }.let(CourseForm::withAlternations)
     }
 }

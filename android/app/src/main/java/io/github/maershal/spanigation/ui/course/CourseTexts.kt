@@ -7,7 +7,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.mixedParts
 import io.github.maershal.spanigation.domain.course.CourseStep
-import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.spanish
 
@@ -35,11 +34,6 @@ internal fun shortTitleOf(step: CourseStep): String = when (step) {
     is CourseStep.Level -> stringResource(R.string.course_level, step.number)
     is CourseStep.Milestone -> stringResource(R.string.course_milestone, step.number)
 }
-
-/** What a milestone asks for. */
-@Composable
-internal fun captionOf(milestone: CourseStep.Milestone): String =
-    stringResource(if (milestone.itemKind == ItemKind.EXERCISE) R.string.course_in_sentences else R.string.course_mixed_forms)
 
 /** E.g. *5 pytań*. */
 @Composable

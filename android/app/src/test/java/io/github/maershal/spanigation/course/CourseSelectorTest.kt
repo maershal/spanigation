@@ -59,7 +59,7 @@ class CourseSelectorTest {
         fun lacks(id: String) = older.lacks(checkNotNull(CourseCatalog.step(id)))
         assertEquals(listOf(false, true, true), listOf("L01", "L24", "M6").map(::lacks))
         assertTrue("Forms alone make no sentences", lacks("M1"))
-        assertFalse("Sentences of one of its two tenses are enough", lacks("M2"))
+        assertTrue("Sentences of one of its two tenses are not enough", lacks("M2"))
         assertFalse(CourseContent().hasForms)
     }
 

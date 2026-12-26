@@ -26,7 +26,6 @@ import io.github.maershal.spanigation.domain.course.CourseMode
 import io.github.maershal.spanigation.domain.course.CourseProgress
 import io.github.maershal.spanigation.domain.course.CourseStep
 import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
-import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
@@ -61,13 +60,6 @@ fun CourseStepScreen(
             InfoCard {
                 Text(titleOf(step), style = MaterialTheme.typography.titleLarge)
                 Text(mixed(step.lessonPl))
-                if (step is CourseStep.Milestone && step.itemKind == ItemKind.FORM) {
-                    Text(
-                        text = mixed(stringResource(R.string.course_few_sentences)),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
                 progressText(step, state.progress)?.let {
                     Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 }

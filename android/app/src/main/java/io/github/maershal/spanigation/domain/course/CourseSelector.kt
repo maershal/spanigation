@@ -15,12 +15,15 @@ data class CourseContent(val forms: Map<VerbCategory, Int> = emptyMap(), val sen
     val hasForms: Boolean get() = forms.values.any { it > 0 }
 
     /**
-     * Whether a pack has to be imported before [step] can be practised. Mixed forms need every one of their tenses, while
-     * sentences about one of them are enough for a round.
+     * Whether a pack has to be imported before [step] can be practised. Every tense has to be there, because
+     * a milestone passed on one of its two tenses would say too much.
      */
-    fun lacks(step: CourseStep): Boolean = when (step.itemKind) {
-        ItemKind.FORM -> step.categories.any { (forms[it] ?: 0) == 0 }
-        ItemKind.EXERCISE -> step.categories.all { (sentences[it] ?: 0) == 0 }
+    fun lacks(step: CourseStep): Boolean {
+        val counts = when (step.itemKind) {
+            ItemKind.FORM -> forms
+            ItemKind.EXERCISE -> sentences
+        }
+        return step.categories.any { (counts[it] ?: 0) == 0 }
     }
 }
 
