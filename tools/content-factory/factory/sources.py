@@ -18,7 +18,7 @@ class Source:
 
 SOURCES = {
     "kaikki": Source("en.wiktionary", "https://kaikki.org/dictionary/Spanish/index.html", "CC BY-SA, GFDL",
-                     frozenset({"compare"}), "pojedyncze hasła pobrane 2026-12-22 i 2026-12-23"),
+                     frozenset({"compare"}), "pojedyncze hasła pobrane 2026-12-22, 2026-12-23 i 2026-12-26"),
     "en.wiktionary": Source("en.wiktionary", "https://en.wiktionary.org", "CC BY-SA, GFDL",
                             frozenset({"read"}), "strony czytane 2026-12-22"),
     "wikidata": Source("wikidata", "https://www.wikidata.org/wiki/Wikidata:Licensing", "CC0", frozenset({"compare"})),
