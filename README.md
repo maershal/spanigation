@@ -4,6 +4,15 @@ Prywatny, natywny trener hiszpańskiego (es-ES) na Androida, z polskim interfejs
 
 Wymagania: [docs/01-Wymagania.md](docs/01-Wymagania.md). Stan prac: [PROGRESS.md](PROGRESS.md).
 
+## Zrzuty ekranu
+
+Wersja 0.2.0 (tag `v0.2.0`), z emulatora, na przykładowych danych.
+
+| **Dzisiaj**<br><img src="docs/Screenshots/0.2.0/01-home.png" width="240" alt="Dzisiaj"> | **Ćwicz**<br><img src="docs/Screenshots/0.2.0/02-answer.png" width="240" alt="Ćwicz"> | **Ścieżka nauki**<br><img src="docs/Screenshots/0.2.0/03-path.png" width="240" alt="Ścieżka nauki"> |
+|---|---|---|
+| **Quizy**<br><img src="docs/Screenshots/0.2.0/04-quizzes.png" width="240" alt="Quizy"> | **Sudoku czasowników**<br><img src="docs/Screenshots/0.2.0/05-sudoku.png" width="240" alt="Sudoku czasowników"> | **Poradnik**<br><img src="docs/Screenshots/0.2.0/06-guide.png" width="240" alt="Poradnik"> |
+| **Biblioteka**<br><img src="docs/Screenshots/0.2.0/07-library.png" width="240" alt="Biblioteka"> | **Tabele czasów**<br><img src="docs/Screenshots/0.2.0/08-verb.png" width="240" alt="Tabele czasów"> | **Postępy**<br><img src="docs/Screenshots/0.2.0/09-stats.png" width="240" alt="Postępy"> |
+
 ## Uruchomienie
 
 W Android Studio otwórz katalog `android/`, poczekaj na Gradle Sync, wybierz emulator i **Run**.
