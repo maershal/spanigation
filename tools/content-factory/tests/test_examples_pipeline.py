@@ -97,12 +97,13 @@ def test_later_tenses_and_one_pack_can_be_exported_alone(tmp_path):
 
 
 def test_every_pair_of_the_library_that_got_sentences_has_exactly_one():
-    """The first 400 verbs still wait for sentences in the four later tenses from place 101 on."""
+    """No natural sentence was found for "no noten"."""
     packs = [json.loads(path.read_text("utf-8")) for path in sorted(CONTENT.glob("przyklady-*.json"))]
     forms = everything().forms
     pairs = Counter((forms[e["formId"]]["verbId"], forms[e["formId"]]["category"]) for pack in packs for e in pack["examples"])
-    assert set(pairs.values()) == {1} and len(pairs) == 4196
-    assert all(category in LATER for _, category in everything().pairs() - pairs.keys() if _ not in SILENT)
+    assert set(pairs.values()) == {1} and len(pairs) == 5366
+    missing = everything().pairs() - pairs.keys()
+    assert {(verb, category) for verb, category in missing if category != "imp.aff" or verb not in SILENT} == {("notar", "imp.neg")}
 
 
 def test_gaps_repeat_the_example_sentences_with_a_reason():

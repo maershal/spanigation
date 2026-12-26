@@ -287,10 +287,11 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Testy na emulatorze: cały zestaw, razem z PR 58, 60–62, 65 i 66 (wyniki w [PROGRESS.md](PROGRESS.md)).
 - [x] Zdania dla 400 czasowników: 2338 w pięciu paczkach `content/przyklady-*.json` (2026-12-24).
 - [x] Zdania dla 30 haseł z paczki `czasowniki-401-430` i dla 120 nowych czasowników (2026-12-26).
-- [ ] Zdania w *condicional*, zakazach, *subjuntivo presente* i *pluscuamperfecto* dla pozostałych 300 z pierwszych 400 czasowników (`export-example-batches --later-tenses`).
+- [x] Zdania w *condicional*, zakazach, *subjuntivo presente* i *pluscuamperfecto* dla pozostałych 300 z pierwszych 400 czasowników (2026-12-26).
+- [x] Emulator: `StarterDeckTest` z 5366 przykładami.
 - [x] Emulator: `StarterDeckTest`, `MainActivityTest` i `LibraryRepositoryTest` z biblioteką 550 czasowników.
 - [x] Porównać czasowniki 401–550 z Wikisłownikiem (`factory compare`): bez błędów (2026-12-26).
-- [ ] Telefon właściciela: przyjąć sześć nowych paczek w „Importuj paczkę”.
+- [ ] Telefon właściciela: przyjąć nowe paczki w „Importuj paczkę”.
 - [x] Pole `examples` opisane w `docs/01-Wymagania.md` (format v1), za zgodą właściciela z 2026-12-24.
 - [ ] Na telefonie: rozwinąć „Przykłady”, przefiltrować czas, posłuchać zdania na karcie i przejść oba miejsca z TalkBackiem.
 
@@ -490,7 +491,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Po zatwierdzeniu fal B i C dopisać poziomy na końcu `CourseCatalog`. Identyfikatory obecnych nie mogą się zmienić, bo są zapisane w bazie.
 
 ## Po quizach „Jakie słowo pasuje?”
-- [ ] Właściciel: przeczytać 80 zdań. Po zgodzie dopisać skróty siedmiu plików do `APPROVED_EXERCISES`; do tego czasu quiz pokazuje „Szkic do sprawdzenia”.
+- [x] Właściciel przyjął 80 zdań (2026-12-26).
 - [ ] Testy na emulatorze: `GapQuizFlowTest`, `GapQuizNavigationTest`, `GrammarFlowTest`, `QuizFlowTest`.
 - [ ] Na telefonie z TalkBackiem: zdanie z luką, odpowiedzi i objaśnienie.
 - [ ] Nowe przewodniki, każdy od razu z quizem: *mi / mío* i *este / ese / aquel*, zwroty z *tener*, *que / quien / lo que / donde*, *conmigo* i *para mí*, liczby, godziny i daty.

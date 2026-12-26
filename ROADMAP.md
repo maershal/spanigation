@@ -36,7 +36,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 14. **Postępy** (P07). Cel dzienny, seria dni, mapa aktywności, skuteczność, trudne formy i kroki powtórek ([decyzje](DECISIONS.md) 186–192) są w kodzie i czekają na odbiór właściciela.
 15. **Przewodniki po czasach** (P09). Tabele końcówek, grupy nieregularne i zdania z *hablar* dla 20 czasów, czasy zaawansowane i formy nieosobowe w „Zmień zestaw” ([decyzje](DECISIONS.md) 193–199) są w kodzie i czekają na odbiór właściciela.
 16. **Przewodniki gramatyczne** (P10). Pięć tematów z tabelami, pułapkami, linkami do czasowników i czasów oraz quizem ([decyzje](DECISIONS.md) 200–205) jest w kodzie, a treść przyjął właściciel. Quizy kontrastowe nie zdradzają odpowiedzi (decyzja 261).
-17. **Przykłady zdań** (E01). Pole `examples` w paczce, import samych przykładów, lista przy czasowniku i zdanie na karcie po odpowiedzi ([decyzje](DECISIONS.md) 206–216) są w kodzie i czekają na odbiór właściciela. Narzędzie do tworzenia treści (E02, decyzje 217–219) jest gotowe, a 2338 zdań dla 400 czasowników jest w paczkach `przyklady-*` (decyzje 258 i 259). Od 2026-12-26 biblioteka ma 550 czasowników i 4196 zdań (decyzje 320 i 321).
+17. **Przykłady zdań** (E01). Pole `examples` w paczce, import samych przykładów, lista przy czasowniku i zdanie na karcie po odpowiedzi ([decyzje](DECISIONS.md) 206–216) są w kodzie i czekają na odbiór właściciela. Narzędzie do tworzenia treści (E02, decyzje 217–219) jest gotowe, a 2338 zdań dla 400 czasowników jest w paczkach `przyklady-*` (decyzje 258 i 259). Od 2026-12-26 biblioteka ma 550 czasowników i 5366 zdań (decyzje 320 i 321).
 18. **Nowy wygląd** (U01). Kolory i kroje „Kobalt i szafran”, „Ustawienia”, wyjaśnienie na karcie, runda z jednego czasownika i mapa opanowania ([decyzje](DECISIONS.md) 220–227) są w kodzie i czekają na odbiór właściciela.
 19. **Macierz pomyłek** (C03). Zapis formy podanej zamiast właściwej, ekran pomyłek w „Postępach” i Runda snajperska ([decyzje](DECISIONS.md) 228–236) są w kodzie, po testach na emulatorze, i czekają na odbiór właściciela.
 20. **Odpowiadanie głosem.** Sposób „Mówię” z rozpoznawaniem mowy tylko na telefonie ([decyzje](DECISIONS.md) 247–255 i 260) jest w kodzie, po testach na emulatorze i próbie właściciela na jego telefonie (2026-12-24).
@@ -77,7 +77,7 @@ Osobny tor, niezależny od ekranów. Zasady: [decyzje](DECISIONS.md) 116–128 i
 | Partia 4 | 295 czasowników do A2 i wczesnego B1, futuro i rozkazy, razem 400 | Zatwierdzona na telefonie właściciela |
 | P09 | 14 brakujących czasów dla 400 czasowników, paczka na czas, z notkami | Fala A (4 czasy) w aplikacji, decyzja 256; fale B i C jako szkice w `out/` |
 | P10 | Pięć przewodników gramatycznych i paczka 25 zdań do nich | Przyjęte przez właściciela i wbudowane w aplikację |
-| Quizy słów | 80 zdań z luką do siedmiu przewodników spoza odmiany | Wbudowane jako szkic, czekają na przyjęcie treści przez właściciela |
+| Quizy słów | 80 zdań z luką do siedmiu przewodników spoza odmiany | Przyjęte przez właściciela i wbudowane w aplikację |
 | CF-4 | Znaczenia, zdania i notki dla 100 czasowników | Znaczenia i cztery notki gotowe; 75 zdań dla 25 najczęstszych czasowników zatwierdzone i wbudowane; zostają zdania dla miejsc 26–100 |
 | CF-5 | Pomiary i projekt formatu v2 przed progiem 500 | Po CF-4 |
 | R09 | Skalowanie do 500, 1000 i 2000 | Częściowo: 400 na życzenie właściciela. Dalej wstrzymane do czasu kopii prywatnej (etap 12) |
