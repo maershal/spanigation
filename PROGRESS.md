@@ -91,7 +91,7 @@ Wykonane w chmurze:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `VerbSudokuFlowTest` 15 z 15, `VerbSudokuNavigationTest` 1 z 1 na wbudowanej bibliotece, `DataStoreVerbSudokuRepositoryTest` 3 z 3, `LibraryRepositoryTest` 44 z 44, `DominoFlowTest` 16 z 16 i `ConfusionFlowTest` 10 z 10. W kopii testu zegar Androida przesuwa sam test.
 - Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
 
-Emulator na `ed3fb76` (2026-12-26): 88 z 89 testów z `VerbSudokuFlowTest`, `VerbSudokuNavigationTest`, `DataStoreVerbSudokuRepositoryTest`, `LibraryRepositoryTest`, `ConfusionFlowTest` i `DominoFlowTest`. `VerbSudokuNavigationTest` stukał strzałkę powrotu poza widokiem, bez przewinięcia do niej; test poprawiono. Ręcznie: stoper staje w tle i przy zgaszonym ekranie, a pole, „Wstaw” i akcenty widać nad klawiaturą przy 411 dp i przy 320 dp z tekstem 200%.
+Emulator na `ed3fb76` (2026-12-26): 88 z 89 testów z `VerbSudokuFlowTest`, `VerbSudokuNavigationTest`, `DataStoreVerbSudokuRepositoryTest`, `LibraryRepositoryTest`, `ConfusionFlowTest` i `DominoFlowTest`. `VerbSudokuNavigationTest` stukał strzałkę powrotu poza widokiem, bez przewinięcia do niej; test poprawiono, a na `c0c49d7` trzy klasy Sudoku przeszły 19 z 19. Ręcznie: stoper staje w tle i przy zgaszonym ekranie, a pole, „Wstaw” i akcenty widać nad klawiaturą przy 411 dp i przy 320 dp z tekstem 200%.
 
 Niewykonane: telefon, TalkBack. `spanish-checker` nie był uruchamiany, bo nie ma nowej treści hiszpańskiej.
 

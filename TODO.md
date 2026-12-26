@@ -510,7 +510,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Pomysły na kolejne grafiki, bez szkiców: rozkazy z zaimkami (klocki), stopniowanie (słupki), *tú* i *usted* (siatka), *subjuntivo* (drzewko wyboru).
 
 ## Po Sudoku czasowników
-- [ ] Testy na emulatorze: `VerbSudokuFlowTest`, `VerbSudokuNavigationTest`, `DataStoreVerbSudokuRepositoryTest`, `LibraryRepositoryTest`, `ConfusionFlowTest`.
+- [x] Testy na emulatorze (2026-12-26): trzy klasy Sudoku 19 z 19, a `LibraryRepositoryTest`, `ConfusionFlowTest` i `DominoFlowTest` 70 z 70.
 - [ ] Na telefonie: wygoda przewijania siatki w bok, zwłaszcza 6 × 4, i TalkBack w siatce (kolejność komórek, stany, hiszpański głos).
 - [ ] Rozważyć wariant 5-wierszowy dla `imp.aff` i `imp.neg`.
 - [ ] Rozważyć siatki z 5–6 kolumnami.
