@@ -298,7 +298,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Emulator: `StarterDeckTest` z 5366 przykładami.
 - [x] Zdania w *subjuntivo imperfecto*, *gerundio*, *participio*, *ir a*, *estar* + *gerundio* i *acabar de* dla 200 najczęstszych czasowników (2026-12-26).
 - [ ] To samo dla pozostałych 350 czasowników (`export-example-batches --latest-tenses`).
-- [ ] Emulator: `StarterDeckTest` i `MainActivityTest` z 6507 przykładami i 495 zdaniami z luką.
+- [x] Emulator: `StarterDeckTest` i `MainActivityTest` z 6507 przykładami i 495 zdaniami z luką.
 - [x] Emulator: `StarterDeckTest`, `MainActivityTest` i `LibraryRepositoryTest` z biblioteką 550 czasowników.
 - [x] Porównać czasowniki 401–550 z Wikisłownikiem (`factory compare`): bez błędów (2026-12-26).
 - [ ] Telefon właściciela: przyjąć nowe paczki w „Importuj paczkę”.

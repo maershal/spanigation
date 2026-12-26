@@ -596,8 +596,9 @@ Dla właściciela na Pixelu 8 Pro: czy „Mówię” widać od razu na pierwszej
 - Czasowniki takie jak *costar*, *significar* i *importar* mają w tych czasach zdania w 3. osobie.
 - W narzędziu doszła opcja `--latest-tenses` i kontrola zaimka przy *voy a levantarme*, *levantándose* i *levantado*.
 - Testy zdań w narzędziu (129), testy lokalne aplikacji (565 z 565), lint i kompilacja testów ekranowych bez błędów.
+- Emulator, na `8e463e0`: `StarterDeckTest`, `QuizFlowTest` i `MainActivityTest`, 74 z 74. Baza ma 45,1 MB (wcześniej 44,7), próbny APK 21,1 MB. Pierwsze wczytanie trwało 29, 42 i 83 s, więc wpływu paczek nie da się ocenić. Karta z *gerundio* i *participio* nie pokazuje osoby.
 
-Niewykonane: zdania dla pozostałych 350 czasowników, testy na emulatorze z nowymi liczbami, telefon właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
+Niewykonane: zdania dla pozostałych 350 czasowników, telefon właściciela, ocena osoby biegłej w hiszpańskim z Hiszpanii.
 
 ## Cztery nowsze czasy w zdaniach dla czasowników 101–400
 
