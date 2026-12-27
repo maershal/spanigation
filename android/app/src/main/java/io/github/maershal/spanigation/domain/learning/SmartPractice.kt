@@ -12,9 +12,9 @@ data class SmartPracticeSummary(
     val today: LocalDate,
     /** Forms waiting for correction. No form is in more than one of the first three maps. */
     val toClearByTense: Map<VerbCategory, Int> = emptyMap(),
-    /** Corrected in the last 7 days and remembered once since the mistake. */
+    /** Corrected in the last 7 days and remembered once since the latest mistake or help. */
     val freshlyClearedByTense: Map<VerbCategory, Int> = emptyMap(),
-    /** Corrected in the last 7 days and remembered again after that. */
+    /** Corrected in the last 7 days and remembered at least twice since the latest mistake or help. */
     val steadyClearedByTense: Map<VerbCategory, Int> = emptyMap(),
     val lastDayByTense: Map<VerbCategory, LocalDate> = emptyMap(),
     /** Forms learned before whose day has come. */

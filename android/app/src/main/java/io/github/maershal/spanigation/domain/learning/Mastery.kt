@@ -5,13 +5,13 @@ enum class Mastery {
     NEW,
     LEARNING,
 
-    /** Remembered after at least a week without a repetition. */
+    /** Expected to be remembered for at least two weeks without a repetition. */
     SURE,
     ;
 
     companion object {
-        /** The first step whose interval is longer than a week. */
-        private val SURE_STEP = ReviewSchedule.intervals.indexOfFirst { it > 7 } + 1
+        /** The first step whose shortest interval is longer than a week. */
+        private val SURE_STEP = ReviewSchedule.stepThresholds.indexOfFirst { it > 7 } + 1
 
         fun of(step: Int?): Mastery = when {
             step == null -> NEW

@@ -3,24 +3,25 @@ package io.github.maershal.spanigation.data.backup
 import androidx.sqlite.db.SupportSQLiteDatabase
 import io.github.maershal.spanigation.data.db.LearningDao
 import io.github.maershal.spanigation.data.db.ReviewStateEntity
-import io.github.maershal.spanigation.data.learning.toEntity
-import io.github.maershal.spanigation.data.learning.toEvent
-import io.github.maershal.spanigation.domain.learning.ItemKey
-import io.github.maershal.spanigation.domain.learning.ReviewSchedule
+import io.github.maershal.spanigation.data.learning.replayedStates
 import java.time.DateTimeException
 
 /** Rules between rows of a loaded backup that no key of the database can express. */
 internal suspend fun checkConsistency(db: SupportSQLiteDatabase, learning: LearningDao) {
     if (db.exists(QUESTIONS_WITH_GAPS)) unfit("session_occurrences", "missing question")
     if (db.exists(IMPOSSIBLE_POSITION)) unfit("sessions", "impossible position")
-    if (learning.allStates().toSet() != replayedStates(learning)) unfit("review_states", "other than the grades")
+    if (learning.allStates().toSet() != statesOfGrades(learning).toSet()) unfit("review_states", "other than the grades")
 }
 
-/** What `RoomReviewRepository.rebuildStates` would store. */
-private suspend fun replayedStates(learning: LearningDao): Set<ReviewStateEntity> = try {
-    learning.allEvents().groupBy { ItemKey(it.kind, it.itemId) }.mapNotNullTo(mutableSetOf()) { (item, events) ->
-        ReviewSchedule.replay(events.map { it.toEvent() })?.toEntity(item)
-    }
+/** For a backup made with an older schedule, whose states cannot match the present rules. */
+internal suspend fun replaceStates(learning: LearningDao) {
+    val states = statesOfGrades(learning)
+    learning.deleteStates()
+    learning.insertStates(states)
+}
+
+private suspend fun statesOfGrades(learning: LearningDao): List<ReviewStateEntity> = try {
+    learning.replayedStates()
 } catch (_: DateTimeException) {
     unfit("attempts", "impossible day")
 } catch (_: ArithmeticException) {

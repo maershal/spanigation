@@ -185,6 +185,11 @@ private fun GoalCard(goal: DailyGoal, streak: Streak, onGoal: (Int) -> Unit) {
     }
 }
 
+/** The genitive after "od", unlike [daysText]. */
+@Composable
+private fun stepText(step: Int, days: Int): String =
+    stringResource(if (days == 1) R.string.queue_step_one else R.string.queue_step_many, step, days)
+
 @Composable
 private fun daysText(days: Int): String =
     stringResource(polishPlural(days, R.string.days_one, R.string.days_many, R.string.days_many), days)
@@ -333,7 +338,7 @@ private fun QueueCard(queue: ReviewQueue, practice: PracticeOverview?, actions: 
         val longest = maxOf(queue.formsToFix, queue.formsBySteps.max())
         BarRow(AnnotatedString(stringResource(R.string.queue_to_fix)), queue.formsToFix.toString(), queue.formsToFix, longest)
         queue.formsBySteps.forEachIndexed { index, forms ->
-            val label = stringResource(R.string.queue_step, index + 1, daysText(ReviewSchedule.intervals[index].toInt()))
+            val label = stepText(index + 1, ReviewSchedule.stepThresholds[index].toInt())
             BarRow(AnnotatedString(label), forms.toString(), forms, longest)
         }
         Secondary(stringResource(R.string.queue_note))

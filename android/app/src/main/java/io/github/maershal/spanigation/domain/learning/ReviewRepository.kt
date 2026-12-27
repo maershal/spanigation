@@ -110,6 +110,6 @@ interface ReviewRepository {
 
     suspend fun state(item: ItemKey): ReviewState?
 
-    /** Recomputes every schedule from valid attempts, e.g. after restoring a backup. */
+    /** Recomputes every schedule from valid attempts. */
     suspend fun rebuildStates()
 }

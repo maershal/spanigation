@@ -853,8 +853,9 @@
     <string name="queue_started">Rozpoczęte formy</string>
     <string name="queue_new">Nowe</string>
     <string name="queue_to_fix">Do poprawy</string>
-    <string name="queue_step">Krok %1$d · %2$s</string>
-    <string name="queue_note">Liczba dni to przerwa przed następną powtórką. Bez form wyłączonych z ćwiczeń.</string>
+    <string name="queue_step_one">Krok %1$d · od %2$d dnia</string>
+    <string name="queue_step_many">Krok %1$d · od %2$d dni</string>
+    <string name="queue_note">Liczba dni to najkrótsza przerwa na tym kroku. Bez form wyłączonych z ćwiczeń.</string>
     <string name="queue_sentences">Zdania z quizów do poprawy</string>
     <string name="queue_outside_set">Błędy do poprawy są poza zestawem wybranym na ekranie „Dzisiaj”.</string>
 
@@ -1160,7 +1161,8 @@
     <string name="restore_damaged">Plik jest niepełny, uszkodzony albo nie jest kopią Spanigation. Twoje dane są bez zmian.</string>
     <string name="restore_example">Kopia zawiera niesprawdzone przykłady, których ta wersja nie przyjmuje. Twoje dane są bez zmian.</string>
     <string name="restore_failed">Nie udało się odtworzyć kopii. Sprawdź wolne miejsce. Twoje dane są bez zmian.</string>
-    <string name="restore_unfinished">Dane są już odtworzone, ale nie udało się przywrócić ustawień. Spróbuj ponownie, zanim zaczniesz ćwiczyć.</string>
+    <string name="restore_unfinished_title">Dokończ przygotowanie danych</string>
+    <string name="restore_unfinished">Nie udało się przywrócić ustawień z kopii albo przeliczyć terminów powtórek. Odpowiedzi są zapisane. Spróbuj ponownie, zanim zaczniesz ćwiczyć.</string>
     <!-- Ścieżka nauki -->
     <string name="course_title">Ścieżka nauki</string>
     <string name="course_level">Poziom %1$d</string>

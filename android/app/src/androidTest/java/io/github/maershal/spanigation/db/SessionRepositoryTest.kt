@@ -329,7 +329,7 @@ class SessionRepositoryTest {
         assertTrue(short.questions.all { it.pronoun == "usted" })
 
         gradeAll { true }
-        assertEquals(StartResult.NothingToAsk(LocalDate.parse("2026-12-21")), sessions.start(practice.copy(filter = ustedOnly)))
+        assertEquals(StartResult.NothingToAsk(LocalDate.parse("2026-12-22")), sessions.start(practice.copy(filter = ustedOnly)))
     }
 
     @Test
@@ -731,7 +731,7 @@ class SessionRepositoryTest {
         val substitute = started(corrections).questions.single()
         assertEquals(museum to hotel, substitute.item.id to substitute.substituteFor)
         // Choosing it changes nothing yet, and an unanswered round does not use up the turn.
-        assertEquals(ReviewState(0, LocalDate.parse("2026-12-20"), 1), reviews.state(exercise(hotel)))
+        assertEquals(ReviewState(0, LocalDate.parse("2026-12-20"), 1), reviews.state(exercise(hotel))?.copy(memory = null))
         assertNull(reviews.state(exercise(museum)))
         sessions.close(substitute.key.sessionId)
 
@@ -739,8 +739,8 @@ class SessionRepositoryTest {
         assertEquals(museum, again.item.id)
         reviews.grade(again.key, Answer.Typed("tenéis"))
         sessions.close(again.key.sessionId)
-        assertEquals("The hotel still waits", ReviewState(0, LocalDate.parse("2026-12-20"), 1), reviews.state(exercise(hotel)))
-        assertEquals(ReviewState(1, LocalDate.parse("2026-12-21"), 2), reviews.state(exercise(museum)))
+        assertEquals("The hotel still waits", ReviewState(0, LocalDate.parse("2026-12-20"), 1), reviews.state(exercise(hotel))?.copy(memory = null))
+        assertEquals(ReviewState(1, LocalDate.parse("2026-12-22"), 2), reviews.state(exercise(museum))?.copy(memory = null))
         assertNull("Practice is not affected", reviews.state(form("tener.pres.2pl")))
 
         val back = started(corrections).questions.single()

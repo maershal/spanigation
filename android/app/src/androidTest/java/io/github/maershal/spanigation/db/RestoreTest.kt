@@ -16,6 +16,7 @@ import io.github.maershal.spanigation.data.db.PendingRestoreEntity
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.grammar.DataStoreGuideProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
+import io.github.maershal.spanigation.data.learning.rebuildOldStates
 import io.github.maershal.spanigation.data.library.RoomSavedSetsRepository
 import io.github.maershal.spanigation.data.settings.DataStoreSettingsRepository
 import io.github.maershal.spanigation.domain.AppInfo
@@ -34,6 +35,7 @@ import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.GradingResult
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
+import io.github.maershal.spanigation.domain.learning.ReviewSchedule
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
 import java.io.File
@@ -275,6 +277,8 @@ class RestoreTest {
         refuses("kind of another table", RestoreProblem.DAMAGED, change("attempts", "kind", JsonPrimitive("VERB")))
         refuses("grade without a question", RestoreProblem.DAMAGED, change("attempts", "sessionId", JsonPrimitive("none")))
         refuses("another due day", RestoreProblem.DAMAGED, change("review_states", "dueDay", JsonPrimitive(1)))
+        refuses("another memory", RestoreProblem.DAMAGED, change("review_states", "stability", JsonPrimitive(1)))
+        refuses("no memory", RestoreProblem.DAMAGED, change("review_states", "stability", JsonNull))
         refuses("position after the end", RestoreProblem.DAMAGED, change("sessions", "currentPosition", JsonPrimitive(31)))
         refuses("grade without a state", RestoreProblem.DAMAGED, edited(whole) { lines -> lines - lines.first { it.kind == "review_states" } })
         refuses("second valid grade", RestoreProblem.DAMAGED, edited(whole) { lines ->
@@ -286,6 +290,48 @@ class RestoreTest {
         refuses("round without questions", RestoreProblem.DAMAGED, change("saved_sets", "questionCount", JsonPrimitive(0)))
         refuses("numbers instead of verbs", RestoreProblem.DAMAGED, change("verb_lists", "verbIdsJson", JsonPrimitive("[1]")))
         refuses("two guide records", RestoreProblem.DAMAGED, edited(whole) { lines -> lines + lines.first { it.kind == "guide_progress" } })
+    }
+
+    @Test
+    fun scheduleOfTheHeaderDecidesWhetherItCanBeRead() = runBlocking {
+        fillA()
+        fillB()
+        save()
+        val whole = documents.content!!
+        fun schedule(version: Int) = edited(whole) { it.withHeader(schedule = version) }
+        refuses("newer schedule", RestoreProblem.NEWER, schedule(ReviewSchedule.VERSION + 1))
+        refuses("impossible schedule", RestoreProblem.DAMAGED, schedule(0))
+    }
+
+    /** Fixed intervals gave other steps and days, so the states of such a copy never match the present rules. */
+    @Test
+    fun statesOfAnOlderBackupAreCountedAgain() = runBlocking {
+        fillA()
+        fillB()
+        save()
+        val whole = documents.content!!
+        val memory = listOf("stability", "difficulty", "lastDay")
+        val old = edited(whole) { lines ->
+            lines.withHeader(database = 10, schedule = 1).map { line ->
+                if (line.kind != "review_states") return@map line
+                memory.fold(line.with("step", JsonPrimitive(3)).with("dueDay", JsonPrimitive(30_000))) { row, column -> row.without(column) }
+            }
+        }
+        val oldSchedule = edited(whole) { lines ->
+            lines.withHeader(schedule = 1).map { if (it.kind == "review_states") it.with("dueDay", JsonPrimitive(30_000)) else it }
+        }
+        for (file in listOf(old, oldSchedule)) {
+            fillB()
+            documents.content = file
+            val preview = accepted(restore())
+            assertEquals(a.long("SELECT COUNT(*) FROM review_states").toInt(), preview.after.schedules)
+            assertDone()
+            assertSameAsA()
+        }
+        refuses("impossible day", RestoreProblem.DAMAGED, edited(old) { lines ->
+            val index = lines.indexOfFirst { it.kind == "attempts" }
+            lines.mapIndexed { i, line -> if (i == index) line.with("localDay", JsonPrimitive(Long.MAX_VALUE)) else line }
+        })
     }
 
     @Test
@@ -318,7 +364,7 @@ class RestoreTest {
         assertDone()
         assertEquals(0, b.long("SELECT COUNT(*) FROM favorites"))
         assertEquals(0, b.long("SELECT COUNT(*) FROM attempts WHERE matchedFormIds IS NOT NULL"))
-        assertEquals(a.dump().getValue("review_states"), b.dump().getValue("review_states"))
+        assertEquals(a.dump().getValue("review_states").toSet(), b.dump().getValue("review_states").toSet())
     }
 
     /** Version 9 added both tables, so a copy made before it cannot have them. */
@@ -360,7 +406,7 @@ class RestoreTest {
         save()
         documents.content = edited(documents.content!!, dropped = setOf("course_progress")) { lines ->
             lines.filterNot { it.kind == "course_progress" }.map { line ->
-                if (line.kind == "personal-backup") line.replace(VERSION, "\"databaseVersion\":${SpanigationDatabase.VERSION - 1}") else line
+                if (line.kind == "personal-backup") line.replace(VERSION, "\"databaseVersion\":9") else line
             }
         }
         accepted(restore())
@@ -451,6 +497,26 @@ class RestoreTest {
             assertTrue(pending().finish())
             assertEquals(StoredPreference.StringValue("LIGHT"), settings.snapshot()["theme"])
         }
+    }
+
+    /** No screen may show days of the older schedule, and no answer may be lost when they cannot be counted again. */
+    @Test
+    fun appWaitsUntilOldStatesAreCountedAgain() = runBlocking {
+        SampleData(b).fillDatabase()
+        val states = b.dump().getValue("review_states").toSet()
+        b.execute("UPDATE review_states SET step = 7, dueDay = 1, stability = NULL, difficulty = NULL, lastDay = NULL")
+        b.execute("CREATE TRIGGER refusal BEFORE INSERT ON review_states BEGIN SELECT RAISE(ABORT, 'test'); END")
+        val before = b.dump()
+        val start = pending()
+        assertFalse(start.finish())
+        assertEquals(StartupRestoreState.FAILED, start.state.value)
+        assertEquals(before, b.dump())
+
+        b.execute("DROP TRIGGER refusal")
+        assertTrue(start.finish())
+        assertEquals(StartupRestoreState.READY, start.state.value)
+        assertEquals(states, b.dump().getValue("review_states").toSet())
+        assertEquals(before - "review_states", b.dump() - "review_states")
     }
 
     // A database that cannot be opened
@@ -550,7 +616,7 @@ class RestoreTest {
     private lateinit var last: RoomPersonalRestore
     private lateinit var pending: PendingRestore
 
-    private fun pending() = PendingRestore(b.database.restoreDao(), settings, guides)
+    private fun pending() = PendingRestore(b.database.restoreDao(), settings, guides, b.database::rebuildOldStates)
 
     private fun restore(drafts: List<DraftKeeper> = emptyList(), isTrialBuild: Boolean = true): RoomPersonalRestore {
         pending = pending()
@@ -581,7 +647,9 @@ class RestoreTest {
     }
 
     private fun assertSameAsA() {
-        fun rows(db: TestDatabase) = db.dump() - "sqlite_sequence" - "pending_restore"
+        // States that were counted again come in another order, which means nothing.
+        fun rows(db: TestDatabase) = (db.dump() - "sqlite_sequence" - "pending_restore")
+            .mapValues { (table, rows) -> if (table == "review_states") rows.sorted() else rows }
         val (expected, restored) = rows(a) to rows(b)
         assertEquals(expected.keys, restored.keys)
         for (table in expected.keys) assertEquals(table, expected[table], restored[table])
@@ -623,6 +691,14 @@ class RestoreTest {
         val hash = MessageDigest.getInstance("SHA-256").digest(text.encodeToByteArray()).joinToString("") { "%02x".format(it) }
         return (text + """{"kind":"end","counts":{$counts},"sha256":"$hash"}""" + "\n").encodeToByteArray()
     }
+
+    /** [this] are all lines, with the header first. */
+    private fun List<String>.withHeader(database: Int = SpanigationDatabase.VERSION, schedule: Int = ReviewSchedule.VERSION) =
+        map { line ->
+            if (line.kind != "personal-backup") return@map line
+            line.replace(VERSION, "\"databaseVersion\":$database")
+                .replace("\"scheduleVersion\":${ReviewSchedule.VERSION}", "\"scheduleVersion\":$schedule")
+        }
 
     private val String.kind get() = removePrefix("{\"kind\":\"").substringBefore('"')
 

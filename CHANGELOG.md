@@ -2,6 +2,10 @@
 
 ## Po 0.2.0
 
+- Terminy powtórek są liczone dla każdej formy i każdego zdania osobno (FSRS-6), zamiast stałych odstępów 1–120 dni. Łatwa forma wraca rzadziej, trudna częściej, a trafienie w „Wybieram” liczy się słabiej.
+- Po aktualizacji aplikacja raz przelicza terminy z historii odpowiedzi. Żadna odpowiedź ani ocena nie znika. Starsza wersja aplikacji nie otworzy już takiej bazy.
+- Kopie prywatne z wcześniejszych wersji nadal da się odtworzyć; ich terminy są przeliczane przy odtwarzaniu.
+- „Mądre powtórki” uznają formę za utrwaloną po dwóch samodzielnych trafieniach od ostatniej pomyłki. Kroki w „Postępach” podają najkrótszą przerwę, np. „od 7 dni”.
 - „Dodaj wszystkie” w „Importuj paczkę” dodaje po jednym potwierdzeniu wszystkie brakujące paczki z aplikacji, we właściwej kolejności. Paczka, która wymaga decyzji, zostaje na liście.
 - Karta „Paczki z aplikacji” pokazuje tytuły paczek zamiast nazw plików.
 

@@ -3,12 +3,14 @@ package io.github.maershal.spanigation.db
 import android.database.sqlite.SQLiteException
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
+import io.github.maershal.spanigation.data.learning.rebuildOldStates
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.AnswerSource
 import io.github.maershal.spanigation.domain.learning.Grade
 import io.github.maershal.spanigation.domain.learning.GradingResult
 import io.github.maershal.spanigation.domain.learning.ItemKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.Memory
 import io.github.maershal.spanigation.domain.learning.Mistake
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.RefusalReason
@@ -68,15 +70,15 @@ class ReviewRepositoryTest {
             val result = reviews.grade(question(typed = answer is Answer.Typed, helped = helped), answer)
             db.reopen()
             assertEquals((result as GradingResult.Recorded).state, reviews.state(form))
-            return result.state
+            return result.state.plain()
         }
 
         assertEquals(state(0, "2027-03-26", 1), answer("2027-03-26", forgot))
         assertEquals(state(1, "2027-03-27", 2), answer("2027-03-26", Answer.Typed("fui")))
-        assertEquals(state(2, "2027-03-30", 3), answer("2027-03-27", knewIt))
-        assertEquals(state(3, "2027-04-07", 4), answer("2027-03-31", Answer.Typed("fui")))
-        assertEquals(state(0, "2027-04-07", 5), answer("2027-04-07", knewIt, helped = true))
-        assertEquals(state(1, "2027-04-09", 6), answer("2027-04-08", Answer.Typed("fui")))
+        assertEquals(state(1, "2027-03-29", 3), answer("2027-03-27", knewIt))
+        assertEquals(state(3, "2027-04-09", 4), answer("2027-03-31", Answer.Typed("fui")))
+        assertEquals(state(0, "2027-04-13", 5), answer("2027-04-13", knewIt, helped = true))
+        assertEquals(state(2, "2027-04-17", 6), answer("2027-04-14", Answer.Typed("fui")))
 
         val before = db.dump()
         reviews.rebuildStates()
@@ -107,7 +109,7 @@ class ReviewRepositoryTest {
         assertEquals(1, results.count { it is GradingResult.Recorded })
         assertEquals(7, results.count { it is GradingResult.AlreadyRecorded })
         assertEquals(1, db.long("SELECT COUNT(*) FROM attempts"))
-        assertEquals(state(1, "2027-03-27", 1), reviews.state(form))
+        assertEquals(state(1, "2027-03-28", 1), reviews.state(form).plain())
     }
 
     @Test
@@ -188,7 +190,7 @@ class ReviewRepositoryTest {
         // "iba" is the alternative form, not accepted because the round froze only the target's answers.
         assertEquals(Grade.Miss(Mistake.OTHER_FORM), result.attempt.grade)
         assertEquals(AnswerSource.QUIZ, result.attempt.source)
-        assertEquals(state(0, "2027-03-26", 1), reviews.state(ItemKey(ItemKind.EXERCISE, "mixed-01.01")))
+        assertEquals(state(0, "2027-03-26", 1), reviews.state(ItemKey(ItemKind.EXERCISE, "mixed-01.01")).plain())
         assertNull(reviews.state(ItemKey(ItemKind.FORM, "ir.pret.1sg")))
         assertEquals(1, db.long("SELECT COUNT(*) FROM review_states"))
     }
@@ -197,7 +199,7 @@ class ReviewRepositoryTest {
     fun answerOnThePathMovesTheSameSchedule() = runBlocking {
         reviews.grade(question(), knewIt)
         val result = reviews.grade(question(sessionKind = "COURSE", typed = true), Answer.DontKnow) as GradingResult.Recorded
-        assertEquals(state(0, "2027-03-26", 2), result.state)
+        assertEquals(state(0, "2027-03-26", 2), result.state.plain())
         assertEquals(result.state, reviews.state(form))
         reviews.rebuildStates()
         assertEquals(result.state, reviews.state(form))
@@ -210,10 +212,10 @@ class ReviewRepositoryTest {
         val result = reviews.grade(test, Answer.DontKnow) as GradingResult.Recorded
         assertNull(result.state)
         assertEquals(GradingResult.AlreadyRecorded(result.attempt, null), reviews.grade(test, Answer.DontKnow))
-        assertEquals(state(1, "2027-03-27", 1), reviews.state(form))
+        assertEquals(state(1, "2027-03-28", 1), reviews.state(form).plain())
 
         reviews.rebuildStates()
-        assertEquals(state(1, "2027-03-27", 1), reviews.state(form))
+        assertEquals(state(1, "2027-03-28", 1), reviews.state(form).plain())
     }
 
     @Test
@@ -224,14 +226,14 @@ class ReviewRepositoryTest {
         now = Instant.parse("2027-03-28T11:00:00Z")
         val last = question()
         reviews.grade(last, knewIt)
-        assertEquals(state(1, "2027-03-29", 3), reviews.state(form))
+        assertEquals(state(1, "2027-03-30", 3), reviews.state(form).plain())
 
         // Without the mistake in the middle, the remaining attempts are hits on 26 and 28 March.
         assertTrue(reviews.voidAttempt(2))
-        assertEquals(state(2, "2027-03-31", 3), reviews.state(form))
+        assertEquals(state(3, "2027-04-08", 3), reviews.state(form).plain())
         assertFalse("A second request changes nothing", reviews.voidAttempt(2))
         assertTrue(reviews.voidAttempt(3))
-        assertEquals(state(1, "2027-03-27", 1), reviews.state(form))
+        assertEquals(state(1, "2027-03-28", 1), reviews.state(form).plain())
         assertTrue(reviews.voidAttempt(1))
         assertNull("The item is new again", reviews.state(form))
         assertFalse(reviews.voidAttempt(99))
@@ -243,7 +245,49 @@ class ReviewRepositoryTest {
         )
 
         reviews.grade(question(), knewIt)
-        assertEquals("Numbers are never reused", state(1, "2027-03-29", 4), reviews.state(form))
+        assertEquals("Numbers are never reused", state(1, "2027-03-30", 4), reviews.state(form).plain())
+    }
+
+    @Test
+    fun pickedOptionIsAWeakerProof() = runBlocking {
+        val question = question(typed = true)
+        db.execute("UPDATE session_occurrences SET answerMethod = 'MULTIPLE_CHOICE' WHERE sessionId = '${question.sessionId}'")
+        val picked = reviews.grade(question, Answer.Chosen("fui")) as GradingResult.Recorded
+        assertEquals(ReviewState(1, LocalDate.parse("2027-03-27"), 1, Memory(1293, 5112, LocalDate.parse("2027-03-26"))), picked.state)
+        val before = db.dump()
+        reviews.rebuildStates()
+        assertEquals("History remembers the way of answering", before, db.dump())
+    }
+
+    /** Whatever comes first, a grade, an undo or a voided attempt, counts from the grades and not from the old row. */
+    @Test
+    fun statesOfAnOlderScheduleAreCountedAgainBeforeAnyChange() = runBlocking {
+        reviews.grade(question(itemId = "ir.pret.1sg"), knewIt)
+        reviews.grade(question(), knewIt)
+        now = Instant.parse("2027-03-28T11:00:00Z")
+        val last = question()
+        reviews.grade(last, knewIt)
+        val states = db.dump().getValue("review_states")
+        fun makeOld() = db.execute("UPDATE review_states SET step = 7, dueDay = 1, stability = NULL, difficulty = NULL, lastDay = NULL")
+
+        makeOld()
+        db.database.rebuildOldStates()
+        assertEquals(states, db.dump().getValue("review_states"))
+        val once = db.dump()
+        db.database.rebuildOldStates()
+        assertEquals("A second call changes nothing", once, db.dump())
+
+        makeOld()
+        assertTrue(reviews.undoLast(last))
+        assertEquals(state(1, "2027-03-28", 2), reviews.state(form).plain())
+        makeOld()
+        val again = reviews.grade(last, knewIt) as GradingResult.Recorded
+        assertEquals(state(3, "2027-04-08", 4), again.state.plain())
+        makeOld()
+        assertTrue(reviews.voidAttempt(4))
+        assertEquals(state(1, "2027-03-28", 2), reviews.state(form).plain())
+        assertEquals("Other items too", state(1, "2027-03-28", 1), reviews.state(ItemKey(ItemKind.FORM, "ir.pret.1sg")).plain())
+        assertEquals(0, db.long("SELECT COUNT(*) FROM review_states WHERE stability IS NULL"))
     }
 
     // Taking a grade back
@@ -257,7 +301,7 @@ class ReviewRepositoryTest {
         addOccurrence(question.sessionId, position = 1, itemId = "ir.pret.1sg", phase = "QUESTION")
         val before = db.dump()
         reviews.grade(question, forgot)
-        assertEquals(state(0, "2027-03-27", 2), reviews.state(form))
+        assertEquals(state(0, "2027-03-27", 2), reviews.state(form).plain())
 
         assertTrue(reviews.undoLast(question))
         db.reopen()
@@ -268,7 +312,7 @@ class ReviewRepositoryTest {
         assertFalse("Only once", reviews.undoLast(question))
 
         val again = reviews.grade(question, knewIt) as GradingResult.Recorded
-        assertEquals("As if the mistake had never happened", state(2, "2027-03-30", 3), again.state)
+        assertEquals("As if the mistake had never happened", state(3, "2027-04-03", 3), again.state.plain())
         assertEquals(1, currentPosition(question))
         assertEquals(GradingResult.AlreadyRecorded(again.attempt, again.state), reviews.grade(question, forgot))
         val replayed = db.dump()
@@ -281,7 +325,7 @@ class ReviewRepositoryTest {
         val question = question(typed = true, helped = true)
         val states = db.dump().getValue("review_states")
         reviews.grade(question, Answer.Typed("fuy"))
-        assertEquals(state(0, "2027-03-26", 1), reviews.state(form))
+        assertEquals(state(0, "2027-03-26", 1), reviews.state(form).plain())
 
         assertTrue(reviews.undoLast(question))
         db.reopen()
@@ -454,14 +498,17 @@ class ReviewRepositoryTest {
         now = Instant.parse("2026-12-31T23:30:00Z")
         val inMadrid = (reviews.grade(question(), knewIt) as GradingResult.Recorded)
         assertEquals(LocalDate.parse("2027-01-01"), inMadrid.attempt.day)
-        assertEquals(state(1, "2027-01-02", 1), inMadrid.state)
+        assertEquals(state(1, "2027-01-03", 1), inMadrid.state.plain())
 
         zone = ZoneId.of("America/New_York")
         val inNewYork = (reviews.grade(question(), knewIt) as GradingResult.Recorded)
         assertEquals(LocalDate.parse("2026-12-31"), inNewYork.attempt.day)
         assertEquals("America/New_York", inNewYork.attempt.zone.id)
-        assertEquals("Early in the new zone, so the date stays", state(1, "2027-01-02", 2), inNewYork.state)
+        assertEquals("Early in the new zone, so the date stays", state(1, "2027-01-03", 2), inNewYork.state.plain())
     }
+
+    /** Without the memory, whose numbers have tests of their own. */
+    private fun ReviewState?.plain() = this?.copy(memory = null)
 
     private fun state(step: Int, due: String, lastSeq: Long) = ReviewState(step, LocalDate.parse(due), lastSeq)
 

@@ -13,11 +13,11 @@ import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
 
-/** Stands in for the whole app while restored tables wait for their preferences. */
+/** Stands in for the whole app while restored tables wait for their preferences or repetitions for their new days. */
 @Composable
 fun UnfinishedRestoreScreen(onRetry: () -> Unit) {
     ScreenColumn {
-        InfoCard(title = stringResource(R.string.restore_open)) {
+        InfoCard(title = stringResource(R.string.restore_unfinished_title)) {
             Text(
                 text = stringResource(R.string.restore_unfinished),
                 style = MaterialTheme.typography.bodyLarge,

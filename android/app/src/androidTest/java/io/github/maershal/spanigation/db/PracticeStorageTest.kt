@@ -216,7 +216,7 @@ class PracticeStorageTest {
         }
         val after = overview()
         assertEquals(listOf(1, 0, 62, 63), listOf(after.toFix, after.due, after.newCount, after.available))
-        assertEquals(LocalDate.parse("2026-12-21"), after.nextDueDay)
+        assertEquals(LocalDate.parse("2026-12-22"), after.nextDueDay)
         assertNull("Nothing left to answer", after.open)
         assertEquals(attempts, sessions.attempts(session.id).map { it.occurrence })
 
@@ -227,30 +227,30 @@ class PracticeStorageTest {
 
     @Test
     fun overviewFollowsTheLocalDateWithoutAnyWrite() = watchingOverview("2027-03-27T12:00") { phone ->
-        // The whole pool is due tomorrow.
+        // The whole pool is due in two days.
         assertEquals(0, phone.next().available)
 
-        phone.at("2027-03-27T23:59")
-        phone.at("2027-03-28T00:01")
+        phone.at("2027-03-28T23:59")
+        phone.at("2027-03-29T00:01")
         // Had 23:59 changed anything, it would arrive here instead.
         assertEquals(72 to null, phone.next().let { it.available to it.nextDueDay })
 
         phone.zone("America/New_York")
-        assertEquals(0 to LocalDate.parse("2027-03-28"), phone.next().let { it.available to it.nextDueDay })
+        assertEquals(0 to LocalDate.parse("2027-03-29"), phone.next().let { it.available to it.nextDueDay })
         phone.zone("Europe/Warsaw")
         assertEquals(72 to null, phone.next().let { it.available to it.nextDueDay })
     }
 
     /** 28 March 2027 has 23 hours in Warsaw and 31 October has 25; a day is still a calendar day. */
     @Test
-    fun springDayWith23HoursIsOneDay() = assertOneDayLong("2027-03-28", "2027-03-29")
+    fun springDayWith23HoursIsOneDay() = assertTwoDaysLong("2027-03-28", "2027-03-29", "2027-03-30")
 
     @Test
-    fun autumnDayWith25HoursIsOneDay() = assertOneDayLong("2027-10-31", "2027-11-01")
+    fun autumnDayWith25HoursIsOneDay() = assertTwoDaysLong("2027-10-31", "2027-11-01", "2027-11-02")
 
-    private fun assertOneDayLong(day: String, after: String) = watchingOverview("${day}T00:30") { phone ->
+    private fun assertTwoDaysLong(day: String, next: String, after: String) = watchingOverview("${day}T00:30") { phone ->
         assertEquals(0 to LocalDate.parse(after), phone.next().let { it.available to it.nextDueDay })
-        phone.at("${day}T23:59")
+        phone.at("${next}T23:59")
         phone.at("${after}T00:01")
         assertEquals(72, phone.next().available)
     }

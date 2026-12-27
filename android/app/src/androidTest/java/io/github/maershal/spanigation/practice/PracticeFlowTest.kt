@@ -2049,7 +2049,7 @@ class PracticeFlowTest {
             tap(REVEAL)
             tap("Umiem")
         }
-        waitFor("Na dziś wszystko. Najbliższa powtórka: 21 grudnia.")
+        waitFor("Na dziś wszystko. Najbliższa powtórka: 22 grudnia.")
         compose.onNodeWithText("Nowa runda").assertDoesNotExist()
     }
 
@@ -2063,18 +2063,18 @@ class PracticeFlowTest {
             tap(REVEAL)
             tap("Umiem")
         }
-        val tomorrow = "Na dziś wszystko. Najbliższa powtórka: 21 grudnia."
-        waitFor(tomorrow)
+        val nothingYet = "Na dziś wszystko. Najbliższa powtórka: 22 grudnia."
+        waitFor(nothingYet)
 
-        moveTo("2026-12-21T00:01")
+        moveTo("2026-12-22T00:01")
         waitFor("Nowa runda")
-        waitUntilGone(tomorrow)
+        waitUntilGone(nothingYet)
         compose.onNodeWithText("Samodzielnie poprawne: 2 z 2").assertExists()
 
         showHome()
         waitFor("Ćwicz 2")
-        moveTo("2026-12-20T23:59")
-        waitFor(tomorrow)
+        moveTo("2026-12-21T23:59")
+        waitFor(nothingYet)
         compose.onNodeWithText("Ćwicz 2").assertDoesNotExist()
     }
 

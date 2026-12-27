@@ -15,7 +15,11 @@ import io.github.maershal.spanigation.domain.settings.AnswerMethod
 /** Every kind may have an open round of its own. [COURSE] is a step of the path, with forms or with sentences. */
 enum class SessionKind { PRACTICE, QUIZ, PLACEMENT_TEST, COURSE }
 
-/** [dueDay] is a local calendar day counted from 1970-01-01. No row means the item is new. */
+/**
+ * [dueDay] and [lastDay] are local calendar days counted from 1970-01-01. No row means the item is new.
+ * [stability] and [difficulty] are thousandths. They and [lastDay] are null together, and only in a row from before
+ * version 11 that has not been counted again yet, see `rebuildOldStates`.
+ */
 @Entity(
     tableName = "review_states",
     primaryKeys = ["kind", "itemId"],
@@ -28,6 +32,9 @@ data class ReviewStateEntity(
     val step: Int,
     val dueDay: Long,
     val lastSeq: Long,
+    val stability: Long? = null,
+    val difficulty: Long? = null,
+    val lastDay: Long? = null,
 )
 
 /** A planned round. Its filters and order are frozen, so resuming never draws again. */

@@ -15,6 +15,7 @@ import io.github.maershal.spanigation.domain.learning.Draft
 import io.github.maershal.spanigation.domain.learning.Grade
 import io.github.maershal.spanigation.domain.learning.ItemKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
+import io.github.maershal.spanigation.domain.learning.Memory
 import io.github.maershal.spanigation.domain.learning.Mistake
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
 import io.github.maershal.spanigation.domain.learning.ReviewEvent
@@ -73,12 +74,20 @@ internal fun AttemptEntity.toDomain() = Attempt(
 )
 
 internal fun EventRow.toEvent() =
-    ReviewEvent(seq, LocalDate.ofEpochDay(localDay), isHit = result == AttemptResult.CORRECT, helped)
+    ReviewEvent(seq, LocalDate.ofEpochDay(localDay), isHit = result == AttemptResult.CORRECT, helped, answerMethod)
 
-internal fun ReviewStateEntity.toDomain() = ReviewState(step, LocalDate.ofEpochDay(dueDay), lastSeq)
+internal fun ReviewStateEntity.toDomain() = ReviewState(step, LocalDate.ofEpochDay(dueDay), lastSeq, memory())
+
+private fun ReviewStateEntity.memory(): Memory? {
+    if (stability == null || difficulty == null || lastDay == null) return null
+    return Memory(stability, difficulty, LocalDate.ofEpochDay(lastDay))
+}
 
 internal fun ReviewState.toEntity(item: ItemKey) =
-    ReviewStateEntity(item.kind, item.id, step, dueDay.toEpochDay(), lastSeq)
+    ReviewStateEntity(
+        item.kind, item.id, step, dueDay.toEpochDay(), lastSeq,
+        memory?.stability, memory?.difficulty, memory?.lastDay?.toEpochDay(),
+    )
 
 internal fun OccurrenceEntity.frozenAnswers(): List<String> = Json.decodeFromString(answerSnapshot)
 

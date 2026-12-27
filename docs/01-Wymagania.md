@@ -345,7 +345,7 @@ TalkBack odczytuje pozycję, hasło, znaczenie, kategorię i osobę. Rozwiązani
 
 Klucz zawsze zawiera też rodzaj nauki. Nie wyprowadzaj go z napisu na ekranie: *fui* występuje w odmianie zarówno *ir*, jak i *ser*. Dane osoby, kategorii i hasła odczytuj z rekordu formy, nie przez dzielenie ID po kropkach. W quizie celem jest `formIds[0]`. Za odpowiedź uznaną w danym kontekście przyznaj jeden wynik dla zdania, nigdy serię zaliczeń dla powiązanych form.
 
-Dla każdego klucza zachowaj szczebel `step`, lokalną datę `dueDay` i numer ostatniej ważnej próby `lastSeq`. Status wynika z tych danych:
+Dla każdego klucza zachowaj szczebel `step`, lokalną datę `dueDay`, numer ostatniej ważnej próby `lastSeq` oraz pamięć karty: trwałość, trudność i dzień ostatniej odpowiedzi. Status wynika z tych danych:
 
 - **Nowa** — brak ocen. Samo wylosowanie karty tego nie zmienia.
 - **Do poprawy** — `step = 0` po nieudanej lub wspomaganej próbie; karta dostępna od kolejnej rundy.
@@ -356,31 +356,63 @@ Nieaktywna treść zachowuje stan, ale znika z losowania. Filtry tylko ogranicza
 
 ### Od odpowiedzi do terminu
 
-Wersja 1 używa siedmiu odstępów: **1, 3, 7, 14, 30, 60, 120 dni**. To prosta reguła produktu, nie szacunek prawdopodobieństwa zapomnienia. Spóźnienie nie przeskakuje szczebli. Interwał liczy się od dnia odpowiedzi, nie od poprzedniego terminu. Na ostatnim szczeblu kolejny sukces daje ponownie 120 dni.
+Wersja 2 liczy odstęp dla każdej karty osobno, algorytmem **FSRS-6** z domyślnymi wagami z [py-fsrs](https://github.com/open-spaced-repetition/py-fsrs) (licencja MIT). Karta ma dwie liczby. **Trwałość** `S` mówi, po ilu dniach szansa na poprawną odpowiedź spada do 90%. **Trudność** `D` ma od 1 do 10. Następna powtórka wypada po `S` dniach, najwcześniej po 1, najpóźniej po 365. Szansa to szacunek modelu, nie gwarancja, więc nie pokazujemy jej na ekranie. Spóźnione trafienie wydłuża odstęp bardziej niż terminowe, bo świadczy o mocniejszej pamięci.
 
-| Zdarzenie | Zapis i skutek |
-|---|---|
-| 👍 lub poprawny wpis bez pomocy | Pierwszy sukces daje szczebel 1. Kolejny terminowy lub spóźniony sukces podnosi szczebel o jeden, maksymalnie do 7. |
-| 👎, błędny wpis, „Nie wiem" | Szczebel 0, termin dziś, jedna pozycja „Do poprawy". |
-| Tylko błąd akcentu | Ta sama powtórka co po błędzie; osobna informacja zwrotna i osobny licznik. |
-| Trafienie z pomocą | Pokaż „Poprawnie z pomocą", ale ustaw szczebel 0 i termin dziś. Nie wliczaj do samodzielnych trafień. |
-| Samo odkrycie w myślach, pusty wpis, wyjście przed oceną | Brak próby i zmiany terminu. Pusty wpis nie zastępuje „Nie wiem". |
+| Zdarzenie | Ocena | Zapis i skutek |
+|---|---|---|
+| 👍, poprawny wpis lub głos bez pomocy | 3 | Odstęp z nowej trwałości, liczony od dnia odpowiedzi. |
+| Poprawny wybór z opcji bez pomocy | 2 | To samo, ale trwałość rośnie wolniej, bo z czterech opcji można trafić przypadkiem. |
+| 👎, błędny wpis, „Nie wiem" | 1 | Szczebel 0, termin dziś, jedna pozycja „Do poprawy". |
+| Tylko błąd akcentu | 1 | Ta sama powtórka co po błędzie; osobna informacja zwrotna i osobny licznik. |
+| Trafienie z pomocą | 1 | Pokaż „Poprawnie z pomocą", ale ustaw szczebel 0 i termin dziś. Nie wliczaj do samodzielnych trafień. |
+| Samo odkrycie w myślach, pusty wpis, wyjście przed oceną | brak | Brak próby i zmiany terminu. Pusty wpis nie zastępuje „Nie wiem". |
+
+**Trafienie nigdy nie przybliża terminu.** Jeśli karta nie czekała na poprawkę, a nowy termin wypada wcześniej niż dotychczasowy, zostaje dotychczasowy. Przycisków „trudne" i „łatwe" nie ma.
+
+**Szczebel tylko opisuje odstęp.** Po trafieniu to liczba progów 1, 3, 7, 14, 30, 60, 120 dni nie większych niż odstęp, np. 2 dni to szczebel 1, 9 dni to 3, 46 dni to 5. Korzystają z niego Postępy i mapa opanowania. O terminie nie decyduje.
 
 Pomoc jest trwałą flagą bieżącego wystąpienia. Ustaw ją, gdy przed samodzielną odpowiedzią pokazano rozwiązanie w książce lub odsłoniono dodatkową podpowiedź. Zwykłe wskazówki wybranego poziomu, klawiatura z akcentami i otwarcie książki **po** odkryciu lub sprawdzeniu nie są pomocą. Błąd z pomocą zachowuje obie informacje, lecz trafia do kolejki tylko raz.
 
 Porównaj cały wpis z każdą dopuszczoną odpowiedzią po normalizacji Unicode NFC, zamianie liter na małe, obcięciu skrajnych i scaleniu wielokrotnych spacji. Jeśli nic nie pasuje, sprawdź najpierw, czy wpis jest inną znaną formą tego samego hasła. Jeśli tak, zaklasyfikuj pomyłkę formy. W przeciwnym razie porównaj wersje bez akcentu ostrego nad samogłoskami. Nie usuwaj wszystkich znaków diakrytycznych: `ñ ≠ n`, `ü ≠ u`. Dla *teneis* pokaż **tenéis**. Dla *hablo* zamiast *habló* podaj osobę i czas wpisanej formy.
 
 ```text
-odstęp[1..7] = [1, 3, 7, 14, 30, 60, 120]
-nowyStan(stan, wynik, pomoc, D):
-    jeśli wynik ≠ TRAFIENIE lub pomoc: zwróć (0, D)
-    jeśli stan istnieje i stan.step > 0 i D < stan.dueDay:
-        zwróć (stan.step, stan.dueDay)   // sukces przed terminem
-    s = min(7, (stan.step albo 0) + 1)
-    zwróć (s, D + odstęp[s] dni kalendarzowych)
+w0..w20 = 0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796,
+          1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542
+zanik   = -w20
+czynnik = 0.9^(1/zanik) - 1
+progi   = [1, 3, 7, 14, 30, 60, 120]
+
+R(t, S) = (1 + czynnik * t / S)^zanik                 // szansa na poprawną odpowiedź po t dniach
+D0(g)   = w4 - e^(w5 * (g - 1)) + 1                   // bez ograniczania
+
+nowaPamięć(pamięć, g, dzień):
+    jeśli brak pamięci:
+        zwróć (S = w[g-1], D = ogranicz(D0(g), 1, 10), ostatniDzień = dzień)
+    t = max(0, dzień - ostatniDzień)                  // pełne dni lokalne
+    jeśli t = 0:
+        k = e^(w17 * (g - 3 + w18)) * S^(-w19);  jeśli g > 1: k = max(k, 1)
+        S' = S * k
+    w przeciwnym razie, jeśli g = 1:
+        S' = min(w11 * D^(-w12) * ((S+1)^w13 - 1) * e^((1-R) * w14),  S / e^(w17 * w18))
+    w przeciwnym razie:
+        S' = S * (1 + e^w8 * (11 - D) * S^(-w9) * (e^((1-R) * w10) - 1) * (g = 2 ? w15 : 1))
+    D' = ogranicz(w7 * D0(4) + (1 - w7) * (D + (10 - D) * (-w6 * (g - 3)) / 9), 1, 10)
+    zwróć (S', D', max(ostatniDzień, dzień))          // S' i D' zaokrąglone do tysięcznych
+
+nowyStan(stan, g, dzień):
+    pamięć = nowaPamięć(stan.pamięć, g, dzień)
+    jeśli g = 1: zwróć (szczebel 0, termin = dzień, pamięć)
+    odstęp = ogranicz(S zaokrąglone do pełnych dni, 1, 365)
+    termin = dzień + odstęp dni kalendarzowych
+    jeśli stan istnieje i stan.step > 0: termin = max(termin, stan.dueDay)
+    zwróć (liczba progów ≤ odstęp, termin, pamięć)
 ```
 
-`D` to data lokalna telefonu w chwili **oceny**, nie rozpoczęcia rundy. Zapisz także moment, strefę i rosnący `seq`; kolejność prób wyniku z `seq`, nie z zegara. Dodawaj dni kalendarzowe, nie doby po 24 godziny. Po zmianie strefy porównaj niezmieniony termin z nową lokalną datą. Północ nie przetasowuje otwartego zestawu.
+Po każdej ocenie zapisz `S` i `D` jako liczby całkowite w tysięcznych, `floor(x * 1000 + 0.5)`, i od nich licz dalej; `S` ma co najmniej 1 tysięczną. Dzięki temu cały stan da się odtworzyć z historii prób co do jednej tysięcznej, także na innym telefonie. Cofnięty zegar niczego nie psuje, bo `ostatniDzień` nigdy się nie zmniejsza.
+
+Przy zmianie wersji reguł aplikacja raz przelicza terminy wszystkich kart z historii prób, zanim pokaże jakikolwiek ekran. Próby i ich oceny zostają bez zmian. Kopię prywatną ze starszą wersją reguł przelicza tak samo przy odtwarzaniu.
+
+`dzień` to data lokalna telefonu w chwili **oceny**, nie rozpoczęcia rundy. Zapisz także moment, strefę i rosnący `seq`; kolejność prób wyniku z `seq`, nie z zegara. Dodawaj dni kalendarzowe, nie doby po 24 godziny. Po zmianie strefy porównaj niezmieniony termin z nową lokalną datą. Północ nie przetasowuje otwartego zestawu.
 
 ### Jak powstaje runda
 
@@ -421,7 +453,7 @@ Przy jednym zaznaczonym *vosotros* powtarzanie osoby jest poprawne. Przy trzech 
 
 Po błędzie w zdaniu A szukaj innego zatwierdzonego zdania B z tym samym `formIds[0]`, w tych samych filtrach. Uwzględnij również poprawki po akcencie lub pomocy. Jeśli po błędzie oceniono już inne zdanie z tym celem, wróć do A. W przeciwnym razie na jedną rundę podstaw za A niewybrane jeszcze B: najpierw nowe, potem terminowe, na końcu zaplanowane. W obrębie grupy wybierz najdawniej oceniane, potem ID. Nie podstawiaj zdania wymagającego własnej poprawki. Jeśli jedyne B jest już w planie, nie powielaj go ani nie usuwaj A. Bez kandydata pokaż A.
 
-Przykład: po *teneis* w `madryt-demo-01.01` (hotel) pokaż `madryt-demo-01.04` (muzeum), o ile temat nie jest ograniczony do hotelu. **Oceniaj B, nie A.** Sukces na B przed terminem nie przesuwa jego daty. A pozostaje do osobnego sprawdzenia w kolejnej rundzie; wyjaśnij to w podsumowaniu. Odmiana `tener.pres.2pl` w „Ćwicz" pozostaje bez zmian.
+Przykład: po *teneis* w `madryt-demo-01.01` (hotel) pokaż `madryt-demo-01.04` (muzeum), o ile temat nie jest ograniczony do hotelu. **Oceniaj B, nie A.** Sukces na B przed terminem może jego datę tylko oddalić. A pozostaje do osobnego sprawdzenia w kolejnej rundzie; wyjaśnij to w podsumowaniu. Odmiana `tener.pres.2pl` w „Ćwicz" pozostaje bez zmian.
 
 ### Zapis bez podwójnych ocen i wznowienie
 
@@ -433,19 +465,20 @@ W jednej transakcji sprawdź oczekiwane wystąpienie i fazę, dodaj próbę z un
 
 | Data | *hacer · indefinido · tú* | Stan po zdarzeniu |
 |---|---|---|
-| 26 marca | 👎, następnie osobna runda i samodzielne *hiciste* | 0 → 1, termin 27 marca |
-| 27 marca | 👍 bez pomocy | 2, termin 30 marca |
-| 28-29 marca | Inne karty | Bez zmian |
-| 30 marca | Brak sesji | Nadal na dziś, bez automatycznej kary |
-| 31 marca | Poprawny wpis bez pomocy | 3, termin 7 kwietnia |
-| 7 kwietnia | 👍 po wcześniejszym podejrzeniu rozwiązania | 0, do poprawy |
-| 8 kwietnia | Samodzielne *hiciste* | 1, termin 9 kwietnia |
+| 26 marca | 👎, następnie osobna runda i samodzielne *hiciste* | Do poprawy, potem szczebel 1, termin 27 marca |
+| 27 marca | 👍 bez pomocy | 1, termin 29 marca |
+| 28 marca | Inne karty | Bez zmian |
+| 29-30 marca | Brak sesji | Nadal na dziś, bez automatycznej kary |
+| 31 marca | Poprawny wpis bez pomocy, dwa dni po terminie | 3, termin 9 kwietnia |
+| 13 kwietnia | 👍 po wcześniejszym podejrzeniu rozwiązania | 0, do poprawy |
+| 14 kwietnia | Samodzielne *hiciste* | 2, termin 17 kwietnia |
 
 Dodatkowe wektory testowe:
 
 - 12 pełnych tabel × 6 osób, brak ocen → 10 różnych czasowników, wszystkie osoby po 1 lub 2 razy, brak sąsiadujących identycznych osób. Te same dane, wersja, data, ustawienia i ziarno → identyczny plan.
 - Jedna zaległa forma `hacer.pret.2sg`, filtr `2pl` → pozostaje zaległa poza zestawem. Zmień filtr na `2sg` → wraca, bez dodawania innych osób.
-- Szczebel 7, samodzielny sukces w terminie 16 listopada 2027 → nadal 7, termin 15 marca 2028.
+- Nowa karta, trzy samodzielne wpisy w terminie: 1, 3 i 14 marca 2027 → odstępy 2, 11 i 46 dni, termin 29 kwietnia, szczebel 5. Pomyłka 30 kwietnia i poprawa tego samego dnia → 3 dni.
+- Nowa karta trafiona w wyborze z opcji → 1 dzień zamiast 2.
 - Wpis ` HABÉIS   vuelto ` → trafienie. `consiguio` → błąd akcentu. `ano` zamiast `año` → inny błąd.
 - Dwa „Sprawdź", zamknięcie procesu przed „Dalej" i wznowienie → jedna ocena, ten sam ekran wyniku, jeden termin.
 - Dwie pełne zwykłe rundy tego samego zestawu z co najmniej 9 samodzielnymi trafieniami na 10 w każdej → zaproponuj jedną zmianę trudności. Rundy naprawcze, skrócone i test nie zastępują pełnych rund. Bez potwierdzenia filtry pozostają niezmienione.

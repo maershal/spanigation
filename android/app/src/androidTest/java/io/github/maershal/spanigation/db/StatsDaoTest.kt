@@ -281,8 +281,10 @@ class StatsDaoTest {
         attempt("CORRECT", "ser.pret.1sg", previousStep = 0, daysAgo = 1)
         attempt("WRONG", "ser.pret.1sg", previousStep = 1)
         state("ser.pret.1sg", step = 0)
-        // Corrected on the first of the 7 days, and twice.
-        repeat(2) { attempt("CORRECT", "ir.pret.1sg", previousStep = 0, daysAgo = 6) }
+        // Corrected on the first of the 7 days, and twice, with a mistake in between.
+        attempt("CORRECT", "ir.pret.1sg", previousStep = 0, daysAgo = 6)
+        attempt("WRONG", "ir.pret.1sg", previousStep = 1, daysAgo = 6)
+        attempt("CORRECT", "ir.pret.1sg", previousStep = 0, daysAgo = 6)
         state("ir.pret.1sg", step = 1)
         attempt("CORRECT", "ir.impf.1sg", previousStep = 0, daysAgo = 5)
         attempt("CORRECT", "ir.impf.1sg", previousStep = 1, daysAgo = 2)
@@ -303,6 +305,31 @@ class StatsDaoTest {
         assertEquals(listOf(1, 2), listOf(summary.toClear, summary.cleared))
         db.repository.setInPractice(PracticeTarget.VERB, "ir", false)
         assertEquals(listOf(1, 0), listOf(smart().toClear, smart().cleared))
+    }
+
+    /** One good answer may be worth several steps, and two may be worth one. */
+    @Test
+    fun steadyMeansTwoHitsWhateverTheStep() {
+        fun hit(itemId: String, helped: Boolean = false, voided: Boolean = false, sessionKind: String = "PRACTICE") =
+            attempt("CORRECT", itemId, previousStep = 0, helped = helped, voided = voided, sessionKind = sessionKind)
+
+        attempt("WRONG", "ser.pret.1sg")
+        hit("ser.pret.1sg")
+        state("ser.pret.1sg", step = 2)
+        attempt("WRONG", "ir.impf.1sg")
+        repeat(2) { hit("ir.impf.1sg") }
+        state("ir.impf.1sg", step = 1)
+        assertEquals(mapOf(VerbCategory.PRETERITE to 1), smart().freshlyClearedByTense)
+        assertEquals(mapOf(VerbCategory.IMPERFECT to 1), smart().steadyClearedByTense)
+
+        // Neither a grade taken back nor a placement test is a second hit, and help starts the count again.
+        hit("ser.pret.1sg", voided = true)
+        hit("ser.pret.1sg", sessionKind = "PLACEMENT_TEST")
+        hit("ir.impf.1sg", helped = true)
+        hit("ir.impf.1sg")
+        assertEquals(listOf(2, 0), listOf(smart().freshlyCleared, smart().steadyCleared))
+        hit("ser.pret.1sg")
+        assertEquals("With the same step as before", listOf(1, 1), listOf(smart().freshlyCleared, smart().steadyCleared))
     }
 
     @Test
