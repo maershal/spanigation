@@ -111,10 +111,12 @@ Różnice względem polecenia:
 
 Wykonane w chmurze:
 - 573 testy jednostkowe, w tym wektory A–D, tabela z rozdziału D, 1000 losowych historii i symulator (7 s); lint (bez nowych ostrzeżeń), `assembleDebug` i kompilacja testów na emulator, bez błędów.
-- Na symulowanym Androidzie (Robolectric), poza repozytorium: testy bazy, w tym `MigrationTest`, `RestoreTest`, `BackupTest` i `ReviewRepositoryTest`, oraz testy ćwiczeń, quizów, postępów, ścieżki, ekranu głównego i ustawień. Nie przeszło pięć testów układu z `PracticeFlowTest` i `MainActivityTest.turnedPhoneKeepsTheQueryAndTheSections`. Takie testy bywały tam zawodne już wcześniej, ale nie porównano ich z `main`, więc rozstrzyga emulator.
+- Emulator (API 37) na `bff56ef`, cały zestaw: 745 z 746 testów przeszło, 0 błędów. Pominięty jest `InstalledVoiceTest`, bo emulator nie ma głosu es-ES. Później doszedł tylko symulator i dokumenty, kod aplikacji się nie zmienił.
 - Zmiana terminów na danych testowych: we wszystkich 126 historiach od 1 do 6 odpowiedzi (trafienie albo pomyłka, każda w dniu starego terminu) termin zmienia się w 32: 14 później, 18 wcześniej. 63 kończą się pomyłką i dalej czekają na poprawkę.
 
-Niewykonane: pełny zestaw testów na emulatorze, telefon, TalkBack.
+Niewykonane: telefon, TalkBack.
+
+Wymagające właściciela: na telefonie zrobić kopię prywatną przed aktualizacją, potem porównać liczbę kart i ocen oraz odtworzyć starą kopię w wersji próbnej.
 
 ## Demo wideo (2026-12-26)
 
