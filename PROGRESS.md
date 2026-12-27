@@ -96,18 +96,25 @@ Niewykonane: telefon (w tym czas dodawania), TalkBack.
 
 [Decyzje](DECISIONS.md) 344 i 345. Termin każdej karty wynika z jej własnej historii, a nie ze stałej tabeli. Baza przeszła do wersji 11 (trzy kolumny w `review_states`), a terminy przeliczają się raz z zapisanych odpowiedzi. Rozdział D specyfikacji zmieniony za zgodą właściciela. Treść hiszpańska, biblioteki i uprawnienia bez zmian.
 
-**Etap nie jest skończony:** brakuje symulatora dwóch uczniów. Jego stałe mają pochodzić z pliku `powtorki.py`, którego nie ma w repozytorium.
+Symulator `StudySimulation` uczy dwóch sztucznych uczniów prawdziwym planerem rund przez 150 dni, po 20 odpowiedzi dziennie. Stałe i pętla dnia pochodzą z `powtorki.py` właściciela. Średnie dla 15 osób każdego rodzaju:
+
+| Uczeń | Pamięta: stare odstępy | Pamięta: FSRS-6 | Zysk | Trafność powtórek |
+|---|---|---|---|---|
+| A, krzywa potęgowa | 362 | 403 | 11,2% | 0,898 |
+| B, słabnące ślady | 394 | 457 | 15,9% | 0,928 |
+
+Sam `powtorki.py`, z prostą kolejką zamiast planera i 40 osobami, daje 12,8% i 16,4%.
 
 Różnice względem polecenia:
 - Ekran po nieudanym starcie ma nowy tytuł „Dokończ przygotowanie danych” i ogólniejszy tekst, bo teraz może dotyczyć także przeliczania terminów, a nie tylko odtwarzania kopii.
 - W rozdziale D zmienił się też przykład z drugim zdaniem: trafienie przed terminem może jego datę oddalić (wcześniej jej nie zmieniało).
 
 Wykonane w chmurze:
-- 571 testów jednostkowych, w tym wektory A–D, tabela z rozdziału D i 1000 losowych historii; lint (bez nowych ostrzeżeń), `assembleDebug` i kompilacja testów na emulator, bez błędów.
+- 573 testy jednostkowe, w tym wektory A–D, tabela z rozdziału D, 1000 losowych historii i symulator (7 s); lint (bez nowych ostrzeżeń), `assembleDebug` i kompilacja testów na emulator, bez błędów.
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: testy bazy, w tym `MigrationTest`, `RestoreTest`, `BackupTest` i `ReviewRepositoryTest`, oraz testy ćwiczeń, quizów, postępów, ścieżki, ekranu głównego i ustawień. Nie przeszło pięć testów układu z `PracticeFlowTest` i `MainActivityTest.turnedPhoneKeepsTheQueryAndTheSections`. Takie testy bywały tam zawodne już wcześniej, ale nie porównano ich z `main`, więc rozstrzyga emulator.
 - Zmiana terminów na danych testowych: we wszystkich 126 historiach od 1 do 6 odpowiedzi (trafienie albo pomyłka, każda w dniu starego terminu) termin zmienia się w 32: 14 później, 18 wcześniej. 63 kończą się pomyłką i dalej czekają na poprawkę.
 
-Niewykonane: pełny zestaw testów na emulatorze, symulator, telefon, TalkBack.
+Niewykonane: pełny zestaw testów na emulatorze, telefon, TalkBack.
 
 ## Demo wideo (2026-12-26)
 
