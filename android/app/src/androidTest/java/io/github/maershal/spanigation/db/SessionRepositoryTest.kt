@@ -220,7 +220,7 @@ class SessionRepositoryTest {
         for (size in listOf(5, 15, 30)) {
             val session = started(practice.copy(maxQuestions = size))
             assertEquals(size, session.questions.size)
-            assertEquals(2, session.plannerVersion)
+            assertEquals(3, session.plannerVersion)
             assertEquals(size, sessions.overview(ItemKind.FORM, maxQuestions = size).first().nextRoundSize)
             db.reopen()
             assertEquals(session, sessions.resume(ItemKind.FORM))
@@ -570,6 +570,30 @@ class SessionRepositoryTest {
             assertEquals(session.copy(filter = SessionFilter()), sessions.resume(ItemKind.FORM))
         }
         assertEquals(10, gradeAll { true }.size)
+    }
+
+    // New forms a day
+
+    @Test
+    fun limitOfNewFormsCountsWhatWasStartedTodayInAnyRound() = runBlocking {
+        db.loadStarterDeck()
+        suspend fun limited() = sessions.overview(ItemKind.FORM, newPerDay = 10).first()
+        assertEquals(listOf(72, 10, 10), limited().let { listOf(it.newCount, it.newToday, it.available) })
+
+        val sniper = sessions.startSniper(listOf("hacer.pret.2sg", "hacer.pret.1sg"), AnswerMethod.IN_MIND) as StartResult.Started
+        gradeAll { it != "hacer.pret.2sg" }
+        sessions.close(sniper.session.id)
+        assertEquals(listOf(70, 8, 1), limited().let { listOf(it.newCount, it.newToday, it.toFix) })
+
+        val rest = started(practice.copy(newPerDay = 10))
+        assertEquals("The mistake and the eight left", 9, rest.questions.size)
+        gradeAll { true }
+        sessions.close(rest.id)
+        val done = limited()
+        assertEquals(listOf(62, 0, 0), listOf(done.newCount, done.newToday, done.available))
+        assertTrue(done.isNewLimitReached)
+        assertTrue(sessions.start(practice.copy(newPerDay = 10)) is StartResult.NothingToAsk)
+        assertEquals("Without the limit", 10, started(practice).questions.size)
     }
 
     // Switched off in practice

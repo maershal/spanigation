@@ -20,6 +20,8 @@ data class PlanCandidate(
     val lastPronoun: String? = null,
     /** Exercises only: the latest valid attempt at any sentence with the same target form, inside the filters or not. */
     val targetLastSeq: Long? = null,
+    /** The place of the verb in the ranking of frequency, from 1. Null when it has none. */
+    val rank: Int? = null,
 )
 
 /** Everything the plan depends on. Equal requests give equal plans, whatever the order of [candidates]. */
@@ -31,6 +33,8 @@ data class PlanRequest(
     val seed: Long,
     val version: Int = SessionPlanner.VERSION,
     val maxQuestions: Int = SessionPlanner.MAX_QUESTIONS,
+    /** How many of the questions may be new. Null means that only [maxQuestions] matters. */
+    val maxNew: Int? = null,
 )
 
 data class PlannedQuestion(
@@ -49,11 +53,21 @@ object SessionPlanner {
      * planned again, so rounds of older versions can still be resumed.
      *
      * Version 2 plans rounds of any length. Up to [EXACT_ORDER] questions it gives the same plans as version 1.
+     * Version 3 takes new forms from the most frequent verbs, see [frequentFirst], and at most [PlanRequest.maxNew].
      */
-    const val VERSION = 2
+    const val VERSION = 3
 
     /** The length of a round unless another one is asked for. */
     const val MAX_QUESTIONS = 10
+
+    /** New forms come from this many times more verbs than the round has questions, so that rounds still differ. */
+    private const val VERBS_PER_QUESTION = 2
+
+    /**
+     * Every form of a verb already started moves the verb this many places down the ranking. Without it the first few
+     * verbs would have to be learned in every tense and person before the next ones appear.
+     */
+    private const val PLACES_PER_STARTED_FORM = 3
 
     /** The best order is found by checking every subset, which doubles the work with every question. */
     private const val EXACT_ORDER = 12
@@ -86,8 +100,12 @@ object SessionPlanner {
         if (!request.correctionsOnly) {
             // A new sentence may already be in the plan as a substitute.
             val taken = chosen.mapTo(mutableSetOf()) { it.candidate.item }
-            val fresh = having(ReviewStatus.NEW).filter { it.item !in taken }
-            chosen = chosen + pickNew(chosen.map { it.candidate.slot }, fresh, request.maxQuestions).map { Choice(it) }
+            val slots = chosen.map { it.candidate.slot }
+            val fresh = frequentFirst(
+                having(ReviewStatus.NEW).filter { it.item !in taken }, request.candidates, slots, request.maxQuestions,
+            )
+            val free = freePlaces(slots.size, request.maxQuestions, request.maxNew)
+            chosen = chosen + pickNew(slots, fresh, free, request.maxQuestions).map { Choice(it) }
         }
         return questions(chosen, random)
     }
@@ -110,13 +128,14 @@ object SessionPlanner {
         candidates: List<PlanCandidate>,
         today: LocalDate,
         maxQuestions: Int = MAX_QUESTIONS,
+        maxNew: Int? = null,
     ): Boolean {
         val byStatus = candidates.groupBy { ReviewSchedule.status(it.state, today) }
         val waiting = byStatus[ReviewStatus.TO_FIX].orEmpty() + byStatus[ReviewStatus.DUE].orEmpty()
         val fixed = firstInQueue(waiting, maxQuestions).map { it.slot }
         // A sentence that stands in for a failed one has the same target, so it changes neither verbs nor persons.
-        val fresh = byStatus[ReviewStatus.NEW].orEmpty().map { it.slot }
-        val free = maxQuestions - fixed.size
+        val fresh = frequentFirst(byStatus[ReviewStatus.NEW].orEmpty(), candidates, fixed, maxQuestions).map { it.slot }
+        val free = freePlaces(fixed.size, maxQuestions, maxNew)
         if (free == 0 || fresh.isEmpty()) return isMixed(fixed)
 
         val fixedVerbs = fixed.mapTo(mutableSetOf()) { it.verbId }
@@ -143,6 +162,41 @@ object SessionPlanner {
 
     private fun firstInQueue(waiting: List<PlanCandidate>, maxQuestions: Int) =
         waiting.sortedWith(queueOrder).take(maxQuestions)
+
+    private fun freePlaces(fixed: Int, maxQuestions: Int, maxNew: Int?): Int {
+        val free = maxQuestions - fixed
+        return if (maxNew == null) free else minOf(free, maxNew.coerceAtLeast(0))
+    }
+
+    /**
+     * The part of [fresh] whose verbs come next: the most frequent ones, moved down by what has been started of them in
+     * [all], and the ones without a place at the end. Verbs already in the round are not counted. Sentences and small
+     * pools come back whole. The seed has no say here, because [willNextRoundBeMixed] has to find the same verbs.
+     */
+    private fun frequentFirst(
+        fresh: List<PlanCandidate>,
+        all: List<PlanCandidate>,
+        fixed: List<FormSlot>,
+        maxQuestions: Int,
+    ): List<PlanCandidate> {
+        if (fresh.firstOrNull()?.item?.kind != ItemKind.FORM) return fresh
+        val fixedVerbs = fixed.mapTo(mutableSetOf()) { it.verbId }
+        val ranks = fresh.filter { it.slot.verbId !in fixedVerbs }.associate { it.slot.verbId to it.rank }
+        val size = maxQuestions * VERBS_PER_QUESTION
+        if (ranks.size <= size) return fresh
+        val started = all.filter { it.state != null }.groupingBy { it.slot.verbId }.eachCount()
+        val next = ranks.entries
+            .sortedWith(
+                compareBy(
+                    { it.value == null },
+                    { (it.value ?: 0) + PLACES_PER_STARTED_FORM * (started[it.key] ?: 0) },
+                    { it.key },
+                ),
+            )
+            .take(size)
+            .mapTo(mutableSetOf()) { it.key }
+        return fresh.filter { it.slot.verbId in next }
+    }
 
     private data class Choice(val candidate: PlanCandidate, val substituteFor: String? = null)
 
@@ -172,12 +226,16 @@ object SessionPlanner {
     }
 
     /**
-     * Fills the free places: first as many different verbs in the whole round as possible, then persons as
+     * Fills [free] places: first as many different verbs in the whole round as possible, then persons as
      * even as possible. Solved as a flow source → verb → person → sink, because picking cards one by one
      * can waste the only verb that has some person. [fresh] is in seed order, which settles ties.
      */
-    private fun pickNew(fixed: List<FormSlot>, fresh: List<PlanCandidate>, maxQuestions: Int): List<PlanCandidate> {
-        val free = maxQuestions - fixed.size
+    private fun pickNew(
+        fixed: List<FormSlot>,
+        fresh: List<PlanCandidate>,
+        free: Int,
+        maxQuestions: Int,
+    ): List<PlanCandidate> {
         if (free == 0 || fresh.isEmpty()) return emptyList()
         // More than any possible gain in balance of persons. The sum of squares covers the fixed cards too, so the
         // number of free places alone would not be enough.

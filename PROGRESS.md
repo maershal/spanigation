@@ -92,6 +92,16 @@ Po tym przebiegu przycisk „Przerwij” stoi nad tytułem paczki, żeby się ni
 
 Niewykonane: telefon (w tym czas dodawania), TalkBack.
 
+## Nowe formy według częstości i dzienny limit (2026-12-27)
+
+[Decyzje](DECISIONS.md) 346 i 347. „Ćwicz” bierze nowe formy z najczęstszych czasowników i zaczyna domyślnie najwyżej 10 dziennie. Limit zmienia się w opcjach ćwiczeń, a „Ćwicz więcej nowych” na „Dzisiaj” pozwala go przekroczyć. Rozdział D specyfikacji zmieniony za zgodą właściciela. Baza zostaje w wersji 11; doszedł tylko klucz ustawień `new_per_day`, który trafia też do kopii prywatnej. Treść hiszpańska i uprawnienia bez zmian.
+
+Wykonane w chmurze:
+- 577 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów.
+- Próba testów ekranów w Robolectric (bez emulatora), 9 klas, 245 testów. Dwa nieprzechodzące testy tej zmiany poprawiono i przeszły. Pięć innych nie przechodzi tam tak samo na `main`: `turnedPhoneKeepsTheQueryAndTheSections`, `noticeIsVisibleOnSmallScreenWithLargeText`, `everythingIsReachableOnSmallScreenWithLargeText`, `bookSwitchesTheFormOffAndMarksTheVerb` i `noticeAndCheckButtonAreVisibleTogetherOnOrdinaryScreen`. Trzy (`spokenAnswerIsGradedOnlyWhenItIsRight`, `accentCanBeCorrectedOnce`, `quickBackAfterUnfoldingLosesNothing`) padały przy obciążonej maszynie, a osobno przeszły dwa razy z rzędu.
+
+Niewykonane: emulator, telefon, TalkBack.
+
 ## Powtórki według FSRS-6 (2026-12-27)
 
 [Decyzje](DECISIONS.md) 344 i 345. Termin każdej karty wynika z jej własnej historii, a nie ze stałej tabeli. Baza przeszła do wersji 11 (trzy kolumny w `review_states`), a terminy przeliczają się raz z zapisanych odpowiedzi. Rozdział D specyfikacji zmieniony za zgodą właściciela. Treść hiszpańska, biblioteki i uprawnienia bez zmian.

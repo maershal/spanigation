@@ -426,6 +426,7 @@ planuj(rodzaj, filtry, tylkoPoprawki, D, seed):
     jeśli rodzaj = Quizy: dobierzInneZdania(ustalone, pula)
     jeśli nie tylkoPoprawki:
         dopełnij z Nowych bez już wybranych kluczy, najwyżej do 10
+            i najwyżej do dziennego limitu nowych form
     uporządkuj wybrane karty, zapisz plan i dopiero wtedy pokaż pytanie
 ```
 
@@ -434,6 +435,10 @@ Priorytet wyboru: najwcześniejszy `dueDay`, przy równej dacie najpierw „Do p
 #### Dobór nowych kart i kolejność
 
 Na początku rundy zapisz nowe ziarno losowania `seed`. Posortuj dopuszczalne identyfikatory i przetasuj je deterministycznie z tym ziarnem. Tak uzyskana kolejność rozstrzyga remisy. Zapamiętaj wersję algorytmu i wylosowaną etykietę osoby, np. *ella*. Powtórka błędu zachowuje również etykietę, o ile pozwalają na nią filtry; np. wybór wyłącznie *usted* dopuszcza z `3sg` tylko napis *usted*. Nowe losowanie nie gwarantuje, że żadna kombinacja się nie powtórzy.
+
+**Najpierw najczęstsze czasowniki.** Nowe formy pochodzą z czasowników, na które przyszła kolej: dwa razy tylu, ile runda ma pytań, czyli z 20 przy 10 pytaniach. Kolejność to miejsce w rankingu częstości plus 3 za każdą formę tego czasownika, którą użytkownik już zaczął, licząc formy z filtrów rundy. Dzięki temu *ser* czy *tener* nie muszą być znane w całości, zanim pojawią się następne. Hasła bez miejsca w rankingu są na końcu, a remis rozstrzyga ID. Nie liczą się czasowniki, które są już w rundzie jako powtórki. Gdy haseł z nowymi formami jest nie więcej niż to ograniczenie, w grze zostają wszystkie. Spośród wybranych czasowników decydują reguły niżej. Zdania w Quizach nie podlegają temu wyborowi.
+
+**Dzienny limit.** Zwykła runda z ekranu Dzisiaj i „Nowa runda" po podsumowaniu zaczynają domyślnie najwyżej 10 nowych form dziennie (do wyboru 5, 10, 20, 30 lub bez limitu). Liczy się każda forma, której pierwsza ważna próba jest z dzisiejszą datą lokalną, także z innych rund. Powtórek limit nie dotyczy. Nie dotyczy też rund, które użytkownik sam wskazał: z kreatora zestawu, jednego czasownika, Ścieżki, Postępów i Rundy snajperskiej. Gdy limit jest wyczerpany i nie ma powtórek, Dzisiaj mówi o tym, podaje najbliższy termin i pozwala mimo to ćwiczyć więcej nowych.
 
 1. **Zachowaj wybrane powtórki.** Nawet trzy zaległe formy jednego czasownika są ważniejsze niż różnorodność. Dobierz tyle nowych kart, ile mieści się w wolnych miejscach i puli.
 2. **Zmaksymalizuj liczbę różnych `verbId` w całej rundzie.** Dopiero wśród takich rozwiązań wyrównaj liczebności osób, minimalizując sumę kwadratów liczebności. *Él, ella, usted* to wspólny koszyk `3sg`, *ellos, ellas, ustedes* — `3pl`. `none` jest osobnym koszykiem technicznym, nie siódmą osobą. Przy filtrze wyłącznie `2pl` nie dobieraj form bezosobowych.

@@ -69,6 +69,63 @@ class SessionPlannerTest {
         }
     }
 
+    // New forms by frequency
+
+    /** Six persons of [verbs] in one tense; the number of a verb is its place in the ranking. */
+    private fun ranked(verbs: IntRange, known: (Int) -> Int = { 0 }) = verbs.flatMap { rank ->
+        persons.mapIndexed { index, person ->
+            val state = if (index < known(rank)) state(1, "2027-01-20", 1) else null
+            card("verb$rank", person).copy(rank = rank, state = state)
+        }
+    }
+
+    private fun verbsAsked(pool: List<PlanCandidate>) =
+        (0L until 200).flatMap { plan(pool, it) }.mapTo(mutableSetOf()) { it.slot.verbId.removePrefix("verb") }
+
+    @Test
+    fun newFormsComeFromTheMostFrequentVerbs() {
+        val pool = ranked(1..100)
+        assertEquals((1..20).map { it.toString() }.toSet(), verbsAsked(pool))
+        for (seed in 0L until 50) {
+            val plan = plan(pool, seed)
+            assertEquals(10, plan.map { it.slot.verbId }.distinct().size)
+            assertEquals(listOf(2, 2, 2, 2, 1, 1), plan.personCounts())
+            assertEquals(plan, plan(pool.shuffled(Random(seed)), seed))
+        }
+    }
+
+    @Test
+    fun startedVerbsMakeRoomForTheNextOnes() {
+        // Verbs 1 to 10 go down by 15 places, so 11 to 25 pass most of them.
+        val asked = verbsAsked(ranked(1..100) { if (it <= 10) 5 else 0 })
+        assertTrue("$asked", (11..22).all { it.toString() in asked })
+        assertTrue("$asked", "26" !in asked)
+        assertTrue("$asked", "1" in asked)
+    }
+
+    @Test
+    fun verbsWithoutAPlaceComeLast() {
+        val unranked = List(30) { card("other$it", persons[it % 6]) }
+        assertEquals((1..20).map { it.toString() }.toSet(), verbsAsked(unranked + ranked(1..40)))
+        assertTrue(verbsAsked(unranked + ranked(1..5)).any { it.startsWith("other") })
+    }
+
+    @Test
+    fun limitHoldsBackNewFormsOnly() {
+        val due = List(4) { card("due$it", persons[it]).copy(state = state(1, "2026-12-20", 1)) }
+        fun plan(pool: List<PlanCandidate>, maxNew: Int?) =
+            SessionPlanner.plan(PlanRequest(ItemKind.FORM, pool, false, today, 3, maxNew = maxNew))
+        val pool = due + ranked(1..40)
+        assertEquals(10, plan(pool, null).size)
+        assertEquals(10, plan(pool, 30).size)
+        assertEquals(7, plan(pool, 3).size)
+        assertEquals(due.map { it.item }.toSet(), plan(pool, 0).map { it.item }.toSet())
+        assertEquals(emptyList<PlannedQuestion>(), plan(ranked(1..40), 0))
+        assertEquals(false, SessionPlanner.willNextRoundBeMixed(ranked(1..40), today, maxNew = 1))
+        assertEquals(true, SessionPlanner.willNextRoundBeMixed(ranked(1..40), today, maxNew = 2))
+        assertEquals(true, SessionPlanner.willNextRoundBeMixed(pool, today, maxNew = 0))
+    }
+
     // Named forms
 
     /** Forms learned long ago and due next month are asked too, each once and always in the same order for a seed. */

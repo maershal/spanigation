@@ -1,5 +1,11 @@
 # Historia zmian
 
+## Po 0.3.0
+
+- „Ćwicz” bierze nowe formy z najczęstszych czasowników, a nie losowo z całej biblioteki. Im więcej form czasownika już znasz, tym chętniej ustępuje on miejsca następnym.
+- Zwykła runda zaczyna najwyżej 10 nowych form dziennie. Limit zmienia się w opcjach ćwiczeń (5, 10, 20, 30 albo bez limitu). Powtórek nie ogranicza, a „Ćwicz więcej nowych” na ekranie „Dzisiaj” pozwala go przekroczyć.
+- „Dzisiaj” podaje, ile nowych form zostało na dziś, zamiast liczby wszystkich nieznanych.
+
 ## 0.3.0 — 2026-12-27
 
 - Terminy powtórek są liczone dla każdej formy i każdego zdania osobno (FSRS-6), zamiast stałych odstępów 1–120 dni. Łatwa forma wraca rzadziej, trudna częściej, a trafienie w „Wybieram” liczy się słabiej.

@@ -91,20 +91,21 @@ class HomeViewModel(
     private var shownSet: FormFilter? = null
 
     private val practice: Flow<PracticeInfo> =
-        settings.settings.map { it.practiceSet to it.roundSize }.distinctUntilChanged().flatMapLatest { (set, roundSize) ->
-            sessions.overview(ItemKind.FORM, SessionFilter(set), roundSize)
-                .map<PracticeOverview, PracticeInfo> {
-                    val isEmpty = it.available == 0 && it.nextDueDay == null
-                    PracticeInfo.Ready(
-                        it, set, isAllSwitchedOff = isEmpty && library.countFormPool(set, ignoresExclusions = true).cards > 0,
-                    )
-                }
-                .onStart {
-                    // Counting takes a moment in a big library, and the numbers of the old set would mislead.
-                    if (shownSet != null && shownSet != set) emit(PracticeInfo.Switching)
-                    shownSet = set
-                }
-        }.catch { emit(PracticeInfo.Failed) }
+        settings.settings.map { Triple(it.practiceSet, it.roundSize, it.newPerDay) }.distinctUntilChanged()
+            .flatMapLatest { (set, roundSize, newPerDay) ->
+                sessions.overview(ItemKind.FORM, SessionFilter(set), roundSize, newPerDay)
+                    .map<PracticeOverview, PracticeInfo> {
+                        val isEmpty = it.available == 0 && it.newCount == 0 && it.nextDueDay == null
+                        PracticeInfo.Ready(
+                            it, set, isAllSwitchedOff = isEmpty && library.countFormPool(set, ignoresExclusions = true).cards > 0,
+                        )
+                    }
+                    .onStart {
+                        // Counting takes a moment in a big library, and the numbers of the old set would mislead.
+                        if (shownSet != null && shownSet != set) emit(PracticeInfo.Switching)
+                        shownSet = set
+                    }
+            }.catch { emit(PracticeInfo.Failed) }
 
     private val command = MutableStateFlow(CommandState())
     private var busy = false
@@ -130,10 +131,16 @@ class HomeViewModel(
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
 
     /** Opens the stored round; a second tap finds the round planned by the first one. */
-    fun start(correctionsOnly: Boolean) = execute {
+    fun start(correctionsOnly: Boolean) = start(correctionsOnly, isLimited = true)
+
+    /** The user wants new forms although today's are done. */
+    fun startBeyondLimit() = start(correctionsOnly = false, isLimited = false)
+
+    private fun start(correctionsOnly: Boolean, isLimited: Boolean) = execute {
         val chosen = settings.settings.first()
         val request = SessionRequest(
             ItemKind.FORM, SessionFilter(chosen.practiceSet), correctionsOnly, chosen.answerMethod, chosen.roundSize,
+            chosen.newPerDay.takeIf { isLimited },
         )
         sessions.start(request) !is StartResult.NothingToAsk
     }

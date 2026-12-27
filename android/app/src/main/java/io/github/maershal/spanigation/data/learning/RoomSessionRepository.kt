@@ -58,7 +58,12 @@ class RoomSessionRepository(
 ) : SessionRepository {
     private val dao = database.learningDao()
 
-    override fun overview(kind: ItemKind, filter: SessionFilter, maxQuestions: Int): Flow<PracticeOverview> =
+    override fun overview(
+        kind: ItemKind,
+        filter: SessionFilter,
+        maxQuestions: Int,
+        newPerDay: Int?,
+    ): Flow<PracticeOverview> =
         combine(
             database.invalidationTracker.createFlow(*OVERVIEW_TABLES),
             timeSignals.onStart { emit(Unit) },
@@ -66,16 +71,19 @@ class RoomSessionRepository(
             database.withTransaction {
                 val today = clock.instant().atZone(zone()).toLocalDate()
                 val candidates = candidates(kind, filter)
+                val maxNew = newLeft(newPerDay, today)
+                val newCount = candidates.count { it.state == null }
                 val statuses = candidates.map { ReviewSchedule.status(it.state, today) }
                 PracticeOverview(
                     open = openSession(kind)?.takeIf { it.current != null },
                     toFix = statuses.count { it == ReviewStatus.TO_FIX },
                     due = statuses.count { it == ReviewStatus.DUE },
-                    newCount = statuses.count { it == ReviewStatus.NEW },
+                    newCount = newCount,
                     nextDueDay = nextDueDay(candidates, today),
                     categories = candidates.map { it.slot.category }.distinct().sorted(),
-                    nextRoundIsMixed = SessionPlanner.willNextRoundBeMixed(candidates, today, maxQuestions),
+                    nextRoundIsMixed = SessionPlanner.willNextRoundBeMixed(candidates, today, maxQuestions, maxNew),
                     roundSize = maxQuestions,
+                    newToday = minOf(newCount, maxNew ?: newCount),
                 )
             }
         }.distinctUntilChanged()
@@ -91,12 +99,16 @@ class RoomSessionRepository(
         val plan = SessionPlanner.plan(
             PlanRequest(
                 request.kind, candidates, request.correctionsOnly, today, seed, maxQuestions = request.maxQuestions,
+                maxNew = newLeft(request.newPerDay, today),
             ),
         )
         if (plan.isEmpty()) return@withTransaction StartResult.NothingToAsk(nextDueDay(candidates, today))
 
         store(request, plan, seed, now, open)
     }
+
+    private suspend fun newLeft(newPerDay: Int?, today: LocalDate): Int? =
+        newPerDay?.let { (it - dao.countFormsStartedOn(today.toEpochDay())).coerceAtLeast(0) }
 
     override suspend fun startSniper(formIds: List<String>, answerMethod: AnswerMethod): StartResult {
         val ids = formIds.toSet()
@@ -295,7 +307,7 @@ class RoomSessionRepository(
         return when (kind) {
             ItemKind.FORM -> library.formCandidates(filter.forms)
                 .filter { filter.formIds.isEmpty() || it.formId in filter.formIds }
-                .map { candidate(it.formId, it.slot, it.revision, filter.forms, states[it.formId]) }
+                .map { candidate(it.formId, it.slot, it.revision, filter.forms, states[it.formId]).copy(rank = it.rank) }
             ItemKind.EXERCISE -> {
                 val latest = dao.latestByTarget().associate { it.formId to it.lastSeq }
                 library.exerciseCandidates(filter.forms, filter.levels, filter.topics)
