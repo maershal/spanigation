@@ -110,7 +110,7 @@ class BackupTest {
         assertEquals("Nothing in the database changes, also not the open round", before, db.dump())
 
         val (valid, records) = readPending()
-        assertEquals(BackupHeader(Instant.parse("2026-12-20T10:00:00Z"), "test", true, SpanigationDatabase.VERSION, 2, 1), valid.header)
+        assertEquals(BackupHeader(Instant.parse("2026-12-20T10:00:00Z"), "test", true, SpanigationDatabase.VERSION, 2, 2), valid.header)
         assertEquals(SampleData.TABLES + "settings" + "guide_progress", valid.counts.perKind.keys)
         assertEquals(25, SampleData.TABLES.size)
         for (table in SampleData.TABLES) {
@@ -127,6 +127,18 @@ class BackupTest {
             listOf(mapOf("read_ids" to StringSetValue(setOf("ser-vs-estar", "por-vs-para")))),
             records.filterIsInstance<BackupRecord.GuideProgress>().map { it.values },
         )
+    }
+
+    /** The app counts them again at its start, but a copy must not depend on that. */
+    @Test
+    fun statesOfAnOlderScheduleAreCountedAgainFirst() = runBlocking {
+        sample.fillDatabase()
+        val states = storedRows("review_states").toSet()
+        db.execute("UPDATE review_states SET step = 7, dueDay = 1, stability = NULL, difficulty = NULL, lastDay = NULL")
+        assertNotNull(backup().prepare() as? BackupResult.Prepared)
+        assertTrue(states.isNotEmpty())
+        assertEquals(states, readPending().second.rows("review_states").toSet())
+        assertEquals(states, storedRows("review_states").toSet())
     }
 
     @Test

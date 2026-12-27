@@ -17,6 +17,7 @@ import io.github.maershal.spanigation.data.learning.FilterSnapshot
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
+import io.github.maershal.spanigation.data.learning.rebuildOldStates
 import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.RoomPackImport
 import io.github.maershal.spanigation.data.library.RoomSavedSetsRepository
@@ -369,10 +370,9 @@ class MigrationTest {
         }
     }
 
-    /** The version before the path. Nothing that has been learned may change, and nothing is passed yet. */
+    /** Version 10 only adds the path. Nothing that has been learned may change, and nothing is passed yet. */
     @Test
     fun pathStartsEmptyAndNothingElseChanges() {
-        val before = SpanigationDatabase.VERSION - 1
         val name = "migration-course.db"
         db.context.deleteDatabase(name)
         val tables = listOf("sessions", "session_occurrences", "attempts", "review_states", "favorites", "practice_exclusions")
@@ -381,15 +381,14 @@ class MigrationTest {
                 buildList { while (rows.moveToNext()) add(List(rows.columnCount) { rows.getString(it) }) }
             }
         }
-        val old = helper.createDatabase(name, before).use {
-            fillWithRounds(it, before)
+        val old = helper.createDatabase(name, 9).use {
+            fillWithRounds(it, 9)
             it.execSQL("INSERT INTO favorites(verbId, addedAt) VALUES ('hacer', 5)")
             it.execSQL("INSERT INTO practice_exclusions(kind, itemId) VALUES ('FORM', 'hacer.pret.1sg')")
             it.rows()
         }
         assertEquals(emptyList<String>(), old.filterValues { it.isEmpty() }.keys.toList())
-        helper.runMigrationsAndValidate(name, SpanigationDatabase.VERSION, true, *SpanigationDatabase.MIGRATIONS)
-            .use { assertEquals(old, it.rows()) }
+        helper.runMigrationsAndValidate(name, 10, true, *SpanigationDatabase.MIGRATIONS).use { assertEquals(old, it.rows()) }
 
         val opened = SpanigationDatabase.open(db.context, name)
         try {
@@ -398,6 +397,75 @@ class MigrationTest {
                 assertEquals(null, opened.courseProgressDao().get("L01"))
                 opened.courseProgressDao().upsert(row)
                 assertEquals(row, opened.courseProgressDao().get("L01"))
+            }
+        } finally {
+            opened.close()
+            db.context.deleteDatabase(name)
+        }
+    }
+
+    /** Version 11 adds the memory of every item, empty at first. The app then counts all states again from the grades. */
+    @Test
+    fun statesOfVersion10AreCountedAgainFromTheGrades() {
+        val name = "migration-memory.db"
+        db.context.deleteDatabase(name)
+        val columns = mapOf(
+            "sessions" to "*", "session_occurrences" to "*", "attempts" to "*",
+            "review_states" to "kind, itemId, step, dueDay, lastSeq",
+        )
+        fun SupportSQLiteDatabase.rows() = columns.mapValues { (table, names) ->
+            query("SELECT $names FROM $table ORDER BY rowid").use { rows ->
+                buildList { while (rows.moveToNext()) add(List(rows.columnCount) { rows.getString(it) }) }
+            }
+        }
+        val old = helper.createDatabase(name, 10).use {
+            fillWithRounds(it, 10)
+            // A mistake in a round of its own, and a hit from a placement test, which has no state.
+            for ((seq, round) in listOf(5 to "PRACTICE", 6 to "PLACEMENT_TEST")) {
+                it.execSQL("INSERT INTO sessions SELECT 's$seq', '$round', NULL, 0, filters, 7, 1, 'TYPED', 1, 5, 9 FROM sessions WHERE id = 'old'")
+                it.execSQL(
+                    """
+                    INSERT INTO session_occurrences(sessionId, position, kind, itemId, contentRevision, answerSnapshot, phase,
+                        answerMethod, helped, draftText, draftCursor, draftVersion)
+                    VALUES ('s$seq', 0, 'FORM', 'hacer.pret.${seq - 2}pl', 1, '["x"]', 'DONE', 'TYPED', 0, '', 0, 0)
+                    """,
+                )
+                it.execSQL(
+                    """
+                    INSERT INTO attempts(seq, sessionId, position, kind, itemId, result, helped, answerMethod, gradedAt, zoneId,
+                        localDay, gradingVersion, scheduleVersion)
+                    VALUES ($seq, 's$seq', 0, 'FORM', 'hacer.pret.${seq - 2}pl', '${if (seq == 5) "WRONG" else "CORRECT"}', 0,
+                        'TYPED', 6, 'UTC', 20000, 1, 1)
+                    """,
+                )
+            }
+            it.execSQL("INSERT INTO review_states(kind, itemId, step, dueDay, lastSeq) VALUES ('FORM', 'hacer.pret.3pl', 0, 20000, 5)")
+            it.rows()
+        }
+        helper.runMigrationsAndValidate(name, 11, true, *SpanigationDatabase.MIGRATIONS).use {
+            assertEquals(old, it.rows())
+            it.query("SELECT COUNT(*) FROM review_states WHERE stability IS NULL AND difficulty IS NULL AND lastDay IS NULL").use { rows ->
+                rows.moveToFirst()
+                assertEquals(2, rows.getInt(0))
+            }
+        }
+
+        val opened = SpanigationDatabase.open(db.context, name)
+        try {
+            runBlocking {
+                val dao = opened.learningDao()
+                assertEquals(true, dao.hasOldStates())
+                opened.rebuildOldStates()
+                assertEquals(false, dao.hasOldStates())
+                assertEquals(
+                    setOf(
+                        ReviewStateEntity(ItemKind.FORM, "hacer.pret.2sg", 1, 20002, 4, 2307, 2118, 20000),
+                        ReviewStateEntity(ItemKind.FORM, "hacer.pret.3pl", 0, 20000, 5, 212, 6413, 20000),
+                    ),
+                    dao.allStates().toSet(),
+                )
+                val rows = opened.openHelper.writableDatabase.rows()
+                assertEquals("No grade changes", old - "review_states", rows - "review_states")
             }
         } finally {
             opened.close()

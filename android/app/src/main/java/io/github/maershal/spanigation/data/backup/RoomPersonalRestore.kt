@@ -24,6 +24,7 @@ import io.github.maershal.spanigation.domain.backup.RestoreResult
 import io.github.maershal.spanigation.domain.backup.SettingsSnapshot
 import io.github.maershal.spanigation.domain.backup.StoredPreference
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
+import io.github.maershal.spanigation.domain.learning.ReviewSchedule
 import java.io.File
 import java.io.IOException
 import java.time.Clock
@@ -180,8 +181,9 @@ class RoomPersonalRestore(
             var guideProgress = emptyMap<String, StoredPreference>()
             val reading = read(
                 onHeader = {
-                    if (it.databaseVersion > SpanigationDatabase.VERSION) throw RefusedException(RestoreProblem.NEWER)
-                    if (it.databaseVersion < 1) throw UnfitBackupException("Impossible version")
+                    val isNewer = it.databaseVersion > SpanigationDatabase.VERSION || it.scheduleVersion > ReviewSchedule.VERSION
+                    if (isNewer) throw RefusedException(RestoreProblem.NEWER)
+                    if (it.databaseVersion < 1 || it.scheduleVersion < 1) throw UnfitBackupException("Impossible version")
                     loader.start(isOfThisVersion = it.databaseVersion == SpanigationDatabase.VERSION)
                 },
                 onRecord = {
@@ -199,9 +201,13 @@ class RoomPersonalRestore(
             loader.finish(reading.counts.perKind.keys - BackupKind.SETTINGS - BackupKind.GUIDE_PROGRESS)
             Contents(reading.header, settings, guideProgress)
         }
+        if (contents.header.hasOldStates()) replaceStates(learningDao())
         alsoWrite(contents)
         contents
     }
+
+    private fun BackupHeader.hasOldStates() =
+        databaseVersion < FIRST_WITH_MEMORY || scheduleVersion < ReviewSchedule.VERSION
 
     private suspend fun read(onHeader: (BackupHeader) -> Unit, onRecord: (BackupRecord) -> Unit): BackupReading.Valid {
         val context = coroutineContext
@@ -305,6 +311,9 @@ class RoomPersonalRestore(
     private companion object {
         const val ASIDE = "restore-check.db"
         const val PENDING_ID = "current"
+
+        /** The first version of the database whose states know their memory. */
+        const val FIRST_WITH_MEMORY = 11
         const val MAX_BYTES = 512L * 1024 * 1024
         const val KEPT_FREE = 16L * 1024 * 1024
         const val BUFFER = 64 * 1024

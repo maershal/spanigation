@@ -42,6 +42,7 @@ class RoomReviewRepository(
         answer: Answer,
         accents: AccentPolicy,
     ): GradingResult = database.withTransaction {
+        database.rebuildOldStates()
         val (sessionId, position) = occurrence
         val session = dao.session(sessionId)
         val affectsSchedule = session?.kind != SessionKind.PLACEMENT_TEST
@@ -67,7 +68,7 @@ class RoomReviewRepository(
         val previous = dao.state(item.kind, item.id)?.toDomain()
         val attempt = insertAttempt(question, check, previous)
         val state = if (affectsSchedule) {
-            val event = ReviewEvent(attempt.seq, attempt.day, isHit = grade == Grade.Hit, attempt.helped)
+            val event = ReviewEvent(attempt.seq, attempt.day, isHit = grade == Grade.Hit, attempt.helped, question.answerMethod)
             ReviewSchedule.next(previous, event).also { dao.putState(it.toEntity(item)) }
         } else {
             null
@@ -87,6 +88,7 @@ class RoomReviewRepository(
     }
 
     override suspend fun undoLast(question: OccurrenceKey): Boolean = database.withTransaction {
+        database.rebuildOldStates()
         val (sessionId, position) = question
         val row = dao.session(sessionId)?.takeIf { it.openKind != null } ?: return@withTransaction false
         val attempts = dao.validAttempts(sessionId).map { it.toDomain() }
@@ -105,6 +107,7 @@ class RoomReviewRepository(
     }
 
     override suspend fun voidAttempt(seq: Long): Boolean = database.withTransaction {
+        database.rebuildOldStates()
         if (dao.voidAttempt(seq, clock.millis()) == 0) return@withTransaction false
         val attempt = checkNotNull(dao.attempt(seq))
         val item = ItemKey(attempt.kind, attempt.itemId)
@@ -115,12 +118,7 @@ class RoomReviewRepository(
 
     override suspend fun state(item: ItemKey): ReviewState? = dao.state(item.kind, item.id)?.toDomain()
 
-    override suspend fun rebuildStates() = database.withTransaction {
-        dao.deleteStates()
-        for ((item, events) in dao.allEvents().groupBy { ItemKey(it.kind, it.itemId) }) {
-            ReviewSchedule.replay(events.map { it.toEvent() })?.let { dao.putState(it.toEntity(item)) }
-        }
-    }
+    override suspend fun rebuildStates() = database.withTransaction { dao.rebuildStates() }
 
     private fun OccurrenceEntity.accepts(answer: Answer): Boolean = when (answer) {
         is Answer.SelfAssessed -> answerMethod.isSelfAssessed && phase == OccurrencePhase.REVEALED

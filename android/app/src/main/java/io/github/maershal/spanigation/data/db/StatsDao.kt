@@ -149,17 +149,26 @@ interface StatsDao {
     )
     suspend fun mistakesByTense(): List<TenseCountRow>
 
-    /** Forms corrected since that day and not missed again, by the step they have reached. */
+    /**
+     * Forms corrected since that day and not missed again. A form is steady after two answers without help since the
+     * latest mistake or help. Its step cannot tell that, because one good answer may be worth several steps or none.
+     */
     @Query(
         """
-        SELECT f.category, r.step, COUNT(*) AS count
+        SELECT f.category, (
+            SELECT COUNT(*) FROM attempts a JOIN sessions s ON s.id = a.sessionId
+            WHERE a.kind = 'FORM' AND a.itemId = f.id AND $COUNTED AND a.seq > COALESCE((
+                SELECT MAX(a.seq) FROM attempts a JOIN sessions s ON s.id = a.sessionId
+                WHERE a.kind = 'FORM' AND a.itemId = f.id AND $COUNTED AND NOT ($INDEPENDENT)
+            ), 0)
+        ) >= 2 AS isSteady, COUNT(*) AS count
         FROM review_states r JOIN forms f ON f.id = r.itemId JOIN verbs v ON v.id = f.verbId
         WHERE r.kind = 'FORM' AND r.step >= 1 AND $PRACTISED AND EXISTS (
             SELECT 1 FROM attempts a JOIN sessions s ON s.id = a.sessionId
             WHERE a.kind = 'FORM' AND a.itemId = f.id AND a.previousStep = 0 AND $INDEPENDENT
                 AND a.localDay >= :sinceDay AND $COUNTED
         )
-        GROUP BY f.category, r.step
+        GROUP BY f.category, isSteady
         """,
     )
     suspend fun clearedMistakesSince(sinceDay: Long): List<ClearedRow>
@@ -218,4 +227,4 @@ data class CategoryBandStepRow(val category: String, val band: Int, val step: In
 
 data class TenseCountRow(val category: String, val count: Int)
 
-data class ClearedRow(val category: String, val step: Int, val count: Int)
+data class ClearedRow(val category: String, val isSteady: Boolean, val count: Int)

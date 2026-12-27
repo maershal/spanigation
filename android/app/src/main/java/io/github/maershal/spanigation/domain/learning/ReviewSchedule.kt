@@ -1,29 +1,56 @@
 package io.github.maershal.spanigation.domain.learning
 
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.LocalDate
 
 /** No state at all means that the item is new. [lastSeq] is the latest valid attempt. */
-data class ReviewState(val step: Int, val dueDay: LocalDate, val lastSeq: Long)
+data class ReviewState(
+    /** 0 waits for correction. Otherwise a description of the interval, see [ReviewSchedule.stepThresholds]. */
+    val step: Int,
+    val dueDay: LocalDate,
+    val lastSeq: Long,
+    /** Null when it was not read, or in a row of an older schedule that has not been counted again yet. */
+    val memory: Memory? = null,
+)
 
 /** What the schedule needs to know about one valid attempt. [day] is the local date of grading. */
-data class ReviewEvent(val seq: Long, val day: LocalDate, val isHit: Boolean, val helped: Boolean)
+data class ReviewEvent(val seq: Long, val day: LocalDate, val isHit: Boolean, val helped: Boolean, val method: AnswerMethod) {
+    val rating: Rating
+        get() = when {
+            !isHit || helped -> Rating.FORGOTTEN
+            method == AnswerMethod.MULTIPLE_CHOICE -> Rating.WEAK_PROOF
+            else -> Rating.REMEMBERED
+        }
+}
 
 enum class ReviewStatus { NEW, TO_FIX, DUE, SCHEDULED }
 
-/** Schedule v1 from chapter D: fixed intervals in calendar days, always counted from the day of the answer. */
+/** Schedule v2 from chapter D: every item has an interval of its own, counted by [Fsrs] from the day of the answer. */
 object ReviewSchedule {
-    /** Stored with every attempt. Other intervals or rules need a new version and a decision about old states. */
-    const val VERSION = 1
+    /**
+     * Stored with every attempt. Other rules or weights need a new version. States of an older version are then counted
+     * again from the attempts, both at the start of the app and in a restored backup.
+     */
+    const val VERSION = 2
 
-    /** Days to wait after reaching step 1, 2, … */
-    val intervals = listOf(1L, 3L, 7L, 14L, 30L, 60L, 120L)
+    /** The shortest interval in days at step 1, 2, … Steps only describe an interval; they never decide about it. */
+    val stepThresholds = listOf(1L, 3L, 7L, 14L, 30L, 60L, 120L)
 
+    /** [previous] has to know its memory: a guess would differ from what [replay] gives. */
     fun next(previous: ReviewState?, event: ReviewEvent): ReviewState {
-        if (!event.isHit || event.helped) return ReviewState(step = 0, event.day, event.seq)
-        val isEarly = previous != null && previous.step > 0 && event.day < previous.dueDay
-        if (isEarly) return previous.copy(lastSeq = event.seq)
-        val step = minOf((previous?.step ?: 0) + 1, intervals.size)
-        return ReviewState(step, event.day.plusDays(intervals[step - 1]), event.seq)
+        val known = previous?.let { checkNotNull(it.memory) { "A state of an older schedule has to be counted again first" } }
+        val memory = Fsrs.next(known, event.rating, event.day)
+        if (event.rating == Rating.FORGOTTEN) return ReviewState(step = 0, event.day, event.seq, memory)
+        val interval = Fsrs.interval(memory)
+        val due = event.day.plusDays(interval)
+        // A right answer never brings the next repetition closer.
+        val kept = previous?.takeIf { it.step > 0 }?.dueDay
+        return ReviewState(
+            step = stepThresholds.count { it <= interval },
+            dueDay = if (kept != null && kept > due) kept else due,
+            lastSeq = event.seq,
+            memory = memory,
+        )
     }
 
     /** Rebuilds the state from all valid attempts of one item. Their order is decided by seq, not by date. */

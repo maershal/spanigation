@@ -218,8 +218,15 @@ interface LearningDao {
     @Query("SELECT * FROM review_states")
     suspend fun allStates(): List<ReviewStateEntity>
 
+    /** Whether some state still comes from the schedule with fixed intervals. */
+    @Query("SELECT EXISTS(SELECT 1 FROM review_states WHERE stability IS NULL)")
+    suspend fun hasOldStates(): Boolean
+
     @Upsert
     suspend fun putState(row: ReviewStateEntity)
+
+    @Insert
+    suspend fun insertStates(rows: List<ReviewStateEntity>)
 
     @Query("DELETE FROM review_states WHERE kind = :kind AND itemId = :itemId")
     suspend fun deleteState(kind: ItemKind, itemId: String)
@@ -230,7 +237,7 @@ interface LearningDao {
     /** Attempts that count for the schedule: not voided and not from a placement test. */
     @Query(
         """
-        SELECT a.kind, a.itemId, a.seq, a.localDay, a.result, a.helped
+        SELECT a.kind, a.itemId, a.seq, a.localDay, a.result, a.helped, a.answerMethod
         FROM attempts a JOIN sessions s ON s.id = a.sessionId
         WHERE a.kind = :kind AND a.itemId = :itemId AND a.voidedAt IS NULL AND s.kind <> 'PLACEMENT_TEST'
         ORDER BY a.seq
@@ -240,7 +247,7 @@ interface LearningDao {
 
     @Query(
         """
-        SELECT a.kind, a.itemId, a.seq, a.localDay, a.result, a.helped
+        SELECT a.kind, a.itemId, a.seq, a.localDay, a.result, a.helped, a.answerMethod
         FROM attempts a JOIN sessions s ON s.id = a.sessionId
         WHERE a.voidedAt IS NULL AND s.kind <> 'PLACEMENT_TEST'
         ORDER BY a.kind, a.itemId, a.seq
@@ -317,4 +324,5 @@ data class EventRow(
     val localDay: Long,
     val result: AttemptResult,
     val helped: Boolean,
+    val answerMethod: AnswerMethod,
 )

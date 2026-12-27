@@ -78,7 +78,7 @@ class RoomProgressRepository(
 
     private suspend fun readSmartSummary(today: LocalDate): SmartPracticeSummary {
         val week = checkNotNull(ProgressPeriod.WEEK.range(today))
-        val (fresh, steady) = dao.clearedMistakesSince(week.start.toEpochDay()).partition { it.step == 1 }
+        val (steady, fresh) = dao.clearedMistakesSince(week.start.toEpochDay()).partition { it.isSteady }
         val forms = dao.formsByCategoryBandAndStep()
         return SmartPracticeSummary(
             today = today,
@@ -171,7 +171,7 @@ class RoomProgressRepository(
         return ReviewQueue(
             newForms = forms[null] ?: 0,
             formsToFix = forms[0] ?: 0,
-            formsBySteps = ReviewSchedule.intervals.indices.map { forms[it + 1] ?: 0 },
+            formsBySteps = ReviewSchedule.stepThresholds.indices.map { forms[it + 1] ?: 0 },
             sentencesToFix = dao.sentencesToFix(),
         )
     }

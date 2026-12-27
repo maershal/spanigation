@@ -520,3 +520,10 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Rozważyć siatki z 5–6 kolumnami.
 - [ ] Rozważyć dołączenie pliku `verb_sudoku` do kopii prywatnej.
 - [ ] Przy 320 dp i tekście 200% nagłówek ekranu łamie słowo „czasowników”. Dotyczy wspólnego `ScreenHeader`.
+
+## Po powtórkach FSRS-6
+- [ ] Właściciel: plik `powtorki.py`. Potem `StudySimulation.kt` z jego stałymi i pętlą dnia: co najmniej 5% więcej zapamiętanych kart niż przy starych odstępach i trafność powtórek 0,85–0,97 u obu uczniów.
+- [ ] Pełny zestaw testów na emulatorze przed scaleniem, najważniejsze: `MigrationTest`, `RestoreTest`, `BackupTest`, `ReviewRepositoryTest`, `PracticeFlowTest`.
+- [ ] Właściciel, na telefonie: przed aktualizacją zrobić kopię prywatną. Po niej liczba kart i ocen ma być ta sama, a „Dzisiaj” ma od razu pokazać przeliczone terminy.
+- [ ] Właściciel: odtworzyć starą kopię prywatną w wersji próbnej.
+- [ ] Od około 1000 powtórek rozważyć dopasowanie wag do własnej historii.

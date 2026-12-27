@@ -23,6 +23,7 @@ import io.github.maershal.spanigation.data.grammar.DataStoreGuideProgressReposit
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
+import io.github.maershal.spanigation.data.learning.rebuildOldStates
 import io.github.maershal.spanigation.data.library.RoomChangeHistory
 import io.github.maershal.spanigation.data.library.RoomLibraryRepository
 import io.github.maershal.spanigation.data.library.RoomPackImport
@@ -150,9 +151,14 @@ class AppContainer(context: Context) {
         appInfo, Clock.systemUTC(), ZoneId::systemDefault,
     )
     val backup: PersonalBackup = roomBackup
-    private val pendingRestore = PendingRestore(database.restoreDao(), dataStoreSettings, dataStoreGuideProgress)
+    private val pendingRestore = PendingRestore(
+        database.restoreDao(), dataStoreSettings, dataStoreGuideProgress, prepareStates = database::rebuildOldStates,
+    )
 
-    /** Until it is [StartupRestoreState.READY], the preferences may not belong to what is in the database. */
+    /**
+     * Until it is [StartupRestoreState.READY], the preferences may not belong to what is in the database, and the days of
+     * repetitions may still come from an older schedule.
+     */
     val restoreState: StateFlow<StartupRestoreState> = pendingRestore.state
     private val roomRestore = RoomPersonalRestore(
         appContext, database, SpanigationDatabase.FILE_NAME, dataStoreSettings, dataStoreGuideProgress,

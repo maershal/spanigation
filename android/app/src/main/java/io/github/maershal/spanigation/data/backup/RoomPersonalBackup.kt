@@ -3,6 +3,7 @@ package io.github.maershal.spanigation.data.backup
 import android.util.Log
 import androidx.room.withTransaction
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.data.learning.rebuildOldStates
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.backup.BackupCounts
 import io.github.maershal.spanigation.domain.backup.BackupHeader
@@ -109,6 +110,7 @@ class RoomPersonalBackup(
 
     /** One transaction holds back every other write, so records and preferences show the same moment. */
     private suspend fun writeImage(output: OutputStream) = database.withTransaction {
+        database.rebuildOldStates()
         val writer = BackupWriter(output)
         writer.header(
             BackupHeader(

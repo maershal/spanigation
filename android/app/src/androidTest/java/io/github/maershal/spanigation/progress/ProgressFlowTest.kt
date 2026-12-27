@@ -222,7 +222,7 @@ class ProgressFlowTest {
     fun everythingIsReachableWithLargeTextOnASmallScreen() {
         playRound(mistakes = 2)
         show(isSmall = true)
-        for (text in listOf("Aktywność", "30 dni", "Skuteczność według czasu", "Trudne formy", "Krok 7 · 120 dni")) {
+        for (text in listOf("Aktywność", "30 dni", "Skuteczność według czasu", "Trudne formy", "Krok 1 · od 1 dnia", "Krok 7 · od 120 dni")) {
             compose.waitUntil(TIMEOUT) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText(text).performScrollTo().assertIsDisplayed()
         }

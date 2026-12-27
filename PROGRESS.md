@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 10) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 11) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
@@ -91,6 +91,23 @@ Emulator na `5eee665`: `ImportFlowTest`, `StarterDeckTest`, `PackApprovalTest` i
 Po tym przebiegu przycisk „Przerwij” stoi nad tytułem paczki, żeby się nie przesuwał, a ekran nie gaśnie w trakcie dodawania. Tę zmianę sprawdzono tylko w Robolectric (`ImportFlowTest` 18 z 18).
 
 Niewykonane: telefon (w tym czas dodawania), TalkBack.
+
+## Powtórki według FSRS-6 (2026-12-27)
+
+[Decyzje](DECISIONS.md) 344 i 345. Termin każdej karty wynika z jej własnej historii, a nie ze stałej tabeli. Baza przeszła do wersji 11 (trzy kolumny w `review_states`), a terminy przeliczają się raz z zapisanych odpowiedzi. Rozdział D specyfikacji zmieniony za zgodą właściciela. Treść hiszpańska, biblioteki i uprawnienia bez zmian.
+
+**Etap nie jest skończony:** brakuje symulatora dwóch uczniów. Jego stałe mają pochodzić z pliku `powtorki.py`, którego nie ma w repozytorium.
+
+Różnice względem polecenia:
+- Ekran po nieudanym starcie ma nowy tytuł „Dokończ przygotowanie danych” i ogólniejszy tekst, bo teraz może dotyczyć także przeliczania terminów, a nie tylko odtwarzania kopii.
+- W rozdziale D zmienił się też przykład z drugim zdaniem: trafienie przed terminem może jego datę oddalić (wcześniej jej nie zmieniało).
+
+Wykonane w chmurze:
+- 571 testów jednostkowych, w tym wektory A–D, tabela z rozdziału D i 1000 losowych historii; lint (bez nowych ostrzeżeń), `assembleDebug` i kompilacja testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: testy bazy, w tym `MigrationTest`, `RestoreTest`, `BackupTest` i `ReviewRepositoryTest`, oraz testy ćwiczeń, quizów, postępów, ścieżki, ekranu głównego i ustawień. Nie przeszło pięć testów układu z `PracticeFlowTest` i `MainActivityTest.turnedPhoneKeepsTheQueryAndTheSections`. Takie testy bywały tam zawodne już wcześniej, ale nie porównano ich z `main`, więc rozstrzyga emulator.
+- Zmiana terminów na danych testowych: we wszystkich 126 historiach od 1 do 6 odpowiedzi (trafienie albo pomyłka, każda w dniu starego terminu) termin zmienia się w 32: 14 później, 18 wcześniej. 63 kończą się pomyłką i dalej czekają na poprawkę.
+
+Niewykonane: pełny zestaw testów na emulatorze, symulator, telefon, TalkBack.
 
 ## Demo wideo (2026-12-26)
 
