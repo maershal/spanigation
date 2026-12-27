@@ -1,6 +1,6 @@
 # Historia zmian
 
-## Po 0.2.0
+## 0.3.0 — 2026-12-27
 
 - Terminy powtórek są liczone dla każdej formy i każdego zdania osobno (FSRS-6), zamiast stałych odstępów 1–120 dni. Łatwa forma wraca rzadziej, trudna częściej, a trafienie w „Wybieram” liczy się słabiej.
 - Po aktualizacji aplikacja raz przelicza terminy z historii odpowiedzi. Żadna odpowiedź ani ocena nie znika. Starsza wersja aplikacji nie otworzy już takiej bazy.
