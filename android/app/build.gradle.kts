@@ -118,12 +118,18 @@ val copyExercises = tasks.register<CopyPacksTask>("copyExercises") {
     folder = "exercises"
     packs.from(fileTree(repositoryDir.resolve("content/exercises")) { include("*.json") })
 }
+// Texts and pictures of all stories, because an unapproved one is shown as a draft. See APPROVED_STORIES.
+val copyStories = tasks.register<CopyPacksTask>("copyStories") {
+    folder = "stories"
+    packs.from(fileTree(repositoryDir.resolve("content/stories")) { include("*.json", "*.webp") })
+}
 
 androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(copyBundledPacks, CopyPacksTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(copyGrammarGuides, CopyPacksTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(copyExercises, CopyPacksTask::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(copyStories, CopyPacksTask::outputDir)
         // Madrid, Valencia and packs that wait for approval are for tests only and must not reach the app.
         variant.androidTest?.sources?.assets?.addGeneratedSourceDirectory(copySamplePacks, CopyPacksTask::outputDir)
     }

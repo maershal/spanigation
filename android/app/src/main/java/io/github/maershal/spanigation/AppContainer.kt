@@ -36,6 +36,7 @@ import io.github.maershal.spanigation.data.speech.AndroidRecognitionEngine
 import io.github.maershal.spanigation.data.speech.AndroidSpeechEngine
 import io.github.maershal.spanigation.data.speech.OfflineSpeaker
 import io.github.maershal.spanigation.data.speech.OnDeviceSpeechInput
+import io.github.maershal.spanigation.data.story.AssetStoryRepository
 import io.github.maershal.spanigation.data.timeChanges
 import io.github.maershal.spanigation.domain.AppInfo
 import io.github.maershal.spanigation.domain.ally.AllyRepository
@@ -69,6 +70,7 @@ import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.domain.speech.NoSpeechInput
 import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.domain.speech.SpeechInput
+import io.github.maershal.spanigation.domain.story.StoryRepository
 import java.time.Clock
 import java.time.ZoneId
 import kotlin.random.Random
@@ -111,6 +113,10 @@ class AppContainer(context: Context) {
     val allyDeck: AllyRepository = AssetAllyRepository { appContext.assets.open("$FOLDER/${AssetAllyRepository.FILE_NAME}") }
     val domino: DominoRepository = AssetDominoRepository { appContext.assets.open("$FOLDER/${AssetDominoRepository.FILE_NAME}") }
     val gapQuizzes: GapQuizRepository = AssetGapQuizRepository { appContext.assets.open("$FOLDER/$it") }
+    val stories: StoryRepository = AssetStoryRepository(
+        list = { appContext.assets.list(AssetStoryRepository.FOLDER).orEmpty().toList() },
+        open = { appContext.assets.open("${AssetStoryRepository.FOLDER}/$it") },
+    )
     val packFiles: PackFiles = AndroidPackFiles(appContext.contentResolver, packReader)
     val packImport: PackImport = RoomPackImport(database, library, packReader, Clock.systemUTC())
     val changeHistory: ChangeHistory = RoomChangeHistory(database, Clock.systemUTC())

@@ -33,6 +33,7 @@ import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
 import io.github.maershal.spanigation.domain.grammar.GuideCatalog
 import io.github.maershal.spanigation.domain.grammar.GrammarLinks
 import io.github.maershal.spanigation.domain.library.VerbFilter
+import io.github.maershal.spanigation.domain.story.Story
 import io.github.maershal.spanigation.ui.ally.AllyScreen
 import io.github.maershal.spanigation.ui.ally.AllyViewModel
 import io.github.maershal.spanigation.ui.confusion.ConfusionActions
@@ -104,6 +105,8 @@ import io.github.maershal.spanigation.ui.settings.SettingsActions
 import io.github.maershal.spanigation.ui.settings.SettingsScreen
 import io.github.maershal.spanigation.ui.settings.SettingsViewModel
 import io.github.maershal.spanigation.ui.settings.rememberNotificationAccess
+import io.github.maershal.spanigation.ui.story.StoryScreen
+import io.github.maershal.spanigation.ui.story.StoryViewModel
 import io.github.maershal.spanigation.ui.sudoku.VerbSudokuScreen
 import io.github.maershal.spanigation.ui.sudoku.VerbSudokuViewModel
 import io.github.maershal.spanigation.ui.tenses.TenseGuideScreen
@@ -175,6 +178,9 @@ private const val MODE = "mode"
 private const val COURSE_PATH_ROUTE = "today/path"
 private const val COURSE_STEP_ROUTE = "$COURSE_PATH_ROUTE/{$STEP_ID}"
 private const val COURSE_ROUND_ROUTE = "$COURSE_PATH_ROUTE/{$STEP_ID}/{$MODE}"
+/** The story of a milestone. */
+private const val STORY_PATH = "today/story"
+private const val STORY_ROUTE = "$STORY_PATH/{$STEP_ID}"
 private const val IMPORT_ROUTE = "import"
 private const val UNDO_ROUTE = "undo"
 private const val SET_ROUTE = "set"
@@ -224,6 +230,16 @@ fun SpanigationApp(container: AppContainer) {
             throw e
         } catch (_: Exception) {
             GuideShelf(failed = true)
+        }
+    }
+    // As the guides: without them the path only has no links to stories.
+    val stories by produceState(emptyList<Story>(), container) {
+        value = try {
+            container.stories.stories()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            emptyList()
         }
     }
     // Verbs and guides lead to each other without end, so above one guide the next replaces it with all that it opened.
@@ -300,6 +316,7 @@ fun SpanigationApp(container: AppContainer) {
                     state = state,
                     onOpen = { navigation.navigate("$COURSE_PATH_ROUTE/${it.id}") { launchSingleTop = true } },
                     onBack = { navigation.popBackStack(COURSE_PATH_ROUTE, inclusive = true) },
+                    storyMilestones = stories.map { it.milestone }.toSet(),
                 )
             }
             composable(COURSE_STEP_ROUTE) { entry ->
@@ -318,8 +335,19 @@ fun SpanigationApp(container: AppContainer) {
                         onOpenGuide = { openGuide(ROUND, it, null) },
                         onListen = viewModel::listen,
                         onBack = { navigation.popBackStack(COURSE_STEP_ROUTE, inclusive = true) },
+                        onOpenStory = { navigation.navigate("$STORY_PATH/${step.id}") { launchSingleTop = true } },
                     ),
+                    story = stories.find { step is CourseStep.Milestone && it.milestone == step.number },
+                    picture = container.stories::picture,
                 )
+            }
+            composable(STORY_ROUTE) { entry ->
+                val viewModel = viewModel {
+                    StoryViewModel(entry.courseStep.number, container.stories, container.library, container.speaker, createSavedStateHandle())
+                }
+                ListeningWhileResumed(container.speaker)
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                StoryScreen(state, viewModel, viewModel::picture, onBack = { navigation.popBackStack(STORY_ROUTE, inclusive = true) })
             }
             composable(COURSE_ROUND_ROUTE) { entry ->
                 val mode = checkNotNull(CourseMode.fromCode(entry.arguments?.getString(MODE)))

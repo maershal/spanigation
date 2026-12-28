@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "historia-01",
+  "milestone": 1,
+  "titleEs": "La llave azul de Segovia",
+  "titlePl": "Niebieski klucz z Segowii",
+  "scenes": [
+    {
+      "id": "s1",
+      "placePl": "Plac pod akweduktem w Segowii",
+      "lines": [
+        {
+          "id": "s1.01",
+          "speaker": "narrator",
+          "es": "Ola ___ a Segovia con una mochila grande. Diego espera en la plaza.",
+          "pl": "Ola przyjeżdża do Segowii z dużym plecakiem. Diego czeka na placu.",
+          "gap": {
+            "formId": "llegar.pres.3sg",
+            "answer": "llega",
+            "whyPl": "Podmiotem jest Ola, czyli trzecia osoba liczby pojedynczej. Czasownik llegar w presente ma formę llega."
+          }
+        },
+        {
+          "id": "s1.02",
+          "speaker": "Diego",
+          "es": "¡Hola, Ola! ¿___ cansada del viaje?",
+          "pl": "Cześć, Ola! Jesteś zmęczona podróżą?",
+          "gap": {
+            "formId": "estar.pres.2sg",
+            "answer": "Estás",
+            "whyPl": "Diego pyta Olę, więc to druga osoba liczby pojedynczej. Stan zmęczenia wyrażamy czasownikiem estar: estás."
+          }
+        },
+        {
+          "id": "s1.03",
+          "speaker": "Ola",
+          "es": "Un poco, pero ___ ver el acueducto de cerca.",
+          "pl": "Trochę, ale chcę zobaczyć akwedukt z bliska.",
+          "gap": {
+            "formId": "querer.pres.1sg",
+            "answer": "quiero",
+            "whyPl": "Ola mówi o sobie, czyli pierwsza osoba liczby pojedynczej. W querer e zmienia się w ie: quiero."
+          }
+        },
+        {
+          "id": "s1.04",
+          "speaker": "narrator",
+          "es": "El acueducto es muy alto. Tiene más de ciento sesenta arcos.",
+          "pl": "Akwedukt jest bardzo wysoki. Ma ponad sto sześćdziesiąt łuków.",
+          "gap": null
+        },
+        {
+          "id": "s1.05",
+          "speaker": "Diego",
+          "es": "¿Sabes una cosa? Las piedras están unidas sin cemento.",
+          "pl": "Wiesz co? Kamienie są połączone bez cementu.",
+          "gap": null
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "placePl": "Kawiarnia przy placu",
+      "lines": [
+        {
+          "id": "s2.01",
+          "speaker": "narrator",
+          "es": "Ola y Diego ___ café en una terraza pequeña.",
+          "pl": "Ola i Diego piją kawę w małym ogródku kawiarni.",
+          "gap": {
+            "formId": "beber.pres.3pl",
+            "answer": "beben",
+            "whyPl": "Podmiot to Ola i Diego, czyli trzecia osoba liczby mnogiej. Beber w presente: beben."
+          }
+        },
+        {
+          "id": "s2.02",
+          "speaker": "Ola",
+          "es": "¿Vosotros ___ café también por la tarde?",
+          "pl": "Wy pijecie kawę także po południu?",
+          "gap": {
+            "formId": "tomar.pres.2pl",
+            "answer": "tomáis",
+            "whyPl": "Vosotros to druga osoba liczby mnogiej, używana w Hiszpanii: Ola pyta o zwyczaje Hiszpanów. Końcówka -áis ma akcent nad a: tomáis."
+          }
+        },
+        {
+          "id": "s2.03",
+          "speaker": "Diego",
+          "es": "Claro. Aquí tomamos café a todas horas.",
+          "pl": "Jasne. Tutaj pijemy kawę o każdej porze.",
+          "gap": null
+        },
+        {
+          "id": "s2.04",
+          "speaker": "narrator",
+          "es": "Una mujer mayor deja una caja pequeña en la mesa. Sonríe y se va.",
+          "pl": "Starsza kobieta zostawia na stole małe pudełko. Uśmiecha się i odchodzi.",
+          "gap": null
+        },
+        {
+          "id": "s2.05",
+          "speaker": "Ola",
+          "es": "Diego, ¿___ esta caja? No es nuestra.",
+          "pl": "Diego, widzisz to pudełko? Nie jest nasze.",
+          "gap": {
+            "formId": "ver.pres.2sg",
+            "answer": "ves",
+            "whyPl": "Ola pyta Diega, więc to druga osoba liczby pojedynczej. Ver w presente ma formę ves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "placePl": "Uliczka w stronę alcázaru",
+      "lines": [
+        {
+          "id": "s3.01",
+          "speaker": "narrator",
+          "es": "Diego abre la caja. Dentro hay una llave azul y una nota.",
+          "pl": "Diego otwiera pudełko. W środku jest niebieski klucz i kartka.",
+          "gap": null
+        },
+        {
+          "id": "s3.02",
+          "speaker": "Ola",
+          "es": "Yo ___ la nota. Dice: «Nueve ciudades, una puerta».",
+          "pl": "Ja czytam kartkę. Jest na niej napisane: „Dziewięć miast, jedne drzwi”.",
+          "gap": {
+            "formId": "leer.pres.1sg",
+            "answer": "leo",
+            "whyPl": "Ola mówi o sobie, czyli pierwsza osoba liczby pojedynczej. Leer w presente: leo."
+          }
+        },
+        {
+          "id": "s3.03",
+          "speaker": "Diego",
+          "es": "¿Nueve ciudades? Pero no ___ los nombres.",
+          "pl": "Dziewięć miast? Ale nie znamy nazw.",
+          "gap": {
+            "formId": "conocer.pres.1pl",
+            "answer": "conocemos",
+            "whyPl": "Diego mówi o sobie i o Oli, czyli pierwsza osoba liczby mnogiej. W presente zmianę na zc ma tylko yo: conozco, ale conocemos."
+          }
+        },
+        {
+          "id": "s3.04",
+          "speaker": "narrator",
+          "es": "Caminan hacia el alcázar. El castillo está sobre una roca alta.",
+          "pl": "Idą w stronę alcázaru. Zamek stoi na wysokiej skale.",
+          "gap": null
+        },
+        {
+          "id": "s3.05",
+          "speaker": "Ola",
+          "es": "La nota también dice: «La llave abre una puerta vieja».",
+          "pl": "Na kartce jest też napisane: „Klucz otwiera stare drzwi”.",
+          "gap": null
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "placePl": "Taras widokowy przy alcázarze",
+      "lines": [
+        {
+          "id": "s4.01",
+          "speaker": "narrator",
+          "es": "Ola ___ la llave azul en la mano. Brilla al sol.",
+          "pl": "Ola trzyma niebieski klucz w ręce. Klucz błyszczy w słońcu.",
+          "gap": {
+            "formId": "tener.pres.3sg",
+            "answer": "tiene",
+            "whyPl": "Podmiotem jest Ola, czyli trzecia osoba liczby pojedynczej. W tener e zmienia się w ie: tiene."
+          }
+        },
+        {
+          "id": "s4.02",
+          "speaker": "Diego",
+          "es": "Yo no entiendo esta historia. ¿Es una broma?",
+          "pl": "Ja nie rozumiem tej historii. To żart?",
+          "gap": null
+        },
+        {
+          "id": "s4.03",
+          "speaker": "Ola",
+          "es": "Diego, en la parte de atrás de la nota hay un mapa pequeño.",
+          "pl": "Diego, na odwrocie kartki jest mała mapa.",
+          "gap": null
+        },
+        {
+          "id": "s4.04",
+          "speaker": "narrator",
+          "es": "En el mapa hay nueve puntos. El primero es Segovia y el segundo es Consuegra.",
+          "pl": "Na mapie jest dziewięć punktów. Pierwszy to Segowia, a drugi to Consuegra.",
+          "gap": null
+        },
+        {
+          "id": "s4.05",
+          "speaker": "Diego",
+          "es": "Vale, Ola. ¿___ a Consuegra mañana?",
+          "pl": "Dobra, Ola. Jedziemy jutro do Consuegry?",
+          "gap": {
+            "formId": "ir.pres.1pl",
+            "answer": "Vamos",
+            "whyPl": "Diego proponuje wspólny wyjazd, czyli pierwsza osoba liczby mnogiej. Ir w presente ma formę vamos."
+          }
+        },
+        {
+          "id": "s4.06",
+          "speaker": "narrator",
+          "es": "Pero la mujer mayor los mira desde lejos. ¿Quién es?",
+          "pl": "Ale starsza kobieta patrzy na nich z daleka. Kim jest?",
+          "gap": null
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "es": "¿Dónde espera Diego a Ola?",
+      "pl": "Gdzie Diego czeka na Olę?",
+      "options": [
+        "En la plaza",
+        "En el castillo",
+        "En un café"
+      ],
+      "correctIndex": 0,
+      "lineId": "s1.01",
+      "whyPl": "W pierwszej kwestii narrator mówi, że Diego czeka na placu."
+    },
+    {
+      "id": "q2",
+      "es": "¿Qué hay dentro de la caja?",
+      "pl": "Co jest w pudełku?",
+      "options": [
+        "Un libro viejo",
+        "Una llave azul y una nota",
+        "Una foto de Segovia"
+      ],
+      "correctIndex": 1,
+      "lineId": "s3.01",
+      "whyPl": "Diego otwiera pudełko, a w środku są niebieski klucz i kartka."
+    },
+    {
+      "id": "q3",
+      "es": "¿De cuántas ciudades habla la nota?",
+      "pl": "O ilu miastach jest mowa na kartce?",
+      "options": [
+        "De tres",
+        "De cinco",
+        "De nueve"
+      ],
+      "correctIndex": 2,
+      "lineId": "s3.02",
+      "whyPl": "Ola czyta kartkę: dziewięć miast, jedne drzwi."
+    },
+    {
+      "id": "q4",
+      "es": "¿Adónde quiere ir Diego mañana?",
+      "pl": "Dokąd Diego chce jutro pojechać?",
+      "options": [
+        "A Consuegra",
+        "A Granada",
+        "A Sevilla"
+      ],
+      "correctIndex": 0,
+      "lineId": "s4.05",
+      "whyPl": "Diego proponuje na jutro wyjazd do Consuegry."
+    }
+  ]
+}

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -26,6 +27,7 @@ import io.github.maershal.spanigation.domain.course.CourseMode
 import io.github.maershal.spanigation.domain.course.CourseProgress
 import io.github.maershal.spanigation.domain.course.CourseStep
 import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
+import io.github.maershal.spanigation.domain.story.Story
 import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
@@ -33,6 +35,8 @@ import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.practice.STACKING_SCALE
 import io.github.maershal.spanigation.ui.spanish
+import io.github.maershal.spanigation.ui.story.PictureSource
+import io.github.maershal.spanigation.ui.story.ScenePicture
 import io.github.maershal.spanigation.ui.tenses.Formation
 import io.github.maershal.spanigation.ui.tenses.mixed
 
@@ -42,6 +46,7 @@ class CourseStepActions(
     val onOpenGuide: (guideId: String) -> Unit = {},
     val onListen: (String) -> Unit = {},
     val onBack: () -> Unit = {},
+    val onOpenStory: () -> Unit = {},
 )
 
 /** The short lesson of a step. The buttons that start a round never leave the bottom of the screen. */
@@ -52,6 +57,9 @@ fun CourseStepScreen(
     guide: GrammarGuideRef?,
     actions: CourseStepActions,
     modifier: Modifier = Modifier,
+    /** The story of a milestone, which nobody has to read before its round. */
+    story: Story? = null,
+    picture: PictureSource = { _, _ -> ByteArray(0) },
 ) {
     val step = state.step
     Column(modifier) {
@@ -64,12 +72,26 @@ fun CourseStepScreen(
                     Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 }
             }
+            if (story != null) StoryCard(story, picture, actions.onOpenStory)
             if (guide != null) {
                 SideButton(stringResource(R.string.course_read_guide, guide.titlePl), { actions.onOpenGuide(guide.id) }, icon = R.drawable.ic_book)
             }
             for (tense in step.categories) Tense(tense, actions.onListen.takeIf { state.canListen })
         }
         StartBar(state, actions)
+    }
+}
+
+@Composable
+private fun StoryCard(story: Story, picture: PictureSource, onOpen: () -> Unit) {
+    Card(Modifier.fillMaxWidth()) {
+        ScenePicture(story.id, story.scenes.first().id, picture)
+        Column(Modifier.padding(20.dp), Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.story_episode, story.milestone), style = MaterialTheme.typography.labelLarge)
+            Text(spanish(story.titleEs), style = MaterialTheme.typography.titleLarge)
+            Text(story.titlePl, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            SideButton(stringResource(R.string.story_read), onOpen, icon = R.drawable.ic_book)
+        }
     }
 }
 

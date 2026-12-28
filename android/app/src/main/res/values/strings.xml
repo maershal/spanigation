@@ -1210,4 +1210,25 @@
     <string name="course_mistakes">Do przejrzenia</string>
     <string name="course_next_step">Następny krok</string>
     <string name="course_to_path">Wróć do ścieżki</string>
+    <string name="course_with_story">historia</string>
+
+    <string name="story_title">Historia</string>
+    <string name="story_episode">Historia: odcinek %1$d</string>
+    <string name="story_read">Czytaj odcinek</string>
+    <string name="story_back">Wróć do opisu kamienia</string>
+    <string name="story_failed">Nie udało się wczytać historii.</string>
+    <string name="story_scene">Scena %1$d z %2$d</string>
+    <string name="story_tap_line">Stuknij kwestię, aby zobaczyć tłumaczenie. Tam, gdzie jest luka, wybierz formę.</string>
+    <string name="story_show_translation">Pokaż tłumaczenie</string>
+    <string name="story_hide_translation">Ukryj tłumaczenie</string>
+    <string name="story_right">Dobrze</string>
+    <string name="story_wrong">Twój wybór:</string>
+    <string name="story_listen_scene">Posłuchaj całej sceny</string>
+    <string name="story_to_questions">Pytania o historię</string>
+    <string name="story_end">Koniec odcinka</string>
+    <string name="story_right_forms">Dobre formy: %1$d z %2$d</string>
+    <string name="story_right_replies">Dobre odpowiedzi o treści: %1$d z %2$d</string>
+    <string name="story_no_reviews">Historia nie zmienia powtórek ani celu dnia.</string>
+    <string name="story_to_milestone">Przejdź do kamienia %1$d</string>
+    <string name="story_again">Przeczytaj od nowa</string>
 </resources>

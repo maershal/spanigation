@@ -16,6 +16,13 @@
 - [ ] Zmierzyć start rundy na telefonie w wersji release. Na emulatorze (debug) pierwszy start po otwarciu bazy trwa ok. 1,2 s, a przed zmianą 1,3–1,6 s; budżet G02 to 1 s.
 - [ ] Właściciel, na telefonie: czy pierwsze rundy z pełnego zestawu nie są za trudne. Są w nich od razu różne czasy, także *subjuntivo* i rozkazy; „Zmień zestaw” zawęża pulę.
 
+## Po historii na Ścieżce (decyzja 360)
+- [ ] Emulator: `StoryFlowTest`, `StoryNavigationTest` i `CourseFlowTest`.
+- [ ] Właściciel, na telefonie: czytanie odcinka 1, odsłuch całej sceny i TalkBack.
+- [ ] Odcinek 2 (Consuegra, *perfecto* i *indefinido*): tekst i opisy obrazków, potem zgoda właściciela.
+- [ ] Zgoda na dopisek o historii w `docs/01-Wymagania.md`, wiersz „Dzisiaj” w mapie ekranów.
+- [ ] Ewentualnie zapamiętywać, które odcinki są przeczytane.
+
 ## Po ochronie szkicu (02a)
 - [x] 96 testów na emulatorze (2026-12-22).
 - [ ] Obejrzeć komunikat o niezapisanym tekście w obu motywach i na 320 dp z tekstem 200%.

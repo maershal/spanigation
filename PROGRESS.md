@@ -1621,6 +1621,18 @@ Na wąskim ekranie (poniżej 340 dp) i przy tekście powyżej 130% zamiast siatk
 
 Wymagające właściciela: czytelność siatki i znaków w płytkach muru na Pixelu 8 Pro, TalkBack w macierzy.
 
+## Historia na Ścieżce nauki (2026-12-28)
+
+[Decyzja](DECISIONS.md) 360. Baza, terminy powtórek, statystyki i `docs/` bez zmian. Tekst odcinka 1 zaczęło Muse, a poprawki naniósł Claude. Właściciel zatwierdził tekst 2026-12-28 i dostarczył obrazki.
+
+Wykonane w chmurze:
+- 593 testy jednostkowe, lint, `assembleDebug` i kompilacja testów na emulator bez błędów.
+- `spanish-checker` dwa razy; po poprawkach bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `StoryFlowTest` i `StoryNavigationTest` przeszły.
+- Zrzuty obejrzane w obu motywach oraz na 320 dp z tekstem 200%.
+
+Niewykonane: testy na emulatorze (`StoryFlowTest`, `StoryNavigationTest`, `CourseFlowTest`), TalkBack, próba na telefonie.
+
 ## Przypomnienia o nauce (N01, 2026-12-24)
 
 [Decyzje](DECISIONS.md) 238–243. Baza zostaje w wersji 7. W `docs/01-Wymagania.md` doszedł akapit i zmieniło się jedno zdanie, za zgodą właściciela. `content/` i biblioteki bez zmian. Nowe teksty nie zawierają hiszpańskiego, więc `spanish-checker` nie był potrzebny.

@@ -64,6 +64,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 42. **„Dodaj wszystkie” w imporcie.** Wszystkie brakujące paczki z aplikacji po jednym potwierdzeniu ([decyzja](DECISIONS.md) 343). W kodzie, po testach na emulatorze, czeka na odbiór właściciela.
 43. **Powtórki według FSRS-6.** Odstęp liczony dla każdej karty z jej historii, z jednorazowym przeliczeniem terminów i starych kopii ([decyzje](DECISIONS.md) 344–345). W kodzie, z symulatorem dwóch uczniów, po testach na emulatorze. Czeka na odbiór właściciela.
 44. **Dobór nowych form według przydatności.** Wolne miejsca w „Ćwicz” zajmują częste czasowniki w mało ćwiczonych wzorcach ([decyzja](DECISIONS.md) 346). W kodzie, po testach i pomiarze na emulatorze. Czeka na odbiór właściciela.
+45. **Historia na Ścieżce nauki.** Odcinek 1 „Niebieski klucz z Segowii” przy kamieniu 1, z obrazkami, lukami i pytaniami ([decyzja](DECISIONS.md) 360), jest w kodzie. Czeka na testy na emulatorze i odbiór właściciela. Odcinki 2–9 powstaną po kolei, każdy z osobną zgodą ([plan](drafts/historia/plan.md)).
 
 ## Przygotowanie treści
 
