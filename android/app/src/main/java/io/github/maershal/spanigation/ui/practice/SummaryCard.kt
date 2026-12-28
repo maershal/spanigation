@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.ui.practice
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalDensity
@@ -35,7 +38,9 @@ import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.learning.AnswerSource
+import io.github.maershal.spanigation.domain.learning.Score
 import io.github.maershal.spanigation.ui.InfoCard
+import io.github.maershal.spanigation.ui.LocalEffects
 import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.WithTenseTile
@@ -61,7 +66,7 @@ fun SummaryCard(
     repeatText: String = repeatMistakesText(step.overview.toFix, step.overview.roundSize),
 ) {
     val focus = remember { FocusRequester() }
-    step.today.wall?.let { Wall(it, step.today.streak) }
+    step.today.wall?.let { Wall(it, step.today.streak, step.summary.overall.total) }
     Results(step, focus)
     if (step.toRepeat.isNotEmpty()) ToRepeat(step.toRepeat, onOpenForm)
     step.undoable?.let { last -> UndoButton(onClick = { actions.undo(last) }, Modifier.fillMaxWidth()) }
@@ -97,11 +102,11 @@ fun SummaryCard(
 }
 
 @Composable
-private fun Wall(wall: GoalWall, streak: Int?) {
+private fun Wall(wall: GoalWall, streak: Int?, answers: Int) {
     val palette = LocalPalette.current
     Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, palette.hero, palette.onHero) {
         Column(Modifier.padding(18.dp), Arrangement.spacedBy(12.dp)) {
-            GoalMosaic(wall.goal, streak, wall.tileTenses)
+            GoalMosaic(wall.goal, streak, wall.tileTenses, laidBefore = wall.goal.before(answers).tiles)
             if (wall.tileTenses.any { it != null }) {
                 Text(stringResource(R.string.goal_tiles_about), style = MaterialTheme.typography.bodyMedium)
             }
@@ -113,15 +118,18 @@ private fun Wall(wall: GoalWall, streak: Int?) {
 private fun Results(step: PracticeStep.Finished, focus: FocusRequester) {
     val summary = step.summary
     InfoCard(title = stringResource(R.string.summary_title)) {
-        Text(
-            text = if (summary.overall.total == 0) {
-                stringResource(R.string.summary_no_answers)
-            } else {
-                stringResource(R.string.summary_score, summary.overall.independent, summary.overall.total)
-            },
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.focusRequester(focus).focusable(),
-        )
+        val result = @Composable {
+            Text(
+                text = if (summary.overall.total == 0) {
+                    stringResource(R.string.summary_no_answers)
+                } else {
+                    stringResource(R.string.summary_score, summary.overall.independent, summary.overall.total)
+                },
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.focusRequester(focus).focusable(),
+            )
+        }
+        if (summary.overall.total > 0 && LocalEffects.current) Strongman(summary.overall, result) else result()
         for ((tense, score) in summary.byTense) {
             WithTenseTile(tense, 36.dp) {
                 BarRow(
@@ -140,6 +148,27 @@ private fun Results(step: PracticeStep.Finished, focus: FocusRequester) {
         if (step.skipped > 0) ResultRow(stringResource(R.string.summary_skipped), step.skipped.toString())
     }
 }
+
+/** The picture of the app greets the user after a round, beside the [result] or, with enlarged text, above it. */
+@Composable
+private fun Strongman(score: Score, result: @Composable () -> Unit) {
+    val isStacked = LocalDensity.current.fontScale > STACKING_SCALE
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Image(painterResource(R.drawable.splash_picture), contentDescription = null, Modifier.size(88.dp).clip(MaterialTheme.shapes.small))
+        Column {
+            val isStrong = score.independent * 100 >= STRONG_PERCENT * score.total
+            Text(
+                stringResource(if (isStrong) R.string.summary_strong else R.string.summary_done),
+                style = MaterialTheme.typography.titleLarge,
+            )
+            if (!isStacked) result()
+        }
+    }
+    if (isStacked) result()
+}
+
+/** The share of answers without mistakes and help that makes a round a strong one. */
+private const val STRONG_PERCENT = 80
 
 @Composable
 private fun ToRepeat(names: List<CardName>, onOpenForm: (FormSlot) -> Unit) {

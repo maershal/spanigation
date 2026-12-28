@@ -36,4 +36,5 @@ class MemorySettings : SettingsRepository {
     override suspend fun setNewPerDay(limit: Int?) = change { it.copy(newPerDay = limit) }
     override suspend fun setDailyGoal(goal: Int) = change { it.copy(dailyGoal = goal) }
     override suspend fun setReminder(reminder: Reminder) = change { it.copy(reminder = reminder) }
+    override suspend fun setEffects(isOn: Boolean) = change { it.copy(effects = isOn) }
 }

@@ -67,6 +67,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 45. **Dzienny limit nowych form.** Do 10 nowych form dziennie, z wyborem w opcjach ćwiczeń ([decyzja](DECISIONS.md) 347). W kodzie, po testach jednostkowych. Czeka na testy na emulatorze i odbiór właściciela.
 46. **Runda na czas i rytm kart.** Rundy na 3, 5 i 10 minut dobrane do tempa, łatwe karty na początku i na końcu ([decyzje](DECISIONS.md) 348–349). W kodzie, po testach jednostkowych. Czeka na testy na emulatorze i odbiór właściciela.
 47. **Gramatyka dnia i dowód postępu.** Karta „2 minuty gramatyki” na „Dzisiaj” i karta „Co pamiętasz dłużej” w „Postępach” ([decyzja](DECISIONS.md) 350). W kodzie, czeka na odbiór właściciela.
+48. **Spokojniejsze „Dzisiaj” i efekty po odpowiedzi.** Długość rundy nad „Ćwicz”, mniej skrótów, płytki wpadające po kolei, wibracja i siłacz po rundzie ([decyzje](DECISIONS.md) 351–352). W kodzie, po testach w chmurze. Czeka na testy na emulatorze i odbiór właściciela.
 
 ## Przygotowanie treści
 

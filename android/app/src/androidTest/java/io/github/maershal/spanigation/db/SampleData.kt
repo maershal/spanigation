@@ -137,6 +137,7 @@ class SampleData(private val db: TestDatabase) {
             setAccentPolicy(AccentPolicy.RETRY_ONCE)
             setSpeechRate(0.75f)
             setAutoPlayTts(true)
+            setEffects(false)
             setRoundSize(15)
             setNewPerDay(null)
             setDailyGoal(50)
@@ -156,7 +157,7 @@ class SampleData(private val db: TestDatabase) {
             "verbs",
         )
 
-        /** All 14 keys. The practice set is compared as text, so a new filter field has to be added here. */
+        /** All 15 keys. The practice set is compared as text, so a new filter field has to be added here. */
         val SETTINGS: Map<String, StoredPreference> = mapOf(
             "theme" to StringValue("DARK"),
             "answer_method" to StringValue("TYPED"),
@@ -167,6 +168,7 @@ class SampleData(private val db: TestDatabase) {
             "accent_policy" to StringValue("RETRY_ONCE"),
             "speech_rate" to FloatValue(0.75f),
             "auto_play_tts" to BooleanValue(true),
+            "effects" to BooleanValue(false),
             "round_size" to IntValue(15),
             "new_per_day" to IntValue(0),
             "daily_goal" to IntValue(50),

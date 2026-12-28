@@ -33,6 +33,9 @@ data class SettingsState(
     /** The last chosen theme that could not be stored; [theme] is still the stored one. */
     val unsavedTheme: ThemeChoice? = null,
     val reminder: ReminderState = ReminderState(),
+    val effects: Boolean = true,
+    /** The last change of [effects] was not stored. */
+    val effectsFailed: Boolean = false,
 )
 
 /** [isBlocked]: the system shows no notifications of this app. [saveFailed]: the last change was not stored. */
@@ -60,6 +63,7 @@ class SettingsViewModel(
 
     private val isBlocked = MutableStateFlow(!canNotify())
     private val reminderFailed = MutableStateFlow(false)
+    private val effectsFailed = MutableStateFlow(false)
     private val reminder: Flow<ReminderState> =
         combine(settings.settings, isBlocked, reminderFailed) { stored, blocked, failed ->
             ReminderState(stored.reminder, blocked, failed)
@@ -69,6 +73,8 @@ class SettingsViewModel(
         combine(starterDeck, updates, summary, settings.settings, unsavedTheme) { deck, updates, summary, stored, unsaved ->
             SettingsState(appInfo, deck, updates.isNotEmpty(), summary, stored.theme, unsaved)
         }.combine(reminder) { state, reminder -> state.copy(reminder = reminder) }
+            .combine(settings.settings) { state, stored -> state.copy(effects = stored.effects) }
+            .combine(effectsFailed) { state, failed -> state.copy(effectsFailed = failed) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsState(appInfo))
 
     /** Also retries a failed choice: storing the same theme again changes nothing. */
@@ -87,6 +93,17 @@ class SettingsViewModel(
         viewModelScope.launch {
             reminderFailed.value = try {
                 settings.setReminder(reminder)
+                false
+            } catch (_: IOException) {
+                true
+            }
+        }
+    }
+
+    fun setEffects(isOn: Boolean) {
+        viewModelScope.launch {
+            effectsFailed.value = try {
+                settings.setEffects(isOn)
                 false
             } catch (_: IOException) {
                 true

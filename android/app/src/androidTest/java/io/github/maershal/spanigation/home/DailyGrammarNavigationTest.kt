@@ -52,15 +52,10 @@ class DailyGrammarNavigationTest {
         openExercise(title)
         compose.activity.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         waitFor(hasText("Dzisiaj") and isHeading())
-
-        tap("Inne ćwiczenie")
-        waitFor(hasText("Ćwiczenia") and isHeading())
     }
 
     private fun openExercise(title: String) {
-        waitFor(hasText("2 minuty gramatyki") and isHeading())
-        waitFor(hasText(title))
-        tap("Zacznij")
+        tap(hasText("2 minuty gramatyki") and hasText(title))
         waitFor(hasText(title) and isHeading())
     }
 
@@ -74,8 +69,8 @@ class DailyGrammarNavigationTest {
 
     private fun waitFor(matcher: SemanticsMatcher) = compose.waitUntilExactlyOneExists(matcher, TIMEOUT)
 
-    private fun tap(text: String) {
-        val button = hasText(text) and hasClickAction()
+    private fun tap(card: SemanticsMatcher) {
+        val button = card and hasClickAction()
         waitFor(button)
         // Longer than a double tap, which the app ignores on purpose.
         Thread.sleep(DOUBLE_TAP)

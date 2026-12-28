@@ -94,6 +94,10 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         }
     }
 
+    override suspend fun setEffects(isOn: Boolean) {
+        store.edit { it[EFFECTS] = isOn }
+    }
+
     override suspend fun snapshot(): Map<String, StoredPreference> = snapshotPreferences(store)
 
     override suspend fun replaceAll(values: Map<String, StoredPreference>) = replaceAllPreferences(store, values)
@@ -125,6 +129,7 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
                     time = stored[REMINDER_MINUTE]?.takeIf { it in 0 until MINUTES_IN_DAY }
                         ?.let { LocalTime.of(it / 60, it % 60) } ?: defaults.reminder.time,
                 ),
+                effects = stored[EFFECTS] ?: defaults.effects,
             )
         }
 
@@ -143,6 +148,7 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         /** Stored instead of a number, because a missing key means the default. */
         private const val NO_LIMIT = 0
         private val DAILY_GOAL = intPreferencesKey("daily_goal")
+        private val EFFECTS = booleanPreferencesKey("effects")
         private val REMINDER_ON = booleanPreferencesKey("reminder_on")
 
         /** Counted from midnight. */

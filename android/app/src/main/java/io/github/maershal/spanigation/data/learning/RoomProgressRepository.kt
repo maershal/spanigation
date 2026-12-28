@@ -56,9 +56,6 @@ class RoomProgressRepository(
 
     override fun progress(period: ProgressPeriod): Flow<ProgressStats> = updates(*PROGRESS_TABLES).map { database.withTransaction { read(period, today()) } }.distinctUntilChanged()
 
-    override fun hardestForm(period: ProgressPeriod): Flow<HardForm?> =
-        updates(*PROGRESS_TABLES).map { hardForms(period.range(today()), limit = 1).firstOrNull() }.distinctUntilChanged()
-
     override fun mastery(verbId: String): Flow<Map<String, Mastery>> =
         database.invalidationTracker.createFlow("review_states", "forms")
             .map { dao.stepsOf(verbId).associate { it.id to Mastery.of(it.step) } }.distinctUntilChanged()

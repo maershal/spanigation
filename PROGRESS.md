@@ -5,7 +5,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
 - Aplikacja przy pierwszym uruchomieniu zapisuje w pustej bazie całą zatwierdzoną bibliotekę: 550 haseł, 44 725 form, 48 874 objaśnienia, 16 notek, 495 zdań z luką i 6507 przykładów. Kolejne uruchomienia niczego nie powielają, a instalacja, która już coś ma, sama się nie zmienia. Brakujące zatwierdzone paczki proponuje karta „Paczki z aplikacji” w „Importuj paczkę”: pojedynczo z podglądem albo razem przez „Dodaj wszystkie”, zawsze za zgodą.
-- Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną, kończy ją i powtarza błędy. Na górze ma cel dnia ułożony z płytek, a pod nim zestaw, skróty i najtrudniejszą formę. Motyw, zawartość biblioteki, import, cofanie zmian i szczegóły wersji są w „Ustawieniach” pod kołem zębatym. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
+- Ekran „Dzisiaj” rozpoczyna rundę, wznawia przerwaną i kończy ją. Na górze ma cel dnia ułożony z płytek, wybór długości rundy i „Ćwicz”, a pod nim zestaw, Ścieżkę i „2 minuty gramatyki”. Motyw, zawartość biblioteki, import, cofanie zmian i szczegóły wersji są w „Ustawieniach” pod kołem zębatym. Po północy, zmianie zegara lub strefy i po powrocie do aplikacji sam pokazuje nową rundę lub najbliższy termin, tak samo jak podsumowanie rundy.
 - „Zmień zestaw” na ekranie „Dzisiaj” ma dwa kroki. W pierwszym wybiera się czasy, osoby lub pojedyncze zaimki, czasowniki (miejsca w rankingu, ulubione, własne listy, pojedyncze hasła), typ zmiany, regularność, końcówkę i liczbę pytań, w drugim sposób odpowiadania. Pasek na dole od razu liczy karty i ma „Zapisane”, „Zapisz” i „Ćwicz”, a z Quizów „Zastosuj”. Liczba pytań i sposób dotyczą jednej rundy. Wyjście strzałką niczego nie zmienia, a otwartą rundę aplikacja kończy dopiero po pytaniu.
 - Zestaw można zapisać pod nazwą, wczytać, nadpisać, usunąć i od razu ćwiczyć. Czasownik dodaje się do własnych list także na jego ekranie.
 - Ekran „Ćwicz” prowadzi rundę od 5 do 30 kart, domyślnie 10: w myślach, z odkryciem przez stuknięcie całej karty i oceną „Powtórz” lub „Umiem” albo z wpisywaniem i sprawdzeniem. Po odpowiedzi karta od razu pokazuje budowę formy i regułę. Karta w myślach wypełnia wolną część ekranu i nie przesuwa się po odkryciu. Rundę kończy podsumowanie.
@@ -77,6 +77,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
+- Po rundzie płytki celu wskakują po kolei i wita siłacz, a dobra odpowiedź lekko wibruje. „Efekty po odpowiedzi” w „Ustawieniach” to wyłączają.
 - „2 minuty gramatyki” na „Dzisiaj” proponują jedno krótkie ćwiczenie, inne każdego dnia. „Co pamiętasz dłużej” w „Postępach” porównuje ostatnie 7 dni z poprzednimi: formy nowe powyżej 30 dni w pamięci, czas o największej poprawie i błędy akcentu.
 
 ## Gramatyka dnia i dowód postępu (2026-12-28)
@@ -109,9 +110,20 @@ Po tym przebiegu przycisk „Przerwij” stoi nad tytułem paczki, żeby się ni
 
 Niewykonane: telefon (w tym czas dodawania), TalkBack.
 
+## Spokojniejsze „Dzisiaj” i efekty po odpowiedzi (2026-12-28)
+
+[Decyzje](DECISIONS.md) 351–352. Długość rundy wybiera się nad „Ćwicz”, zestaw zajmuje jeden wiersz, a skróty do błędów i zdań oraz najtrudniejsza forma zniknęły z „Dzisiaj”. Po rundzie płytki wskakują po kolei i wita siłacz, a dobra odpowiedź wibruje. Baza zostaje w wersji 11; doszedł klucz ustawień `effects`, który trafia też do kopii prywatnej. `docs/` bez zmian: makieta „Dzisiaj” i wiersz „Mam mało czasu” w specyfikacji opisują stary ekran i czekają na zgodę właściciela na poprawkę. Treści hiszpańskiej nie zmieniono, więc `spanish-checker` nie był potrzebny.
+
+Wykonane w chmurze:
+- 610 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: 372 testy ekranów, ustawień i kopii. Po poprawkach nie przechodzi sześć: cztery z `PracticeFlowTest` nie przechodzą też bez tej zmiany, a `turnedPhoneKeepsTheQueryAndTheSections` i `MigrationTest` to znane ograniczenia symulacji.
+- Zrzuty „Dzisiaj”, podsumowania i „Ustawień” obejrzane; „Dzisiaj” i podsumowanie w obu motywach oraz na 320 dp z tekstem 200%.
+
+Niewykonane: emulator, telefon (w tym wibracja), TalkBack.
+
 ## Runda na czas i rytm kart (2026-12-28)
 
-[Decyzje](DECISIONS.md) 348–349, rozdział D specyfikacji. „Dzisiaj” ma pod „Ćwicz” wiersz „Mam mało czasu” z rundami na 3, 5 i 10 minut. Liczba kart wynika z tempa ostatnich odpowiedzi. Zwykłe rundy i Quizy zaczynają się i kończą łatwiejszą kartą, a trudne rozdzielają. Baza zostaje w wersji 11, a zapisane rundy wznawiają się bez zmian.
+[Decyzje](DECISIONS.md) 348–349, rozdział D specyfikacji. „Dzisiaj” ma rundy na 3, 5 i 10 minut. Liczba kart wynika z tempa ostatnich odpowiedzi. Zwykłe rundy i Quizy zaczynają się i kończą łatwiejszą kartą, a trudne rozdzielają. Baza zostaje w wersji 11, a zapisane rundy wznawiają się bez zmian.
 
 Na 500 losowych rundach każdej długości, z tymi samymi kartami przed zmianą i po niej, liczba sąsiednich kart tej samej osoby i tego samego czasownika nigdy nie wzrosła:
 
@@ -120,7 +132,7 @@ Na 500 losowych rundach każdej długości, z tymi samymi kartami przed zmianą 
 | 8 | 0,633 → 0,704 | 1,60 → 0,69 |
 | 20 | 0,624 → 0,697 | 4,85 → 1,95 |
 
-Wykonane w chmurze, bez błędów: 599 testów jednostkowych, lint i kompilacja testów na emulator. W Robolectric przeszły `SessionRepositoryTest` (42), `EndRoundTest` i testy nowego wiersza z `PracticeFlowTest`. Wygląd wiersza obejrzany na 411 dp oraz na 320 dp z tekstem 130% i 200%.
+Wykonane w chmurze, bez błędów: 599 testów jednostkowych, lint i kompilacja testów na emulator. W Robolectric przeszły `SessionRepositoryTest` (42), `EndRoundTest` i testy nowego wiersza z `PracticeFlowTest`. Wygląd pierwszej wersji wiersza (dziś zastąpionej wyborem nad „Ćwicz”) obejrzany na 411 dp oraz na 320 dp z tekstem 130% i 200%.
 
 Niewykonane: emulator, telefon, TalkBack.
 

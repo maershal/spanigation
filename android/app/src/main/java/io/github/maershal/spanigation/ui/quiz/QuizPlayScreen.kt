@@ -56,9 +56,11 @@ import io.github.maershal.spanigation.ui.practice.AccentBar
 import io.github.maershal.spanigation.ui.practice.AnswerField
 import io.github.maershal.spanigation.ui.practice.BookContent
 import io.github.maershal.spanigation.ui.practice.CORNER_TILE
+import io.github.maershal.spanigation.ui.SignalRightAnswer
 import io.github.maershal.spanigation.ui.practice.CardPanel
 import io.github.maershal.spanigation.ui.practice.CardWithBadge
 import io.github.maershal.spanigation.ui.practice.FailureNotice
+import io.github.maershal.spanigation.ui.practice.Feedback
 import io.github.maershal.spanigation.ui.practice.FeedbackText
 import io.github.maershal.spanigation.ui.practice.OtherVariants
 import io.github.maershal.spanigation.ui.practice.ProgressBar
@@ -144,6 +146,7 @@ private fun ColumnScope.Question(
     val fieldView = remember { BringIntoViewRequester() }
     val bookFocus = remember { FocusRequester() }
 
+    SignalRightAnswer(question.key, (stage as? QuizStage.Answered)?.feedback?.let { it is Feedback.Right })
     Progress(question)
     CardWithBadge(
         badge = when (val tense = question.tense) {

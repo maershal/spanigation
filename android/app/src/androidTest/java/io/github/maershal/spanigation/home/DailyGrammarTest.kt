@@ -70,12 +70,9 @@ class DailyGrammarTest {
         val news = compose.onNode(hasText("3 formy przekroczyły w tym tygodniu 30 dni w pamięci") and hasClickAction())
         assertTrue("The main action stays above", main.getUnclippedBoundsInRoot().bottom <= news.getUnclippedBoundsInRoot().top)
         news.performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
-        compose.onNodeWithText("2 minuty gramatyki").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Domino").performScrollTo().assertIsDisplayed()
-        for (text in listOf("Zacznij", "Inne ćwiczenie")) {
-            compose.onNode(hasText(text) and hasClickAction()).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
-        }
-        assertEquals(listOf("progress", "DOMINO", "quizzes"), done)
+        compose.onNode(hasText("2 minuty gramatyki") and hasText("Domino") and hasClickAction())
+            .performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals(listOf("progress", "DOMINO"), done)
     }
 
     @Test
@@ -111,7 +108,7 @@ class DailyGrammarTest {
 
     private fun show(state: HomeState, width: Int = 411, height: Int = 914, fontScale: Float = 1f, isDark: Boolean = false) {
         val actions = HomeActions(
-            onQuizzes = { done += "quizzes" }, onGrammar = { done += it.name }, onProgress = { done += "progress" },
+            onGrammar = { done += it.name }, onProgress = { done += "progress" },
         )
         compose.setContent {
             DeviceConfigurationOverride(

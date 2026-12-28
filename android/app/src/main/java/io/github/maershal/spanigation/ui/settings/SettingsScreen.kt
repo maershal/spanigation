@@ -31,10 +31,12 @@ import io.github.maershal.spanigation.ui.InfoCard
 import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.practice.SwitchRow
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 
 class SettingsActions(
     val onThemeChange: (ThemeChoice) -> Unit = {},
+    val onEffectsChange: (Boolean) -> Unit = {},
     val onReminderChange: (Reminder) -> Unit = {},
     val onNotificationSettings: () -> Unit = {},
     val onImport: () -> Unit = {},
@@ -56,6 +58,7 @@ fun SettingsScreen(
     ScreenColumn(modifier) {
         ScreenHeader(stringResource(R.string.settings_title), R.string.practice_back, onBack)
         ThemeCard(state.theme, state.unsavedTheme, actions.onThemeChange)
+        EffectsCard(state.effects, state.effectsFailed, actions.onEffectsChange)
         ReminderCard(state.reminder, actions.onReminderChange, actions.onNotificationSettings)
         LibraryCard(state.deck, state.areUpdatesOffered, state.summary, actions)
         backup()
@@ -92,6 +95,21 @@ private fun ThemeCard(selected: ThemeChoice, unsaved: ThemeChoice?, onThemeChang
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
             SideButton(stringResource(R.string.theme_retry), onClick = { onThemeChange(unsaved) })
+        }
+    }
+}
+
+@Composable
+private fun EffectsCard(isOn: Boolean, failed: Boolean, onChange: (Boolean) -> Unit) {
+    InfoCard(title = stringResource(R.string.effects_title)) {
+        SwitchRow(R.string.effects_label, isOn, onChange)
+        SecondaryText(stringResource(R.string.effects_about))
+        if (failed) {
+            Text(
+                text = stringResource(R.string.today_save_failed),
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
         }
     }
 }
