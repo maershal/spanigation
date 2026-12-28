@@ -83,8 +83,6 @@ import java.time.LocalDate
 
 class HomeActions(
     val onStart: (correctionsOnly: Boolean) -> Unit = {},
-    /** A round of new forms although today's are done. */
-    val onMoreNew: () -> Unit = {},
     val onResume: () -> Unit = {},
     val onEndRound: (sessionId: String) -> Unit = {},
     val onSettings: () -> Unit = {},
@@ -194,11 +192,7 @@ private fun ColumnScope.Practice(practice: PracticeInfo.Ready, actions: HomeActi
             )
             val count = stringResource(polishPlural(size, R.string.cards_one, R.string.cards_few, R.string.cards_many), size)
             HeroText(if (overview.nextRoundIsMixed) "$count · ${stringResource(R.string.today_mixed)}" else count)
-            HeroText(stringResource(R.string.today_breakdown, overview.toFix, overview.due, overview.newToday))
-        }
-        overview.isNewLimitReached -> {
-            NewLimitText(nextDueDay)
-            HeroLink(stringResource(R.string.today_more_new), actions.onMoreNew)
+            HeroText(stringResource(R.string.today_breakdown, overview.toFix, overview.due, overview.newCount))
         }
         nextDueDay != null -> Text(stringResource(R.string.today_all_done, polishDay(nextDueDay)))
         practice.isAllSwitchedOff -> {
@@ -207,18 +201,6 @@ private fun ColumnScope.Practice(practice: PracticeInfo.Ready, actions: HomeActi
         }
         else -> Text(stringResource(if (practice.set != FormFilter()) R.string.set_empty else R.string.today_nothing))
     }
-}
-
-/** Today's new forms are done and there is nothing to repeat before [nextDueDay]. */
-@Composable
-internal fun NewLimitText(nextDueDay: LocalDate?) {
-    Text(
-        if (nextDueDay == null) {
-            stringResource(R.string.today_new_done)
-        } else {
-            stringResource(R.string.today_new_done_due, polishDay(nextDueDay))
-        },
-    )
 }
 
 @Composable

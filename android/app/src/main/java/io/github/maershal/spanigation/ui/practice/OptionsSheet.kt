@@ -72,7 +72,6 @@ private fun PracticeOptions(state: PracticeState, actions: OptionActions, modifi
         Listening(options, state.canListen, actions)
         Speaking(state.speech.support, actions::downloadSpeech)
         RoundSize(options.roundSize, actions::setRoundSize)
-        NewPerDay(options.newPerDay, actions::setNewPerDay)
     }
 }
 
@@ -155,16 +154,6 @@ private fun RoundSize(selected: Int, onSelect: (Int) -> Unit) {
             stringResource(polishPlural(size, R.string.cards_one, R.string.cards_few, R.string.cards_many), size)
         }
         Secondary(AnnotatedString(stringResource(R.string.options_round_size_later)))
-    }
-}
-
-@Composable
-private fun NewPerDay(selected: Int?, onSelect: (Int?) -> Unit) {
-    Section(R.string.options_new_per_day) {
-        Choices(Settings.NEW_PER_DAY, selected, onSelect) { limit ->
-            if (limit == null) stringResource(R.string.options_new_no_limit) else stringResource(R.string.options_new_limit, limit)
-        }
-        Secondary(AnnotatedString(stringResource(R.string.options_new_about)))
     }
 }
 

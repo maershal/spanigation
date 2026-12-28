@@ -308,7 +308,7 @@ interface LibraryDao {
     /** Lists are ignored when their `any` flag is set. Unknown regularity is `''`, unknown pronominal is -1. */
     @Query(
         """
-        SELECT f.id, f.verbId, f.category, f.person, f.revision, v.rank
+        SELECT f.id, f.verbId, f.category, f.person, f.revision
         FROM forms f JOIN verbs v ON v.id = f.verbId
         WHERE $FORM_FILTER
         ORDER BY f.id
@@ -525,7 +525,6 @@ data class CandidateRow(
     val category: String,
     val person: String,
     val revision: Int,
-    val rank: Int?,
 )
 
 /** Room does not promise any order of related rows; sort them by position. */

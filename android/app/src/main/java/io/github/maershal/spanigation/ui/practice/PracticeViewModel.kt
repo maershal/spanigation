@@ -280,8 +280,6 @@ class PracticeViewModel(
 
     override fun setRoundSize(size: Int) = store { setRoundSize(size) }
 
-    override fun setNewPerDay(limit: Int?) = store { setNewPerDay(limit) }
-
     private fun store(change: suspend SettingsRepository.() -> Unit) {
         viewModelScope.launch {
             val failed = try {
@@ -383,9 +381,7 @@ class PracticeViewModel(
             val filter = if (correctionsOnly) finished.filter else SessionFilter(chosen.practiceSet)
             // A sniper round is typed whatever the user has chosen, so a new round goes back to that choice.
             val method = if (finished.filter.isSniper && !correctionsOnly) chosen.answerMethod else finished.answerMethod
-            sessions.start(
-                SessionRequest(ItemKind.FORM, filter, correctionsOnly, method, chosen.roundSize, chosen.newPerDay),
-            )
+            sessions.start(SessionRequest(ItemKind.FORM, filter, correctionsOnly, method, chosen.roundSize))
         }
     }
 
@@ -617,15 +613,14 @@ class PracticeViewModel(
 
     /** What [startAnother] can offer after a round with the [finished] filter. */
     private fun overviewAfter(finished: SessionFilter): Flow<PracticeOverview> =
-        settings.settings.map { Triple(SessionFilter(it.practiceSet), it.roundSize, it.newPerDay) }.distinctUntilChanged()
-            .flatMapLatest { (chosen, roundSize, newPerDay) ->
-                val next = sessions.overview(ItemKind.FORM, chosen, roundSize, newPerDay)
-                if (chosen == finished) {
-                    next
-                } else {
-                    combine(next, sessions.overview(ItemKind.FORM, finished, roundSize)) { new, old -> new.copy(toFix = old.toFix) }
-                }
+        settings.settings.map { SessionFilter(it.practiceSet) to it.roundSize }.distinctUntilChanged().flatMapLatest { (chosen, roundSize) ->
+            val next = sessions.overview(ItemKind.FORM, chosen, roundSize)
+            if (chosen == finished) {
+                next
+            } else {
+                combine(next, sessions.overview(ItemKind.FORM, finished, roundSize)) { new, old -> new.copy(toFix = old.toFix) }
             }
+        }
 
     private companion object {
         /** A few more than needed, because some may be spelled like the answer. */

@@ -69,13 +69,8 @@ class MainActivityTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
 
-    /** All tests share one installation, so with the limit only the first round of a day would have ten new forms. */
     @Before
-    fun waitForTheLibrary() {
-        composeRule.activity.waitForFirstLoad()
-        val app = composeRule.activity.application as SpanigationApplication
-        runBlocking { app.container.settings.setNewPerDay(null) }
-    }
+    fun waitForTheLibrary() = composeRule.activity.waitForFirstLoad()
 
     @Test
     fun startScreenShowsPracticeAndTrialBuild() {

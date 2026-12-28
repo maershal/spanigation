@@ -199,8 +199,7 @@ data class FormTitle(val slot: FormSlot, val verb: Verb)
 /** Just enough to find a verb and tick it on a list. */
 data class VerbName(val id: String, val lemma: String, val searchKey: String, val pl: String)
 
-/** [rank] is the place of the verb in the ranking of frequency, if it has one. */
-data class FormCandidate(val formId: String, val slot: FormSlot, val revision: Int, val rank: Int? = null)
+data class FormCandidate(val formId: String, val slot: FormSlot, val revision: Int)
 
 /** [target] is the slot of the first form of the exercise. */
 data class ExerciseCandidate(val exerciseId: String, val target: FormSlot, val revision: Int)

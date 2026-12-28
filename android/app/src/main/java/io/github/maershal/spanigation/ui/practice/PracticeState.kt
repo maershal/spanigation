@@ -327,7 +327,6 @@ interface OptionActions {
     fun setSpeechRate(rate: Float)
     fun setAutoPlayTts(isOn: Boolean)
     fun setRoundSize(size: Int)
-    fun setNewPerDay(limit: Int?)
 
     /** Asks the system to fetch Spanish for the recognition of speech. */
     fun downloadSpeech()

@@ -63,7 +63,6 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 41. **Sudoku czasowników.** Dzienna i dowolna łamigłówka z ukrytymi osobami, czasownikami i czasami ([decyzja](DECISIONS.md) 341) jest w kodzie, po testach na emulatorze, i czeka na odbiór właściciela.
 42. **„Dodaj wszystkie” w imporcie.** Wszystkie brakujące paczki z aplikacji po jednym potwierdzeniu ([decyzja](DECISIONS.md) 343). W kodzie, po testach na emulatorze, czeka na odbiór właściciela.
 43. **Powtórki według FSRS-6.** Odstęp liczony dla każdej karty z jej historii, z jednorazowym przeliczeniem terminów i starych kopii ([decyzje](DECISIONS.md) 344–345). W kodzie, z symulatorem dwóch uczniów, po testach na emulatorze. Czeka na odbiór właściciela.
-44. **Nowe formy według częstości i dzienny limit.** Najpierw najczęstsze czasowniki i do 10 nowych form dziennie ([decyzje](DECISIONS.md) 346–347). W kodzie, po testach jednostkowych i próbie w Robolectric. Czeka na testy na emulatorze i odbiór właściciela.
 
 ## Przygotowanie treści
 
