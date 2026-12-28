@@ -1,6 +1,7 @@
 package io.github.maershal.spanigation.ui.home
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -53,9 +55,11 @@ import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.course.CourseCatalog
 import io.github.maershal.spanigation.domain.course.CourseStep
 import io.github.maershal.spanigation.domain.course.CourseSummary
+import io.github.maershal.spanigation.domain.exercises.GrammarExercise
 import io.github.maershal.spanigation.domain.learning.HardForm
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.Score
+import io.github.maershal.spanigation.domain.learning.WeeklyInsight
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.ui.CardIconButton
@@ -74,6 +78,7 @@ import io.github.maershal.spanigation.ui.practiceset.personsOf
 import io.github.maershal.spanigation.ui.progress.DailyGoal
 import io.github.maershal.spanigation.ui.progress.GoalWall
 import io.github.maershal.spanigation.ui.progress.ShareBar
+import io.github.maershal.spanigation.ui.progress.highlightOf
 import io.github.maershal.spanigation.ui.repeatMistakesText
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
@@ -93,6 +98,8 @@ class HomeActions(
     /** Opens the library at what is switched off in practice. */
     val onShowSwitchedOff: () -> Unit = {},
     val onCoursePath: () -> Unit = {},
+    val onGrammar: (GrammarExercise) -> Unit = {},
+    val onProgress: () -> Unit = {},
 )
 
 /** "Dzisiaj": the goal of the day with the main action, the set, and short ways to what is worth repeating. */
@@ -116,8 +123,13 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     )
                 }
+                state.insight?.let { highlightOf(it) }?.let { InsightRow(it, actions.onProgress) }
                 SetCard(practice, actions.onChangeSet)
-                if (state.deck is StarterDeckState.Ready) state.course?.let { CourseCard(it, actions.onCoursePath) }
+                if (state.deck is StarterDeckState.Ready) {
+                    state.course?.let { CourseCard(it, actions.onCoursePath) }
+                    // The way back to an open round has nothing beside it.
+                    if (practice.overview.open == null) state.grammar?.let { GrammarCard(it, actions) }
+                }
                 Shortcuts(practice.overview, actions)
                 state.recent?.hardest?.let { HardestForm(it, actions.onOpenForm) }
             }
@@ -253,6 +265,63 @@ private fun SetCard(practice: PracticeInfo.Ready, onChange: () -> Unit) {
                     }
                     SecondaryText(AnnotatedString(stringResource(note)))
                 }
+            }
+        }
+    }
+}
+
+/** What went well lately, in one sentence. The rest stands in "Postępy", where a tap leads. */
+@Composable
+private fun InsightRow(text: AnnotatedString, onOpen: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.small)
+            .clickable(onClickLabel = stringResource(R.string.insight_open), role = Role.Button, onClick = onOpen)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 4.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        Icon(
+            painter = painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+/** One short exercise for today. All of them are in "Quizy". */
+@Composable
+private fun GrammarCard(exercise: GrammarExercise, actions: HomeActions) {
+    val (title, about) = when (exercise) {
+        GrammarExercise.GAPS -> R.string.gap_quiz_title to R.string.today_grammar_gaps
+        GrammarExercise.DOMINO -> R.string.domino_title to R.string.today_grammar_domino
+        GrammarExercise.ALLY -> R.string.ally_title to R.string.today_grammar_ally
+        GrammarExercise.SUDOKU -> R.string.sudoku_title to R.string.today_grammar_sudoku
+    }
+    Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.medium, MaterialTheme.colorScheme.surface) {
+        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp), Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = stringResource(R.string.today_grammar),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
+            SecondaryText(AnnotatedString(stringResource(about)))
+            FlowRow(
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                OutlinedButton(
+                    onClick = { actions.onGrammar(exercise) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    shape = MaterialTheme.shapes.small,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                ) { Text(stringResource(R.string.today_grammar_start)) }
+                TextButton(actions.onQuizzes, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.today_grammar_other)) }
             }
         }
     }
@@ -397,6 +466,8 @@ private val PreviewState = HomeState(
     ),
     wall = DailyGoal(answers = 12, goal = 20).let { GoalWall(it, it.tileCategories(VerbCategory.entries.take(4))) },
     course = CourseSummary(passedLevels = 9, current = CourseCatalog.step("L10")),
+    grammar = GrammarExercise.GAPS,
+    insight = WeeklyInsight(forMonth = 40, newForMonth = 14),
     recent = Recent(3, HardForm(FormSlot("hacer", VerbCategory.PRETERITE, Person.THIRD_SINGULAR), "hacer", Score(1, 5))),
 )
 
