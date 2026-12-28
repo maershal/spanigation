@@ -50,6 +50,9 @@ import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.badgeLabel
+import io.github.maershal.spanigation.ui.cheatsheet.CheatSheet
+import io.github.maershal.spanigation.ui.cheatsheet.CheatSheetButton
+import io.github.maershal.spanigation.ui.cheatsheet.CheatTopic
 import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.practice.AboveKeyboard
 import io.github.maershal.spanigation.ui.practice.AccentBar
@@ -108,7 +111,11 @@ fun QuizPlayScreen(
             val hasCorners = hasRoomForCorners(maxWidth)
             // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
             ScreenColumn(spacing = 8.dp, fillsHeight = question?.stage?.isRoomy == true) {
-                if (step !is QuizStep.Book) ScreenHeader(stringResource(R.string.quiz_title), backLabel, onBack)
+                if (step !is QuizStep.Book) {
+                    ScreenHeader(stringResource(R.string.quiz_title), backLabel, onBack) {
+                        if (question != null) CheatSheetButton { actions.openCheatSheet(question.key) }
+                    }
+                }
                 when (step) {
                     QuizStep.Loading, QuizStep.Closed -> if (state.failed) FailureNotice(actions::retry)
                     is QuizStep.Question -> Question(step, state, actions, returning, hasCorners)
@@ -122,7 +129,14 @@ fun QuizPlayScreen(
             }
         }
     }
+    if (question != null && state.cheatSheet == question.key) {
+        CheatSheet(question.cheatTopic, countsAsHelp = question.helped, onClose = actions::closeCheatSheet)
+    }
 }
+
+/** A hidden tense must not be given away, and one of several to choose from belongs to a guide. */
+private val QuizStep.Question.cheatTopic: CheatTopic
+    get() = guideId?.let(CheatTopic::Guide) ?: (tense as? Hint.Shown)?.let { CheatTopic.Tense(it.value) } ?: CheatTopic.Tenses
 
 /** The keyboard is closed, so the card takes all the height left and the buttons below it have one place. */
 private val QuizStage.isRoomy get() = this !is QuizStage.Typing

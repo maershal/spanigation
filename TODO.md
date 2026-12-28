@@ -532,3 +532,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Właściciel, na telefonie: przed aktualizacją zrobić kopię prywatną. Po niej liczba kart i ocen ma być ta sama, a „Dzisiaj” ma od razu pokazać przeliczone terminy.
 - [ ] Właściciel: odtworzyć starą kopię prywatną w wersji próbnej.
 - [ ] Od około 1000 powtórek rozważyć dopasowanie wag do własnej historii.
+
+## Po ściądze w ćwiczeniach
+- [ ] Testy na emulatorze: `PracticeFlowTest`, `QuizFlowTest`, `CourseFlowTest`, `GapQuizFlowTest`, `AllyFlowTest`, `DominoFlowTest`, `VerbSudokuFlowTest` i `MainActivityTest`.
+- [ ] Na telefonie z TalkBackiem: fokus po otwarciu i zamknięciu ściągi oraz hiszpański głos w tabelach.
+- [ ] Właściciel: zgoda na dopisanie w `docs/01-Wymagania.md`, przy trwałej fladze pomocy: „Pomocą jest też ściąga otwarta przed odpowiedzią. W zaliczeniu poziomu i w kamieniach ściągi nie ma”.
+- [ ] Krzyżówka (PR 127) potrzebuje przycisku ściągi, a powtórki gramatyki (PR 130) liczenia jej jako pomocy.

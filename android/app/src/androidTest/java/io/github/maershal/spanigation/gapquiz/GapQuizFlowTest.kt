@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -127,6 +128,21 @@ class GapQuizFlowTest {
         waitFor("Poprawne: 3 z 3")
         tap("Zakończ")
         compose.runOnIdle { assertEquals(1, finished) }
+    }
+
+    @Test
+    fun cheatSheetIsThereOnlyWhileAQuestionIs() {
+        open(guideId = "g2")
+        val question = current(1, 1)
+        Thread.sleep(DOUBLE_TAP)
+        compose.onNodeWithContentDescription("Otwórz ściągę").performClick()
+        waitFor("Ściąga")
+        tap("Zamknij")
+        compose.waitUntilDoesNotExist(hasText("Ściąga"), TIMEOUT)
+        tap(question.answer)
+        tap("Dalej")
+        waitFor("Poprawne: 1 z 1")
+        compose.onNodeWithContentDescription("Otwórz ściągę").assertDoesNotExist()
     }
 
     /** What a turned phone keeps is the saved state: the view model is new. */

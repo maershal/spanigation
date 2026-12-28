@@ -3,6 +3,7 @@
 ## Po 0.3.0
 
 - „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
+- „Ściąga” w nagłówku każdego ćwiczenia: tabela końcówek, typowe nieregularności i słowa-sygnały czasu albo tabele z przewodnika, bez wychodzenia z karty. W „Ćwicz” i quizach otwarta przed odpowiedzią liczy się jako pomoc, po odpowiedzi niczego nie zmienia. W zaliczeniu poziomu i w kamieniach „Ścieżki nauki” jej nie ma.
 
 ## 0.3.0 — 2026-12-27
 

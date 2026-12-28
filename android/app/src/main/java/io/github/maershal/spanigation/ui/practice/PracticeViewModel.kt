@@ -244,6 +244,15 @@ class PracticeViewModel(
         }
     }
 
+    /** The table of endings nearly gives a regular form away, so the help is stored before anything is shown. */
+    override fun openCheatSheet(question: OccurrenceKey) = command {
+        stopMicrophone()
+        sessions.recordHelp(question)
+        mutableState.update { it.copy(cheatSheet = question) }
+    }
+
+    override fun closeCheatSheet() = mutableState.update { it.copy(cheatSheet = null) }
+
     override fun showMeaning(question: OccurrenceKey) = mutableState.update { it.copy(meaningShown = question) }
 
     override fun showInfinitive(question: OccurrenceKey) = mutableState.update { it.copy(infinitiveShown = question) }

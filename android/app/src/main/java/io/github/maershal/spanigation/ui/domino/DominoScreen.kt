@@ -83,6 +83,8 @@ import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
+import io.github.maershal.spanigation.ui.cheatsheet.CheatSheetButton
+import io.github.maershal.spanigation.ui.cheatsheet.CheatTopic
 import io.github.maershal.spanigation.ui.grammar.DraftLabel
 import io.github.maershal.spanigation.ui.grammar.RelatedGuides
 import io.github.maershal.spanigation.ui.grammar.withIds
@@ -124,7 +126,10 @@ fun DominoScreen(
     // A new sentence starts at the top of the page.
     key((step as? DominoStep.Sentence)?.id) {
         ScreenColumn(modifier, spacing = 12.dp) {
-            ScreenHeader(stringResource(R.string.domino_title), backLabel, onBack)
+            ScreenHeader(stringResource(R.string.domino_title), backLabel, onBack) {
+                // The guide of a sentence could point at its trap, so it is named only with the solution.
+                if (step is DominoStep.Sentence) CheatSheetButton(CheatTopic.Tenses)
+            }
             if (state.isDraft) DraftLabel()
             when (step) {
                 DominoStep.Loading, DominoStep.Closed -> Unit

@@ -77,6 +77,8 @@ import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
+import io.github.maershal.spanigation.ui.cheatsheet.CheatSheetButton
+import io.github.maershal.spanigation.ui.cheatsheet.CheatTopic
 import io.github.maershal.spanigation.ui.confusion.StartNotice
 import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.practice.AboveKeyboard
@@ -114,7 +116,9 @@ fun VerbSudokuScreen(
     // Another board starts at the top of the page.
     key(state.tab, (content as? SudokuContent.Board)?.number) {
         ScreenColumn(modifier, spacing = 12.dp) {
-            ScreenHeader(stringResource(R.string.sudoku_title), R.string.quiz_back, onBack)
+            ScreenHeader(stringResource(R.string.sudoku_title), R.string.quiz_back, onBack) {
+                if (content is SudokuContent.Board) CheatSheetButton(CheatTopic.Tenses)
+            }
             SideBySide { itemModifier ->
                 for (tab in SudokuTab.entries) {
                     val name = if (tab == SudokuTab.DAILY) R.string.sudoku_daily else R.string.sudoku_custom
@@ -239,6 +243,7 @@ private fun Board(board: SudokuContent.Board, seconds: Int, actions: VerbSudokuA
         Text(stringResource(R.string.sudoku_rules_tenses))
         Text(spanish(SUDOKU_TENSES.map { shortName(it) }.joinToString()))
         Text(stringResource(R.string.sudoku_rules_hints))
+        Text(stringResource(R.string.sudoku_rules_cheat_sheet))
     }
     if (board.day == null) SideButton(stringResource(R.string.sudoku_change), actions::changeOptions)
 

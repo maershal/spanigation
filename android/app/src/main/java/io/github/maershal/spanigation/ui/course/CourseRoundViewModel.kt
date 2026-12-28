@@ -219,6 +219,17 @@ class CourseRoundViewModel(
 
     override fun next(question: OccurrenceKey) = command { sessions.advance(question) }
 
+    override fun openCheatSheet(question: OccurrenceKey) {
+        if ((mutableState.value.step as? RoundStep.Question)?.hasCheatSheet != true) return
+        command {
+            // Stored before anything is shown.
+            sessions.recordHelp(question)
+            mutableState.update { it.copy(cheatSheet = question) }
+        }
+    }
+
+    override fun closeCheatSheet() = mutableState.update { it.copy(cheatSheet = null) }
+
     /** A late tap may still carry a text of the screen before. */
     override fun listen(text: String) {
         if (text == mutableState.value.step.audible) speaker.toggle(text)
@@ -339,6 +350,8 @@ class CourseRoundViewModel(
             } else {
                 RoundStage.Typing(editor.fieldFor(question))
             },
+            helped = question.helped,
+            hasCheatSheet = !modeOf(session).canPass,
         )
     }
 

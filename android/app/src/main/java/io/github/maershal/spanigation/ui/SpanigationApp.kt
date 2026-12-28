@@ -5,10 +5,12 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
@@ -35,6 +37,7 @@ import io.github.maershal.spanigation.domain.grammar.GrammarLinks
 import io.github.maershal.spanigation.domain.library.VerbFilter
 import io.github.maershal.spanigation.ui.ally.AllyScreen
 import io.github.maershal.spanigation.ui.ally.AllyViewModel
+import io.github.maershal.spanigation.ui.cheatsheet.LocalCheatSheetGuides
 import io.github.maershal.spanigation.ui.confusion.ConfusionActions
 import io.github.maershal.spanigation.ui.confusion.ConfusionScreen
 import io.github.maershal.spanigation.ui.confusion.ConfusionViewModel
@@ -247,7 +250,7 @@ fun SpanigationApp(container: AppContainer) {
         openGuide(base, guideId, null)
     }
     val guidesIn = { base: String -> GuideLinks(shelf.links) { openGuide(base, it, null) } }
-    WithSections(section, openSection) { modifier ->
+    WithSectionsAndGuides(section, openSection, shelf.guides.orEmpty()) { modifier ->
         NavHost(
             navController = navigation,
             startDestination = HOME_ROUTE,
@@ -868,6 +871,15 @@ fun SpanigationApp(container: AppContainer) {
         }
     }
 }
+
+/** Every exercise finds the [guides] for its cheat sheet without passing them on. */
+@Composable
+private fun WithSectionsAndGuides(
+    section: Section?,
+    onSelect: (Section) -> Unit,
+    guides: List<GrammarGuide>,
+    screen: @Composable (Modifier) -> Unit,
+) = CompositionLocalProvider(LocalCheatSheetGuides provides guides) { WithSections(section, onSelect, screen) }
 
 /** What is known about the guides, for all screens. No [guides] means that they are still being read, or have [failed]. */
 private class GuideShelf(val guides: List<GrammarGuide>? = null, val failed: Boolean = false) {

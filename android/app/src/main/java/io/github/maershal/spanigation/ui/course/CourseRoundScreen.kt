@@ -37,6 +37,9 @@ import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.badgeLabel
+import io.github.maershal.spanigation.ui.cheatsheet.CheatSheet
+import io.github.maershal.spanigation.ui.cheatsheet.CheatSheetButton
+import io.github.maershal.spanigation.ui.cheatsheet.CheatTopic
 import io.github.maershal.spanigation.ui.practice.AboveKeyboard
 import io.github.maershal.spanigation.ui.practice.AccentBar
 import io.github.maershal.spanigation.ui.practice.AnswerField
@@ -56,6 +59,7 @@ import io.github.maershal.spanigation.ui.quiz.SentenceWithGap
 import io.github.maershal.spanigation.ui.quiz.WholeSentence
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
+import io.github.maershal.spanigation.ui.theme.LocalPalette
 
 class CourseRoundNavigation(
     /** Goes back to the step below. An unfinished round waits there. */
@@ -64,7 +68,7 @@ class CourseRoundNavigation(
     val onOpenStep: (CourseStep) -> Unit = {},
 )
 
-/** A short round of one step: only typing, without hints, because its result may pass the step. */
+/** A short round of one step: only typing. Without any hints when its result may pass the step. */
 @Composable
 fun CourseRoundScreen(
     state: CourseRoundState,
@@ -79,7 +83,9 @@ fun CourseRoundScreen(
         // Tight, so that "Sprawdź" stays above the keyboard on an ordinary phone.
         ScreenColumn(modifier, spacing = 8.dp) {
             val shown = question?.step ?: (step as? RoundStep.Finished)?.result?.step
-            ScreenHeader(if (shown == null) stringResource(R.string.course_title) else shortTitleOf(shown), R.string.course_back_to_step, navigation.onBack)
+            ScreenHeader(if (shown == null) stringResource(R.string.course_title) else shortTitleOf(shown), R.string.course_back_to_step, navigation.onBack) {
+                if (question?.hasCheatSheet == true) CheatSheetButton { actions.openCheatSheet(question.key) }
+            }
             when (step) {
                 RoundStep.Loading, RoundStep.Closed -> Unit
                 RoundStep.Empty -> {
@@ -92,6 +98,10 @@ fun CourseRoundScreen(
             }
             if (state.failed) FailureNotice(actions::retry)
         }
+    }
+    if (question?.hasCheatSheet == true && state.cheatSheet == question.key) {
+        val topic = (question.tense as? Hint.Shown)?.let { CheatTopic.Tense(it.value) } ?: CheatTopic.Tenses
+        CheatSheet(topic, countsAsHelp = question.helped, onClose = actions::closeCheatSheet)
     }
 }
 
@@ -207,6 +217,15 @@ private fun Question(question: RoundStep.Question, state: CourseRoundState, acti
     }
     if (!state.failed && state.unsavedDraft == question.key) {
         FailureNotice({ actions.retryDraft(question.key) }, R.string.practice_draft_failed)
+    }
+    if (question.helped) {
+        Text(
+            text = stringResource(R.string.practice_helped),
+            color = LocalPalette.current.help,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
     // After the last answer the summary shows the same, and counts the round as well.
     if (stage is RoundStage.Typing || !question.isLast) SideButton(stringResource(R.string.course_finish_early), actions::finishEarly)
