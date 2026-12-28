@@ -809,7 +809,7 @@
     <string name="insight_accents">Błędy akcentu</string>
     <string name="insight_accents_down">: %1$d%% (spadek z %2$d%%)</string>
     <string name="insight_accents_up">: %1$d%% (wzrost z %2$d%%). Przed sprawdzeniem zerknij jeszcze na akcenty.</string>
-    <string name="insight_days">Dni z ćwiczeniami: %1$d z ostatnich 7</string>
+    <string name="insight_days">Ćwiczenia w %1$d z ostatnich 7 dni</string>
     <string name="goal_title">Cel dzienny</string>
     <string name="goal_strip">Cel dzienny: %1$d z %2$d odpowiedzi</string>
     <string name="goal_strip_reached">Cel dzienny osiągnięty: %1$d z %2$d odpowiedzi</string>

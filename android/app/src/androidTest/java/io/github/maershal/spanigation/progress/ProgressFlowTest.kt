@@ -175,7 +175,7 @@ class ProgressFlowTest {
         playRound()
         show()
         waitFor("Co pamiętasz dłużej")
-        compose.onNodeWithText("Dni z ćwiczeniami: 1 z ostatnich 7").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Ćwiczenia w 1 z ostatnich 7 dni").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Ostatnie 7 dni w porównaniu z poprzednimi 7.").assertDoesNotExist()
         compose.onNodeWithText("p.p.", substring = true).assertDoesNotExist()
     }
