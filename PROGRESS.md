@@ -92,6 +92,21 @@ Po tym przebiegu przycisk „Przerwij” stoi nad tytułem paczki, żeby się ni
 
 Niewykonane: telefon (w tym czas dodawania), TalkBack.
 
+## Runda na czas i rytm kart (2026-12-28)
+
+[Decyzje](DECISIONS.md) 348–349, rozdział D specyfikacji. „Dzisiaj” ma pod „Ćwicz” wiersz „Mam mało czasu” z rundami na 3, 5 i 10 minut. Liczba kart wynika z tempa ostatnich odpowiedzi. Zwykłe rundy i Quizy zaczynają się i kończą łatwiejszą kartą, a trudne rozdzielają. Baza zostaje w wersji 11, a zapisane rundy wznawiają się bez zmian.
+
+Na 500 losowych rundach każdej długości, z tymi samymi kartami przed zmianą i po niej, liczba sąsiednich kart tej samej osoby i tego samego czasownika nigdy nie wzrosła:
+
+| Karty w rundzie | Szansa na pierwszej i ostatniej karcie | Sąsiednie pary trudnych kart |
+|---|---|---|
+| 8 | 0,633 → 0,704 | 1,60 → 0,69 |
+| 20 | 0,624 → 0,697 | 4,85 → 1,95 |
+
+Wykonane w chmurze, bez błędów: 599 testów jednostkowych, lint i kompilacja testów na emulator. W Robolectric przeszły `SessionRepositoryTest` (42), `EndRoundTest` i testy nowego wiersza z `PracticeFlowTest`. Wygląd wiersza obejrzany na 411 dp oraz na 320 dp z tekstem 130% i 200%.
+
+Niewykonane: emulator, telefon, TalkBack.
+
 ## Dzienny limit nowych form (2026-12-28)
 
 [Decyzja](DECISIONS.md) 347, rozdział D specyfikacji. „Ćwicz” na „Dzisiaj” i „Nowa runda” zaczynają domyślnie najwyżej 10 nowych form dziennie. Limit zmienia się w opcjach ćwiczeń, a „Ćwicz więcej nowych” na „Dzisiaj” pozwala go przekroczyć. Które formy wejdą do rundy, decyduje nadal reguła z decyzji 346. Baza zostaje w wersji 11; doszedł klucz ustawień `new_per_day`, który trafia też do kopii prywatnej.

@@ -220,7 +220,7 @@ class SessionRepositoryTest {
         for (size in listOf(5, 15, 30)) {
             val session = started(practice.copy(maxQuestions = size))
             assertEquals(size, session.questions.size)
-            assertEquals(3, session.plannerVersion)
+            assertEquals(4, session.plannerVersion)
             assertEquals(size, sessions.overview(ItemKind.FORM, maxQuestions = size).first().nextRoundSize)
             db.reopen()
             assertEquals(session, sessions.resume(ItemKind.FORM))
@@ -598,6 +598,54 @@ class SessionRepositoryTest {
         assertTrue(done.isNewLimitReached)
         assertTrue(sessions.start(practice.copy(newPerDay = 10)) is StartResult.NothingToAsk)
         assertEquals("Without the limit", 10, started(practice).questions.size)
+    }
+
+    // Pace and rhythm
+
+    @Test
+    fun paceComesFromTheLatestFormsAnsweredTheSameWay() = runBlocking {
+        db.import(MIXED_PACK)
+        db.loadStarterDeck()
+        assertEquals(9.0, sessions.secondsPerCard(AnswerMethod.IN_MIND), 0.0)
+
+        val round = started(practice)
+        for (seconds in listOf(20L, 20L, 600L, 20L)) {
+            now = now.plusSeconds(seconds)
+            gradeCurrent(checkNotNull(sessions.resume(ItemKind.FORM)), knewIt = true)
+        }
+        // Typed cards and the ones after a break take other times.
+        assertTrue(sessions.setAnswerMethod(round.id, AnswerMethod.TYPED))
+        now = now.plusSeconds(50)
+        val typed = checkNotNull(sessions.resume(ItemKind.FORM)?.current).key
+        reviews.grade(typed, Answer.Typed("x"))
+        sessions.advance(typed)
+        assertEquals((3 * 20 + 90 + 12 * 9.0) / 16, sessions.secondsPerCard(AnswerMethod.IN_MIND), 1e-9)
+        assertEquals((50 + 12 * 15.0) / 13, sessions.secondsPerCard(AnswerMethod.TYPED), 1e-9)
+
+        // A sentence is no form, and neither a voided grade nor a placement test counts.
+        val sentence = started(quiz)
+        now = now.plusSeconds(30)
+        reviews.grade(checkNotNull(sentence.current).key, Answer.Typed("x"))
+        assertEquals((50 + 12 * 15.0) / 13, sessions.secondsPerCard(AnswerMethod.TYPED), 1e-9)
+        db.execute("UPDATE attempts SET voidedAt = 1 WHERE position = 2 AND sessionId = '${round.id}'")
+        assertEquals("The voided break goes to the next card", (2 * 20 + 90 + 12 * 9.0) / 15, sessions.secondsPerCard(AnswerMethod.IN_MIND), 1e-9)
+        db.execute("UPDATE sessions SET kind = 'PLACEMENT_TEST', openKind = NULL WHERE id = '${round.id}'")
+        assertEquals(9.0, sessions.secondsPerCard(AnswerMethod.IN_MIND), 0.0)
+    }
+
+    /** One mistake among well known cards that are due: it is neither the first nor the last. */
+    @Test
+    fun plannedRoundStartsAndEndsWithEasyCards() = runBlocking {
+        db.loadStarterDeck()
+        val failed = started(practice).questions[0].item.id
+        gradeAll { it != failed }
+        sessions.close(checkNotNull(sessions.resume(ItemKind.FORM)).id)
+        now = now.plusSeconds(5 * 86_400L)
+        val round = started(practice)
+        assertEquals("Due and failed cards fill the round", 10, round.questions.size)
+        assertTrue(round.questions.any { it.item.id == failed })
+        assertNotEquals(failed, round.questions.first().item.id)
+        assertNotEquals(failed, round.questions.last().item.id)
     }
 
     // Switched off in practice

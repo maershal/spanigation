@@ -110,6 +110,8 @@
     <string name="today_all_done">Na dziś wszystko. Najbliższa powtórka: %1$s.</string>
     <string name="today_new_done">Dzisiejsze nowe formy masz już za sobą.</string>
     <string name="today_new_done_due">Dzisiejsze nowe formy masz już za sobą. Najbliższa powtórka: %1$s.</string>
+    <string name="today_little_time">Mam mało czasu</string>
+    <string name="today_minutes">%1$d min</string>
     <string name="today_more_new">Ćwicz więcej nowych</string>
     <string name="today_nothing">Brak materiałów do ćwiczeń.</string>
     <string name="today_all_switched_off">Wszystkie karty z tego zestawu są wyłączone z ćwiczeń.</string>

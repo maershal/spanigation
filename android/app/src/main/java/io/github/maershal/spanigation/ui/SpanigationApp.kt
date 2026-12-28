@@ -272,6 +272,7 @@ fun SpanigationApp(container: AppContainer) {
                     state = state,
                     actions = HomeActions(
                         onStart = viewModel::start,
+                        onStartTimed = viewModel::startTimed,
                         onMoreNew = viewModel::startBeyondLimit,
                         onResume = openPractice,
                         onEndRound = viewModel::endRound,
