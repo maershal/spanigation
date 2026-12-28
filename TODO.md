@@ -513,7 +513,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Nowe przewodniki, każdy od razu z quizem: *mi / mío* i *este / ese / aquel*, zwroty z *tener*, *que / quien / lo que / donde*, *conmigo* i *para mí*, liczby, godziny i daty.
 
 ## Po quizach dla ośmiu pozostałych przewodników
-- [ ] Właściciel przyjmuje treść 88 zdań. Dopiero potem skróty ośmiu plików trafiają do `APPROVED_EXERCISES`, a PR do `main`.
+- [x] Właściciel przyjął 88 zdań (2026-12-28).
 - [ ] *Entre tú y yo* nie ma w żadnym przewodniku, a *conmigo*, *contigo*, *para mí* i *sin ti* są w innych niż „Zaimki osobowe i usted”, którego quiz o nie pyta. Rozważyć krótką sekcję o zaimkach po przyimku; zmiana przewodnika wymaga nowej zgody.
 
 ## Po grafikach w przewodnikach
