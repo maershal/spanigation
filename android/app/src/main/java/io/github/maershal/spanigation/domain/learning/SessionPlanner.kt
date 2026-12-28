@@ -116,11 +116,7 @@ object SessionPlanner {
      * the seed decides is a tie between an impersonal form and another person; the answer is then true.
      * With [NewCardChoice] the seed decides nothing, and the same choice is made here.
      */
-    fun willNextRoundBeMixed(
-        candidates: List<PlanCandidate>,
-        today: LocalDate,
-        maxQuestions: Int = MAX_QUESTIONS,
-    ): Boolean {
+    fun willNextRoundBeMixed(candidates: List<PlanCandidate>, today: LocalDate, maxQuestions: Int): Boolean {
         val byStatus = candidates.groupBy { ReviewSchedule.status(it.state, today) }
         val waiting = byStatus[ReviewStatus.TO_FIX].orEmpty() + byStatus[ReviewStatus.DUE].orEmpty()
         val reviews = firstInQueue(waiting, maxQuestions)
