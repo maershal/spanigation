@@ -182,6 +182,27 @@ interface StatsDao {
         """,
     )
     suspend fun dueByTense(today: Long): List<TenseCountRow>
+
+    /**
+     * Forms waiting for correction, the latest first, then those due by [today], the longest waiting first, then those with a
+     * mistake since [sinceDay], the latest first.
+     */
+    @Query(
+        """
+        SELECT id FROM (
+            SELECT f.id, r.dueDay, r.lastSeq,
+                CASE WHEN r.step = 0 THEN 0 WHEN r.dueDay <= :today THEN 1 ELSE 2 END AS part,
+                (SELECT MAX(a.seq) FROM attempts a JOIN sessions s ON s.id = a.sessionId
+                    WHERE a.kind = 'FORM' AND a.itemId = f.id AND $COUNTED AND a.result <> 'CORRECT' AND a.localDay >= :sinceDay
+                ) AS missedSeq
+            FROM review_states r JOIN forms f ON f.id = r.itemId JOIN verbs v ON v.id = f.verbId
+            WHERE r.kind = 'FORM' AND $PRACTISED
+        )
+        WHERE part < 2 OR missedSeq IS NOT NULL
+        ORDER BY part, CASE part WHEN 0 THEN -lastSeq WHEN 1 THEN dueDay ELSE -missedSeq END, id
+        """,
+    )
+    suspend fun weakForms(today: Long, sinceDay: Long): List<String>
 }
 
 private const val COUNTED = "a.voidedAt IS NULL AND s.kind <> 'PLACEMENT_TEST'"

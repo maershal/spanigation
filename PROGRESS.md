@@ -66,6 +66,8 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Sudoku czasowników” w „Ćwiczeniach” to plansza z sześcioma wymieszanymi osobami i trzema lub czterema kolumnami, w której osoby, czasowniki i czasy są ukryte. Codziennie jest nowa plansza, a w „Dowolne” użytkownik wybiera rodzaj, rozmiar, trudność i pulę czasowników. Podpowiedzi dodają 30 sekund do czasu. Formy z błędem można od razu poćwiczyć w zwykłej rundzie. Samo Sudoku nie zmienia powtórek, statystyk ani celu dziennego.
 
+- „Krzyżówka” w „Ćwiczeniach” to osiem krzyżujących się form na planszy 9×9, codziennie nowa albo dowolna. Użytkownik wybiera hasło z listy i wpisuje całą formę; aplikacja pokazuje, z czym się nie zgadza, a „Sprawdź planszę” odróżnia dobrą formę, sam akcent i błąd. Formy z błędem lub podpowiedzią można od razu poćwiczyć w zwykłej rundzie. Sama krzyżówka nie zmienia powtórek, statystyk ani celu dziennego.
+
 - „Suwak czasu” w przewodniku „Indefinido vs imperfecto” zmienia czas zdania razem z położeniem zdarzenia na osi. W „Ćwicz” użytkownik ustawia pasek do podanego zdania. Wynik zostaje tylko na ekranie.
 - Jedenaście przewodników ma grafikę: scenki, oś czasu, słowa pocięte na sylaby, drzewko wyboru *muy* lub *mucho* albo granicę między *saber* i *conocer*. Przy dużym tekście części stają jedna pod drugą.
 
@@ -91,6 +93,25 @@ Emulator na `5eee665`: `ImportFlowTest`, `StarterDeckTest`, `PackApprovalTest` i
 Po tym przebiegu przycisk „Przerwij” stoi nad tytułem paczki, żeby się nie przesuwał, a ekran nie gaśnie w trakcie dodawania. Tę zmianę sprawdzono tylko w Robolectric (`ImportFlowTest` 18 z 18).
 
 Niewykonane: telefon (w tym czas dodawania), TalkBack.
+
+## Krzyżówka (2026-12-28)
+
+[Decyzja](DECISIONS.md) 347. Baza zostaje w wersji 11. Treść hiszpańska, zatwierdzone paczki, `docs/`, biblioteki i uprawnienia bez zmian, więc `spanish-checker` nie był potrzebny.
+
+Uwagi do polecenia:
+- Kod sprawdzano na `e7e0a13`, a praca powstała na `04a4c31`. Doszedł dobór nowych form (decyzja 346), który nie koliduje z krzyżówką.
+- W bibliotece jest 13 228 pasujących form 522 czasowników. Na 200 ziaren każde daje poprawną planszę.
+- Sama talia startowa ma za mało krótkich form: planszę daje 26 ze 100 ziaren, w pozostałych dniach widać spokojny komunikat.
+- Niesprawdzone, ale dobre hasło zapisuje się jako niesprawdzone. Błędne wpisy przetrwają zamknięcie aplikacji przez system, ale nie wyjście z ekranu, bo nie trafiają na dysk.
+
+Wykonane w chmurze:
+- 606 testów jednostkowych, lint (bez uwag do nowych plików), `assembleDebug` i kompilacja testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: trzy klasy krzyżówki 19 z 19, `LibraryRepositoryTest` 45 z 45, `StatsDaoTest` 19 z 19. W `PracticeFlowTest` nie przeszły 4 ze 110, a w `VerbSudokuFlowTest` 3 z 15; te same siedem nie przechodzi tam na `main` bez zmian.
+- Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
+
+Emulator: jeszcze niewykonany.
+
+Niewykonane: telefon, TalkBack.
 
 ## Dobór nowych form według przydatności (2026-12-28)
 

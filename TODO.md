@@ -526,6 +526,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Rozważyć dołączenie pliku `verb_sudoku` do kopii prywatnej.
 - [ ] Przy 320 dp i tekście 200% nagłówek ekranu łamie słowo „czasowników”. Dotyczy wspólnego `ScreenHeader`.
 
+## Po krzyżówce (decyzja 347)
+- [ ] Testy na emulatorze.
+- [ ] Właściciel, na telefonie: czy litery i numery w siatce są czytelne, a z otwartą klawiaturą widać aktywne hasło i pole.
+- [ ] Właściciel, z TalkBackiem: lista haseł, zmiana wyniku po „Sprawdź planszę” i hiszpański głos bezokoliczników. Nieznanych liter nie powinno być słychać.
+- [ ] Rozważyć dołączenie pliku `verb_crossword` do kopii prywatnej, razem z `verb_sudoku`.
+
 ## Po powtórkach FSRS-6
 - [x] Symulator dwóch uczniów `StudySimulation.kt` ze stałymi z `powtorki.py` (2026-12-27).
 - [x] Pełny zestaw testów na emulatorze (2026-12-27): 745 z 746, jeden pominięty z braku głosu es-ES.

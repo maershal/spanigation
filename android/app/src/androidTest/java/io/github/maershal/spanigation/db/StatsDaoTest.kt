@@ -353,6 +353,30 @@ class StatsDaoTest {
         assertEquals(emptyList<ChangedForm>(), progress.changedForms(VerbCategory.PRESENT))
     }
 
+    @Test
+    fun weakFormsGoByUrgencyAndThenByRecency() {
+        fun weak() = runBlocking { progress.weakForms(today) }
+        assertEquals(emptyList<String>(), weak())
+        // Corrected since a mistake of 20 days ago.
+        attempt("WRONG", "ser.pret.1sg", daysAgo = 20)
+        attempt("CORRECT", "ser.pret.1sg", daysAgo = 19)
+        state("ser.pret.1sg", step = 1, dueIn = 3)
+        // Due, with a good answer only.
+        attempt("CORRECT", "ir.pret.1sg", daysAgo = 5)
+        state("ir.pret.1sg", step = 2, dueIn = -1)
+        // Waiting for correction.
+        attempt("ACCENT", "ir.impf.1sg", daysAgo = 1)
+        state("ir.impf.1sg", step = 0)
+        // Missed too long ago, and never missed at all.
+        attempt("WRONG", "levantarse.pres.2pl", daysAgo = 40)
+        state("levantarse.pres.2pl", step = 3, dueIn = 9)
+        attempt("CORRECT", "oir.nf.ger.none")
+        state("oir.nf.ger.none", step = 1, dueIn = 1)
+        assertEquals(listOf("ir.impf.1sg", "ir.pret.1sg", "ser.pret.1sg"), weak())
+        runBlocking { db.repository.setInPractice(PracticeTarget.VERB, "ir", isIn = false) }
+        assertEquals(listOf("ser.pret.1sg"), weak())
+    }
+
     private fun smart() = runBlocking { progress.smartSummary.first() }
 
     private fun state(itemId: String, step: Int, dueIn: Long = 0) = db.execute(

@@ -3,6 +3,7 @@
 ## Po 0.3.0
 
 - „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
+- Nowe ćwiczenie „Krzyżówka”: osiem form czasowników na planszy 9×9, codziennie nowa albo dowolna, z podpowiedziami i ćwiczeniem błędów.
 
 ## 0.3.0 — 2026-12-27
 

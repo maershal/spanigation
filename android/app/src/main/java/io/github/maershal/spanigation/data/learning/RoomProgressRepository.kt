@@ -68,6 +68,9 @@ class RoomProgressRepository(
     override val smartSummary: Flow<SmartPracticeSummary> =
         updates(*PROGRESS_TABLES).map { database.withTransaction { readSmartSummary(today()) } }.distinctUntilChanged()
 
+    override suspend fun weakForms(today: LocalDate): List<String> =
+        dao.weakForms(today.toEpochDay(), today.minusDays(LATELY_DAYS).toEpochDay())
+
     override suspend fun changedForms(category: VerbCategory): List<ChangedForm> =
         // No verb has an empty ID, so none is left out.
         database.libraryDao().changedForms(category.code, category.persons.map { it.code }, verbId = "")
@@ -178,6 +181,7 @@ class RoomProgressRepository(
 
     private companion object {
         const val HARD_FORMS = 10
+        const val LATELY_DAYS = 30L
 
         /** Everything that [progress] and [smartSummary] are read from. */
         val PROGRESS_TABLES = arrayOf(
