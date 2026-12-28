@@ -3,6 +3,8 @@
 ## Po 0.3.0
 
 - „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
+- Zwykła runda zaczyna najwyżej 10 nowych form dziennie. Limit zmienia się w opcjach ćwiczeń (5, 10, 20, 30 albo bez limitu). Powtórek nie ogranicza, a „Ćwicz więcej nowych” na ekranie „Dzisiaj” pozwala go przekroczyć.
+- „Dzisiaj” podaje, ile nowych form zostało na dziś, zamiast liczby wszystkich nieznanych.
 
 ## 0.3.0 — 2026-12-27
 

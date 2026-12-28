@@ -16,6 +16,11 @@
 - [ ] Zmierzyć start rundy na telefonie w wersji release. Na emulatorze (debug) pierwszy start po otwarciu bazy trwa ok. 1,2 s, a przed zmianą 1,3–1,6 s; budżet G02 to 1 s.
 - [ ] Właściciel, na telefonie: czy pierwsze rundy z pełnego zestawu nie są za trudne. Są w nich od razu różne czasy, także *subjuntivo* i rozkazy; „Zmień zestaw” zawęża pulę.
 
+## Po dziennym limicie nowych form (decyzja 347)
+- [ ] Testy na emulatorze: `SessionRepositoryTest`, `SettingsRepositoryTest`, `PracticeFlowTest`, `BackupTest`, `RestoreTest`, `MainActivityTest`.
+- [ ] Obejrzeć „Nowe formy dziennie” w opcjach ćwiczeń i komunikat o wyczerpanym limicie na 320 dp z tekstem 200% i z TalkBackiem.
+- [ ] Właściciel, na telefonie: czy 10 nowych form dziennie to dobra liczba, obok zaległych powtórek i celu dnia.
+
 ## Po ochronie szkicu (02a)
 - [x] 96 testów na emulatorze (2026-12-22).
 - [ ] Obejrzeć komunikat o niezapisanym tekście w obu motywach i na 320 dp z tekstem 200%.

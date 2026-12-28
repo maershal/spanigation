@@ -234,6 +234,18 @@ interface LearningDao {
     @Query("DELETE FROM review_states")
     suspend fun deleteStates()
 
+    /** Forms whose first valid grade was given on [day], in any kind of round. */
+    @Query(
+        """
+        SELECT COUNT(*) FROM (
+            SELECT 1 FROM attempts a JOIN sessions s ON s.id = a.sessionId
+            WHERE a.kind = 'FORM' AND a.voidedAt IS NULL AND s.kind <> 'PLACEMENT_TEST'
+            GROUP BY a.itemId HAVING MIN(a.localDay) = :day
+        )
+        """,
+    )
+    suspend fun countFormsStartedOn(day: Long): Int
+
     /** Attempts that count for the schedule: not voided and not from a placement test. */
     @Query(
         """
