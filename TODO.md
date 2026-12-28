@@ -18,7 +18,6 @@
 
 ## Po spokojniejszym „Dzisiaj” i efektach (decyzje 351–352)
 - [ ] Emulator: `PracticeFlowTest`, `QuizFlowTest`, `EffectsTest`, `DailyGrammarTest`, `DailyGrammarNavigationTest`, `MainActivityTest`, `SettingsRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest`.
-- [ ] Specyfikacja, za zgodą właściciela: makieta „Dzisiaj”, najtrudniejsza forma i wiersz „Mam mało czasu” opisują stary ekran.
 - [ ] TalkBack: wybór długości rundy, wiersz zestawu i podsumowanie z płytkami.
 - [ ] Właściciel, na telefonie: siła wibracji, tempo płytek i to, czy na „Dzisiaj” niczego nie brakuje.
 

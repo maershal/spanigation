@@ -112,7 +112,7 @@ Niewykonane: telefon (w tym czas dodawania), TalkBack.
 
 ## Spokojniejsze „Dzisiaj” i efekty po odpowiedzi (2026-12-28)
 
-[Decyzje](DECISIONS.md) 351–352. Długość rundy wybiera się nad „Ćwicz”, zestaw zajmuje jeden wiersz, a skróty do błędów i zdań oraz najtrudniejsza forma zniknęły z „Dzisiaj”. Po rundzie płytki wskakują po kolei i wita siłacz, a dobra odpowiedź wibruje. Baza zostaje w wersji 11; doszedł klucz ustawień `effects`, który trafia też do kopii prywatnej. `docs/` bez zmian: makieta „Dzisiaj” i wiersz „Mam mało czasu” w specyfikacji opisują stary ekran i czekają na zgodę właściciela na poprawkę. Treści hiszpańskiej nie zmieniono, więc `spanish-checker` nie był potrzebny.
+[Decyzje](DECISIONS.md) 351–352. Długość rundy wybiera się nad „Ćwicz”, zestaw zajmuje jeden wiersz, a skróty do błędów i zdań oraz najtrudniejsza forma zniknęły z „Dzisiaj”. Po rundzie płytki wskakują po kolei i wita siłacz, a dobra odpowiedź wibruje. Baza zostaje w wersji 11; doszedł klucz ustawień `effects`, który trafia też do kopii prywatnej. Specyfikacja opisuje nowy układ „Dzisiaj” i efekty, za zgodą właściciela z 2026-12-28. Treści hiszpańskiej nie zmieniono, więc `spanish-checker` nie był potrzebny.
 
 Wykonane w chmurze:
 - 610 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów.
