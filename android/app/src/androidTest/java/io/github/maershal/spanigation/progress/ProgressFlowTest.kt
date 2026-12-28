@@ -169,6 +169,57 @@ class ProgressFlowTest {
         assertEquals(0, started)
     }
 
+    /** The first day has nothing to be compared with, and never a change of 0%. */
+    @Test
+    fun firstDayShowsWhatThereIsWithoutAnyComparison() {
+        playRound()
+        show()
+        waitFor("Co pamiętasz dłużej")
+        compose.onNodeWithText("Ćwiczenia w 1 z ostatnich 7 dni").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Ostatnie 7 dni w porównaniu z poprzednimi 7.").assertDoesNotExist()
+        compose.onNodeWithText("p.p.", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun formsKeptForAMonthComeFromTheGrades() = checkFormsForAMonth(isSmall = false, isDark = false)
+
+    @Test
+    fun formsKeptForAMonthFitASmallScreenInTheLightTheme() = checkFormsForAMonth(isSmall = true, isDark = false)
+
+    @Test
+    fun formsKeptForAMonthFitASmallScreenInTheDarkTheme() = checkFormsForAMonth(isSmall = true, isDark = true)
+
+    /** The same ten forms on three days with longer and longer breaks. */
+    private fun checkFormsForAMonth(isSmall: Boolean, isDark: Boolean) {
+        playRound()
+        val today = TestDatabase.clock.instant().atZone(ZoneOffset.UTC).toLocalDate()
+        runBlocking {
+            val reviews = RoomReviewRepository(db.database, TestDatabase.clock) { ZoneOffset.UTC }
+            db.execute("UPDATE attempts SET localDay = ${today.minusDays(12).toEpochDay()}")
+            for (daysAgo in listOf(10L, 0L)) copyRound(today.minusDays(daysAgo).toEpochDay())
+            reviews.rebuildStates()
+        }
+        assertEquals(10L, db.long("SELECT COUNT(*) FROM review_states WHERE stability >= 30000"))
+        show(isSmall, isDark)
+        waitFor("10 form przekroczyło w tym tygodniu 30 dni w pamięci")
+        for (text in listOf("Co pamiętasz dłużej", "10 form przekroczyło w tym tygodniu 30 dni w pamięci")) {
+            compose.onNodeWithText(text).performScrollTo().assertIsDisplayed()
+        }
+    }
+
+    /** Every grade of the first round once more, on another day. */
+    private fun copyRound(day: Long) {
+        val (from, to) = db.database.openHelper.readableDatabase.query("SELECT sessionId FROM attempts LIMIT 1").use {
+            it.moveToFirst()
+            it.getString(0) to "copy-$day"
+        }
+        for ((table, key) in listOf("sessions" to "id", "session_occurrences" to "sessionId", "attempts" to "sessionId")) {
+            val columns = db.database.openHelper.readableDatabase.query("SELECT * FROM $table LIMIT 0").use { it.columnNames.toList() } - "seq"
+            val values = columns.joinToString { if (it == key) "'$to'" else if (it == "localDay") "$day" else it }
+            db.execute("INSERT INTO $table (${columns.joinToString()}) SELECT $values FROM $table WHERE $key = '$from'")
+        }
+    }
+
     @Test
     fun numbersAndTensesFitASmallScreenInTheLightTheme() = checkSmallScreen(isDark = false)
 

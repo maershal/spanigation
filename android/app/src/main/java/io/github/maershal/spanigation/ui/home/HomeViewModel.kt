@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.course.CourseSummary
 import io.github.maershal.spanigation.domain.learning.AnswerPace
+import io.github.maershal.spanigation.domain.exercises.GrammarExercise
 import io.github.maershal.spanigation.domain.learning.HardForm
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
@@ -14,6 +15,7 @@ import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
 import io.github.maershal.spanigation.domain.learning.TimedRound
+import io.github.maershal.spanigation.domain.learning.WeeklyInsight
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.PackRelease
@@ -52,6 +54,10 @@ data class HomeState(
     val recent: Recent? = null,
     /** Null until it has been read, or when the library has no forms for the path. */
     val course: CourseSummary? = null,
+    /** Null until it is known, and then nothing is proposed. */
+    val grammar: GrammarExercise? = null,
+    /** Null until it has been counted, or when it cannot be. */
+    val insight: WeeklyInsight? = null,
 )
 
 /** Days in a row with an answer, and the form that went worst in the last week, if any did. */
@@ -87,6 +93,7 @@ class HomeViewModel(
     private val settings: SettingsRepository,
     progress: ProgressRepository,
     course: Flow<CourseSummary?> = flowOf(null),
+    grammar: Flow<GrammarExercise?> = flowOf(null),
 ) : ViewModel() {
     private val deck: Flow<Pair<StarterDeckState, Boolean>> =
         combine(starterDeck, availableUpdates.onStart { emit(emptyList()) }.catch { emit(emptyList()) }) { state, updates ->
@@ -136,10 +143,15 @@ class HomeViewModel(
             .onStart { emit(null) }
             .catch { emit(null) }
 
+    /** Parts that the rest of the screen does not wait for. */
+    private data class Extras(val course: CourseSummary?, val grammar: GrammarExercise?, val insight: WeeklyInsight?)
+
+    private val extras: Flow<Extras> = combine(course.orNull(), grammar.orNull(), progress.weeklyInsight.orNull(), ::Extras)
+
     val state: StateFlow<HomeState> =
         combine(deck, practice, command, wall, recent) { deck, practice, command, wall, recent ->
             HomeState(deck.first, deck.second, practice, command, wall, recent)
-        }.combine(course.onStart { emit(null) }.catch { emit(null) }) { state, course -> state.copy(course = course) }
+        }.combine(extras) { state, extras -> state.copy(course = extras.course, grammar = extras.grammar, insight = extras.insight) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
 
     /** Opens the stored round; a second tap finds the round planned by the first one. */
@@ -186,3 +198,6 @@ class HomeViewModel(
         }
     }
 }
+
+/** Null before the first value and after a failure. */
+private fun <T : Any> Flow<T?>.orNull(): Flow<T?> = onStart { emit(null) }.catch { emit(null) }

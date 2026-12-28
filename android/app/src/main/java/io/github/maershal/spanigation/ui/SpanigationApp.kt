@@ -14,6 +14,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -28,6 +29,7 @@ import io.github.maershal.spanigation.domain.course.CourseCatalog
 import io.github.maershal.spanigation.domain.course.CourseMode
 import io.github.maershal.spanigation.domain.course.CourseSelector
 import io.github.maershal.spanigation.domain.course.CourseStep
+import io.github.maershal.spanigation.domain.exercises.GrammarExercise
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
 import io.github.maershal.spanigation.domain.grammar.GuideCatalog
@@ -138,7 +140,7 @@ private val PROGRESS_VERB_ROUTE = "${Section.PROGRESS.route}/{$VERB_ID}?$TENSE={
 internal const val GUIDE_ID = "guideId"
 
 /**
- * Exercises opened from the quizzes, or from a guide, which they then name. They belong to no section, so the bar with
+ * Exercises opened from the quizzes, from "Dzisiaj", or from a guide, which they then name. They belong to no section, so the bar with
  * sections stays away.
  */
 private const val ALLY_PATH = "quizzes/ally"
@@ -243,7 +245,11 @@ fun SpanigationApp(container: AppContainer) {
     }
     // Above a guide the next one stays in its section, or without any over a round. The quizzes may not even be open there.
     val openGuideFromExercise = { exercise: NavBackStackEntry, guideId: String ->
-        val base = if (exercise.isFromGuide) navigation.getBackStackEntry(GRAMMAR_GUIDE_ROUTE).base else Section.QUIZZES.route
+        val base = when {
+            exercise.isFromGuide -> navigation.getBackStackEntry(GRAMMAR_GUIDE_ROUTE).base
+            navigation.isAboveHome -> HOME_ROUTE
+            else -> Section.QUIZZES.route
+        }
         openGuide(base, guideId, null)
     }
     val guidesIn = { base: String -> GuideLinks(shelf.links) { openGuide(base, it, null) } }
@@ -258,7 +264,7 @@ fun SpanigationApp(container: AppContainer) {
                     HomeViewModel(
                         container.library, container.starterDeck, container.bundledPacks.availableUpdates,
                         container.sessions, container.settings, container.progress,
-                        CourseSelector.summary(container.courseProgress, container.coursePool),
+                        CourseSelector.summary(container.courseProgress, container.coursePool), container.dailyGrammar,
                     )
                 }
                 val state by viewModel.state.collectAsStateWithLifecycle()
@@ -287,6 +293,8 @@ fun SpanigationApp(container: AppContainer) {
                         },
                         onShowSwitchedOff = openSwitchedOff,
                         onCoursePath = { navigation.navigate(COURSE_PATH_ROUTE) { launchSingleTop = true } },
+                        onGrammar = { navigation.navigate(it.path) { launchSingleTop = true } },
+                        onProgress = { openSection(Section.PROGRESS) },
                     ),
                 )
             }
@@ -443,6 +451,7 @@ fun SpanigationApp(container: AppContainer) {
                 )
             }
             composable(ALLY_ROUTE, listOf(optional(GUIDE_ID))) { entry ->
+                val backLabel = remember { navigation.backFromExercise(entry) }
                 val viewModel = viewModel {
                     AllyViewModel(container.allyDeck, container.speaker, createSavedStateHandle(), Random.Default::nextLong)
                 }
@@ -454,10 +463,11 @@ fun SpanigationApp(container: AppContainer) {
                     onBack = { navigation.popBackStack(ALLY_ROUTE, inclusive = true) },
                     guides = shelf.refs,
                     onOpenGuide = { openGuideFromExercise(entry, it) },
-                    backLabel = entry.backFromExercise,
+                    backLabel = backLabel,
                 )
             }
             composable(GAPS_ROUTE, listOf(optional(GUIDE_ID))) { entry ->
+                val backLabel = remember { navigation.backFromExercise(entry) }
                 val viewModel = viewModel {
                     GapQuizViewModel(container.gapQuizzes, container.speaker, createSavedStateHandle(), Random.Default::nextLong)
                 }
@@ -469,10 +479,11 @@ fun SpanigationApp(container: AppContainer) {
                     onBack = { navigation.popBackStack(GAPS_ROUTE, inclusive = true) },
                     guides = shelf.refs,
                     onOpenGuide = { openGuideFromExercise(entry, it) },
-                    backLabel = entry.backFromExercise,
+                    backLabel = backLabel,
                 )
             }
             composable(DOMINO_ROUTE, listOf(optional(GUIDE_ID))) { entry ->
+                val backLabel = remember { navigation.backFromExercise(entry) }
                 val viewModel = viewModel {
                     DominoViewModel(
                         container.domino, container.library, container.speaker, createSavedStateHandle(), Random.Default::nextLong,
@@ -490,10 +501,11 @@ fun SpanigationApp(container: AppContainer) {
                     onBack = goBack,
                     guides = shelf.refs,
                     onOpenGuide = { openGuideFromExercise(entry, it) },
-                    backLabel = entry.backFromExercise,
+                    backLabel = backLabel,
                 )
             }
-            composable(SUDOKU_ROUTE) {
+            composable(SUDOKU_ROUTE) { entry ->
+                val backLabel = remember { navigation.backFromExercise(entry) }
                 val viewModel = viewModel {
                     VerbSudokuViewModel(
                         container.library, container.verbSudoku, container.sessions, container.speaker, container.starterDeck,
@@ -519,6 +531,7 @@ fun SpanigationApp(container: AppContainer) {
                     onBack = { navigation.popBackStack(SUDOKU_ROUTE, inclusive = true) },
                     onImport = openImport,
                     onResumeRound = openPractice,
+                    backLabel = backLabel,
                 )
             }
             composable(QUIZ_ROUTE) {
@@ -884,7 +897,23 @@ private val NavBackStackEntry.base: String get() = checkNotNull(arguments?.getSt
 /** Only the card in a guide names one in the route of an exercise. */
 private val NavBackStackEntry.isFromGuide: Boolean get() = arguments?.getString(GUIDE_ID) != null
 
-private val NavBackStackEntry.backFromExercise: Int get() = if (isFromGuide) R.string.guide_back else R.string.quiz_back
+/** The current screen was opened from "Dzisiaj" itself. */
+private val NavController.isAboveHome: Boolean get() = previousBackStackEntry?.destination?.route == HOME_ROUTE
+
+/** Ask only while the [exercise] is the current screen. */
+private fun NavController.backFromExercise(exercise: NavBackStackEntry): Int = when {
+    exercise.isFromGuide -> R.string.guide_back
+    isAboveHome -> R.string.practice_back
+    else -> R.string.quiz_back
+}
+
+private val GrammarExercise.path: String
+    get() = when (this) {
+        GrammarExercise.GAPS -> GAPS_PATH
+        GrammarExercise.DOMINO -> DOMINO_PATH
+        GrammarExercise.ALLY -> ALLY_PATH
+        GrammarExercise.SUDOKU -> SUDOKU_ROUTE
+    }
 
 /** Within a round only the summary names the form, and the book only its tense. */
 private val NavBackStackEntry.backToRound: Int
