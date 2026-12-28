@@ -79,6 +79,7 @@ import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.gapquiz.canBeMastered
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarSection
@@ -130,6 +131,8 @@ class GuideHubNavigation(
     val onOpenTenses: () -> Unit = {},
     val onOpenTense: (VerbCategory) -> Unit = {},
     val onOpenLibrary: () -> Unit = {},
+    /** The round about all guides chosen for repetitions. */
+    val onRepeatGrammar: () -> Unit = {},
     /** From the search, straight to the section that was found, if there is one. */
     val onOpenGuideSection: (guideId: String, sectionId: String?) -> Unit = { id, _ -> onOpenGuide(id) },
 )
@@ -164,7 +167,7 @@ fun GuideHubScreen(
         if (failed) Text(stringResource(R.string.grammar_failed), color = MaterialTheme.colorScheme.error)
         if (state.query.isBlank()) {
             TensesCard(navigation)
-            if (!guides.isNullOrEmpty()) Shelf(guides, state, actions, navigation.onOpenGuide)
+            if (!guides.isNullOrEmpty()) Shelf(guides, state, actions, navigation)
         } else {
             Results(guides.orEmpty(), state, field, navigation)
         }
@@ -315,7 +318,9 @@ private fun RowScope.HeroLabel(@DrawableRes icon: Int, text: String) {
 
 /** All guides in groups. The filters work only while they can be seen. */
 @Composable
-private fun Shelf(guides: List<GrammarGuide>, state: GuideHubState, actions: GuideHubActions, onOpen: (guideId: String) -> Unit) {
+private fun Shelf(guides: List<GrammarGuide>, state: GuideHubState, actions: GuideHubActions, navigation: GuideHubNavigation) {
+    val onOpen = navigation.onOpenGuide
+    val marks = marksOf(guides, state)
     val bands = GuideCatalog.availableBands(guides)
     val isByTopic = state.grouping == GuideGrouping.BY_TOPIC
     // The stored set may still name a guide that is gone.
@@ -324,7 +329,11 @@ private fun Shelf(guides: List<GrammarGuide>, state: GuideHubState, actions: Gui
     LaunchedEffect(state.onlyUnread, state.hasLoadedReadIds, canFilter) {
         if (state.onlyUnread && state.hasLoadedReadIds && !canFilter) actions.setOnlyUnread(false)
     }
-    TotalRead(read, guides.size)
+    Totals(read, guides, marks.masteredIds.size)
+    val waiting = state.grammar.waiting
+    if (waiting > 0) {
+        SideButton(stringResource(R.string.guide_hub_repeat_grammar, waiting), navigation.onRepeatGrammar, icon = R.drawable.ic_repeat)
+    }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Choices(GuideGrouping.entries, state.grouping, actions::chooseGrouping) {
             stringResource(if (it == GuideGrouping.BY_TOPIC) R.string.guide_hub_by_topic else R.string.guide_hub_by_level)
@@ -346,20 +355,30 @@ private fun Shelf(guides: List<GrammarGuide>, state: GuideHubState, actions: Gui
         })
     } else if (isByTopic) {
         for ((topic, group) in GuideCatalog.groupByTopic(shown)) {
-            Group(stringResource(topic.label), group, guides.filter { it.topicOnShelf == topic && band.matches(it.level) }, state.readIds, onOpen)
+            Group(stringResource(topic.label), group, guides.filter { it.topicOnShelf == topic && band.matches(it.level) }, marks, onOpen)
         }
     } else {
         for ((level, group) in GuideCatalog.groupByLevel(shown)) {
-            Group(stringResource(R.string.grammar_level, level.name), group, guides.filter { it.level == level }, state.readIds, onOpen)
+            Group(stringResource(R.string.grammar_level, level.name), group, guides.filter { it.level == level }, marks, onOpen)
         }
     }
 }
 
 private val GrammarGuide.topicOnShelf: GuideTopic get() = GuideCatalog.metaOf(this).topic
 
-/** How many of all guides have been read, as one text for a screen reader. */
+/** What the tiles say about the guides besides their contents. */
+private class GuideMarks(val readIds: Set<String>, val masteredIds: Set<String>)
+
 @Composable
-private fun TotalRead(read: Int, total: Int) {
+private fun marksOf(guides: List<GrammarGuide>, state: GuideHubState): GuideMarks = remember(guides, state.readIds, state.grammar) {
+    GuideMarks(state.readIds, guides.filter(state.grammar::isMastered).map { it.id }.toSet())
+}
+
+/** How many of all guides have been read, and of those with a quiz mastered, as one text for a screen reader. */
+@Composable
+private fun Totals(read: Int, guides: List<GrammarGuide>, mastered: Int) {
+    val total = guides.size
+    val withQuiz = guides.count { it.canBeMastered }
     Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.guide_hub_total_read, read, total), style = MaterialTheme.typography.bodyMedium)
         ShareBar(read, total)
@@ -369,6 +388,9 @@ private fun TotalRead(read: Int, total: Int) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = LocalPalette.current.secondaryText,
             )
+        }
+        if (withQuiz > 0) {
+            Text(stringResource(R.string.guide_hub_total_mastered, mastered, withQuiz), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -407,16 +429,16 @@ private fun Group(
     title: String,
     shown: List<GrammarGuide>,
     all: List<GrammarGuide>,
-    readIds: Set<String>,
+    marks: GuideMarks,
     onOpen: (guideId: String) -> Unit,
 ) {
-    val read = all.count { it.id in readIds }
+    val read = all.count { it.id in marks.readIds }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         GroupTitle(
             title, stringResource(R.string.guide_hub_count, read, all.size),
             spoken = stringResource(R.string.guide_hub_count_spoken, read, all.size),
         )
-        Tiles(shown, readIds, query = "", onOpen)
+        Tiles(shown, marks, query = "", onOpen)
     }
 }
 
@@ -436,7 +458,7 @@ private fun GroupTitle(title: String, count: String, spoken: String = count) {
 
 /** Two columns, or one when the screen is narrow or the text enlarged. With a [query] every tile shows where it was found. */
 @Composable
-private fun Tiles(guides: List<GrammarGuide>, readIds: Set<String>, query: String, onOpen: (guideId: String) -> Unit) {
+private fun Tiles(guides: List<GrammarGuide>, marks: GuideMarks, query: String, onOpen: (guideId: String) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val isEnlarged = LocalDensity.current.fontScale > STACKING_SCALE
         val columns = if (maxWidth >= 320.dp && !isEnlarged) 2 else 1
@@ -447,7 +469,10 @@ private fun Tiles(guides: List<GrammarGuide>, readIds: Set<String>, query: Strin
             for (row in guides.chunked(columns)) {
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(TILE_GAP)) {
                     for (guide in row) {
-                        GuideTile(guide, guide.id in readIds, hasMarkAtTop, query, Modifier.weight(1f).fillMaxHeight()) { onOpen(guide.id) }
+                        val tile = Modifier.weight(1f).fillMaxHeight()
+                        GuideTile(guide, guide.id in marks.readIds, guide.id in marks.masteredIds, hasMarkAtTop, query, tile) {
+                            onOpen(guide.id)
+                        }
                     }
                     repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
@@ -460,6 +485,7 @@ private fun Tiles(guides: List<GrammarGuide>, readIds: Set<String>, query: Strin
 private fun GuideTile(
     guide: GrammarGuide,
     isRead: Boolean,
+    isMastered: Boolean,
     hasMarkAtTop: Boolean,
     query: String,
     modifier: Modifier,
@@ -490,6 +516,7 @@ private fun GuideTile(
             Column(Modifier.padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 16.dp), Arrangement.spacedBy(4.dp)) {
                 Text(guide.titlePl, style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading))
                 if (isRead && !hasMarkAtTop) ReadMark()
+                if (isMastered) TileMark(R.drawable.ic_mastered, R.string.guide_hub_mastered)
                 Text(summaryOf(guide), style = MaterialTheme.typography.bodyMedium, color = palette.secondaryText)
                 if (query.isNotBlank()) Snippet(guide, query)
                 if (guide.trust != ContentTrust.APPROVED) DraftLabel()
@@ -511,11 +538,14 @@ private fun summaryOf(guide: GrammarGuide): String {
 }
 
 @Composable
-private fun ReadMark(modifier: Modifier = Modifier) {
+private fun ReadMark(modifier: Modifier = Modifier) = TileMark(R.drawable.ic_check, R.string.guide_hub_read, modifier)
+
+@Composable
+private fun TileMark(@DrawableRes icon: Int, @StringRes label: Int, modifier: Modifier = Modifier) {
     val color = LocalPalette.current.success
     Row(modifier, Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
-        Icon(painterResource(R.drawable.ic_check), contentDescription = null, Modifier.size(14.dp), tint = color)
-        Text(stringResource(R.string.guide_hub_read), style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1)
+        Icon(painterResource(icon), contentDescription = null, Modifier.size(14.dp), tint = color)
+        Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1)
     }
 }
 
@@ -602,7 +632,7 @@ private fun Results(guides: List<GrammarGuide>, state: GuideHubState, field: Tex
     if (found.guides.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             GroupTitle(stringResource(R.string.guide_hub_found_guides), found.guides.size.toString())
-            Tiles(found.guides, state.readIds, state.query) { id ->
+            Tiles(found.guides, marksOf(found.guides, state), state.query) { id ->
                 val section = GuideSearch.matchingSectionId(found.guides.first { it.id == id }, state.query)
                 navigation.onOpenGuideSection(id, section)
             }

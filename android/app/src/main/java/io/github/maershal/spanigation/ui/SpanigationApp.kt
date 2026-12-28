@@ -60,6 +60,7 @@ import io.github.maershal.spanigation.ui.grammar.GuideHubNavigation
 import io.github.maershal.spanigation.ui.grammar.GuideHubScreen
 import io.github.maershal.spanigation.ui.grammar.GuideHubViewModel
 import io.github.maershal.spanigation.ui.grammar.GuideLinks
+import io.github.maershal.spanigation.ui.grammar.waitingQuestions
 import io.github.maershal.spanigation.ui.home.HomeActions
 import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
@@ -116,6 +117,8 @@ import java.time.ZoneId
 import kotlin.random.Random
 import kotlin.system.exitProcess
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
 
 private val HOME_ROUTE = Section.TODAY.route
 private const val PRACTICE_ROUTE = "practice"
@@ -243,7 +246,12 @@ fun SpanigationApp(container: AppContainer) {
     }
     // Above a guide the next one stays in its section, or without any over a round. The quizzes may not even be open there.
     val openGuideFromExercise = { exercise: NavBackStackEntry, guideId: String ->
-        val base = if (exercise.isFromGuide) navigation.getBackStackEntry(GRAMMAR_GUIDE_ROUTE).base else Section.QUIZZES.route
+        val below = navigation.previousBackStackEntry?.destination?.route
+        val base = when {
+            exercise.isFromGuide -> navigation.getBackStackEntry(GRAMMAR_GUIDE_ROUTE).base
+            below == Section.GUIDE.route -> Section.GUIDE.route
+            else -> Section.QUIZZES.route
+        }
         openGuide(base, guideId, null)
     }
     val guidesIn = { base: String -> GuideLinks(shelf.links) { openGuide(base, it, null) } }
@@ -405,6 +413,9 @@ fun SpanigationApp(container: AppContainer) {
                     )
                 }
                 val state by viewModel.state.collectAsStateWithLifecycle()
+                val waiting by remember(container) {
+                    container.grammarReviews.overview.map { it.waiting }.catch { emit(0) }
+                }.collectAsStateWithLifecycle(initialValue = 0)
                 // Plain "back" would forget the choices.
                 BackHandler { openSection(Section.TODAY) }
                 LaunchedEffect(state.opensQuiz) {
@@ -431,7 +442,10 @@ fun SpanigationApp(container: AppContainer) {
                         ExerciseEntry("domino", R.string.domino_title, R.string.domino_summary) {
                             navigation.navigate(DOMINO_PATH) { launchSingleTop = true }
                         },
-                        ExerciseEntry("gaps", R.string.gap_quiz_title, R.string.gap_quiz_summary) {
+                        ExerciseEntry(
+                            "gaps", R.string.gap_quiz_title, R.string.gap_quiz_summary,
+                            note = waiting.takeIf { it > 0 }?.let { waitingQuestions(it) },
+                        ) {
                             navigation.navigate(GAPS_PATH) { launchSingleTop = true }
                         },
                         ExerciseEntry("sudoku", R.string.sudoku_title, R.string.sudoku_summary) {
@@ -457,9 +471,13 @@ fun SpanigationApp(container: AppContainer) {
             }
             composable(GAPS_ROUTE, listOf(optional(GUIDE_ID))) { entry ->
                 val viewModel = viewModel {
-                    GapQuizViewModel(container.gapQuizzes, container.speaker, createSavedStateHandle(), Random.Default::nextLong)
+                    GapQuizViewModel(
+                        container.gapQuizzes, container.grammarReviews, container.settings, container.speaker,
+                        createSavedStateHandle(), Random.Default::nextLong,
+                    )
                 }
                 ListeningWhileResumed(container.speaker)
+                val isFromHub = remember { navigation.previousBackStackEntry?.destination?.route == Section.GUIDE.route }
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 GapQuizScreen(
                     state = state,
@@ -467,7 +485,7 @@ fun SpanigationApp(container: AppContainer) {
                     onBack = { navigation.popBackStack(GAPS_ROUTE, inclusive = true) },
                     guides = shelf.refs,
                     onOpenGuide = { openGuideFromExercise(entry, it) },
-                    backLabel = entry.backFromExercise,
+                    backLabel = if (isFromHub) R.string.guide_hub_back else entry.backFromExercise,
                 )
             }
             composable(DOMINO_ROUTE, listOf(optional(GUIDE_ID))) { entry ->
@@ -551,7 +569,7 @@ fun SpanigationApp(container: AppContainer) {
                 }
             }
             composable(Section.GUIDE.route) {
-                val viewModel = viewModel { GuideHubViewModel(container.guideProgress, createSavedStateHandle()) }
+                val viewModel = viewModel { GuideHubViewModel(container.guideProgress, createSavedStateHandle(), container.grammarReviews) }
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 // Plain "back" would forget the query and the choices.
                 BackHandler { openSection(Section.TODAY) }
@@ -567,6 +585,7 @@ fun SpanigationApp(container: AppContainer) {
                         onOpenTenses = { navigation.navigate("$TENSES_PATH?$TENSES_MAP=false") { launchSingleTop = true } },
                         onOpenTense = { navigation.navigate("$TENSES_PATH/${it.code}") { launchSingleTop = true } },
                         onOpenLibrary = { openSection(Section.LIBRARY) },
+                        onRepeatGrammar = { navigation.navigate(GAPS_PATH) { launchSingleTop = true } },
                     ),
                 )
             }
@@ -634,7 +653,7 @@ fun SpanigationApp(container: AppContainer) {
                 val viewModel = viewModel {
                     GrammarViewModel(
                         guideId, isInRound = base == ROUND, container.grammar, container.library, container.sessions, container.speaker,
-                        container.guideProgress,
+                        container.guideProgress, container.grammarReviews,
                     )
                 }
                 ListeningWhileResumed(container.speaker)

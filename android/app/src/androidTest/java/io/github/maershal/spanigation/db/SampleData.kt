@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.course.RoomCourseProgressRepository
+import io.github.maershal.spanigation.data.gapquiz.RoomGrammarReviewRepository
 import io.github.maershal.spanigation.data.grammar.DataStoreGuideProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.data.learning.RoomSessionRepository
@@ -18,6 +19,12 @@ import io.github.maershal.spanigation.domain.backup.StoredPreference.IntValue
 import io.github.maershal.spanigation.domain.backup.StoredPreference.StringValue
 import io.github.maershal.spanigation.domain.course.CourseMode
 import io.github.maershal.spanigation.domain.course.CourseScore
+import io.github.maershal.spanigation.domain.gapquiz.GapAnswer
+import io.github.maershal.spanigation.domain.gapquiz.GapMethod
+import io.github.maershal.spanigation.domain.gapquiz.GapQuestion
+import io.github.maershal.spanigation.domain.gapquiz.GapQuiz
+import io.github.maershal.spanigation.domain.gapquiz.GapQuizRepository
+import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.domain.learning.Answer
 import io.github.maershal.spanigation.domain.learning.Draft
 import io.github.maershal.spanigation.domain.learning.GradingResult
@@ -109,6 +116,20 @@ class SampleData(private val db: TestDatabase) {
         val course = RoomCourseProgressRepository(db.database, sessions, TestDatabase.clock)
         assertTrue(course.finish(startCourse("L12").id, "L12", CourseMode.CHECK, CourseScore(9, 10)))
         startCourse("L12")
+        fillGrammar()
+    }
+
+    /** One question remembered and one mistake. */
+    private suspend fun fillGrammar() {
+        val quizzes = object : GapQuizRepository {
+            override suspend fun quizzes(): List<GapQuiz> = emptyList()
+        }
+        val grammar = RoomGrammarReviewRepository(db.database, quizzes, TestDatabase.clock, { ZoneOffset.UTC })
+        fun question(id: String) =
+            GapQuestion(id, "muy-czy-mucho", "Trabajo ___.", "mucho", listOf("muy"), "Dużo pracuję.", listOf(TextSpan("Powód.")))
+        grammar.setTracked("muy-czy-mucho", true)
+        grammar.record(question("mm-01"), GapAnswer("mucho", GapMethod.TYPED, isRight = true))
+        grammar.record(question("mm-02"), GapAnswer("muy", GapMethod.CHOICE, isRight = false))
     }
 
     private suspend fun startCourse(stepId: String): Session {
@@ -150,7 +171,7 @@ class SampleData(private val db: TestDatabase) {
     companion object {
         val TABLES = setOf(
             "answers", "attempts", "build_blocks", "builds", "categories", "changes", "course_progress", "drafts", "exercise_forms", "exercises",
-            "favorites", "forms", "hint_permissions", "import_batches", "not_applicable", "note_examples", "notes",
+            "favorites", "forms", "grammar_reviews", "grammar_tracked_guides", "hint_permissions", "import_batches", "not_applicable", "note_examples", "notes",
             "practice_exclusions", "review_states", "saved_sets", "session_occurrences", "sessions", "verb_examples", "verb_lists",
             "verbs",
         )

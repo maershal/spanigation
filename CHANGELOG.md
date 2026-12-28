@@ -2,6 +2,11 @@
 
 ## Po 0.3.0
 
+- „Jakie słowo pasuje?” pamięta odpowiedzi. Błędne zdanie wraca pierwsze w następnej rundzie, a dobre po coraz dłuższej przerwie (FSRS). Pojedyncza runda bierze najpierw błędy, potem zdania na dziś, a na końcu nowe.
+- Brakujące słowo można też wpisać. Wpisane liczy się mocniej niż wybrane, a przy samym błędzie akcentu działa ta sama zasada co w „Ćwicz”.
+- Przewodnik z tym quizem ma przełącznik „Powtarzaj ten temat (FSRS)”. Zaległe pytania ze wszystkich dodanych tematów zbiera „Powtórz gramatykę” w Poradniku.
+- Poradnik obok „Przeczytane” pokazuje „Opanowane”: temat jest opanowany, gdy co najmniej 80% jego zdań pamiętasz przez 3 dni lub dłużej.
+- Baza przechodzi do wersji 12. Postępy w gramatyce wchodzą do kopii prywatnej, a starsze kopie nadal da się odtworzyć. Starsza wersja aplikacji nie otworzy już takiej bazy.
 - „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
 
 ## 0.3.0 — 2026-12-27

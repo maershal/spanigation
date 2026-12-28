@@ -18,6 +18,7 @@ import io.github.maershal.spanigation.data.domino.AssetDominoRepository
 import io.github.maershal.spanigation.data.exercises.DataStoreVerbSudokuRepository
 import io.github.maershal.spanigation.data.exercises.FOLDER
 import io.github.maershal.spanigation.data.gapquiz.AssetGapQuizRepository
+import io.github.maershal.spanigation.data.gapquiz.RoomGrammarReviewRepository
 import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
 import io.github.maershal.spanigation.data.grammar.DataStoreGuideProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
@@ -48,6 +49,7 @@ import io.github.maershal.spanigation.domain.course.CourseProgressRepository
 import io.github.maershal.spanigation.domain.domino.DominoRepository
 import io.github.maershal.spanigation.domain.exercises.VerbSudokuRepository
 import io.github.maershal.spanigation.domain.gapquiz.GapQuizRepository
+import io.github.maershal.spanigation.domain.gapquiz.GrammarReviewRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
@@ -123,6 +125,8 @@ class AppContainer(context: Context) {
     )
     val progress: ProgressRepository =
         RoomProgressRepository(database, Clock.systemUTC(), ZoneId::systemDefault, timeSignals)
+    val grammarReviews: GrammarReviewRepository =
+        RoomGrammarReviewRepository(database, gapQuizzes, Clock.systemUTC(), ZoneId::systemDefault, timeSignals)
     val drafts = DraftKeeper(sessions::saveDraft, storageScope)
 
     /** Separate, because an open quiz, a step of the path and a practice round may all have a text on its way. */

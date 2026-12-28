@@ -1,6 +1,6 @@
 # Stan implementacji
 
-Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 11) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
+Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte przez właściciela, etap 08 w toku.** Z importu gotowe są limit wpisywanej odpowiedzi (07b), porównanie paczki z biblioteką (07a), ekran ze szkicem (07c), zatwierdzanie (08a), cofanie ostatniej zmiany (08b) oraz zgoda związana z wydaniem talii (08c). Lista czasowników z wyszukiwaniem (09b) jest gotowa i przyjęta przez właściciela. Ekran hasła z tabelami czasów (10) jest gotowy, a jego układ przyjęty przez właściciela. Gęstsze tabele i wspólne elementy interfejsu czekają na jego odbiór. Baza (dziś w wersji 12) pamięta wyłączenia z ćwiczeń i ulubione, nowe rundy pomijają wyłączone (11a), a przełączniki i filtry listy są na ekranie (11b, P05) i czekają na odbiór właściciela. Wygoda rundy (P02: cofanie oceny, podpowiedzi, opcje ćwiczeń) czeka na odbiór właściciela, tak samo jak nowe sposoby odpowiadania (P03) i quizy (P04). „Zmień zestaw” wybiera czasy, osoby, zaimki, częstość, regularność, końcówkę, czasowniki zwrotne i ulubione; czeka na odbiór właściciela.
 
 ## Co działa
 - Ikona aplikacji i ekran ładowania pokazują obraz od właściciela: siłacza na tle hiszpańskiej flagi. Ekran ładowania zostaje do chwili, gdy aplikacja zna wybrany motyw.
@@ -58,7 +58,9 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
 
 - „Ćwiczenia” w „Quizach” mają pierwszą pozycję, „Sojusznik czy zdrajca?”. Karta pokazuje polską podpowiedź i zdanie, a użytkownik decyduje, czy jej ufa, mówi zdanie i dopiero potem je odsłania. Wynik rundy nie zmienia powtórek ani celu dziennego.
-- „Jakie słowo pasuje?” pyta zdaniami z luką o zaimek, przyimek lub czasownik, z wyborem spośród dwóch do czterech odpowiedzi, i od razu wyjaśnia regułę. Z siedmiu przewodników otwiera się quiz do danego tematu, a z „Ćwiczeń” w „Quizach” runda ze wszystkich. Wynik nie zmienia powtórek ani celu dziennego.
+- „Jakie słowo pasuje?” pyta zdaniami z luką o zaimek, przyimek lub czasownik, z wyborem spośród dwóch do czterech odpowiedzi, i od razu wyjaśnia regułę. Z siedmiu przewodników otwiera się quiz do danego tematu, a z „Ćwiczeń” w „Quizach” runda z tematów dodanych do powtórek albo ze wszystkich. Słowo można wybrać lub wpisać. Zdania wracają według własnej kolejki FSRS: najpierw błędy, potem zaległe, na końcu nowe. Powtórki czasowników, statystyki i cel dzienny się nie zmieniają.
+
+- W przewodniku z tym quizem „Powtarzaj ten temat (FSRS)” dodaje temat do powtórek. Poradnik pokazuje „Opanowane: Y z M”, znacznik na kafelku i „Powtórz gramatykę (K)”, gdy coś czeka.
 
 - „Domino”, druga pozycja w „Ćwiczeniach”, prosi o zmianę osoby w całym zdaniu, np. *yo* na *vosotros*. Użytkownik sam znajduje kafelki do zmiany. Sprawdzenie i podpowiedź wskazują kafelek, a nie właściwą formę.
 
@@ -91,6 +93,20 @@ Emulator na `5eee665`: `ImportFlowTest`, `StarterDeckTest`, `PackApprovalTest` i
 Po tym przebiegu przycisk „Przerwij” stoi nad tytułem paczki, żeby się nie przesuwał, a ekran nie gaśnie w trakcie dodawania. Tę zmianę sprawdzono tylko w Robolectric (`ImportFlowTest` 18 z 18).
 
 Niewykonane: telefon (w tym czas dodawania), TalkBack.
+
+## Powtórki gramatyki (GR03, 2026-12-28)
+
+[Decyzja](DECISIONS.md) 347. Baza przeszła do wersji 12 (`grammar_tracked_guides`, `grammar_reviews`) zwykłą automatyczną migracją. `attempts`, `review_states`, statystyki czasowników, treść hiszpańska, `docs/`, biblioteki i uprawnienia bez zmian. `spanish-checker` nie był uruchamiany, bo nie ma nowej treści.
+
+Szczegóły, które ustalono przy pracy:
+- Ręczny wybór „Wybór” lub „Wpisz słowo” zostaje do wyjścia z ekranu. Bez niego pytanie z krokiem 2 lub wyższym jest do wpisania.
+- Runda z jednego przewodnika i runda ze wszystkich tematów nie mają limitu nowych pytań, runda z dodanych tematów ma 5.
+- Wyłączenie tematu z powtórek zostawia to, co wiadomo o jego pytaniach.
+- Gdy zapis się nie uda, pytanie zostaje otwarte. Wpis równy błędnej opcji jest błędem także wtedy, gdy różni się tylko akcentem.
+
+Wykonane w chmurze: 594 testy jednostkowe, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów. Na symulowanym Androidzie (Robolectric), poza repozytorium: `GapQuizFlowTest` (23), `GapQuizNavigationTest` (3), `GuideHubFlowTest` (22), `GrammarFlowTest` (35), `GrammarNavigationTest` (7), `QuizFlowTest` (31), `RestoreTest` (26) i `BackupTest` (17), wszystkie przeszły. Klasy `MigrationTest` nie da się tam uruchomić. Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
+
+Niewykonane: emulator, telefon, TalkBack.
 
 ## Dobór nowych form według przydatności (2026-12-28)
 

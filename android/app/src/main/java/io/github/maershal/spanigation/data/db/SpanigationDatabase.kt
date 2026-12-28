@@ -54,6 +54,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         SavedSetEntity::class,
         VerbListEntity::class,
         CourseProgressEntity::class,
+        GrammarTrackedGuideEntity::class,
+        GrammarReviewEntity::class,
     ],
     autoMigrations = [
         AutoMigration(from = 1, to = 2, spec = SeveralFormsInBook::class),
@@ -73,6 +75,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         AutoMigration(from = 9, to = 10),
         // Only adds empty columns to states of repetitions. The app then counts all of them again from the grades.
         AutoMigration(from = 10, to = 11),
+        // Only adds the empty tables of grammar reviews.
+        AutoMigration(from = 11, to = 12),
     ],
 )
 abstract class SpanigationDatabase : RoomDatabase() {
@@ -98,8 +102,10 @@ abstract class SpanigationDatabase : RoomDatabase() {
 
     abstract fun courseProgressDao(): CourseProgressDao
 
+    abstract fun grammarReviewDao(): GrammarReviewDao
+
     companion object {
-        const val VERSION = 11
+        const val VERSION = 12
         const val FILE_NAME = "spanigation.db"
 
         /** A voided grade no longer takes the place of a new one. No row changes. */
