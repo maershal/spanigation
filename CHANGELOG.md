@@ -2,6 +2,7 @@
 
 ## Po 0.3.0
 
+- Pozostałe osiem przewodników ma własny quiz „Jakie słowo pasuje?”: *se*, zdania z *si*, przymiotniki, rzeczowniki, pytania i przeczenia, zaimki osobowe, fałszywi przyjaciele i akcent. Razem 88 nowych zdań.
 - „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
 
 ## 0.3.0 — 2026-12-27

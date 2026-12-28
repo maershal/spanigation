@@ -670,7 +670,7 @@
     <string name="ally_repeat_few">Powtórz trudne · %1$d karty</string>
     <string name="ally_repeat_many">Powtórz trudne · %1$d kart</string>
     <string name="gap_quiz_title">Jakie słowo pasuje?</string>
-    <string name="gap_quiz_summary">Uzupełnij zdania zaimkiem, przyimkiem lub czasownikiem.</string>
+    <string name="gap_quiz_summary">Uzupełnij zdania brakującym słowem lub zwrotem.</string>
     <string name="gap_quiz_failed">Nie udało się wczytać zdań.</string>
     <string name="gap_quiz_badge">Wybierz słowo</string>
     <string name="gap_quiz_result">Poprawne: %1$d z %2$d</string>
