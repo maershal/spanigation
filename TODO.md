@@ -532,3 +532,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Właściciel, na telefonie: przed aktualizacją zrobić kopię prywatną. Po niej liczba kart i ocen ma być ta sama, a „Dzisiaj” ma od razu pokazać przeliczone terminy.
 - [ ] Właściciel: odtworzyć starą kopię prywatną w wersji próbnej.
 - [ ] Od około 1000 powtórek rozważyć dopasowanie wag do własnej historii.
+
+## Po gramatyce dnia i dowodzie postępu
+- [ ] Testy na emulatorze: `ProgressFlowTest`, `PracticeFlowTest`, `StatsDaoTest`, `DailyGrammarTest` i `DailyGrammarNavigationTest`.
+- [ ] Podłączyć zaległe powtórki gramatyki (GR03) jako pierwszy wybór karty „2 minuty gramatyki”.
+- [ ] Na telefonie właściciela: czy liczby w „Co pamiętasz dłużej” zgadzają się z odczuciem i czy „Dzisiaj” nie jest za długie.
+- [ ] Na telefonie z TalkBackiem: wiersz pod celem dnia, karta ćwiczenia i nazwa czasu w karcie postępu (hiszpański głos).

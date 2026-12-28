@@ -77,6 +77,23 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
+- „2 minuty gramatyki” na „Dzisiaj” proponują jedno krótkie ćwiczenie, inne każdego dnia. „Co pamiętasz dłużej” w „Postępach” porównuje ostatnie 7 dni z poprzednimi: formy nowe powyżej 30 dni w pamięci, czas o największej poprawie i błędy akcentu.
+
+## Gramatyka dnia i dowód postępu (2026-12-28)
+
+[Decyzja](DECISIONS.md) 350. Baza zostaje w wersji 11, `attempts`, `content/` i `docs/` bez zmian, bez nowych uprawnień i bibliotek. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Powtórek gramatyki (GR03) nie ma jeszcze w kodzie, więc karta wybiera tylko spośród czterech ćwiczeń. `VerbSudokuRepository` podaje teraz stan planszy także jako `Flow`, żeby karta zmieniła się zaraz po powrocie z Sudoku.
+
+Wykonane w chmurze:
+- 593 testy jednostkowe, lint bez błędów, `assembleDebug` i kompilacja testów na emulator. W pierwszym przebiegu nowy test miał złe dane; po poprawce powtórzono tylko dwie nowe klasy.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `StatsDaoTest`, `ProgressFlowTest`, `DailyGrammarTest`, `DailyGrammarNavigationTest` i testy Sudoku. Nie przeszły trzy testy `VerbSudokuFlowTest`, które nie przechodzą tam także na `main`.
+- Zrzuty obejrzane w obu motywach oraz na 320 dp z tekstem 200%.
+
+Na emulatorze: w toku.
+
+Wymagające właściciela: próba na telefonie i TalkBack.
+
 ## „Dodaj wszystkie” w imporcie (2026-12-26)
 
 [Decyzja](DECISIONS.md) 343. Baza, treść paczek, `docs/`, biblioteki i uprawnienia bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.

@@ -2,6 +2,8 @@
 
 ## Po 0.3.0
 
+- „Dzisiaj” ma kartę „2 minuty gramatyki” z jednym krótkim ćwiczeniem, innym każdego dnia. „Wstecz” wraca z niego na „Dzisiaj”.
+- „Postępy” mają kartę „Co pamiętasz dłużej”: ile form przekroczyło w tym tygodniu 30 dni w pamięci, który czas najbardziej się poprawił i czy ubyło błędów akcentu. Najlepszą z tych wiadomości widać też na „Dzisiaj”.
 - „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
 
 ## 0.3.0 — 2026-12-27
