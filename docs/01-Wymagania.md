@@ -436,12 +436,29 @@ Priorytet wyboru: najwcześniejszy `dueDay`, przy równej dacie najpierw „Do p
 Na początku rundy zapisz nowe ziarno losowania `seed`. Posortuj dopuszczalne identyfikatory i przetasuj je deterministycznie z tym ziarnem. Tak uzyskana kolejność rozstrzyga remisy. Zapamiętaj wersję algorytmu i wylosowaną etykietę osoby, np. *ella*. Powtórka błędu zachowuje również etykietę, o ile pozwalają na nią filtry; np. wybór wyłącznie *usted* dopuszcza z `3sg` tylko napis *usted*. Nowe losowanie nie gwarantuje, że żadna kombinacja się nie powtórzy.
 
 1. **Zachowaj wybrane powtórki.** Nawet trzy zaległe formy jednego czasownika są ważniejsze niż różnorodność. Dobierz tyle nowych kart, ile mieści się w wolnych miejscach i puli.
-2. **Zmaksymalizuj liczbę różnych `verbId` w całej rundzie.** Dopiero wśród takich rozwiązań wyrównaj liczebności osób, minimalizując sumę kwadratów liczebności. *Él, ella, usted* to wspólny koszyk `3sg`, *ellos, ellas, ustedes* — `3pl`. `none` jest osobnym koszykiem technicznym, nie siódmą osobą. Przy filtrze wyłącznie `2pl` nie dobieraj form bezosobowych.
+2. **W Quizach zmaksymalizuj liczbę różnych `verbId` w całej rundzie.** Dopiero wśród takich rozwiązań wyrównaj liczebności osób, minimalizując sumę kwadratów liczebności. *Él, ella, usted* to wspólny koszyk `3sg`, *ellos, ellas, ustedes* — `3pl`. `none` jest osobnym koszykiem technicznym, nie siódmą osobą. Przy filtrze wyłącznie `2pl` nie dobieraj form bezosobowych.
 3. **Ułóż wybrane karty** tak, by zminimalizować liczbę sąsiadujących par tej samej osoby, następnie par tego samego czasownika. `none` nie tworzy pary tej samej osoby. Priorytet kolejki decyduje o składzie, nie wymusza kolejności prezentacji.
 
-Przy pełnych tabelach 12 czasowników w jednym czasie wynik to **10 różnych haseł i rozkład 2-2-2-2-1-1**. Przykładowy początek: *conseguir · él* → *comer · vosotros* → *hacer · tú* → *hablar · yo*. Przy niepełnych danych nie wybieraj zachłannie: jeśli tylko *comer* ma formę *yo*, a *hablar* tylko *tú*, wybranie *comer · tú* może niepotrzebnie zepsuć rozkład.
+**Nowe karty w „Ćwicz".** Wolne miejsca zajmują formy, które dają najwięcej: częstych czasowników, w przydatnych czasach i osobach, o wzorcach, których użytkownik jeszcze prawie nie ćwiczył. Karty wybiera się po jednej, zawsze tę o najwyższym wyniku, a po każdej liczy się wyniki od nowa.
 
-**Sposób implementacji bez przeglądania wszystkich zestawów.** Dobór nowych kart to przepływ o minimalnym koszcie: źródło → czasownik → koszyk osoby → ujście. Każda dostępna forma lub luka daje jedną krawędź o pojemności 1 między czasownikiem a koszykiem. Pierwsze użycie czasownika kosztuje 0, kolejne 101. Dodanie osoby występującej już `n` razy kosztuje `2n + 1`. Uwzględnij początkowe liczebności ustalonych powtórek. Koszty kolejnych użyć modeluj osobnymi krawędziami jednostkowymi. Przy najwyżej 10 kartach suma kwadratów nie przekracza 100, więc zysk z powtórzenia czasownika nigdy nie przeważy różnorodności. Wyślij po jednej jednostce na każde wolne miejsce z dostępną kartą, uwzględniając możliwość zmiany wcześniejszych przydziałów. Remisy rozstrzygaj kolejnością z `seed`.
+```text
+wzorce(f)  = czas · czas i końcówka · czas i osoba (bez form bezosobowych) · zwrotny i czas (tylko zwrotne) · czasownik
+n_k        = liczba kart ze stanem w puli o wzorcu k + nowe karty wybrane już do tej rundy
+nowość(f)  = średnia z 1 / (1 + n_k) po wzorcach f
+wynik(f)   = sqrt(wagaCzasu * wagaOsoby / (miejsce w rankingu + 10)) * nowość * 0,5^(karty tej samej osoby już w rundzie)
+```
+
+- *Ir* i *irse* to jeden czasownik. Czasownik, który jest już w rundzie, także jako powtórka, wraca dopiero wtedy, gdy w puli nie ma nowych form innych czasowników.
+- Hasło bez miejsca w rankingu liczy się jak miejsce 1000. Osoba `none` ma własny koszyk. Remis rozstrzyga mniejsze ID.
+- Wybór nie zależy od `seed`, który losuje tylko kolejność kart i etykietę osoby. Runda zamknięta bez odpowiedzi da te same nowe karty.
+- Wagi czasów: *presente* 1,0; *indefinido* 0,7; *perfecto* i *imperfecto* 0,6; rozkazy 0,45; *futuro* i *ir a* 0,4; *subjuntivo presente* 0,35; zakazy, *condicional*, *estar + gerundio*, *gerundio* i *participio* 0,3; pozostałe 0,2.
+- Wagi osób: `1sg`, `3sg` i `none` 1,0; `2sg` 0,9; `3pl` 0,8; `1pl` 0,7; `2pl` 0,5.
+
+Wagi to ocena przydatności na oko, a nie pomiar częstości. Punkt 2 i opis przepływu niżej dotyczą Quizów, punkty 1 i 3 obu rodzajów rund.
+
+W Quizach przy pełnych tabelach 12 czasowników w jednym czasie wynik to **10 różnych haseł i rozkład 2-2-2-2-1-1**. Przykładowy początek: *conseguir · él* → *comer · vosotros* → *hacer · tú* → *hablar · yo*. Przy niepełnych danych nie wybieraj zachłannie: jeśli tylko *comer* ma formę *yo*, a *hablar* tylko *tú*, wybranie *comer · tú* może niepotrzebnie zepsuć rozkład.
+
+**Sposób implementacji bez przeglądania wszystkich zestawów.** Dobór nowych kart w Quizach to przepływ o minimalnym koszcie: źródło → czasownik → koszyk osoby → ujście. Każda dostępna forma lub luka daje jedną krawędź o pojemności 1 między czasownikiem a koszykiem. Pierwsze użycie czasownika kosztuje 0, kolejne 101. Dodanie osoby występującej już `n` razy kosztuje `2n + 1`. Uwzględnij początkowe liczebności ustalonych powtórek. Koszty kolejnych użyć modeluj osobnymi krawędziami jednostkowymi. Przy najwyżej 10 kartach suma kwadratów nie przekracza 100, więc zysk z powtórzenia czasownika nigdy nie przeważy różnorodności. Wyślij po jednej jednostce na każde wolne miejsce z dostępną kartą, uwzględniając możliwość zmiany wcześniejszych przydziałów. Remisy rozstrzygaj kolejnością z `seed`.
 
 Do uporządkowania maksymalnie 10 wybranych kart wystarczy zapamiętać najlepszy wynik dla pary `(zbiór pozostałych kart, poprzednia karta)`. Wypróbuj każdą następną kartę, dodaj koszt sąsiedztwa do najlepszego wyniku dla reszty i wybierz najmniejszą parę kosztów w podanej kolejności. Dla pustego zbioru wynik to `(0, 0)`.
 

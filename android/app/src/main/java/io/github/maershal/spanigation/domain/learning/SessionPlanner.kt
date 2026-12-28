@@ -20,6 +20,8 @@ data class PlanCandidate(
     val lastPronoun: String? = null,
     /** Exercises only: the latest valid attempt at any sentence with the same target form, inside the filters or not. */
     val targetLastSeq: Long? = null,
+    /** Forms only. When every candidate has it, [NewCardChoice] chooses the new ones. */
+    val verb: VerbTraits? = null,
 )
 
 /** Everything the plan depends on. Equal requests give equal plans, whatever the order of [candidates]. */
@@ -49,8 +51,9 @@ object SessionPlanner {
      * planned again, so rounds of older versions can still be resumed.
      *
      * Version 2 plans rounds of any length. Up to [EXACT_ORDER] questions it gives the same plans as version 1.
+     * Version 3 chooses new forms with [NewCardChoice]. Quizzes are planned as in version 2.
      */
-    const val VERSION = 2
+    const val VERSION = 3
 
     /** The length of a round unless another one is asked for. */
     const val MAX_QUESTIONS = 10
@@ -87,7 +90,13 @@ object SessionPlanner {
             // A new sentence may already be in the plan as a substitute.
             val taken = chosen.mapTo(mutableSetOf()) { it.candidate.item }
             val fresh = having(ReviewStatus.NEW).filter { it.item !in taken }
-            chosen = chosen + pickNew(chosen.map { it.candidate.slot }, fresh, request.maxQuestions).map { Choice(it) }
+            val fixed = chosen.map { it.candidate }
+            val picked = if (request.candidates.haveVerbs()) {
+                NewCardChoice.inOrder(request.candidates, reviews = fixed).take(request.maxQuestions - fixed.size).toList()
+            } else {
+                pickNew(fixed.map { it.slot }, fresh, request.maxQuestions)
+            }
+            chosen = chosen + picked.map { Choice(it) }
         }
         return questions(chosen, random)
     }
@@ -105,6 +114,7 @@ object SessionPlanner {
      * Whether an ordinary round planned now can hold several verbs and several persons, found without planning it.
      * [plan] puts the number of verbs first, so another person counts only if it costs no verb. The one case in which
      * the seed decides is a tie between an impersonal form and another person; the answer is then true.
+     * With [NewCardChoice] the seed decides nothing, and the same choice is made here.
      */
     fun willNextRoundBeMixed(
         candidates: List<PlanCandidate>,
@@ -113,11 +123,17 @@ object SessionPlanner {
     ): Boolean {
         val byStatus = candidates.groupBy { ReviewSchedule.status(it.state, today) }
         val waiting = byStatus[ReviewStatus.TO_FIX].orEmpty() + byStatus[ReviewStatus.DUE].orEmpty()
-        val fixed = firstInQueue(waiting, maxQuestions).map { it.slot }
+        val reviews = firstInQueue(waiting, maxQuestions)
+        val fixed = reviews.map { it.slot }
         // A sentence that stands in for a failed one has the same target, so it changes neither verbs nor persons.
         val fresh = byStatus[ReviewStatus.NEW].orEmpty().map { it.slot }
         val free = maxQuestions - fixed.size
         if (free == 0 || fresh.isEmpty()) return isMixed(fixed)
+        if (candidates.haveVerbs()) {
+            // A round that is mixed stays so whatever is added, so the choice stops as soon as that is known.
+            return isMixed(fixed) || NewCardChoice.inOrder(candidates, reviews).take(free)
+                .runningFold(fixed) { round, card -> round + card.slot }.any(::isMixed)
+        }
 
         val fixedVerbs = fixed.mapTo(mutableSetOf()) { it.verbId }
         val newVerbs = fresh.mapTo(mutableSetOf()) { it.verbId } - fixedVerbs
@@ -138,6 +154,8 @@ object SessionPlanner {
             else -> free > 1 && ofNewVerbs.distinctBy { it.verbId }.size > 1
         }
     }
+
+    private fun List<PlanCandidate>.haveVerbs() = all { it.verb != null }
 
     private fun List<FormSlot>.persons(): Set<Person> = mapTo(mutableSetOf()) { it.person } - Person.NONE
 
@@ -172,7 +190,7 @@ object SessionPlanner {
     }
 
     /**
-     * Fills the free places: first as many different verbs in the whole round as possible, then persons as
+     * Fills the free places of a quiz, or of forms without [PlanCandidate.verb]: first as many different verbs in the whole round as possible, then persons as
      * even as possible. Solved as a flow source → verb → person → sink, because picking cards one by one
      * can waste the only verb that has some person. [fresh] is in seed order, which settles ties.
      */

@@ -28,6 +28,7 @@ import io.github.maershal.spanigation.domain.learning.SessionPlanner
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
+import io.github.maershal.spanigation.domain.learning.VerbTraits
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
@@ -293,9 +294,15 @@ class RoomSessionRepository(
     private suspend fun candidates(kind: ItemKind, filter: SessionFilter): List<PlanCandidate> {
         val states = dao.statesForPlanning(kind).associateBy { it.itemId }
         return when (kind) {
-            ItemKind.FORM -> library.formCandidates(filter.forms)
-                .filter { filter.formIds.isEmpty() || it.formId in filter.formIds }
-                .map { candidate(it.formId, it.slot, it.revision, filter.forms, states[it.formId]) }
+            ItemKind.FORM -> {
+                val verbs = database.libraryDao().verbTraits().associate { it.id to VerbTraits.of(it.lemma, it.pronominal, it.rank) }
+                library.formCandidates(filter.forms)
+                    .filter { filter.formIds.isEmpty() || it.formId in filter.formIds }
+                    .map {
+                        val verb = verbs.getValue(it.slot.verbId)
+                        candidate(it.formId, it.slot, it.revision, filter.forms, states[it.formId], verb)
+                    }
+            }
             ItemKind.EXERCISE -> {
                 val latest = dao.latestByTarget().associate { it.formId to it.lastSeq }
                 library.exerciseCandidates(filter.forms, filter.levels, filter.topics)
@@ -314,7 +321,14 @@ class RoomSessionRepository(
         }
     }
 
-    private fun candidate(formId: String, slot: FormSlot, revision: Int, filter: FormFilter, known: PlanningStateRow?) =
+    private fun candidate(
+        formId: String,
+        slot: FormSlot,
+        revision: Int,
+        filter: FormFilter,
+        known: PlanningStateRow?,
+        verb: VerbTraits? = null,
+    ) =
         PlanCandidate(
             item = ItemKey(ItemKind.FORM, formId),
             slot = slot,
@@ -322,6 +336,7 @@ class RoomSessionRepository(
             pronouns = filter.allowedPronouns(slot).orEmpty(),
             state = known?.toState(),
             lastPronoun = known?.pronoun,
+            verb = verb,
         )
 
     private fun nextDueDay(candidates: List<PlanCandidate>, today: LocalDate): LocalDate? = candidates

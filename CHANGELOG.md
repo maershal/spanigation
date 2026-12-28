@@ -1,5 +1,9 @@
 # Historia zmian
 
+## Po 0.3.0
+
+- „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
+
 ## 0.3.0 — 2026-12-27
 
 - Terminy powtórek są liczone dla każdej formy i każdego zdania osobno (FSRS-6), zamiast stałych odstępów 1–120 dni. Łatwa forma wraca rzadziej, trudna częściej, a trafienie w „Wybieram” liczy się słabiej.

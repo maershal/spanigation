@@ -220,7 +220,7 @@ class SessionRepositoryTest {
         for (size in listOf(5, 15, 30)) {
             val session = started(practice.copy(maxQuestions = size))
             assertEquals(size, session.questions.size)
-            assertEquals(2, session.plannerVersion)
+            assertEquals(3, session.plannerVersion)
             assertEquals(size, sessions.overview(ItemKind.FORM, maxQuestions = size).first().nextRoundSize)
             db.reopen()
             assertEquals(session, sessions.resume(ItemKind.FORM))
@@ -289,8 +289,8 @@ class SessionRepositoryTest {
     @Test
     fun oneMistakeIsTheOnlyCardToRepeat() = runBlocking {
         db.loadStarterDeck()
-        val failed = "hacer.pret.2sg"
-        startedWith(practice, failed)
+        val asked = started(practice).questions[0]
+        val failed = asked.item.id
         val graded = gradeAll { it != failed }
         assertEquals(10, graded.size)
         assertNull("The mistake is not added to the round", checkNotNull(sessions.resume(ItemKind.FORM)).current)
@@ -298,7 +298,7 @@ class SessionRepositoryTest {
 
         val corrections = started(practice.copy(correctionsOnly = true))
         val question = corrections.questions.single()
-        assertEquals(failed to "tú", question.item.id to question.pronoun)
+        assertEquals(failed to asked.pronoun, question.item.id to question.pronoun)
         db.reopen()
         assertEquals(corrections, sessions.resume(ItemKind.FORM))
 
@@ -336,18 +336,18 @@ class SessionRepositoryTest {
     fun dueCardOutsideTheFilterWaits() = runBlocking {
         db.loadStarterDeck()
         fun only(person: Person) = SessionFilter(FormFilter(persons = setOf(person)))
-        startedWith(practice.copy(filter = only(Person.SECOND_SINGULAR)), "hacer.pret.2sg")
-        gradeAll { it != "hacer.pret.2sg" }
-        val waiting = reviews.state(form("hacer.pret.2sg"))
+        val failed = started(practice.copy(filter = only(Person.SECOND_SINGULAR))).questions[0].item.id
+        gradeAll { it != failed }
+        val waiting = reviews.state(form(failed))
 
         val vosotros = started(practice.copy(filter = only(Person.SECOND_PLURAL)))
         assertTrue(vosotros.questions.all { it.item.id.endsWith(".2pl") })
         sessions.close(vosotros.id)
 
         assertEquals(0, waiting?.step)
-        assertEquals(waiting, reviews.state(form("hacer.pret.2sg")))
+        assertEquals(waiting, reviews.state(form(failed)))
         val back = started(practice.copy(filter = only(Person.SECOND_SINGULAR)))
-        assertTrue(back.questions.any { it.item.id == "hacer.pret.2sg" })
+        assertTrue(back.questions.any { it.item.id == failed })
         assertTrue(back.questions.all { it.item.id.endsWith(".2sg") })
     }
 
@@ -401,15 +401,17 @@ class SessionRepositoryTest {
         db.loadStarterDeck()
         val session = started(practice)
         val (first, second, third) = session.questions
+        val asked = first.item.id
+        val another = "${first.item.id.substringBefore('.')}.pret.2pl"
         assertFalse("Not the current question", sessions.openBook(second.key))
-        assertFalse("The book is closed", sessions.setUnfolded(first.key, "hacer.pret.1sg", true))
+        assertFalse("The book is closed", sessions.setUnfolded(first.key, another, true))
 
         assertTrue(sessions.openBook(first.key))
         // Every command may be repeated without changing the result.
-        repeat(2) { assertTrue(sessions.setUnfolded(first.key, "conseguir.pret.2pl", true)) }
+        repeat(2) { assertTrue(sessions.setUnfolded(first.key, another, true)) }
         assertTrue("A repeated command does not fold anything", sessions.openBook(first.key))
         db.reopen()
-        val both = setOf("conseguir.pret.1sg", "conseguir.pret.2pl")
+        val both = setOf(asked, another)
         assertEquals(first.copy(helped = true, openBookForms = both), sessions.resume(ItemKind.FORM)?.current)
         for (form in both) repeat(2) { assertTrue(sessions.setUnfolded(first.key, form, false)) }
         db.reopen()
@@ -443,16 +445,18 @@ class SessionRepositoryTest {
     fun bookTakesOnlyFormsOfItsOwnPage() = runBlocking {
         db.loadStarterDeck()
         val first = checkNotNull(started(practice).current)
-        db.execute("UPDATE forms SET category = 'ind.impf' WHERE id = 'conseguir.pret.2sg'")
+        val verb = first.item.id.substringBefore('.')
+        val otherVerb = if (verb == "conseguir") "hacer" else "conseguir"
+        db.execute("UPDATE forms SET category = 'ind.impf' WHERE id = '$verb.pret.2sg'")
         assertTrue(sessions.openBook(first.key))
         val before = db.dump()
-        for (foreign in listOf("hacer.pret.1sg", "conseguir.pret.2sg", "nobody.pret.1sg", "")) {
+        for (foreign in listOf("$otherVerb.pret.1sg", "$verb.pret.2sg", "nobody.pret.1sg", "")) {
             for (isUnfolded in listOf(true, false)) {
                 assertFalse(foreign, sessions.setUnfolded(first.key, foreign, isUnfolded))
             }
         }
         assertEquals(before, db.dump())
-        assertTrue(sessions.setUnfolded(first.key, "conseguir.pret.3pl", true))
+        assertTrue(sessions.setUnfolded(first.key, "$verb.pret.1pl", true))
     }
 
     /** The book is left open on purpose, as if the round had moved on or ended before a late command arrived. */
@@ -577,31 +581,30 @@ class SessionRepositoryTest {
     @Test
     fun formSwitchedOffStaysInTheOpenRoundAndLeavesTheNext() = runBlocking {
         db.loadStarterDeck()
-        val hacer = "hacer.pret.2sg"
-        startedWith(practice, hacer)
-        gradeAll { it != hacer }
+        val failed = started(practice).questions[0].item.id
+        gradeAll { it != failed }
         val open = started(practice)
-        assertTrue("A correction always gets in", open.questions.any { it.item.id == hacer })
+        assertTrue("A correction always gets in", open.questions.any { it.item.id == failed })
 
-        db.repository.setInPractice(PracticeTarget.FORM, hacer, false)
+        db.repository.setInPractice(PracticeTarget.FORM, failed, false)
         db.reopen()
         assertEquals("The open round is as it was", open, sessions.resume(ItemKind.FORM))
-        assertTrue("It is still asked and graded", hacer in gradeAll { it != hacer })
-        val waiting = checkNotNull(reviews.state(form(hacer)))
+        assertTrue("It is still asked and graded", failed in gradeAll { it != failed })
+        val waiting = checkNotNull(reviews.state(form(failed)))
         assertEquals(0, waiting.step)
 
         val overview = sessions.overview(ItemKind.FORM).first()
         assertEquals("Not counted as a mistake to repeat", 0, overview.toFix)
         assertTrue(sessions.start(practice.copy(correctionsOnly = true)) is StartResult.NothingToAsk)
         val next = started(practice)
-        assertTrue(next.questions.none { it.item.id == hacer })
+        assertTrue(next.questions.none { it.item.id == failed })
         sessions.close(next.id)
-        assertEquals(waiting, reviews.state(form(hacer)))
+        assertEquals(waiting, reviews.state(form(failed)))
 
-        db.repository.setInPractice(PracticeTarget.FORM, hacer, true)
-        assertEquals(waiting, reviews.state(form(hacer)))
+        db.repository.setInPractice(PracticeTarget.FORM, failed, true)
+        assertEquals(waiting, reviews.state(form(failed)))
         val back = started(practice.copy(correctionsOnly = true))
-        assertEquals(listOf(hacer), back.questions.map { it.item.id })
+        assertEquals(listOf(failed), back.questions.map { it.item.id })
     }
 
     @Test
@@ -620,8 +623,8 @@ class SessionRepositoryTest {
     @Test
     fun everythingSwitchedOffLeavesAnEmptyPoolAndAWholeDictionary() = runBlocking {
         db.loadStarterDeck()
-        startedWith(practice, "hacer.pret.2sg")
-        gradeAll { it != "hacer.pret.2sg" }
+        val failed = started(practice).questions[0].item.id
+        gradeAll { it != failed }
         sessions.close(checkNotNull(sessions.resume(ItemKind.FORM)).id)
         val states = db.dump().getValue("review_states")
         val verbs = db.repository.search().first()
@@ -824,16 +827,6 @@ class SessionRepositoryTest {
         return (result as StartResult.Started).session
     }
 
-    /** Draws rounds until one of them has [itemId]. Rounds without it are closed ungraded. */
-    private suspend fun startedWith(request: SessionRequest, itemId: String): Session {
-        repeat(50) {
-            val session = started(request)
-            if (session.questions.any { it.item.id == itemId }) return session
-            sessions.close(session.id)
-        }
-        throw AssertionError("$itemId was not drawn in 50 rounds")
-    }
-
     /** Revealing belongs to the practice screen of stage 06, so the tests do it directly. */
     private fun reveal(session: Session, position: Int) = db.execute(
         "UPDATE session_occurrences SET phase = 'REVEALED' WHERE sessionId = '${session.id}' AND position = $position",
@@ -857,9 +850,9 @@ class SessionRepositoryTest {
 
     private companion object {
         val JVM_PLAN_FOR_SEED_7 = listOf(
-            "conseguir.pret.1sg/yo", "aprender.pret.3sg/él", "hacer.pret.1sg/yo", "comprar.pret.1pl/nosotros",
-            "beber.pret.2pl/vosotros", "vivir.pret.1pl/nosotros", "trabajar.pret.3sg/ella", "comer.pret.2sg/tú",
-            "escribir.pret.3pl/ustedes", "hablar.pret.2pl/vosotras",
+            "hacer.pret.3pl/ellas", "escribir.pret.1pl/nosotros", "trabajar.pret.2sg/tú", "comprar.pret.3sg/ella",
+            "hablar.pret.2pl/vosotros", "comer.pret.1sg/yo", "salir.pret.3sg/ella", "aprender.pret.1sg/yo",
+            "beber.pret.3pl/ustedes", "conseguir.pret.2sg/tú",
         )
     }
 }

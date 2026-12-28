@@ -11,6 +11,11 @@
 - [x] Talia startowa zatwierdzona i włączona. Wersja próbna, która wczytała ją wcześniej jako przykład, zachowa stare oznaczenie do wyczyszczenia danych.
 - [ ] Opcjonalne uwagi subagenta do talii: przykład w pułapce i kontrast z *perfecto compuesto* w notce, pełniejsze znaczenia *aprender* i *conseguir*, powód pisowni *hizo*, zbieżność form *nosotros* z presente.
 
+## Po doborze nowych form (decyzja 346)
+- [x] Emulator: `SessionRepositoryTest`, `PracticeStorageTest`, `PracticeFlowTest` oraz pomiar startu rundy i odświeżenia „Dzisiaj” przed zmianą i po niej (2026-12-28).
+- [ ] Zmierzyć start rundy na telefonie w wersji release. Na emulatorze (debug) pierwszy start po otwarciu bazy trwa ok. 1,2 s, a przed zmianą 1,3–1,6 s; budżet G02 to 1 s.
+- [ ] Właściciel, na telefonie: czy pierwsze rundy z pełnego zestawu nie są za trudne. Są w nich od razu różne czasy, także *subjuntivo* i rozkazy; „Zmień zestaw” zawęża pulę.
+
 ## Po ochronie szkicu (02a)
 - [x] 96 testów na emulatorze (2026-12-22).
 - [ ] Obejrzeć komunikat o niezapisanym tekście w obu motywach i na 320 dp z tekstem 200%.

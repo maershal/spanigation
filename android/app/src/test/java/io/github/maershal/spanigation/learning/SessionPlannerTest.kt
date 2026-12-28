@@ -64,8 +64,10 @@ class SessionPlannerTest {
     @Test
     fun tenQuestionsArePlannedAsInVersionOne() {
         assertEquals(VERSION_ONE_SEED_7, plan(starter, seed = 7).map { "${it.item.id}/${it.pronoun}" })
-        assertThrows(IllegalArgumentException::class.java) {
-            SessionPlanner.plan(PlanRequest(ItemKind.FORM, starter, false, today, 7, version = 1))
+        for (earlier in 1..2) {
+            assertThrows(IllegalArgumentException::class.java) {
+                SessionPlanner.plan(PlanRequest(ItemKind.FORM, starter, false, today, 7, version = earlier))
+            }
         }
     }
 
@@ -561,7 +563,6 @@ class SessionPlannerTest {
         const val SEEDS = 1000L
         val PRETERITE = VerbCategory.PRETERITE
 
-        /** The same list is checked on Android in `SessionRepositoryTest`. */
         val VERSION_ONE_SEED_7 = listOf(
             "conseguir.pret.1sg/yo", "aprender.pret.3sg/él", "hacer.pret.1sg/yo", "comprar.pret.1pl/nosotros",
             "beber.pret.2pl/vosotros", "vivir.pret.1pl/nosotros", "trabajar.pret.3sg/ella", "comer.pret.2sg/tú",

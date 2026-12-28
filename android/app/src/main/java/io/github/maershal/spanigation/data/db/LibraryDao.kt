@@ -296,6 +296,10 @@ interface LibraryDao {
     @Query("SELECT id, lemma, searchKey, pl FROM verbs WHERE active ORDER BY searchKey, id")
     suspend fun verbNames(): List<VerbName>
 
+    /** What the choice of new forms needs to know about every active verb. */
+    @Query("SELECT id, lemma, pronominal, rank FROM verbs WHERE active")
+    suspend fun verbTraits(): List<VerbTraitsRow>
+
     /** One row for every verb that has a form in this tense and person. */
     @Query(
         """
@@ -518,6 +522,8 @@ data class SudokuFormRow(
 )
 
 data class CategoryCountRow(val category: String, val count: Int)
+
+data class VerbTraitsRow(val id: String, val lemma: String, val pronominal: Boolean?, val rank: Int?)
 
 data class CandidateRow(
     val id: String,
