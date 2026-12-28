@@ -92,6 +92,22 @@ Po tym przebiegu przycisk „Przerwij” stoi nad tytułem paczki, żeby się ni
 
 Niewykonane: telefon (w tym czas dodawania), TalkBack.
 
+## Dobór nowych form według przydatności (2026-12-28)
+
+[Decyzja](DECISIONS.md) 346, rozdział D specyfikacji. Wolne miejsca w „Ćwicz” wypełnia `NewCardChoice`: częste czasowniki w czasach, końcówkach i osobach, których użytkownik prawie nie ćwiczył. Powtórki, filtry, układanie kart i Quizy działają jak dotąd. Baza zostaje w wersji 11, a zapisane rundy wznawiają się bez zmian.
+
+Pierwsze trzy rundy z pełnego zestawu (44 725 form), w kolejności wyboru:
+
+1. *soy, hubo, estás, se van, teníamos, diciendo, habéis hecho, puede, di, ve*
+2. *seré, se iba, has estado, van a tener, hayamos, sabido, dijisteis, hablaba, ha venido, te pusiste*
+3. *sería, váyase, no tengas, estamos, habían, queriendo, creéis, estoy haciendo, dirá, vas a pasar*
+
+Wykonane w chmurze: 583 testy jednostkowe (w tym wszystkie wektory ze zlecenia), lint, `assembleDebug` i kompilacja testów na emulator, bez błędów. Próba 20 klas testów emulatora w Robolectric: `SessionRepositoryTest` i `PracticeStorageTest` przeszły. W `PracticeFlowTest` nie przeszło 5 ze 117: cztery nie przechodzą tam tak samo na `main`, a `quickBackAfterUnfoldingLosesNothing` pada tylko pod obciążeniem i osobno przeszedł. Klasy `MigrationTest` nie da się tam uruchomić.
+
+W `PracticeFlowTest` pierwsza runda jest zawężona do tych samych dziesięciu form co dawniej, więc sens testów się nie zmienił.
+
+Niewykonane: emulator, pomiar szybkości, telefon, TalkBack.
+
 ## Powtórki według FSRS-6 (2026-12-27)
 
 [Decyzje](DECISIONS.md) 344 i 345. Termin każdej karty wynika z jej własnej historii, a nie ze stałej tabeli. Baza przeszła do wersji 11 (trzy kolumny w `review_states`), a terminy przeliczają się raz z zapisanych odpowiedzi. Rozdział D specyfikacji zmieniony za zgodą właściciela. Treść hiszpańska, biblioteki i uprawnienia bez zmian.

@@ -164,8 +164,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The real screens, view models and repositories on a real database file. With seed 7 the starter deck gives
- * *conseguir · yo*, *aprender · él*, *hacer · yo* and seven more cards.
+ * The real screens, view models and repositories on a real database file. [openRound] narrows its set to [FIRST_ROUND],
+ * so that with seed 6931 the round is *conseguir · yo*, *aprender · él*, *hacer · yo*, *comprar · nosotros* and six more cards.
  */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
@@ -231,7 +231,7 @@ class PracticeFlowTest {
     private val timeSignals = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     private val sessions
-        get() = RoomSessionRepository(db.database, db.repository, time, { time.zone }, timeSignals) { 7 }
+        get() = RoomSessionRepository(db.database, db.repository, time, { time.zone }, timeSignals) { 6931 }
     private val reviews get() = RoomReviewRepository(db.database, time) { time.zone }
 
     /** Takes the place of the plain repository under the practice screen. */
@@ -2660,7 +2660,7 @@ class PracticeFlowTest {
         val prepare = {
             runBlocking { db.loadStarterDeck() }
             db.execute("UPDATE builds SET rulePl = '$rule'")
-            show(AnswerMethod.MULTIPLE_CHOICE)
+            showFirstRound(AnswerMethod.MULTIPLE_CHOICE)
         }
         assertChoiceMovesNothing(prepare, "conseguí")
         val shown = compose.onNodeWithText(rule).performScrollTo().assertIsDisplayed()
@@ -2910,8 +2910,15 @@ class PracticeFlowTest {
 
     private fun openRound(method: AnswerMethod = AnswerMethod.IN_MIND) {
         runBlocking { db.loadStarterDeck() }
-        show(method)
+        showFirstRound(method)
         waitFor("Karta 1 z 10")
+    }
+
+    private fun showFirstRound(method: AnswerMethod) {
+        // With a tense named it is an ordinary round, and not one of forms picked by hand.
+        val filter = SessionFilter(FormFilter(setOf(VerbCategory.PRETERITE)), formIds = FIRST_ROUND)
+        runBlocking { sessions.start(SessionRequest(ItemKind.FORM, filter, answerMethod = method)) }
+        show(method)
     }
 
     /** Shows the open practice round, or a new one. */
@@ -3225,6 +3232,10 @@ class PracticeFlowTest {
 
     private companion object {
         const val TIMEOUT = 10_000L
+        val FIRST_ROUND = setOf(
+            "conseguir.pret.1sg", "aprender.pret.3sg", "hacer.pret.1sg", "comprar.pret.1pl", "beber.pret.2pl",
+            "vivir.pret.1pl", "trabajar.pret.3sg", "comer.pret.2sg", "escribir.pret.3pl", "hablar.pret.2pl",
+        )
         const val TICKETS = "Conseguí dos entradas."
         const val TABLE = "Por fin conseguí una mesa."
         const val REVEAL = "Stuknij, aby pokazać odpowiedź"
