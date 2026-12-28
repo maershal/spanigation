@@ -102,11 +102,25 @@ Pierwsze trzy rundy z pełnego zestawu (44 725 form), w kolejności wyboru:
 2. *seré, se iba, has estado, van a tener, hayamos, sabido, dijisteis, hablaba, ha venido, te pusiste*
 3. *sería, váyase, no tengas, estamos, habían, queriendo, creéis, estoy haciendo, dirá, vas a pasar*
 
-Wykonane w chmurze: 583 testy jednostkowe (w tym wszystkie wektory ze zlecenia), lint, `assembleDebug` i kompilacja testów na emulator, bez błędów. Próba 20 klas testów emulatora w Robolectric: `SessionRepositoryTest` i `PracticeStorageTest` przeszły. W `PracticeFlowTest` nie przeszło 5 ze 117: cztery nie przechodzą tam tak samo na `main`, a `quickBackAfterUnfoldingLosesNothing` pada tylko pod obciążeniem i osobno przeszedł. Klasy `MigrationTest` nie da się tam uruchomić.
+Wykonane w chmurze: 583 testy jednostkowe (w tym wszystkie wektory ze zlecenia), lint, `assembleDebug` i kompilacja testów na emulator, bez błędów. Próba 20 klas testów emulatora w Robolectric: `SessionRepositoryTest` i `PracticeStorageTest` przeszły. W `PracticeFlowTest` nie przeszło 5 ze 110: cztery nie przechodzą tam tak samo na `main`, a `quickBackAfterUnfoldingLosesNothing` pada tylko pod obciążeniem i osobno przeszedł. Klasy `MigrationTest` nie da się tam uruchomić.
 
 W `PracticeFlowTest` pierwsza runda jest zawężona do tych samych dziesięciu form co dawniej, więc sens testów się nie zmienił.
 
-Niewykonane: emulator, pomiar szybkości, telefon, TalkBack.
+Wykonane na emulatorze (Android 17, API 37), na `a569cf8`: `SessionRepositoryTest` 39 z 39, `PracticeStorageTest` 15 z 15 i `PracticeFlowTest` 110 ze 110.
+
+Pomiar tam, pełny zestaw bez historii nauki, wersja debug, po 10 prób w dwóch przebiegach każdej wersji, na zmianę:
+
+| Czas w ms | `main` (b19d87d) | Nowa reguła |
+|---|---|---|
+| Start rundy: pierwszy w przebiegu | 1578 i 1287 | 1181 i 1172 |
+| Start rundy: pozostałe | 745–998 | 760–904 |
+| Start rundy: mediana | 931 i 804 | 822 i 781 |
+| Odświeżenie „Dzisiaj”: pierwsze w przebiegu | 2259 i 1840 | 2492 i 2339 |
+| Odświeżenie „Dzisiaj”: mediana | 810 i 664 | 787 i 774 |
+
+Przebiegi tej samej wersji różnią się o 130–150 ms, więc mniejszej różnicy ten pomiar nie wykryje. Pierwszy start przekracza 1 s z G02, także przed zmianą. Budżet G02 dotyczy telefonu i wersji zbliżonej do release, czego nie zmierzono.
+
+Niewykonane: telefon, TalkBack, pomiar przy dużej historii nauki.
 
 ## Powtórki według FSRS-6 (2026-12-27)
 
