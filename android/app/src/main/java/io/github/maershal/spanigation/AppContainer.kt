@@ -48,6 +48,8 @@ import io.github.maershal.spanigation.domain.course.CoursePool
 import io.github.maershal.spanigation.domain.course.CourseProgressRepository
 import io.github.maershal.spanigation.domain.domino.DominoRepository
 import io.github.maershal.spanigation.domain.exercises.CrosswordRepository
+import io.github.maershal.spanigation.domain.exercises.DailyGrammarPick
+import io.github.maershal.spanigation.domain.exercises.GrammarExercise
 import io.github.maershal.spanigation.domain.exercises.VerbSudokuRepository
 import io.github.maershal.spanigation.domain.gapquiz.GapQuizRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
@@ -72,11 +74,13 @@ import io.github.maershal.spanigation.domain.speech.NoSpeechInput
 import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.domain.speech.SpeechInput
 import java.time.Clock
+import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -84,6 +88,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 
 /** The single place where dependencies are created and wired by hand. Create it once per process. */
@@ -151,6 +156,11 @@ class AppContainer(context: Context) {
     /** Left out of the private backup too. */
     val crossword: CrosswordRepository = DataStoreCrosswordRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("verb_crossword") },
+    )
+
+    /** The short exercise that "Dzisiaj" proposes. */
+    val dailyGrammar: Flow<GrammarExercise> = DailyGrammarPick.of(
+        timeSignals.onStart { emit(Unit) }.map { LocalDate.now().toEpochDay() }, verbSudoku.progress,
     )
     private val roomBackup = RoomPersonalBackup(
         database, dataStoreSettings, dataStoreGuideProgress, listOf(drafts, quizDrafts, courseDrafts),

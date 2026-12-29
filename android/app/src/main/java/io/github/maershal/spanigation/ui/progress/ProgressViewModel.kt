@@ -15,6 +15,7 @@ import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.SmartPracticeSummary
 import io.github.maershal.spanigation.domain.learning.StartResult
+import io.github.maershal.spanigation.domain.learning.WeeklyInsight
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.ui.library.RoundStarter
 import io.github.maershal.spanigation.ui.library.RoundTarget
@@ -67,11 +68,12 @@ class ProgressViewModel(
         }.catch { emit(ProgressContent.Failed) }
 
     /** Parts that the rest of the screen can do without. */
-    private data class Extras(val smart: SmartPracticeSummary?, val readGuideIds: Set<String>)
+    private data class Extras(val smart: SmartPracticeSummary?, val readGuideIds: Set<String>, val insight: WeeklyInsight?)
 
     private val extras: Flow<Extras> = combine(
         progress.smartSummary.map<SmartPracticeSummary, SmartPracticeSummary?> { it }.onStart { emit(null) }.catch { emit(null) },
         guideProgress.readIds.onStart { emit(emptySet()) }.catch { emit(emptySet()) },
+        progress.weeklyInsight.map<WeeklyInsight, WeeklyInsight?> { it }.onStart { emit(null) }.catch { emit(null) },
         ::Extras,
     )
 
@@ -81,7 +83,9 @@ class ProgressViewModel(
         }
 
     val state: StateFlow<ProgressState> = combine(main, extras, sort, rounds.start) { main, extras, sort, start ->
-        main.copy(sort = sort, smart = extras.smart, readGuideIds = extras.readGuideIds, start = start)
+        main.copy(
+            sort = sort, smart = extras.smart, readGuideIds = extras.readGuideIds, insight = extras.insight, start = start,
+        )
     }.stateIn(
         viewModelScope, SharingStarted.WhileSubscribed(5_000), ProgressState(period = period.value, sort = sort.value),
     )

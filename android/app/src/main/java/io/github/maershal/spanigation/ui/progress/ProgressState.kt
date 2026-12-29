@@ -8,6 +8,7 @@ import io.github.maershal.spanigation.domain.learning.ProgressStats
 import io.github.maershal.spanigation.domain.learning.Score
 import io.github.maershal.spanigation.domain.learning.SmartPracticeSummary
 import io.github.maershal.spanigation.domain.learning.Streak
+import io.github.maershal.spanigation.domain.learning.WeeklyInsight
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.ui.library.RoundStart
@@ -29,6 +30,8 @@ data class ProgressState(
     /** Null until it has been read, or when it cannot be read. */
     val smart: SmartPracticeSummary? = null,
     val readGuideIds: Set<String> = emptySet(),
+    /** Null until it has been counted, or when it cannot be. */
+    val insight: WeeklyInsight? = null,
     val start: RoundStart = RoundStart(),
 )
 

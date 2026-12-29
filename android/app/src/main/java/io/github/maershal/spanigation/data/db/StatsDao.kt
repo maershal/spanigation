@@ -203,6 +203,45 @@ interface StatsDao {
         """,
     )
     suspend fun weakForms(today: Long, sinceDay: Long): List<String>
+
+    /** Forms that can be practised and whose [Memory][io.github.maershal.spanigation.domain.learning.Memory] is that stable. */
+    @Query(
+        """
+        SELECT COUNT(*) FROM review_states r JOIN forms f ON f.id = r.itemId JOIN verbs v ON v.id = f.verbId
+        WHERE r.kind = 'FORM' AND r.stability >= :stability AND $PRACTISED
+        """,
+    )
+    suspend fun formsAsStableAs(stability: Long): Int
+
+    /** All that counts for the schedule of the forms from [formsAsStableAs] that were answered between those days. */
+    @Query(
+        """
+        SELECT a.kind, a.itemId, a.seq, a.localDay, a.result, a.helped, a.answerMethod
+        FROM review_states r JOIN forms f ON f.id = r.itemId JOIN verbs v ON v.id = f.verbId
+            JOIN attempts a ON a.kind = 'FORM' AND a.itemId = f.id JOIN sessions s ON s.id = a.sessionId
+        WHERE r.kind = 'FORM' AND r.stability >= :stability AND $PRACTISED AND $COUNTED AND f.id IN (
+            SELECT a.itemId FROM attempts a JOIN sessions s ON s.id = a.sessionId
+            WHERE a.kind = 'FORM' AND a.localDay BETWEEN :from AND :to AND $COUNTED
+        )
+        ORDER BY a.itemId, a.seq
+        """,
+    )
+    suspend fun eventsOfStableForms(stability: Long, from: Long, to: Long): List<EventRow>
+
+    /** As [resultsByTense], but only of what can be practised, and with the typed answers counted apart. */
+    @Query(
+        """
+        SELECT f.category, COUNT(*) AS total, SUM($INDEPENDENT) AS independent, SUM(a.answerMethod = 'TYPED') AS typed,
+            SUM(a.answerMethod = 'TYPED' AND a.result = 'ACCENT') AS accents
+        FROM attempts a JOIN sessions s ON s.id = a.sessionId
+            LEFT JOIN exercise_forms ef ON a.kind = 'EXERCISE' AND ef.exerciseId = a.itemId AND ef.position = 0
+            JOIN forms f ON f.id = CASE a.kind WHEN 'FORM' THEN a.itemId ELSE ef.formId END
+            JOIN verbs v ON v.id = f.verbId
+        WHERE $COUNTED AND a.localDay BETWEEN :from AND :to AND $PRACTISED
+        GROUP BY f.category
+        """,
+    )
+    suspend fun practisedResults(from: Long, to: Long): List<PractisedResultRow>
 }
 
 private const val COUNTED = "a.voidedAt IS NULL AND s.kind <> 'PLACEMENT_TEST'"
@@ -228,6 +267,8 @@ data class MethodResultRow(
 )
 
 data class TenseResultRow(val category: String, val total: Int, val independent: Int)
+
+data class PractisedResultRow(val category: String, val total: Int, val independent: Int, val typed: Int, val accents: Int)
 
 data class HardFormRow(
     val verbId: String,

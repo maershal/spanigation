@@ -36,6 +36,9 @@ interface ProgressRepository {
      */
     suspend fun weakForms(today: LocalDate): List<String>
 
+    /** Emits again as [progress]. */
+    val weeklyInsight: Flow<WeeklyInsight>
+
     /** Forms of one tense that change something besides the ending, those switched off in practice too. */
     suspend fun changedForms(category: VerbCategory): List<ChangedForm>
 }
