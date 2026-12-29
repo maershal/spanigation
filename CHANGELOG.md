@@ -1,12 +1,9 @@
 # Historia zmian
 
-## Po 0.4.0
+## 0.4.0 — 2026-12-29
 
 - Kamień 2 „Ścieżki nauki” ma drugi odcinek historii, „Wiatraki z Consuegry”, z lukami w *perfecto* i *indefinido*.
 - We wpisywaniu „Jakie słowo pasuje?” przyjmuje też inne poprawne odpowiedzi, np. *importa* zamiast *molesta*. 62 zdania mają razem 119 takich odpowiedzi. Po trafieniu karta mówi, że wpis też tu pasuje.
-
-## 0.4.0 — 2026-12-29
-
 - Kamień 1 „Ścieżki nauki” ma pierwszy odcinek historii: cztery ilustrowane sceny z dialogami, luki z wyborem formy, tłumaczenie po stuknięciu kwestii, odsłuch i cztery pytania o treść.
 - „Dzisiaj” jest spokojniejsze. Długość rundy (zwykła, 3, 5 albo 10 minut) wybiera się tuż nad „Ćwicz”, zestaw zajmuje jeden krótki wiersz, a niżej zostają Ścieżka i „2 minuty gramatyki”. „Powtórz błędy” i trudne formy są w „Postępach”, a zdania z luką w „Quizach”.
 - Po rundzie płytki celu dnia wskakują po kolei i wita siłacz z ikony aplikacji. Dobra odpowiedź daje lekką wibrację (od Androida 11). Wszystko wyłącza jeden przełącznik „Efekty po odpowiedzi” w „Ustawieniach”.
