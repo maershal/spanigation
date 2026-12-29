@@ -30,7 +30,7 @@
 ## Po historii na Ścieżce (decyzja 360)
 - [x] Emulator: `StoryFlowTest`, `StoryNavigationTest` i `CourseFlowTest` (2026-12-29).
 - [ ] Właściciel, na telefonie: czytanie odcinków 1 i 2, odsłuch całej sceny i TalkBack.
-- [ ] Odcinek 2 na emulatorze: `StoryNavigationTest` i `StoryFlowTest`.
+- [x] Odcinek 2 na emulatorze: `StoryNavigationTest` i `StoryFlowTest` (2026-12-29).
 - [ ] Odcinek 3 (A Coruña, *imperfecto*): tekst i opisy obrazków, potem zgoda właściciela.
 - [ ] Zgoda na dopisek o historii w `docs/01-Wymagania.md`, wiersz „Dzisiaj” w mapie ekranów.
 - [ ] Ewentualnie zapamiętywać, które odcinki są przeczytane.

@@ -1763,7 +1763,9 @@ Tekst i opisy obrazków napisał Claude, obrazki właściciel zrobił w Muse. W�
 - `spanish-checker` dwa razy, bez błędów.
 - 657 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator bez błędów.
 
-Niewykonane: testy na emulatorze (`StoryNavigationTest`, `StoryFlowTest`), TalkBack, próba na telefonie.
+Emulator Android 17 (API 37), 2026-12-29: `StoryFlowTest` (6) i `StoryNavigationTest` (1), wszystkie przeszły, jeszcze przed połączeniem z PR 138. Po połączeniu z nim przeszło 658 testów jednostkowych.
+
+Niewykonane: TalkBack, próba na telefonie.
 
 ## Przypomnienia o nauce (N01, 2026-12-24)
 
