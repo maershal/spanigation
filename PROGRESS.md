@@ -1819,6 +1819,17 @@ Emulator Android 17 (API 37), 2026-12-29: `StoryFlowTest` (6) i `StoryNavigation
 
 Niewykonane: TalkBack, próba na telefonie.
 
+### Odcinek 7, „List z Girony” (2026-12-29)
+
+Tekst i opisy obrazków napisał Claude, obrazki właściciel zrobił w Muse. Właściciel zatwierdził tekst 2026-12-29. Dziesięć luk w *subjuntivo presente* i *pluscuamperfecto*.
+
+- `spanish-checker` dwa razy; po poprawkach bez błędów.
+- 658 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator bez błędów.
+
+Emulator Android 17 (API 37), 2026-12-29: `StoryFlowTest` (6) i `StoryNavigationTest` (1), wszystkie przeszły w drugim przebiegu. Pierwszy przerwał przeciążony emulator (okno „System UI isn’t responding”), kod się nie zmienił.
+
+Niewykonane: TalkBack, próba na telefonie.
+
 ## Przypomnienia o nauce (N01, 2026-12-24)
 
 [Decyzje](DECISIONS.md) 238–243. Baza zostaje w wersji 7. W `docs/01-Wymagania.md` doszedł akapit i zmieniło się jedno zdanie, za zgodą właściciela. `content/` i biblioteki bez zmian. Nowe teksty nie zawierają hiszpańskiego, więc `spanish-checker` nie był potrzebny.
