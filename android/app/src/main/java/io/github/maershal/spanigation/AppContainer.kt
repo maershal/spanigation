@@ -160,7 +160,7 @@ class AppContainer(context: Context) {
 
     /** The short exercise that "Dzisiaj" proposes. */
     val dailyGrammar: Flow<GrammarExercise> = DailyGrammarPick.of(
-        timeSignals.onStart { emit(Unit) }.map { LocalDate.now().toEpochDay() }, verbSudoku.progress,
+        timeSignals.onStart { emit(Unit) }.map { LocalDate.now().toEpochDay() }, verbSudoku.progress, crossword.daily,
     )
     private val roomBackup = RoomPersonalBackup(
         database, dataStoreSettings, dataStoreGuideProgress, listOf(drafts, quizDrafts, courseDrafts),

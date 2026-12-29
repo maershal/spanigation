@@ -364,6 +364,7 @@ private fun GrammarCard(exercise: GrammarExercise, actions: HomeActions) {
         GrammarExercise.DOMINO -> R.string.domino_title to R.string.today_grammar_domino
         GrammarExercise.ALLY -> R.string.ally_title to R.string.today_grammar_ally
         GrammarExercise.SUDOKU -> R.string.sudoku_title to R.string.today_grammar_sudoku
+        GrammarExercise.CROSSWORD -> R.string.crossword_title to R.string.today_grammar_crossword
     }
     Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.medium, MaterialTheme.colorScheme.surface) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp), Arrangement.spacedBy(4.dp)) {

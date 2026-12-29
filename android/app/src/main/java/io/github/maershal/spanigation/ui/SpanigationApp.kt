@@ -540,7 +540,8 @@ fun SpanigationApp(container: AppContainer) {
                     backLabel = backLabel,
                 )
             }
-            composable(CROSSWORD_ROUTE) {
+            composable(CROSSWORD_ROUTE) { entry ->
+                val backLabel = remember { navigation.backFromExercise(entry) }
                 val viewModel = viewModel {
                     CrosswordViewModel(
                         container.library, container.progress, container.crossword, container.sessions, container.starterDeck,
@@ -561,6 +562,7 @@ fun SpanigationApp(container: AppContainer) {
                     onBack = { navigation.popBackStack(CROSSWORD_ROUTE, inclusive = true) },
                     onImport = openImport,
                     onResumeRound = openPractice,
+                    backLabel = backLabel,
                 )
             }
             composable(QUIZ_ROUTE) {
@@ -944,6 +946,7 @@ private val GrammarExercise.path: String
         GrammarExercise.DOMINO -> DOMINO_PATH
         GrammarExercise.ALLY -> ALLY_PATH
         GrammarExercise.SUDOKU -> SUDOKU_ROUTE
+        GrammarExercise.CROSSWORD -> CROSSWORD_ROUTE
     }
 
 /** Within a round only the summary names the form, and the book only its tense. */
