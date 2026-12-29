@@ -272,6 +272,7 @@ fun SpanigationApp(container: AppContainer) {
                     state = state,
                     actions = HomeActions(
                         onStart = viewModel::start,
+                        onMoreNew = viewModel::startBeyondLimit,
                         onResume = openPractice,
                         onEndRound = viewModel::endRound,
                         onSettings = { navigation.navigate(SETTINGS_ROUTE) { launchSingleTop = true } },

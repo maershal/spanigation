@@ -426,6 +426,7 @@ planuj(rodzaj, filtry, tylkoPoprawki, D, seed):
     jeśli rodzaj = Quizy: dobierzInneZdania(ustalone, pula)
     jeśli nie tylkoPoprawki:
         dopełnij z Nowych bez już wybranych kluczy, najwyżej do 10
+            i najwyżej do dziennego limitu nowych form
     uporządkuj wybrane karty, zapisz plan i dopiero wtedy pokaż pytanie
 ```
 
@@ -453,6 +454,8 @@ wynik(f)   = sqrt(wagaCzasu * wagaOsoby / (miejsce w rankingu + 10)) * nowość 
 - Wybór nie zależy od `seed`, który losuje tylko kolejność kart i etykietę osoby. Runda zamknięta bez odpowiedzi da te same nowe karty.
 - Wagi czasów: *presente* 1,0; *indefinido* 0,7; *perfecto* i *imperfecto* 0,6; rozkazy 0,45; *futuro* i *ir a* 0,4; *subjuntivo presente* 0,35; zakazy, *condicional*, *estar + gerundio*, *gerundio* i *participio* 0,3; pozostałe 0,2.
 - Wagi osób: `1sg`, `3sg` i `none` 1,0; `2sg` 0,9; `3pl` 0,8; `1pl` 0,7; `2pl` 0,5.
+
+**Dzienny limit.** Zwykła runda z ekranu Dzisiaj i „Nowa runda" po podsumowaniu zaczynają domyślnie najwyżej 10 nowych form dziennie (do wyboru 5, 10, 20, 30 lub bez limitu). Liczy się każda forma, której pierwsza ważna próba jest z dzisiejszą datą lokalną, także z innych rund. Powtórek limit nie dotyczy. Nie dotyczy też rund, które użytkownik sam wskazał: z kreatora zestawu, jednego czasownika, Ścieżki, Postępów i Rundy snajperskiej. Gdy limit jest wyczerpany i nie ma powtórek, Dzisiaj mówi o tym, podaje najbliższy termin i pozwala mimo to ćwiczyć więcej nowych.
 
 Wagi to ocena przydatności na oko, a nie pomiar częstości. Punkt 2 i opis przepływu niżej dotyczą Quizów, punkty 1 i 3 obu rodzajów rund.
 

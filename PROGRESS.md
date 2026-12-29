@@ -92,6 +92,16 @@ Po tym przebiegu przycisk „Przerwij” stoi nad tytułem paczki, żeby się ni
 
 Niewykonane: telefon (w tym czas dodawania), TalkBack.
 
+## Dzienny limit nowych form (2026-12-28)
+
+[Decyzja](DECISIONS.md) 347, rozdział D specyfikacji. „Ćwicz” na „Dzisiaj” i „Nowa runda” zaczynają domyślnie najwyżej 10 nowych form dziennie. Limit zmienia się w opcjach ćwiczeń, a „Ćwicz więcej nowych” na „Dzisiaj” pozwala go przekroczyć. Które formy wejdą do rundy, decyduje nadal reguła z decyzji 346. Baza zostaje w wersji 11; doszedł klucz ustawień `new_per_day`, który trafia też do kopii prywatnej.
+
+Wykonane w chmurze, bez błędów: 584 testy jednostkowe, lint, `assembleDebug` i kompilacja testów na emulator. W Robolectric przeszły `SessionRepositoryTest`, `SettingsRepositoryTest`, `BackupTest`, `RestoreTest` oraz testy limitu i opcji z `PracticeFlowTest`.
+
+Wykonane na emulatorze (Android 17, API 37), na `b52c20c`: każdy z 220 testów klas `SessionRepositoryTest`, `SettingsRepositoryTest`, `BackupTest`, `RestoreTest`, `PracticeFlowTest` i `MainActivityTest` ma zaliczony przebieg, ale 15 dopiero po powtórce. W pierwszym przebiegu 14 padło na braku fokusu lub czasie oczekiwania, a na emulatorze wisiało okno „System UI isn't responding”. Po jego ponownym uruchomieniu nie przeszedł tylko `restoredBackupBringsTheRoundBack` (90 s oczekiwania na kopię), który osobno przeszedł. Żaden test nie padł dwa razy, więc `main` nie sprawdzano.
+
+Niewykonane: wygląd na 320 dp z tekstem 200%, telefon, TalkBack.
+
 ## Dobór nowych form według przydatności (2026-12-28)
 
 [Decyzja](DECISIONS.md) 346, rozdział D specyfikacji. Wolne miejsca w „Ćwicz” wypełnia `NewCardChoice`: częste czasowniki w czasach, końcówkach i osobach, których użytkownik prawie nie ćwiczył. Powtórki, filtry, układanie kart i Quizy działają jak dotąd. Baza zostaje w wersji 11, a zapisane rundy wznawiają się bez zmian.

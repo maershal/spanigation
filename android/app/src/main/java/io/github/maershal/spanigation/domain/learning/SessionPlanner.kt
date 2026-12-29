@@ -33,6 +33,8 @@ data class PlanRequest(
     val seed: Long,
     val version: Int = SessionPlanner.VERSION,
     val maxQuestions: Int = SessionPlanner.MAX_QUESTIONS,
+    /** How many of the questions may be new. Null means that only [maxQuestions] matters. */
+    val maxNew: Int? = null,
 )
 
 data class PlannedQuestion(
@@ -91,10 +93,11 @@ object SessionPlanner {
             val taken = chosen.mapTo(mutableSetOf()) { it.candidate.item }
             val fresh = having(ReviewStatus.NEW).filter { it.item !in taken }
             val fixed = chosen.map { it.candidate }
+            val free = freePlaces(fixed.size, request.maxQuestions, request.maxNew)
             val picked = if (request.candidates.haveVerbs()) {
-                NewCardChoice.inOrder(request.candidates, reviews = fixed).take(request.maxQuestions - fixed.size).toList()
+                NewCardChoice.inOrder(request.candidates, reviews = fixed).take(free).toList()
             } else {
-                pickNew(fixed.map { it.slot }, fresh, request.maxQuestions)
+                pickNew(fixed.map { it.slot }, fresh, free, request.maxQuestions)
             }
             chosen = chosen + picked.map { Choice(it) }
         }
@@ -120,6 +123,7 @@ object SessionPlanner {
         candidates: List<PlanCandidate>,
         today: LocalDate,
         maxQuestions: Int = MAX_QUESTIONS,
+        maxNew: Int? = null,
     ): Boolean {
         val byStatus = candidates.groupBy { ReviewSchedule.status(it.state, today) }
         val waiting = byStatus[ReviewStatus.TO_FIX].orEmpty() + byStatus[ReviewStatus.DUE].orEmpty()
@@ -127,7 +131,7 @@ object SessionPlanner {
         val fixed = reviews.map { it.slot }
         // A sentence that stands in for a failed one has the same target, so it changes neither verbs nor persons.
         val fresh = byStatus[ReviewStatus.NEW].orEmpty().map { it.slot }
-        val free = maxQuestions - fixed.size
+        val free = freePlaces(fixed.size, maxQuestions, maxNew)
         if (free == 0 || fresh.isEmpty()) return isMixed(fixed)
         if (candidates.haveVerbs()) {
             // A round that is mixed stays so whatever is added, so the choice stops as soon as that is known.
@@ -153,6 +157,11 @@ object SessionPlanner {
             spare == 1 -> newPersons.isNotEmpty()
             else -> free > 1 && ofNewVerbs.distinctBy { it.verbId }.size > 1
         }
+    }
+
+    private fun freePlaces(fixed: Int, maxQuestions: Int, maxNew: Int?): Int {
+        val free = maxQuestions - fixed
+        return if (maxNew == null) free else minOf(free, maxNew.coerceAtLeast(0))
     }
 
     private fun List<PlanCandidate>.haveVerbs() = all { it.verb != null }
@@ -190,12 +199,16 @@ object SessionPlanner {
     }
 
     /**
-     * Fills the free places of a quiz, or of forms without [PlanCandidate.verb]: first as many different verbs in the whole round as possible, then persons as
+     * Fills [free] places of a quiz, or of forms without [PlanCandidate.verb]: first as many different verbs in the whole round as possible, then persons as
      * even as possible. Solved as a flow source → verb → person → sink, because picking cards one by one
      * can waste the only verb that has some person. [fresh] is in seed order, which settles ties.
      */
-    private fun pickNew(fixed: List<FormSlot>, fresh: List<PlanCandidate>, maxQuestions: Int): List<PlanCandidate> {
-        val free = maxQuestions - fixed.size
+    private fun pickNew(
+        fixed: List<FormSlot>,
+        fresh: List<PlanCandidate>,
+        free: Int,
+        maxQuestions: Int,
+    ): List<PlanCandidate> {
         if (free == 0 || fresh.isEmpty()) return emptyList()
         // More than any possible gain in balance of persons. The sum of squares covers the fixed cards too, so the
         // number of free places alone would not be enough.

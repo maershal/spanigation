@@ -64,6 +64,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 42. **„Dodaj wszystkie” w imporcie.** Wszystkie brakujące paczki z aplikacji po jednym potwierdzeniu ([decyzja](DECISIONS.md) 343). W kodzie, po testach na emulatorze, czeka na odbiór właściciela.
 43. **Powtórki według FSRS-6.** Odstęp liczony dla każdej karty z jej historii, z jednorazowym przeliczeniem terminów i starych kopii ([decyzje](DECISIONS.md) 344–345). W kodzie, z symulatorem dwóch uczniów, po testach na emulatorze. Czeka na odbiór właściciela.
 44. **Dobór nowych form według przydatności.** Wolne miejsca w „Ćwicz” zajmują częste czasowniki w mało ćwiczonych wzorcach ([decyzja](DECISIONS.md) 346). W kodzie, po testach i pomiarze na emulatorze. Czeka na odbiór właściciela.
+45. **Dzienny limit nowych form.** Do 10 nowych form dziennie, z wyborem w opcjach ćwiczeń ([decyzja](DECISIONS.md) 347). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
 
 ## Przygotowanie treści
 
