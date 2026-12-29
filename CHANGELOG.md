@@ -1,5 +1,9 @@
 # Historia zmian
 
+## Po 0.4.0
+
+- „Ściąga” w nagłówku każdego ćwiczenia: tabela końcówek, typowe nieregularności i słowa-sygnały czasu albo tabele z przewodnika, bez wychodzenia z karty. W „Ćwicz”, quizach i „Jakie słowo pasuje?” otwarta przed odpowiedzią liczy się jako pomoc, po odpowiedzi niczego nie zmienia. W zaliczeniu poziomu i w kamieniach „Ścieżki nauki” jej nie ma.
+
 ## 0.4.0 — 2026-12-29
 
 - „Jakie słowo pasuje?” pamięta odpowiedzi. Błędne zdanie wraca pierwsze w następnej rundzie, a dobre po coraz dłuższej przerwie (FSRS). Pojedyncza runda bierze najpierw błędy, potem zdania na dziś, a na końcu nowe.
@@ -16,7 +20,6 @@
 - „Mam mało czasu” na ekranie „Dzisiaj”: runda na 3, 5 albo 10 minut z liczbą kart dobraną do Twojego tempa. Nie ma zegara i nie zmienia ustawionej długości rundy.
 - Runda zaczyna się i kończy łatwiejszą kartą, a trudne karty rzadziej stoją obok siebie. Różne osoby i czasowniki obok siebie nadal są ważniejsze.
 - Nowe ćwiczenie „Krzyżówka”: osiem form czasowników na planszy 9×9, codziennie nowa albo dowolna, z podpowiedziami i ćwiczeniem błędów.
-- „Ściąga” w nagłówku każdego ćwiczenia: tabela końcówek, typowe nieregularności i słowa-sygnały czasu albo tabele z przewodnika, bez wychodzenia z karty. W „Ćwicz” i quizach otwarta przed odpowiedzią liczy się jako pomoc, po odpowiedzi niczego nie zmienia. W zaliczeniu poziomu i w kamieniach „Ścieżki nauki” jej nie ma.
 
 ## 0.3.0 — 2026-12-27
 
