@@ -1800,7 +1800,9 @@ Tekst i opisy obrazków napisał Claude, obrazki właściciel zrobił w Muse. W�
 - `spanish-checker` dwa razy; po poprawkach bez błędów.
 - 658 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator bez błędów.
 
-Niewykonane: testy na emulatorze (`StoryNavigationTest`, `StoryFlowTest`), TalkBack, próba na telefonie.
+Emulator Android 17 (API 37), 2026-12-29: `StoryFlowTest` (6) i `StoryNavigationTest` (1), wszystkie przeszły.
+
+Niewykonane: TalkBack, próba na telefonie.
 
 ## Przypomnienia o nauce (N01, 2026-12-24)
 
