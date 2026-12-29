@@ -1,5 +1,9 @@
 # Historia zmian
 
+## Po 0.5.0
+
+- Kamień 6 „Ścieżki nauki” ma szósty odcinek, „Sekret Salamanki”, z lukami w *condicional simple* i zakazach.
+
 ## 0.5.0 — 2026-12-29
 
 - Kamień 3 „Ścieżki nauki” ma trzeci odcinek, „Latarniczka z A Coruñi”, z lukami w *imperfecto*.

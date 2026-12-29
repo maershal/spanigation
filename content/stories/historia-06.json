@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "id": "historia-06",
+  "milestone": 6,
+  "titleEs": "El secreto de Salamanca",
+  "titlePl": "Sekret Salamanki",
+  "scenes": [
+    {
+      "id": "s1",
+      "placePl": "Plaza Mayor, w południe",
+      "lines": [
+        {
+          "id": "s1.01",
+          "speaker": "narrator",
+          "es": "Ola y Diego llegan a Salamanca. Descansan en la Plaza Mayor.",
+          "pl": "Ola i Diego przyjeżdżają do Salamanki. Odpoczywają na Plaza Mayor.",
+          "gap": null
+        },
+        {
+          "id": "s1.02",
+          "speaker": "Diego",
+          "es": "Ola, ___ tu llave aquí. Hay mucha gente.",
+          "pl": "Olu, nie wyjmuj tu swojego klucza. Jest dużo ludzi.",
+          "gap": {
+            "formId": "sacar.imp.neg.2sg",
+            "answer": "no saques",
+            "whyPl": "Diego mówi do Oli na „ty”, na co wskazuje tu llave. Zakaz bierze formę z subjuntivo, a przed e pisze się qu: no saques."
+          }
+        },
+        {
+          "id": "s1.03",
+          "speaker": "Ola",
+          "es": "Tienes razón. ¿Tú qué ___ con una llave mágica?",
+          "pl": "Masz rację. A co ty byś zrobił z magicznym kluczem?",
+          "gap": {
+            "formId": "hacer.cond.2sg",
+            "answer": "harías",
+            "whyPl": "Ola pyta, co Diego by zrobił, i mówi do niego na „ty” (tú). Hacer ma w condicional skrócony temat har-: harías."
+          }
+        },
+        {
+          "id": "s1.04",
+          "speaker": "Diego",
+          "es": "Yo primero ___ a mi abuela. A ella le encantan los secretos.",
+          "pl": "Ja najpierw zadzwoniłbym do babci. Ona uwielbia sekrety.",
+          "gap": {
+            "formId": "llamar.cond.1sg",
+            "answer": "llamaría",
+            "whyPl": "Diego mówi, co sam by zrobił (yo). W condicional końcówkę dodaje się do całego bezokolicznika: llamar, llamaría."
+          }
+        },
+        {
+          "id": "s1.05",
+          "speaker": "Ola",
+          "es": "¡Qué buena idea! Después, tú y yo ___ la puerta muy despacio.",
+          "pl": "Świetny pomysł! Potem ty i ja otworzylibyśmy drzwi bardzo powoli.",
+          "gap": {
+            "formId": "abrir.cond.1pl",
+            "answer": "abriríamos",
+            "whyPl": "Tú y yo to razem „my” (nosotros). Ola wyobraża sobie, co by zrobili, więc: abrir, abriríamos."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "placePl": "Przed fasadą uniwersytetu",
+      "lines": [
+        {
+          "id": "s2.01",
+          "speaker": "narrator",
+          "es": "Muchos turistas buscan una rana en la fachada de la Universidad. Una estudiante habla con Ola y Diego.",
+          "pl": "Wielu turystów szuka żaby na fasadzie uniwersytetu. Pewna studentka zagaduje Olę i Diega.",
+          "gap": null
+        },
+        {
+          "id": "s2.02",
+          "speaker": "Lucía",
+          "es": "¿Es vuestra primera vez aquí? ___ la rana tan abajo. Está sobre una calavera.",
+          "pl": "Jesteście tu pierwszy raz? Nie szukajcie żaby tak nisko. Siedzi na czaszce.",
+          "gap": {
+            "formId": "buscar.imp.neg.2pl",
+            "answer": "No busquéis",
+            "whyPl": "Studentka mówi do dwóch osób na „wy”, na co wskazuje vuestra. Zakaz bierze formę z subjuntivo, a przed e pisze się qu: no busquéis."
+          }
+        },
+        {
+          "id": "s2.03",
+          "speaker": "Ola",
+          "es": "¡Ya la veo! Dicen que da suerte a los estudiantes.",
+          "pl": "Już ją widzę! Podobno przynosi studentom szczęście.",
+          "gap": null
+        },
+        {
+          "id": "s2.04",
+          "speaker": "Lucía",
+          "es": "Sí, yo la miro antes de cada examen. Me llamo Lucía.",
+          "pl": "Tak, patrzę na nią przed każdym egzaminem. Mam na imię Lucía.",
+          "gap": null
+        },
+        {
+          "id": "s2.05",
+          "speaker": "narrator",
+          "es": "Lucía ve la nota de Ola: «Nueve ciudades, una puerta».",
+          "pl": "Lucía widzi kartkę Oli: „Dziewięć miast, jedne drzwi”.",
+          "gap": null
+        },
+        {
+          "id": "s2.06",
+          "speaker": "Lucía",
+          "es": "¡Conozco esa frase! ¿Vosotros ___ conmigo a la biblioteca?",
+          "pl": "Znam to zdanie! Poszlibyście ze mną do biblioteki?",
+          "gap": {
+            "formId": "venir.cond.2pl",
+            "answer": "vendríais",
+            "whyPl": "Lucía uprzejmie pyta dwie osoby (vosotros), czy by z nią poszły. Pójść z osobą, która mówi, to venir, a venir ma w condicional zmieniony temat vendr-: vendríais."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "placePl": "Biblioteka",
+      "lines": [
+        {
+          "id": "s3.01",
+          "speaker": "narrator",
+          "es": "En la biblioteca, Lucía les enseña un libro muy antiguo.",
+          "pl": "W bibliotece Lucía pokazuje im bardzo starą książkę.",
+          "gap": null
+        },
+        {
+          "id": "s3.02",
+          "speaker": "Lucía",
+          "es": "Aquí pone: «La llave sola no abre la puerta. La puerta pide una historia verdadera».",
+          "pl": "Tu jest napisane: „Sam klucz nie otwiera drzwi. Drzwi proszą o prawdziwą historię”.",
+          "gap": null
+        },
+        {
+          "id": "s3.03",
+          "speaker": "Ola",
+          "es": "¡Por eso escucha! Entonces, ¿la puerta ___ escuchar la historia de nuestro viaje?",
+          "pl": "To dlatego słucha! Czyli drzwi mogłyby wysłuchać historii naszej podróży?",
+          "gap": {
+            "formId": "poder.cond.3sg",
+            "answer": "podría",
+            "whyPl": "Ola zastanawia się, co drzwi mogłyby zrobić. Po hiszpańsku la puerta to liczba pojedyncza (ella), a poder ma w condicional temat podr-: podría."
+          }
+        },
+        {
+          "id": "s3.04",
+          "speaker": "Lucía",
+          "es": "Claro. Pero tú, Ola, ___ mentiras delante de la puerta.",
+          "pl": "Jasne. Ale ty, Olu, nie kłam przed tymi drzwiami.",
+          "gap": {
+            "formId": "decir.imp.neg.2sg",
+            "answer": "no digas",
+            "whyPl": "Lucía ostrzega Olę i mówi do niej na „ty” (tú). Zakaz tworzy się od digo, z końcówką -as: no digas."
+          }
+        },
+        {
+          "id": "s3.05",
+          "speaker": "Diego",
+          "es": "¿Y R. conoce este libro?",
+          "pl": "A czy R. zna tę książkę?",
+          "gap": null
+        },
+        {
+          "id": "s3.06",
+          "speaker": "Lucía",
+          "es": "Ayer un hombre con un cuaderno amarillo leyó esta página.",
+          "pl": "Wczoraj tę stronę czytał jakiś mężczyzna z żółtym notesem.",
+          "gap": null
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "placePl": "Most rzymski, wieczorem",
+      "lines": [
+        {
+          "id": "s4.01",
+          "speaker": "narrator",
+          "es": "Por la noche, los tres pasean por el puente romano.",
+          "pl": "Wieczorem we troje spacerują po rzymskim moście.",
+          "gap": null
+        },
+        {
+          "id": "s4.02",
+          "speaker": "Diego",
+          "es": "Ola, ¿cómo empieza nuestra historia?",
+          "pl": "Olu, jak się zaczyna nasza historia?",
+          "gap": null
+        },
+        {
+          "id": "s4.03",
+          "speaker": "Ola",
+          "es": "Yo la ___ así: «Una mujer nos dejó una llave azul en Segovia».",
+          "pl": "Ja opowiedziałabym ją tak: „Pewna kobieta zostawiła nam w Segowii niebieski klucz”.",
+          "gap": {
+            "formId": "contar.cond.1sg",
+            "answer": "contaría",
+            "whyPl": "Ola mówi, jak sama by to opowiedziała (yo). W condicional o nie zmienia się w ue: contar, contaría."
+          }
+        },
+        {
+          "id": "s4.04",
+          "speaker": "Lucía",
+          "es": "Me gusta. Pero ___ en nadie: alguien sigue vuestros pasos.",
+          "pl": "Podoba mi się. Ale nikomu nie ufajcie: ktoś idzie waszym śladem.",
+          "gap": {
+            "formId": "confiar.imp.neg.2pl",
+            "answer": "no confiéis",
+            "whyPl": "Lucía ostrzega dwie osoby i mówi do nich na „wy”, na co wskazuje vuestros. Confiar jest na -ar, więc zakaz ma końcówkę -éis: no confiéis."
+          }
+        },
+        {
+          "id": "s4.05",
+          "speaker": "Ola",
+          "es": "Gracias, Lucía. Mañana vamos a Girona.",
+          "pl": "Dziękujemy, Lucía. Jutro jedziemy do Girony.",
+          "gap": null
+        },
+        {
+          "id": "s4.06",
+          "speaker": "narrator",
+          "es": "No muy lejos, un hombre cierra despacio su cuaderno amarillo.",
+          "pl": "Niedaleko jakiś mężczyzna powoli zamyka swój żółty notes.",
+          "gap": null
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "es": "¿Dónde está la rana?",
+      "pl": "Gdzie jest żaba?",
+      "options": [
+        "Sobre un libro",
+        "Sobre una calavera",
+        "Sobre un puente"
+      ],
+      "correctIndex": 1,
+      "lineId": "s2.02",
+      "whyPl": "Lucía mówi, że żaba siedzi na czaszce."
+    },
+    {
+      "id": "q2",
+      "es": "¿Qué pide la puerta?",
+      "pl": "O co proszą drzwi?",
+      "options": [
+        "Una historia verdadera",
+        "Otra llave",
+        "Un mapa nuevo"
+      ],
+      "correctIndex": 0,
+      "lineId": "s3.02",
+      "whyPl": "W starej książce jest napisane, że drzwi proszą o prawdziwą historię."
+    },
+    {
+      "id": "q3",
+      "es": "¿Quién leyó la página ayer?",
+      "pl": "Kto czytał tę stronę wczoraj?",
+      "options": [
+        "La abuela de Diego",
+        "Un turista con un mapa",
+        "Un hombre con un cuaderno amarillo"
+      ],
+      "correctIndex": 2,
+      "lineId": "s3.06",
+      "whyPl": "Lucía mówi, że wczoraj tę stronę czytał mężczyzna z żółtym notesem."
+    },
+    {
+      "id": "q4",
+      "es": "¿Adónde van mañana Ola y Diego?",
+      "pl": "Dokąd jadą jutro Ola i Diego?",
+      "options": [
+        "A Girona",
+        "A Cuenca",
+        "A Bilbao"
+      ],
+      "correctIndex": 0,
+      "lineId": "s4.05",
+      "whyPl": "Ola mówi, że jutro jadą do Girony."
+    }
+  ]
+}
