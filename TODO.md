@@ -35,7 +35,7 @@
 - [x] Odcinek 4 na emulatorze: `StoryNavigationTest` i `StoryFlowTest` (2026-12-29).
 - [x] Odcinek 5 na emulatorze: `StoryNavigationTest` i `StoryFlowTest` (2026-12-29).
 - [x] Odcinek 6 na emulatorze: `StoryNavigationTest` i `StoryFlowTest` (2026-12-29).
-- [ ] Odcinek 7 na emulatorze: `StoryNavigationTest` i `StoryFlowTest`.
+- [x] Odcinek 7 na emulatorze: `StoryNavigationTest` i `StoryFlowTest` (2026-12-29).
 - [ ] Odcinek 8 (Bilbao, konstrukcje *ir a*, *estar* + *gerundio*, *acabar de* i formy nieosobowe): tekst i opisy obrazków, potem zgoda właściciela.
 - [ ] Zgoda na dopisek o historii w `docs/01-Wymagania.md`, wiersz „Dzisiaj” w mapie ekranów.
 - [ ] Ewentualnie zapamiętywać, które odcinki są przeczytane.
