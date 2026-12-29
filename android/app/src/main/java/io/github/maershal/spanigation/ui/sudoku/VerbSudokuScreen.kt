@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.ui.sudoku
 
+import androidx.annotation.StringRes
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -109,12 +110,13 @@ fun VerbSudokuScreen(
     onImport: () -> Unit,
     onResumeRound: () -> Unit,
     modifier: Modifier = Modifier,
+    @StringRes backLabel: Int = R.string.quiz_back,
 ) {
     val content = state.content
     // Another board starts at the top of the page.
     key(state.tab, (content as? SudokuContent.Board)?.number) {
         ScreenColumn(modifier, spacing = 12.dp) {
-            ScreenHeader(stringResource(R.string.sudoku_title), R.string.quiz_back, onBack)
+            ScreenHeader(stringResource(R.string.sudoku_title), backLabel, onBack)
             SideBySide { itemModifier ->
                 for (tab in SudokuTab.entries) {
                     val name = if (tab == SudokuTab.DAILY) R.string.sudoku_daily else R.string.sudoku_custom

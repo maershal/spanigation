@@ -77,6 +77,25 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
+- „2 minuty gramatyki” na „Dzisiaj” proponują jedno krótkie ćwiczenie, inne każdego dnia. „Co pamiętasz dłużej” w „Postępach” porównuje ostatnie 7 dni z poprzednimi: formy nowe powyżej 30 dni w pamięci, czas o największej poprawie i błędy akcentu.
+
+## Gramatyka dnia i dowód postępu (2026-12-28)
+
+[Decyzja](DECISIONS.md) 350. Baza zostaje w wersji 11, `attempts`, `content/` i `docs/` bez zmian, bez nowych uprawnień i bibliotek. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Powtórek gramatyki (GR03) nie ma jeszcze w kodzie, więc karta wybiera tylko spośród czterech ćwiczeń. `VerbSudokuRepository` podaje teraz stan planszy także jako `Flow`, żeby karta zmieniła się zaraz po powrocie z Sudoku.
+
+Wykonane w chmurze:
+- 609 testów jednostkowych po połączeniu z `main`, lint bez błędów, `assembleDebug` i kompilacja testów na emulator. W pierwszym przebiegu nowy test miał złe dane; po poprawce powtórzono tylko dwie nowe klasy.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `StatsDaoTest`, `ProgressFlowTest`, `DailyGrammarTest`, `DailyGrammarNavigationTest` i testy Sudoku. Nie przeszły trzy testy `VerbSudokuFlowTest`, które nie przechodzą tam także na `main`.
+- Zrzuty obejrzane w obu motywach oraz na 320 dp z tekstem 200%.
+
+Emulator (API 37) na `fa3af24`, 181 z 181 w pierwszym przebiegu: `StatsDaoTest` 20, `ProgressFlowTest` 17, `PracticeFlowTest` 114, `MainActivityTest` 22, `DailyGrammarTest` 5, `DailyGrammarNavigationTest` 1, `HardestFormTest` 2. Później zmieniły się tylko dokumenty.
+
+Wcześniejszy przebieg na `c877b43` dał 198 z 213. Jeden błąd był w tej zmianie (powtórzony tekst w „Postępach”) i jest poprawiony. Pozostałe 14 (klawiatura, fokus okna, czas oczekiwania) się nie powtórzyło; prawdopodobną przyczyną był komunikat systemu na przeciążonym emulatorze. W tamtym przebiegu przeszły też `EndRoundTest`, `CourseFlowTest`, testy Sudoku i nawigacji luk, Domina i „Sojusznik czy zdrajca?”. Po połączeniu z `main` na emulatorze ich nie powtórzono.
+
+Wymagające właściciela: próba na telefonie i TalkBack.
+
 ## „Dodaj wszystkie” w imporcie (2026-12-26)
 
 [Decyzja](DECISIONS.md) 343. Baza, treść paczek, `docs/`, biblioteki i uprawnienia bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
