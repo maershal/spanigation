@@ -1,6 +1,6 @@
 # Plan historii na Ścieżce nauki
 
-Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańskiego, i Diego, jej hiszpański znajomy. Tekst odcinka 1 zaczęło Muse, a poprawił i sprawdził Claude. Od odcinka 2 tekst i opisy obrazków pisze Claude, a obrazki generuje właściciel w Muse. Plan jest roboczy, zatwierdzone są tylko teksty odcinków 1–4.
+Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańskiego, i Diego, jej hiszpański znajomy. Tekst odcinka 1 zaczęło Muse, a poprawił i sprawdził Claude. Od odcinka 2 tekst i opisy obrazków pisze Claude, a obrazki generuje właściciel w Muse. Plan jest roboczy, zatwierdzone są tylko teksty odcinków 1–5.
 
 1. **Segovia.** Ola przyjeżdża do Segowii, a nieznajoma kobieta zostawia jej niebieski klucz z kartką o dziewięciu miastach.
 2. **Consuegra.** Przy wiatrakach w Consuegrze Ola i Diego odkrywają, że ktoś już wcześniej szukał niebieskiego klucza.
@@ -39,3 +39,10 @@ Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańsk
 - s2: Inside a cosy tea house with pointed arches and hanging lamps. Manuel pours tea from a tall teapot into small glasses on a low round table. Ola and Diego sit on cushions and listen to him. Rafa sits in the background with his guitar.
 - s3: A simple hostel room in the evening with two single beds, a warm lamp and a dark window with white houses and a few lit windows outside. A large map with nine plain blue dots lies on a table. Ola stands by the table with her open backpack and looks shocked at a small white note in her hand. Diego looks up from the map.
 - s4: Night, a full yellow moon. Ola and Diego stand on a small balcony of a white house, Ola holds the small white note. Below, in the narrow cobbled street, small, a man in a long navy coat with a small yellow notebook walks away and looks back, his face in shadow.
+
+## Opisy obrazków odcinka 5
+
+- s1: A small bus station in the morning, plain blue sky. Diego stands in the centre and pulls his empty pockets inside out with a worried face. Ola next to him points at a plain blue bus that is driving away.
+- s2: Daytime. Ola and Diego walk across a long narrow iron footbridge high above a rocky gorge. Ola holds the railing and looks nervous, Diego smiles and points ahead. In front of them, on the edge of a cliff, old houses with wooden balconies hang over the gorge.
+- s3: A bright white museum room with wooden beams, daylight in the window and a view of the rocky gorge. Pilar holds an open small wooden box, the box is empty. Ola shows her a blue key the size of a hand, held low in front of a plain white wall. Diego stands behind Ola. An old open wardrobe in the background.
+- s4: Late afternoon, low yellow sun, the same iron footbridge. Diego kneels and holds a crumpled map with a surprised face, Ola stands next to him and looks at it. The map has only simple blue shapes. Far away at the end of the bridge, small, a man in a long navy coat walks away, seen from behind.

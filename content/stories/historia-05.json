@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "id": "historia-05",
+  "milestone": 5,
+  "titleEs": "El mapa perdido en Cuenca",
+  "titlePl": "Zgubiona mapa w Cuence",
+  "scenes": [
+    {
+      "id": "s1",
+      "placePl": "Dworzec autobusowy w Cuence, rano",
+      "lines": [
+        {
+          "id": "s1.01",
+          "speaker": "narrator",
+          "es": "Ola y Diego llegan a Cuenca por la mañana. Hace frío.",
+          "pl": "Ola i Diego przyjeżdżają rano do Cuenki. Jest zimno.",
+          "gap": null
+        },
+        {
+          "id": "s1.02",
+          "speaker": "Ola",
+          "es": "Diego, ___ tu mapa, por favor. ¿Adónde vamos primero?",
+          "pl": "Diego, wyjmij swoją mapę, proszę. Dokąd idziemy najpierw?",
+          "gap": {
+            "formId": "sacar.imp.aff.2sg",
+            "answer": "saca",
+            "whyPl": "Ola prosi Diega i mówi do niego na „ty”, na co wskazuje tu mapa. Rozkaz dla tú od czasowników na -ar kończy się na -a: saca."
+          }
+        },
+        {
+          "id": "s1.03",
+          "speaker": "narrator",
+          "es": "Diego busca en todos los bolsillos.",
+          "pl": "Diego szuka we wszystkich kieszeniach.",
+          "gap": null
+        },
+        {
+          "id": "s1.04",
+          "speaker": "Diego",
+          "es": "¡No encuentro mi mapa! Creo que está en el autobús.",
+          "pl": "Nie mogę znaleźć swojej mapy! Chyba została w autobusie.",
+          "gap": null
+        },
+        {
+          "id": "s1.05",
+          "speaker": "Ola",
+          "es": "¡El autobús ya se va! ¡___ juntos, Diego!",
+          "pl": "Autobus właśnie odjeżdża! Biegnijmy razem, Diego!",
+          "gap": {
+            "formId": "correr.imp.aff.1pl",
+            "answer": "Corramos",
+            "whyPl": "Ola zachęca do wspólnego działania: „biegnijmy”. Rozkaz dla nosotros bierze formę z subjuntivo: corramos."
+          }
+        },
+        {
+          "id": "s1.06",
+          "speaker": "narrator",
+          "es": "Es demasiado tarde. Pero el mapa original está en la nota de Ola.",
+          "pl": "Jest za późno. Ale oryginalna mapa jest na kartce Oli.",
+          "gap": null
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "placePl": "Most San Pablo",
+      "lines": [
+        {
+          "id": "s2.01",
+          "speaker": "narrator",
+          "es": "En el mapa original hay un dibujo: una casa sobre una roca.",
+          "pl": "Na oryginalnej mapie jest rysunek: dom na skale.",
+          "gap": null
+        },
+        {
+          "id": "s2.02",
+          "speaker": "Diego",
+          "es": "¡Son las Casas Colgadas! Ola, ___ a tu derecha.",
+          "pl": "To Wiszące Domy! Olu, spójrz w prawo.",
+          "gap": {
+            "formId": "mirar.imp.aff.2sg",
+            "answer": "mira",
+            "whyPl": "Diego mówi do Oli na „ty”, na co wskazuje tu derecha. Rozkaz dla tú wygląda tu jak forma él w presente: mira."
+          }
+        },
+        {
+          "id": "s2.03",
+          "speaker": "narrator",
+          "es": "Las casas están al borde de una roca, sobre el río Huécar. Sus balcones son de madera.",
+          "pl": "Domy stoją na krawędzi skały, nad rzeką Huécar. Mają drewniane balkony.",
+          "gap": null
+        },
+        {
+          "id": "s2.04",
+          "speaker": "Ola",
+          "es": "Este puente es muy alto. Tengo un poco de miedo.",
+          "pl": "Ten most jest bardzo wysoki. Trochę się boję.",
+          "gap": null
+        },
+        {
+          "id": "s2.05",
+          "speaker": "Diego",
+          "es": "Tranquila. Tú ___ despacio y respira.",
+          "pl": "Spokojnie. Ty idź powoli i oddychaj.",
+          "gap": {
+            "formId": "caminar.imp.aff.2sg",
+            "answer": "camina",
+            "whyPl": "Diego radzi Oli i mówi do niej na „ty” (tú). Caminar jest na -ar, więc rozkaz kończy się na -a: camina."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "placePl": "Muzeum w Wiszących Domach",
+      "lines": [
+        {
+          "id": "s3.01",
+          "speaker": "narrator",
+          "es": "En las Casas Colgadas hay un museo. Allí trabaja Pilar.",
+          "pl": "W Wiszących Domach jest muzeum. Pracuje w nim Pilar.",
+          "gap": null
+        },
+        {
+          "id": "s3.02",
+          "speaker": "Ola",
+          "es": "___, ¿conoce usted esta llave azul?",
+          "pl": "Przepraszam, czy zna pani ten niebieski klucz?",
+          "gap": {
+            "formId": "perdonar.imp.aff.3sg",
+            "answer": "Perdone",
+            "whyPl": "Ola zwraca się grzecznie do jednej osoby (usted), więc używa trzeciej osoby liczby pojedynczej. Perdonar: perdone."
+          }
+        },
+        {
+          "id": "s3.03",
+          "speaker": "Pilar",
+          "es": "¡Claro! ___ ustedes conmigo, por favor.",
+          "pl": "Oczywiście! Proszę pójść ze mną.",
+          "gap": {
+            "formId": "venir.imp.aff.3pl",
+            "answer": "Vengan",
+            "whyPl": "Pilar zwraca się grzecznie do dwóch osób (ustedes), więc używa trzeciej osoby liczby mnogiej. Venir: vengan."
+          }
+        },
+        {
+          "id": "s3.04",
+          "speaker": "Diego",
+          "es": "Gracias. ___ usted primero, señora.",
+          "pl": "Dziękujemy. Pani pierwsza, proszę.",
+          "gap": {
+            "formId": "pasar.imp.aff.3sg",
+            "answer": "Pase",
+            "whyPl": "Diego mówi grzecznie do jednej osoby (usted), więc używa trzeciej osoby liczby pojedynczej. Pasar: pase."
+          }
+        },
+        {
+          "id": "s3.05",
+          "speaker": "narrator",
+          "es": "Pilar abre un armario viejo. Dentro hay una caja de madera.",
+          "pl": "Pilar otwiera starą szafę. W środku jest drewniane pudełko.",
+          "gap": null
+        },
+        {
+          "id": "s3.06",
+          "speaker": "Pilar",
+          "es": "Mi llave está ahora en Segovia. Pero en la tapa pone: «La puerta también escucha».",
+          "pl": "Mój klucz jest teraz w Segowii. Ale na wieczku jest napisane: „Drzwi też słuchają”.",
+          "gap": null
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "placePl": "Most San Pablo, późnym popołudniem",
+      "lines": [
+        {
+          "id": "s4.01",
+          "speaker": "narrator",
+          "es": "Por la tarde, Ola y Diego vuelven al puente. En el suelo hay un papel.",
+          "pl": "Późnym popołudniem Ola i Diego wracają na most. Na ziemi leży jakiś papier.",
+          "gap": null
+        },
+        {
+          "id": "s4.02",
+          "speaker": "Diego",
+          "es": "¡Es mi mapa! Y hay una frase nueva.",
+          "pl": "To moja mapa! I jest na niej nowe zdanie.",
+          "gap": null
+        },
+        {
+          "id": "s4.03",
+          "speaker": "Ola",
+          "es": "Pone: «Ola y Diego, ___ a vuestra casa. La puerta es mía. R.».",
+          "pl": "Jest napisane: „Olu i Diego, wracajcie do siebie. Drzwi są moje. R.”.",
+          "gap": {
+            "formId": "volver.imp.aff.2pl",
+            "answer": "volved",
+            "whyPl": "R. zwraca się do dwóch osób na „wy”, na co wskazuje vuestra. W rozkazie dla vosotros końcowe -r bezokolicznika zmienia się w -d: volver, volved."
+          }
+        },
+        {
+          "id": "s4.04",
+          "speaker": "Diego",
+          "es": "¡Ahora R. conoce nuestro camino! ¿Qué hacemos?",
+          "pl": "Teraz R. zna naszą trasę! Co robimy?",
+          "gap": null
+        },
+        {
+          "id": "s4.05",
+          "speaker": "Ola",
+          "es": "La próxima ciudad es Salamanca. Diego, ___ juntos hasta el final.",
+          "pl": "Następne miasto to Salamanka. Diego, idźmy razem aż do końca.",
+          "gap": {
+            "formId": "seguir.imp.aff.1pl",
+            "answer": "sigamos",
+            "whyPl": "Ola zachęca do wspólnej drogi, więc mówi „my” (nosotros). Forma pochodzi z subjuntivo, a e zmienia się w i: sigamos."
+          }
+        },
+        {
+          "id": "s4.06",
+          "speaker": "Diego",
+          "es": "¡Ahora ___ tú, R.: no tenemos miedo! Bueno, un poco.",
+          "pl": "R., teraz ty posłuchaj: nie boimy się! No dobrze, trochę.",
+          "gap": {
+            "formId": "escuchar.imp.aff.2sg",
+            "answer": "escucha",
+            "whyPl": "Diego woła do jednej osoby i mówi do niej na „ty” (tú). Escuchar jest na -ar: escucha."
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "es": "¿Qué pierde Diego?",
+      "pl": "Co gubi Diego?",
+      "options": [
+        "Su mapa",
+        "La llave azul",
+        "Su mochila"
+      ],
+      "correctIndex": 0,
+      "lineId": "s1.04",
+      "whyPl": "Diego mówi, że nie może znaleźć swojej mapy i że chyba została w autobusie."
+    },
+    {
+      "id": "q2",
+      "es": "¿Dónde trabaja Pilar?",
+      "pl": "Gdzie pracuje Pilar?",
+      "options": [
+        "En un hotel",
+        "En un museo",
+        "En un autobús"
+      ],
+      "correctIndex": 1,
+      "lineId": "s3.01",
+      "whyPl": "Narrator mówi, że Pilar pracuje w muzeum w Wiszących Domach."
+    },
+    {
+      "id": "q3",
+      "es": "¿Dónde encuentran el mapa de Diego?",
+      "pl": "Gdzie znajdują mapę Diega?",
+      "options": [
+        "En el museo",
+        "En el autobús",
+        "En el puente"
+      ],
+      "correctIndex": 2,
+      "lineId": "s4.01",
+      "whyPl": "Papier leży na moście, a Diego rozpoznaje w nim swoją mapę."
+    },
+    {
+      "id": "q4",
+      "es": "¿Cuál es la próxima ciudad?",
+      "pl": "Jakie jest następne miasto?",
+      "options": [
+        "Girona",
+        "Salamanca",
+        "Sevilla"
+      ],
+      "correctIndex": 1,
+      "lineId": "s4.05",
+      "whyPl": "Ola mówi, że następne miasto to Salamanka."
+    }
+  ]
+}

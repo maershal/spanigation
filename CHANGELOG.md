@@ -4,6 +4,7 @@
 
 - Kamień 3 „Ścieżki nauki” ma trzeci odcinek, „Latarniczka z A Coruñi”, z lukami w *imperfecto*.
 - Kamień 4 „Ścieżki nauki” ma czwarty odcinek, „Nowe zdanie w Granadzie”, z lukami w *futuro simple*.
+- Kamień 5 „Ścieżki nauki” ma piąty odcinek, „Zgubiona mapa w Cuence”, z lukami w trybie rozkazującym.
 
 ## 0.4.0 — 2026-12-29
 
