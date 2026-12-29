@@ -1771,4 +1771,8 @@ Wykonane lokalnie:
 - Po dodaniu pomocy w „Jakie słowo pasuje?”: `GapQuizFlowTest` i `CrosswordFlowTest` na Robolectric w całości.
 - Zrzuty ekranu obejrzane w jasnym i ciemnym motywie oraz na 320 dp z tekstem 200%.
 
-Niewykonane: emulator, TalkBack, próba na telefonie.
+Na emulatorze, na `293dbde` (2026-12-29): 267 z 267 testów z `PracticeFlowTest`, `QuizFlowTest`, `CourseFlowTest`, `GapQuizFlowTest`, `AllyFlowTest`, `DominoFlowTest`, `VerbSudokuFlowTest`, `CrosswordFlowTest` i `MainActivityTest`. Ręcznie: ściąga w „Ćwicz” się przewija, „Wstecz” zamyka tylko ją, a wpisany tekst i karta zostają. „Zaliczenie” poziomu nie ma ikony.
+
+Do rozważenia: w „Ćwicz” z otwartą klawiaturą ikona w nagłówku i napis „Z pomocą” są poza widokiem, dopóki nie przewinie się ekranu.
+
+Niewykonane: TalkBack, próba na telefonie.

@@ -69,7 +69,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 47. **Gramatyka dnia i dowód postępu.** Karta „2 minuty gramatyki” na „Dzisiaj” i karta „Co pamiętasz dłużej” w „Postępach” ([decyzje](DECISIONS.md) 350 i 353). W kodzie, czeka na odbiór właściciela.
 48. **Krzyżówka.** Dzienna i dowolna plansza 9×9 z form czasowników ([decyzja](DECISIONS.md) 351). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
 49. **Powtórki gramatyki (GR03).** „Jakie słowo pasuje?” z kolejką FSRS i wpisywaniem, „Powtórz gramatykę” i „Opanowane” w Poradniku ([decyzja](DECISIONS.md) 354). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
-50. **Ściąga w ćwiczeniach.** Tabele czasów i przewodników w każdym ćwiczeniu, bez zaliczeń; przed odpowiedzią jako pomoc ([decyzja](DECISIONS.md) 355). W kodzie, przed testami na emulatorze.
+50. **Ściąga w ćwiczeniach.** Tabele czasów i przewodników w każdym ćwiczeniu, bez zaliczeń; przed odpowiedzią jako pomoc ([decyzja](DECISIONS.md) 355). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
 
 ## Przygotowanie treści
 
