@@ -22,10 +22,15 @@
 - [ ] Zmierzyć start rundy na telefonie w wersji release. Na emulatorze (debug) pierwszy start po otwarciu bazy trwa ok. 1,2 s, a przed zmianą 1,3–1,6 s; budżet G02 to 1 s.
 - [ ] Właściciel, na telefonie: czy pierwsze rundy z pełnego zestawu nie są za trudne. Są w nich od razu różne czasy, także *subjuntivo* i rozkazy; „Zmień zestaw” zawęża pulę.
 
+## Po spokojniejszym „Dzisiaj” i efektach (decyzje 356–357)
+- [x] Emulator: `PracticeFlowTest`, `QuizFlowTest`, `EffectsTest`, `DailyGrammarTest`, `DailyGrammarNavigationTest`, `MainActivityTest`, `SettingsRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest` (2026-12-29).
+- [ ] Zaraz po „Zakończ” „Dzisiaj” może mignąć stanem sprzed rundy. Sprawdzić na telefonie.
+- [ ] TalkBack: wybór długości rundy, wiersz zestawu i podsumowanie z płytkami.
+- [ ] Właściciel, na telefonie: siła wibracji, tempo płytek i to, czy na „Dzisiaj” niczego nie brakuje.
+
 ## Po rundzie na czas i rytmie kart (decyzje 348–349)
 - [x] Emulator: `SessionRepositoryTest`, `PracticeFlowTest`, `EndRoundTest`, `MainActivityTest` (2026-12-29).
-- [ ] TalkBack: czy przyciski „3 min · 20 kart” czyta jako jedno zdanie.
-- [ ] Właściciel, na telefonie: czy po kilku rundach „5 min” trwa mniej więcej pięć minut i czy trzy przyciski nie zagracają „Dzisiaj”.
+- [ ] Właściciel, na telefonie: czy po kilku rundach „5 min” trwa mniej więcej pięć minut.
 
 ## Po dziennym limicie nowych form (decyzja 347)
 - [x] Testy na emulatorze: `SessionRepositoryTest`, `SettingsRepositoryTest`, `PracticeFlowTest`, `BackupTest`, `RestoreTest`, `MainActivityTest` (2026-12-29).

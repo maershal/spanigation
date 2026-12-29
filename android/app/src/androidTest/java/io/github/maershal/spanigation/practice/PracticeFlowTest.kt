@@ -37,6 +37,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.click
@@ -2037,7 +2038,7 @@ class PracticeFlowTest {
         val set = FormFilter(verbIds = setOf("hacer", "tener"), changeKinds = setOf(ChangeKind.STEM, ChangeKind.IRREGULAR))
         settings.settings.update { it.copy(practiceSet = set) }
         showHome()
-        waitFor("Zmiana w temacie, Silnie nieregularna · 2 wybrane czasowniki")
+        waitFor("Wszystkie osoby · Zmiana w temacie, Silnie nieregularna · 2 wybrane czasowniki")
     }
 
     @Test
@@ -2048,7 +2049,7 @@ class PracticeFlowTest {
         }
         settings.settings.update { it.copy(practiceSet = FormFilter(regularities = setOf(Regularity.IRREGULAR), favoritesOnly = true)) }
         showHome()
-        waitFor("Tylko nieregularne · Ulubione")
+        waitFor("Wszystkie osoby · Tylko nieregularne · Ulubione")
         waitFor("6 kart")
         runBlocking { db.repository.setInPractice(PracticeTarget.VERB, "hacer", false) }
         waitFor("Wszystkie karty z tego zestawu są wyłączone z ćwiczeń.")
@@ -2113,17 +2114,23 @@ class PracticeFlowTest {
         settings.settings.update { it.copy(roundSize = 5) }
         runBlocking { db.loadStarterDeck() }
         showHome()
-        waitFor("Mam mało czasu")
-        waitFor("5 min · 33 karty")
-        waitFor("10 min · 40 kart")
+        waitFor("5 kart · Różne czasowniki i osoby")
+        compose.onNodeWithText("Zwykła").assertIsSelected()
         val before = settings.settings.value
-        tap("3 min · 20 kart")
+        for ((minutes, cards) in listOf("5 min" to "33 karty", "10 min" to "40 kart", "3 min" to "20 kart")) {
+            tap(minutes)
+            waitFor("$cards · Różne czasowniki i osoby")
+            compose.onNodeWithText(minutes).assertIsSelected()
+            compose.onNodeWithText("Zwykła").assertIsNotSelected()
+        }
+        tap("Ćwicz")
         waitFor("Wznów · karta 1/20")
-        compose.onNodeWithText("Mam mało czasu").assertDoesNotExist()
+        compose.onNodeWithText("3 min").assertDoesNotExist()
         assertEquals(before, settings.settings.value)
 
         tap("Zakończ rundę")
-        waitFor("Mam mało czasu")
+        waitFor("5 kart · Różne czasowniki i osoby")
+        compose.onNodeWithText("Zwykła").assertIsSelected()
         tap("Ćwicz")
         waitFor("Wznów · karta 1/5")
     }
@@ -2133,23 +2140,24 @@ class PracticeFlowTest {
         settings.settings.update { it.copy(newPerDay = 5) }
         runBlocking { db.loadStarterDeck() }
         showHome()
-        waitFor("3 min · 5 kart")
-        for (minutes in listOf(5, 10)) compose.onNode(hasText("$minutes min", substring = true)).assertDoesNotExist()
+        waitFor("3 min")
+        for (minutes in listOf(5, 10)) compose.onNodeWithText("$minutes min").assertDoesNotExist()
     }
 
     @Test
-    fun timesStandOneUnderAnotherOnASmallScreenWithLargeText() {
+    fun timesStandInPairsOnASmallScreenWithLargeText() {
         forcedSize = DpSize(320.dp, 560.dp)
         fontScale = 2f
         runBlocking { db.loadStarterDeck() }
         showHome()
-        val times = listOf("3 min · 20 kart", "5 min · 33 karty", "10 min · 40 kart")
+        val times = listOf("Zwykła", "3 min", "5 min", "10 min")
         times.forEach(::waitFor)
         for (time in times) {
             compose.onNodeWithText(time).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).assert(hasClickAction())
         }
-        val tops = times.map(::top)
-        assertEquals(tops.sorted().distinct(), tops)
+        assertEquals(top("Zwykła"), top("3 min"))
+        assertEquals(top("5 min"), top("10 min"))
+        assertTrue(top("3 min") < top("5 min"))
     }
 
     @Test
@@ -2158,7 +2166,6 @@ class PracticeFlowTest {
         runBlocking { db.loadStarterDeck() }
         showHome()
         waitFor("5 kart · Różne czasowniki i osoby")
-        waitFor("Do poprawy: 0 · Zaległe: 0 · Nowe: 5")
         tap("Ćwicz 5")
         waitFor("Wznów · karta 1/5")
 
@@ -2220,12 +2227,8 @@ class PracticeFlowTest {
         waitFor("Samodzielnie poprawne: 8 z 10")
         waitFor("Do powtórki z tej rundy")
         waitFor("Wszystkie zaległe błędy w tym zestawie: 12")
-        waitFor(button)
-
-        showHome()
-        waitFor(button)
         tap(button)
-        waitFor("Wznów · karta 1/10")
+        waitFor("Karta 1 z 10")
     }
 
     @Test
@@ -2330,7 +2333,6 @@ class PracticeFlowTest {
         compose.onNodeWithText("Ćwicz").assertDoesNotExist()
         tap("Zakończ rundę")
         waitFor("Ćwicz")
-        waitFor("Powtórz błędy · 1 forma")
         assertEquals("Grades are kept", 1, attempts())
     }
 

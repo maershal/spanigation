@@ -105,7 +105,7 @@ Docelowo dolny pasek ma pięć pozycji z ikoną i podpisem. Pojawia się dopiero
 
 | Sekcja | Co użytkownik może zrobić |
 |---|---|
-| **Dzisiaj** | Ćwicz → karta ↔ Książka → powrót do tej samej karty. Po ostatniej ocenie: podsumowanie. Osobno: Powtórz błędy, Zmień zestaw, Ustawienia. Opcjonalnie: Ścieżka nauki (poziomy i kamienie milowe bez blokowania ręcznego «Ćwicz»). |
+| **Dzisiaj** | Ćwicz → karta ↔ Książka → powrót do tej samej karty. Po ostatniej ocenie: podsumowanie. Osobno: Zmień zestaw, Ustawienia. Powtórz błędy jest w podsumowaniu rundy i w Postępach. Opcjonalnie: Ścieżka nauki (poziomy i kamienie milowe bez blokowania ręcznego «Ćwicz»). |
 | **Quizy** | Zdania z lukami → poziom i zestaw → pytanie → wyjaśnienie → następne pytanie lub podsumowanie. Osobno: lista dodatkowych ćwiczeń offline. |
 | **Poradnik** | Wyszukiwarka tematów (także ramek i tabel od 3 znaków, ze skokiem do sekcji) i 20 czasów, wyróżniona karta „Koniugacje i czasy” (Mapa czasów i lista czasów), zbiorczy postęp czytania i filtr nieprzeczytanych, przewodniki gramatyczne według działu lub poziomu (ze skokiem do sekcji, paskiem czytania i kartą „Dalej w dziale”) oraz oznaczanie przeczytanych. |
 | **Biblioteka** | Szukaj → hasło → wszystkie czasy lub przykłady → powrót do tej samej listy. Dodaj → ręcznie lub z paczki → podgląd → szkic → zatwierdzenie. |
@@ -126,23 +126,23 @@ czwartek, 24 grudnia
 │ ▣ ▣ ▣ ▣ ▣      z 20 na dziś                   │
 │ ▣ ▣ □ □ □      Seria: 3 dni                   │
 │ □ □ □ □ □                                     │
+│ (• Zwykła)   ( 3 min )   ( 5 min )   ( 10 min )│
 │ [                  Ćwicz                    ] │
 │        10 kart · Różne czasowniki i osoby     │
+│ Zestaw                          [Zmień zestaw]│
+│ Presente, Pretérito imperfecto                │
+│ Wszystkie osoby                               │
 └───────────────────────────────────────────────┘
-Zestaw                                [Zmień zestaw]
-Presente, Pretérito imperfecto · wszystkie osoby
-
-[ Powtórz błędy · 3 formy ]   [ Zdania z luką ]
-
-Najtrudniejsza forma ostatnio
-hacer · él/ella/usted · Pretérito imperfecto     [>]
+14 form przekroczyło w tym tygodniu 30 dni…     [>]
+Ścieżka nauki · Poziom 10 z 46                  [>]
+2 minuty gramatyki · Jakie słowo pasuje?        [>]
 
 (Dzisiaj)    Quizy    Poradnik    Biblioteka    Postępy
 ```
 
-„Wstecz" z karty wstrzymuje rundę bez oceny. Na ekranie Dzisiaj główny przycisk brzmi wtedy „Wznów · karta 4/10". Analogicznie „Wznów quiz" czeka w Quizach. Gdy nie ma błędów, zamiast nieaktywnego przycisku pojawia się „Brak błędów do powtórki". Jeśli na dziś wyczerpano materiał, pokaż najbliższy termin i „Zmień zestaw". Bez odliczania, serii dni i ekranów gratulacyjnych pomiędzy kartami.
+„Wstecz" z karty wstrzymuje rundę bez oceny. Na ekranie Dzisiaj główny przycisk brzmi wtedy „Wznów · karta 4/10". Analogicznie „Wznów quiz" czeka w Quizach. Jeśli na dziś wyczerpano materiał, pokaż najbliższy termin i „Zmień zestaw". Bez odliczania, serii dni i ekranów gratulacyjnych pomiędzy kartami.
 
-Najwyżej na ekranie stoi kobaltowe pole z celem dnia i przyciskiem „Ćwicz" lub „Wznów". Cel pokazuje ściana 20 płytek: pierwsza odpowiedź układa pierwszą, ostatnia czeka na cały cel. Czytnik ekranu słyszy w tym miejscu jedno zdanie z liczbami. Najtrudniejsza forma jest tylko nazwana, bez rozwiązania. Motyw, liczby Biblioteki, import, cofanie zmian i szczegóły wersji są w Ustawieniach, pod kołem zębatym; napis „Wersja próbna" jest tam widoczny bez rozwijania. Runda liczy najwyżej 10 kart. Historia kart nie należy do tej wersji i wymaga osobnej decyzji.
+Najwyżej na ekranie stoi kobaltowe pole z celem dnia i przyciskiem „Ćwicz" lub „Wznów". Cel pokazuje ściana 20 płytek: pierwsza odpowiedź układa pierwszą, ostatnia czeka na cały cel. Czytnik ekranu słyszy w tym miejscu jedno zdanie z liczbami. Po rundzie płytki zdobyte w tej rundzie wskakują po kolei i wita siłacz z ikony aplikacji. Dobra odpowiedź daje lekką wibrację. Na kartach nic się nie rusza. Wszystko wyłącza przełącznik „Efekty po odpowiedzi" w Ustawieniach. Motyw, liczby Biblioteki, import, cofanie zmian i szczegóły wersji są w Ustawieniach, pod kołem zębatym; napis „Wersja próbna" jest tam widoczny bez rozwijania. Runda liczy najwyżej 10 kart. Historia kart nie należy do tej wersji i wymaga osobnej decyzji.
 
 **Przypomnienie o nauce** jest domyślnie wyłączone; włącza się je w Ustawieniach. Raz dziennie, o wybranej porze, pokazuje jedno powiadomienie z liczbą dzisiejszych odpowiedzi. Nie przychodzi, gdy cel dnia jest osiągnięty, i nie straszy utratą serii. O zgodę na powiadomienia aplikacja prosi dopiero przy włączeniu, a bez niej nauka działa bez zmian. Po restarcie telefonu przypomnienie ustawia się samo.
 
@@ -468,7 +468,7 @@ kosztMiejsca(k, i) = zaokrągl(20 * (1 - szansa)) dla pierwszego i ostatniego mi
 
 Szukaj najmniejszej sumy. Przy 40 kartach koszty rytmu dają razem najwyżej 625, więc osoby i czasowniki zawsze mają pierwszeństwo. Do 12 kart wynik jest dokładny. Dłuższą rundę ułóż najpierw według samych osób i czasowników, a potem zamieniaj miejscami dowolne dwie karty, dopóki pełny koszt spada. Rytm dotyczy zwykłych rund i Quizów. Runda snajperska i Ścieżka układają karty bez niego.
 
-**Runda na czas.** Pod przyciskiem „Ćwicz" ekran Dzisiaj ma wiersz „Mam mało czasu" z rundami na 3, 5 i 10 minut i liczbą kart. To zwykła runda o innej długości: ten sam zestaw, dzienny limit nowych form i sposób odpowiadania, a ustawiona długość rundy się nie zmienia. Czas nie jest limitem: runda się nie przerywa i nie pokazuje zegara.
+**Runda na czas.** Nad przyciskiem „Ćwicz" ekran Dzisiaj ma wybór długości: zwykła, 3, 5 albo 10 minut. Liczba kart stoi pod przyciskiem, a po starcie wybór wraca do zwykłej. To zwykła runda o innej długości: ten sam zestaw, dzienny limit nowych form i sposób odpowiadania, a ustawiona długość rundy się nie zmienia. Czas nie jest limitem: runda się nie przerywa i nie pokazuje zegara.
 
 ```text
 czas karty = od poprzedniej ważnej oceny w tej samej rundzie, a dla pierwszej karty od początku rundy
@@ -479,7 +479,7 @@ założone   = w myślach 9 s, wybór 10 s, ze słuchu 11 s, na głos 12 s, wpis
 karty      = ogranicz(zaokrągl(minuty * 60 / tempo), 3, 40), nie więcej niż jest dziś dostępnych
 ```
 
-Liczą się tylko formy zadane danym sposobem, bez zdań z Quizów, testu startowego i cofniętych ocen. Gdy dwie rundy miałyby tyle samo kart, zostaje krótszy czas. Przy otwartej rundzie i przy braku kart wiersza nie ma. Założone wartości to punkt startu, nie pomiar.
+Liczą się tylko formy zadane danym sposobem, bez zdań z Quizów, testu startowego i cofniętych ocen. Gdy dwie rundy miałyby tyle samo kart, zostaje krótszy czas. Przy otwartej rundzie i przy braku kart wyboru nie ma. Założone wartości to punkt startu, nie pomiar.
 
 W Quizach przy pełnych tabelach 12 czasowników w jednym czasie wynik to **10 różnych haseł i rozkład 2-2-2-2-1-1**. Przykładowy początek: *conseguir · él* → *comer · vosotros* → *hacer · tú* → *hablar · yo*. Przy niepełnych danych nie wybieraj zachłannie: jeśli tylko *comer* ma formę *yo*, a *hablar* tylko *tú*, wybranie *comer · tú* może niepotrzebnie zepsuć rozkład.
 

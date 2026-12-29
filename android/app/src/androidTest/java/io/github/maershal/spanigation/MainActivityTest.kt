@@ -133,7 +133,9 @@ class MainActivityTest {
         assertEquals(before + 10, storedAttempts())
         tap("Zakończ")
         waitForTitle("Dzisiaj")
+        openSection("Postępy")
         waitFor("Powtórz błędy · 1 forma")
+        openSection("Dzisiaj")
         restoreTheme()
     }
 

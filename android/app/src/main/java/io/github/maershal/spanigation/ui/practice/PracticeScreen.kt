@@ -132,6 +132,7 @@ import io.github.maershal.spanigation.ui.PersonGrid
 import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.SignalRightAnswer
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.TenseTile
 import io.github.maershal.spanigation.ui.badgeLabel
@@ -141,6 +142,7 @@ import io.github.maershal.spanigation.ui.cheatsheet.CheatTopic
 import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.pronounsLabel
+import io.github.maershal.spanigation.ui.rememberRightSignal
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.textHeight
@@ -446,6 +448,7 @@ private fun ColumnScope.Question(
     onOptions: () -> Unit,
 ) {
     val stage = card.stage
+    SignalRightAnswer(card.key, (stage as? CardStage.Checked)?.let { it.feedback is Feedback.Right })
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
@@ -1157,11 +1160,15 @@ internal fun SelfAssessment(
     onRate: (knewIt: Boolean) -> Unit,
 ) {
     val palette = LocalPalette.current
+    val signal = rememberRightSignal()
     Column(modifier, Arrangement.spacedBy(8.dp)) {
         Text(stringResource(question), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
         SideBySide { itemModifier ->
             RateButton(R.drawable.ic_repeat, stringResource(R.string.practice_again), palette.error, enabled, itemModifier) { onRate(false) }
-            RateButton(R.drawable.ic_check, stringResource(R.string.practice_knew), palette.success, enabled, itemModifier) { onRate(true) }
+            RateButton(R.drawable.ic_check, stringResource(R.string.practice_knew), palette.success, enabled, itemModifier) {
+                signal()
+                onRate(true)
+            }
         }
     }
 }

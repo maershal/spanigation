@@ -61,6 +61,9 @@
     <string name="theme_dark">Ciemny</string>
     <string name="theme_save_failed">Nie udało się zapisać motywu. Został poprzedni.</string>
     <string name="theme_retry">Ponów zapis motywu</string>
+    <string name="effects_title">Efekty po odpowiedzi</string>
+    <string name="effects_label">Ruch, wibracja i siłacz</string>
+    <string name="effects_about">Płytki celu wpadają po kolei, dobra odpowiedź lekko wibruje, a na końcu rundy wita Cię siłacz.</string>
 
     <string name="reminder_title">Przypomnienie</string>
     <string name="reminder_switch">Przypominaj o nauce</string>
@@ -98,19 +101,17 @@
     <string name="goal_tiles_about">Każda płytka pokazuje, jaki czas ćwiczysz.</string>
     <string name="today_streak">Seria: %1$s</string>
     <string name="today_more_tenses">\u0020i jeszcze %1$d</string>
-    <string name="today_hardest">Najtrudniejsza forma ostatnio</string>
     <string name="today_set_title">Zestaw</string>
     <string name="today_mixed">Różne czasowniki i osoby</string>
-    <string name="today_breakdown">Do poprawy: %1$d · Zaległe: %2$d · Nowe: %3$d</string>
     <string name="today_start">Ćwicz</string>
     <string name="today_start_short">Ćwicz %1$d</string>
+    <string name="today_usual">Zwykła</string>
     <string name="today_resume">Wznów · karta %1$d/%2$d</string>
     <string name="today_end_round">Zakończ rundę</string>
     <string name="today_end_round_hint">Oceny z tej rundy pozostaną zapisane.</string>
     <string name="today_all_done">Na dziś wszystko. Najbliższa powtórka: %1$s.</string>
     <string name="today_new_done">Dzisiejsze nowe formy masz już za sobą.</string>
     <string name="today_new_done_due">Dzisiejsze nowe formy masz już za sobą. Najbliższa powtórka: %1$s.</string>
-    <string name="today_little_time">Mam mało czasu</string>
     <string name="today_minutes">%1$d min</string>
     <string name="today_more_new">Ćwicz więcej nowych</string>
     <string name="today_nothing">Brak materiałów do ćwiczeń.</string>
@@ -147,8 +148,6 @@
     <string name="today_grammar_ally">Czy polska podpowiedź pomoże, czy wpuści w maliny?</string>
     <string name="today_grammar_sudoku">Dzisiejsza plansza.</string>
     <string name="today_grammar_crossword">Wpisz formy, które się krzyżują.</string>
-    <string name="today_grammar_start">Zacznij</string>
-    <string name="today_grammar_other">Inne ćwiczenie</string>
     <string name="cards_one">%1$d karta</string>
     <string name="cards_few">%1$d karty</string>
     <string name="cards_many">%1$d kart</string>
@@ -1042,6 +1041,8 @@
     <string name="sniper_close">Zamknij</string>
 
     <string name="summary_title">Koniec sesji</string>
+    <string name="summary_strong">Mocna runda!</string>
+    <string name="summary_done">Runda zrobiona!</string>
     <string name="summary_score">Samodzielnie poprawne: %1$d z %2$d</string>
     <string name="summary_no_answers">Jeszcze bez odpowiedzi</string>
     <string name="summary_self_assessed">Samoocena</string>

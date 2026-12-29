@@ -2,6 +2,8 @@
 
 ## Po 0.4.0
 
+- „Dzisiaj” jest spokojniejsze. Długość rundy (zwykła, 3, 5 albo 10 minut) wybiera się tuż nad „Ćwicz”, zestaw zajmuje jeden krótki wiersz, a niżej zostają Ścieżka i „2 minuty gramatyki”. „Powtórz błędy” i trudne formy są w „Postępach”, a zdania z luką w „Quizach”.
+- Po rundzie płytki celu dnia wskakują po kolei i wita siłacz z ikony aplikacji. Dobra odpowiedź daje lekką wibrację (od Androida 11). Wszystko wyłącza jeden przełącznik „Efekty po odpowiedzi” w „Ustawieniach”.
 - „Ściąga” w nagłówku każdego ćwiczenia: tabela końcówek, typowe nieregularności i słowa-sygnały czasu albo tabele z przewodnika, bez wychodzenia z karty. W „Ćwicz”, quizach i „Jakie słowo pasuje?” otwarta przed odpowiedzią liczy się jako pomoc, po odpowiedzi niczego nie zmienia. W zaliczeniu poziomu i w kamieniach „Ścieżki nauki” jej nie ma.
 
 ## 0.4.0 — 2026-12-29

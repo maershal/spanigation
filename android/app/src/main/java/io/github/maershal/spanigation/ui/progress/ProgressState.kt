@@ -73,6 +73,9 @@ data class DailyGoal(val answers: Int, val goal: Int) {
             else -> (answers * TILES / goal).coerceAtLeast(1)
         }
 
+    /** The same day before its last [count] answers. */
+    fun before(count: Int): DailyGoal = copy(answers = (answers - count).coerceAtLeast(0))
+
     /**
      * A tense for each of the [tiles], in the order of answering. Answers stand for equal parts of the day when there
      * are more or fewer of them than tiles. Null for every tile when the tenses are not known.

@@ -5,10 +5,8 @@ import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.course.CourseSummary
 import io.github.maershal.spanigation.domain.exercises.GrammarExercise
 import io.github.maershal.spanigation.domain.learning.AnswerPace
-import io.github.maershal.spanigation.domain.learning.HardForm
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
-import io.github.maershal.spanigation.domain.learning.ProgressPeriod
 import io.github.maershal.spanigation.domain.learning.ProgressRepository
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRepository
@@ -50,8 +48,8 @@ data class HomeState(
     val command: CommandState = CommandState(),
     /** Null until today's answers have been counted, or when they cannot be. */
     val wall: GoalWall? = null,
-    /** Null until they have been counted, which takes longer than the rest, or when they cannot be. */
-    val recent: Recent? = null,
+    /** Days in a row with an answer. Null until they have been counted, or when they cannot be. */
+    val streak: Int? = null,
     /** Null until it has been read, or when the library has no forms for the path. */
     val course: CourseSummary? = null,
     /** Null until it is known, and then nothing is proposed. */
@@ -59,9 +57,6 @@ data class HomeState(
     /** Null until it has been counted, or when it cannot be. */
     val insight: WeeklyInsight? = null,
 )
-
-/** Days in a row with an answer, and the form that went worst in the last week, if any did. */
-data class Recent(val streak: Int, val hardest: HardForm?)
 
 sealed interface PracticeInfo {
     data object Loading : PracticeInfo
@@ -135,13 +130,8 @@ class HomeViewModel(
             .onStart { emit(null) }
             .catch { emit(null) }
 
-    private val recent: Flow<Recent?> =
-        // All of the progress would be read again after every answer, for these two alone.
-        combine<_, _, Recent?>(progress.streak, progress.hardestForm(ProgressPeriod.WEEK)) { streak, hardest ->
-            Recent(streak.current, hardest)
-        }
-            .onStart { emit(null) }
-            .catch { emit(null) }
+    // All of the progress would be read again after every answer, for this alone.
+    private val streak: Flow<Int?> = progress.streak.map { it.current }.orNull()
 
     /** Parts that the rest of the screen does not wait for. */
     private data class Extras(val course: CourseSummary?, val grammar: GrammarExercise?, val insight: WeeklyInsight?)
@@ -149,24 +139,24 @@ class HomeViewModel(
     private val extras: Flow<Extras> = combine(course.orNull(), grammar.orNull(), progress.weeklyInsight.orNull(), ::Extras)
 
     val state: StateFlow<HomeState> =
-        combine(deck, practice, command, wall, recent) { deck, practice, command, wall, recent ->
-            HomeState(deck.first, deck.second, practice, command, wall, recent)
+        combine(deck, practice, command, wall, streak) { deck, practice, command, wall, streak ->
+            HomeState(deck.first, deck.second, practice, command, wall, streak)
         }.combine(extras) { state, extras -> state.copy(course = extras.course, grammar = extras.grammar, insight = extras.insight) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
 
     /** Opens the stored round; a second tap finds the round planned by the first one. */
-    fun start(correctionsOnly: Boolean) = start(correctionsOnly, isLimited = true)
+    fun start() = start(isLimited = true)
 
     /** The user wants new forms although today's are done. */
-    fun startBeyondLimit() = start(correctionsOnly = false, isLimited = false)
+    fun startBeyondLimit() = start(isLimited = false)
 
     /** An ordinary round, only with another number of cards. The settings stay as they are. */
-    fun startTimed(round: TimedRound) = start(correctionsOnly = false, isLimited = true, cards = round.cards)
+    fun startTimed(round: TimedRound) = start(isLimited = true, cards = round.cards)
 
-    private fun start(correctionsOnly: Boolean, isLimited: Boolean, cards: Int? = null) = execute {
+    private fun start(isLimited: Boolean, cards: Int? = null) = execute {
         val chosen = settings.settings.first()
         val request = SessionRequest(
-            ItemKind.FORM, SessionFilter(chosen.practiceSet), correctionsOnly, chosen.answerMethod,
+            ItemKind.FORM, SessionFilter(chosen.practiceSet), correctionsOnly = false, chosen.answerMethod,
             cards ?: chosen.roundSize,
             chosen.newPerDay.takeIf { isLimited },
         )

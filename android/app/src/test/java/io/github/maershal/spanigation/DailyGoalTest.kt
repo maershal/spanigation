@@ -31,4 +31,11 @@ class DailyGoalTest {
     fun tilesWithoutKnownTensesStayPlain() {
         assertEquals(List(10) { null }, DailyGoal(10, 20).tileCategories(emptyList()))
     }
+
+    @Test
+    fun wallBeforeARoundHasTheTilesOfEarlierAnswers() {
+        assertEquals(4, DailyGoal(14, 20).before(10).tiles)
+        assertEquals("The round began yesterday", 0, DailyGoal(3, 20).before(10).tiles)
+        assertEquals(20, DailyGoal(35, 20).before(10).tiles)
+    }
 }

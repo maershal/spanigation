@@ -27,6 +27,8 @@ data class Settings(
     /** Graded answers a day, one of [DAILY_GOALS]. */
     val dailyGoal: Int = 20,
     val reminder: Reminder = Reminder(),
+    /** Movement, vibration and the picture that go with answers. They never carry information of their own. */
+    val effects: Boolean = true,
 ) {
     companion object {
         val SPEECH_RATES = listOf(0.75f, 1f, 1.25f)
@@ -106,4 +108,6 @@ interface SettingsRepository {
     suspend fun setDailyGoal(goal: Int)
 
     suspend fun setReminder(reminder: Reminder)
+
+    suspend fun setEffects(isOn: Boolean)
 }
