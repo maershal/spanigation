@@ -1787,7 +1787,7 @@ Niewykonane: TalkBack, próba na telefonie.
 
 ## Ściąga w ćwiczeniach (2026-12-29)
 
-[Decyzja](DECISIONS.md) 355. Baza, wymagania w `docs/` i treść hiszpańska bez zmian. Ściąga pokazuje tylko zatwierdzone już tabele i przewodniki, dlatego `spanish-checker` nie był potrzebny.
+[Decyzja](DECISIONS.md) 355. Baza i treść hiszpańska bez zmian. Zasadę pomocy dopisano do wymagań za zgodą właściciela z 2026-12-29. Ściąga pokazuje tylko zatwierdzone już tabele i przewodniki, dlatego `spanish-checker` nie był potrzebny.
 
 - W „Ćwicz”, quizach i quizie kroku „Ścieżki nauki” pomoc jest zapisana, zanim ściąga cokolwiek pokaże. Ukryty czas nie jest zdradzany: otwiera się lista wszystkich czasów.
 - W „Jakie słowo pasuje?” też jest pomocą: dobra odpowiedź po ściądze wraca do powtórki jak błąd.

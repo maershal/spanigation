@@ -371,7 +371,7 @@ Wersja 2 liczy odstęp dla każdej karty osobno, algorytmem **FSRS-6** z domyśl
 
 **Szczebel tylko opisuje odstęp.** Po trafieniu to liczba progów 1, 3, 7, 14, 30, 60, 120 dni nie większych niż odstęp, np. 2 dni to szczebel 1, 9 dni to 3, 46 dni to 5. Korzystają z niego Postępy i mapa opanowania. O terminie nie decyduje.
 
-Pomoc jest trwałą flagą bieżącego wystąpienia. Ustaw ją, gdy przed samodzielną odpowiedzią pokazano rozwiązanie w książce lub odsłoniono dodatkową podpowiedź. Zwykłe wskazówki wybranego poziomu, klawiatura z akcentami i otwarcie książki **po** odkryciu lub sprawdzeniu nie są pomocą. Błąd z pomocą zachowuje obie informacje, lecz trafia do kolejki tylko raz.
+Pomoc jest trwałą flagą bieżącego wystąpienia. Ustaw ją, gdy przed samodzielną odpowiedzią pokazano rozwiązanie w książce lub odsłoniono dodatkową podpowiedź. Zwykłe wskazówki wybranego poziomu, klawiatura z akcentami i otwarcie książki **po** odkryciu lub sprawdzeniu nie są pomocą. Pomocą jest też ściąga otwarta przed odpowiedzią. W zaliczeniu poziomu i w kamieniach ściągi nie ma. Błąd z pomocą zachowuje obie informacje, lecz trafia do kolejki tylko raz.
 
 Porównaj cały wpis z każdą dopuszczoną odpowiedzią po normalizacji Unicode NFC, zamianie liter na małe, obcięciu skrajnych i scaleniu wielokrotnych spacji. Jeśli nic nie pasuje, sprawdź najpierw, czy wpis jest inną znaną formą tego samego hasła. Jeśli tak, zaklasyfikuj pomyłkę formy. W przeciwnym razie porównaj wersje bez akcentu ostrego nad samogłoskami. Nie usuwaj wszystkich znaków diakrytycznych: `ñ ≠ n`, `ü ≠ u`. Dla *teneis* pokaż **tenéis**. Dla *hablo* zamiast *habló* podaj osobę i czas wpisanej formy.
 
