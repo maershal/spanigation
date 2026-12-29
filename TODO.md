@@ -23,7 +23,8 @@
 - [ ] Właściciel, na telefonie: czy pierwsze rundy z pełnego zestawu nie są za trudne. Są w nich od razu różne czasy, także *subjuntivo* i rozkazy; „Zmień zestaw” zawęża pulę.
 
 ## Po spokojniejszym „Dzisiaj” i efektach (decyzje 356–357)
-- [ ] Emulator: `PracticeFlowTest`, `QuizFlowTest`, `EffectsTest`, `DailyGrammarTest`, `DailyGrammarNavigationTest`, `MainActivityTest`, `SettingsRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest`.
+- [x] Emulator: `PracticeFlowTest`, `QuizFlowTest`, `EffectsTest`, `DailyGrammarTest`, `DailyGrammarNavigationTest`, `MainActivityTest`, `SettingsRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest` (2026-12-29).
+- [ ] Zaraz po „Zakończ” „Dzisiaj” może mignąć stanem sprzed rundy. Sprawdzić na telefonie.
 - [ ] TalkBack: wybór długości rundy, wiersz zestawu i podsumowanie z płytkami.
 - [ ] Właściciel, na telefonie: siła wibracji, tempo płytek i to, czy na „Dzisiaj” niczego nie brakuje.
 

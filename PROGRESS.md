@@ -128,7 +128,11 @@ Wykonane w chmurze:
 - Na symulowanym Androidzie (Robolectric), poza repozytorium i przed tym połączeniem: 372 testy ekranów, ustawień i kopii. Po poprawkach nie przechodzi sześć: cztery z `PracticeFlowTest` nie przechodzą też bez tej zmiany, a `turnedPhoneKeepsTheQueryAndTheSections` i `MigrationTest` to znane ograniczenia symulacji.
 - Zrzuty „Dzisiaj”, podsumowania i „Ustawień” obejrzane; „Dzisiaj” i podsumowanie w obu motywach oraz na 320 dp z tekstem 200%.
 
-Niewykonane: emulator, telefon (w tym wibracja), TalkBack.
+Wykonane na emulatorze (Android 17, API 37), na `d5338d8`: 272 testy z klas `EffectsTest`, `DailyGrammarTest`, `DailyGrammarNavigationTest`, `EndRoundTest`, `PracticeFlowTest`, `QuizFlowTest`, `ProgressFlowTest`, `SettingsRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest` i `MainActivityTest`. 271 przeszło od razu, a `EffectsTest.switchedOffTheWallIsWholeAtOnce` w powtórce: za pierwszym razem przekroczył czas robienia zrzutu ekranu. Ręcznie: wybór „5 min”, koniec rundy z efektami i bez nich, przełącznik w „Ustawieniach”, bez awarii.
+
+Na świeżej instalacji widać tylko „Zwykła” i „3 min”, bo przy limicie 10 nowych form dłuższe rundy miałyby tyle samo kart (tak mówi specyfikacja). Raz, tuż po „Zakończ”, „Dzisiaj” pokazało przez chwilę stan sprzed rundy; na `main` ekran działa tak samo.
+
+Niewykonane: cały zestaw na emulatorze, telefon (w tym wibracja), TalkBack.
 
 ## Powtórki gramatyki (GR03, 2026-12-28)
 

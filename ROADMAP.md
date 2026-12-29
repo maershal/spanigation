@@ -70,7 +70,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 48. **Krzyżówka.** Dzienna i dowolna plansza 9×9 z form czasowników ([decyzja](DECISIONS.md) 351). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
 49. **Powtórki gramatyki (GR03).** „Jakie słowo pasuje?” z kolejką FSRS i wpisywaniem, „Powtórz gramatykę” i „Opanowane” w Poradniku ([decyzja](DECISIONS.md) 354). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
 50. **Ściąga w ćwiczeniach.** Tabele czasów i przewodników w każdym ćwiczeniu, bez zaliczeń; przed odpowiedzią jako pomoc ([decyzja](DECISIONS.md) 355). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
-51. **Spokojniejsze „Dzisiaj” i efekty po odpowiedzi.** Długość rundy nad „Ćwicz”, mniej skrótów, płytki wpadające po kolei, wibracja i siłacz po rundzie ([decyzje](DECISIONS.md) 356–357). W kodzie, po testach w chmurze. Czeka na testy na emulatorze i odbiór właściciela.
+51. **Spokojniejsze „Dzisiaj” i efekty po odpowiedzi.** Długość rundy nad „Ćwicz”, mniej skrótów, płytki wpadające po kolei, wibracja i siłacz po rundzie ([decyzje](DECISIONS.md) 356–357). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
 
 ## Przygotowanie treści
 
