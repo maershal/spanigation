@@ -11,7 +11,7 @@
 - [x] Talia startowa zatwierdzona i włączona. Wersja próbna, która wczytała ją wcześniej jako przykład, zachowa stare oznaczenie do wyczyszczenia danych.
 - [ ] Opcjonalne uwagi subagenta do talii: przykład w pułapce i kontrast z *perfecto compuesto* w notce, pełniejsze znaczenia *aprender* i *conseguir*, powód pisowni *hizo*, zbieżność form *nosotros* z presente.
 
-## Po powtórkach gramatyki (decyzja 347)
+## Po powtórkach gramatyki (decyzja 351)
 - [ ] Emulator: `MigrationTest`, `RestoreTest`, `BackupTest`, `GuideHubFlowTest`, `GapQuizFlowTest`, `GapQuizNavigationTest`, `GrammarFlowTest`.
 - [ ] Właściciel, na telefonie: przed aktualizacją zrobić kopię prywatną, bo baza przechodzi do wersji 12.
 - [ ] Właściciel, na telefonie: kilka rund z wpisywaniem, z klawiaturą i paskiem akcentów; z TalkBackiem, czy przed odpowiedzią nie słychać szukanego słowa.
@@ -21,6 +21,17 @@
 - [x] Emulator: `SessionRepositoryTest`, `PracticeStorageTest`, `PracticeFlowTest` oraz pomiar startu rundy i odświeżenia „Dzisiaj” przed zmianą i po niej (2026-12-28).
 - [ ] Zmierzyć start rundy na telefonie w wersji release. Na emulatorze (debug) pierwszy start po otwarciu bazy trwa ok. 1,2 s, a przed zmianą 1,3–1,6 s; budżet G02 to 1 s.
 - [ ] Właściciel, na telefonie: czy pierwsze rundy z pełnego zestawu nie są za trudne. Są w nich od razu różne czasy, także *subjuntivo* i rozkazy; „Zmień zestaw” zawęża pulę.
+
+## Po rundzie na czas i rytmie kart (decyzje 348–349)
+- [x] Emulator: `SessionRepositoryTest`, `PracticeFlowTest`, `EndRoundTest`, `MainActivityTest` (2026-12-29).
+- [ ] TalkBack: czy przyciski „3 min · 20 kart” czyta jako jedno zdanie.
+- [ ] Właściciel, na telefonie: czy po kilku rundach „5 min” trwa mniej więcej pięć minut i czy trzy przyciski nie zagracają „Dzisiaj”.
+
+## Po dziennym limicie nowych form (decyzja 347)
+- [x] Testy na emulatorze: `SessionRepositoryTest`, `SettingsRepositoryTest`, `PracticeFlowTest`, `BackupTest`, `RestoreTest`, `MainActivityTest` (2026-12-29).
+- [ ] `MainActivityTest.restoredBackupBringsTheRoundBack` bywa za wolny na obciążonym emulatorze: czeka 90 s na kopię, a zaliczony przebieg trwał 154 s.
+- [ ] Obejrzeć „Nowe formy dziennie” w opcjach ćwiczeń i komunikat o wyczerpanym limicie na 320 dp z tekstem 200% i z TalkBackiem.
+- [ ] Właściciel, na telefonie: czy 10 nowych form dziennie to dobra liczba, obok zaległych powtórek i celu dnia.
 
 ## Po ochronie szkicu (02a)
 - [x] 96 testów na emulatorze (2026-12-22).
@@ -538,3 +549,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Właściciel, na telefonie: przed aktualizacją zrobić kopię prywatną. Po niej liczba kart i ocen ma być ta sama, a „Dzisiaj” ma od razu pokazać przeliczone terminy.
 - [ ] Właściciel: odtworzyć starą kopię prywatną w wersji próbnej.
 - [ ] Od około 1000 powtórek rozważyć dopasowanie wag do własnej historii.
+
+## Po gramatyce dnia i dowodzie postępu
+- [ ] Dodać krzyżówkę do rotacji karty „2 minuty gramatyki”, gdy trafi do `main`.
+- [x] Podłączyć zaległe powtórki gramatyki (GR03) jako pierwszy wybór karty „2 minuty gramatyki”.
+- [ ] Na telefonie właściciela: czy liczby w „Co pamiętasz dłużej” zgadzają się z odczuciem i czy „Dzisiaj” nie jest za długie.
+- [ ] Na telefonie z TalkBackiem: wiersz pod celem dnia, karta ćwiczenia i nazwa czasu w karcie postępu (hiszpański głos).

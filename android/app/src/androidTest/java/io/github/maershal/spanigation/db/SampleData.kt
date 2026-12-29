@@ -159,6 +159,7 @@ class SampleData(private val db: TestDatabase) {
             setSpeechRate(0.75f)
             setAutoPlayTts(true)
             setRoundSize(15)
+            setNewPerDay(null)
             setDailyGoal(50)
             setReminder(Reminder(isOn = true, time = LocalTime.of(7, 5)))
         }
@@ -176,7 +177,7 @@ class SampleData(private val db: TestDatabase) {
             "verbs",
         )
 
-        /** All 13 keys. The practice set is compared as text, so a new filter field has to be added here. */
+        /** All 14 keys. The practice set is compared as text, so a new filter field has to be added here. */
         val SETTINGS: Map<String, StoredPreference> = mapOf(
             "theme" to StringValue("DARK"),
             "answer_method" to StringValue("TYPED"),
@@ -188,6 +189,7 @@ class SampleData(private val db: TestDatabase) {
             "speech_rate" to FloatValue(0.75f),
             "auto_play_tts" to BooleanValue(true),
             "round_size" to IntValue(15),
+            "new_per_day" to IntValue(0),
             "daily_goal" to IntValue(50),
             "reminder_on" to BooleanValue(true),
             "reminder_minute" to IntValue(425),

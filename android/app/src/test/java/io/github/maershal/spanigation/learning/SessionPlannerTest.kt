@@ -15,6 +15,7 @@ import io.github.maershal.spanigation.domain.learning.SessionPlanner
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.isMixed
 import java.time.LocalDate
+import kotlin.math.roundToInt
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -64,7 +65,7 @@ class SessionPlannerTest {
     @Test
     fun tenQuestionsArePlannedAsInVersionOne() {
         assertEquals(VERSION_ONE_SEED_7, plan(starter, seed = 7).map { "${it.item.id}/${it.pronoun}" })
-        for (earlier in 1..2) {
+        for (earlier in 1..3) {
             assertThrows(IllegalArgumentException::class.java) {
                 SessionPlanner.plan(PlanRequest(ItemKind.FORM, starter, false, today, 7, version = earlier))
             }
@@ -146,6 +147,84 @@ class SessionPlannerTest {
         val due = List(8) { card("due$it", Person.THIRD_PLURAL).copy(state = state(1, "2026-12-01", it + 1L)) }
         val pool = due + card("nuevo", Person.THIRD_PLURAL) + card("due0", Person.FIRST_SINGULAR) + card("due1", Person.SECOND_SINGULAR)
         for (seed in 0L until 50) assertTrue("seed $seed", plan(pool, seed).any { it.slot.verbId == "nuevo" })
+    }
+
+    // Rhythm
+
+    /** One of these: waiting for correction, new, or known with some chance. */
+    private fun chances(random: Random, size: Int) = List(size) {
+        when (random.nextInt(4)) {
+            0 -> 0.4
+            1 -> 0.5
+            else -> 0.6 + 0.4 * random.nextDouble()
+        }
+    }
+
+    private fun rhythm(cards: List<PlanCandidate>) =
+        cards.first().chance + cards.last().chance to cards.zipWithNext().count { (a, b) -> a.chance < 0.6 && b.chance < 0.6 }
+
+    /** Compared with the order of the same cards by persons and verbs alone. */
+    @Test
+    fun rhythmSparesPersonsAndVerbsAndSetsHardCardsApart() {
+        for (size in listOf(8, 20)) {
+            val random = Random(size)
+            val results = List(500) { round ->
+                val chances = chances(random, size)
+                val cards = irregularPool(random, size, verbs = size / 2).mapIndexed { index, card -> card.copy(chance = chances[index]) }
+                val before = SessionPlanner.arrange(cards, withRhythm = false).map { cards[it] }
+                val after = SessionPlanner.arrange(cards, withRhythm = true).map { cards[it] }
+                assertEquals("$size, round $round", cards.toSet(), after.toSet())
+                val costs = listOf(before, after).map { row -> orderCost(row.map { it.slot }) }
+                assertTrue("$size, round $round: $costs", costs[1] == costs.asSequence().smallest())
+                listOf(before, after).map(::rhythm)
+            }
+            fun ends(which: Int) = results.sumOf { it[which].first } / results.size / 2
+            fun hardPairs(which: Int) = results.sumOf { it[which].second }.toDouble() / results.size
+            println("$size cards: chance at the ends %.3f -> %.3f, hard pairs %.2f -> %.2f".format(ends(0), ends(1), hardPairs(0), hardPairs(1)))
+            assertTrue("$size: ends", ends(1) > ends(0) + 0.05)
+            assertTrue("$size: hard pairs", hardPairs(1) < hardPairs(0) * 0.8)
+        }
+    }
+
+    /** Compares the whole cost with every possible order. */
+    @Test
+    fun shortRoundHasTheBestRhythm() {
+        val random = Random(9)
+        fun cost(cards: List<PlanCandidate>): Int {
+            val (persons, verbs) = orderCost(cards.map { it.slot })
+            val ends = listOf(cards.first(), cards.last()).sumOf { (20 * (1 - it.chance)).roundToInt() }
+            return 10_000 * (100 * persons + verbs) + 15 * rhythm(cards).second + ends
+        }
+        repeat(200) { round ->
+            val chances = chances(random, 7)
+            val pool = irregularPool(random, size = 2 + random.nextInt(6), verbs = 1 + random.nextInt(4))
+                .mapIndexed { index, card -> card.copy(chance = chances[index]) }
+            val best = pool.permutations().minOf(::cost)
+            val planned = plan(pool, seed = round.toLong()).map { question -> pool.first { it.item == question.item } }
+            assertEquals("pool $round", best, cost(planned))
+        }
+    }
+
+    @Test
+    fun namedFormsIgnoreTheChances() {
+        val random = Random(3)
+        for (size in listOf(8, 20)) {
+            val cards = irregularPool(random, size, verbs = 10)
+            val chances = chances(random, size)
+            val known = cards.mapIndexed { index, card -> card.copy(chance = chances[index]) }
+            for (seed in 0L until 50) assertEquals(SessionPlanner.planAll(cards, seed), SessionPlanner.planAll(known, seed))
+        }
+    }
+
+    @Test
+    fun longestRoundIsArrangedQuickly() {
+        val random = Random(4)
+        val rounds = List(50) { irregularPool(random, size = 40, verbs = 12).zip(chances(random, 40)) { card, chance -> card.copy(chance = chance) } }
+        val started = System.nanoTime()
+        for (cards in rounds) assertEquals(40, SessionPlanner.arrange(cards, withRhythm = true).toSet().size)
+        val millis = (System.nanoTime() - started) / 1_000_000
+        println("50 rounds of 40 cards arranged in $millis ms")
+        assertTrue("50 rounds took $millis ms", millis < 5_000)
     }
 
     // Priorities

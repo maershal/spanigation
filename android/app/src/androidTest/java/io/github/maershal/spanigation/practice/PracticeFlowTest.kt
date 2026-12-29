@@ -1172,8 +1172,10 @@ class PracticeFlowTest {
         tapOption("Czytaj odpowiedź od razu po jej pokazaniu")
         tapOption("Wolniej")
         tapOption("15 kart")
+        tapOption("Do 20")
         val chosen = Settings(
             hideTranslation = true, accentPolicy = AccentPolicy.RETRY_ONCE, speechRate = 0.75f, autoPlayTts = true, roundSize = 15,
+            newPerDay = 20,
         )
         compose.waitUntil(TIMEOUT) { settings.settings.value == chosen }
         compose.onNodeWithText("15 kart").assertIsSelected()
@@ -2051,6 +2053,77 @@ class PracticeFlowTest {
         }
         waitFor("Na dziś wszystko. Najbliższa powtórka: 22 grudnia.")
         compose.onNodeWithText("Nowa runda").assertDoesNotExist()
+    }
+
+    @Test
+    fun roundForAFewMinutesLeavesTheUsualLengthAlone() {
+        settings.settings.update { it.copy(roundSize = 5) }
+        runBlocking { db.loadStarterDeck() }
+        showHome()
+        waitFor("Mam mało czasu")
+        waitFor("5 min · 33 karty")
+        waitFor("10 min · 40 kart")
+        val before = settings.settings.value
+        tap("3 min · 20 kart")
+        waitFor("Wznów · karta 1/20")
+        compose.onNodeWithText("Mam mało czasu").assertDoesNotExist()
+        assertEquals(before, settings.settings.value)
+
+        tap("Zakończ rundę")
+        waitFor("Mam mało czasu")
+        tap("Ćwicz")
+        waitFor("Wznów · karta 1/5")
+    }
+
+    @Test
+    fun timesWithTheSameNumberOfCardsAreOfferedOnce() {
+        settings.settings.update { it.copy(newPerDay = 5) }
+        runBlocking { db.loadStarterDeck() }
+        showHome()
+        waitFor("3 min · 5 kart")
+        for (minutes in listOf(5, 10)) compose.onNode(hasText("$minutes min", substring = true)).assertDoesNotExist()
+    }
+
+    @Test
+    fun timesStandOneUnderAnotherOnASmallScreenWithLargeText() {
+        forcedSize = DpSize(320.dp, 560.dp)
+        fontScale = 2f
+        runBlocking { db.loadStarterDeck() }
+        showHome()
+        val times = listOf("3 min · 20 kart", "5 min · 33 karty", "10 min · 40 kart")
+        times.forEach(::waitFor)
+        for (time in times) {
+            compose.onNodeWithText(time).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).assert(hasClickAction())
+        }
+        val tops = times.map(::top)
+        assertEquals(tops.sorted().distinct(), tops)
+    }
+
+    @Test
+    fun newFormsOfTheDayRunOutAndMoreCanBeAskedFor() {
+        settings.settings.update { it.copy(newPerDay = 5) }
+        runBlocking { db.loadStarterDeck() }
+        showHome()
+        waitFor("5 kart · Różne czasowniki i osoby")
+        waitFor("Do poprawy: 0 · Zaległe: 0 · Nowe: 5")
+        tap("Ćwicz 5")
+        waitFor("Wznów · karta 1/5")
+
+        show(AnswerMethod.IN_MIND)
+        repeat(5) {
+            waitFor("Karta ${it + 1} z 5")
+            tap(REVEAL)
+            tap("Umiem")
+        }
+        val done = "Dzisiejsze nowe formy masz już za sobą. Najbliższa powtórka: 22 grudnia."
+        waitFor(done)
+        compose.onNodeWithText("Nowa runda").assertDoesNotExist()
+        tap("Zakończ")
+
+        showHome()
+        waitFor(done)
+        tap("Ćwicz więcej nowych")
+        waitFor("Wznów · karta 1/10")
     }
 
     @Test
@@ -2980,7 +3053,7 @@ class PracticeFlowTest {
             HomeScreen(
                 state,
                 HomeActions(
-                    onStart = model::start, onEndRound = model::endRound,
+                    onStart = model::start, onStartTimed = model::startTimed, onMoreNew = model::startBeyondLimit, onEndRound = model::endRound,
                     onShowSwitchedOff = { switchedOffOpened++ },
                 ),
             )

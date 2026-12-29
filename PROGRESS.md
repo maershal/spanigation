@@ -79,6 +79,25 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
 
+- „2 minuty gramatyki” na „Dzisiaj” proponują jedno krótkie ćwiczenie, inne każdego dnia. „Co pamiętasz dłużej” w „Postępach” porównuje ostatnie 7 dni z poprzednimi: formy nowe powyżej 30 dni w pamięci, czas o największej poprawie i błędy akcentu.
+
+## Gramatyka dnia i dowód postępu (2026-12-28)
+
+[Decyzja](DECISIONS.md) 350. Baza zostaje w wersji 11, `attempts`, `content/` i `docs/` bez zmian, bez nowych uprawnień i bibliotek. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Powtórek gramatyki (GR03) nie ma jeszcze w kodzie, więc karta wybiera tylko spośród czterech ćwiczeń. `VerbSudokuRepository` podaje teraz stan planszy także jako `Flow`, żeby karta zmieniła się zaraz po powrocie z Sudoku.
+
+Wykonane w chmurze:
+- 609 testów jednostkowych po połączeniu z `main`, lint bez błędów, `assembleDebug` i kompilacja testów na emulator. W pierwszym przebiegu nowy test miał złe dane; po poprawce powtórzono tylko dwie nowe klasy.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `StatsDaoTest`, `ProgressFlowTest`, `DailyGrammarTest`, `DailyGrammarNavigationTest` i testy Sudoku. Nie przeszły trzy testy `VerbSudokuFlowTest`, które nie przechodzą tam także na `main`.
+- Zrzuty obejrzane w obu motywach oraz na 320 dp z tekstem 200%.
+
+Emulator (API 37) na `fa3af24`, 181 z 181 w pierwszym przebiegu: `StatsDaoTest` 20, `ProgressFlowTest` 17, `PracticeFlowTest` 114, `MainActivityTest` 22, `DailyGrammarTest` 5, `DailyGrammarNavigationTest` 1, `HardestFormTest` 2. Później zmieniły się tylko dokumenty.
+
+Wcześniejszy przebieg na `c877b43` dał 198 z 213. Jeden błąd był w tej zmianie (powtórzony tekst w „Postępach”) i jest poprawiony. Pozostałe 14 (klawiatura, fokus okna, czas oczekiwania) się nie powtórzyło; prawdopodobną przyczyną był komunikat systemu na przeciążonym emulatorze. W tamtym przebiegu przeszły też `EndRoundTest`, `CourseFlowTest`, testy Sudoku i nawigacji luk, Domina i „Sojusznik czy zdrajca?”. Po połączeniu z `main` na emulatorze ich nie powtórzono.
+
+Wymagające właściciela: próba na telefonie i TalkBack.
+
 ## „Dodaj wszystkie” w imporcie (2026-12-26)
 
 [Decyzja](DECISIONS.md) 343. Baza, treść paczek, `docs/`, biblioteki i uprawnienia bez zmian. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
@@ -96,17 +115,44 @@ Niewykonane: telefon (w tym czas dodawania), TalkBack.
 
 ## Powtórki gramatyki (GR03, 2026-12-28)
 
-[Decyzja](DECISIONS.md) 347. Baza przeszła do wersji 12 (`grammar_tracked_guides`, `grammar_reviews`) zwykłą automatyczną migracją. `attempts`, `review_states`, statystyki czasowników, treść hiszpańska, `docs/`, biblioteki i uprawnienia bez zmian. `spanish-checker` nie był uruchamiany, bo nie ma nowej treści.
+[Decyzja](DECISIONS.md) 351. Baza przeszła do wersji 12 (`grammar_tracked_guides`, `grammar_reviews`) zwykłą automatyczną migracją. `attempts`, `review_states`, statystyki czasowników, treść hiszpańska, `docs/`, biblioteki i uprawnienia bez zmian. `spanish-checker` nie był uruchamiany, bo nie ma nowej treści.
 
 Szczegóły, które ustalono przy pracy:
 - Ręczny wybór „Wybór” lub „Wpisz słowo” zostaje do wyjścia z ekranu. Bez niego pytanie z krokiem 2 lub wyższym jest do wpisania.
 - Runda z jednego przewodnika i runda ze wszystkich tematów nie mają limitu nowych pytań, runda z dodanych tematów ma 5.
 - Wyłączenie tematu z powtórek zostawia to, co wiadomo o jego pytaniach.
+- Karta „2 minuty gramatyki” proponuje to ćwiczenie zawsze, gdy czekają pytania z dodanych tematów, także przed rozpoczętym Sudoku.
 - Gdy zapis się nie uda, pytanie zostaje otwarte. Wpis równy błędnej opcji jest błędem także wtedy, gdy różni się tylko akcentem.
 
-Wykonane w chmurze: 594 testy jednostkowe, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów. Na symulowanym Androidzie (Robolectric), poza repozytorium: `GapQuizFlowTest` (23), `GapQuizNavigationTest` (3), `GuideHubFlowTest` (22), `GrammarFlowTest` (35), `GrammarNavigationTest` (7), `QuizFlowTest` (31), `RestoreTest` (26) i `BackupTest` (17), wszystkie przeszły. Klasy `MigrationTest` nie da się tam uruchomić. Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
+Wykonane w chmurze: 621 testów jednostkowych (po wciągnięciu `main`), lint, `assembleDebug` i kompilacja testów na emulator, bez błędów. Na symulowanym Androidzie (Robolectric), poza repozytorium: `GapQuizFlowTest` (23), `GapQuizNavigationTest` (3), `GuideHubFlowTest` (22), `GrammarFlowTest` (35), `GrammarNavigationTest` (7), `QuizFlowTest` (31), `RestoreTest` (26) i `BackupTest` (17), wszystkie przeszły. Klasy `MigrationTest` nie da się tam uruchomić. Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
 
 Niewykonane: emulator, telefon, TalkBack.
+## Runda na czas i rytm kart (2026-12-28)
+
+[Decyzje](DECISIONS.md) 348–349, rozdział D specyfikacji. „Dzisiaj” ma pod „Ćwicz” wiersz „Mam mało czasu” z rundami na 3, 5 i 10 minut. Liczba kart wynika z tempa ostatnich odpowiedzi. Zwykłe rundy i Quizy zaczynają się i kończą łatwiejszą kartą, a trudne rozdzielają. Baza zostaje w wersji 11, a zapisane rundy wznawiają się bez zmian.
+
+Na 500 losowych rundach każdej długości, z tymi samymi kartami przed zmianą i po niej, liczba sąsiednich kart tej samej osoby i tego samego czasownika nigdy nie wzrosła:
+
+| Karty w rundzie | Szansa na pierwszej i ostatniej karcie | Sąsiednie pary trudnych kart |
+|---|---|---|
+| 8 | 0,633 → 0,704 | 1,60 → 0,69 |
+| 20 | 0,624 → 0,697 | 4,85 → 1,95 |
+
+Wykonane w chmurze, bez błędów: 599 testów jednostkowych, lint i kompilacja testów na emulator. W Robolectric przeszły `SessionRepositoryTest` (42), `EndRoundTest` i testy nowego wiersza z `PracticeFlowTest`. Wygląd wiersza obejrzany na 411 dp oraz na 320 dp z tekstem 130% i 200%.
+
+Wykonane na emulatorze (Android 17, API 37), na `e2697c8`: `SessionRepositoryTest` 42 z 42, `EndRoundTest` 1 z 1, `PracticeFlowTest` 114 ze 114 i `MainActivityTest` 22 z 22.
+
+Niewykonane: pozostałe klasy na emulatorze, telefon, TalkBack.
+
+## Dzienny limit nowych form (2026-12-28)
+
+[Decyzja](DECISIONS.md) 347, rozdział D specyfikacji. „Ćwicz” na „Dzisiaj” i „Nowa runda” zaczynają domyślnie najwyżej 10 nowych form dziennie. Limit zmienia się w opcjach ćwiczeń, a „Ćwicz więcej nowych” na „Dzisiaj” pozwala go przekroczyć. Które formy wejdą do rundy, decyduje nadal reguła z decyzji 346. Baza zostaje w wersji 11; doszedł klucz ustawień `new_per_day`, który trafia też do kopii prywatnej.
+
+Wykonane w chmurze, bez błędów: 584 testy jednostkowe, lint, `assembleDebug` i kompilacja testów na emulator. W Robolectric przeszły `SessionRepositoryTest`, `SettingsRepositoryTest`, `BackupTest`, `RestoreTest` oraz testy limitu i opcji z `PracticeFlowTest`.
+
+Wykonane na emulatorze (Android 17, API 37), na `b52c20c`: każdy z 220 testów klas `SessionRepositoryTest`, `SettingsRepositoryTest`, `BackupTest`, `RestoreTest`, `PracticeFlowTest` i `MainActivityTest` ma zaliczony przebieg, ale 15 dopiero po powtórce. W pierwszym przebiegu 14 padło na braku fokusu lub czasie oczekiwania, a na emulatorze wisiało okno „System UI isn't responding”. Po jego ponownym uruchomieniu nie przeszedł tylko `restoredBackupBringsTheRoundBack` (90 s oczekiwania na kopię), który osobno przeszedł. Żaden test nie padł dwa razy, więc `main` nie sprawdzano.
+
+Niewykonane: wygląd na 320 dp z tekstem 200%, telefon, TalkBack.
 
 ## Dobór nowych form według przydatności (2026-12-28)
 

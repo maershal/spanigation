@@ -5,6 +5,7 @@ import io.github.maershal.spanigation.data.db.AttemptResult
 import io.github.maershal.spanigation.data.db.EventRow
 import io.github.maershal.spanigation.data.db.FormMistakeRow
 import io.github.maershal.spanigation.data.db.OccurrenceEntity
+import io.github.maershal.spanigation.data.db.PlanningStateRow
 import io.github.maershal.spanigation.data.db.ReviewStateEntity
 import io.github.maershal.spanigation.data.db.SessionEntity
 import io.github.maershal.spanigation.data.db.SessionKind
@@ -76,9 +77,12 @@ internal fun AttemptEntity.toDomain() = Attempt(
 internal fun EventRow.toEvent() =
     ReviewEvent(seq, LocalDate.ofEpochDay(localDay), isHit = result == AttemptResult.CORRECT, helped, answerMethod)
 
-internal fun ReviewStateEntity.toDomain() = ReviewState(step, LocalDate.ofEpochDay(dueDay), lastSeq, memory())
+internal fun ReviewStateEntity.toDomain() = ReviewState(step, LocalDate.ofEpochDay(dueDay), lastSeq, memoryOf(stability, difficulty, lastDay))
 
-private fun ReviewStateEntity.memory(): Memory? {
+internal fun PlanningStateRow.toState() =
+    ReviewState(step, LocalDate.ofEpochDay(dueDay), lastSeq, memoryOf(stability, difficulty, lastDay))
+
+private fun memoryOf(stability: Long?, difficulty: Long?, lastDay: Long?): Memory? {
     if (stability == null || difficulty == null || lastDay == null) return null
     return Memory(stability, difficulty, LocalDate.ofEpochDay(lastDay))
 }
