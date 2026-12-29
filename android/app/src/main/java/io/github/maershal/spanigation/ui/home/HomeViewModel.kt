@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.course.CourseSummary
 import io.github.maershal.spanigation.domain.exercises.GrammarExercise
+import io.github.maershal.spanigation.domain.learning.AnswerPace
 import io.github.maershal.spanigation.domain.learning.HardForm
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
@@ -13,11 +14,13 @@ import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
+import io.github.maershal.spanigation.domain.learning.TimedRound
 import io.github.maershal.spanigation.domain.learning.WeeklyInsight
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.PackRelease
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.ui.progress.GoalWall
 import io.github.maershal.spanigation.ui.progress.goalWall
@@ -73,6 +76,8 @@ sealed interface PracticeInfo {
         val overview: PracticeOverview,
         val set: FormFilter = FormFilter(),
         val isAllSwitchedOff: Boolean = false,
+        /** Rounds to choose by time. Empty when a round is open or there is nothing to ask. */
+        val timedRounds: List<TimedRound> = emptyList(),
     ) : PracticeInfo
 }
 
@@ -95,23 +100,31 @@ class HomeViewModel(
             state to updates.isNotEmpty()
         }
 
+    private data class NextRound(val set: FormFilter, val size: Int, val newPerDay: Int?, val method: AnswerMethod)
+
     private var shownSet: FormFilter? = null
 
     private val practice: Flow<PracticeInfo> =
-        settings.settings.map { it.practiceSet to it.roundSize }.distinctUntilChanged().flatMapLatest { (set, roundSize) ->
-            sessions.overview(ItemKind.FORM, SessionFilter(set), roundSize)
-                .map<PracticeOverview, PracticeInfo> {
-                    val isEmpty = it.available == 0 && it.nextDueDay == null
-                    PracticeInfo.Ready(
-                        it, set, isAllSwitchedOff = isEmpty && library.countFormPool(set, ignoresExclusions = true).cards > 0,
-                    )
-                }
-                .onStart {
-                    // Counting takes a moment in a big library, and the numbers of the old set would mislead.
-                    if (shownSet != null && shownSet != set) emit(PracticeInfo.Switching)
-                    shownSet = set
-                }
-        }.catch { emit(PracticeInfo.Failed) }
+        settings.settings.map { NextRound(it.practiceSet, it.roundSize, it.newPerDay, it.answerMethod) }.distinctUntilChanged()
+            .flatMapLatest { (set, roundSize, newPerDay, method) ->
+                sessions.overview(ItemKind.FORM, SessionFilter(set), roundSize, newPerDay)
+                    .map<PracticeOverview, PracticeInfo> {
+                        val isEmpty = it.available == 0 && it.newCount == 0 && it.nextDueDay == null
+                        PracticeInfo.Ready(
+                            it, set, isAllSwitchedOff = isEmpty && library.countFormPool(set, ignoresExclusions = true).cards > 0,
+                            timedRounds = if (it.open == null && it.available > 0) {
+                                AnswerPace.rounds(sessions.secondsPerCard(method), it.available)
+                            } else {
+                                emptyList()
+                            },
+                        )
+                    }
+                    .onStart {
+                        // Counting takes a moment in a big library, and the numbers of the old set would mislead.
+                        if (shownSet != null && shownSet != set) emit(PracticeInfo.Switching)
+                        shownSet = set
+                    }
+            }.catch { emit(PracticeInfo.Failed) }
 
     private val command = MutableStateFlow(CommandState())
     private var busy = false
@@ -142,10 +155,20 @@ class HomeViewModel(
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
 
     /** Opens the stored round; a second tap finds the round planned by the first one. */
-    fun start(correctionsOnly: Boolean) = execute {
+    fun start(correctionsOnly: Boolean) = start(correctionsOnly, isLimited = true)
+
+    /** The user wants new forms although today's are done. */
+    fun startBeyondLimit() = start(correctionsOnly = false, isLimited = false)
+
+    /** An ordinary round, only with another number of cards. The settings stay as they are. */
+    fun startTimed(round: TimedRound) = start(correctionsOnly = false, isLimited = true, cards = round.cards)
+
+    private fun start(correctionsOnly: Boolean, isLimited: Boolean, cards: Int? = null) = execute {
         val chosen = settings.settings.first()
         val request = SessionRequest(
-            ItemKind.FORM, SessionFilter(chosen.practiceSet), correctionsOnly, chosen.answerMethod, chosen.roundSize,
+            ItemKind.FORM, SessionFilter(chosen.practiceSet), correctionsOnly, chosen.answerMethod,
+            cards ?: chosen.roundSize,
+            chosen.newPerDay.takeIf { isLimited },
         )
         sessions.start(request) !is StartResult.NothingToAsk
     }

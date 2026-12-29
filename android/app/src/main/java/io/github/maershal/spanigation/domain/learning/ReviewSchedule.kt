@@ -57,6 +57,19 @@ object ReviewSchedule {
     fun replay(events: List<ReviewEvent>): ReviewState? =
         events.sortedBy { it.seq }.fold(null as ReviewState?) { state, event -> next(state, event) }
 
+    /** The chance of a right answer today, as far as it matters for the order of a round. */
+    fun chance(state: ReviewState?, today: LocalDate): Double = when {
+        state == null -> NEW_CHANCE
+        state.step == 0 -> TO_FIX_CHANCE
+        else -> state.memory?.let { Fsrs.chance(it, today) } ?: NEW_CHANCE
+    }
+
+    /** Assumed, because nothing is known about a new item. */
+    const val NEW_CHANCE = 0.5
+
+    /** Assumed: right after a mistake the memory alone would promise too much. */
+    private const val TO_FIX_CHANCE = 0.4
+
     fun status(state: ReviewState?, today: LocalDate): ReviewStatus = when {
         state == null -> ReviewStatus.NEW
         state.step == 0 -> ReviewStatus.TO_FIX
