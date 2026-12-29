@@ -19,7 +19,7 @@
 
 ## Po dodatkowych odpowiedziach (decyzja 361)
 - [x] Właściciel przyjął listę 119 odpowiedzi (2026-12-29). Skróty 13 plików są w `APPROVED_EXERCISES`.
-- [ ] Emulator: `GapQuizFlowTest`, `GapQuizNavigationTest`.
+- [x] Emulator: `GapQuizFlowTest`, `GapQuizNavigationTest` (2026-12-29).
 - [ ] Decyzja właściciela: *Señora Ruiz, ¿le llevo al aeropuerto?* (grzecznościowe *leísmo*) jest teraz błędem, bo przewodnik uczy *la*.
 
 ## Po doborze nowych form (decyzja 346)

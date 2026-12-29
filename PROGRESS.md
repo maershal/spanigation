@@ -1816,4 +1816,6 @@ Niewykonane: TalkBack, próba na telefonie.
 
 Wykonane w chmurze: 658 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów. Na symulowanym Androidzie (Robolectric), poza repozytorium: `GapQuizFlowTest` (26) i `GapQuizNavigationTest` (4). Jeden nowy test oczekiwał napisu, którego karta celowo nie pokazuje; po poprawieniu testu przeszedł.
 
-Niewykonane: emulator, telefon, TalkBack.
+Wykonane na emulatorze (Android 17, API 37), na `ebddd4b`: `GapQuizFlowTest` 26 z 26 i `GapQuizNavigationTest` 4 z 4. Potem doszły tylko skróty przyjętych plików i dokumentacja.
+
+Niewykonane: cały zestaw na emulatorze, telefon, TalkBack.
