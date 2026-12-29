@@ -1,14 +1,11 @@
 # Historia zmian
 
-## Po 0.4.0
+## 0.4.0 — 2026-12-29
 
 - Kamień 1 „Ścieżki nauki” ma pierwszy odcinek historii: cztery ilustrowane sceny z dialogami, luki z wyborem formy, tłumaczenie po stuknięciu kwestii, odsłuch i cztery pytania o treść.
 - „Dzisiaj” jest spokojniejsze. Długość rundy (zwykła, 3, 5 albo 10 minut) wybiera się tuż nad „Ćwicz”, zestaw zajmuje jeden krótki wiersz, a niżej zostają Ścieżka i „2 minuty gramatyki”. „Powtórz błędy” i trudne formy są w „Postępach”, a zdania z luką w „Quizach”.
 - Po rundzie płytki celu dnia wskakują po kolei i wita siłacz z ikony aplikacji. Dobra odpowiedź daje lekką wibrację (od Androida 11). Wszystko wyłącza jeden przełącznik „Efekty po odpowiedzi” w „Ustawieniach”.
 - „Ściąga” w nagłówku każdego ćwiczenia: tabela końcówek, typowe nieregularności i słowa-sygnały czasu albo tabele z przewodnika, bez wychodzenia z karty. W „Ćwicz”, quizach i „Jakie słowo pasuje?” otwarta przed odpowiedzią liczy się jako pomoc, po odpowiedzi niczego nie zmienia. W zaliczeniu poziomu i w kamieniach „Ścieżki nauki” jej nie ma.
-
-## 0.4.0 — 2026-12-29
-
 - „Jakie słowo pasuje?” pamięta odpowiedzi. Błędne zdanie wraca pierwsze w następnej rundzie, a dobre po coraz dłuższej przerwie (FSRS). Pojedyncza runda bierze najpierw błędy, potem zdania na dziś, a na końcu nowe.
 - Brakujące słowo można też wpisać. Wpisane liczy się mocniej niż wybrane, a przy samym błędzie akcentu działa ta sama zasada co w „Ćwicz”.
 - Przewodnik z tym quizem ma przełącznik „Powtarzaj ten temat (FSRS)”. Zaległe pytania ze wszystkich dodanych tematów zbiera „Powtórz gramatykę” w Poradniku.
@@ -20,7 +17,7 @@
 - „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
 - Zwykła runda zaczyna najwyżej 10 nowych form dziennie. Limit zmienia się w opcjach ćwiczeń (5, 10, 20, 30 albo bez limitu). Powtórek nie ogranicza, a „Ćwicz więcej nowych” na ekranie „Dzisiaj” pozwala go przekroczyć.
 - „Dzisiaj” podaje, ile nowych form zostało na dziś, zamiast liczby wszystkich nieznanych.
-- „Mam mało czasu” na ekranie „Dzisiaj”: runda na 3, 5 albo 10 minut z liczbą kart dobraną do Twojego tempa. Nie ma zegara i nie zmienia ustawionej długości rundy.
+- Runda na 3, 5 albo 10 minut ma liczbę kart dobraną do Twojego tempa. Nie ma zegara i nie zmienia ustawionej długości rundy.
 - Runda zaczyna się i kończy łatwiejszą kartą, a trudne karty rzadziej stoją obok siebie. Różne osoby i czasowniki obok siebie nadal są ważniejsze.
 - Nowe ćwiczenie „Krzyżówka”: osiem form czasowników na planszy 9×9, codziennie nowa albo dowolna, z podpowiedziami i ćwiczeniem błędów.
 
