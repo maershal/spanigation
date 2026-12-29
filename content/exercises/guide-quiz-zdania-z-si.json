@@ -24,6 +24,7 @@
       "es": "Si mañana ___ sol, iremos a la playa.",
       "answer": "hace",
       "distractors": ["hará", "haga", "haría"],
+      "alsoRight": ["hay"],
       "pl": "Jeśli jutro będzie słonecznie, pójdziemy na plażę.",
       "whyPl": [
         {"text": "Po polsku mówisz „będzie”, ale po takim "},
@@ -42,6 +43,7 @@
       "es": "Si sales ahora, ___ el tren de las ocho.",
       "answer": "cogerás",
       "distractors": ["cogerías", "cogieras", "cojas"],
+      "alsoRight": ["coges", "tomarás", "pillarás", "pillas", "tomas"],
       "pl": "Jeśli wyjdziesz teraz, złapiesz pociąg o ósmej.",
       "whyPl": [
         {"text": "Po "},
@@ -62,6 +64,7 @@
       "es": "Si ves a Pedro, ___ que lo estoy buscando.",
       "answer": "dile",
       "distractors": ["le digas", "le dirías", "le dijeras"],
+      "alsoRight": ["le dices"],
       "pl": "Jeśli zobaczysz Pedra, powiedz mu, że go szukam.",
       "whyPl": [
         {"text": "Z możliwym warunkiem łączy się też polecenie: "},
@@ -92,6 +95,7 @@
       "es": "Si ___ cocinar, os invitaría a cenar.",
       "answer": "supiera",
       "distractors": ["sabría", "sé", "sabré"],
+      "alsoRight": ["supiese"],
       "pl": "Gdybym umiał/umiała gotować, zaprosiłbym/zaprosiłabym was na kolację.",
       "whyPl": [
         {"text": "Warunek jest wymyślony, więc po "},
@@ -110,6 +114,7 @@
       "es": "Si este piso ___ más barato, lo compraríamos.",
       "answer": "fuera",
       "distractors": ["sería", "es", "será"],
+      "alsoRight": ["fuese", "estuviera", "estuviese"],
       "pl": "Gdyby to mieszkanie było tańsze, kupilibyśmy je.",
       "whyPl": [
         {"text": "Compraríamos", "es": true, "bold": true},
@@ -131,6 +136,7 @@
       "es": "Si tuviéramos jardín, ___ tomates y lechugas.",
       "answer": "plantaríamos",
       "distractors": ["plantáramos", "plantaremos", "plantamos"],
+      "alsoRight": ["cultivaríamos", "sembraríamos"],
       "pl": "Gdybyśmy mieli ogród, sadzilibyśmy pomidory i sałatę.",
       "whyPl": [
         {"text": "Po "},
@@ -149,6 +155,7 @@
       "es": "¿Adónde ___ si pudieras elegir cualquier país?",
       "answer": "irías",
       "distractors": ["irás", "fueras", "vas"],
+      "alsoRight": ["viajarías", "te irías"],
       "pl": "Dokąd byś pojechał/pojechała, gdybyś mógł/mogła wybrać dowolny kraj?",
       "whyPl": [
         {"text": "Condicional", "es": true, "bold": true},
@@ -164,6 +171,7 @@
       "es": "Si ___ el despertador, no habrías llegado tarde.",
       "answer": "hubieras puesto",
       "distractors": ["habrías puesto", "has puesto", "pondrías"],
+      "alsoRight": ["hubieses puesto"],
       "pl": "Gdybyś wtedy nastawił/nastawiła budzik, nie spóźniłbyś/spóźniłabyś się.",
       "whyPl": [
         {"text": "Jest już po fakcie, więc po "},
@@ -180,6 +188,7 @@
       "es": "Si hubiéramos reservado mesa, no ___ que esperar tanto.",
       "answer": "habríamos tenido",
       "distractors": ["hayamos tenido", "habremos tenido", "tendremos"],
+      "alsoRight": ["hubiéramos tenido", "hubiésemos tenido"],
       "pl": "Gdybyśmy wtedy zarezerwowali stolik, nie musielibyśmy tak długo czekać.",
       "whyPl": [
         {"text": "Warunek się nie spełnił, a czekanie też już minęło, więc w drugiej części stoi "},

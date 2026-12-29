@@ -47,7 +47,7 @@ class GapQuizContentTest {
     @Test
     fun textsHaveNoMarkupAndNoStraySpaces() {
         for (question in questions) {
-            for (text in listOf(question.sentence, question.pl, question.whyPl.joinToString("") { it.text })) {
+            for (text in question.alsoRight + listOf(question.sentence, question.pl, question.whyPl.joinToString("") { it.text })) {
                 assertTrue("${question.id}: $text", text == text.trim() && text.none { it in "<>*_{}[]\\`" } && "  " !in text)
             }
         }
@@ -57,7 +57,7 @@ class GapQuizContentTest {
     @Test
     fun optionsLookAlike() {
         for (question in questions) {
-            assertEquals(question.id, 1, (question.distractors + question.answer).map { it.first().isUpperCase() }.toSet().size)
+            assertEquals(question.id, 1, (question.distractors + question.answer + question.alsoRight).map { it.first().isUpperCase() }.toSet().size)
         }
     }
 
@@ -81,6 +81,10 @@ class GapQuizContentTest {
             "es ___ difícil" to "es ___ ___ difícil",
             "\"distractors\": [\"mucho\", \"mucha\"]" to "\"distractors\": []",
             "\"distractors\": [\"mucho\", \"mucha\"]" to "\"distractors\": [\"muy\"]",
+            "\"alsoRight\": [\"muchísima\"]" to "\"alsoRight\": [\"Mucha\"]",
+            "\"alsoRight\": [\"muchísima\"]" to "\"alsoRight\": [\"muchas\"]",
+            "\"alsoRight\": [\"muchísima\"]" to "\"alsoRight\": [\"muchísima\", \"muchísima\"]",
+            "\"alsoRight\": [\"muchísima\"]" to "\"alsoRight\": [\" muchísima\"]",
             "muy-czy-mucho.hambre" to "muy-czy-mucho.ejercicio",
             "\"whyPl\"" to "\"why\"",
         )

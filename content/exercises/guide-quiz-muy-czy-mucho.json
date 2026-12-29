@@ -21,6 +21,7 @@
       "es": "Hoy tengo ___ hambre.",
       "answer": "mucha",
       "distractors": ["muy", "muchas"],
+      "alsoRight": ["muchísima"],
       "pl": "Jestem dziś bardzo głodny/głodna.",
       "whyPl": [
         {"text": "Hambre", "es": true, "bold": true},
@@ -38,6 +39,7 @@
       "es": "Mi hermano estudia ___.",
       "answer": "mucho",
       "distractors": ["muy", "muchos"],
+      "alsoRight": ["muchísimo", "un montón"],
       "pl": "Mój brat dużo się uczy.",
       "whyPl": [
         {"text": "Słowo określa czasownik, więc "},
@@ -50,6 +52,7 @@
       "es": "En agosto hay ___ gente en la playa.",
       "answer": "mucha",
       "distractors": ["muchas", "mucho", "muy"],
+      "alsoRight": ["muchísima", "un montón de"],
       "pl": "W sierpniu na plaży jest dużo ludzi.",
       "whyPl": [
         {"text": "La gente", "es": true, "bold": true},
@@ -61,6 +64,7 @@
       "es": "Tu casa es ___ más grande que la mía.",
       "answer": "mucho",
       "distractors": ["muy", "mucha"],
+      "alsoRight": ["muchísimo"],
       "pl": "Twój dom jest dużo większy niż mój.",
       "whyPl": [
         {"text": "Przed "},
@@ -88,6 +92,7 @@
       "es": "Gasto ___ dinero en libros.",
       "answer": "mucho",
       "distractors": ["muy", "muchos"],
+      "alsoRight": ["muchísimo", "un montón de"],
       "pl": "Wydaję dużo pieniędzy na książki.",
       "whyPl": [
         {"text": "El dinero", "es": true, "bold": true},
@@ -101,6 +106,7 @@
       "es": "¿Te interesa el arte? Sí, ___.",
       "answer": "mucho",
       "distractors": ["muy", "mucha"],
+      "alsoRight": ["muchísimo", "un montón"],
       "pl": "Interesuje cię sztuka? Tak, bardzo.",
       "whyPl": [
         {"text": "Muy", "es": true, "bold": true},
@@ -114,6 +120,7 @@
       "es": "Hace ___ calor en esta habitación.",
       "answer": "mucho",
       "distractors": ["muy", "mucha"],
+      "alsoRight": ["muchísimo"],
       "pl": "W tym pokoju jest bardzo gorąco.",
       "whyPl": [
         {"text": "Calor", "es": true, "bold": true},

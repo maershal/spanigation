@@ -23,6 +23,7 @@
       "es": "Mi jefa es muy ___ y siempre llega la primera.",
       "answer": "trabajadora",
       "distractors": ["trabajador", "trabajadores"],
+      "alsoRight": ["laboriosa", "currante"],
       "pl": "Moja szefowa jest bardzo pracowita i zawsze przychodzi pierwsza.",
       "whyPl": [
         {"text": "Przymiotniki typu "},
@@ -51,6 +52,7 @@
       "es": "Hemos recibido una ___ noticia.",
       "answer": "gran",
       "distractors": ["grande", "grandes"],
+      "alsoRight": ["estupenda", "magnífica", "excelente", "maravillosa", "fantástica"],
       "pl": "Dostaliśmy wspaniałą wiadomość.",
       "whyPl": [
         {"text": "Przed rzeczownikiem w liczbie pojedynczej "},
@@ -94,6 +96,7 @@
       "es": "Esta paella está ___ que la de ayer.",
       "answer": "mejor",
       "distractors": ["más mejor", "mayor", "buena"],
+      "alsoRight": ["más rica", "más sabrosa"],
       "pl": "Ta paella jest lepsza niż wczorajsza.",
       "whyPl": [
         {"text": "Mejor", "es": true, "bold": true},
@@ -109,6 +112,7 @@
       "es": "Mi hermano ___ tiene diecisiete años y yo tengo veinte.",
       "answer": "menor",
       "distractors": ["mayor", "más menor"],
+      "alsoRight": ["pequeño"],
       "pl": "Mój młodszy brat ma siedemnaście lat, a ja mam dwadzieścia.",
       "whyPl": [
         {"text": "O wieku rodzeństwa mówi "},
@@ -170,6 +174,7 @@
       "es": "Carlos y yo nos conocemos desde niños. Es ___.",
       "answer": "un viejo amigo",
       "distractors": ["un amigo viejo"],
+      "alsoRight": ["un amigo de toda la vida", "un viejo amigo mío"],
       "pl": "Carlos i ja znamy się od dziecka. To mój wieloletni przyjaciel.",
       "whyPl": [
         {"text": "Viejo", "es": true, "bold": true},

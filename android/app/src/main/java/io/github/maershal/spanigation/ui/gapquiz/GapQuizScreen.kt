@@ -52,6 +52,7 @@ import io.github.maershal.spanigation.domain.gapquiz.AccentSlip
 import io.github.maershal.spanigation.domain.gapquiz.GapAnswer
 import io.github.maershal.spanigation.domain.gapquiz.GapMethod
 import io.github.maershal.spanigation.domain.gapquiz.GapQuestion
+import io.github.maershal.spanigation.domain.gapquiz.rightAnswer
 import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.ui.InfoCard
@@ -263,10 +264,11 @@ private fun Question(
     }
 }
 
-/** What was typed, unless it was exactly right. The right word stands in the sentence above. */
+/** What was typed, unless it is the word that stands in the sentence above. */
 @Composable
 private fun TypedResult(step: GapQuizStep.Question, answer: GapAnswer) {
     val typed = answer.text.takeIf { answer.method == GapMethod.TYPED } ?: return
+    val right = step.question.rightAnswer(typed)
     val slip = when (step.slip) {
         AccentSlip.MISSING -> R.string.gap_quiz_accent_missing
         AccentSlip.MISPLACED -> R.string.gap_quiz_accent_misplaced
@@ -274,9 +276,10 @@ private fun TypedResult(step: GapQuizStep.Question, answer: GapAnswer) {
     }
     if (slip != null) {
         Text(stringResource(slip), color = LocalPalette.current.help, fontWeight = FontWeight.Bold)
-        Text(spanishInPolish(R.string.gap_quiz_right_spelling, step.question.answer))
+        Text(spanishInPolish(R.string.gap_quiz_right_spelling, right ?: step.question.answer))
     }
     if (slip != null || !answer.isRight) Text(spanishInPolish(R.string.result_typed, typed))
+    if (answer.isRight && right != null && right != step.question.answer) Text(spanishInPolish(R.string.gap_quiz_also_right, right))
 }
 
 /** The field with the accents and both buttons, as everywhere where a word is typed. */

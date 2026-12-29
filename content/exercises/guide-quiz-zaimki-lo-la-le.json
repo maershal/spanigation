@@ -22,6 +22,7 @@
       "es": "El libro es buenísimo, ___ leí en dos días.",
       "answer": "lo",
       "distractors": ["la", "le", "se"],
+      "alsoRight": ["me lo"],
       "pl": "Książka jest świetna, przeczytałem/przeczytałam ją w dwa dni.",
       "whyPl": [
         {"text": "Rodzaj bierzesz z hiszpańskiego: "},
@@ -97,6 +98,7 @@
       "es": "Ana y Pablo no saben nada. Tienes que ___.",
       "answer": "decírselo",
       "distractors": ["decírleslo", "decirlos"],
+      "alsoRight": ["contárselo"],
       "pl": "Ana i Pablo nic nie wiedzą. Musisz im to powiedzieć.",
       "whyPl": [
         {"text": "Les", "es": true, "bold": true},
@@ -159,6 +161,7 @@
       "es": "Es un secreto. ___ a nadie.",
       "answer": "No se lo digas",
       "distractors": ["Se lo no digas", "No le lo digas", "No digas se lo"],
+      "alsoRight": ["No se lo cuentes", "No lo digas", "No lo cuentes"],
       "pl": "To tajemnica. Nikomu tego nie mów.",
       "whyPl": [
         {"text": "No", "es": true, "bold": true},

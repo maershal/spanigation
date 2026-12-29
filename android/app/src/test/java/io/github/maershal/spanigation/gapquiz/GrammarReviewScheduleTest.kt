@@ -12,6 +12,7 @@ import io.github.maershal.spanigation.domain.gapquiz.GrammarReviewState
 import io.github.maershal.spanigation.domain.gapquiz.GrammarReviews
 import io.github.maershal.spanigation.domain.gapquiz.accentSlip
 import io.github.maershal.spanigation.domain.gapquiz.check
+import io.github.maershal.spanigation.domain.gapquiz.rightAnswer
 import io.github.maershal.spanigation.domain.grammar.TextSpan
 import io.github.maershal.spanigation.domain.learning.Memory
 import io.github.maershal.spanigation.domain.learning.ReviewStatus
@@ -170,6 +171,23 @@ class GrammarReviewScheduleTest {
             assertEquals(GapCheck.Graded(GapAnswer("cual", GapMethod.TYPED, isRight = false)), check("cual", policy))
             assertEquals(GapCheck.Blank, check("  ", policy))
         }
+    }
+
+    @Test
+    fun otherRightAnswersAreGradedLikeTheMainOne() {
+        val question = question("other", "supe", "conocí").copy(alsoRight = listOf("me enteré de"))
+        fun graded(typed: String, isRight: Boolean) = GapCheck.Graded(GapAnswer(typed, GapMethod.TYPED, isRight))
+        for (policy in AccentPolicy.entries) {
+            assertEquals(graded("Me enteré de", true), question.check("Me enteré de", policy))
+            assertEquals(graded("supe", true), question.check("supe", policy))
+            assertEquals(graded("conoci", false), question.copy(distractors = listOf("conoci")).check("conoci", policy))
+        }
+        assertEquals(GapCheck.AccentRetry(AccentSlip.MISSING), question.check("me entere de", AccentPolicy.RETRY_ONCE))
+        assertEquals(graded("me entere de", false), question.check("me entere de", AccentPolicy.STRICT))
+        assertEquals("me enteré de", question.rightAnswer("me entere de"))
+        assertEquals("supe", question.rightAnswer("supé"))
+        assertNull(question.rightAnswer("conocí"))
+        assertNull(question.rightAnswer("me entero de"))
     }
 
     @Test

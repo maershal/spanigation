@@ -21,6 +21,7 @@
       "es": "¿Me dejas ___ de Madrid?",
       "answer": "el mapa",
       "distractors": ["la mapa", "el mapo"],
+      "alsoRight": ["un mapa", "tu mapa", "el plano", "un plano", "tu plano"],
       "pl": "Pożyczysz mi mapę Madrytu?",
       "whyPl": [
         {"text": "Mapa", "es": true, "bold": true},
@@ -34,6 +35,7 @@
       "es": "Hemos pasado ___ en el campo.",
       "answer": "todo el día",
       "distractors": ["toda la día", "todo la día"],
+      "alsoRight": ["el día entero", "un día entero"],
       "pl": "Spędziliśmy cały dzień na wsi.",
       "whyPl": [
         {"text": "Día", "es": true, "bold": true},
@@ -51,6 +53,7 @@
       "es": "Escribo con ___ derecha.",
       "answer": "la mano",
       "distractors": ["el mano", "la mana"],
+      "alsoRight": ["la"],
       "pl": "Piszę prawą ręką.",
       "whyPl": [
         {"text": "Mano", "es": true, "bold": true},
@@ -66,6 +69,7 @@
       "es": "___ de vuestra boda son preciosas.",
       "answer": "Las fotos",
       "distractors": ["Los fotos", "Las fotas"],
+      "alsoRight": ["Las fotografías"],
       "pl": "Zdjęcia z waszego ślubu są przepiękne.",
       "whyPl": [
         {"text": "Foto", "es": true, "bold": true},
@@ -97,6 +101,7 @@
       "es": "La niña dibuja con sus ___ de colores.",
       "answer": "lápices",
       "distractors": ["lápizes", "lápiz"],
+      "alsoRight": ["lapiceros", "pinturas"],
       "pl": "Dziewczynka rysuje swoimi kredkami.",
       "whyPl": [
         {"text": "W liczbie mnogiej "},

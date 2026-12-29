@@ -8,6 +8,7 @@
       "es": "Mi hijo ___ los dientes antes de acostarse.",
       "answer": "se lava",
       "distractors": ["lava", "me lava"],
+      "alsoRight": ["se cepilla", "se limpia"],
       "pl": "Mój syn myje zęby przed pójściem spać.",
       "whyPl": [
         {"text": "Myje je sobie, więc potrzebny jest zaimek 3. osoby: "},
@@ -22,6 +23,7 @@
       "es": "De jóvenes, mis abuelos ___ cartas.",
       "answer": "se escribían",
       "distractors": ["escribían", "les escribían", "nos escribían"],
+      "alsoRight": ["se mandaban", "se enviaban"],
       "pl": "W młodości moi dziadkowie pisali do siebie listy.",
       "whyPl": [
         {"text": "Nawzajem: on do niej, a ona do niego. W 3. osobie mówi o tym "},
@@ -49,6 +51,7 @@
       "es": "Luis estaba cansado y ___ de la fiesta sin despedirse.",
       "answer": "se fue",
       "distractors": ["fue", "le fue"],
+      "alsoRight": ["se marchó", "salió"],
       "pl": "Luis był zmęczony i wyszedł z imprezy bez pożegnania.",
       "whyPl": [
         {"text": "Irse", "es": true, "bold": true},
@@ -64,6 +67,7 @@
       "es": "La película era tan aburrida que mi padre ___ a los diez minutos.",
       "answer": "se durmió",
       "distractors": ["durmió", "le durmió"],
+      "alsoRight": ["se quedó dormido"],
       "pl": "Film był tak nudny, że mój tata zasnął po dziesięciu minutach.",
       "whyPl": [
         {"text": "Dormirse", "es": true, "bold": true},
@@ -107,6 +111,7 @@
       "es": "En esta calle ___ dos pisos.",
       "answer": "se alquilan",
       "distractors": ["se alquila", "alquila"],
+      "alsoRight": ["alquilan"],
       "pl": "Na tej ulicy są dwa mieszkania do wynajęcia.",
       "whyPl": [
         {"text": "Czasownik dopasowuje się do rzeczy. Mieszkania są dwa, więc "},
@@ -153,6 +158,7 @@
       "es": "A mis tíos ___ la gasolina en la autopista.",
       "answer": "se les acabó",
       "distractors": ["se le acabó", "les se acabó", "se acabó"],
+      "alsoRight": ["se les terminó", "se les ha acabado", "se les ha terminado"],
       "pl": "Mojemu wujostwu skończyła się benzyna na autostradzie.",
       "whyPl": [
         {"text": "Najpierw "},
@@ -169,6 +175,7 @@
       "es": "Mi hermana ___ mucho para los exámenes.",
       "answer": "estudia",
       "distractors": ["se estudia", "se estudian"],
+      "alsoRight": ["está estudiando"],
       "pl": "Moja siostra dużo się uczy do egzaminów.",
       "whyPl": [
         {"text": "Polskie „uczyć się” to samo "},
