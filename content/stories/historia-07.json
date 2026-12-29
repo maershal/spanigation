@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "historia-07",
+  "milestone": 7,
+  "titleEs": "La carta de Girona",
+  "titlePl": "List z Girony",
+  "scenes": [
+    {
+      "id": "s1",
+      "placePl": "Most nad rzeką Onyar, rano",
+      "lines": [
+        {
+          "id": "s1.01",
+          "speaker": "narrator",
+          "es": "Ola y Diego ya están en Girona. Cruzan un puente sobre el río Onyar.",
+          "pl": "Ola i Diego są już w Gironie. Przechodzą przez most nad rzeką Onyar.",
+          "gap": null
+        },
+        {
+          "id": "s1.02",
+          "speaker": "Diego",
+          "es": "¡Cuántas casas de colores! Quiero que tú ___ una foto, Ola.",
+          "pl": "Ile kolorowych domów! Chcę, żebyś zrobiła zdjęcie, Olu.",
+          "gap": {
+            "formId": "hacer.subj.pres.2sg",
+            "answer": "hagas",
+            "whyPl": "Po quiero que, gdy ktoś chce czegoś od innej osoby, używa się subjuntivo. Diego mówi do Oli na „ty” (tú): hagas."
+          }
+        },
+        {
+          "id": "s1.03",
+          "speaker": "Ola",
+          "es": "Espera. Hay una tarjeta en mi mochila, de una librería de Girona.",
+          "pl": "Czekaj. W moim plecaku jest wizytówka jakiejś księgarni z Girony.",
+          "gap": null
+        },
+        {
+          "id": "s1.04",
+          "speaker": "Ola",
+          "es": "¡Qué raro! Anoche, cuando cerré la mochila, yo todavía no ___ la tarjeta.",
+          "pl": "Dziwne! Wczoraj wieczorem, kiedy zamykałam plecak, jeszcze nie widziałam tej wizytówki.",
+          "gap": {
+            "formId": "ver.plup.1sg",
+            "answer": "había visto",
+            "whyPl": "Ola mówi o sobie (yo) i o czymś, co do tamtej chwili się nie wydarzyło, więc używa pluscuamperfecto. Ver ma imiesłów visto: había visto."
+          }
+        },
+        {
+          "id": "s1.05",
+          "speaker": "Diego",
+          "es": "Vamos. Es posible que el librero ___ algo sobre la puerta.",
+          "pl": "Chodźmy. Możliwe, że księgarz wie coś o drzwiach.",
+          "gap": {
+            "formId": "saber.subj.pres.3sg",
+            "answer": "sepa",
+            "whyPl": "Es posible que wyraża niepewność, więc wymaga subjuntivo. El librero to „on” (él), a saber jest nieregularne: sepa."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "placePl": "Stare miasto",
+      "lines": [
+        {
+          "id": "s2.01",
+          "speaker": "narrator",
+          "es": "En el casco antiguo hay una leona de piedra sobre una columna.",
+          "pl": "Na starym mieście stoi na kolumnie kamienna lwica.",
+          "gap": null
+        },
+        {
+          "id": "s2.02",
+          "speaker": "Diego",
+          "es": "Dicen que quien besa a la leona vuelve a Girona.",
+          "pl": "Podobno kto pocałuje lwicę, ten wróci do Girony.",
+          "gap": null
+        },
+        {
+          "id": "s2.03",
+          "speaker": "Ola",
+          "es": "¡Después! Es mejor que nosotros ___ pronto a la librería.",
+          "pl": "Potem! Lepiej, żebyśmy dotarli do księgarni wcześnie.",
+          "gap": {
+            "formId": "llegar.subj.pres.1pl",
+            "answer": "lleguemos",
+            "whyPl": "Po es mejor que używa się subjuntivo. Podmiotem jest nosotros, a przed e pisze się gu: lleguemos."
+          }
+        },
+        {
+          "id": "s2.04",
+          "speaker": "Diego",
+          "es": "Anoche vi a R. con su cuaderno amarillo. Cuando miré otra vez, él ya ___.",
+          "pl": "Wczoraj wieczorem widziałem R. z jego żółtym notesem. Kiedy spojrzałem znowu, już zniknął.",
+          "gap": {
+            "formId": "desaparecer.plup.3sg",
+            "answer": "había desaparecido",
+            "whyPl": "Mężczyzna (él) zniknął, zanim Diego spojrzał drugi raz. To, co stało się wcześniej, wyraża pluscuamperfecto: había desaparecido."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "placePl": "Stara księgarnia",
+      "lines": [
+        {
+          "id": "s3.01",
+          "speaker": "narrator",
+          "es": "La librería es pequeña y antigua. El librero se llama Martí.",
+          "pl": "Księgarnia jest mała i stara. Księgarz ma na imię Martí.",
+          "gap": null
+        },
+        {
+          "id": "s3.02",
+          "speaker": "Martí",
+          "es": "Pasad. Cuando llamasteis a la puerta, yo ya ___ para comer.",
+          "pl": "Wejdźcie. Kiedy zapukaliście, miałem już zamknięte na przerwę obiadową.",
+          "gap": {
+            "formId": "cerrar.plup.1sg",
+            "answer": "había cerrado",
+            "whyPl": "Martí mówi o sobie (yo). Zamknął, zanim Ola i Diego zapukali, więc używa pluscuamperfecto: había cerrado."
+          }
+        },
+        {
+          "id": "s3.03",
+          "speaker": "Martí",
+          "es": "¡Tú eres Ola! Ayer vino una mujer mayor con un sobre para ti.",
+          "pl": "Ty jesteś Ola! Wczoraj przyszła starsza kobieta z kopertą dla ciebie.",
+          "gap": null
+        },
+        {
+          "id": "s3.04",
+          "speaker": "Ola",
+          "es": "¿Para mí? ¿Y escribió la carta aquí?",
+          "pl": "Dla mnie? A list napisała tutaj?",
+          "gap": null
+        },
+        {
+          "id": "s3.05",
+          "speaker": "Martí",
+          "es": "No, cuando ella entró, ya la ___.",
+          "pl": "Nie, kiedy weszła, list był już napisany.",
+          "gap": {
+            "formId": "escribir.plup.3sg",
+            "answer": "había escrito",
+            "whyPl": "Kobieta (ella) napisała list, zanim weszła do księgarni, więc trzeba użyć pluscuamperfecto. Escribir ma imiesłów escrito: había escrito."
+          }
+        },
+        {
+          "id": "s3.06",
+          "speaker": "Diego",
+          "es": "¡Ojalá la carta ___ de la mujer de Segovia!",
+          "pl": "Oby ten list był od kobiety z Segowii!",
+          "gap": {
+            "formId": "ser.subj.pres.3sg",
+            "answer": "sea",
+            "whyPl": "Ojalá wyraża życzenie i łączy się z subjuntivo. La carta to „ona” (ella), a ser jest nieregularne: sea."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "placePl": "Mury miejskie, późnym popołudniem",
+      "lines": [
+        {
+          "id": "s4.01",
+          "speaker": "narrator",
+          "es": "Por la tarde, Ola abre la carta en la muralla.",
+          "pl": "Późnym popołudniem Ola otwiera list na murach miejskich.",
+          "gap": null
+        },
+        {
+          "id": "s4.02",
+          "speaker": "Ola",
+          "es": "Pone: «Os sigo desde Segovia para ayudaros. En Bilbao, es importante que vosotros ___ juntos».",
+          "pl": "Jest napisane: „Idę za wami od Segowii, żeby wam pomóc. W Bilbao ważne jest, żebyście byli razem”.",
+          "gap": {
+            "formId": "estar.subj.pres.2pl",
+            "answer": "estéis",
+            "whyPl": "Po es importante que używa się subjuntivo. List jest do dwóch osób (vosotros), a końcówka -éis ma akcent: estéis."
+          }
+        },
+        {
+          "id": "s4.03",
+          "speaker": "Diego",
+          "es": "¡Es la mujer de la llave azul! ¿Y la tarjeta?",
+          "pl": "To kobieta od niebieskiego klucza! A wizytówka?",
+          "gap": null
+        },
+        {
+          "id": "s4.04",
+          "speaker": "Ola",
+          "es": "También lo pone: cuando salimos de Segovia, ella ya la ___ en mi mochila.",
+          "pl": "O tym też jest napisane: kiedy wyjeżdżaliśmy z Segowii, ona już ją ukryła w moim plecaku.",
+          "gap": {
+            "formId": "esconder.plup.3sg",
+            "answer": "había escondido",
+            "whyPl": "Kobieta (ella) ukryła wizytówkę, zanim Ola i Diego wyjechali. To wcześniejsze zdarzenie wyraża pluscuamperfecto: había escondido."
+          }
+        },
+        {
+          "id": "s4.05",
+          "speaker": "Diego",
+          "es": "Entonces, mañana vamos a Bilbao. ¿Tienes la llave?",
+          "pl": "W takim razie jutro jedziemy do Bilbao. Masz klucz?",
+          "gap": null
+        },
+        {
+          "id": "s4.06",
+          "speaker": "narrator",
+          "es": "Ola dice que sí. No ve que su mochila está abierta.",
+          "pl": "Ola mówi, że tak. Nie widzi, że jej plecak jest otwarty.",
+          "gap": null
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "es": "¿Qué encuentra Ola en su mochila?",
+      "pl": "Co Ola znajduje w plecaku?",
+      "options": [
+        "Un libro antiguo",
+        "Una foto de Girona",
+        "Una tarjeta de una librería"
+      ],
+      "correctIndex": 2,
+      "lineId": "s1.03",
+      "whyPl": "Ola mówi, że w jej plecaku jest wizytówka księgarni z Girony."
+    },
+    {
+      "id": "q2",
+      "es": "¿Quién es Martí?",
+      "pl": "Kim jest Martí?",
+      "options": [
+        "Un librero",
+        "Un guitarrista",
+        "Un estudiante"
+      ],
+      "correctIndex": 0,
+      "lineId": "s3.01",
+      "whyPl": "Narrator mówi, że księgarz ma na imię Martí."
+    },
+    {
+      "id": "q3",
+      "es": "¿Por qué sigue la mujer a Ola y Diego?",
+      "pl": "Dlaczego kobieta idzie za Olą i Diegiem?",
+      "options": [
+        "Porque busca un libro",
+        "Porque quiere ayudarlos",
+        "Porque quiere la mochila"
+      ],
+      "correctIndex": 1,
+      "lineId": "s4.02",
+      "whyPl": "W liście jest napisane, że idzie za nimi od Segowii, żeby im pomóc."
+    },
+    {
+      "id": "q4",
+      "es": "¿Qué no ve Ola al final?",
+      "pl": "Czego Ola na końcu nie widzi?",
+      "options": [
+        "Que su mochila está abierta",
+        "Que Diego no está",
+        "Que la carta es de R."
+      ],
+      "correctIndex": 0,
+      "lineId": "s4.06",
+      "whyPl": "Narrator mówi, że Ola nie widzi, że jej plecak jest otwarty."
+    }
+  ]
+}

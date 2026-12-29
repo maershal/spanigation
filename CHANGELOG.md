@@ -3,6 +3,7 @@
 ## Po 0.5.0
 
 - Kamień 6 „Ścieżki nauki” ma szósty odcinek, „Sekret Salamanki”, z lukami w *condicional simple* i zakazach.
+- Kamień 7 „Ścieżki nauki” ma siódmy odcinek, „List z Girony”, z lukami w *subjuntivo presente* i *pluscuamperfecto*.
 
 ## 0.5.0 — 2026-12-29
 

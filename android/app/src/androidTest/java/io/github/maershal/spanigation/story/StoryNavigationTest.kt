@@ -59,6 +59,9 @@ class StoryNavigationTest {
         openNext("Kamień 6:")
         waitFor(hasText("El secreto de Salamanca"))
         waitFor(hasText("Czytaj odcinek"))
+        openNext("Kamień 7:")
+        waitFor(hasText("La carta de Girona"))
+        waitFor(hasText("Czytaj odcinek"))
         // A milestone without an episode has no link to one.
         openNext("Kamień 9:")
         waitFor(hasText("Rozpocznij kamień", substring = true))

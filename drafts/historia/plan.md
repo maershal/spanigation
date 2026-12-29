@@ -1,6 +1,6 @@
 # Plan historii na Ścieżce nauki
 
-Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańskiego, i Diego, jej hiszpański znajomy. Tekst odcinka 1 zaczęło Muse, a poprawił i sprawdził Claude. Od odcinka 2 tekst i opisy obrazków pisze Claude, a obrazki generuje właściciel w Muse. Plan jest roboczy, zatwierdzone są tylko teksty odcinków 1–6.
+Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańskiego, i Diego, jej hiszpański znajomy. Tekst odcinka 1 zaczęło Muse, a poprawił i sprawdził Claude. Od odcinka 2 tekst i opisy obrazków pisze Claude, a obrazki generuje właściciel w Muse. Plan jest roboczy, zatwierdzone są tylko teksty odcinków 1–7.
 
 1. **Segovia.** Ola przyjeżdża do Segowii, a nieznajoma kobieta zostawia jej niebieski klucz z kartką o dziewięciu miastach.
 2. **Consuegra.** Przy wiatrakach w Consuegrze Ola i Diego odkrywają, że ktoś już wcześniej szukał niebieskiego klucza.
@@ -53,3 +53,10 @@ Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańsk
 - s2: Daytime, in front of a tall golden sandstone wall with simple carved ornaments. Lucía points up at a small stone frog that sits on a stone skull, part of the carved wall, large enough to see clearly. Ola and Diego look up at the frog and smile.
 - s3: An old library in daylight, tall wooden bookshelves with plain books, a window with a view of golden sandstone buildings. Lucía shows a large old open book on a wooden table. On its pages there is only a simple drawing of a blue door, no text. Ola and Diego stand on both sides of her and look at it with surprise.
 - s4: Evening, dark navy sky with a full yellow moon. Ola, Diego and Lucía walk and talk on an old low Roman stone bridge with round arches over a calm river. Far behind them on the bridge, small, stands a man in a long navy coat with a closed yellow notebook, his face hidden in shadow. In the background a golden cathedral with a tower and a dome.
+
+## Opisy obrazków odcinka 7
+
+- s1: Morning, plain light sky. Ola and Diego stand on a narrow bridge with a simple iron railing over a calm narrow river. Ola looks with surprise at a small plain blank white card in her hand. Diego smiles and points at the tall colourful houses that stand directly on the river bank.
+- s2: Daytime, a small old stone square. A stone lioness climbs a round stone column, the statue is large enough to see clearly. Diego laughs and points at the lioness. Ola walks ahead towards a narrow stone street with steps and waves to him to come.
+- s3: A small old bookshop in daylight, wooden shelves full of plain books, a window with a view of a narrow stone street. Martí stands behind a wooden counter and gives Ola a plain closed white envelope. Ola reaches for it with a surprised face. Diego stands next to her and looks at the envelope.
+- s4: Late afternoon, low yellow sun. Ola and Diego stand on top of an old stone city wall with a view of the roofs and a large church tower. Ola stands half turned, so we can see her blue backpack: its top flap is clearly open. She reads a white sheet of paper with only a few simple blue lines. Diego stands on her other side and looks at the paper, not at the backpack.
