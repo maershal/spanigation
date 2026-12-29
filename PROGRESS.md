@@ -1705,6 +1705,10 @@ Release z `d2ec726`, tag `v0.3.0`, zainstalowany na Pixelu 8 Pro jako aktualizac
 
 Release z `2116f7d`, tag `v0.4.0`, zainstalowany na Pixelu 8 Pro jako aktualizacja 0.3.0 (baza 11 → 12). Wcześniej aplikacja zapisała i sprawdziła kopię nauki. Zostały wszystkie oceny, rundy, najlepsza seria i zestaw, a liczby haseł, form i zdań się nie zmieniły. Bez awarii. Porównano ekrany „Dzisiaj”, „Postępy” i „Ustawienia”, nie samą bazę. Na prośbę właściciela tej aktualizacji nie próbowano wcześniej na emulatorze. Nowych ćwiczeń i historii nie otwierano na telefonie.
 
+## Wydanie 0.5.0 (2026-12-29)
+
+Release z `3db9d6d`, tag `v0.5.0`, zainstalowany na Pixelu 8 Pro jako aktualizacja 0.4.0 (baza zostaje w wersji 12). Wcześniej aplikacja zapisała i sprawdziła kopię nauki. Zostały wszystkie oceny, rundy, najlepsza seria i zestaw, a liczby haseł, form i zdań się nie zmieniły. Bez awarii. Porównano ekrany „Dzisiaj”, „Postępy” i „Ustawienia”, nie samą bazę. Próby na emulatorze nie było, a odcinków 3–5 nie otwierano na telefonie.
+
 ## Uwaga o środowisku
 Po kilku godzinach testów emulator potrafi zgubić usługi systemu (`Can't find service: activity`), a testy zaczynają wtedy przypadkowo nie przechodzić. Pomaga `adb emu kill` i ponowne uruchomienie.
 
