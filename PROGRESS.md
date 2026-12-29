@@ -98,7 +98,9 @@ Niewykonane: telefon (w tym czas dodawania), TalkBack.
 
 Wykonane w chmurze, bez błędów: 584 testy jednostkowe, lint, `assembleDebug` i kompilacja testów na emulator. W Robolectric przeszły `SessionRepositoryTest`, `SettingsRepositoryTest`, `BackupTest`, `RestoreTest` oraz testy limitu i opcji z `PracticeFlowTest`.
 
-Niewykonane: emulator, wygląd na 320 dp z tekstem 200%, telefon, TalkBack.
+Wykonane na emulatorze (Android 17, API 37), na `b52c20c`: każdy z 220 testów klas `SessionRepositoryTest`, `SettingsRepositoryTest`, `BackupTest`, `RestoreTest`, `PracticeFlowTest` i `MainActivityTest` ma zaliczony przebieg, ale 15 dopiero po powtórce. W pierwszym przebiegu 14 padło na braku fokusu lub czasie oczekiwania, a na emulatorze wisiało okno „System UI isn't responding”. Po jego ponownym uruchomieniu nie przeszedł tylko `restoredBackupBringsTheRoundBack` (90 s oczekiwania na kopię), który osobno przeszedł. Żaden test nie padł dwa razy, więc `main` nie sprawdzano.
+
+Niewykonane: wygląd na 320 dp z tekstem 200%, telefon, TalkBack.
 
 ## Dobór nowych form według przydatności (2026-12-28)
 
