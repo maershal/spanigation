@@ -15,6 +15,7 @@ import io.github.maershal.spanigation.data.course.RoomCoursePool
 import io.github.maershal.spanigation.data.course.RoomCourseProgressRepository
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.domino.AssetDominoRepository
+import io.github.maershal.spanigation.data.exercises.DataStoreCrosswordRepository
 import io.github.maershal.spanigation.data.exercises.DataStoreVerbSudokuRepository
 import io.github.maershal.spanigation.data.exercises.FOLDER
 import io.github.maershal.spanigation.data.gapquiz.AssetGapQuizRepository
@@ -46,6 +47,7 @@ import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.course.CoursePool
 import io.github.maershal.spanigation.domain.course.CourseProgressRepository
 import io.github.maershal.spanigation.domain.domino.DominoRepository
+import io.github.maershal.spanigation.domain.exercises.CrosswordRepository
 import io.github.maershal.spanigation.domain.exercises.DailyGrammarPick
 import io.github.maershal.spanigation.domain.exercises.GrammarExercise
 import io.github.maershal.spanigation.domain.exercises.VerbSudokuRepository
@@ -149,6 +151,11 @@ class AppContainer(context: Context) {
     /** Also a file of its own, which the private backup deliberately leaves out. */
     val verbSudoku: VerbSudokuRepository = DataStoreVerbSudokuRepository(
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("verb_sudoku") },
+    )
+
+    /** Left out of the private backup too. */
+    val crossword: CrosswordRepository = DataStoreCrosswordRepository(
+        DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("verb_crossword") },
     )
 
     /** The short exercise that "Dzisiaj" proposes. */

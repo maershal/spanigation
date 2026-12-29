@@ -15,6 +15,7 @@ import io.github.maershal.spanigation.domain.content.Verb
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
+import io.github.maershal.spanigation.domain.exercises.CrosswordForm
 import io.github.maershal.spanigation.domain.exercises.SudokuColumnSource
 import kotlinx.coroutines.flow.Flow
 
@@ -118,6 +119,12 @@ interface LibraryRepository {
      * answers are read, no explanations.
      */
     suspend fun sudokuColumns(categories: Set<VerbCategory>, maxRank: Int? = null): List<SudokuColumnSource>
+
+    /**
+     * Forms in [categories] that can stand in a crossword: one answer of one word that fits. Only their answers are read, no
+     * explanations. Those switched off in practice are among them and say so, because a board laid before still needs them.
+     */
+    suspend fun crosswordForms(categories: Set<VerbCategory>): List<CrosswordForm>
 
     /** Every verb by its infinitive, in the order of the alphabet, without its forms. */
     suspend fun verbNames(): List<VerbName>

@@ -228,6 +228,19 @@ interface LibraryDao {
     )
     suspend fun sudokuForms(categories: Collection<String>, persons: Collection<String>, maxRank: Int?): List<SudokuFormRow>
 
+    /** Forms in these tenses with exactly one answer, without explanations. Those switched off in practice are marked. */
+    @Query(
+        """
+        SELECT f.id AS formId, f.verbId, v.lemma, v.pl, v.rank, f.category, f.person, a.text AS answer,
+            f.verbId NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'VERB')
+                AND f.id NOT IN (SELECT itemId FROM practice_exclusions WHERE kind = 'FORM') AS isInPractice
+        FROM forms f JOIN verbs v ON v.id = f.verbId JOIN answers a ON a.formId = f.id
+        WHERE f.active AND v.active AND f.category IN (:categories)
+            AND NOT EXISTS (SELECT 1 FROM answers b WHERE b.formId = f.id AND b.position <> a.position)
+        """,
+    )
+    suspend fun crosswordForms(categories: Collection<String>): List<CrosswordFormRow>
+
     @Query(
         """
         SELECT f.category, COUNT(*) AS count FROM forms f JOIN verbs v ON v.id = f.verbId
@@ -519,6 +532,18 @@ data class SudokuFormRow(
     val category: String,
     val person: String,
     val answer: String,
+)
+
+data class CrosswordFormRow(
+    val formId: String,
+    val verbId: String,
+    val lemma: String,
+    val pl: String,
+    val rank: Int?,
+    val category: String,
+    val person: String,
+    val answer: String,
+    val isInPractice: Boolean,
 )
 
 data class CategoryCountRow(val category: String, val count: Int)

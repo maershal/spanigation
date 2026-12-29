@@ -106,6 +106,8 @@ import io.github.maershal.spanigation.ui.settings.SettingsActions
 import io.github.maershal.spanigation.ui.settings.SettingsScreen
 import io.github.maershal.spanigation.ui.settings.SettingsViewModel
 import io.github.maershal.spanigation.ui.settings.rememberNotificationAccess
+import io.github.maershal.spanigation.ui.crossword.CrosswordScreen
+import io.github.maershal.spanigation.ui.crossword.CrosswordViewModel
 import io.github.maershal.spanigation.ui.sudoku.VerbSudokuScreen
 import io.github.maershal.spanigation.ui.sudoku.VerbSudokuViewModel
 import io.github.maershal.spanigation.ui.tenses.TenseGuideScreen
@@ -150,6 +152,7 @@ private const val DOMINO_ROUTE = "$DOMINO_PATH?$GUIDE_ID={$GUIDE_ID}"
 private const val GAPS_PATH = "quizzes/gaps"
 private const val GAPS_ROUTE = "$GAPS_PATH?$GUIDE_ID={$GUIDE_ID}"
 private const val SUDOKU_ROUTE = "quizzes/sudoku"
+private const val CROSSWORD_ROUTE = "quizzes/crossword"
 
 /** Pages about tenses and the verbs opened from them, all a part of the guides. The list may start as a map. */
 private const val TENSES_PATH = "tenses"
@@ -447,6 +450,9 @@ fun SpanigationApp(container: AppContainer) {
                         ExerciseEntry("sudoku", R.string.sudoku_title, R.string.sudoku_summary) {
                             navigation.navigate(SUDOKU_ROUTE) { launchSingleTop = true }
                         },
+                        ExerciseEntry("crossword", R.string.crossword_title, R.string.crossword_summary) {
+                            navigation.navigate(CROSSWORD_ROUTE) { launchSingleTop = true }
+                        },
                     ),
                 )
             }
@@ -532,6 +538,29 @@ fun SpanigationApp(container: AppContainer) {
                     onImport = openImport,
                     onResumeRound = openPractice,
                     backLabel = backLabel,
+                )
+            }
+            composable(CROSSWORD_ROUTE) {
+                val viewModel = viewModel {
+                    CrosswordViewModel(
+                        container.library, container.progress, container.crossword, container.sessions, container.starterDeck,
+                        container.timeSignals, Clock.systemUTC(), ZoneId::systemDefault, createSavedStateHandle(),
+                        container.storageScope, Random.Default::nextLong,
+                    )
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                LaunchedEffect(state.start) {
+                    if (state.start == SniperStart.OPENED) {
+                        viewModel.settle()
+                        openPractice()
+                    }
+                }
+                CrosswordScreen(
+                    state = state,
+                    actions = viewModel,
+                    onBack = { navigation.popBackStack(CROSSWORD_ROUTE, inclusive = true) },
+                    onImport = openImport,
+                    onResumeRound = openPractice,
                 )
             }
             composable(QUIZ_ROUTE) {
@@ -799,15 +828,16 @@ fun SpanigationApp(container: AppContainer) {
                 ListeningWhileResumed(container.speaker)
                 SpeakingWhileResumed(container.speechInput, onPause = viewModel::stopMicrophone)
                 val state by viewModel.state.collectAsStateWithLifecycle()
-                // A round returns to the verb, the confusions, the progress or the sudoku it was started from, every other one to "Dzisiaj".
+                // A round returns to the verb, the confusions, the progress, the sudoku or the crossword it was started from, every other one to "Dzisiaj".
                 val isFromVerb = remember { navigation.previousBackStackEntry?.arguments?.getString(VERB_ID) != null }
                 val isFromConfusions = remember { navigation.previousBackStackEntry?.destination?.route == CONFUSION_ROUTE }
                 val isFromProgress = remember { navigation.previousBackStackEntry?.destination?.route == Section.PROGRESS.route }
                 val isFromSudoku = remember { navigation.previousBackStackEntry?.destination?.route == SUDOKU_ROUTE }
+                val isFromCrossword = remember { navigation.previousBackStackEntry?.destination?.route == CROSSWORD_ROUTE }
                 val isFromSmart = remember { navigation.previousBackStackEntry?.destination?.route == SMART_ROUTE }
                 // Names the target, so a double tap cannot leave the app without any screen.
                 val leave: () -> Unit = {
-                    if (isFromVerb || isFromConfusions || isFromProgress || isFromSmart || isFromSudoku) {
+                    if (isFromVerb || isFromConfusions || isFromProgress || isFromSmart || isFromSudoku || isFromCrossword) {
                         navigation.popBackStack(PRACTICE_ROUTE, inclusive = true)
                     } else {
                         navigation.popBackStack(HOME_ROUTE, inclusive = false)
@@ -825,6 +855,7 @@ fun SpanigationApp(container: AppContainer) {
                         isFromConfusions -> R.string.confusion_back
                         isFromSmart -> R.string.smart_back
                         isFromSudoku -> R.string.sudoku_back
+                        isFromCrossword -> R.string.crossword_back
                         isFromProgress -> R.string.progress_back
                         else -> R.string.practice_back
                     },
