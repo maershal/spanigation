@@ -17,7 +17,7 @@
 - [ ] Właściciel, na telefonie: czy pierwsze rundy z pełnego zestawu nie są za trudne. Są w nich od razu różne czasy, także *subjuntivo* i rozkazy; „Zmień zestaw” zawęża pulę.
 
 ## Po rundzie na czas i rytmie kart (decyzje 348–349)
-- [ ] Emulator: `SessionRepositoryTest`, `PracticeFlowTest`, `EndRoundTest`.
+- [x] Emulator: `SessionRepositoryTest`, `PracticeFlowTest`, `EndRoundTest`, `MainActivityTest` (2026-12-29).
 - [ ] TalkBack: czy przyciski „3 min · 20 kart” czyta jako jedno zdanie.
 - [ ] Właściciel, na telefonie: czy po kilku rundach „5 min” trwa mniej więcej pięć minut i czy trzy przyciski nie zagracają „Dzisiaj”.
 

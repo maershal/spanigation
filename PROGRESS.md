@@ -105,7 +105,9 @@ Na 500 losowych rundach każdej długości, z tymi samymi kartami przed zmianą 
 
 Wykonane w chmurze, bez błędów: 599 testów jednostkowych, lint i kompilacja testów na emulator. W Robolectric przeszły `SessionRepositoryTest` (42), `EndRoundTest` i testy nowego wiersza z `PracticeFlowTest`. Wygląd wiersza obejrzany na 411 dp oraz na 320 dp z tekstem 130% i 200%.
 
-Niewykonane: emulator, telefon, TalkBack.
+Wykonane na emulatorze (Android 17, API 37), na `e2697c8`: `SessionRepositoryTest` 42 z 42, `EndRoundTest` 1 z 1, `PracticeFlowTest` 114 ze 114 i `MainActivityTest` 22 z 22.
+
+Niewykonane: pozostałe klasy na emulatorze, telefon, TalkBack.
 
 ## Dzienny limit nowych form (2026-12-28)
 
