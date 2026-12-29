@@ -22,7 +22,8 @@
 - [ ] Właściciel, na telefonie: czy po kilku rundach „5 min” trwa mniej więcej pięć minut i czy trzy przyciski nie zagracają „Dzisiaj”.
 
 ## Po dziennym limicie nowych form (decyzja 347)
-- [ ] Testy na emulatorze: `SessionRepositoryTest`, `SettingsRepositoryTest`, `PracticeFlowTest`, `BackupTest`, `RestoreTest`, `MainActivityTest`.
+- [x] Testy na emulatorze: `SessionRepositoryTest`, `SettingsRepositoryTest`, `PracticeFlowTest`, `BackupTest`, `RestoreTest`, `MainActivityTest` (2026-12-29).
+- [ ] `MainActivityTest.restoredBackupBringsTheRoundBack` bywa za wolny na obciążonym emulatorze: czeka 90 s na kopię, a zaliczony przebieg trwał 154 s.
 - [ ] Obejrzeć „Nowe formy dziennie” w opcjach ćwiczeń i komunikat o wyczerpanym limicie na 320 dp z tekstem 200% i z TalkBackiem.
 - [ ] Właściciel, na telefonie: czy 10 nowych form dziennie to dobra liczba, obok zaległych powtórek i celu dnia.
 
