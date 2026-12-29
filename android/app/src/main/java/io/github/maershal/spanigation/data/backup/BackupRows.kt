@@ -15,12 +15,14 @@ import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.OccurrencePhase
+import io.github.maershal.spanigation.domain.learning.ReviewSchedule
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.library.RecordSource
 import io.github.maershal.spanigation.domain.library.RecordType
 import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import java.time.DateTimeException
+import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -108,6 +110,7 @@ internal fun checkRow(table: String, row: Map<String, Any?>) {
             val questionCount = row.long("questionCount")
             if (questionCount != null && questionCount <= 0) unfit(table, "a round without questions")
         }
+        "grammar_reviews" -> if (!isGrammarReview(row)) unfit(table, "impossible state")
         "verb_lists" -> if (!isListOfTexts(row.text("verbIdsJson"))) unfit(table, "unreadable verbs")
         "changes" -> if (row.text("recordType") != ChangeEntity.DECISION) {
             val type = RecordType.valueOf(row.text("recordType") ?: unfit(table, "no type"))
@@ -130,6 +133,17 @@ private fun isListOfTexts(text: String?): Boolean = text != null && try {
 } catch (_: IllegalArgumentException) {
     false
 }
+
+/** Nothing in a backup can count these states again, so only impossible numbers can be told from right ones. */
+private fun isGrammarReview(row: Map<String, Any?>): Boolean {
+    val (step, dueDay, lastDay, answers, hits) = GRAMMAR_NUMBERS.map { row.long(it) ?: return false }
+    val days = LocalDate.MIN.toEpochDay()..LocalDate.MAX.toEpochDay()
+    return step in 0..ReviewSchedule.stepThresholds.size && dueDay in days && lastDay in days &&
+        (row.long("stability") ?: 0) >= 1 && (row.long("difficulty") ?: 0) in 1_000..10_000 &&
+        answers in 1..Int.MAX_VALUE && hits in 0..answers
+}
+
+private val GRAMMAR_NUMBERS = listOf("step", "dueDay", "lastDay", "answers", "hits")
 
 private fun isZone(id: String?): Boolean = id != null && try {
     ZoneId.of(id)

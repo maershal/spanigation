@@ -2,8 +2,14 @@
 
 ## Po 0.3.0
 
+- „Jakie słowo pasuje?” pamięta odpowiedzi. Błędne zdanie wraca pierwsze w następnej rundzie, a dobre po coraz dłuższej przerwie (FSRS). Pojedyncza runda bierze najpierw błędy, potem zdania na dziś, a na końcu nowe.
+- Brakujące słowo można też wpisać. Wpisane liczy się mocniej niż wybrane, a przy samym błędzie akcentu działa ta sama zasada co w „Ćwicz”.
+- Przewodnik z tym quizem ma przełącznik „Powtarzaj ten temat (FSRS)”. Zaległe pytania ze wszystkich dodanych tematów zbiera „Powtórz gramatykę” w Poradniku.
+- Poradnik obok „Przeczytane” pokazuje „Opanowane”: temat jest opanowany, gdy co najmniej 80% jego zdań pamiętasz przez 3 dni lub dłużej.
+- Baza przechodzi do wersji 12. Postępy w gramatyce wchodzą do kopii prywatnej, a starsze kopie nadal da się odtworzyć. Starsza wersja aplikacji nie otworzy już takiej bazy.
 - „Dzisiaj” ma kartę „2 minuty gramatyki” z jednym krótkim ćwiczeniem, innym każdego dnia. „Wstecz” wraca z niego na „Dzisiaj”.
 - „Postępy” mają kartę „Co pamiętasz dłużej”: ile form przekroczyło w tym tygodniu 30 dni w pamięci, który czas najbardziej się poprawił i czy ubyło błędów akcentu. Najlepszą z tych wiadomości widać też na „Dzisiaj”.
+- Pozostałe osiem przewodników ma własny quiz „Jakie słowo pasuje?”: *se*, zdania z *si*, przymiotniki, rzeczowniki, pytania i przeczenia, zaimki osobowe, fałszywi przyjaciele i akcent. Razem 88 nowych zdań.
 - „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
 - Zwykła runda zaczyna najwyżej 10 nowych form dziennie. Limit zmienia się w opcjach ćwiczeń (5, 10, 20, 30 albo bez limitu). Powtórek nie ogranicza, a „Ćwicz więcej nowych” na ekranie „Dzisiaj” pozwala go przekroczyć.
 - „Dzisiaj” podaje, ile nowych form zostało na dziś, zamiast liczby wszystkich nieznanych.

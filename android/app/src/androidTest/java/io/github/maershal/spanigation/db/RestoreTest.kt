@@ -289,6 +289,10 @@ class RestoreTest {
         refuses("unreadable set", RestoreProblem.DAMAGED, change("saved_sets", "filterJson", JsonPrimitive("{")))
         refuses("round without questions", RestoreProblem.DAMAGED, change("saved_sets", "questionCount", JsonPrimitive(0)))
         refuses("numbers instead of verbs", RestoreProblem.DAMAGED, change("verb_lists", "verbIdsJson", JsonPrimitive("[1]")))
+        refuses("step that does not exist", RestoreProblem.DAMAGED, change("grammar_reviews", "step", JsonPrimitive(8)))
+        refuses("more hits than answers", RestoreProblem.DAMAGED, change("grammar_reviews", "hits", JsonPrimitive(9)))
+        refuses("impossible day of grammar", RestoreProblem.DAMAGED, change("grammar_reviews", "dueDay", JsonPrimitive(Long.MAX_VALUE)))
+        refuses("impossible memory of grammar", RestoreProblem.DAMAGED, change("grammar_reviews", "difficulty", JsonPrimitive(0)))
         refuses("two guide records", RestoreProblem.DAMAGED, edited(whole) { lines -> lines + lines.first { it.kind == "guide_progress" } })
     }
 
@@ -395,6 +399,36 @@ class RestoreTest {
         assertEquals(first.sets.first(), second.sets.first())
         assertEquals(setOf("salir", "gone"), second.lists.first().single().verbIds)
         assertEquals(first.lists.first(), second.lists.first())
+    }
+
+    @Test
+    fun repetitionsOfGrammarComeBack() = runBlocking {
+        fillA()
+        fillB()
+        b.execute("INSERT INTO grammar_reviews VALUES ('of-b', 'guide', 1, 20000, 2000, 5000, 19999, 1, 1)")
+        accepted(restore().also { save() })
+        assertDone()
+        for (table in GRAMMAR) {
+            assertTrue(table, a.dump().getValue(table).isNotEmpty())
+            assertEquals(table, a.dump().getValue(table), b.dump().getValue(table))
+        }
+    }
+
+    /** Version 11 had no table for grammar. Everything else comes back, and what B knew about grammar goes. */
+    @Test
+    fun backupFromBeforeTheRepetitionsOfGrammarLeavesThemEmpty() = runBlocking {
+        fillA()
+        fillB()
+        b.execute("INSERT INTO grammar_tracked_guides VALUES ('guide', 1)")
+        save()
+        documents.content = edited(documents.content!!, dropped = GRAMMAR) { lines ->
+            lines.filterNot { it.kind in GRAMMAR }
+                .map { if (it.kind == "personal-backup") it.replace(VERSION, "\"databaseVersion\":11") else it }
+        }
+        accepted(restore())
+        assertDone()
+        for (table in GRAMMAR) assertEquals(table, 0, b.long("SELECT COUNT(*) FROM $table"))
+        for (table in listOf("attempts", "review_states")) assertEquals(a.dump().getValue(table).toSet(), b.dump().getValue(table).toSet())
     }
 
     /** The version before the path had neither its table nor its rounds. */
@@ -739,6 +773,7 @@ class RestoreTest {
 
     private companion object {
         const val TIMEOUT = 10_000L
+        val GRAMMAR = setOf("grammar_reviews", "grammar_tracked_guides")
         const val B_NAME = "test-restored.db"
         val VERSION = "\"databaseVersion\":${SpanigationDatabase.VERSION}"
     }

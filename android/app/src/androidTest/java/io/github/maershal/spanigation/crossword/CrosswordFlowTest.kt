@@ -77,6 +77,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -100,6 +101,7 @@ class CrosswordFlowTest {
     private class MemoryCrossword : CrosswordRepository {
         @Volatile var kept: DailyCrossword? = null
         @Volatile var isBroken = false
+        override val daily = flow { emit(kept) }
         override suspend fun load() = kept
         override suspend fun save(daily: DailyCrossword) {
             if (isBroken) throw IOException("Full")

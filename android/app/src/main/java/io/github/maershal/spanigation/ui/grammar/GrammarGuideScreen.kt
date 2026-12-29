@@ -51,6 +51,7 @@ import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.exercises.ExerciseGuideLinks
 import io.github.maershal.spanigation.domain.gapquiz.GUIDES_WITH_GAPS
+import io.github.maershal.spanigation.domain.gapquiz.GuideReviews
 import io.github.maershal.spanigation.domain.grammar.CalloutKind
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarExample
@@ -237,6 +238,8 @@ private fun Guide(
         InfoCard(stringResource(R.string.grammar_check_yourself)) {
             Quiet(stringResource(R.string.gap_quiz_summary))
             MainButton(stringResource(R.string.grammar_start_gaps), { navigation.onOpenGaps(guide.id) })
+            state.reviews?.let { GapReviews(it, state.isTracked, actions::setTracked) }
+            if (state.trackSaveFailed) SaveFailed()
         }
     }
     ExercisesCard(guide.id, navigation)
@@ -262,6 +265,28 @@ private fun Guide(
         }
     }
 }
+
+/** Whether the questions of the guide come back, and when the next ones do. */
+@Composable
+private fun GapReviews(reviews: GuideReviews, isTracked: Boolean, onChange: (Boolean) -> Unit) {
+    SwitchRow(R.string.grammar_track, isTracked, onChange)
+    val nextDueDay = reviews.nextDueDay
+    Quiet(
+        when {
+            reviews.waiting > 0 -> waitingQuestions(reviews.waiting)
+            nextDueDay != null -> stringResource(R.string.gap_quiz_next_day, polishDay(nextDueDay))
+            else -> stringResource(
+                polishPlural(reviews.new, R.string.gap_quiz_new_one, R.string.gap_quiz_new_few, R.string.gap_quiz_new_many), reviews.new,
+            )
+        },
+    )
+}
+
+/** E.g. *Na dziś: 4 pytania*. */
+@Composable
+internal fun waitingQuestions(count: Int): String = stringResource(
+    polishPlural(count, R.string.gap_quiz_waiting_one, R.string.gap_quiz_waiting_few, R.string.gap_quiz_waiting_many), count,
+)
 
 /** The way to every section, in one line that scrolls sideways, or in more lines when the text is enlarged. */
 @Composable
@@ -361,6 +386,7 @@ private object NoActions : GrammarGuideActions {
     override fun stopListening() = Unit
     override fun startQuiz() = Unit
     override fun setRead(isRead: Boolean) = Unit
+    override fun setTracked(isTracked: Boolean) = Unit
     override fun retry() = Unit
 }
 

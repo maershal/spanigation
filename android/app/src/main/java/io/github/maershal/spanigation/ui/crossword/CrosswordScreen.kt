@@ -120,12 +120,13 @@ fun CrosswordScreen(
     onImport: () -> Unit,
     onResumeRound: () -> Unit,
     modifier: Modifier = Modifier,
+    @StringRes backLabel: Int = R.string.quiz_back,
 ) {
     val content = state.content
     // Another board starts at the top of the page.
     key(state.tab, (content as? CrosswordContent.Board)?.number) {
         ScreenColumn(modifier, spacing = 12.dp) {
-            ScreenHeader(stringResource(R.string.crossword_title), R.string.quiz_back, onBack) {
+            ScreenHeader(stringResource(R.string.crossword_title), backLabel, onBack) {
                 if (content is CrosswordContent.Board) CheatSheetButton(CheatTopic.Tenses)
             }
             SideBySide { itemModifier ->

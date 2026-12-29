@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.domain.learning.AnswerGrader
 import io.github.maershal.spanigation.domain.learning.Grade
 import io.github.maershal.spanigation.domain.learning.Mistake
 import io.github.maershal.spanigation.domain.learning.SessionPlanner
+import kotlinx.coroutines.flow.Flow
 
 /** What is known about a word that the player has put in. Only [RIGHT] and [SHOWN] cannot be changed any more. */
 enum class CrosswordMark {
@@ -145,6 +146,12 @@ data class DailyCrossword(
     val shownCells: Set<CellPos> = emptySet(),
     val mistakes: Map<String, CrosswordMistake> = emptyMap(),
 ) {
+    /** Something is right, uncovered or was wrong at a check. A board that was only looked at is not started. */
+    val isStarted: Boolean get() = rightWords.isNotEmpty() || shownCells.isNotEmpty() || mistakes.isNotEmpty()
+
+    /** As in [CrosswordGame.isFinished]: a word that is right but was not checked yet does not count. */
+    val isFinished: Boolean get() = layout.isNotEmpty() && layout.indices.all { rightWords[it]?.isSolved == true }
+
     /** Null when it belongs to another day, or when a form of it is gone from [library]. */
     fun resume(day: Long, library: List<CrosswordForm>): CrosswordGame? {
         if (day != epochDay || layout.size < CROSSWORD_FEWEST_WORDS) return null
@@ -164,6 +171,9 @@ data class DailyCrossword(
 
 /** Keeps only the board of one day. It stays out of the private backup. */
 interface CrosswordRepository {
+    /** What [load] gives, again after every change. */
+    val daily: Flow<DailyCrossword?>
+
     /** Null when nothing is kept, or when it cannot be read. */
     suspend fun load(): DailyCrossword?
 

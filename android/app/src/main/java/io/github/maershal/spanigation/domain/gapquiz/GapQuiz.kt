@@ -1,7 +1,13 @@
 package io.github.maershal.spanigation.domain.gapquiz
 
+import io.github.maershal.spanigation.domain.content.answerKey
 import io.github.maershal.spanigation.domain.grammar.TextSpan
+import io.github.maershal.spanigation.domain.learning.AnswerCheck
+import io.github.maershal.spanigation.domain.learning.AnswerGrader
+import io.github.maershal.spanigation.domain.learning.Grade
+import io.github.maershal.spanigation.domain.learning.Rating
 import io.github.maershal.spanigation.domain.library.ContentTrust
+import io.github.maershal.spanigation.domain.settings.AccentPolicy
 import kotlin.random.Random
 
 /** Stands for the missing words in [GapQuestion.es]. */
@@ -65,42 +71,99 @@ val GUIDES_WITH_GAPS: List<String> = listOf(
     "saber-vs-conocer",
     "muy-czy-mucho",
     "od-kiedy-hace-desde",
+    "rozne-znaczenia-se",
+    "zdania-z-si",
+    "przymiotniki-i-stopniowanie",
+    "rzeczowniki-rodzaj-liczba",
+    "pytania-i-przeczenia",
+    "zaimki-osobowe-i-ty",
+    "falszywi-przyjaciele",
+    "alfabet-sylaby-akcent",
 )
 
+/** How the word was given. */
+enum class GapMethod(val rating: Rating) {
+    /** One of a few options, which can be hit by chance. */
+    CHOICE(Rating.WEAK_PROOF),
+    TYPED(Rating.REMEMBERED),
+}
+
+/** One graded answer. [text] is null for "Nie wiem". A right one may lack an accent, see [AccentPolicy.LENIENT]. */
+data class GapAnswer(val text: String?, val method: GapMethod, val isRight: Boolean)
+
+/** What is wrong with a typed word whose letters are right. */
+enum class AccentSlip { MISSING, MISPLACED }
+
+sealed interface GapCheck {
+    /** Nothing was typed, which is no answer. */
+    data object Blank : GapCheck
+
+    /** Only an accent is wrong and it may still be corrected. */
+    data class AccentRetry(val slip: AccentSlip) : GapCheck
+
+    data class Graded(val answer: GapAnswer) : GapCheck
+}
+
+/** Grades a typed word. A wrong option is always a mistake, even when only its accent tells it from the right one. */
+fun GapQuestion.check(typed: String, accents: AccentPolicy): GapCheck {
+    fun graded(isRight: Boolean) = GapCheck.Graded(GapAnswer(typed.trim(), GapMethod.TYPED, isRight))
+    val slip = accentSlip(typed)
+    val policy = if (slip == null) AccentPolicy.STRICT else accents
+    return when (val check = AnswerGrader.check(typed, listOf(answer), emptyList(), policy)) {
+        AnswerCheck.Blank -> GapCheck.Blank
+        AnswerCheck.AccentRetry -> GapCheck.AccentRetry(checkNotNull(slip))
+        is AnswerCheck.Graded -> graded(check.grade == Grade.Hit)
+    }
+}
+
+/** Null unless [typed] differs from the answer in nothing but accents and is none of the wrong options. */
+fun GapQuestion.accentSlip(typed: String): AccentSlip? {
+    val (given, right) = answerKey(typed) to answerKey(answer)
+    if (given == right || distractors.any { answerKey(it) == given }) return null
+    val bare = AnswerGrader.withoutAcute(right)
+    if (AnswerGrader.withoutAcute(given) != bare) return null
+    fun accents(key: String) = key.indices.count { key[it] != bare[it] }
+    return if (accents(given) < accents(right)) AccentSlip.MISSING else AccentSlip.MISPLACED
+}
+
 /**
- * A round kept only in memory: it stores no attempts and changes no reviews. [picks] are the options chosen so far. The
- * last question with a pick stays the current one until [isMovingOn].
+ * A round kept only in memory; what its answers say about memory is stored by [GrammarReviewRepository]. The last question
+ * with an answer stays the current one until [isMovingOn].
  */
 data class GapRound(
     val questions: List<GapQuestion>,
     val seed: Long,
-    val picks: List<String> = emptyList(),
+    val answers: List<GapAnswer> = emptyList(),
     val isMovingOn: Boolean = true,
 ) {
     init {
-        require(questions.isNotEmpty() && picks.size <= questions.size) { "A round of ${questions.size} with ${picks.size} answers" }
-        require(isMovingOn || picks.isNotEmpty()) { "A result without an answer" }
+        require(questions.isNotEmpty() && answers.size <= questions.size) { "A round of ${questions.size} with ${answers.size} answers" }
+        require(isMovingOn || answers.isNotEmpty()) { "A result without an answer" }
     }
 
-    val position: Int get() = if (isMovingOn) picks.size else picks.size - 1
+    val position: Int get() = if (isMovingOn) answers.size else answers.size - 1
 
     /** Null once every question has been answered and left. */
     val current: GapQuestion? get() = questions.getOrNull(position)
 
-    /** The option chosen in the current question. */
-    val pick: String? get() = if (isMovingOn) null else picks.last()
+    /** The answer to the current question. */
+    val answer: GapAnswer? get() = if (isMovingOn) null else answers.last()
 
-    val wrong: List<GapQuestion> get() = questions.zip(picks).filter { (question, pick) -> pick != question.answer }.map { it.first }
+    val wrong: List<GapQuestion> get() = questions.zip(answers).filter { (_, answer) -> !answer.isRight }.map { it.first }
 
-    val right: Int get() = picks.size - wrong.size
+    val right: Int get() = answers.count { it.isRight }
 
     fun choose(option: String): GapRound {
         val question = current ?: return this
-        if (pick != null || option != question.answer && option !in question.distractors) return this
-        return copy(picks = picks + option, isMovingOn = false)
+        if (option != question.answer && option !in question.distractors) return this
+        return give(GapAnswer(option, GapMethod.CHOICE, option == question.answer))
     }
 
-    fun next(): GapRound = if (pick == null) this else copy(isMovingOn = true)
+    /** Only the first answer to a question counts. */
+    fun give(answer: GapAnswer): GapRound =
+        if (current == null || !isMovingOn) this else copy(answers = answers + answer, isMovingOn = false)
+
+    fun next(): GapRound = if (answer == null) this else copy(isMovingOn = true)
 }
 
 /** Draws at most [size] of [questions], the same ones for the same [seed]. */

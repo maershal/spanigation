@@ -65,6 +65,7 @@ import io.github.maershal.spanigation.ui.grammar.GuideHubNavigation
 import io.github.maershal.spanigation.ui.grammar.GuideHubScreen
 import io.github.maershal.spanigation.ui.grammar.GuideHubViewModel
 import io.github.maershal.spanigation.ui.grammar.GuideLinks
+import io.github.maershal.spanigation.ui.grammar.waitingQuestions
 import io.github.maershal.spanigation.ui.home.HomeActions
 import io.github.maershal.spanigation.ui.home.HomeScreen
 import io.github.maershal.spanigation.ui.home.HomeViewModel
@@ -123,6 +124,7 @@ import java.time.ZoneId
 import kotlin.random.Random
 import kotlin.system.exitProcess
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.map
 
 private val HOME_ROUTE = Section.TODAY.route
 private const val PRACTICE_ROUTE = "practice"
@@ -253,6 +255,7 @@ fun SpanigationApp(container: AppContainer) {
     val openGuideFromExercise = { exercise: NavBackStackEntry, guideId: String ->
         val base = when {
             exercise.isFromGuide -> navigation.getBackStackEntry(GRAMMAR_GUIDE_ROUTE).base
+            navigation.isAboveHub -> Section.GUIDE.route
             navigation.isAboveHome -> HOME_ROUTE
             else -> Section.QUIZZES.route
         }
@@ -421,6 +424,7 @@ fun SpanigationApp(container: AppContainer) {
                     )
                 }
                 val state by viewModel.state.collectAsStateWithLifecycle()
+                val waiting by container.waitingGrammar.collectAsStateWithLifecycle(initialValue = 0)
                 // Plain "back" would forget the choices.
                 BackHandler { openSection(Section.TODAY) }
                 LaunchedEffect(state.opensQuiz) {
@@ -447,7 +451,10 @@ fun SpanigationApp(container: AppContainer) {
                         ExerciseEntry("domino", R.string.domino_title, R.string.domino_summary) {
                             navigation.navigate(DOMINO_PATH) { launchSingleTop = true }
                         },
-                        ExerciseEntry("gaps", R.string.gap_quiz_title, R.string.gap_quiz_summary) {
+                        ExerciseEntry(
+                            "gaps", R.string.gap_quiz_title, R.string.gap_quiz_summary,
+                            note = waiting.takeIf { it > 0 }?.let { waitingQuestions(it) },
+                        ) {
                             navigation.navigate(GAPS_PATH) { launchSingleTop = true }
                         },
                         ExerciseEntry("sudoku", R.string.sudoku_title, R.string.sudoku_summary) {
@@ -478,7 +485,10 @@ fun SpanigationApp(container: AppContainer) {
             composable(GAPS_ROUTE, listOf(optional(GUIDE_ID))) { entry ->
                 val backLabel = remember { navigation.backFromExercise(entry) }
                 val viewModel = viewModel {
-                    GapQuizViewModel(container.gapQuizzes, container.speaker, createSavedStateHandle(), Random.Default::nextLong)
+                    GapQuizViewModel(
+                        container.gapQuizzes, container.grammarReviews, container.settings, container.speaker,
+                        createSavedStateHandle(), Random.Default::nextLong,
+                    )
                 }
                 ListeningWhileResumed(container.speaker)
                 val state by viewModel.state.collectAsStateWithLifecycle()
@@ -543,7 +553,8 @@ fun SpanigationApp(container: AppContainer) {
                     backLabel = backLabel,
                 )
             }
-            composable(CROSSWORD_ROUTE) {
+            composable(CROSSWORD_ROUTE) { entry ->
+                val backLabel = remember { navigation.backFromExercise(entry) }
                 val viewModel = viewModel {
                     CrosswordViewModel(
                         container.library, container.progress, container.crossword, container.sessions, container.starterDeck,
@@ -564,6 +575,7 @@ fun SpanigationApp(container: AppContainer) {
                     onBack = { navigation.popBackStack(CROSSWORD_ROUTE, inclusive = true) },
                     onImport = openImport,
                     onResumeRound = openPractice,
+                    backLabel = backLabel,
                 )
             }
             composable(QUIZ_ROUTE) {
@@ -598,7 +610,7 @@ fun SpanigationApp(container: AppContainer) {
                 }
             }
             composable(Section.GUIDE.route) {
-                val viewModel = viewModel { GuideHubViewModel(container.guideProgress, createSavedStateHandle()) }
+                val viewModel = viewModel { GuideHubViewModel(container.guideProgress, createSavedStateHandle(), container.grammarReviews) }
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 // Plain "back" would forget the query and the choices.
                 BackHandler { openSection(Section.TODAY) }
@@ -614,6 +626,7 @@ fun SpanigationApp(container: AppContainer) {
                         onOpenTenses = { navigation.navigate("$TENSES_PATH?$TENSES_MAP=false") { launchSingleTop = true } },
                         onOpenTense = { navigation.navigate("$TENSES_PATH/${it.code}") { launchSingleTop = true } },
                         onOpenLibrary = { openSection(Section.LIBRARY) },
+                        onRepeatGrammar = { navigation.navigate(GAPS_PATH) { launchSingleTop = true } },
                     ),
                 )
             }
@@ -661,7 +674,7 @@ fun SpanigationApp(container: AppContainer) {
                 )
             }
             composable(TENSE_GUIDE_ROUTE) { entry ->
-                val isFromHub = remember { navigation.previousBackStackEntry?.destination?.route == Section.GUIDE.route }
+                val isFromHub = remember { navigation.isAboveHub }
                 TenseGuideDestination(
                     container, entry, if (isFromHub) R.string.guide_hub_back else R.string.guides_back, guidesIn(Section.GUIDE.route),
                     onOpenVerb = { verbId, shown ->
@@ -681,12 +694,12 @@ fun SpanigationApp(container: AppContainer) {
                 val viewModel = viewModel {
                     GrammarViewModel(
                         guideId, isInRound = base == ROUND, container.grammar, container.library, container.sessions, container.speaker,
-                        container.guideProgress,
+                        container.guideProgress, container.grammarReviews,
                     )
                 }
                 ListeningWhileResumed(container.speaker)
                 val state by viewModel.state.collectAsStateWithLifecycle()
-                val isFromHub = remember { navigation.previousBackStackEntry?.destination?.route == Section.GUIDE.route }
+                val isFromHub = remember { navigation.isAboveHub }
                 LaunchedEffect(state.opensQuiz) {
                     if (state.opensQuiz) {
                         viewModel.quizOpened()
@@ -943,10 +956,14 @@ private val NavBackStackEntry.isFromGuide: Boolean get() = arguments?.getString(
 /** The current screen was opened from "Dzisiaj" itself. */
 private val NavController.isAboveHome: Boolean get() = previousBackStackEntry?.destination?.route == HOME_ROUTE
 
+/** The current screen was opened from "Poradnik" itself. */
+private val NavController.isAboveHub: Boolean get() = previousBackStackEntry?.destination?.route == Section.GUIDE.route
+
 /** Ask only while the [exercise] is the current screen. */
 private fun NavController.backFromExercise(exercise: NavBackStackEntry): Int = when {
     exercise.isFromGuide -> R.string.guide_back
     isAboveHome -> R.string.practice_back
+    isAboveHub -> R.string.guide_hub_back
     else -> R.string.quiz_back
 }
 
@@ -956,6 +973,7 @@ private val GrammarExercise.path: String
         GrammarExercise.DOMINO -> DOMINO_PATH
         GrammarExercise.ALLY -> ALLY_PATH
         GrammarExercise.SUDOKU -> SUDOKU_ROUTE
+        GrammarExercise.CROSSWORD -> CROSSWORD_ROUTE
     }
 
 /** Within a round only the summary names the form, and the book only its tense. */

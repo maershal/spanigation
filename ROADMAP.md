@@ -66,9 +66,10 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 44. **Dobór nowych form według przydatności.** Wolne miejsca w „Ćwicz” zajmują częste czasowniki w mało ćwiczonych wzorcach ([decyzja](DECISIONS.md) 346). W kodzie, po testach i pomiarze na emulatorze. Czeka na odbiór właściciela.
 45. **Dzienny limit nowych form.** Do 10 nowych form dziennie, z wyborem w opcjach ćwiczeń ([decyzja](DECISIONS.md) 347). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
 46. **Runda na czas i rytm kart.** Rundy na 3, 5 i 10 minut dobrane do tempa, łatwe karty na początku i na końcu ([decyzje](DECISIONS.md) 348–349). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
-47. **Gramatyka dnia i dowód postępu.** Karta „2 minuty gramatyki” na „Dzisiaj” i karta „Co pamiętasz dłużej” w „Postępach” ([decyzja](DECISIONS.md) 350). W kodzie, czeka na odbiór właściciela.
+47. **Gramatyka dnia i dowód postępu.** Karta „2 minuty gramatyki” na „Dzisiaj” i karta „Co pamiętasz dłużej” w „Postępach” ([decyzje](DECISIONS.md) 350 i 353). W kodzie, czeka na odbiór właściciela.
 48. **Krzyżówka.** Dzienna i dowolna plansza 9×9 z form czasowników ([decyzja](DECISIONS.md) 351). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
-49. **Ściąga w ćwiczeniach.** Tabele czasów i przewodników w każdym ćwiczeniu, bez zaliczeń; przed odpowiedzią jako pomoc ([decyzja](DECISIONS.md) 352). W kodzie, przed testami na emulatorze.
+49. **Powtórki gramatyki (GR03).** „Jakie słowo pasuje?” z kolejką FSRS i wpisywaniem, „Powtórz gramatykę” i „Opanowane” w Poradniku ([decyzja](DECISIONS.md) 354). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
+50. **Ściąga w ćwiczeniach.** Tabele czasów i przewodników w każdym ćwiczeniu, bez zaliczeń; przed odpowiedzią jako pomoc ([decyzja](DECISIONS.md) 355). W kodzie, przed testami na emulatorze.
 
 ## Przygotowanie treści
 
@@ -88,6 +89,7 @@ Osobny tor, niezależny od ekranów. Zasady: [decyzje](DECISIONS.md) 116–128 i
 | P09 | 14 brakujących czasów dla 400 czasowników, paczka na czas, z notkami | Fala A (4 czasy) w aplikacji, decyzja 256; fala B (6 paczek) w aplikacji także dla 401–550, decyzja 322; fala C jako szkice w `drafts/` |
 | P10 | Pięć przewodników gramatycznych i paczka 25 zdań do nich | Przyjęte przez właściciela i wbudowane w aplikację |
 | Quizy słów | 80 zdań z luką do siedmiu przewodników spoza odmiany | Przyjęte przez właściciela i wbudowane w aplikację |
+| Quizy słów 2 | 88 zdań z luką do pozostałych ośmiu przewodników | Przyjęte przez właściciela i wbudowane w aplikację |
 | CF-4 | Znaczenia, zdania i notki dla 100 czasowników | Znaczenia i cztery notki gotowe; 75 zdań dla 25 najczęstszych czasowników zatwierdzone i wbudowane; zostają zdania dla miejsc 26–100 |
 | CF-5 | Pomiary i projekt formatu v2 przed progiem 500 | Po CF-4 |
 | R09 | Skalowanie do 500, 1000 i 2000 | Częściowo: 400 na życzenie właściciela. Dalej wstrzymane do czasu kopii prywatnej (etap 12) |

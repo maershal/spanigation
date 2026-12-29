@@ -27,6 +27,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
@@ -50,6 +51,7 @@ import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.exercises.ExerciseGuideLinks
+import io.github.maershal.spanigation.domain.gapquiz.GuideReviews
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarGuideRef
@@ -64,15 +66,18 @@ import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.library.ContentTrust
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import io.github.maershal.spanigation.domain.speech.Speaker
+import io.github.maershal.spanigation.gapquiz.MemoryGrammarReviews
 import io.github.maershal.spanigation.ui.grammar.AxisLabels
 import io.github.maershal.spanigation.ui.grammar.GrammarGuideScreen
 import io.github.maershal.spanigation.ui.grammar.GrammarNavigation
 import io.github.maershal.spanigation.ui.grammar.GrammarViewModel
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
 import java.io.IOException
+import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -116,6 +121,7 @@ class GrammarFlowTest {
         open = { db.appAsset("${AssetGrammarRepository.FOLDER}/$it") },
     )
     private var progress: GuideProgressRepository = MemoryGuideProgress()
+    private val reviews = MemoryGrammarReviews()
     private var guideId = "ser-vs-estar"
     private val guide: GrammarGuide by lazy { runBlocking { grammar.guides().single { it.id == guideId } } }
     private val scenes by lazy { guide.blocks.filterIsInstance<GrammarBlock.TimeSlider>().single().scenes }
@@ -132,7 +138,7 @@ class GrammarFlowTest {
         sectionId: String? = null,
         next: GrammarGuideRef? = null,
     ) {
-        viewModel = GrammarViewModel(guide.id, isInRound, source, db.repository, sessions, speaker, progress)
+        viewModel = GrammarViewModel(guide.id, isInRound, source, db.repository, sessions, speaker, progress, reviews)
         val navigation = GrammarNavigation(
             onOpenVerb = { opened += it },
             onOpenTense = { opened += it.code },
@@ -230,6 +236,30 @@ class GrammarFlowTest {
             override suspend fun guides() = listOf(guide.copy(trust = ContentTrust.EXAMPLE))
         })
         compose.onNodeWithText("Szkic do sprawdzenia").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun questionsOfAGuideCanComeBack() {
+        guideId = "muy-czy-mucho"
+        fun show(waiting: Int, new: Int, next: LocalDate?) {
+            reviews.overview.update { it.copy(guides = mapOf(guideId to GuideReviews(waiting, new, next, isMastered = false))) }
+        }
+        show(waiting = 0, new = 12, next = null)
+        open(width = 320, fontScale = 2f)
+        waitFor("Nowe: 12 pytań")
+        val switch = compose.onNode(hasText("Powtarzaj ten temat (FSRS)") and isToggleable())
+        switch.performScrollTo().assertHeightIsAtLeast(48.dp).assertIsOff().performClick().assertIsOn()
+        assertEquals(setOf(guideId), reviews.overview.value.tracked)
+        show(waiting = 3, new = 9, next = LocalDate.parse("2026-12-23"))
+        waitFor("Na dziś: 3 pytania")
+        show(waiting = 0, new = 9, next = LocalDate.parse("2026-12-23"))
+        waitFor("Najbliższa powtórka: ")
+
+        reviews.failWrites = true
+        switch.performClick().assertIsOn()
+        waitFor("Nie udało się zapisać")
+        reviews.failWrites = false
+        switch.performClick().assertIsOff()
     }
 
     @Test
