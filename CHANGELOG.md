@@ -1,9 +1,28 @@
 # Historia zmian
 
-## Po 0.3.0
+## Po 0.4.0
 
 - Kamień 1 „Ścieżki nauki” ma pierwszy odcinek historii: cztery ilustrowane sceny z dialogami, luki z wyborem formy, tłumaczenie po stuknięciu kwestii, odsłuch i cztery pytania o treść.
+- „Dzisiaj” jest spokojniejsze. Długość rundy (zwykła, 3, 5 albo 10 minut) wybiera się tuż nad „Ćwicz”, zestaw zajmuje jeden krótki wiersz, a niżej zostają Ścieżka i „2 minuty gramatyki”. „Powtórz błędy” i trudne formy są w „Postępach”, a zdania z luką w „Quizach”.
+- Po rundzie płytki celu dnia wskakują po kolei i wita siłacz z ikony aplikacji. Dobra odpowiedź daje lekką wibrację (od Androida 11). Wszystko wyłącza jeden przełącznik „Efekty po odpowiedzi” w „Ustawieniach”.
+- „Ściąga” w nagłówku każdego ćwiczenia: tabela końcówek, typowe nieregularności i słowa-sygnały czasu albo tabele z przewodnika, bez wychodzenia z karty. W „Ćwicz”, quizach i „Jakie słowo pasuje?” otwarta przed odpowiedzią liczy się jako pomoc, po odpowiedzi niczego nie zmienia. W zaliczeniu poziomu i w kamieniach „Ścieżki nauki” jej nie ma.
+
+## 0.4.0 — 2026-12-29
+
+- „Jakie słowo pasuje?” pamięta odpowiedzi. Błędne zdanie wraca pierwsze w następnej rundzie, a dobre po coraz dłuższej przerwie (FSRS). Pojedyncza runda bierze najpierw błędy, potem zdania na dziś, a na końcu nowe.
+- Brakujące słowo można też wpisać. Wpisane liczy się mocniej niż wybrane, a przy samym błędzie akcentu działa ta sama zasada co w „Ćwicz”.
+- Przewodnik z tym quizem ma przełącznik „Powtarzaj ten temat (FSRS)”. Zaległe pytania ze wszystkich dodanych tematów zbiera „Powtórz gramatykę” w Poradniku.
+- Poradnik obok „Przeczytane” pokazuje „Opanowane”: temat jest opanowany, gdy co najmniej 80% jego zdań pamiętasz przez 3 dni lub dłużej.
+- Baza przechodzi do wersji 12. Postępy w gramatyce wchodzą do kopii prywatnej, a starsze kopie nadal da się odtworzyć. Starsza wersja aplikacji nie otworzy już takiej bazy.
+- „Dzisiaj” ma kartę „2 minuty gramatyki” z jednym krótkim ćwiczeniem, innym każdego dnia. „Wstecz” wraca z niego na „Dzisiaj”.
+- „Postępy” mają kartę „Co pamiętasz dłużej”: ile form przekroczyło w tym tygodniu 30 dni w pamięci, który czas najbardziej się poprawił i czy ubyło błędów akcentu. Najlepszą z tych wiadomości widać też na „Dzisiaj”.
+- Pozostałe osiem przewodników ma własny quiz „Jakie słowo pasuje?”: *se*, zdania z *si*, przymiotniki, rzeczowniki, pytania i przeczenia, zaimki osobowe, fałszywi przyjaciele i akcent. Razem 88 nowych zdań.
 - „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
+- Zwykła runda zaczyna najwyżej 10 nowych form dziennie. Limit zmienia się w opcjach ćwiczeń (5, 10, 20, 30 albo bez limitu). Powtórek nie ogranicza, a „Ćwicz więcej nowych” na ekranie „Dzisiaj” pozwala go przekroczyć.
+- „Dzisiaj” podaje, ile nowych form zostało na dziś, zamiast liczby wszystkich nieznanych.
+- „Mam mało czasu” na ekranie „Dzisiaj”: runda na 3, 5 albo 10 minut z liczbą kart dobraną do Twojego tempa. Nie ma zegara i nie zmienia ustawionej długości rundy.
+- Runda zaczyna się i kończy łatwiejszą kartą, a trudne karty rzadziej stoją obok siebie. Różne osoby i czasowniki obok siebie nadal są ważniejsze.
+- Nowe ćwiczenie „Krzyżówka”: osiem form czasowników na planszy 9×9, codziennie nowa albo dowolna, z podpowiedziami i ćwiczeniem błędów.
 
 ## 0.3.0 — 2026-12-27
 

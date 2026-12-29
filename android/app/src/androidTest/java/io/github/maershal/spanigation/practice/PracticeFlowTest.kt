@@ -37,6 +37,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.click
@@ -1040,6 +1041,59 @@ class PracticeFlowTest {
         compose.onNodeWithText(HELPED).assertDoesNotExist()
     }
 
+    // Cheat sheet
+
+    @Test
+    fun cheatSheetIsHelpBeforeTheAnswerAndFreeAfterIt() {
+        openRound()
+        switchMethod("Wpisuję")
+        waitFor("Sprawdź")
+        type("cons")
+        openCheatSheet()
+        waitFor("Typowe nieregularności")
+        waitFor("Ściąga otwarta przed odpowiedzią liczy się jako pomoc, więc to pytanie wróci do powtórki.")
+        assertTrue("Stored before anything is shown", question().helped)
+        closeCheatSheet()
+        waitFor(HELPED)
+        assertEquals("The text waits in the field", 1, compose.onAllNodes(hasSetTextAction() and hasText("cons")).fetchSemanticsNodes().size)
+        assertEquals(0, attempts())
+
+        tap("Nie wiem")
+        tap("Dalej")
+        waitFor("Karta 2 z 10")
+        assertFalse(question().helped)
+        tap("Nie wiem")
+        waitFor("Dalej")
+        openCheatSheet()
+        waitFor("Typowe nieregularności")
+        compose.onNode(hasText("liczy się jako pomoc", substring = true)).assertDoesNotExist()
+        closeCheatSheet()
+        assertEquals("Only the first card was helped", 1, db.long("SELECT COUNT(*) FROM attempts WHERE helped"))
+    }
+
+    @Test
+    fun cheatSheetFitsASmallScreenWithLargeText() {
+        ordinaryScreen(320, 760)
+        openRound()
+        waitFor(REVEAL)
+        openCheatSheet()
+        compose.onNodeWithText("Wszystkie tematy").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
+        waitFor("Czasy")
+        compose.onNode(hasText("Futuro simple", substring = true) and hasClickAction()).performScrollTo().performClick()
+        compose.waitUntilExactlyOneExists(hasText("Do całego bezokolicznika dodaj końcówkę.", substring = true), TIMEOUT)
+    }
+
+    private fun openCheatSheet() {
+        pause()
+        compose.onNodeWithContentDescription("Otwórz ściągę").performScrollTo().performClick()
+        waitFor("Ściąga")
+    }
+
+    private fun closeCheatSheet() {
+        compose.onNodeWithText("Zamknij").performScrollTo().performClick()
+        compose.waitUntilDoesNotExist(hasText("Ściąga"), TIMEOUT)
+    }
+
     @Test
     fun formWithoutAnExplanationSaysSo() {
         runBlocking { db.import(CONSEGUIR_PACK) }
@@ -1172,8 +1226,10 @@ class PracticeFlowTest {
         tapOption("Czytaj odpowiedź od razu po jej pokazaniu")
         tapOption("Wolniej")
         tapOption("15 kart")
+        tapOption("Do 20")
         val chosen = Settings(
             hideTranslation = true, accentPolicy = AccentPolicy.RETRY_ONCE, speechRate = 0.75f, autoPlayTts = true, roundSize = 15,
+            newPerDay = 20,
         )
         compose.waitUntil(TIMEOUT) { settings.settings.value == chosen }
         compose.onNodeWithText("15 kart").assertIsSelected()
@@ -1982,7 +2038,7 @@ class PracticeFlowTest {
         val set = FormFilter(verbIds = setOf("hacer", "tener"), changeKinds = setOf(ChangeKind.STEM, ChangeKind.IRREGULAR))
         settings.settings.update { it.copy(practiceSet = set) }
         showHome()
-        waitFor("Zmiana w temacie, Silnie nieregularna · 2 wybrane czasowniki")
+        waitFor("Wszystkie osoby · Zmiana w temacie, Silnie nieregularna · 2 wybrane czasowniki")
     }
 
     @Test
@@ -1993,7 +2049,7 @@ class PracticeFlowTest {
         }
         settings.settings.update { it.copy(practiceSet = FormFilter(regularities = setOf(Regularity.IRREGULAR), favoritesOnly = true)) }
         showHome()
-        waitFor("Tylko nieregularne · Ulubione")
+        waitFor("Wszystkie osoby · Tylko nieregularne · Ulubione")
         waitFor("6 kart")
         runBlocking { db.repository.setInPractice(PracticeTarget.VERB, "hacer", false) }
         waitFor("Wszystkie karty z tego zestawu są wyłączone z ćwiczeń.")
@@ -2054,6 +2110,83 @@ class PracticeFlowTest {
     }
 
     @Test
+    fun roundForAFewMinutesLeavesTheUsualLengthAlone() {
+        settings.settings.update { it.copy(roundSize = 5) }
+        runBlocking { db.loadStarterDeck() }
+        showHome()
+        waitFor("5 kart · Różne czasowniki i osoby")
+        compose.onNodeWithText("Zwykła").assertIsSelected()
+        val before = settings.settings.value
+        for ((minutes, cards) in listOf("5 min" to "33 karty", "10 min" to "40 kart", "3 min" to "20 kart")) {
+            tap(minutes)
+            waitFor("$cards · Różne czasowniki i osoby")
+            compose.onNodeWithText(minutes).assertIsSelected()
+            compose.onNodeWithText("Zwykła").assertIsNotSelected()
+        }
+        tap("Ćwicz")
+        waitFor("Wznów · karta 1/20")
+        compose.onNodeWithText("3 min").assertDoesNotExist()
+        assertEquals(before, settings.settings.value)
+
+        tap("Zakończ rundę")
+        waitFor("5 kart · Różne czasowniki i osoby")
+        compose.onNodeWithText("Zwykła").assertIsSelected()
+        tap("Ćwicz")
+        waitFor("Wznów · karta 1/5")
+    }
+
+    @Test
+    fun timesWithTheSameNumberOfCardsAreOfferedOnce() {
+        settings.settings.update { it.copy(newPerDay = 5) }
+        runBlocking { db.loadStarterDeck() }
+        showHome()
+        waitFor("3 min")
+        for (minutes in listOf(5, 10)) compose.onNodeWithText("$minutes min").assertDoesNotExist()
+    }
+
+    @Test
+    fun timesStandInPairsOnASmallScreenWithLargeText() {
+        forcedSize = DpSize(320.dp, 560.dp)
+        fontScale = 2f
+        runBlocking { db.loadStarterDeck() }
+        showHome()
+        val times = listOf("Zwykła", "3 min", "5 min", "10 min")
+        times.forEach(::waitFor)
+        for (time in times) {
+            compose.onNodeWithText(time).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).assert(hasClickAction())
+        }
+        assertEquals(top("Zwykła"), top("3 min"))
+        assertEquals(top("5 min"), top("10 min"))
+        assertTrue(top("3 min") < top("5 min"))
+    }
+
+    @Test
+    fun newFormsOfTheDayRunOutAndMoreCanBeAskedFor() {
+        settings.settings.update { it.copy(newPerDay = 5) }
+        runBlocking { db.loadStarterDeck() }
+        showHome()
+        waitFor("5 kart · Różne czasowniki i osoby")
+        tap("Ćwicz 5")
+        waitFor("Wznów · karta 1/5")
+
+        show(AnswerMethod.IN_MIND)
+        repeat(5) {
+            waitFor("Karta ${it + 1} z 5")
+            tap(REVEAL)
+            tap("Umiem")
+        }
+        val done = "Dzisiejsze nowe formy masz już za sobą. Najbliższa powtórka: 22 grudnia."
+        waitFor(done)
+        compose.onNodeWithText("Nowa runda").assertDoesNotExist()
+        tap("Zakończ")
+
+        showHome()
+        waitFor(done)
+        tap("Ćwicz więcej nowych")
+        waitFor("Wznów · karta 1/10")
+    }
+
+    @Test
     fun summaryAndTodayFollowTheDayWithoutBeingReopened() {
         runBlocking { db.loadStarterDeck() }
         db.execute("UPDATE forms SET active = 0 WHERE id NOT IN ('hacer.pret.1sg', 'hacer.pret.2sg')")
@@ -2094,12 +2227,8 @@ class PracticeFlowTest {
         waitFor("Samodzielnie poprawne: 8 z 10")
         waitFor("Do powtórki z tej rundy")
         waitFor("Wszystkie zaległe błędy w tym zestawie: 12")
-        waitFor(button)
-
-        showHome()
-        waitFor(button)
         tap(button)
-        waitFor("Wznów · karta 1/10")
+        waitFor("Karta 1 z 10")
     }
 
     @Test
@@ -2204,7 +2333,6 @@ class PracticeFlowTest {
         compose.onNodeWithText("Ćwicz").assertDoesNotExist()
         tap("Zakończ rundę")
         waitFor("Ćwicz")
-        waitFor("Powtórz błędy · 1 forma")
         assertEquals("Grades are kept", 1, attempts())
     }
 
@@ -2980,7 +3108,7 @@ class PracticeFlowTest {
             HomeScreen(
                 state,
                 HomeActions(
-                    onStart = model::start, onEndRound = model::endRound,
+                    onStart = model::start, onStartTimed = model::startTimed, onMoreNew = model::startBeyondLimit, onEndRound = model::endRound,
                     onShowSwitchedOff = { switchedOffOpened++ },
                 ),
             )

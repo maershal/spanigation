@@ -86,11 +86,13 @@ class SettingsRepositoryTest {
             it.setSpeechRate(0.75f)
             it.setAutoPlayTts(true)
             it.setRoundSize(30)
+            it.setNewPerDay(20)
             it.setDailyGoal(50)
+            it.setEffects(false)
         }
         val stored = Settings(
             hideTranslation = true, accentPolicy = AccentPolicy.RETRY_ONCE, speechRate = 0.75f, autoPlayTts = true, roundSize = 30,
-            dailyGoal = 50,
+            dailyGoal = 50, newPerDay = 20, effects = false,
         )
         withRepository { assertEquals(stored, it.settings.first()) }
         withStore { store ->
@@ -98,10 +100,18 @@ class SettingsRepositoryTest {
                 it[stringPreferencesKey("accent_policy")] = "UNKNOWN"
                 it[floatPreferencesKey("speech_rate")] = 9f
                 it[intPreferencesKey("round_size")] = 1000
+                it[intPreferencesKey("new_per_day")] = 7
                 it[intPreferencesKey("daily_goal")] = 7
             }
         }
-        withRepository { assertEquals(Settings(hideTranslation = true, autoPlayTts = true), it.settings.first()) }
+        withRepository { assertEquals(Settings(hideTranslation = true, autoPlayTts = true, effects = false), it.settings.first()) }
+    }
+
+    @Test
+    fun newFormsWithoutALimitAreNotTakenForAMissingChoice() {
+        withRepository { assertEquals(10, it.settings.first().newPerDay) }
+        withRepository { it.setNewPerDay(null) }
+        withRepository { assertEquals(Settings(newPerDay = null), it.settings.first()) }
     }
 
     @Test

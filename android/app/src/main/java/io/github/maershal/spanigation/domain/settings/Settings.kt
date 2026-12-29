@@ -21,14 +21,19 @@ data class Settings(
     val autoPlayTts: Boolean = false,
     /** One of [ROUND_SIZES]. */
     val roundSize: Int = SessionPlanner.MAX_QUESTIONS,
+    /** The most forms started in one day by an ordinary round, one of [NEW_PER_DAY]. Null means no limit. */
+    val newPerDay: Int? = 10,
     val verbLayout: VerbLayout = VerbLayout.LIST,
     /** Graded answers a day, one of [DAILY_GOALS]. */
     val dailyGoal: Int = 20,
     val reminder: Reminder = Reminder(),
+    /** Movement, vibration and the picture that go with answers. They never carry information of their own. */
+    val effects: Boolean = true,
 ) {
     companion object {
         val SPEECH_RATES = listOf(0.75f, 1f, 1.25f)
         val ROUND_SIZES = listOf(5, 10, 15, 20, 30)
+        val NEW_PER_DAY = listOf(5, 10, 20, 30, null)
         val DAILY_GOALS = listOf(10, 20, 30, 50, 100)
     }
 }
@@ -96,8 +101,13 @@ interface SettingsRepository {
     /** [size] is one of [Settings.ROUND_SIZES]. */
     suspend fun setRoundSize(size: Int)
 
+    /** [limit] is one of [Settings.NEW_PER_DAY]. */
+    suspend fun setNewPerDay(limit: Int?)
+
     /** [goal] is one of [Settings.DAILY_GOALS]. */
     suspend fun setDailyGoal(goal: Int)
 
     suspend fun setReminder(reminder: Reminder)
+
+    suspend fun setEffects(isOn: Boolean)
 }

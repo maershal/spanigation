@@ -37,6 +37,8 @@ data class SessionRequest(
     val correctionsOnly: Boolean = false,
     val answerMethod: AnswerMethod = AnswerMethod.IN_MIND,
     val maxQuestions: Int = SessionPlanner.MAX_QUESTIONS,
+    /** The most forms to start in one day, counting those started today in other rounds. Null means no limit. */
+    val newPerDay: Int? = null,
 )
 
 /**
@@ -126,9 +128,14 @@ data class PracticeOverview(
     val nextRoundIsMixed: Boolean = false,
     /** The most questions a new round may have. */
     val roundSize: Int = SessionPlanner.MAX_QUESTIONS,
+    /** How many of [newCount] may still be asked today. */
+    val newToday: Int = newCount,
 ) {
     /** Everything a new round could ask today. */
-    val available: Int get() = toFix + due + newCount
+    val available: Int get() = toFix + due + newToday
+
+    /** Something new is left, but not for today. */
+    val isNewLimitReached: Boolean get() = newCount > 0 && newToday == 0
 
     val nextRoundSize: Int get() = minOf(available, roundSize)
 }
@@ -139,7 +146,11 @@ interface SessionRepository {
         kind: ItemKind,
         filter: SessionFilter = SessionFilter(),
         maxQuestions: Int = SessionPlanner.MAX_QUESTIONS,
+        newPerDay: Int? = null,
     ): Flow<PracticeOverview>
+
+    /** Seconds that one form answered with [method] is expected to take, see [AnswerPace]. */
+    suspend fun secondsPerCard(method: AnswerMethod): Double
 
     /** Plans a round and stores it completely before returning it. */
     suspend fun start(request: SessionRequest): StartResult

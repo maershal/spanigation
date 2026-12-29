@@ -24,6 +24,8 @@ import io.github.maershal.spanigation.domain.learning.Score
 import io.github.maershal.spanigation.domain.learning.SmartPracticeSummary
 import io.github.maershal.spanigation.domain.learning.Streak
 import io.github.maershal.spanigation.domain.learning.TenseBandStep
+import io.github.maershal.spanigation.domain.learning.WeekResults
+import io.github.maershal.spanigation.domain.learning.WeeklyInsight
 import java.time.Clock
 import java.time.LocalDate
 import java.time.ZoneId
@@ -54,9 +56,6 @@ class RoomProgressRepository(
 
     override fun progress(period: ProgressPeriod): Flow<ProgressStats> = updates(*PROGRESS_TABLES).map { database.withTransaction { read(period, today()) } }.distinctUntilChanged()
 
-    override fun hardestForm(period: ProgressPeriod): Flow<HardForm?> =
-        updates(*PROGRESS_TABLES).map { hardForms(period.range(today()), limit = 1).firstOrNull() }.distinctUntilChanged()
-
     override fun mastery(verbId: String): Flow<Map<String, Mastery>> =
         database.invalidationTracker.createFlow("review_states", "forms")
             .map { dao.stepsOf(verbId).associate { it.id to Mastery.of(it.step) } }.distinctUntilChanged()
@@ -67,6 +66,12 @@ class RoomProgressRepository(
 
     override val smartSummary: Flow<SmartPracticeSummary> =
         updates(*PROGRESS_TABLES).map { database.withTransaction { readSmartSummary(today()) } }.distinctUntilChanged()
+
+    override suspend fun weakForms(today: LocalDate): List<String> =
+        dao.weakForms(today.toEpochDay(), today.minusDays(LATELY_DAYS).toEpochDay())
+
+    override val weeklyInsight: Flow<WeeklyInsight> =
+        updates(*PROGRESS_TABLES).map { database.withTransaction { readInsight(today()) } }.distinctUntilChanged()
 
     override suspend fun changedForms(category: VerbCategory): List<ChangedForm> =
         // No verb has an empty ID, so none is left out.
@@ -89,6 +94,31 @@ class RoomProgressRepository(
             dueByTense = dao.dueByTense(today.toEpochDay()).byTense(),
             practisedTenses = forms.map { tenseOf(it.category) }.toSet(),
             top100Count = forms.filter { it.band == 100 }.sumOf { it.forms },
+        )
+    }
+
+    private suspend fun readInsight(today: LocalDate): WeeklyInsight {
+        val since = today.minusDays(WeeklyInsight.DAYS - 1)
+        val now = weekResults(since)
+        val before = weekResults(since.minusDays(WeeklyInsight.DAYS))
+        val touched = dao.eventsOfStableForms(WeeklyInsight.MONTH, since.toEpochDay(), today.toEpochDay()).groupBy { it.itemId }
+        return WeeklyInsight(
+            forMonth = dao.formsAsStableAs(WeeklyInsight.MONTH),
+            newForMonth = touched.values.count { rows -> WeeklyInsight.hasReachedMonth(rows.map { it.toEvent() }, since) },
+            leap = WeeklyInsight.leap(now, before),
+            accents = WeeklyInsight.accents(now, before),
+            forWeek = dao.formsAsStableAs(WeeklyInsight.WEEK),
+            activeDays = dao.answersByDay().count { it.localDay in since.toEpochDay()..today.toEpochDay() },
+        )
+    }
+
+    /** Of the 7 days from [first] on. */
+    private suspend fun weekResults(first: LocalDate): WeekResults {
+        val rows = dao.practisedResults(first.toEpochDay(), first.plusDays(WeeklyInsight.DAYS - 1).toEpochDay())
+        return WeekResults(
+            byTense = rows.associate { tenseOf(it.category) to Score(it.independent, it.total) },
+            typed = rows.sumOf { it.typed },
+            accentMistakes = rows.sumOf { it.accents },
         )
     }
 
@@ -178,8 +208,9 @@ class RoomProgressRepository(
 
     private companion object {
         const val HARD_FORMS = 10
+        const val LATELY_DAYS = 30L
 
-        /** Everything that [progress] and [smartSummary] are read from. */
+        /** Everything that [progress], [smartSummary] and [weeklyInsight] are read from. */
         val PROGRESS_TABLES = arrayOf(
             "attempts", "sessions", "review_states", "forms", "verbs", "exercises", "exercise_forms", "practice_exclusions",
         )

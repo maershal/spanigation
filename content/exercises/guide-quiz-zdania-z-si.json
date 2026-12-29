@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-zdania-z-si",
+  "guideId": "zdania-z-si",
+  "questions": [
+    {
+      "id": "zdania-z-si.hambre",
+      "es": "Si ___ hambre, hay fruta en la cocina.",
+      "answer": "tienes",
+      "distractors": ["tendrás", "tengas", "tendrías"],
+      "pl": "Jeśli jesteś głodny/głodna, w kuchni są owoce.",
+      "whyPl": [
+        {"text": "Warunek jest możliwy, więc po "},
+        {"text": "si", "es": true, "bold": true},
+        {"text": " stoi "},
+        {"text": "presente", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "tienes", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zdania-z-si.sol",
+      "es": "Si mañana ___ sol, iremos a la playa.",
+      "answer": "hace",
+      "distractors": ["hará", "haga", "haría"],
+      "pl": "Jeśli jutro będzie słonecznie, pójdziemy na plażę.",
+      "whyPl": [
+        {"text": "Po polsku mówisz „będzie”, ale po takim "},
+        {"text": "si", "es": true, "bold": true},
+        {"text": " nie ma "},
+        {"text": "futuro", "es": true, "bold": true},
+        {"text": ". Stoi "},
+        {"text": "presente", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "hace", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zdania-z-si.tren",
+      "es": "Si sales ahora, ___ el tren de las ocho.",
+      "answer": "cogerás",
+      "distractors": ["cogerías", "cogieras", "cojas"],
+      "pl": "Jeśli wyjdziesz teraz, złapiesz pociąg o ósmej.",
+      "whyPl": [
+        {"text": "Po "},
+        {"text": "si", "es": true, "bold": true},
+        {"text": " stoi "},
+        {"text": "presente", "es": true, "bold": true},
+        {"text": ", "},
+        {"text": "sales", "es": true, "bold": true},
+        {"text": ", więc w drugiej części może być "},
+        {"text": "futuro", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "cogerás", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zdania-z-si.pedro",
+      "es": "Si ves a Pedro, ___ que lo estoy buscando.",
+      "answer": "dile",
+      "distractors": ["le digas", "le dirías", "le dijeras"],
+      "pl": "Jeśli zobaczysz Pedra, powiedz mu, że go szukam.",
+      "whyPl": [
+        {"text": "Z możliwym warunkiem łączy się też polecenie: "},
+        {"text": "dile", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zdania-z-si.dormir",
+      "es": "Si no ___ ocho horas, estoy de mal humor todo el día.",
+      "answer": "duermo",
+      "distractors": ["dormiré", "duerma", "dormiría"],
+      "pl": "Jeśli nie prześpię ośmiu godzin, cały dzień jestem w złym humorze.",
+      "whyPl": [
+        {"text": "Tak jest zawsze, więc w obu częściach stoi "},
+        {"text": "presente", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "Duerma", "es": true, "bold": true},
+        {"text": " to "},
+        {"text": "presente de subjuntivo", "es": true, "bold": true},
+        {"text": ", a ono po takim "},
+        {"text": "si", "es": true, "bold": true},
+        {"text": " nie pasuje."}
+      ]
+    },
+    {
+      "id": "zdania-z-si.cocinar",
+      "es": "Si ___ cocinar, os invitaría a cenar.",
+      "answer": "supiera",
+      "distractors": ["sabría", "sé", "sabré"],
+      "pl": "Gdybym umiał/umiała gotować, zaprosiłbym/zaprosiłabym was na kolację.",
+      "whyPl": [
+        {"text": "Warunek jest wymyślony, więc po "},
+        {"text": "si", "es": true, "bold": true},
+        {"text": " stoi "},
+        {"text": "imperfecto de subjuntivo", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "supiera", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "Condicional", "es": true, "bold": true},
+        {"text": " jest tylko w drugiej części."}
+      ]
+    },
+    {
+      "id": "zdania-z-si.piso",
+      "es": "Si este piso ___ más barato, lo compraríamos.",
+      "answer": "fuera",
+      "distractors": ["sería", "es", "será"],
+      "pl": "Gdyby to mieszkanie było tańsze, kupilibyśmy je.",
+      "whyPl": [
+        {"text": "Compraríamos", "es": true, "bold": true},
+        {"text": " to "},
+        {"text": "condicional", "es": true, "bold": true},
+        {"text": ", więc po "},
+        {"text": "si", "es": true, "bold": true},
+        {"text": " stoi "},
+        {"text": "imperfecto de subjuntivo", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "fuera", "es": true, "bold": true},
+        {"text": ", nie "},
+        {"text": "sería", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zdania-z-si.jardin",
+      "es": "Si tuviéramos jardín, ___ tomates y lechugas.",
+      "answer": "plantaríamos",
+      "distractors": ["plantáramos", "plantaremos", "plantamos"],
+      "pl": "Gdybyśmy mieli ogród, sadzilibyśmy pomidory i sałatę.",
+      "whyPl": [
+        {"text": "Po "},
+        {"text": "si", "es": true, "bold": true},
+        {"text": " stoi "},
+        {"text": "imperfecto de subjuntivo", "es": true, "bold": true},
+        {"text": ", więc w drugiej części jest "},
+        {"text": "condicional", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "plantaríamos", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zdania-z-si.pais",
+      "es": "¿Adónde ___ si pudieras elegir cualquier país?",
+      "answer": "irías",
+      "distractors": ["irás", "fueras", "vas"],
+      "pl": "Dokąd byś pojechał/pojechała, gdybyś mógł/mogła wybrać dowolny kraj?",
+      "whyPl": [
+        {"text": "Condicional", "es": true, "bold": true},
+        {"text": " stoi w części bez "},
+        {"text": "si", "es": true, "bold": true},
+        {"text": ", także gdy ta część jest pierwsza: "},
+        {"text": "irías", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zdania-z-si.despertador",
+      "es": "Si ___ el despertador, no habrías llegado tarde.",
+      "answer": "hubieras puesto",
+      "distractors": ["habrías puesto", "has puesto", "pondrías"],
+      "pl": "Gdybyś wtedy nastawił/nastawiła budzik, nie spóźniłbyś/spóźniłabyś się.",
+      "whyPl": [
+        {"text": "Jest już po fakcie, więc po "},
+        {"text": "si", "es": true, "bold": true},
+        {"text": " stoi "},
+        {"text": "pluscuamperfecto de subjuntivo", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "hubieras puesto", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zdania-z-si.mesa",
+      "es": "Si hubiéramos reservado mesa, no ___ que esperar tanto.",
+      "answer": "habríamos tenido",
+      "distractors": ["hayamos tenido", "habremos tenido", "tendremos"],
+      "pl": "Gdybyśmy wtedy zarezerwowali stolik, nie musielibyśmy tak długo czekać.",
+      "whyPl": [
+        {"text": "Warunek się nie spełnił, a czekanie też już minęło, więc w drugiej części stoi "},
+        {"text": "condicional compuesto", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "habríamos tenido", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zdania-z-si.desayuno",
+      "es": "Si hubieras desayunado, ahora no ___ tanta hambre.",
+      "answer": "tendrías",
+      "distractors": ["tendrás", "tienes", "tengas"],
+      "pl": "Gdybyś zjadł/zjadła śniadanie, nie chciałoby ci się teraz tak jeść.",
+      "whyPl": [
+        {"text": "Warunek dotyczy przeszłości, ale skutek trwa teraz, co pokazuje "},
+        {"text": "ahora", "es": true, "bold": true},
+        {"text": ". Dlatego stoi zwykłe "},
+        {"text": "condicional", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "tendrías", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    }
+  ]
+}

@@ -9,16 +9,21 @@ import io.github.maershal.spanigation.domain.exercises.DailySudokuProgress
 import io.github.maershal.spanigation.domain.exercises.SudokuMistake
 import io.github.maershal.spanigation.domain.exercises.VerbSudokuRepository
 import java.io.IOException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /** One JSON text in a [store] of its own. Deliberately no `SettingsSnapshot`, so the private backup does not take it. */
 class DataStoreVerbSudokuRepository(private val store: DataStore<Preferences>) : VerbSudokuRepository {
-    override suspend fun load(): DailySudokuProgress? = try {
-        store.data.first()[DAILY]?.let { JSON.decodeFromString<ProgressDto>(it).toDomain() }
-    } catch (_: IOException) {
-        null
+    override val progress: Flow<DailySudokuProgress?> = store.data.map { read(it) }.catch { if (it is IOException) emit(null) else throw it }
+
+    override suspend fun load(): DailySudokuProgress? = progress.first()
+
+    private fun read(kept: Preferences): DailySudokuProgress? = try {
+        kept[DAILY]?.let { JSON.decodeFromString<ProgressDto>(it).toDomain() }
     } catch (_: IllegalArgumentException) {
         // Also what the parser of JSON throws.
         null

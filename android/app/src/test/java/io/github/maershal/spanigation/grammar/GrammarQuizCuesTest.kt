@@ -19,15 +19,15 @@ class GrammarQuizCuesTest {
 
     @Test
     fun serAndEstarStandTogetherInOneOrder() {
-        for (id in sentences("ser-vs-estar")) assertEquals(id, QuizCue(verbChoice = listOf("ser", "estar")), cues[id])
+        for (id in sentences("ser-vs-estar")) assertEquals(id, QuizCue(verbChoice = listOf("ser", "estar"), guideId = "ser-vs-estar"), cues[id])
     }
 
     @Test
     fun contrastOfTensesOrMoodsHidesTheRightOne() {
         for (id in sentences("indefinido-vs-imperfecto")) {
-            assertEquals(id, QuizCue(tenseChoice = "Indefinido / Imperfecto"), cues[id])
+            assertEquals(id, QuizCue(tenseChoice = "Indefinido / Imperfecto", guideId = "indefinido-vs-imperfecto"), cues[id])
         }
-        for (id in sentences("subjuntivo")) assertEquals(id, QuizCue(tenseChoice = "Indicativo / Subjuntivo"), cues[id])
+        for (id in sentences("subjuntivo")) assertEquals(id, QuizCue(tenseChoice = "Indicativo / Subjuntivo", guideId = "subjuntivo"), cues[id])
     }
 
     @Test

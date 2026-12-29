@@ -8,6 +8,7 @@ import io.github.maershal.spanigation.domain.learning.ProgressStats
 import io.github.maershal.spanigation.domain.learning.Score
 import io.github.maershal.spanigation.domain.learning.SmartPracticeSummary
 import io.github.maershal.spanigation.domain.learning.Streak
+import io.github.maershal.spanigation.domain.learning.WeeklyInsight
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.ui.library.RoundStart
@@ -29,6 +30,8 @@ data class ProgressState(
     /** Null until it has been read, or when it cannot be read. */
     val smart: SmartPracticeSummary? = null,
     val readGuideIds: Set<String> = emptySet(),
+    /** Null until it has been counted, or when it cannot be. */
+    val insight: WeeklyInsight? = null,
     val start: RoundStart = RoundStart(),
 )
 
@@ -69,6 +72,9 @@ data class DailyGoal(val answers: Int, val goal: Int) {
             answers <= 0 -> 0
             else -> (answers * TILES / goal).coerceAtLeast(1)
         }
+
+    /** The same day before its last [count] answers. */
+    fun before(count: Int): DailyGoal = copy(answers = (answers - count).coerceAtLeast(0))
 
     /**
      * A tense for each of the [tiles], in the order of answering. Answers stand for equal parts of the day when there

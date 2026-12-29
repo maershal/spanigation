@@ -26,6 +26,7 @@ import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -213,6 +214,33 @@ class CourseFlowTest {
         assertEquals("Every answer counts for repetitions", 10L, db.long("SELECT COUNT(*) FROM attempts"))
         tap("Spróbuj ponownie")
         waitFor("Pytanie 1 z 10")
+    }
+
+    @Test
+    fun cheatSheetIsInTheQuizOfAStepButNotWhereTheStepIsPassed() {
+        go(Place.Round("L01", CourseMode.QUIZ))
+        show()
+        waitFor("Pytanie 1 z 5")
+        Thread.sleep(500)
+        compose.onNodeWithContentDescription("Otwórz ściągę").performClick()
+        waitFor("Typowe nieregularności")
+        assertTrue(question().helped)
+        compose.onNodeWithText("Zamknij").performClick()
+        waitFor("Z pomocą · wróci do powtórki")
+        type(question().answers.first())
+        tap("Sprawdź")
+        waitFor("Dalej")
+        assertEquals(1L, db.long("SELECT COUNT(*) FROM attempts WHERE helped"))
+        tap("Zakończ i zobacz błędy")
+        waitFor("Samodzielnie poprawne: 0 z 1")
+
+        go(Place.Round("L01", CourseMode.CHECK))
+        waitFor("Pytanie 1 z 10")
+        compose.onNodeWithContentDescription("Otwórz ściągę").assertDoesNotExist()
+        runBlocking { sessions.resumeCourse()?.let { sessions.close(it.id) } }
+        go(Place.Round("M1", CourseMode.MILESTONE))
+        waitFor("Pytanie 1 z 2")
+        compose.onNodeWithContentDescription("Otwórz ściągę").assertDoesNotExist()
     }
 
     @Test

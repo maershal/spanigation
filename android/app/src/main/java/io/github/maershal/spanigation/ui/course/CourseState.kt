@@ -67,6 +67,8 @@ data class CourseRoundState(
     /** Grows with every problem, so that the same one, met again, is scrolled back into view. */
     val problemCount: Int = 0,
     val canListen: Boolean = false,
+    /** The question above which the cheat sheet is open. */
+    val cheatSheet: OccurrenceKey? = null,
 )
 
 sealed interface RoundStep {
@@ -92,6 +94,10 @@ sealed interface RoundStep {
         /** Counts stored grades, which is not the same as the position. */
         val graded: Int,
         val stage: RoundStage,
+        /** The cheat sheet was seen before answering, so even a correct answer comes back. */
+        val helped: Boolean = false,
+        /** False in a round that passes the step: there everything has to come from memory. */
+        val hasCheatSheet: Boolean = false,
     ) : RoundStep {
         val isLast: Boolean get() = key.position == marks.lastIndex
     }
@@ -153,6 +159,10 @@ data class CourseMistake(val title: FormTitle, val pronoun: String?, val solutio
 interface CourseRoundActions : TypingActions {
     fun dontKnow(question: OccurrenceKey)
     fun next(question: OccurrenceKey)
+
+    /** Does nothing in a round that passes the step. Before the answer this counts as help. */
+    fun openCheatSheet(question: OccurrenceKey)
+    fun closeCheatSheet()
 
     /** Ends the round before its last question and shows the mistakes made so far. */
     fun finishEarly()

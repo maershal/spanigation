@@ -5,6 +5,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.InterceptPlatformTextInput
@@ -25,6 +26,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -53,6 +55,7 @@ import io.github.maershal.spanigation.db.MIXED_PACK
 import io.github.maershal.spanigation.db.MovableClock
 import io.github.maershal.spanigation.db.TestDatabase
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
 import io.github.maershal.spanigation.domain.learning.ItemKind
@@ -64,6 +67,7 @@ import io.github.maershal.spanigation.domain.library.HintPermission
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.domain.speech.Speaker
 import io.github.maershal.spanigation.ui.quiz.ExerciseEntry
+import io.github.maershal.spanigation.ui.cheatsheet.LocalCheatSheetGuides
 import io.github.maershal.spanigation.ui.quiz.QuizHomeActions
 import io.github.maershal.spanigation.ui.quiz.QuizHomeScreen
 import io.github.maershal.spanigation.ui.quiz.QuizHomeViewModel
@@ -522,6 +526,37 @@ class QuizFlowTest {
     }
 
     @Test
+    fun cheatSheetOfAHiddenTenseOffersEveryTense() {
+        runBlocking { db.import(IN_SENTENCE_PACK) }
+        show()
+        tap("Rozpoznaj czas · 1 zdanie")
+        waitFor("Zdanie 1 z 1")
+        openCheatSheet()
+        waitFor("Czasy")
+        compose.onNodeWithText("Typowe nieregularności").assertDoesNotExist()
+        assertTrue("Stored before anything is shown", question().helped)
+        tap("Zamknij")
+        waitFor("Z pomocą · wróci do powtórki")
+        waitFor("Czas ukryty")
+    }
+
+    @Test
+    fun cheatSheetOfAChoiceIsTheGuideAboutIt() {
+        startContrast("Ser vs estar")
+        openCheatSheet()
+        waitFor("Ser vs estar")
+        compose.onNodeWithText("Typowe nieregularności").assertDoesNotExist()
+        tap("Wszystkie tematy")
+        waitFor("Przewodniki")
+    }
+
+    private fun openCheatSheet() {
+        Thread.sleep(500)
+        compose.onNodeWithContentDescription("Otwórz ściągę").performScrollTo().performClick()
+        waitFor("Ściąga")
+    }
+
+    @Test
     fun ordinaryQuizHidesTheTenseOfTheseSentencesToo() {
         runBlocking { db.import(IN_SENTENCE_PACK) }
         show()
@@ -675,7 +710,10 @@ class QuizFlowTest {
             QuizPlayViewModel(sessions, reviews, db.repository, settings, progress, grammar, drafts, speaker)
         }
         val state by model.state.collectAsStateWithLifecycle()
-        QuizPlayScreen(state, model, onBack = { isPlaying = false }, onAllTenses = { _, _ -> }, onOpenForm = { openedForm = it.formId })
+        val guides by produceState(emptyList<GrammarGuide>()) { value = runCatching { grammar.guides() }.getOrDefault(emptyList()) }
+        CompositionLocalProvider(LocalCheatSheetGuides provides guides) {
+            QuizPlayScreen(state, model, onBack = { isPlaying = false }, onAllTenses = { _, _ -> }, onOpenForm = { openedForm = it.formId })
+        }
     }
 
     /** What is left after the process has been killed: only the database file. */

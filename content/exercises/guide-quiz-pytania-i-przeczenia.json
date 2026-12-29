@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-pytania-i-przeczenia",
+  "guideId": "pytania-i-przeczenia",
+  "questions": [
+    {
+      "id": "pytania-i-przeczenia.palabra",
+      "es": "¿___ significa esta palabra?",
+      "answer": "Qué",
+      "distractors": ["Cuál", "Que"],
+      "pl": "Co znaczy to słowo?",
+      "whyPl": [
+        {"text": "Prosisz o wyjaśnienie, więc "},
+        {"text": "qué", "es": true, "bold": true},
+        {"text": ". W pytaniu zawsze ma znak akcentu."}
+      ]
+    },
+    {
+      "id": "pytania-i-przeczenia.capital",
+      "es": "¿___ es la capital de Australia?",
+      "answer": "Cuál",
+      "distractors": ["Qué", "Cual"],
+      "pl": "Jakie miasto jest stolicą Australii?",
+      "whyPl": [
+        {"text": "Prosisz o wskazanie jednego z wielu miast, więc "},
+        {"text": "cuál", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "Qué es", "es": true, "bold": true},
+        {"text": " pytałoby o wyjaśnienie, czym coś jest."}
+      ]
+    },
+    {
+      "id": "pytania-i-przeczenia.color",
+      "es": "¿De ___ color es tu coche?",
+      "answer": "qué",
+      "distractors": ["cuál", "que"],
+      "pl": "Jakiego koloru jest twój samochód?",
+      "whyPl": [
+        {"text": "Tuż przed rzeczownikiem w Hiszpanii zwykle stoi "},
+        {"text": "qué", "es": true, "bold": true},
+        {"text": ", choć po polsku pytasz „jakiego”."}
+      ]
+    },
+    {
+      "id": "pytania-i-przeczenia.aparcar",
+      "es": "No recuerdo ___ he aparcado.",
+      "answer": "dónde",
+      "distractors": ["donde", "adónde"],
+      "pl": "Nie pamiętam, gdzie zaparkowałem/zaparkowałam.",
+      "whyPl": [
+        {"text": "To pytanie ukryte w zdaniu, więc znak akcentu zostaje. "},
+        {"text": "Adónde", "es": true, "bold": true},
+        {"text": " znaczy „dokąd”."}
+      ]
+    },
+    {
+      "id": "pytania-i-przeczenia.vacaciones",
+      "es": "¿___ empiezan las vacaciones?",
+      "answer": "Cuándo",
+      "distractors": ["Cuando", "Cuánto"],
+      "pl": "Kiedy zaczynają się wakacje?",
+      "whyPl": [
+        {"text": "Pytasz o czas, więc "},
+        {"text": "cuándo", "es": true, "bold": true},
+        {"text": ", ze znakiem akcentu. "},
+        {"text": "Cuánto", "es": true, "bold": true},
+        {"text": " znaczy „ile”."}
+      ]
+    },
+    {
+      "id": "pytania-i-przeczenia.lisboa",
+      "es": "¿___ días vais a estar en Lisboa?",
+      "answer": "Cuántos",
+      "distractors": ["Cuánto", "Cuántas", "Cuándo"],
+      "pl": "Ile dni będziecie w Lizbonie?",
+      "whyPl": [
+        {"text": "Cuánto", "es": true, "bold": true},
+        {"text": " dopasowuje się do rzeczownika. "},
+        {"text": "Los días", "es": true, "bold": true},
+        {"text": " to rodzaj męski w liczbie mnogiej, więc "},
+        {"text": "cuántos", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "pytania-i-przeczenia.concierto",
+      "es": "¿Con ___ vas al concierto?",
+      "answer": "quién",
+      "distractors": ["quien", "qué", "cuál"],
+      "pl": "Z kim idziesz na koncert?",
+      "whyPl": [
+        {"text": "Pytasz o osobę, więc "},
+        {"text": "quién", "es": true, "bold": true},
+        {"text": ". Znak akcentu zostaje także po przyimku."}
+      ]
+    },
+    {
+      "id": "pytania-i-przeczenia.playa",
+      "es": "___ a nadie en la playa.",
+      "answer": "No vimos",
+      "distractors": ["Vimos", "Vimos no"],
+      "pl": "Nie widzieliśmy nikogo na plaży.",
+      "whyPl": [
+        {"text": "Nadie", "es": true, "bold": true},
+        {"text": " stoi po czasowniku, więc przed czasownikiem musi być "},
+        {"text": "no", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "pytania-i-przeczenia.vecino",
+      "es": "Mi vecino ___ a las reuniones.",
+      "answer": "nunca viene",
+      "distractors": ["nunca no viene", "viene nunca"],
+      "pl": "Mój sąsiad nigdy nie przychodzi na zebrania.",
+      "whyPl": [
+        {"text": "Nunca", "es": true, "bold": true},
+        {"text": " przed czasownikiem wystarcza samo. Po czasowniku potrzebne byłoby "},
+        {"text": "no", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "no viene nunca", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "pytania-i-przeczenia.hermana",
+      "es": "Yo no tengo coche y mi hermana ___.",
+      "answer": "tampoco",
+      "distractors": ["también", "también no", "no tampoco"],
+      "pl": "Ja nie mam samochodu i moja siostra też nie.",
+      "whyPl": [
+        {"text": "„Też nie” to jedno słowo: "},
+        {"text": "tampoco", "es": true, "bold": true},
+        {"text": ". Już zawiera „nie”."}
+      ]
+    }
+  ]
+}

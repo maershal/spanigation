@@ -132,12 +132,17 @@ import io.github.maershal.spanigation.ui.PersonGrid
 import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.SignalRightAnswer
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.TenseTile
 import io.github.maershal.spanigation.ui.badgeLabel
+import io.github.maershal.spanigation.ui.cheatsheet.CheatSheet
+import io.github.maershal.spanigation.ui.cheatsheet.CheatSheetButton
+import io.github.maershal.spanigation.ui.cheatsheet.CheatTopic
 import io.github.maershal.spanigation.ui.fitInOneRow
 import io.github.maershal.spanigation.ui.grammar.GuideLinks
 import io.github.maershal.spanigation.ui.pronounsLabel
+import io.github.maershal.spanigation.ui.rememberRightSignal
 import io.github.maershal.spanigation.ui.slotLabel
 import io.github.maershal.spanigation.ui.spanish
 import io.github.maershal.spanigation.ui.textHeight
@@ -231,6 +236,7 @@ fun PracticeScreen(
                 if (step !is PracticeStep.Book) {
                     ScreenHeader(stringResource(R.string.practice_title), backLabel, onBack) {
                         if (card != null && hasMethodInHeader) MethodMenu(card, state, isInHeader = true, actions::setMethod)
+                        if (card != null) CheatSheetButton { actions.openCheatSheet(card.key) }
                         IconButton({ showsOptions = true }, Modifier.size(48.dp)) {
                             Icon(painterResource(R.drawable.ic_tune), stringResource(R.string.options_open))
                         }
@@ -251,6 +257,10 @@ fun PracticeScreen(
             }
         }
     }
+    val card = step as? PracticeStep.Card
+    if (card != null && state.cheatSheet == card.key) {
+        CheatSheet(CheatTopic.Tense(card.title.slot.category), countsAsHelp = card.helped, onClose = actions::closeCheatSheet)
+    }
     if (showsOptions) OptionsSheet(state, actions, onClose = { showsOptions = false })
 }
 
@@ -258,7 +268,7 @@ fun PracticeScreen(
 @Composable
 private fun hasMethodInHeader(width: Dp): Boolean {
     val fontScale = LocalDensity.current.fontScale
-    return fontScale <= STACKING_SCALE && width >= maxOf(360.dp, 140.dp + 200.dp * fontScale)
+    return fontScale <= STACKING_SCALE && width >= 188.dp + 200.dp * fontScale.coerceAtLeast(1f)
 }
 
 /** The height left on the screen for what stands below the solution of a card in mind. Negative on a small screen. */
@@ -438,6 +448,7 @@ private fun ColumnScope.Question(
     onOptions: () -> Unit,
 ) {
     val stage = card.stage
+    SignalRightAnswer(card.key, (stage as? CardStage.Checked)?.let { it.feedback is Feedback.Right })
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
@@ -1149,11 +1160,15 @@ internal fun SelfAssessment(
     onRate: (knewIt: Boolean) -> Unit,
 ) {
     val palette = LocalPalette.current
+    val signal = rememberRightSignal()
     Column(modifier, Arrangement.spacedBy(8.dp)) {
         Text(stringResource(question), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
         SideBySide { itemModifier ->
             RateButton(R.drawable.ic_repeat, stringResource(R.string.practice_again), palette.error, enabled, itemModifier) { onRate(false) }
-            RateButton(R.drawable.ic_check, stringResource(R.string.practice_knew), palette.success, enabled, itemModifier) { onRate(true) }
+            RateButton(R.drawable.ic_check, stringResource(R.string.practice_knew), palette.success, enabled, itemModifier) {
+                signal()
+                onRate(true)
+            }
         }
     }
 }

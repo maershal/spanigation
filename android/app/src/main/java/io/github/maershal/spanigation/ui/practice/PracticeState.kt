@@ -47,6 +47,8 @@ data class PracticeState(
     val infinitiveShown: OccurrenceKey? = null,
     /** Switches of practice and stars, for the book. Null until they have been read. */
     val marks: VerbMarks? = null,
+    /** The question above which the cheat sheet is open. */
+    val cheatSheet: OccurrenceKey? = null,
 )
 
 /** Speaking an answer. Everything except [support] is about the question on the screen. */
@@ -327,6 +329,7 @@ interface OptionActions {
     fun setSpeechRate(rate: Float)
     fun setAutoPlayTts(isOn: Boolean)
     fun setRoundSize(size: Int)
+    fun setNewPerDay(limit: Int?)
 
     /** Asks the system to fetch Spanish for the recognition of speech. */
     fun downloadSpeech()
@@ -373,6 +376,10 @@ interface PracticeActions : OptionActions, BookActions, SummaryActions, TypingAc
     /** The next step of the hint. The second one counts as help. */
     fun hint(question: OccurrenceKey)
     fun showMeaning(question: OccurrenceKey)
+
+    /** Before the solution is visible this counts as help, like the book. */
+    fun openCheatSheet(question: OccurrenceKey)
+    fun closeCheatSheet()
 
     /** Shows the infinitive of an audio card. It is the question itself, so this is no help. */
     fun showInfinitive(question: OccurrenceKey)

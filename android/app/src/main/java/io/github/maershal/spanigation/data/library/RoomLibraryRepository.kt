@@ -22,9 +22,11 @@ import io.github.maershal.spanigation.domain.content.VerbCategory
 import io.github.maershal.spanigation.domain.content.VerbExample
 import io.github.maershal.spanigation.domain.content.VerbForm
 import io.github.maershal.spanigation.domain.content.searchKey
+import io.github.maershal.spanigation.domain.exercises.CrosswordForm
 import io.github.maershal.spanigation.domain.exercises.SUDOKU_PERSONS
 import io.github.maershal.spanigation.domain.exercises.SudokuColumnSource
 import io.github.maershal.spanigation.domain.exercises.SudokuForm
+import io.github.maershal.spanigation.domain.exercises.crosswordWord
 import io.github.maershal.spanigation.domain.library.BookPage
 import io.github.maershal.spanigation.domain.library.ChangeKind
 import io.github.maershal.spanigation.domain.library.ExerciseCandidate
@@ -371,6 +373,13 @@ class RoomLibraryRepository(
                 val category = slotOf(first.verbId, first.category, first.person).category
                 SudokuColumnSource(first.verbId, category, first.lemma, first.rank, first.pronominal == true, forms)
             }
+
+    override suspend fun crosswordForms(categories: Set<VerbCategory>): List<CrosswordForm> =
+        dao.crosswordForms(categories.map { it.code }).mapNotNull { row ->
+            val word = crosswordWord(listOf(row.answer)) ?: return@mapNotNull null
+            val slot = slotOf(row.verbId, row.category, row.person)
+            CrosswordForm(row.formId, row.verbId, row.lemma, row.pl, row.rank, slot.category, slot.person, word, row.isInPractice)
+        }
 
     override suspend fun verbNames(): List<VerbName> = dao.verbNames()
 

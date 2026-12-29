@@ -210,7 +210,7 @@ private val GuideContent.Ready.missing: Int?
 
 /** The infinitive and its form. A button only when the verb can be opened, see [onOpen]. */
 @Composable
-private fun ExampleForm(example: FormExample, onOpen: (() -> Unit)?) {
+internal fun ExampleForm(example: FormExample, onOpen: (() -> Unit)?) {
     val label = buildAnnotatedString {
         append(spanish("${example.lemma} "))
         append("→ ")

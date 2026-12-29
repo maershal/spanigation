@@ -13,9 +13,9 @@ import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 
-/** Settings without a file. With [failWrites] every change is refused, as on a full disk. */
+/** Settings without a file, and without the limit of new forms, so that tests may play one round after another. With [failWrites] every change is refused, as on a full disk. */
 class MemorySettings : SettingsRepository {
-    override val settings = MutableStateFlow(Settings())
+    override val settings = MutableStateFlow(Settings(newPerDay = null))
     var failWrites = false
 
     private fun change(new: (Settings) -> Settings) {
@@ -33,6 +33,8 @@ class MemorySettings : SettingsRepository {
     override suspend fun setSpeechRate(rate: Float) = change { it.copy(speechRate = rate) }
     override suspend fun setAutoPlayTts(isOn: Boolean) = change { it.copy(autoPlayTts = isOn) }
     override suspend fun setRoundSize(size: Int) = change { it.copy(roundSize = size) }
+    override suspend fun setNewPerDay(limit: Int?) = change { it.copy(newPerDay = limit) }
     override suspend fun setDailyGoal(goal: Int) = change { it.copy(dailyGoal = goal) }
     override suspend fun setReminder(reminder: Reminder) = change { it.copy(reminder = reminder) }
+    override suspend fun setEffects(isOn: Boolean) = change { it.copy(effects = isOn) }
 }

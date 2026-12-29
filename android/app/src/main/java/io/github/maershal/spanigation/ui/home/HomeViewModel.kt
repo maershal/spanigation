@@ -3,19 +3,22 @@ package io.github.maershal.spanigation.ui.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.course.CourseSummary
-import io.github.maershal.spanigation.domain.learning.HardForm
+import io.github.maershal.spanigation.domain.exercises.GrammarExercise
+import io.github.maershal.spanigation.domain.learning.AnswerPace
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
-import io.github.maershal.spanigation.domain.learning.ProgressPeriod
 import io.github.maershal.spanigation.domain.learning.ProgressRepository
 import io.github.maershal.spanigation.domain.learning.SessionFilter
 import io.github.maershal.spanigation.domain.learning.SessionRepository
 import io.github.maershal.spanigation.domain.learning.SessionRequest
 import io.github.maershal.spanigation.domain.learning.StartResult
+import io.github.maershal.spanigation.domain.learning.TimedRound
+import io.github.maershal.spanigation.domain.learning.WeeklyInsight
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.LibraryRepository
 import io.github.maershal.spanigation.domain.library.PackRelease
 import io.github.maershal.spanigation.domain.library.StarterDeckState
+import io.github.maershal.spanigation.domain.settings.AnswerMethod
 import io.github.maershal.spanigation.domain.settings.SettingsRepository
 import io.github.maershal.spanigation.ui.progress.GoalWall
 import io.github.maershal.spanigation.ui.progress.goalWall
@@ -45,14 +48,15 @@ data class HomeState(
     val command: CommandState = CommandState(),
     /** Null until today's answers have been counted, or when they cannot be. */
     val wall: GoalWall? = null,
-    /** Null until they have been counted, which takes longer than the rest, or when they cannot be. */
-    val recent: Recent? = null,
+    /** Days in a row with an answer. Null until they have been counted, or when they cannot be. */
+    val streak: Int? = null,
     /** Null until it has been read, or when the library has no forms for the path. */
     val course: CourseSummary? = null,
+    /** Null until it is known, and then nothing is proposed. */
+    val grammar: GrammarExercise? = null,
+    /** Null until it has been counted, or when it cannot be. */
+    val insight: WeeklyInsight? = null,
 )
-
-/** Days in a row with an answer, and the form that went worst in the last week, if any did. */
-data class Recent(val streak: Int, val hardest: HardForm?)
 
 sealed interface PracticeInfo {
     data object Loading : PracticeInfo
@@ -67,6 +71,8 @@ sealed interface PracticeInfo {
         val overview: PracticeOverview,
         val set: FormFilter = FormFilter(),
         val isAllSwitchedOff: Boolean = false,
+        /** Rounds to choose by time. Empty when a round is open or there is nothing to ask. */
+        val timedRounds: List<TimedRound> = emptyList(),
     ) : PracticeInfo
 }
 
@@ -82,29 +88,38 @@ class HomeViewModel(
     private val settings: SettingsRepository,
     progress: ProgressRepository,
     course: Flow<CourseSummary?> = flowOf(null),
+    grammar: Flow<GrammarExercise?> = flowOf(null),
 ) : ViewModel() {
     private val deck: Flow<Pair<StarterDeckState, Boolean>> =
         combine(starterDeck, availableUpdates.onStart { emit(emptyList()) }.catch { emit(emptyList()) }) { state, updates ->
             state to updates.isNotEmpty()
         }
 
+    private data class NextRound(val set: FormFilter, val size: Int, val newPerDay: Int?, val method: AnswerMethod)
+
     private var shownSet: FormFilter? = null
 
     private val practice: Flow<PracticeInfo> =
-        settings.settings.map { it.practiceSet to it.roundSize }.distinctUntilChanged().flatMapLatest { (set, roundSize) ->
-            sessions.overview(ItemKind.FORM, SessionFilter(set), roundSize)
-                .map<PracticeOverview, PracticeInfo> {
-                    val isEmpty = it.available == 0 && it.nextDueDay == null
-                    PracticeInfo.Ready(
-                        it, set, isAllSwitchedOff = isEmpty && library.countFormPool(set, ignoresExclusions = true).cards > 0,
-                    )
-                }
-                .onStart {
-                    // Counting takes a moment in a big library, and the numbers of the old set would mislead.
-                    if (shownSet != null && shownSet != set) emit(PracticeInfo.Switching)
-                    shownSet = set
-                }
-        }.catch { emit(PracticeInfo.Failed) }
+        settings.settings.map { NextRound(it.practiceSet, it.roundSize, it.newPerDay, it.answerMethod) }.distinctUntilChanged()
+            .flatMapLatest { (set, roundSize, newPerDay, method) ->
+                sessions.overview(ItemKind.FORM, SessionFilter(set), roundSize, newPerDay)
+                    .map<PracticeOverview, PracticeInfo> {
+                        val isEmpty = it.available == 0 && it.newCount == 0 && it.nextDueDay == null
+                        PracticeInfo.Ready(
+                            it, set, isAllSwitchedOff = isEmpty && library.countFormPool(set, ignoresExclusions = true).cards > 0,
+                            timedRounds = if (it.open == null && it.available > 0) {
+                                AnswerPace.rounds(sessions.secondsPerCard(method), it.available)
+                            } else {
+                                emptyList()
+                            },
+                        )
+                    }
+                    .onStart {
+                        // Counting takes a moment in a big library, and the numbers of the old set would mislead.
+                        if (shownSet != null && shownSet != set) emit(PracticeInfo.Switching)
+                        shownSet = set
+                    }
+            }.catch { emit(PracticeInfo.Failed) }
 
     private val command = MutableStateFlow(CommandState())
     private var busy = false
@@ -115,25 +130,35 @@ class HomeViewModel(
             .onStart { emit(null) }
             .catch { emit(null) }
 
-    private val recent: Flow<Recent?> =
-        // All of the progress would be read again after every answer, for these two alone.
-        combine<_, _, Recent?>(progress.streak, progress.hardestForm(ProgressPeriod.WEEK)) { streak, hardest ->
-            Recent(streak.current, hardest)
-        }
-            .onStart { emit(null) }
-            .catch { emit(null) }
+    // All of the progress would be read again after every answer, for this alone.
+    private val streak: Flow<Int?> = progress.streak.map { it.current }.orNull()
+
+    /** Parts that the rest of the screen does not wait for. */
+    private data class Extras(val course: CourseSummary?, val grammar: GrammarExercise?, val insight: WeeklyInsight?)
+
+    private val extras: Flow<Extras> = combine(course.orNull(), grammar.orNull(), progress.weeklyInsight.orNull(), ::Extras)
 
     val state: StateFlow<HomeState> =
-        combine(deck, practice, command, wall, recent) { deck, practice, command, wall, recent ->
-            HomeState(deck.first, deck.second, practice, command, wall, recent)
-        }.combine(course.onStart { emit(null) }.catch { emit(null) }) { state, course -> state.copy(course = course) }
+        combine(deck, practice, command, wall, streak) { deck, practice, command, wall, streak ->
+            HomeState(deck.first, deck.second, practice, command, wall, streak)
+        }.combine(extras) { state, extras -> state.copy(course = extras.course, grammar = extras.grammar, insight = extras.insight) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
 
     /** Opens the stored round; a second tap finds the round planned by the first one. */
-    fun start(correctionsOnly: Boolean) = execute {
+    fun start() = start(isLimited = true)
+
+    /** The user wants new forms although today's are done. */
+    fun startBeyondLimit() = start(isLimited = false)
+
+    /** An ordinary round, only with another number of cards. The settings stay as they are. */
+    fun startTimed(round: TimedRound) = start(isLimited = true, cards = round.cards)
+
+    private fun start(isLimited: Boolean, cards: Int? = null) = execute {
         val chosen = settings.settings.first()
         val request = SessionRequest(
-            ItemKind.FORM, SessionFilter(chosen.practiceSet), correctionsOnly, chosen.answerMethod, chosen.roundSize,
+            ItemKind.FORM, SessionFilter(chosen.practiceSet), correctionsOnly = false, chosen.answerMethod,
+            cards ?: chosen.roundSize,
+            chosen.newPerDay.takeIf { isLimited },
         )
         sessions.start(request) !is StartResult.NothingToAsk
     }
@@ -163,3 +188,6 @@ class HomeViewModel(
         }
     }
 }
+
+/** Null before the first value and after a failure. */
+private fun <T : Any> Flow<T?>.orNull(): Flow<T?> = onStart { emit(null) }.catch { emit(null) }

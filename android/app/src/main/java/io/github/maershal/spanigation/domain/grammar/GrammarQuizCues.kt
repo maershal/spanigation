@@ -9,6 +9,8 @@ data class QuizCue(
     val verbChoice: List<String> = emptyList(),
     /** Stands in place of the tense, e.g. *Indefinido / Imperfecto*. */
     val tenseChoice: String? = null,
+    /** The guide whose quiz it is. It explains the choice without saying which one is right. */
+    val guideId: String? = null,
 )
 
 /**
@@ -25,6 +27,6 @@ fun quizCues(guides: List<GrammarGuide>): Map<String, QuizCue> = buildMap {
     for (guide in guides) {
         val quiz = guide.quiz ?: continue
         val cue = QuizCue(quiz.verbChoice, TENSE_CHOICES[guide.id])
-        if (cue != QuizCue()) quiz.exerciseIds.forEach { put(it, cue) }
+        if (cue != QuizCue()) quiz.exerciseIds.forEach { put(it, cue.copy(guideId = guide.id)) }
     }
 }

@@ -9,12 +9,14 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import io.github.maershal.spanigation.domain.backup.StartupRestoreState
 import io.github.maershal.spanigation.domain.settings.ThemeChoice
+import io.github.maershal.spanigation.ui.LocalEffects
 import io.github.maershal.spanigation.ui.SpanigationApp
 import io.github.maershal.spanigation.ui.restore.UnfinishedRestoreScreen
 import io.github.maershal.spanigation.ui.theme.SpanigationTheme
@@ -46,11 +48,13 @@ class MainActivity : ComponentActivity() {
                 }
                 LaunchedEffect(darkTheme) { matchSystemBars(darkTheme) }
                 SpanigationTheme(darkTheme) {
-                    val restore by container.restoreState.collectAsStateWithLifecycle()
-                    if (restore == StartupRestoreState.READY) {
-                        SpanigationApp(container)
-                    } else {
-                        UnfinishedRestoreScreen(onRetry = container::retryRestore)
+                    CompositionLocalProvider(LocalEffects provides settings.effects) {
+                        val restore by container.restoreState.collectAsStateWithLifecycle()
+                        if (restore == StartupRestoreState.READY) {
+                            SpanigationApp(container)
+                        } else {
+                            UnfinishedRestoreScreen(onRetry = container::retryRestore)
+                        }
                     }
                 }
             }

@@ -28,6 +28,8 @@ data class QuizPlayState(
     val canListen: Boolean = false,
     /** Switches of practice and stars, for the book. Null until they have been read. */
     val marks: VerbMarks? = null,
+    /** The question above which the cheat sheet is open. */
+    val cheatSheet: OccurrenceKey? = null,
 )
 
 sealed interface QuizStep {
@@ -64,6 +66,8 @@ sealed interface QuizStep {
         val permission: HintPermission = HintPermission(),
         /** Choosing the tense is the point of the sentence, so it is hidden before the answer whatever [permission] says. */
         val asksForTense: Boolean = false,
+        /** The guide about the choice that the sentence asks for. */
+        val guideId: String? = null,
     ) : QuizStep {
         override val audible: Set<String> get() = setOfNotNull((stage as? QuizStage.Answered)?.sentence?.text)
     }
@@ -111,6 +115,10 @@ interface QuizPlayActions : BookActions, SummaryActions, TypingActions {
     fun dontKnow(question: OccurrenceKey)
     fun openBook(question: OccurrenceKey)
     fun next(question: OccurrenceKey)
+
+    /** Before the solution is visible this counts as help, like the book. */
+    fun openCheatSheet(question: OccurrenceKey)
+    fun closeCheatSheet()
 
     /** Decides what later quizzes may hide in the sentence of [question]. */
     fun setPermission(question: OccurrenceKey, permission: HintPermission)

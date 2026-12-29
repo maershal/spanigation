@@ -1,15 +1,13 @@
 package io.github.maershal.spanigation.domain.learning
 
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 
 /** Statistics of valid grades. Placement tests, voided grades and questions without a grade never count. */
 interface ProgressRepository {
     /** Emits again after every change of grades, content, exclusions from practice or the local date. */
     fun progress(period: ProgressPeriod): Flow<ProgressStats>
-
-    /** The first of [PeriodResults.hardForms] alone, without reading the rest of [progress]. Emits again as [progress]. */
-    fun hardestForm(period: ProgressPeriod): Flow<HardForm?>
 
     /** Only the number of answers graded today, for the daily goal. */
     val answersToday: Flow<Int>
@@ -28,6 +26,15 @@ interface ProgressRepository {
 
     /** Emits again as [progress]. */
     val smartSummary: Flow<SmartPracticeSummary>
+
+    /**
+     * IDs of forms worth asking again [today]: those waiting for correction, then those due, then those missed lately and
+     * corrected since. Each comes once. Forms switched off in practice are left out.
+     */
+    suspend fun weakForms(today: LocalDate): List<String>
+
+    /** Emits again as [progress]. */
+    val weeklyInsight: Flow<WeeklyInsight>
 
     /** Forms of one tense that change something besides the ending, those switched off in practice too. */
     suspend fun changedForms(category: VerbCategory): List<ChangedForm>

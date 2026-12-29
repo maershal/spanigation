@@ -79,6 +79,10 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         store.edit { it[ROUND_SIZE] = size }
     }
 
+    override suspend fun setNewPerDay(limit: Int?) {
+        store.edit { it[NEW_PER_DAY] = limit ?: NO_LIMIT }
+    }
+
     override suspend fun setDailyGoal(goal: Int) {
         store.edit { it[DAILY_GOAL] = goal }
     }
@@ -88,6 +92,10 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
             it[REMINDER_ON] = reminder.isOn
             it[REMINDER_MINUTE] = reminder.time.hour * 60 + reminder.time.minute
         }
+    }
+
+    override suspend fun setEffects(isOn: Boolean) {
+        store.edit { it[EFFECTS] = isOn }
     }
 
     override suspend fun snapshot(): Map<String, StoredPreference> = snapshotPreferences(store)
@@ -109,12 +117,19 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
                 autoPlayTts = stored[AUTO_PLAY_TTS] ?: defaults.autoPlayTts,
                 verbLayout = VerbLayout.entries.find { it.name == stored[VERB_LAYOUT] } ?: defaults.verbLayout,
                 roundSize = stored[ROUND_SIZE]?.takeIf { it in Settings.ROUND_SIZES } ?: defaults.roundSize,
+                newPerDay = when (val limit = stored[NEW_PER_DAY]) {
+                    null -> defaults.newPerDay
+                    NO_LIMIT -> null
+                    in Settings.NEW_PER_DAY -> limit
+                    else -> defaults.newPerDay
+                },
                 dailyGoal = stored[DAILY_GOAL]?.takeIf { it in Settings.DAILY_GOALS } ?: defaults.dailyGoal,
                 reminder = Reminder(
                     isOn = stored[REMINDER_ON] ?: defaults.reminder.isOn,
                     time = stored[REMINDER_MINUTE]?.takeIf { it in 0 until MINUTES_IN_DAY }
                         ?.let { LocalTime.of(it / 60, it % 60) } ?: defaults.reminder.time,
                 ),
+                effects = stored[EFFECTS] ?: defaults.effects,
             )
         }
 
@@ -128,7 +143,12 @@ class DataStoreSettingsRepository(private val store: DataStore<Preferences>) : S
         private val SPEECH_RATE = floatPreferencesKey("speech_rate")
         private val AUTO_PLAY_TTS = booleanPreferencesKey("auto_play_tts")
         private val ROUND_SIZE = intPreferencesKey("round_size")
+        private val NEW_PER_DAY = intPreferencesKey("new_per_day")
+
+        /** Stored instead of a number, because a missing key means the default. */
+        private const val NO_LIMIT = 0
         private val DAILY_GOAL = intPreferencesKey("daily_goal")
+        private val EFFECTS = booleanPreferencesKey("effects")
         private val REMINDER_ON = booleanPreferencesKey("reminder_on")
 
         /** Counted from midnight. */
