@@ -42,11 +42,15 @@ import androidx.test.platform.app.InstrumentationRegistry
 import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.gapquiz.GUIDES_WITH_GAPS
+import io.github.maershal.spanigation.domain.gapquiz.GrammarOverview
+import io.github.maershal.spanigation.domain.gapquiz.GuideReviews
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GuideCatalog
 import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
 import io.github.maershal.spanigation.domain.grammar.GuideTopic
 import io.github.maershal.spanigation.domain.library.ContentTrust
+import io.github.maershal.spanigation.gapquiz.MemoryGrammarReviews
 import io.github.maershal.spanigation.ui.grammar.GuideHubNavigation
 import io.github.maershal.spanigation.ui.grammar.GuideHubScreen
 import io.github.maershal.spanigation.ui.grammar.GuideHubViewModel
@@ -78,6 +82,7 @@ class GuideHubFlowTest {
     }
     private val titles = all.map { it.titlePl }
     private var progress: GuideProgressRepository = MemoryGuideProgress()
+    private val reviews = MemoryGrammarReviews()
     private var saved = SavedStateHandle()
     private val opened = mutableListOf<String>()
     private lateinit var viewModel: GuideHubViewModel
@@ -90,13 +95,14 @@ class GuideHubFlowTest {
         fontScale: Float = 1f,
         darkTheme: Boolean = false,
     ) {
-        viewModel = GuideHubViewModel(progress, saved)
+        viewModel = GuideHubViewModel(progress, saved, reviews)
         val navigation = GuideHubNavigation(
             onOpenGuide = { opened += it },
             onOpenMap = { opened += "map" },
             onOpenTenses = { opened += "tenses" },
             onOpenTense = { opened += it.code },
             onOpenLibrary = { opened += "library" },
+            onRepeatGrammar = { opened += "repeat" },
             onOpenGuideSection = { id, section -> opened += listOfNotNull(id, section).joinToString("#") },
         )
         restoration.setContent {
@@ -117,7 +123,7 @@ class GuideHubFlowTest {
     /** The process ends and the app starts again: only the saved state is left. */
     private fun restart() {
         saved = SavedStateHandle(saved.keys().associateWith { saved.get<Any>(it) })
-        viewModel = GuideHubViewModel(progress, saved)
+        viewModel = GuideHubViewModel(progress, saved, reviews)
         restoration.emulateSavedInstanceStateRestore()
     }
 
@@ -274,6 +280,43 @@ class GuideHubFlowTest {
         compose.onNode(hasText("Subjuntivo vs indicativo") and hasText("Przeczytane")).assertExists()
     }
 
+    /** All with a quiz of either kind. */
+    private val withQuiz = all.filter { it.quiz != null || it.id in GUIDES_WITH_GAPS }
+
+    private fun showReviews(vararg guides: Pair<String, GuideReviews>, exercises: Set<String> = emptySet(), tracked: Set<String> = emptySet()) {
+        reviews.overview.value = GrammarOverview(tracked, guides.toMap(), exercises)
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun masteredGuidesAreMarkedAndCounted() {
+        open()
+        assertTrue("Opanowane: 0 z ${withQuiz.size}" in texts())
+        assertFalse("Opanowane" in texts())
+        val exercises = all.single { it.id == "ser-vs-estar" }.quiz!!.exerciseIds
+        val enough = (exercises.size * 4 + 4) / 5
+        showReviews("muy-czy-mucho" to GuideReviews(0, 0, null, isMastered = true), exercises = exercises.take(enough - 1).toSet())
+        assertTrue("Opanowane: 1 z ${withQuiz.size}" in texts())
+        compose.onNode(hasText("Muy czy mucho") and hasText("Opanowane")).assertExists()
+        compose.onNode(hasText("Ser vs estar") and hasText("Opanowane")).assertDoesNotExist()
+        showReviews("muy-czy-mucho" to GuideReviews(0, 0, null, isMastered = true), exercises = exercises.take(enough).toSet())
+        assertTrue("Opanowane: 2 z ${withQuiz.size}" in texts())
+        compose.onNode(hasText("Ser vs estar") and hasText("Opanowane")).assertExists()
+        restart()
+        assertTrue("Opanowane: 2 z ${withQuiz.size}" in texts())
+    }
+
+    @Test
+    fun waitingQuestionsOfChosenGuidesOpenTheirRound() {
+        open()
+        val waiting = "muy-czy-mucho" to GuideReviews(4, 0, null, isMastered = false)
+        showReviews(waiting)
+        compose.onNode(hasText("Powtórz gramatykę", substring = true)).assertDoesNotExist()
+        showReviews(waiting, tracked = setOf("muy-czy-mucho"))
+        compose.onNodeWithText("Powtórz gramatykę (4)").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals(listOf("repeat"), opened)
+    }
+
     private fun onlyUnread() = compose.onNode(isToggleable() and hasText("Tylko nieprzeczytane"))
 
     /** Without guides about articles their hint would lead nowhere. */
@@ -424,6 +467,10 @@ class GuideHubFlowTest {
     private fun narrowScreen(darkTheme: Boolean) {
         runBlocking { progress.setRead("ser-vs-estar", true) }
         open(width = 320, fontScale = 2f, darkTheme = darkTheme)
+        val mastered = GuideReviews(12, 0, null, isMastered = true)
+        showReviews("muy-czy-mucho" to mastered, tracked = setOf("muy-czy-mucho"))
+        compose.onNode(hasText("Muy czy mucho") and hasText("Opanowane")).assertExists()
+        compose.onNodeWithText("Powtórz gramatykę (12)").performScrollTo().assertIsDisplayed()
         val places = titles.map { tile(it).fetchSemanticsNode().positionInRoot }
         assertEquals("One column", 1, places.map { it.x }.distinct().size)
         assertEquals(titles.size, places.map { it.y }.distinct().size)

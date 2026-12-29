@@ -33,11 +33,15 @@ class GapQuizNavigationTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
 
+    /** What another test has answered would change the order of questions. */
     @Before
-    fun waitForTheLibrary() = compose.activity.waitForFirstLoad()
+    fun startWithoutAnyRepetitions() {
+        compose.activity.waitForFirstLoad()
+        inDatabase { for (table in listOf("grammar_reviews", "grammar_tracked_guides")) it.delete(table, null, null) }
+    }
 
     @Test
-    fun wholeQuizOfAGuideReturnsThereAndChangesNothingInTheDatabase() = wholeQuiz("muy-czy-mucho", "Muy czy mucho")
+    fun wholeQuizOfAGuideReturnsThereAndLeavesTheVerbsAlone() = wholeQuiz("muy-czy-mucho", "Muy czy mucho")
 
     @Test
     fun guideAboutSeHasItsOwnQuiz() = wholeQuiz("rozne-znaczenia-se", "Różne znaczenia se")
@@ -59,12 +63,15 @@ class GapQuizNavigationTest {
         tap("Zakończ")
         waitFor(hasText(title) and isHeading())
         assertEquals(before, stored())
+        assertEquals(10, inDatabase { count(it, "grammar_reviews") })
     }
 
     @Test
     fun mixedQuizOpensFromTheQuizzesAndLeadsToAGuide() {
         openSection("Quizy")
         tap("Jakie słowo pasuje?", substring = true)
+        waitFor(hasText("Powtórki gramatyki") and isHeading())
+        tap("Runda ze wszystkich tematów")
         waitFor(hasText("Zdanie 1 z 10"))
         tap(current().answer)
         tap("Zobacz przewodnik gramatyczny", substring = true)
@@ -75,22 +82,54 @@ class GapQuizNavigationTest {
         waitFor(hasText("Ćwiczenia") and isHeading())
     }
 
+    /** A mistake waits in "Poradnik", and the way back leads there. */
+    @Test
+    fun chosenGuideIsRepeatedFromTheHub() {
+        openSection("Poradnik")
+        tap("Muy czy mucho", substring = true)
+        waitFor(hasText("Muy czy mucho") and isHeading())
+        tap("Powtarzaj ten temat (FSRS)")
+        tap("Rozpocznij quiz")
+        waitFor(hasText("Zdanie 1 z 10"))
+        val mistaken = current("muy-czy-mucho")
+        tap(mistaken.distractors.first())
+        waitFor(hasText("Do powtórki"))
+        compose.onNode(hasContentDescription("Wróć do przewodnika")).performClick()
+        waitFor(hasText("Na dziś: 1 pytanie"))
+        compose.activity.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        tap("Powtórz gramatykę (1)")
+        waitFor(hasText("Zdanie 1 z 6"))
+        assertEquals("The mistake and five new questions", mistaken, current())
+        tap(mistaken.answer)
+        tap("Zobacz przewodnik gramatyczny", substring = true)
+        waitFor(hasText("Muy czy mucho") and isHeading())
+        compose.activity.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        waitFor(hasText("Zdanie 1 z 6"))
+        compose.onNode(hasContentDescription("Wróć do poradnika")).performClick()
+        waitFor(hasText("Poradnik") and isHeading())
+        compose.waitUntilDoesNotExist(hasText("Powtórz gramatykę", substring = true), TIMEOUT)
+    }
+
     private fun current(guideId: String? = null): GapQuestion {
         val container = (compose.activity.application as SpanigationApplication).container
         val quizzes = runBlocking { container.gapQuizzes.quizzes() }.filter { guideId == null || it.guideId == guideId }
         return quizzes.flatMap { it.questions }.single { compose.onAllNodes(hasText(it.pl)).fetchSemanticsNodes().isNotEmpty() }
     }
 
-    private fun stored(): List<Long> {
-        val file = compose.activity.getDatabasePath(SpanigationDatabase.FILE_NAME).path
-        return SQLiteDatabase.openDatabase(file, null, SQLiteDatabase.OPEN_READWRITE).use { database ->
-            listOf("attempts", "review_states", "sessions").map { table ->
-                database.rawQuery("SELECT COUNT(*) FROM $table", null).use {
-                    it.moveToFirst()
-                    it.getLong(0)
-                }
+    /** Whole rows, because no grade, state or round of verbs may change. */
+    private fun stored(): List<List<String?>> = inDatabase { database ->
+        listOf("attempts", "review_states", "sessions").flatMap { table ->
+            database.rawQuery("SELECT * FROM $table", null).use { rows ->
+                buildList { while (rows.moveToNext()) add(List(rows.columnCount) { rows.getString(it) } + table) }
             }
         }
+    }
+
+    private fun count(database: SQLiteDatabase, table: String): Int = database.rawQuery("SELECT * FROM $table", null).use { it.count }
+
+    private fun <T> inDatabase(block: (SQLiteDatabase) -> T): T {
+        val file = compose.activity.getDatabasePath(SpanigationDatabase.FILE_NAME).path
+        return SQLiteDatabase.openDatabase(file, null, SQLiteDatabase.OPEN_READWRITE).use(block)
     }
 
     private fun openSection(name: String) {

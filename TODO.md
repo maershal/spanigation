@@ -11,6 +11,12 @@
 - [x] Talia startowa zatwierdzona i włączona. Wersja próbna, która wczytała ją wcześniej jako przykład, zachowa stare oznaczenie do wyczyszczenia danych.
 - [ ] Opcjonalne uwagi subagenta do talii: przykład w pułapce i kontrast z *perfecto compuesto* w notce, pełniejsze znaczenia *aprender* i *conseguir*, powód pisowni *hizo*, zbieżność form *nosotros* z presente.
 
+## Po powtórkach gramatyki (decyzja 354)
+- [x] Emulator: `MigrationTest`, `RestoreTest`, `BackupTest`, `GuideHubFlowTest`, `GapQuizFlowTest`, `GapQuizNavigationTest`, `GrammarFlowTest`, `DailyGrammarNavigationTest` (2026-12-29).
+- [ ] Właściciel, na telefonie: przed aktualizacją zrobić kopię prywatną, bo baza przechodzi do wersji 12.
+- [ ] Właściciel, na telefonie: kilka rund z wpisywaniem, z klawiaturą i paskiem akcentów; z TalkBackiem, czy przed odpowiedzią nie słychać szukanego słowa.
+- [ ] Decyzja właściciela: we wpisywaniu dobra jest tylko jedna odpowiedź. W kilku zdaniach pasuje też inne słowo, np. *¿Os ___ salir a cenar?* (*apetece*, ale też *gustaría*) i *¿Te ___ si abro la ventana?* (*molesta*, ale też *importa*). Propozycja: lista dodatkowych poprawnych odpowiedzi w pliku quizu, sprawdzona przez `spanish-checker`.
+
 ## Po doborze nowych form (decyzja 346)
 - [x] Emulator: `SessionRepositoryTest`, `PracticeStorageTest`, `PracticeFlowTest` oraz pomiar startu rundy i odświeżenia „Dzisiaj” przed zmianą i po niej (2026-12-28).
 - [ ] Zmierzyć start rundy na telefonie w wersji release. Na emulatorze (debug) pierwszy start po otwarciu bazy trwa ok. 1,2 s, a przed zmianą 1,3–1,6 s; budżet G02 to 1 s.
@@ -558,6 +564,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Od około 1000 powtórek rozważyć dopasowanie wag do własnej historii.
 
 ## Po gramatyce dnia i dowodzie postępu
+- [x] Podłączyć zaległe powtórki gramatyki (GR03) jako pierwszy wybór karty „2 minuty gramatyki”.
+
 - [ ] Podłączyć zaległe powtórki gramatyki (GR03) jako pierwszy wybór karty „2 minuty gramatyki”.
 - [ ] Na telefonie właściciela: czy liczby w „Co pamiętasz dłużej” zgadzają się z odczuciem i czy „Dzisiaj” nie jest za długie.
 - [ ] Na telefonie z TalkBackiem: wiersz pod celem dnia, karta ćwiczenia i nazwa czasu w karcie postępu (hiszpański głos).

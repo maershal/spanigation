@@ -1,5 +1,7 @@
 package io.github.maershal.spanigation.gapquiz
 
+import io.github.maershal.spanigation.domain.gapquiz.GapAnswer
+import io.github.maershal.spanigation.domain.gapquiz.GapMethod
 import io.github.maershal.spanigation.domain.gapquiz.GapQuestion
 import io.github.maershal.spanigation.domain.gapquiz.planGapRound
 import io.github.maershal.spanigation.domain.grammar.TextSpan
@@ -36,11 +38,11 @@ class GapRoundTest {
         assertEquals("Not an option", start, start.choose("por"))
         val answered = start.choose("en")
         assertEquals(start.current, answered.current)
-        assertEquals("en", answered.pick)
+        assertEquals(GapAnswer("en", GapMethod.CHOICE, isRight = false), answered.answer)
         assertEquals(answered, answered.choose("a"))
         val second = answered.next()
         assertEquals(1, second.position)
-        assertNull(second.pick)
+        assertNull(second.answer)
         val end = second.choose("a").next()
         assertNull(end.current)
         assertEquals(1, end.right)

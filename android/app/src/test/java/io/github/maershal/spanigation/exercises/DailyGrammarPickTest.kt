@@ -93,11 +93,20 @@ class DailyGrammarPickTest {
     }
 
     @Test
+    fun waitingGrammarComesBeforeEverythingElse() = runBlocking {
+        for (day in day until day + rotation) {
+            assertEquals(GAPS, DailyGrammarPick.of(day, board(day), crossword(day, CrosswordMark.RIGHT), hasWaitingGrammar = true))
+        }
+        assertEquals("Not offered at all", DOMINO, DailyGrammarPick.of(0, null, null, listOf(DOMINO), hasWaitingGrammar = true))
+        assertEquals(GAPS, DailyGrammarPick.of(flowOf(1L), flowOf(board(1)), flowOf(null), flowOf(false, true)).last())
+    }
+
+    @Test
     fun choiceFollowsTheBoards() = runBlocking {
         val sudoku = flowOf(null, board(1), board(1, solved = setOf(CellPos(0, 0), CellPos(1, 0))))
-        val picks = DailyGrammarPick.of(flowOf(1L), sudoku, flowOf(null)).toList()
+        val picks = DailyGrammarPick.of(flowOf(1L), sudoku, flowOf(null), flowOf(false)).toList()
         assertEquals("Told once", picks.distinct(), picks)
         assertEquals(SUDOKU, picks.last())
-        assertEquals(CROSSWORD, DailyGrammarPick.of(flowOf(1L), flowOf(null), flowOf(null, crossword(1, CrosswordMark.RIGHT))).last())
+        assertEquals(CROSSWORD, DailyGrammarPick.of(flowOf(1L), flowOf(null), flowOf(null, crossword(1, CrosswordMark.RIGHT)), flowOf(false)).last())
     }
 }
