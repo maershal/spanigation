@@ -15,6 +15,7 @@ import io.github.maershal.spanigation.data.course.RoomCoursePool
 import io.github.maershal.spanigation.data.course.RoomCourseProgressRepository
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.domino.AssetDominoRepository
+import io.github.maershal.spanigation.data.exercises.DataStoreCrosswordRepository
 import io.github.maershal.spanigation.data.exercises.DataStoreVerbSudokuRepository
 import io.github.maershal.spanigation.data.exercises.FOLDER
 import io.github.maershal.spanigation.data.gapquiz.AssetGapQuizRepository
@@ -47,6 +48,7 @@ import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.course.CoursePool
 import io.github.maershal.spanigation.domain.course.CourseProgressRepository
 import io.github.maershal.spanigation.domain.domino.DominoRepository
+import io.github.maershal.spanigation.domain.exercises.CrosswordRepository
 import io.github.maershal.spanigation.domain.exercises.DailyGrammarPick
 import io.github.maershal.spanigation.domain.exercises.GrammarExercise
 import io.github.maershal.spanigation.domain.exercises.VerbSudokuRepository
@@ -156,12 +158,18 @@ class AppContainer(context: Context) {
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("verb_sudoku") },
     )
 
+    /** Left out of the private backup too. */
+    val crossword: CrosswordRepository = DataStoreCrosswordRepository(
+        DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("verb_crossword") },
+    )
+
     /** Questions of the guides chosen for repetitions that wait today. Nothing waits when they cannot be read. */
     val waitingGrammar: Flow<Int> = grammarReviews.overview.map { it.waiting }.catch { emit(0) }.distinctUntilChanged()
 
     /** The short exercise that "Dzisiaj" proposes. */
     val dailyGrammar: Flow<GrammarExercise> = DailyGrammarPick.of(
-        timeSignals.onStart { emit(Unit) }.map { LocalDate.now().toEpochDay() }, verbSudoku.progress, waitingGrammar.map { it > 0 },
+        timeSignals.onStart { emit(Unit) }.map { LocalDate.now().toEpochDay() }, verbSudoku.progress, crossword.daily,
+        waitingGrammar.map { it > 0 },
     )
     private val roomBackup = RoomPersonalBackup(
         database, dataStoreSettings, dataStoreGuideProgress, listOf(drafts, quizDrafts, courseDrafts),

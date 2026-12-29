@@ -5,30 +5,43 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 /** Short exercises besides conjugation, in the order in which the days propose them. Add one only once its screen works. */
-enum class GrammarExercise { GAPS, DOMINO, ALLY, SUDOKU }
+enum class GrammarExercise { GAPS, DOMINO, ALLY, SUDOKU, CROSSWORD }
 
-/** Chooses the one exercise that "Dzisiaj" proposes. The same day and the same board always give the same exercise. */
+/** Chooses the one exercise that "Dzisiaj" proposes. The same day and the same boards always give the same exercise. */
 object DailyGrammarPick {
     /**
-     * [epochDay] is the local day. Questions of grammar that wait for a repetition come before everything else. A board of that day that has been started comes next, and a finished one gives way to the
-     * next exercise. [sudoku] may still belong to another day, and then it says nothing.
+     * [epochDay] is the local day. Questions of grammar that wait for a repetition come before everything else, then a board
+     * of that day that has been started. A finished one gives way to the next exercise. [sudoku] and [crossword] may still
+     * belong to another day, and then they say nothing.
      */
     fun of(
         epochDay: Long,
         sudoku: DailySudokuProgress?,
+        crossword: DailyCrossword?,
         exercises: List<GrammarExercise> = GrammarExercise.entries,
         hasWaitingGrammar: Boolean = false,
     ): GrammarExercise {
         if (hasWaitingGrammar && GrammarExercise.GAPS in exercises) return GrammarExercise.GAPS
-        val board = sudoku?.takeIf { it.epochDay == epochDay && GrammarExercise.SUDOKU in exercises }
-        if (board != null && board.isStarted && !board.isFinished) return GrammarExercise.SUDOKU
+        val boards = listOfNotNull(
+            sudoku?.let { Board(GrammarExercise.SUDOKU, it.epochDay, it.isStarted, it.isFinished) },
+            crossword?.let { Board(GrammarExercise.CROSSWORD, it.epochDay, it.isStarted, it.isFinished) },
+        ).filter { it.epochDay == epochDay && it.exercise in exercises }
+        boards.firstOrNull { it.isStarted && !it.isFinished }?.let { return it.exercise }
+        val finished = boards.filter { it.isFinished }.map { it.exercise }
         val turn = epochDay.mod(exercises.size)
-        val pick = exercises[turn]
-        return if (pick == GrammarExercise.SUDOKU && board?.isFinished == true) exercises[(turn + 1) % exercises.size] else pick
+        val fromToday = exercises.drop(turn) + exercises.take(turn)
+        return fromToday.firstOrNull { it !in finished } ?: fromToday.first()
     }
 
-    /** Emits again when another day, another state of the board or a waiting question changes the choice. */
-    fun of(epochDays: Flow<Long>, sudoku: Flow<DailySudokuProgress?>, hasWaitingGrammar: Flow<Boolean>): Flow<GrammarExercise> =
-        combine(epochDays, sudoku, hasWaitingGrammar) { day, progress, waiting -> of(day, progress, hasWaitingGrammar = waiting) }
-            .distinctUntilChanged()
+    /** Emits again when another day, another state of a board or a waiting question changes the choice. */
+    fun of(
+        epochDays: Flow<Long>,
+        sudoku: Flow<DailySudokuProgress?>,
+        crossword: Flow<DailyCrossword?>,
+        hasWaitingGrammar: Flow<Boolean>,
+    ): Flow<GrammarExercise> = combine(epochDays, sudoku, crossword, hasWaitingGrammar) { day, numbers, words, waiting ->
+        of(day, numbers, words, hasWaitingGrammar = waiting)
+    }.distinctUntilChanged()
+
+    private data class Board(val exercise: GrammarExercise, val epochDay: Long, val isStarted: Boolean, val isFinished: Boolean)
 }

@@ -71,6 +71,14 @@ val GUIDES_WITH_GAPS: List<String> = listOf(
     "saber-vs-conocer",
     "muy-czy-mucho",
     "od-kiedy-hace-desde",
+    "rozne-znaczenia-se",
+    "zdania-z-si",
+    "przymiotniki-i-stopniowanie",
+    "rzeczowniki-rodzaj-liczba",
+    "pytania-i-przeczenia",
+    "zaimki-osobowe-i-ty",
+    "falszywi-przyjaciele",
+    "alfabet-sylaby-akcent",
 )
 
 /** How the word was given. */

@@ -70,6 +70,9 @@ class RoomProgressRepository(
     override val smartSummary: Flow<SmartPracticeSummary> =
         updates(*PROGRESS_TABLES).map { database.withTransaction { readSmartSummary(today()) } }.distinctUntilChanged()
 
+    override suspend fun weakForms(today: LocalDate): List<String> =
+        dao.weakForms(today.toEpochDay(), today.minusDays(LATELY_DAYS).toEpochDay())
+
     override val weeklyInsight: Flow<WeeklyInsight> =
         updates(*PROGRESS_TABLES).map { database.withTransaction { readInsight(today()) } }.distinctUntilChanged()
 
@@ -208,6 +211,7 @@ class RoomProgressRepository(
 
     private companion object {
         const val HARD_FORMS = 10
+        const val LATELY_DAYS = 30L
 
         /** Everything that [progress], [smartSummary] and [weeklyInsight] are read from. */
         val PROGRESS_TABLES = arrayOf(

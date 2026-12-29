@@ -11,7 +11,7 @@
 - [x] Talia startowa zatwierdzona i włączona. Wersja próbna, która wczytała ją wcześniej jako przykład, zachowa stare oznaczenie do wyczyszczenia danych.
 - [ ] Opcjonalne uwagi subagenta do talii: przykład w pułapce i kontrast z *perfecto compuesto* w notce, pełniejsze znaczenia *aprender* i *conseguir*, powód pisowni *hizo*, zbieżność form *nosotros* z presente.
 
-## Po powtórkach gramatyki (decyzja 351)
+## Po powtórkach gramatyki (decyzja 354)
 - [ ] Emulator: `MigrationTest`, `RestoreTest`, `BackupTest`, `GuideHubFlowTest`, `GapQuizFlowTest`, `GapQuizNavigationTest`, `GrammarFlowTest`.
 - [ ] Właściciel, na telefonie: przed aktualizacją zrobić kopię prywatną, bo baza przechodzi do wersji 12.
 - [ ] Właściciel, na telefonie: kilka rund z wpisywaniem, z klawiaturą i paskiem akcentów; z TalkBackiem, czy przed odpowiedzią nie słychać szukanego słowa.
@@ -529,6 +529,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: zdanie z luką, odpowiedzi i objaśnienie.
 - [ ] Nowe przewodniki, każdy od razu z quizem: *mi / mío* i *este / ese / aquel*, zwroty z *tener*, *que / quien / lo que / donde*, *conmigo* i *para mí*, liczby, godziny i daty.
 
+## Po quizach dla ośmiu pozostałych przewodników
+- [x] Właściciel przyjął 88 zdań (2026-12-28).
+- [x] Testy na emulatorze (2026-12-29): 19 z 19.
+- [ ] Zaraz po instalacji otwarty przewodnik był na emulatorze pusty przez co najmniej 48 s, bez informacji o ładowaniu, prawdopodobnie do końca zapisu biblioteki. Sprawdzić na telefonie i rozważyć napis o wczytywaniu.
+- [ ] *Entre tú y yo* nie ma w żadnym przewodniku, a *conmigo*, *contigo*, *para mí* i *sin ti* są w innych niż „Zaimki osobowe i usted”, którego quiz o nie pyta. Rozważyć krótką sekcję o zaimkach po przyimku; zmiana przewodnika wymaga nowej zgody.
+
 ## Po grafikach w przewodnikach
 - [x] Testy na emulatorze: `GrammarFlowTest` i `GrammarNavigationTest` (2026-12-26).
 - [ ] Test na emulatorze: `GuideHubFlowTest`.
@@ -543,6 +549,13 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Rozważyć dołączenie pliku `verb_sudoku` do kopii prywatnej.
 - [ ] Przy 320 dp i tekście 200% nagłówek ekranu łamie słowo „czasowników”. Dotyczy wspólnego `ScreenHeader`.
 
+## Po krzyżówce (decyzja 351)
+- [x] Testy na emulatorze: 212 z 212 (2026-12-29).
+- [x] Emulator po poprawce widoku nad klawiaturą: 21 z 21 i obie wielkości ekranu z prawdziwą klawiaturą (2026-12-29).
+- [ ] Właściciel, na telefonie: czy litery i numery w siatce są czytelne, a z otwartą klawiaturą widać aktywne hasło i pole.
+- [ ] Właściciel, z TalkBackiem: lista haseł, zmiana wyniku po „Sprawdź planszę” i hiszpański głos bezokoliczników. Nieznanych liter nie powinno być słychać.
+- [ ] Rozważyć dołączenie pliku `verb_crossword` do kopii prywatnej, razem z `verb_sudoku`.
+
 ## Po powtórkach FSRS-6
 - [x] Symulator dwóch uczniów `StudySimulation.kt` ze stałymi z `powtorki.py` (2026-12-27).
 - [x] Pełny zestaw testów na emulatorze (2026-12-27): 745 z 746, jeden pominięty z braku głosu es-ES.
@@ -551,7 +564,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Od około 1000 powtórek rozważyć dopasowanie wag do własnej historii.
 
 ## Po gramatyce dnia i dowodzie postępu
-- [ ] Dodać krzyżówkę do rotacji karty „2 minuty gramatyki”, gdy trafi do `main`.
 - [x] Podłączyć zaległe powtórki gramatyki (GR03) jako pierwszy wybór karty „2 minuty gramatyki”.
+
+- [ ] Podłączyć zaległe powtórki gramatyki (GR03) jako pierwszy wybór karty „2 minuty gramatyki”.
 - [ ] Na telefonie właściciela: czy liczby w „Co pamiętasz dłużej” zgadzają się z odczuciem i czy „Dzisiaj” nie jest za długie.
 - [ ] Na telefonie z TalkBackiem: wiersz pod celem dnia, karta ćwiczenia i nazwa czasu w karcie postępu (hiszpański głos).
