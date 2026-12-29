@@ -586,4 +586,4 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [x] Testy na emulatorze (2026-12-29): 267 z 267 w dziewięciu klasach.
 - [ ] Rozważyć dostęp do ściągi w „Ćwicz” bez przewijania, gdy klawiatura jest otwarta.
 - [ ] Na telefonie z TalkBackiem: fokus po otwarciu i zamknięciu ściągi oraz hiszpański głos w tabelach.
-- [ ] Właściciel: zgoda na dopisanie w `docs/01-Wymagania.md`, przy trwałej fladze pomocy: „Pomocą jest też ściąga otwarta przed odpowiedzią. W zaliczeniu poziomu i w kamieniach ściągi nie ma”.
+- [x] Za zgodą właściciela z 2026-12-29 dopisane w `docs/01-Wymagania.md`, przy trwałej fladze pomocy: „Pomocą jest też ściąga otwarta przed odpowiedzią. W zaliczeniu poziomu i w kamieniach ściągi nie ma”.
