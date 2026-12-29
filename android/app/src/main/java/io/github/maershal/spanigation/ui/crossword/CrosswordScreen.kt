@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -48,10 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -77,7 +76,6 @@ import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.domain.content.MAX_ANSWER_LENGTH
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
-import io.github.maershal.spanigation.domain.exercises.CROSSWORD_SIZE
 import io.github.maershal.spanigation.domain.exercises.CellPos
 import io.github.maershal.spanigation.domain.exercises.CrosswordBoard
 import io.github.maershal.spanigation.domain.exercises.CrosswordDirection
@@ -155,25 +153,10 @@ fun CrosswordScreen(
     StartNotice(state.start, onResumeRound, actions::settle)
 }
 
-/** Where the grid and the panel are, so that the keyboard can leave the active word in sight. */
-private class Places {
-    var grid: LayoutCoordinates? = null
-    var panel: LayoutCoordinates? = null
-
-    /** How far above the panel the word in [cells] begins, in pixels. */
-    fun above(cells: List<CellPos>): Float {
-        val from = grid?.takeIf { it.isAttached } ?: return 0f
-        val to = panel?.takeIf { it.isAttached } ?: return 0f
-        val top = from.size.height * cells.first().row / CROSSWORD_SIZE.toFloat()
-        return -to.localPositionOf(from, Offset(0f, top)).y
-    }
-}
-
 @Composable
 private fun Board(board: CrosswordContent.Board, actions: CrosswordActions) {
     val clue = board.clues[board.selected]
     val field = key(board.selected) { rememberTextFieldState(clue.takeIf { it.canBeTyped }?.text.orEmpty()) }
-    val places = remember { Places() }
     val gridView = remember { BringIntoViewRequester() }
     val panelView = remember { BringIntoViewRequester() }
     val resultFocus = remember { FocusRequester() }
@@ -185,28 +168,26 @@ private fun Board(board: CrosswordContent.Board, actions: CrosswordActions) {
 
     val kind = stringResource(if (board.day == null) R.string.crossword_custom else R.string.crossword_daily)
     Quiet(stringResource(R.string.crossword_status, kind, board.filled, board.clues.size))
-    CrosswordGrid(board, actions::tap, Modifier.bringIntoViewRequester(gridView).onGloballyPositioned { places.grid = it })
+    CrosswordGrid(board, actions::tap, Modifier.bringIntoViewRequester(gridView))
     board.result?.let { Result(it, resultFocus, actions) }
     Box(Modifier.bringIntoViewRequester(panelView)) {
         InfoCard {
-            Box(Modifier.onGloballyPositioned { places.panel = it }) {
-                key(board.selected) {
-                    if (clue.canBeTyped) {
-                        ClueField(clue, field, fieldFocus, above = { places.above(clue.cells) }) { isLast ->
-                            actions.put(field.text.toString(), isLast).also { isTaken ->
-                                if (isTaken) {
-                                    // Closes the keyboard, so that the board is in sight again.
-                                    focusManager.clearFocus()
-                                    putCount++
-                                }
+            key(board.selected) {
+                if (clue.canBeTyped) {
+                    ClueField(clue, clue.cells.map(board.cells::getValue), board.picks, field, fieldFocus) { isLast ->
+                        actions.put(field.text.toString(), isLast).also { isTaken ->
+                            if (isTaken) {
+                                // Closes the keyboard, so that the board is in sight again.
+                                focusManager.clearFocus()
+                                putCount++
                             }
                         }
-                    } else {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            ClueHeader(clue)
-                            Text(spanish(clue.text), style = MaterialTheme.typography.titleLarge)
-                            Status(clue.status)
-                        }
+                    }
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ClueHeader(clue)
+                        Text(spanish(clue.text), style = MaterialTheme.typography.titleLarge)
+                        Status(clue.status)
                     }
                 }
             }
@@ -303,9 +284,16 @@ private fun ClueHeader(clue: Clue) {
 
 private enum class FieldProblem { BLANK, LENGTH, TOO_LONG }
 
-/** [onPut] tells whether the text was taken. [above] is as in [AboveKeyboard]. */
+/** [cells] are those of the [clue]. Every pick brings the field into view again. [onPut] tells whether the text was taken. */
 @Composable
-private fun ClueField(clue: Clue, field: TextFieldState, focus: FocusRequester, above: () -> Float, onPut: (isLast: Boolean) -> Boolean) {
+private fun ClueField(
+    clue: Clue,
+    cells: List<CellState>,
+    picks: Int,
+    field: TextFieldState,
+    focus: FocusRequester,
+    onPut: (isLast: Boolean) -> Boolean,
+) {
     val view = remember { BringIntoViewRequester() }
     var problem by remember { mutableStateOf<FieldProblem?>(null) }
     var problemCount by remember { mutableIntStateOf(0) }
@@ -354,12 +342,14 @@ private fun ClueField(clue: Clue, field: TextFieldState, focus: FocusRequester, 
             colors = ButtonDefaults.buttonColors(LocalPalette.current.selection, LocalPalette.current.primary),
         ) { Text(stringResource(R.string.domino_put)) }
     }
-    AboveKeyboard(problemCount, view, above) {
+    AboveKeyboard(problemCount + picks, view) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val isStacked = LocalDensity.current.fontScale > STACKING_SCALE
             // With enlarged text the clue and the field are what has to stay above the keyboard.
             Column(Modifier.bringIntoViewRequester(view), Arrangement.spacedBy(8.dp)) {
                 ClueHeader(clue)
+                // There is seldom room for the grid above the keyboard, so the word itself comes to the field.
+                if (WindowInsets.ime.getBottom(LocalDensity.current) > 0) WordCells(cells)
                 if (isStacked) {
                     input(Modifier.fillMaxWidth())
                 } else {

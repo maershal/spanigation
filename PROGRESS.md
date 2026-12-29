@@ -106,10 +106,14 @@ Uwagi do polecenia:
 
 Wykonane w chmurze:
 - 622 testy jednostkowe po połączeniu z PR 125 i 126, lint (bez uwag do nowych plików), `assembleDebug` i kompilacja testów na emulator, bez błędów.
-- Na symulowanym Androidzie (Robolectric), poza repozytorium: trzy klasy krzyżówki 19 z 19, `LibraryRepositoryTest` 45 z 45, `StatsDaoTest` 19 z 19. W `PracticeFlowTest` nie przeszły 4 ze 110, a w `VerbSudokuFlowTest` 3 z 15; te same siedem nie przechodzi tam na `main` bez zmian.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: trzy klasy krzyżówki 21 z 21, `LibraryRepositoryTest` 45 z 45, `StatsDaoTest` 19 z 19. W `PracticeFlowTest` nie przeszły 4 ze 110, a w `VerbSudokuFlowTest` 3 z 15; te same siedem nie przechodzi tam na `main` bez zmian.
 - Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
 
-Emulator: jeszcze niewykonany.
+Wykonane na emulatorze (Android 17, API 37), na `a18ae24`: 212 z 212 testów z trzech klas krzyżówki, `LibraryRepositoryTest`, `StatsDaoTest`, `VerbSudokuFlowTest` i `PracticeFlowTest`. Ręcznie: wpisywanie na klawiaturze ekranowej, konflikt i trzy wyniki. Po zamknięciu procesu przez system wróciły wszystkie wpisy, a po wymuszonym zatrzymaniu plansza i dobre hasła. Na zrzutach i w drzewie dostępności nie było niewpisanych odpowiedzi.
+
+To sprawdzenie pokazało, że przy otwartej klawiaturze hasło z góry siatki jest poza ekranem, a przy 320 dp z tekstem 200% nie widać siatki wcale. Dlatego pola aktywnego hasła stoją teraz także między opisem a polem wpisywania, dopóki klawiatura jest otwarta. Pilnują tego dwa nowe testy, dla każdego hasła planszy.
+
+Emulator po tej poprawce: jeszcze niewykonany.
 
 Niewykonane: telefon, TalkBack.
 

@@ -14,6 +14,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
@@ -22,6 +23,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -33,6 +35,8 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.then
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.Insets
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -67,6 +71,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
@@ -126,11 +131,15 @@ class CrosswordFlowTest {
         )
     }
 
-    private fun open(opened: CrosswordViewModel = viewModel(), darkTheme: Boolean = false, width: Int = 411, fontScale: Float = 1f) {
+    private fun open(opened: CrosswordViewModel = viewModel(), darkTheme: Boolean = false, width: Int = 411, height: Int = 640, fontScale: Float = 1f, keyboard: Int = 0) {
         viewModel = opened
+        val insets = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, (keyboard * compose.density.density).roundToInt()))
+            .build()
         compose.setContent {
             DeviceConfigurationOverride(
-                DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, 640.dp)) then DeviceConfigurationOverride.FontScale(fontScale),
+                DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, height.dp)) then DeviceConfigurationOverride.FontScale(fontScale) then
+                    DeviceConfigurationOverride.WindowInsets(insets),
             ) {
                 // The keyboard of the device opens after a random delay and moves buttons away from taps.
                 InterceptPlatformTextInput(interceptor = { _, _ -> awaitCancellation() }) {
@@ -393,6 +402,33 @@ class CrosswordFlowTest {
 
     @Test
     fun smallDarkScreenWithLargeTextKeepsTargets() = checkTargets(darkTheme = true)
+
+    /** The grid may be out of sight then, so the cells of the word stand between its clue and the field. */
+    @Test
+    fun everyWordIsInSightAboveTheKeyboard() = checkKeyboard(width = 411, height = 860, fontScale = 1f, cell = 30)
+
+    @Test
+    fun everyWordIsInSightAboveTheKeyboardWithLargeText() = checkKeyboard(width = 320, height = 660, fontScale = 2f, cell = 20)
+
+    private fun checkKeyboard(width: Int, height: Int, fontScale: Float, cell: Int) {
+        import()
+        open(width = width, height = height, fontScale = fontScale, keyboard = 320)
+        waitForBoard()
+        val board = board(DAY)
+        for (index in board.entries.indices) {
+            pick(board, index)
+            val clue = hasText("${name(board, index)}, ", substring = true) and isHeading()
+            compose.waitUntil("${name(board, index)} and the field are in sight", TIMEOUT) {
+                val top = compose.onNode(clue).fetchSemanticsNode()
+                val bottom = field().fetchSemanticsNode()
+                val gap = (bottom.positionInRoot.y - top.positionInRoot.y - top.size.height) / compose.density.density
+                isWhole(top) && isWhole(bottom) && gap >= cell
+            }
+        }
+    }
+
+    /** Not cut off by the edge of the scrolled area, which ends above the keyboard. */
+    private fun isWhole(node: SemanticsNode) = node.boundsInRoot.height >= node.size.height - 1f
 
     private fun checkTargets(darkTheme: Boolean) {
         import()

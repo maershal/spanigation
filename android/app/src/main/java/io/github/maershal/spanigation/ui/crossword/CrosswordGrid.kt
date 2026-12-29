@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -55,8 +56,17 @@ internal fun CrosswordGrid(board: CrosswordContent.Board, onTap: (CellPos) -> Un
     }
 }
 
+/** One word of the grid in a row, also one that runs down. A screen reader has its letters in the clue. */
 @Composable
-private fun Cell(cell: CellState, side: Dp, modifier: Modifier, onTap: () -> Unit) {
+internal fun WordCells(cells: List<CellState>) {
+    BoxWithConstraints(Modifier.fillMaxWidth().clearAndSetSemantics {}) {
+        val side = minOf(maxWidth / CROSSWORD_SIZE, LARGEST)
+        Row { for (cell in cells) Cell(cell, side) }
+    }
+}
+
+@Composable
+private fun Cell(cell: CellState, side: Dp, modifier: Modifier = Modifier, onTap: (() -> Unit)? = null) {
     val palette = LocalPalette.current
     val shape = RoundedCornerShape(side * 0.2f)
     val frame = when {
@@ -68,7 +78,7 @@ private fun Cell(cell: CellState, side: Dp, modifier: Modifier, onTap: () -> Uni
     Box(
         modifier
             .size(side)
-            .clickable(onClick = onTap)
+            .then(if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier)
             .padding(GAP)
             .clip(shape)
             .background(if (cell.isActive) palette.selection else palette.card)

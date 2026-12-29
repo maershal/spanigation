@@ -538,7 +538,8 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Przy 320 dp i tekście 200% nagłówek ekranu łamie słowo „czasowników”. Dotyczy wspólnego `ScreenHeader`.
 
 ## Po krzyżówce (decyzja 350)
-- [ ] Testy na emulatorze.
+- [x] Testy na emulatorze: 212 z 212 (2026-12-29).
+- [ ] Emulator po poprawce widoku nad klawiaturą.
 - [ ] Właściciel, na telefonie: czy litery i numery w siatce są czytelne, a z otwartą klawiaturą widać aktywne hasło i pole.
 - [ ] Właściciel, z TalkBackiem: lista haseł, zmiana wyniku po „Sprawdź planszę” i hiszpański głos bezokoliczników. Nieznanych liter nie powinno być słychać.
 - [ ] Rozważyć dołączenie pliku `verb_crossword` do kopii prywatnej, razem z `verb_sudoku`.

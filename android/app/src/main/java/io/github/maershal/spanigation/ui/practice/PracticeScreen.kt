@@ -75,11 +75,9 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -106,7 +104,6 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -1405,26 +1402,17 @@ internal fun WithoutSuggestions(content: @Composable () -> Unit) {
  * Scrolls [content] into view once the keyboard has opened, because a keyboard without suggestions has a row of
  * digits and is taller. A notice about a problem pushes it down, so every new [problemCount] scrolls again. With enlarged text
  * the screen may be too small for both, and then the [field] matters more, so it has the last word.
- * [above] tells how many pixels above the [content] should be seen too, as long as there is room for them.
  */
 @Composable
-internal fun AboveKeyboard(
-    problemCount: Int,
-    field: BringIntoViewRequester,
-    above: () -> Float = { 0f },
-    content: @Composable () -> Unit,
-) {
+internal fun AboveKeyboard(problemCount: Int, field: BringIntoViewRequester, content: @Composable () -> Unit) {
     val view = remember { BringIntoViewRequester() }
-    var size by remember { mutableStateOf(IntSize.Zero) }
     val density = LocalDensity.current
     val keyboardHeight = WindowInsets.ime.getBottom(density)
-    Box(Modifier.bringIntoViewRequester(view).onSizeChanged { size = it }) { content() }
+    Box(Modifier.bringIntoViewRequester(view)) { content() }
     LaunchedEffect(keyboardHeight, problemCount) {
         if (keyboardHeight > 0) {
             // Every step of the opening animation starts this again, so only the last one gets through.
             delay(KEYBOARD_SETTLED)
-            val extra = above()
-            if (extra > 0) view.bringIntoView(Rect(0f, -extra, size.width.toFloat(), size.height.toFloat()))
             view.bringIntoView()
             if (density.fontScale > STACKING_SCALE) field.bringIntoView()
         }
