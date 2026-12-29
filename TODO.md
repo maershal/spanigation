@@ -539,7 +539,7 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 
 ## Po krzyżówce (decyzja 350)
 - [x] Testy na emulatorze: 212 z 212 (2026-12-29).
-- [ ] Emulator po poprawce widoku nad klawiaturą.
+- [x] Emulator po poprawce widoku nad klawiaturą: 21 z 21 i obie wielkości ekranu z prawdziwą klawiaturą (2026-12-29).
 - [ ] Właściciel, na telefonie: czy litery i numery w siatce są czytelne, a z otwartą klawiaturą widać aktywne hasło i pole.
 - [ ] Właściciel, z TalkBackiem: lista haseł, zmiana wyniku po „Sprawdź planszę” i hiszpański głos bezokoliczników. Nieznanych liter nie powinno być słychać.
 - [ ] Rozważyć dołączenie pliku `verb_crossword` do kopii prywatnej, razem z `verb_sudoku`.

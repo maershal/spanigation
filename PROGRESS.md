@@ -113,7 +113,7 @@ Wykonane na emulatorze (Android 17, API 37), na `a18ae24`: 212 z 212 testów z t
 
 To sprawdzenie pokazało, że przy otwartej klawiaturze hasło z góry siatki jest poza ekranem, a przy 320 dp z tekstem 200% nie widać siatki wcale. Dlatego pola aktywnego hasła stoją teraz także między opisem a polem wpisywania, dopóki klawiatura jest otwarta. Pilnują tego dwa nowe testy, dla każdego hasła planszy.
 
-Emulator po tej poprawce: jeszcze niewykonany.
+Emulator po poprawce, na `76017ec`: trzy klasy krzyżówki 21 z 21. Z prawdziwą klawiaturą, przy 411 dp i przy 320 dp z tekstem 200%, widać cały rząd pól i pole wpisywania dla haseł z góry i z dołu siatki. Przy 320 dp z tekstem 200% „Wstaw” bywa pod klawiaturą, gdy opis hasła jest długi. Wtedy wystarczy klawisz ✓ albo przewinięcie.
 
 Niewykonane: telefon, TalkBack.
 
