@@ -47,8 +47,14 @@ class StoryNavigationTest {
         waitFor(hasText("Scena 1 z 4"))
         compose.onNode(hasContentDescription("Wróć do opisu kamienia")).performClick()
         waitFor(hasText("Czytaj odcinek"))
-        // A milestone without an episode has no link to one.
         openNext("Kamień 3:")
+        waitFor(hasText("La farera de A Coruña"))
+        waitFor(hasText("Czytaj odcinek"))
+        openNext("Kamień 4:")
+        waitFor(hasText("Una frase nueva en Granada"))
+        waitFor(hasText("Czytaj odcinek"))
+        // A milestone without an episode has no link to one.
+        openNext("Kamień 9:")
         waitFor(hasText("Rozpocznij kamień", substring = true))
         compose.onNode(hasText("Czytaj odcinek")).assertDoesNotExist()
     }

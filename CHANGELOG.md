@@ -1,5 +1,10 @@
 # Historia zmian
 
+## Po 0.4.0
+
+- Kamień 3 „Ścieżki nauki” ma trzeci odcinek, „Latarniczka z A Coruñi”, z lukami w *imperfecto*.
+- Kamień 4 „Ścieżki nauki” ma czwarty odcinek, „Nowe zdanie w Granadzie”, z lukami w *futuro simple*.
+
 ## 0.4.0 — 2026-12-29
 
 - Kamień 2 „Ścieżki nauki” ma drugi odcinek historii, „Wiatraki z Consuegry”, z lukami w *perfecto* i *indefinido*.
