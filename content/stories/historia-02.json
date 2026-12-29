@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "id": "historia-02",
+  "milestone": 2,
+  "titleEs": "Los molinos de Consuegra",
+  "titlePl": "Wiatraki z Consuegry",
+  "scenes": [
+    {
+      "id": "s1",
+      "placePl": "Wzgórze z wiatrakami w Consuegrze",
+      "lines": [
+        {
+          "id": "s1.01",
+          "speaker": "narrator",
+          "es": "Esta mañana Ola y Diego ___ de Segovia muy temprano.",
+          "pl": "Dziś rano Ola i Diego bardzo wcześnie wyjechali z Segowii.",
+          "gap": {
+            "formId": "salir.perf.3pl",
+            "answer": "han salido",
+            "whyPl": "Dzisiejszy ranek (esta mañana) łączymy w Hiszpanii z pretérito perfecto. Podmiot to Ola i Diego: han salido."
+          }
+        },
+        {
+          "id": "s1.02",
+          "speaker": "narrator",
+          "es": "Ahora están en una colina con doce molinos blancos. Hace mucho viento.",
+          "pl": "Teraz są na wzgórzu z dwunastoma białymi wiatrakami. Mocno wieje.",
+          "gap": null
+        },
+        {
+          "id": "s1.03",
+          "speaker": "Ola",
+          "es": "¡Qué bonito! Yo nunca ___ molinos tan grandes.",
+          "pl": "Jak ładnie! Ja nigdy nie widziałam tak dużych wiatraków.",
+          "gap": {
+            "formId": "ver.perf.1sg",
+            "answer": "he visto",
+            "whyPl": "Ola mówi o całym swoim życiu aż do teraz, dlatego perfecto. Imiesłów od ver jest nieregularny: visto."
+          }
+        },
+        {
+          "id": "s1.04",
+          "speaker": "Diego",
+          "es": "Pues yo ___ aquí hace diez años, con mis padres.",
+          "pl": "A ja przyjechałem tu dziesięć lat temu, z rodzicami.",
+          "gap": {
+            "formId": "venir.pret.1sg",
+            "answer": "vine",
+            "whyPl": "Hace diez años to zamknięty moment w przeszłości, dlatego indefinido. Venir ma w nim temat vin-: vine."
+          }
+        },
+        {
+          "id": "s1.05",
+          "speaker": "Ola",
+          "es": "En el libro, don Quijote confunde los molinos con gigantes.",
+          "pl": "W książce don Kichot bierze wiatraki za olbrzymy.",
+          "gap": null
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "placePl": "Wnętrze wiatraka",
+      "lines": [
+        {
+          "id": "s2.01",
+          "speaker": "narrator",
+          "es": "Julián trabaja en un molino. Enseña la maquinaria a los turistas.",
+          "pl": "Julián pracuje w jednym z wiatraków. Pokazuje turystom mechanizm.",
+          "gap": null
+        },
+        {
+          "id": "s2.02",
+          "speaker": "Ola",
+          "es": "Buenas tardes. Ayer una mujer mayor nos ___ esta llave azul.",
+          "pl": "Dzień dobry. Wczoraj starsza kobieta zostawiła nam ten niebieski klucz.",
+          "gap": {
+            "formId": "dejar.pret.3sg",
+            "answer": "dejó",
+            "whyPl": "Ayer to dzień, który już się skończył, dlatego indefinido. Podmiotem jest una mujer mayor: dejó, z akcentem na końcu."
+          }
+        },
+        {
+          "id": "s2.03",
+          "speaker": "Julián",
+          "es": "¡Qué raro! El año pasado un hombre me ___ por una llave azul.",
+          "pl": "Jakie to dziwne! W zeszłym roku pewien mężczyzna pytał mnie o niebieski klucz.",
+          "gap": {
+            "formId": "preguntar.pret.3sg",
+            "answer": "preguntó",
+            "whyPl": "El año pasado to okres już zamknięty, dlatego indefinido. Podmiotem jest un hombre: preguntó."
+          }
+        },
+        {
+          "id": "s2.04",
+          "speaker": "Diego",
+          "es": "¿En serio? ¿Y qué le ___ usted?",
+          "pl": "Naprawdę? I co mu pan powiedział?",
+          "gap": {
+            "formId": "decir.pret.3sg",
+            "answer": "dijo",
+            "whyPl": "Diego pyta o rozmowę z zeszłego roku, dlatego indefinido. Usted łączy się z trzecią osobą liczby pojedynczej. Decir ma temat dij-: dijo, bez akcentu."
+          }
+        },
+        {
+          "id": "s2.05",
+          "speaker": "Julián",
+          "es": "La verdad: que aquí no hay ninguna llave azul.",
+          "pl": "Prawdę: że tutaj nie ma żadnego niebieskiego klucza.",
+          "gap": null
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "placePl": "Przy księdze gości",
+      "lines": [
+        {
+          "id": "s3.01",
+          "speaker": "narrator",
+          "es": "Julián trae el libro de visitas del año pasado.",
+          "pl": "Julián przynosi księgę gości z zeszłego roku.",
+          "gap": null
+        },
+        {
+          "id": "s3.02",
+          "speaker": "Julián",
+          "es": "Aquel hombre ___ una frase en este libro.",
+          "pl": "Tamten mężczyzna napisał w tej księdze jedno zdanie.",
+          "gap": {
+            "formId": "escribir.pret.3sg",
+            "answer": "escribió",
+            "whyPl": "Julián opowiada o zdarzeniu z zeszłego roku, dlatego indefinido. Podmiotem jest aquel hombre: escribió."
+          }
+        },
+        {
+          "id": "s3.03",
+          "speaker": "Ola",
+          "es": "Aquí está: «Busqué la puerta en Consuegra, pero no la encontré». Firma: R.",
+          "pl": "Jest tutaj: „Szukałem drzwi w Consuegrze, ale ich nie znalazłem”. Podpis: R.",
+          "gap": null
+        },
+        {
+          "id": "s3.04",
+          "speaker": "narrator",
+          "es": "Entre las páginas hay una postal vieja con un faro.",
+          "pl": "Między stronami jest stara pocztówka z latarnią morską.",
+          "gap": null
+        },
+        {
+          "id": "s3.05",
+          "speaker": "Diego",
+          "es": "¡Yo conozco ese faro! Es la Torre de Hércules, en A Coruña.",
+          "pl": "Znam tę latarnię! To Wieża Herkulesa w A Coruñi.",
+          "gap": null
+        },
+        {
+          "id": "s3.06",
+          "speaker": "Julián",
+          "es": "Yo no conozco A Coruña. ¿Y vosotros? ¿___ alguna vez allí?",
+          "pl": "Ja nie znam A Coruñi. A wy? Byliście tam kiedyś?",
+          "gap": {
+            "formId": "estar.perf.2pl",
+            "answer": "Habéis estado",
+            "whyPl": "Alguna vez pyta o doświadczenie aż do teraz, dlatego perfecto. Julián mówi do dwóch osób (vosotros): habéis estado."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "placePl": "Przed wiatrakiem, pod wieczór",
+      "lines": [
+        {
+          "id": "s4.01",
+          "speaker": "narrator",
+          "es": "Ola y Diego salen del molino con la postal. El sol ya está muy bajo.",
+          "pl": "Ola i Diego wychodzą z wiatraka z pocztówką. Słońce jest już bardzo nisko.",
+          "gap": null
+        },
+        {
+          "id": "s4.02",
+          "speaker": "Ola",
+          "es": "Diego, hoy tú y yo ___ una pista importante.",
+          "pl": "Diego, dziś ty i ja odkryliśmy ważny trop.",
+          "gap": {
+            "formId": "descubrir.perf.1pl",
+            "answer": "hemos descubierto",
+            "whyPl": "Dzisiejszy dzień (hoy) jeszcze trwa, dlatego perfecto. Tú y yo to „my”, a imiesłów od descubrir jest nieregularny: descubierto."
+          }
+        },
+        {
+          "id": "s4.03",
+          "speaker": "narrator",
+          "es": "Ola mira la postal otra vez. Por detrás hay una frase corta: «La farera lo sabe».",
+          "pl": "Ola znów patrzy na pocztówkę. Z tyłu jest krótkie zdanie: „Latarniczka to wie”.",
+          "gap": null
+        },
+        {
+          "id": "s4.04",
+          "speaker": "Diego",
+          "es": "En nuestro mapa, el tercer punto es A Coruña. ¡Mañana vamos en tren desde Madrid!",
+          "pl": "Na naszej mapie trzeci punkt to A Coruña. Jutro jedziemy pociągiem z Madrytu!",
+          "gap": null
+        },
+        {
+          "id": "s4.05",
+          "speaker": "Ola",
+          "es": "¿Tú ya ___ los billetes? ¡Qué rápido!",
+          "pl": "Ty już kupiłeś bilety? Ale szybko!",
+          "gap": {
+            "formId": "comprar.perf.2sg",
+            "answer": "has comprado",
+            "whyPl": "Ola pyta, czy coś jest już zrobione i ma skutek teraz, dlatego perfecto. Słowo ya to podkreśla. Ola zwraca się do Diega (tú): has comprado."
+          }
+        },
+        {
+          "id": "s4.06",
+          "speaker": "narrator",
+          "es": "Cerca del molino, un hombre cierra un cuaderno. En la tapa hay una letra: R.",
+          "pl": "Niedaleko wiatraka jakiś mężczyzna zamyka notes. Na okładce jest litera: R.",
+          "gap": null
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "es": "¿Con quién vino Diego a Consuegra hace diez años?",
+      "pl": "Z kim Diego przyjechał do Consuegry dziesięć lat temu?",
+      "options": [
+        "Con Ola",
+        "Con sus padres",
+        "Con Julián"
+      ],
+      "correctIndex": 1,
+      "lineId": "s1.04",
+      "whyPl": "Diego mówi, że był tu dziesięć lat temu z rodzicami."
+    },
+    {
+      "id": "q2",
+      "es": "¿Quién preguntó por una llave azul el año pasado?",
+      "pl": "Kto w zeszłym roku pytał o niebieski klucz?",
+      "options": [
+        "Un hombre",
+        "Una mujer mayor",
+        "Un amigo de Diego"
+      ],
+      "correctIndex": 0,
+      "lineId": "s2.03",
+      "whyPl": "Julián opowiada, że w zeszłym roku o niebieski klucz pytał go pewien mężczyzna."
+    },
+    {
+      "id": "q3",
+      "es": "¿Qué hay entre las páginas del libro de visitas?",
+      "pl": "Co jest między stronami księgi gości?",
+      "options": [
+        "Un mapa",
+        "Una llave",
+        "Una postal"
+      ],
+      "correctIndex": 2,
+      "lineId": "s3.04",
+      "whyPl": "Między stronami leży stara pocztówka z latarnią morską."
+    },
+    {
+      "id": "q4",
+      "es": "¿Cómo van a A Coruña Ola y Diego?",
+      "pl": "Czym Ola i Diego jadą do A Coruñi?",
+      "options": [
+        "En coche",
+        "En tren",
+        "En autobús"
+      ],
+      "correctIndex": 1,
+      "lineId": "s4.04",
+      "whyPl": "Diego mówi, że jutro jadą pociągiem."
+    }
+  ]
+}

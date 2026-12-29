@@ -43,9 +43,9 @@ class StoryNavigationTest {
         waitFor(hasText("Czytaj odcinek"))
         // A milestone without an episode has no link to one.
         compose.onNode(hasContentDescription("Wróć do ścieżki nauki")).performClick()
-        val second = hasText("Kamień 2:", substring = true) and hasClickAction()
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(second)
-        compose.onNode(second).performClick()
+        val other = hasText("Kamień 3:", substring = true) and hasClickAction()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(other)
+        compose.onNode(other).performClick()
         waitFor(hasText("Rozpocznij kamień", substring = true))
         compose.onNode(hasText("Czytaj odcinek")).assertDoesNotExist()
     }

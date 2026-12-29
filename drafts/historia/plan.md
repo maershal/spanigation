@@ -1,6 +1,6 @@
 # Plan historii na Ścieżce nauki
 
-Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańskiego, i Diego, jej hiszpański znajomy. Tekst odcinka 1 zaczęło Muse, a poprawił i sprawdził Claude. Od odcinka 2 tekst i opisy obrazków pisze Claude, a obrazki generuje właściciel w Muse. Plan jest roboczy, zatwierdzony jest tylko tekst odcinka 1.
+Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańskiego, i Diego, jej hiszpański znajomy. Tekst odcinka 1 zaczęło Muse, a poprawił i sprawdził Claude. Od odcinka 2 tekst i opisy obrazków pisze Claude, a obrazki generuje właściciel w Muse. Plan jest roboczy, zatwierdzone są tylko teksty odcinków 1 i 2.
 
 1. **Segovia.** Ola przyjeżdża do Segowii, a nieznajoma kobieta zostawia jej niebieski klucz z kartką o dziewięciu miastach.
 2. **Consuegra.** Przy wiatrakach w Consuegrze Ola i Diego odkrywają, że ktoś już wcześniej szukał niebieskiego klucza.
@@ -18,3 +18,10 @@ Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańsk
 - s2: Ola and Diego sitting at a small cafe table near the Segovia aqueduct, drinking coffee, a small wooden box on the table
 - s3: Ola and Diego walking through a narrow old street in Segovia toward the castle, holding a small wooden box
 - s4: Ola holding a blue key and Diego looking surprised on a viewpoint terrace near the Segovia castle at sunset
+
+## Opisy obrazków odcinka 2
+
+- s1: Ola and Diego standing on a windy hill in the morning, looking up at a row of white round windmills with conical navy roofs and large wooden lattice sails. Ola's ponytail and the grass blow in the wind. A wide yellow plain below.
+- s2: Inside a round white windmill with big wooden gears and a beam. Ola shows a blue key to Julián, who looks serious and surprised. Diego stands next to Ola.
+- s3: Inside the same windmill, at a small wooden table. A large open guest book with blank pages lies on the table. Diego happily points at an old postcard that shows a tall square stone lighthouse by the sea. Ola and Julián look at the postcard.
+- s4: Low sun in the evening in front of a white windmill. Ola and Diego stand in the centre, Ola holds the postcard, Diego shows her his phone with a blank screen. Far in the background, small, a man in a long navy coat closes a small yellow notebook with a blank cover, his face not visible.
