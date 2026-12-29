@@ -63,6 +63,10 @@ object Fsrs {
     /** Whole days until the chance of a right answer falls to 90%, which is what [Memory.stability] says. */
     fun interval(memory: Memory): Long = ((memory.stability + 500) / 1000).coerceIn(1, MAX_INTERVAL)
 
+    /** The chance of a right answer on [day]. A day before the latest attempt counts as the day of that attempt. */
+    fun chance(memory: Memory, day: LocalDate): Double =
+        recall(ChronoUnit.DAYS.between(memory.lastDay, day).coerceAtLeast(0), memory.stability / 1000.0)
+
     /** The chance of a right answer. */
     private fun recall(days: Long, stability: Double) = StrictMath.pow(1 + factor * days / stability, decay)
 

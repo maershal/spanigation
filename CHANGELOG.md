@@ -4,6 +4,10 @@
 
 - Pozostałe osiem przewodników ma własny quiz „Jakie słowo pasuje?”: *se*, zdania z *si*, przymiotniki, rzeczowniki, pytania i przeczenia, zaimki osobowe, fałszywi przyjaciele i akcent. Razem 88 nowych zdań.
 - „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
+- Zwykła runda zaczyna najwyżej 10 nowych form dziennie. Limit zmienia się w opcjach ćwiczeń (5, 10, 20, 30 albo bez limitu). Powtórek nie ogranicza, a „Ćwicz więcej nowych” na ekranie „Dzisiaj” pozwala go przekroczyć.
+- „Dzisiaj” podaje, ile nowych form zostało na dziś, zamiast liczby wszystkich nieznanych.
+- „Mam mało czasu” na ekranie „Dzisiaj”: runda na 3, 5 albo 10 minut z liczbą kart dobraną do Twojego tempa. Nie ma zegara i nie zmienia ustawionej długości rundy.
+- Runda zaczyna się i kończy łatwiejszą kartą, a trudne karty rzadziej stoją obok siebie. Różne osoby i czasowniki obok siebie nadal są ważniejsze.
 
 ## 0.3.0 — 2026-12-27
 

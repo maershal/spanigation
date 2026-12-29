@@ -76,4 +76,15 @@ class FsrsTest {
             }
         }
     }
+
+    @Test
+    fun chanceIsNinetyPercentAfterTheStabilityAndFallsWithTime() {
+        val memory = Memory(stability = 10_000, difficulty = 5000, lastDay = start)
+        assertEquals(1.0, Fsrs.chance(memory, start), 0.0)
+        assertEquals("A clock turned back", 1.0, Fsrs.chance(memory, start.minusDays(3)), 0.0)
+        assertEquals(0.9, Fsrs.chance(memory, start.plusDays(10)), 1e-9)
+        val later = (0L..400L).map { Fsrs.chance(memory, start.plusDays(it)) }
+        assertEquals(later.sortedDescending(), later)
+        assertTrue(later.last() in 0.0..0.9)
+    }
 }
