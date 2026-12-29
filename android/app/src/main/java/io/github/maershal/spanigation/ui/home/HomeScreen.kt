@@ -1,12 +1,14 @@
 package io.github.maershal.spanigation.ui.home
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -56,6 +59,7 @@ import io.github.maershal.spanigation.domain.course.CourseSummary
 import io.github.maershal.spanigation.domain.learning.HardForm
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.Score
+import io.github.maershal.spanigation.domain.learning.TimedRound
 import io.github.maershal.spanigation.domain.library.FormFilter
 import io.github.maershal.spanigation.domain.library.StarterDeckState
 import io.github.maershal.spanigation.ui.CardIconButton
@@ -83,6 +87,9 @@ import java.time.LocalDate
 
 class HomeActions(
     val onStart: (correctionsOnly: Boolean) -> Unit = {},
+    /** A round of new forms although today's are done. */
+    val onMoreNew: () -> Unit = {},
+    val onStartTimed: (TimedRound) -> Unit = {},
     val onResume: () -> Unit = {},
     val onEndRound: (sessionId: String) -> Unit = {},
     val onSettings: () -> Unit = {},
@@ -192,7 +199,12 @@ private fun ColumnScope.Practice(practice: PracticeInfo.Ready, actions: HomeActi
             )
             val count = stringResource(polishPlural(size, R.string.cards_one, R.string.cards_few, R.string.cards_many), size)
             HeroText(if (overview.nextRoundIsMixed) "$count · ${stringResource(R.string.today_mixed)}" else count)
-            HeroText(stringResource(R.string.today_breakdown, overview.toFix, overview.due, overview.newCount))
+            HeroText(stringResource(R.string.today_breakdown, overview.toFix, overview.due, overview.newToday))
+            if (practice.timedRounds.isNotEmpty()) TimedRounds(practice.timedRounds, actions.onStartTimed)
+        }
+        overview.isNewLimitReached -> {
+            NewLimitText(nextDueDay)
+            HeroLink(stringResource(R.string.today_more_new), actions.onMoreNew)
         }
         nextDueDay != null -> Text(stringResource(R.string.today_all_done, polishDay(nextDueDay)))
         practice.isAllSwitchedOff -> {
@@ -200,6 +212,60 @@ private fun ColumnScope.Practice(practice: PracticeInfo.Ready, actions: HomeActi
             HeroLink(stringResource(R.string.today_show_switched_off), actions.onShowSwitchedOff)
         }
         else -> Text(stringResource(if (practice.set != FormFilter()) R.string.set_empty else R.string.today_nothing))
+    }
+}
+
+/** Today's new forms are done and there is nothing to repeat before [nextDueDay]. */
+@Composable
+internal fun NewLimitText(nextDueDay: LocalDate?) {
+    Text(
+        if (nextDueDay == null) {
+            stringResource(R.string.today_new_done)
+        } else {
+            stringResource(R.string.today_new_done_due, polishDay(nextDueDay))
+        },
+    )
+}
+
+/** Shorter and longer rounds for the time at hand. */
+@Composable
+private fun TimedRounds(rounds: List<TimedRound>, onStart: (TimedRound) -> Unit) {
+    val isStacked = LocalDensity.current.fontScale > STACKING_SCALE
+    Column(Modifier.padding(top = 4.dp), Arrangement.spacedBy(8.dp)) {
+        HeroText(stringResource(R.string.today_little_time))
+        if (isStacked) {
+            rounds.forEach { TimedButton(it, isStacked, Modifier.fillMaxWidth()) { onStart(it) } }
+        } else {
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(8.dp)) {
+                rounds.forEach { TimedButton(it, isStacked, Modifier.weight(1f).fillMaxHeight()) { onStart(it) } }
+            }
+        }
+    }
+}
+
+/** Three buttons side by side have room for two short lines each, which are read as one. */
+@Composable
+private fun TimedButton(round: TimedRound, isInOneLine: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val palette = LocalPalette.current
+    val time = stringResource(R.string.today_minutes, round.minutes)
+    val cards = stringResource(polishPlural(round.cards, R.string.cards_one, R.string.cards_few, R.string.cards_many), round.cards)
+    val text = "$time · $cards"
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier.heightIn(min = 48.dp),
+        shape = MaterialTheme.shapes.small,
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.onHero),
+        border = BorderStroke(1.dp, palette.onHero),
+        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
+    ) {
+        if (isInOneLine) {
+            Text(text, textAlign = TextAlign.Center)
+        } else {
+            Column(Modifier.clearAndSetSemantics { this.text = AnnotatedString(text) }, horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(time, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+                Text(cards, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+            }
+        }
     }
 }
 
@@ -394,6 +460,7 @@ private val PreviewState = HomeState(
             open = null, toFix = 4, due = 6, newCount = 64, nextDueDay = null,
             categories = listOf(VerbCategory.PRESENT, VerbCategory.PRETERITE), nextRoundIsMixed = true,
         ),
+        timedRounds = listOf(TimedRound(3, 14), TimedRound(5, 24), TimedRound(10, 40)),
     ),
     wall = DailyGoal(answers = 12, goal = 20).let { GoalWall(it, it.tileCategories(VerbCategory.entries.take(4))) },
     course = CourseSummary(passedLevels = 9, current = CourseCatalog.step("L10")),
