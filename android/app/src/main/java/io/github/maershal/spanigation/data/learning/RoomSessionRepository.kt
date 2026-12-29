@@ -9,8 +9,10 @@ import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.db.slotOf
 import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.answerKey
+import io.github.maershal.spanigation.domain.learning.AnswerPace
 import io.github.maershal.spanigation.domain.learning.Attempt
 import io.github.maershal.spanigation.domain.learning.Draft
+import io.github.maershal.spanigation.domain.learning.GradeMoment
 import io.github.maershal.spanigation.domain.learning.ItemKey
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.OccurrenceKey
@@ -70,8 +72,8 @@ class RoomSessionRepository(
             timeSignals.onStart { emit(Unit) },
         ) { _, _ -> }.map {
             database.withTransaction {
-                val today = clock.instant().atZone(zone()).toLocalDate()
-                val candidates = candidates(kind, filter)
+                val today = today()
+                val candidates = candidates(kind, filter, today)
                 val maxNew = newLeft(newPerDay, today)
                 val newCount = candidates.count { it.state == null }
                 val statuses = candidates.map { ReviewSchedule.status(it.state, today) }
@@ -95,7 +97,7 @@ class RoomSessionRepository(
 
         val now = clock.instant()
         val today = now.atZone(zone()).toLocalDate()
-        val candidates = candidates(request.kind, request.filter)
+        val candidates = candidates(request.kind, request.filter, today)
         val seed = newSeed()
         val plan = SessionPlanner.plan(
             PlanRequest(
@@ -106,6 +108,14 @@ class RoomSessionRepository(
         if (plan.isEmpty()) return@withTransaction StartResult.NothingToAsk(nextDueDay(candidates, today))
 
         store(request, plan, seed, now, open)
+    }
+
+    private fun today(): LocalDate = clock.instant().atZone(zone()).toLocalDate()
+
+    override suspend fun secondsPerCard(method: AnswerMethod): Double {
+        val grades = dao.gradeMoments(method, AnswerPace.HISTORY)
+            .map { GradeMoment(it.sessionId, it.startedAt, it.gradedAt, it.kind, it.answerMethod) }
+        return AnswerPace.secondsPerCard(AnswerPace.times(grades, method), method)
     }
 
     private suspend fun newLeft(newPerDay: Int?, today: LocalDate): Int? =
@@ -148,7 +158,7 @@ class RoomSessionRepository(
                 courseStepId = stepId,
                 isCourseCheck = isCheck,
             )
-            val candidates = if (kind == ItemKind.FORM) namedForms(ids) else candidates(kind, filter)
+            val candidates = if (kind == ItemKind.FORM) namedForms(ids) else candidates(kind, filter, today())
             if (candidates.isEmpty()) return@withTransaction StartResult.NothingToAsk(null)
             val seed = newSeed()
             val request = SessionRequest(kind, filter, answerMethod = answerMethod)
@@ -298,12 +308,13 @@ class RoomSessionRepository(
     /** Active forms with these IDs, also those switched off in practice. */
     private suspend fun namedForms(ids: Set<String>): List<PlanCandidate> {
         val states = dao.statesForPlanning(ItemKind.FORM).associateBy { it.itemId }
+        val today = today()
         return dao.activeForms(ids).map {
-            candidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision, FormFilter(), states[it.id])
+            candidate(it.id, slotOf(it.verbId, it.category, it.person), it.revision, FormFilter(), states[it.id], today)
         }
     }
 
-    private suspend fun candidates(kind: ItemKind, filter: SessionFilter): List<PlanCandidate> {
+    private suspend fun candidates(kind: ItemKind, filter: SessionFilter, today: LocalDate): List<PlanCandidate> {
         val states = dao.statesForPlanning(kind).associateBy { it.itemId }
         return when (kind) {
             ItemKind.FORM -> {
@@ -312,21 +323,23 @@ class RoomSessionRepository(
                     .filter { filter.formIds.isEmpty() || it.formId in filter.formIds }
                     .map {
                         val verb = verbs.getValue(it.slot.verbId)
-                        candidate(it.formId, it.slot, it.revision, filter.forms, states[it.formId], verb)
+                        candidate(it.formId, it.slot, it.revision, filter.forms, states[it.formId], today, verb)
                     }
             }
             ItemKind.EXERCISE -> {
                 val latest = dao.latestByTarget().associate { it.formId to it.lastSeq }
                 library.exerciseCandidates(filter.forms, filter.levels, filter.topics)
                     .filter { filter.exerciseIds.isEmpty() || it.exerciseId in filter.exerciseIds }.map { exercise ->
+                    val state = states[exercise.exerciseId]?.toState()
                     PlanCandidate(
                         item = ItemKey(kind, exercise.exerciseId),
                         slot = exercise.target,
                         revision = exercise.revision,
                         // The sentence decides who it is about; a drawn cue could contradict it.
                         pronouns = emptyList(),
-                        state = states[exercise.exerciseId]?.toState(),
+                        state = state,
                         targetLastSeq = latest[exercise.target.formId],
+                        chance = ReviewSchedule.chance(state, today),
                     )
                 }
             }
@@ -339,17 +352,21 @@ class RoomSessionRepository(
         revision: Int,
         filter: FormFilter,
         known: PlanningStateRow?,
+        today: LocalDate,
         verb: VerbTraits? = null,
-    ) =
-        PlanCandidate(
+    ): PlanCandidate {
+        val state = known?.toState()
+        return PlanCandidate(
             item = ItemKey(ItemKind.FORM, formId),
             slot = slot,
             revision = revision,
             pronouns = filter.allowedPronouns(slot).orEmpty(),
-            state = known?.toState(),
+            state = state,
             lastPronoun = known?.pronoun,
             verb = verb,
+            chance = ReviewSchedule.chance(state, today),
         )
+    }
 
     private fun nextDueDay(candidates: List<PlanCandidate>, today: LocalDate): LocalDate? = candidates
         .mapNotNull { it.state }
@@ -414,5 +431,3 @@ private fun ItemKind.toSessionKind() = when (this) {
     ItemKind.FORM -> SessionKind.PRACTICE
     ItemKind.EXERCISE -> SessionKind.QUIZ
 }
-
-private fun PlanningStateRow.toState() = ReviewState(step, LocalDate.ofEpochDay(dueDay), lastSeq)

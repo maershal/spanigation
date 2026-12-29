@@ -149,6 +149,9 @@ interface SessionRepository {
         newPerDay: Int? = null,
     ): Flow<PracticeOverview>
 
+    /** Seconds that one form answered with [method] is expected to take, see [AnswerPace]. */
+    suspend fun secondsPerCard(method: AnswerMethod): Double
+
     /** Plans a round and stores it completely before returning it. */
     suspend fun start(request: SessionRequest): StartResult
 

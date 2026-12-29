@@ -438,7 +438,7 @@ Na początku rundy zapisz nowe ziarno losowania `seed`. Posortuj dopuszczalne id
 
 1. **Zachowaj wybrane powtórki.** Nawet trzy zaległe formy jednego czasownika są ważniejsze niż różnorodność. Dobierz tyle nowych kart, ile mieści się w wolnych miejscach i puli.
 2. **W Quizach zmaksymalizuj liczbę różnych `verbId` w całej rundzie.** Dopiero wśród takich rozwiązań wyrównaj liczebności osób, minimalizując sumę kwadratów liczebności. *Él, ella, usted* to wspólny koszyk `3sg`, *ellos, ellas, ustedes* — `3pl`. `none` jest osobnym koszykiem technicznym, nie siódmą osobą. Przy filtrze wyłącznie `2pl` nie dobieraj form bezosobowych.
-3. **Ułóż wybrane karty** tak, by zminimalizować liczbę sąsiadujących par tej samej osoby, następnie par tego samego czasownika. `none` nie tworzy pary tej samej osoby. Priorytet kolejki decyduje o składzie, nie wymusza kolejności prezentacji.
+3. **Ułóż wybrane karty** tak, by zminimalizować liczbę sąsiadujących par tej samej osoby, następnie par tego samego czasownika. `none` nie tworzy pary tej samej osoby. Dopiero wśród takich ułożeń zadbaj o rytm: łatwa karta na początku i na końcu, trudne karty nie obok siebie. Priorytet kolejki decyduje o składzie, nie wymusza kolejności prezentacji.
 
 **Nowe karty w „Ćwicz".** Wolne miejsca zajmują formy, które dają najwięcej: częstych czasowników, w przydatnych czasach i osobach, o wzorcach, których użytkownik jeszcze prawie nie ćwiczył. Karty wybiera się po jednej, zawsze tę o najwyższym wyniku, a po każdej liczy się wyniki od nowa.
 
@@ -459,11 +459,33 @@ wynik(f)   = sqrt(wagaCzasu * wagaOsoby / (miejsce w rankingu + 10)) * nowość 
 
 Wagi to ocena przydatności na oko, a nie pomiar częstości. Punkt 2 i opis przepływu niżej dotyczą Quizów, punkty 1 i 3 obu rodzajów rund.
 
+**Rytm rundy.** Szansa na poprawną odpowiedź to dla karty ze stanem wartość z FSRS na dziś, dla „Do poprawy" 0,4, a dla nowej 0,5. Karta z szansą poniżej 0,6 jest trudna.
+
+```text
+kosztPary(a, b)    = 10000 * (100 * taSamaOsoba + tenSamCzasownik) + (15, gdy obie trudne)
+kosztMiejsca(k, i) = zaokrągl(20 * (1 - szansa)) dla pierwszego i ostatniego miejsca, inaczej 0
+```
+
+Szukaj najmniejszej sumy. Przy 40 kartach koszty rytmu dają razem najwyżej 625, więc osoby i czasowniki zawsze mają pierwszeństwo. Do 12 kart wynik jest dokładny. Dłuższą rundę ułóż najpierw według samych osób i czasowników, a potem zamieniaj miejscami dowolne dwie karty, dopóki pełny koszt spada. Rytm dotyczy zwykłych rund i Quizów. Runda snajperska i Ścieżka układają karty bez niego.
+
+**Runda na czas.** Pod przyciskiem „Ćwicz" ekran Dzisiaj ma wiersz „Mam mało czasu" z rundami na 3, 5 i 10 minut i liczbą kart. To zwykła runda o innej długości: ten sam zestaw, dzienny limit nowych form i sposób odpowiadania, a ustawiona długość rundy się nie zmienia. Czas nie jest limitem: runda się nie przerywa i nie pokazuje zegara.
+
+```text
+czas karty = od poprzedniej ważnej oceny w tej samej rundzie, a dla pierwszej karty od początku rundy
+             (zero i mniej odrzuć, resztę obetnij do 90 s)
+środek     = średnia z ostatnich 200 czasów bez n / 10 najkrótszych i n / 10 najdłuższych   // n = liczba czasów
+tempo      = (n * środek + 12 * założone) / (n + 12)
+założone   = w myślach 9 s, wybór 10 s, ze słuchu 11 s, na głos 12 s, wpisywanie 15 s
+karty      = ogranicz(zaokrągl(minuty * 60 / tempo), 3, 40), nie więcej niż jest dziś dostępnych
+```
+
+Liczą się tylko formy zadane danym sposobem, bez zdań z Quizów, testu startowego i cofniętych ocen. Gdy dwie rundy miałyby tyle samo kart, zostaje krótszy czas. Przy otwartej rundzie i przy braku kart wiersza nie ma. Założone wartości to punkt startu, nie pomiar.
+
 W Quizach przy pełnych tabelach 12 czasowników w jednym czasie wynik to **10 różnych haseł i rozkład 2-2-2-2-1-1**. Przykładowy początek: *conseguir · él* → *comer · vosotros* → *hacer · tú* → *hablar · yo*. Przy niepełnych danych nie wybieraj zachłannie: jeśli tylko *comer* ma formę *yo*, a *hablar* tylko *tú*, wybranie *comer · tú* może niepotrzebnie zepsuć rozkład.
 
 **Sposób implementacji bez przeglądania wszystkich zestawów.** Dobór nowych kart w Quizach to przepływ o minimalnym koszcie: źródło → czasownik → koszyk osoby → ujście. Każda dostępna forma lub luka daje jedną krawędź o pojemności 1 między czasownikiem a koszykiem. Pierwsze użycie czasownika kosztuje 0, kolejne 101. Dodanie osoby występującej już `n` razy kosztuje `2n + 1`. Uwzględnij początkowe liczebności ustalonych powtórek. Koszty kolejnych użyć modeluj osobnymi krawędziami jednostkowymi. Przy najwyżej 10 kartach suma kwadratów nie przekracza 100, więc zysk z powtórzenia czasownika nigdy nie przeważy różnorodności. Wyślij po jednej jednostce na każde wolne miejsce z dostępną kartą, uwzględniając możliwość zmiany wcześniejszych przydziałów. Remisy rozstrzygaj kolejnością z `seed`.
 
-Do uporządkowania maksymalnie 10 wybranych kart wystarczy zapamiętać najlepszy wynik dla pary `(zbiór pozostałych kart, poprzednia karta)`. Wypróbuj każdą następną kartę, dodaj koszt sąsiedztwa do najlepszego wyniku dla reszty i wybierz najmniejszą parę kosztów w podanej kolejności. Dla pustego zbioru wynik to `(0, 0)`.
+Do uporządkowania maksymalnie 10 wybranych kart wystarczy zapamiętać najlepszy wynik dla pary `(zbiór pozostałych kart, poprzednia karta)`. Wypróbuj każdą następną kartę, dodaj koszt sąsiedztwa do najlepszego wyniku dla reszty i wybierz najmniejszą sumę. Dla pustego zbioru wynik to 0. Miejsce karty wynika z liczby pozostałych.
 
 Gdy rozwiązania o tym samym koszcie różnią się tylko kolejnością, wybierz je według ziarna. Dla pierwszej wersji ogranicz maksymalną długość rundy do 10. Gdy kiedyś wzrośnie, przelicz stałą kosztu i zmień sposób układania, by uniknąć wykładniczego wzrostu.
 

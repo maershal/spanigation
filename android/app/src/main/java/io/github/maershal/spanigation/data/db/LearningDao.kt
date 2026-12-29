@@ -43,13 +43,33 @@ interface LearningDao {
     /** Every known state with the cue shown at the attempt that produced it. */
     @Query(
         """
-        SELECT s.itemId, s.step, s.dueDay, s.lastSeq, o.pronoun
+        SELECT s.itemId, s.step, s.dueDay, s.lastSeq, o.pronoun, s.stability, s.difficulty, s.lastDay
         FROM review_states s JOIN attempts a ON a.seq = s.lastSeq
             JOIN session_occurrences o ON o.sessionId = a.sessionId AND o.position = a.position
         WHERE s.kind = :kind
         """,
     )
     suspend fun statesForPlanning(kind: ItemKind): List<PlanningStateRow>
+
+    /**
+     * All valid grades of the rounds with the latest [limit] forms answered with [method], in the order they were given.
+     * The time between two of them is counted in Kotlin, because the SQLite of Android 8–10 has no window functions.
+     */
+    @Query(
+        """
+        SELECT a.sessionId, s.startedAt, a.gradedAt, a.kind, a.answerMethod
+        FROM attempts a JOIN sessions s ON s.id = a.sessionId
+        WHERE a.voidedAt IS NULL AND a.sessionId IN (
+            SELECT sessionId FROM (
+                SELECT p.sessionId FROM attempts p JOIN sessions r ON r.id = p.sessionId
+                WHERE p.kind = 'FORM' AND p.answerMethod = :method AND p.voidedAt IS NULL AND r.kind <> 'PLACEMENT_TEST'
+                ORDER BY p.seq DESC LIMIT :limit
+            )
+        )
+        ORDER BY a.seq
+        """,
+    )
+    suspend fun gradeMoments(method: AnswerMethod, limit: Int): List<GradeMomentRow>
 
     /** The latest valid attempt at any sentence with the given target form, even a withdrawn sentence. */
     @Query(
@@ -313,6 +333,18 @@ data class PlanningStateRow(
     val dueDay: Long,
     val lastSeq: Long,
     val pronoun: String?,
+    /** Null in a row of an older schedule that has not been counted again yet, as are the next two. */
+    val stability: Long? = null,
+    val difficulty: Long? = null,
+    val lastDay: Long? = null,
+)
+
+data class GradeMomentRow(
+    val sessionId: String,
+    val startedAt: Long,
+    val gradedAt: Long,
+    val kind: ItemKind,
+    val answerMethod: AnswerMethod,
 )
 
 data class AlternativeRow(val category: String, val text: String)
