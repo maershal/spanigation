@@ -71,7 +71,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 49. **Powtórki gramatyki (GR03).** „Jakie słowo pasuje?” z kolejką FSRS i wpisywaniem, „Powtórz gramatykę” i „Opanowane” w Poradniku ([decyzja](DECISIONS.md) 354). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
 50. **Ściąga w ćwiczeniach.** Tabele czasów i przewodników w każdym ćwiczeniu, bez zaliczeń; przed odpowiedzią jako pomoc ([decyzja](DECISIONS.md) 355). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
 51. **Spokojniejsze „Dzisiaj” i efekty po odpowiedzi.** Długość rundy nad „Ćwicz”, mniej skrótów, płytki wpadające po kolei, wibracja i siłacz po rundzie ([decyzje](DECISIONS.md) 356–357). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
-52. **Historia na Ścieżce nauki.** Odcinek 1 „Niebieski klucz z Segowii” przy kamieniu 1, z obrazkami, lukami i pytaniami ([decyzja](DECISIONS.md) 360), jest w kodzie. Czeka na testy na emulatorze i odbiór właściciela. Odcinki 2–9 powstaną po kolei, każdy z osobną zgodą ([plan](drafts/historia/plan.md)).
+52. **Historia na Ścieżce nauki.** Odcinek 1 „Niebieski klucz z Segowii” przy kamieniu 1, z obrazkami, lukami i pytaniami ([decyzja](DECISIONS.md) 360), jest w kodzie, po testach na emulatorze. Czeka na odbiór właściciela. Odcinki 2–9 powstaną po kolei, każdy z osobną zgodą ([plan](drafts/historia/plan.md)).
 
 ## Przygotowanie treści
 

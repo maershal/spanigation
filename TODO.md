@@ -23,7 +23,7 @@
 - [ ] Właściciel, na telefonie: czy pierwsze rundy z pełnego zestawu nie są za trudne. Są w nich od razu różne czasy, także *subjuntivo* i rozkazy; „Zmień zestaw” zawęża pulę.
 
 ## Po historii na Ścieżce (decyzja 360)
-- [ ] Emulator: `StoryFlowTest`, `StoryNavigationTest` i `CourseFlowTest`.
+- [x] Emulator: `StoryFlowTest`, `StoryNavigationTest` i `CourseFlowTest` (2026-12-29).
 - [ ] Właściciel, na telefonie: czytanie odcinka 1, odsłuch całej sceny i TalkBack.
 - [ ] Odcinek 2 (Consuegra, *perfecto* i *indefinido*): tekst i opisy obrazków są gotowe, czekają na zgodę właściciela i obrazki.
 - [ ] Zgoda na dopisek o historii w `docs/01-Wymagania.md`, wiersz „Dzisiaj” w mapie ekranów.

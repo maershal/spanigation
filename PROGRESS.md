@@ -1747,12 +1747,14 @@ Wymagające właściciela: czytelność siatki i znaków w płytkach muru na Pix
 [Decyzja](DECISIONS.md) 360. Baza, terminy powtórek, statystyki i `docs/` bez zmian. Tekst odcinka 1 zaczęło Muse, a poprawki naniósł Claude. Właściciel zatwierdził tekst 2026-12-28 i dostarczył obrazki.
 
 Wykonane w chmurze:
-- 593 testy jednostkowe, lint, `assembleDebug` i kompilacja testów na emulator bez błędów.
+- 657 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator bez błędów, po połączeniu z `main` (2026-12-29).
 - `spanish-checker` dwa razy; po poprawkach bez błędów.
 - Na symulowanym Androidzie (Robolectric), poza repozytorium: `StoryFlowTest` i `StoryNavigationTest` przeszły.
 - Zrzuty obejrzane w obu motywach oraz na 320 dp z tekstem 200%.
 
-Niewykonane: testy na emulatorze (`StoryFlowTest`, `StoryNavigationTest`, `CourseFlowTest`), TalkBack, próba na telefonie.
+Emulator Android 17 (API 37), 2026-12-29: `StoryFlowTest` (6), `StoryNavigationTest` (1) i `CourseFlowTest` (11), wszystkie 18 testów przeszło.
+
+Niewykonane: TalkBack, próba na telefonie.
 
 ## Przypomnienia o nauce (N01, 2026-12-24)
 
