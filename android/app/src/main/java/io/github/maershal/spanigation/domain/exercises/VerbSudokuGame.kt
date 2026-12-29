@@ -6,6 +6,7 @@ import io.github.maershal.spanigation.domain.learning.AnswerGrader
 import io.github.maershal.spanigation.domain.learning.Grade
 import io.github.maershal.spanigation.domain.learning.Mistake
 import io.github.maershal.spanigation.domain.learning.SessionPlanner
+import kotlinx.coroutines.flow.Flow
 
 /** What each hint adds to the time. */
 const val SUDOKU_PENALTY_SECONDS = 30
@@ -117,6 +118,10 @@ data class DailySudokuProgress(
     val penaltySeconds: Int = 0,
     val isFinished: Boolean = false,
 ) {
+    /** Something has been solved, tried or uncovered. A board that was only looked at is not started. */
+    val isStarted: Boolean
+        get() = listOf(revealedRows, revealedColumns, revealedCells, solvedCells, mistakes.keys).any { it.isNotEmpty() }
+
     /** Null when it belongs to another day or another board. */
     fun resume(day: Long, board: SudokuBoard): SudokuGame? {
         if (day != epochDay || board.id != boardId) return null
@@ -141,6 +146,9 @@ data class DailySudokuProgress(
 
 /** Keeps only the board of one day. It stays out of the private backup. */
 interface VerbSudokuRepository {
+    /** What [load] gives, again after every change. */
+    val progress: Flow<DailySudokuProgress?>
+
     /** Null when nothing is kept, or when it cannot be read. */
     suspend fun load(): DailySudokuProgress?
 

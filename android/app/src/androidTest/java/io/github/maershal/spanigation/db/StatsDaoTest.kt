@@ -3,7 +3,9 @@ package io.github.maershal.spanigation.db
 import androidx.room.withTransaction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
+import io.github.maershal.spanigation.data.learning.RoomReviewRepository
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.AccentChange
 import io.github.maershal.spanigation.domain.learning.AnswerSource
 import io.github.maershal.spanigation.domain.learning.ChangedForm
 import io.github.maershal.spanigation.domain.learning.FadingTense
@@ -13,6 +15,7 @@ import io.github.maershal.spanigation.domain.learning.ReviewQueue
 import io.github.maershal.spanigation.domain.learning.Score
 import io.github.maershal.spanigation.domain.learning.Streak
 import io.github.maershal.spanigation.domain.learning.TenseBandStep
+import io.github.maershal.spanigation.domain.learning.TenseLeap
 import io.github.maershal.spanigation.domain.library.PracticeTarget
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -352,6 +355,80 @@ class StatsDaoTest {
         assertFalse("Regular", "hablar.pret.1sg" in forms)
         assertEquals(emptyList<ChangedForm>(), progress.changedForms(VerbCategory.PRESENT))
     }
+
+    @Test
+    fun weakFormsGoByUrgencyAndThenByRecency() {
+        fun weak() = runBlocking { progress.weakForms(today) }
+        assertEquals(emptyList<String>(), weak())
+        // Corrected since a mistake of 20 days ago.
+        attempt("WRONG", "ser.pret.1sg", daysAgo = 20)
+        attempt("CORRECT", "ser.pret.1sg", daysAgo = 19)
+        state("ser.pret.1sg", step = 1, dueIn = 3)
+        // Due, with a good answer only.
+        attempt("CORRECT", "ir.pret.1sg", daysAgo = 5)
+        state("ir.pret.1sg", step = 2, dueIn = -1)
+        // Waiting for correction.
+        attempt("ACCENT", "ir.impf.1sg", daysAgo = 1)
+        state("ir.impf.1sg", step = 0)
+        // Missed too long ago, and never missed at all.
+        attempt("WRONG", "levantarse.pres.2pl", daysAgo = 40)
+        state("levantarse.pres.2pl", step = 3, dueIn = 9)
+        attempt("CORRECT", "oir.nf.ger.none")
+        state("oir.nf.ger.none", step = 1, dueIn = 1)
+        assertEquals(listOf("ir.impf.1sg", "ir.pret.1sg", "ser.pret.1sg"), weak())
+        runBlocking { db.repository.setInPractice(PracticeTarget.VERB, "ir", isIn = false) }
+        assertEquals(listOf("ser.pret.1sg"), weak())
+    }
+
+    /** The number has to follow from the stored grades alone, so the states are built from them as in the app. */
+    @Test
+    fun newFormsForAMonthMatchTheHistory() = runBlocking {
+        fun hits(itemId: String, vararg daysAgo: Long) = daysAgo.forEach { attempt("CORRECT", itemId, "TYPED", daysAgo = it) }
+        hits("ser.pret.1sg", 12, 10, 0)
+        hits("ir.pret.1sg", 18, 16, 6)
+        // Above the line already before, crossed a day too early, and never.
+        hits("ir.impf.1sg", 40, 38, 28, 2)
+        hits("levantarse.pres.2pl", 19, 17, 7)
+        hits("oir.nf.ger.none", 4, 1)
+        hits("ser.subj.impf.1sg", 12, 10)
+        // Neither of them is a third answer.
+        attempt("CORRECT", "ser.subj.impf.1sg", "TYPED", voided = true)
+        attempt("CORRECT", "ser.subj.impf.1sg", "TYPED", sessionKind = "PLACEMENT_TEST")
+        rebuildStates()
+        assertEquals(4, db.long("SELECT COUNT(*) FROM review_states WHERE stability >= 30000"))
+        assertEquals(listOf(4, 2), insight().let { listOf(it.forMonth, it.newForMonth) })
+        assertEquals(db.long("SELECT COUNT(*) FROM review_states WHERE stability >= 7000").toInt(), insight().forWeek)
+        assertEquals("Today and 1, 2, 4 and 6 days ago", 5, insight().activeDays)
+
+        attempt("WRONG", "ir.pret.1sg", "TYPED")
+        rebuildStates()
+        assertEquals("Forgotten again", listOf(3, 1), insight().let { listOf(it.forMonth, it.newForMonth) })
+        db.repository.setInPractice(PracticeTarget.VERB, "ser", false)
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'levantarse.pres.2pl'")
+        assertEquals(listOf(1, 0), insight().let { listOf(it.forMonth, it.newForMonth) })
+    }
+
+    @Test
+    fun weeksAreComparedByTenseAndByTypedAnswers() = runBlocking {
+        repeat(5) { attempt("CORRECT", "ir.pret.1sg", daysAgo = 13) }
+        repeat(5) { attempt("ACCENT", "ir.pret.1sg", "TYPED", daysAgo = 7) }
+        repeat(5) { attempt("WRONG", "ir.pret.1sg", "TYPED", daysAgo = 7) }
+        repeat(9) { attempt("CORRECT", "ir.pret.1sg", "TYPED", daysAgo = 6) }
+        attempt("ACCENT", EXERCISE, "TYPED")
+        // Outside of both weeks, and in grades that never count.
+        repeat(9) { attempt("CORRECT", "ir.pret.1sg", daysAgo = 14) }
+        repeat(9) { attempt("WRONG", "ir.pret.1sg", "TYPED", voided = true) }
+        // Perfect now, but with too few answers before.
+        repeat(9) { attempt("CORRECT", "ir.impf.1sg") }
+        assertEquals(TenseLeap(VerbCategory.PRETERITE, Score(9, 10), Score(5, 15)), insight().leap)
+        assertEquals(AccentChange(now = 10, before = 50), insight().accents)
+        db.repository.setInPractice(PracticeTarget.VERB, "ir", false)
+        assertEquals("Switched off in practice", listOf(null, null), insight().let { listOf(it.leap, it.accents) })
+    }
+
+    private fun insight() = runBlocking { progress.weeklyInsight.first() }
+
+    private suspend fun rebuildStates() = RoomReviewRepository(db.database, clock) { ZoneOffset.UTC }.rebuildStates()
 
     private fun smart() = runBlocking { progress.smartSummary.first() }
 

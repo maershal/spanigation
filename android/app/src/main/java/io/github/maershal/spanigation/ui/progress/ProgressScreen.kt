@@ -32,6 +32,7 @@ import io.github.maershal.spanigation.domain.content.FormSlot
 import io.github.maershal.spanigation.domain.content.Level
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.learning.AccentChange
 import io.github.maershal.spanigation.domain.learning.ActivityMap
 import io.github.maershal.spanigation.domain.learning.AnswerSource
 import io.github.maershal.spanigation.domain.learning.CefrEstimate
@@ -46,6 +47,8 @@ import io.github.maershal.spanigation.domain.learning.Score
 import io.github.maershal.spanigation.domain.learning.SmartPracticeSummary
 import io.github.maershal.spanigation.domain.learning.Streak
 import io.github.maershal.spanigation.domain.learning.TenseBandStep
+import io.github.maershal.spanigation.domain.learning.TenseLeap
+import io.github.maershal.spanigation.domain.learning.WeeklyInsight
 import io.github.maershal.spanigation.domain.learning.daysSince
 import io.github.maershal.spanigation.domain.settings.Settings
 import io.github.maershal.spanigation.ui.InfoCard
@@ -117,6 +120,7 @@ fun ProgressScreen(
             } else {
                 val stats = content.stats
                 KeyNumbers(stats, state.period)
+                state.insight?.takeUnless { it.isEmpty }?.let { InsightCard(it) }
                 SmartCard(state.smart, actions.onSmart)
                 CefrCard(
                     remember(stats.coverageRows, state.readGuideIds, guideLevels) {
@@ -389,6 +393,10 @@ private val PreviewSmart = SmartPracticeSummary(
     steadyClearedByTense = mapOf(VerbCategory.PRESENT to 4),
 )
 
+private val PreviewInsight = WeeklyInsight(
+    forMonth = 120, newForMonth = 14, leap = TenseLeap(VerbCategory.PRETERITE, Score(39, 50), Score(20, 29)), accents = AccentChange(6, 13),
+)
+
 private val PreviewOverview = PracticeOverview(
     open = null, toFix = 8, due = 5, newCount = 64, nextDueDay = null, categories = emptyList(),
 )
@@ -397,7 +405,7 @@ private val PreviewOverview = PracticeOverview(
 @Composable
 private fun ProgressScreenPreview() {
     SpanigationTheme(darkTheme = false) {
-        ProgressScreen(ProgressState(ProgressContent.Ready(PreviewStats, PreviewOverview), smart = PreviewSmart), ProgressActions())
+        ProgressScreen(ProgressState(ProgressContent.Ready(PreviewStats, PreviewOverview), smart = PreviewSmart, insight = PreviewInsight), ProgressActions())
     }
 }
 
@@ -405,6 +413,6 @@ private fun ProgressScreenPreview() {
 @Composable
 private fun ProgressScreenDarkLargeTextPreview() {
     SpanigationTheme(darkTheme = true) {
-        ProgressScreen(ProgressState(ProgressContent.Ready(PreviewStats, PreviewOverview), smart = PreviewSmart), ProgressActions())
+        ProgressScreen(ProgressState(ProgressContent.Ready(PreviewStats, PreviewOverview), smart = PreviewSmart, insight = PreviewInsight), ProgressActions())
     }
 }

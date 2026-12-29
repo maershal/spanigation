@@ -2,7 +2,14 @@
 
 ## Po 0.3.0
 
+- „Dzisiaj” ma kartę „2 minuty gramatyki” z jednym krótkim ćwiczeniem, innym każdego dnia. „Wstecz” wraca z niego na „Dzisiaj”.
+- „Postępy” mają kartę „Co pamiętasz dłużej”: ile form przekroczyło w tym tygodniu 30 dni w pamięci, który czas najbardziej się poprawił i czy ubyło błędów akcentu. Najlepszą z tych wiadomości widać też na „Dzisiaj”.
 - „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
+- Zwykła runda zaczyna najwyżej 10 nowych form dziennie. Limit zmienia się w opcjach ćwiczeń (5, 10, 20, 30 albo bez limitu). Powtórek nie ogranicza, a „Ćwicz więcej nowych” na ekranie „Dzisiaj” pozwala go przekroczyć.
+- „Dzisiaj” podaje, ile nowych form zostało na dziś, zamiast liczby wszystkich nieznanych.
+- „Mam mało czasu” na ekranie „Dzisiaj”: runda na 3, 5 albo 10 minut z liczbą kart dobraną do Twojego tempa. Nie ma zegara i nie zmienia ustawionej długości rundy.
+- Runda zaczyna się i kończy łatwiejszą kartą, a trudne karty rzadziej stoją obok siebie. Różne osoby i czasowniki obok siebie nadal są ważniejsze.
+- Nowe ćwiczenie „Krzyżówka”: osiem form czasowników na planszy 9×9, codziennie nowa albo dowolna, z podpowiedziami i ćwiczeniem błędów.
 - „Ściąga” w nagłówku każdego ćwiczenia: tabela końcówek, typowe nieregularności i słowa-sygnały czasu albo tabele z przewodnika, bez wychodzenia z karty. W „Ćwicz” i quizach otwarta przed odpowiedzią liczy się jako pomoc, po odpowiedzi niczego nie zmienia. W zaliczeniu poziomu i w kamieniach „Ścieżki nauki” jej nie ma.
 
 ## 0.3.0 — 2026-12-27

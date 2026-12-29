@@ -1,5 +1,6 @@
 package io.github.maershal.spanigation.learning
 
+import io.github.maershal.spanigation.domain.learning.Memory
 import io.github.maershal.spanigation.domain.learning.Rating
 import io.github.maershal.spanigation.domain.learning.ReviewEvent
 import io.github.maershal.spanigation.domain.learning.ReviewSchedule
@@ -179,5 +180,14 @@ class ReviewScheduleTest {
         assertEquals(inOrder, ReviewSchedule.replay(events))
         assertEquals(3L, inOrder?.lastSeq)
         assertNull(ReviewSchedule.replay(emptyList()))
+    }
+
+    @Test
+    fun chanceDependsOnTheStatus() {
+        val day = LocalDate.parse("2026-12-20")
+        val memory = Memory(stability = 5000, difficulty = 5000, lastDay = day)
+        assertEquals(0.5, ReviewSchedule.chance(null, day), 0.0)
+        assertEquals(0.4, ReviewSchedule.chance(ReviewState(0, day, 1, memory), day), 0.0)
+        assertEquals(0.9, ReviewSchedule.chance(ReviewState(2, day, 1, memory), day.plusDays(5)), 1e-9)
     }
 }

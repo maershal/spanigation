@@ -126,6 +126,24 @@ class NewCardChoiceTest {
         assertTrue(plan.containsAll(reviews))
     }
 
+    /** The best new forms stay, and reviews are never held back. */
+    @Test
+    fun dailyLimitHoldsBackNewFormsOnly() {
+        fun plan(pool: List<PlanCandidate>, maxNew: Int?) =
+            SessionPlanner.plan(request(pool).copy(maxNew = maxNew)).map { it.item.id }.toSet()
+        val reviews = preterites("aprender 1sg, beber 3pl, comer 1sg")
+        val pool = starter.map { if (it.item.id in reviews) it.copy(state = ReviewState(1, today, 1)) else it }
+        assertEquals(10, plan(pool, null).size)
+        assertEquals(10, plan(pool, 30).size)
+        assertEquals((reviews + choose(pool, 4, pool.filter { it.state != null })).toSet(), plan(pool, 4))
+        assertEquals(reviews.toSet(), plan(pool, 0))
+        assertEquals(emptySet<String>(), plan(starter, 0))
+        assertEquals(false, SessionPlanner.willNextRoundBeMixed(starter, today, maxNew = 0))
+        assertEquals(false, SessionPlanner.willNextRoundBeMixed(starter, today, maxNew = 1))
+        assertEquals(true, SessionPlanner.willNextRoundBeMixed(starter, today, maxNew = 2))
+        assertEquals(true, SessionPlanner.willNextRoundBeMixed(pool, today, maxNew = 0))
+    }
+
     // Properties
 
     @Test

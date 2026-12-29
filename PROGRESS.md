@@ -67,6 +67,8 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - „Sudoku czasowników” w „Ćwiczeniach” to plansza z sześcioma wymieszanymi osobami i trzema lub czterema kolumnami, w której osoby, czasowniki i czasy są ukryte. Codziennie jest nowa plansza, a w „Dowolne” użytkownik wybiera rodzaj, rozmiar, trudność i pulę czasowników. Podpowiedzi dodają 30 sekund do czasu. Formy z błędem można od razu poćwiczyć w zwykłej rundzie. Samo Sudoku nie zmienia powtórek, statystyk ani celu dziennego.
 
+- „Krzyżówka” w „Ćwiczeniach” to osiem krzyżujących się form na planszy 9×9, codziennie nowa albo dowolna. Użytkownik wybiera hasło z listy i wpisuje całą formę; aplikacja pokazuje, z czym się nie zgadza, a „Sprawdź planszę” odróżnia dobrą formę, sam akcent i błąd. Formy z błędem lub podpowiedzią można od razu poćwiczyć w zwykłej rundzie. Sama krzyżówka nie zmienia powtórek, statystyk ani celu dziennego.
+
 - „Suwak czasu” w przewodniku „Indefinido vs imperfecto” zmienia czas zdania razem z położeniem zdarzenia na osi. W „Ćwicz” użytkownik ustawia pasek do podanego zdania. Wynik zostaje tylko na ekranie.
 - Jedenaście przewodników ma grafikę: scenki, oś czasu, słowa pocięte na sylaby, drzewko wyboru *muy* lub *mucho* albo granicę między *saber* i *conocer*. Przy dużym tekście części stają jedna pod drugą.
 
@@ -77,6 +79,25 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Ścieżka nauki” z karty na „Dzisiaj” prowadzi przez 46 poziomów i 9 kamieni milowych. Można zacząć od dowolnego. Poziom ma lekcję, quizy po 5 pytań i zaliczenie z 10 pytań od 80%, a kamień sprawdza zdania z luką. Gdy nie ma paczki, krok prowadzi do importu. Runda ścieżki nie rusza otwartej rundy „Ćwicz” ani quizu.
 
 Nie ma jeszcze zapisywania kilku zestawów pod nazwą ani ręcznego poprawiania wpisów.
+
+- „2 minuty gramatyki” na „Dzisiaj” proponują jedno krótkie ćwiczenie, inne każdego dnia. „Co pamiętasz dłużej” w „Postępach” porównuje ostatnie 7 dni z poprzednimi: formy nowe powyżej 30 dni w pamięci, czas o największej poprawie i błędy akcentu.
+
+## Gramatyka dnia i dowód postępu (2026-12-28)
+
+[Decyzja](DECISIONS.md) 350. Baza zostaje w wersji 11, `attempts`, `content/` i `docs/` bez zmian, bez nowych uprawnień i bibliotek. Nie ma nowej treści hiszpańskiej, więc `spanish-checker` nie był potrzebny.
+
+Powtórek gramatyki (GR03) nie ma jeszcze w kodzie, więc karta wybiera tylko spośród czterech ćwiczeń. `VerbSudokuRepository` podaje teraz stan planszy także jako `Flow`, żeby karta zmieniła się zaraz po powrocie z Sudoku.
+
+Wykonane w chmurze:
+- 609 testów jednostkowych po połączeniu z `main`, lint bez błędów, `assembleDebug` i kompilacja testów na emulator. W pierwszym przebiegu nowy test miał złe dane; po poprawce powtórzono tylko dwie nowe klasy.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: `StatsDaoTest`, `ProgressFlowTest`, `DailyGrammarTest`, `DailyGrammarNavigationTest` i testy Sudoku. Nie przeszły trzy testy `VerbSudokuFlowTest`, które nie przechodzą tam także na `main`.
+- Zrzuty obejrzane w obu motywach oraz na 320 dp z tekstem 200%.
+
+Emulator (API 37) na `fa3af24`, 181 z 181 w pierwszym przebiegu: `StatsDaoTest` 20, `ProgressFlowTest` 17, `PracticeFlowTest` 114, `MainActivityTest` 22, `DailyGrammarTest` 5, `DailyGrammarNavigationTest` 1, `HardestFormTest` 2. Później zmieniły się tylko dokumenty.
+
+Wcześniejszy przebieg na `c877b43` dał 198 z 213. Jeden błąd był w tej zmianie (powtórzony tekst w „Postępach”) i jest poprawiony. Pozostałe 14 (klawiatura, fokus okna, czas oczekiwania) się nie powtórzyło; prawdopodobną przyczyną był komunikat systemu na przeciążonym emulatorze. W tamtym przebiegu przeszły też `EndRoundTest`, `CourseFlowTest`, testy Sudoku i nawigacji luk, Domina i „Sojusznik czy zdrajca?”. Po połączeniu z `main` na emulatorze ich nie powtórzono.
+
+Wymagające właściciela: próba na telefonie i TalkBack.
 
 ## „Dodaj wszystkie” w imporcie (2026-12-26)
 
@@ -92,6 +113,58 @@ Emulator na `5eee665`: `ImportFlowTest`, `StarterDeckTest`, `PackApprovalTest` i
 Po tym przebiegu przycisk „Przerwij” stoi nad tytułem paczki, żeby się nie przesuwał, a ekran nie gaśnie w trakcie dodawania. Tę zmianę sprawdzono tylko w Robolectric (`ImportFlowTest` 18 z 18).
 
 Niewykonane: telefon (w tym czas dodawania), TalkBack.
+
+## Krzyżówka (2026-12-28)
+
+[Decyzja](DECISIONS.md) 351. Baza zostaje w wersji 11. Treść hiszpańska, zatwierdzone paczki, `docs/`, biblioteki i uprawnienia bez zmian, więc `spanish-checker` nie był potrzebny.
+
+Uwagi do polecenia:
+- Kod sprawdzano na `e7e0a13`, a praca powstała na `04a4c31`. Potem doszły PR 125, 126 i 128 (decyzje 347–350). Żadna z tych zmian nie koliduje z krzyżówką.
+- W bibliotece jest 13 228 pasujących form 522 czasowników. Na 200 ziaren każde daje poprawną planszę.
+- Sama talia startowa ma za mało krótkich form: planszę daje 26 ze 100 ziaren, w pozostałych dniach widać spokojny komunikat.
+- Niesprawdzone, ale dobre hasło zapisuje się jako niesprawdzone. Błędne wpisy przetrwają zamknięcie aplikacji przez system, ale nie wyjście z ekranu, bo nie trafiają na dysk.
+
+Wykonane w chmurze:
+- 632 testy jednostkowe po połączeniu z PR 125, 126 i 128, lint (bez uwag do nowych plików), `assembleDebug` i kompilacja testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium: trzy klasy krzyżówki 21 z 21, `LibraryRepositoryTest` 45 z 45, `StatsDaoTest` 19 z 19. W `PracticeFlowTest` nie przeszły 4 ze 110, a w `VerbSudokuFlowTest` 3 z 15; te same siedem nie przechodzi tam na `main` bez zmian.
+- Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
+
+Wykonane na emulatorze (Android 17, API 37), na `a18ae24`: 212 z 212 testów z trzech klas krzyżówki, `LibraryRepositoryTest`, `StatsDaoTest`, `VerbSudokuFlowTest` i `PracticeFlowTest`. Ręcznie: wpisywanie na klawiaturze ekranowej, konflikt i trzy wyniki. Po zamknięciu procesu przez system wróciły wszystkie wpisy, a po wymuszonym zatrzymaniu plansza i dobre hasła. Na zrzutach i w drzewie dostępności nie było niewpisanych odpowiedzi.
+
+To sprawdzenie pokazało, że przy otwartej klawiaturze hasło z góry siatki jest poza ekranem, a przy 320 dp z tekstem 200% nie widać siatki wcale. Dlatego pola aktywnego hasła stoją teraz także między opisem a polem wpisywania, dopóki klawiatura jest otwarta. Pilnują tego dwa nowe testy, dla każdego hasła planszy.
+
+Emulator po poprawce, na `76017ec`: trzy klasy krzyżówki 21 z 21. Z prawdziwą klawiaturą, przy 411 dp i przy 320 dp z tekstem 200%, widać cały rząd pól i pole wpisywania dla haseł z góry i z dołu siatki. Przy 320 dp z tekstem 200% „Wstaw” bywa pod klawiaturą, gdy opis hasła jest długi. Wtedy wystarczy klawisz ✓ albo przewinięcie.
+
+Po połączeniu z PR 128 emulatora nie uruchamiano. W Robolectric przeszły na połączonym kodzie trzy klasy krzyżówki (21), `StatsDaoTest` (21) i `LibraryRepositoryTest` (45).
+
+Niewykonane: telefon, TalkBack.
+
+## Runda na czas i rytm kart (2026-12-28)
+
+[Decyzje](DECISIONS.md) 348–349, rozdział D specyfikacji. „Dzisiaj” ma pod „Ćwicz” wiersz „Mam mało czasu” z rundami na 3, 5 i 10 minut. Liczba kart wynika z tempa ostatnich odpowiedzi. Zwykłe rundy i Quizy zaczynają się i kończą łatwiejszą kartą, a trudne rozdzielają. Baza zostaje w wersji 11, a zapisane rundy wznawiają się bez zmian.
+
+Na 500 losowych rundach każdej długości, z tymi samymi kartami przed zmianą i po niej, liczba sąsiednich kart tej samej osoby i tego samego czasownika nigdy nie wzrosła:
+
+| Karty w rundzie | Szansa na pierwszej i ostatniej karcie | Sąsiednie pary trudnych kart |
+|---|---|---|
+| 8 | 0,633 → 0,704 | 1,60 → 0,69 |
+| 20 | 0,624 → 0,697 | 4,85 → 1,95 |
+
+Wykonane w chmurze, bez błędów: 599 testów jednostkowych, lint i kompilacja testów na emulator. W Robolectric przeszły `SessionRepositoryTest` (42), `EndRoundTest` i testy nowego wiersza z `PracticeFlowTest`. Wygląd wiersza obejrzany na 411 dp oraz na 320 dp z tekstem 130% i 200%.
+
+Wykonane na emulatorze (Android 17, API 37), na `e2697c8`: `SessionRepositoryTest` 42 z 42, `EndRoundTest` 1 z 1, `PracticeFlowTest` 114 ze 114 i `MainActivityTest` 22 z 22.
+
+Niewykonane: pozostałe klasy na emulatorze, telefon, TalkBack.
+
+## Dzienny limit nowych form (2026-12-28)
+
+[Decyzja](DECISIONS.md) 347, rozdział D specyfikacji. „Ćwicz” na „Dzisiaj” i „Nowa runda” zaczynają domyślnie najwyżej 10 nowych form dziennie. Limit zmienia się w opcjach ćwiczeń, a „Ćwicz więcej nowych” na „Dzisiaj” pozwala go przekroczyć. Które formy wejdą do rundy, decyduje nadal reguła z decyzji 346. Baza zostaje w wersji 11; doszedł klucz ustawień `new_per_day`, który trafia też do kopii prywatnej.
+
+Wykonane w chmurze, bez błędów: 584 testy jednostkowe, lint, `assembleDebug` i kompilacja testów na emulator. W Robolectric przeszły `SessionRepositoryTest`, `SettingsRepositoryTest`, `BackupTest`, `RestoreTest` oraz testy limitu i opcji z `PracticeFlowTest`.
+
+Wykonane na emulatorze (Android 17, API 37), na `b52c20c`: każdy z 220 testów klas `SessionRepositoryTest`, `SettingsRepositoryTest`, `BackupTest`, `RestoreTest`, `PracticeFlowTest` i `MainActivityTest` ma zaliczony przebieg, ale 15 dopiero po powtórce. W pierwszym przebiegu 14 padło na braku fokusu lub czasie oczekiwania, a na emulatorze wisiało okno „System UI isn't responding”. Po jego ponownym uruchomieniu nie przeszedł tylko `restoredBackupBringsTheRoundBack` (90 s oczekiwania na kopię), który osobno przeszedł. Żaden test nie padł dwa razy, więc `main` nie sprawdzano.
+
+Niewykonane: wygląd na 320 dp z tekstem 200%, telefon, TalkBack.
 
 ## Dobór nowych form według przydatności (2026-12-28)
 
@@ -1653,16 +1726,16 @@ Niewykonane: TalkBack, próba na telefonie.
 
 ## Ściąga w ćwiczeniach (2026-12-28)
 
-[Decyzja](DECISIONS.md) 347. Baza, terminy, wymagania w `docs/` i treść hiszpańska bez zmian. Ściąga pokazuje tylko zatwierdzone już tabele i przewodniki, dlatego `spanish-checker` nie był potrzebny.
+[Decyzja](DECISIONS.md) 352. Baza, terminy, wymagania w `docs/` i treść hiszpańska bez zmian. Ściąga pokazuje tylko zatwierdzone już tabele i przewodniki, dlatego `spanish-checker` nie był potrzebny.
 
 - W „Ćwicz”, quizach i quizie kroku „Ścieżki nauki” pomoc jest zapisana, zanim ściąga cokolwiek pokaże. Ukryty czas nie jest zdradzany: otwiera się lista wszystkich czasów.
-- „Jakie słowo pasuje?”, „Sojusznik czy zdrajca?”, „Domino” i Sudoku nie mają ocen, więc tam ściąga niczego nie zmienia. W Sudoku nie dodaje czasu, ale stoper idzie dalej.
+- „Jakie słowo pasuje?”, „Sojusznik czy zdrajca?”, „Domino”, Sudoku i „Krzyżówka” nie mają ocen, więc tam ściąga niczego nie zmienia. W Sudoku nie dodaje czasu, ale stoper idzie dalej.
 - W zaliczeniu poziomu i w kamieniach nie ma przycisku, a model ekranu także odmawia otwarcia.
 - Poniżej 388 dp szerokości wybór sposobu odpowiadania w „Ćwicz” ma własny wiersz (dotąd poniżej 360 dp).
 
 Wykonane lokalnie:
-- 583 testy jednostkowe, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów.
-- Na symulowanym Androidzie (Robolectric), poza repozytorium: 99 ze 102 testów quizów, ściągi w „Ćwicz”, ćwiczeń, Sudoku i nawigacji, a `CourseFlowTest` i `GapQuizFlowTest` w całości. Trzy testy stopera z `VerbSudokuFlowTest` nie przechodzą tam także na niezmienionym `main`.
+- 632 testy jednostkowe po połączeniu z `main`, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium, po połączeniu z `main`: 113 ze 117 testów quizów, Ścieżki, ściągi w „Ćwicz”, ćwiczeń, Sudoku i Krzyżówki. Trzy testy stopera z `VerbSudokuFlowTest` nie przechodzą tam także na `main` z 2026-12-28 bez tej zmiany. `QuizFlowTest.permissionGivenAfterAnsweringUnlocksTheSwitch` raz przekroczył czas, a uruchomiony osobno przeszedł.
 - Zrzuty ekranu obejrzane w jasnym i ciemnym motywie oraz na 320 dp z tekstem 200%.
 
 Niewykonane: emulator, TalkBack, próba na telefonie.

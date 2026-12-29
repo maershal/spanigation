@@ -40,6 +40,7 @@ import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.WithTenseTile
 import io.github.maershal.spanigation.ui.home.GoalMosaic
+import io.github.maershal.spanigation.ui.home.NewLimitText
 import io.github.maershal.spanigation.ui.polishDay
 import io.github.maershal.spanigation.ui.progress.BarRow
 import io.github.maershal.spanigation.ui.progress.GoalWall
@@ -82,7 +83,8 @@ fun SummaryCard(
             SideButton(stringResource(R.string.summary_finish), actions::finish, itemModifier)
         }
     } else {
-        if (nextDueDay != null) Text(stringResource(R.string.today_all_done, polishDay(nextDueDay)))
+        if (overview.isNewLimitReached) NewLimitText(nextDueDay)
+        else if (nextDueDay != null) Text(stringResource(R.string.today_all_done, polishDay(nextDueDay)))
         SideButton(stringResource(R.string.summary_finish), actions::finish)
     }
 
