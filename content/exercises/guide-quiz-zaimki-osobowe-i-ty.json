@@ -8,6 +8,7 @@
       "es": "Señor Molina, ¿___ hablar más despacio?",
       "answer": "puede",
       "distractors": ["puedes", "podéis", "pueden"],
+      "alsoRight": ["puede usted", "podría", "podría usted"],
       "pl": "Panie Molina, czy może pan mówić wolniej?",
       "whyPl": [
         {"text": "„Pan” to "},
@@ -36,6 +37,7 @@
       "es": "¿___ ustedes pagar con tarjeta?",
       "answer": "Quieren",
       "distractors": ["Queréis", "Quiere", "Quieres"],
+      "alsoRight": ["Desean"],
       "pl": "Czy chcą państwo zapłacić kartą?",
       "whyPl": [
         {"text": "Ustedes", "es": true, "bold": true},

@@ -15,7 +15,12 @@
 - [x] Emulator: `MigrationTest`, `RestoreTest`, `BackupTest`, `GuideHubFlowTest`, `GapQuizFlowTest`, `GapQuizNavigationTest`, `GrammarFlowTest`, `DailyGrammarNavigationTest` (2026-12-29).
 - [ ] Właściciel, na telefonie: przed aktualizacją zrobić kopię prywatną, bo baza przechodzi do wersji 12.
 - [ ] Właściciel, na telefonie: kilka rund z wpisywaniem, z klawiaturą i paskiem akcentów; z TalkBackiem, czy przed odpowiedzią nie słychać szukanego słowa.
-- [ ] Decyzja właściciela: we wpisywaniu dobra jest tylko jedna odpowiedź. W kilku zdaniach pasuje też inne słowo, np. *¿Os ___ salir a cenar?* (*apetece*, ale też *gustaría*) i *¿Te ___ si abro la ventana?* (*molesta*, ale też *importa*). Propozycja: lista dodatkowych poprawnych odpowiedzi w pliku quizu, sprawdzona przez `spanish-checker`.
+- [x] Lista innych poprawnych odpowiedzi do wpisywania: właściciel wybrał jej przygotowanie 2026-12-29 (decyzja 361).
+
+## Po dodatkowych odpowiedziach (decyzja 361)
+- [x] Właściciel przyjął listę 119 odpowiedzi (2026-12-29). Skróty 13 plików są w `APPROVED_EXERCISES`.
+- [x] Emulator: `GapQuizFlowTest`, `GapQuizNavigationTest` (2026-12-29).
+- [ ] Decyzja właściciela: *Señora Ruiz, ¿le llevo al aeropuerto?* (grzecznościowe *leísmo*) jest teraz błędem, bo przewodnik uczy *la*.
 
 ## Po doborze nowych form (decyzja 346)
 - [x] Emulator: `SessionRepositoryTest`, `PracticeStorageTest`, `PracticeFlowTest` oraz pomiar startu rundy i odświeżenia „Dzisiaj” przed zmianą i po niej (2026-12-28).

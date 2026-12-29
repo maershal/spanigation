@@ -17,7 +17,8 @@ const val GAP_ROUND_SIZE = 10
 
 /**
  * A Spanish sentence with one gap for a pronoun, a preposition or another word that the quizzes of verb forms cannot ask
- * for. Only [answer] fits the meaning [pl], which is shown from the beginning. None of the [distractors] does.
+ * for. [answer] fits the meaning [pl], which is shown from the beginning. None of the [distractors] does. [alsoRight] are
+ * other answers that fit it too. They are never shown as options, only accepted when typed.
  */
 data class GapQuestion(
     val id: String,
@@ -27,6 +28,7 @@ data class GapQuestion(
     val distractors: List<String>,
     val pl: String,
     val whyPl: List<TextSpan>,
+    val alsoRight: List<String> = emptyList(),
 ) {
     init {
         require(id.isNotBlank() && pl.isNotBlank() && whyPl.isNotEmpty()) { "Question $id has an empty field" }
@@ -34,6 +36,9 @@ data class GapQuestion(
         val options = distractors + answer
         require(distractors.size in 1..3 && options.all { it.isNotBlank() && it == it.trim() }) { "Wrong options in $id" }
         require(options.toSet().size == options.size) { "$id repeats an option" }
+        require(alsoRight.all { it.isNotBlank() && it == it.trim() }) { "Wrong other answers in $id" }
+        val others = alsoRight.map(::answerKey)
+        require(others.toSet().size == others.size && options.none { answerKey(it) in others }) { "$id repeats another answer" }
     }
 
     val before: String get() = es.substringBefore(GAP)
@@ -104,24 +109,33 @@ sealed interface GapCheck {
     data class Graded(val answer: GapAnswer) : GapCheck
 }
 
+/** The right answer that [typed] stands for, also when only its accents are wrong. Null for a mistake. */
+fun GapQuestion.rightAnswer(typed: String): String? {
+    val given = answerKey(typed)
+    val accepted = listOf(answer) + alsoRight
+    accepted.firstOrNull { answerKey(it) == given }?.let { return it }
+    if (distractors.any { answerKey(it) == given }) return null
+    val bare = AnswerGrader.withoutAcute(given)
+    return accepted.firstOrNull { AnswerGrader.withoutAcute(answerKey(it)) == bare }
+}
+
 /** Grades a typed word. A wrong option is always a mistake, even when only its accent tells it from the right one. */
 fun GapQuestion.check(typed: String, accents: AccentPolicy): GapCheck {
     fun graded(isRight: Boolean) = GapCheck.Graded(GapAnswer(typed.trim(), GapMethod.TYPED, isRight))
     val slip = accentSlip(typed)
     val policy = if (slip == null) AccentPolicy.STRICT else accents
-    return when (val check = AnswerGrader.check(typed, listOf(answer), emptyList(), policy)) {
+    return when (val check = AnswerGrader.check(typed, listOf(answer) + alsoRight, emptyList(), policy)) {
         AnswerCheck.Blank -> GapCheck.Blank
         AnswerCheck.AccentRetry -> GapCheck.AccentRetry(checkNotNull(slip))
         is AnswerCheck.Graded -> graded(check.grade == Grade.Hit)
     }
 }
 
-/** Null unless [typed] differs from the answer in nothing but accents and is none of the wrong options. */
+/** Null unless [typed] differs from a right answer in nothing but accents and is none of the wrong options. */
 fun GapQuestion.accentSlip(typed: String): AccentSlip? {
-    val (given, right) = answerKey(typed) to answerKey(answer)
-    if (given == right || distractors.any { answerKey(it) == given }) return null
+    val (given, right) = answerKey(typed) to answerKey(rightAnswer(typed) ?: return null)
+    if (given == right) return null
     val bare = AnswerGrader.withoutAcute(right)
-    if (AnswerGrader.withoutAcute(given) != bare) return null
     fun accents(key: String) = key.indices.count { key[it] != bare[it] }
     return if (accents(given) < accents(right)) AccentSlip.MISSING else AccentSlip.MISPLACED
 }

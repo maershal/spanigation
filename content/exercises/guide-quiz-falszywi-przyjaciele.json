@@ -8,6 +8,7 @@
       "es": "Mi hermana está ___ de cinco meses.",
       "answer": "embarazada",
       "distractors": ["avergonzada", "constipada"],
+      "alsoRight": ["encinta"],
       "pl": "Moja siostra jest w piątym miesiącu ciąży.",
       "whyPl": [
         {"text": "Embarazada", "es": true, "bold": true},
@@ -21,6 +22,7 @@
       "es": "Me da ___ cantar en público.",
       "answer": "vergüenza",
       "distractors": ["embarazada", "éxito"],
+      "alsoRight": ["corte", "apuro"],
       "pl": "Wstydzę się śpiewać publicznie.",
       "whyPl": [
         {"text": "„Wstydzę się” to "},
@@ -49,6 +51,7 @@
       "es": "Guarda los documentos en ___.",
       "answer": "la carpeta",
       "distractors": ["la alfombra", "el diván"],
+      "alsoRight": ["una carpeta", "el maletín"],
       "pl": "Schowaj dokumenty do teczki.",
       "whyPl": [
         {"text": "La carpeta", "es": true, "bold": true},
@@ -62,6 +65,7 @@
       "es": "El gato duerme en ___ del salón.",
       "answer": "la alfombra",
       "distractors": ["la carpeta", "el diván"],
+      "alsoRight": ["una alfombra"],
       "pl": "Kot śpi na dywanie w salonie.",
       "whyPl": [
         {"text": "„Dywan” to "},
@@ -78,6 +82,7 @@
       "es": "Mi padre está ___: tose y le duele la garganta.",
       "answer": "constipado",
       "distractors": ["estreñido", "sensible"],
+      "alsoRight": ["resfriado", "acatarrado"],
       "pl": "Mój tata jest przeziębiony: kaszle i boli go gardło.",
       "whyPl": [
         {"text": "Constipado", "es": true, "bold": true},
@@ -91,6 +96,7 @@
       "es": "Voy a ___ un vídeo con el móvil.",
       "answer": "grabar",
       "distractors": ["recordar", "contestar"],
+      "alsoRight": ["hacer", "filmar"],
       "pl": "Nagram film telefonem.",
       "whyPl": [
         {"text": "„Nagrywać” to "},
@@ -120,6 +126,7 @@
       "es": "Quiero ___ mi trabajo y viajar durante un año.",
       "answer": "dejar",
       "distractors": ["quitar", "realizar"],
+      "alsoRight": ["abandonar", "renunciar a"],
       "pl": "Chcę rzucić pracę i przez rok podróżować.",
       "whyPl": [
         {"text": "„Rzucić pracę” to "},
@@ -134,6 +141,7 @@
       "es": "¿Qué ___ hacer con tanto dinero?",
       "answer": "pretendes",
       "distractors": ["finges", "contestas"],
+      "alsoRight": ["piensas", "vas a", "planeas", "tienes pensado", "te propones"],
       "pl": "Co zamierzasz zrobić z taką ilością pieniędzy?",
       "whyPl": [
         {"text": "Pretender", "es": true, "bold": true},
@@ -161,6 +169,7 @@
       "es": "He sacado este libro de ___.",
       "answer": "la biblioteca",
       "distractors": ["la librería", "la carpeta"],
+      "alsoRight": ["una biblioteca"],
       "pl": "Wypożyczyłem/wypożyczyłam tę książkę z biblioteki.",
       "whyPl": [
         {"text": "La librería", "es": true, "bold": true},

@@ -52,9 +52,11 @@ private data class QuestionDto(
     val distractors: List<String>,
     val pl: String,
     val whyPl: List<SpanDto>,
+    /** Left out when no other answer fits. */
+    val alsoRight: List<String> = emptyList(),
 ) {
     fun toDomain(guideId: String) =
-        GapQuestion(id, guideId, es, answer, distractors, pl, whyPl.map { TextSpan(it.text, it.es, it.bold) })
+        GapQuestion(id, guideId, es, answer, distractors, pl, whyPl.map { TextSpan(it.text, it.es, it.bold) }, alsoRight)
 }
 
 /** Fields with a default may be left out. */

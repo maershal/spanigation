@@ -707,6 +707,7 @@
     <string name="gap_quiz_accent_missing_retry">Brakuje akcentu. Popraw wpis i sprawdź jeszcze raz.</string>
     <string name="gap_quiz_accent_misplaced_retry">Akcent jest w złym miejscu. Popraw wpis i sprawdź jeszcze raz.</string>
     <string name="gap_quiz_right_spelling">Poprawny zapis: %1$s</string>
+    <string name="gap_quiz_also_right">%1$s też tu pasuje.</string>
     <string name="gap_quiz_topics_title">Powtórki gramatyki</string>
     <string name="gap_quiz_topics_about">Wybierz tematy, które mają wracać w powtórkach. Listę zmienisz później w przewodnikach.</string>
     <string name="gap_quiz_start_reviews">Rozpocznij powtórki</string>
