@@ -1701,6 +1701,10 @@ Release z `67d1907`, tag `v0.2.0`, zainstalowany na Pixelu 8 Pro jako aktualizac
 
 Release z `d2ec726`, tag `v0.3.0`, zainstalowany na Pixelu 8 Pro jako aktualizacja 0.2.0 (baza 10 → 11). Wcześniej aplikacja zapisała i sprawdziła kopię nauki, a ta sama aktualizacja przeszła na emulatorze z 5 odpowiedziami i przerwaną rundą. Na telefonie zostały wszystkie oceny, rundy, seria i zestaw, a liczby haseł, form i zdań się nie zmieniły. Zaległych kart jest 15 zamiast 26, bo terminy przeliczył FSRS-6. Bez awarii. Porównano ekrany „Dzisiaj”, „Postępy” i „Ustawienia”, nie samą bazę.
 
+## Wydanie 0.4.0 (2026-12-29)
+
+Release z `2116f7d`, tag `v0.4.0`, zainstalowany na Pixelu 8 Pro jako aktualizacja 0.3.0 (baza 11 → 12). Wcześniej aplikacja zapisała i sprawdziła kopię nauki. Zostały wszystkie oceny, rundy, najlepsza seria i zestaw, a liczby haseł, form i zdań się nie zmieniły. Bez awarii. Porównano ekrany „Dzisiaj”, „Postępy” i „Ustawienia”, nie samą bazę. Na prośbę właściciela tej aktualizacji nie próbowano wcześniej na emulatorze. Nowych ćwiczeń i historii nie otwierano na telefonie.
+
 ## Uwaga o środowisku
 Po kilku godzinach testów emulator potrafi zgubić usługi systemu (`Can't find service: activity`), a testy zaczynają wtedy przypadkowo nie przechodzić. Pomaga `adb emu kill` i ponowne uruchomienie.
 
