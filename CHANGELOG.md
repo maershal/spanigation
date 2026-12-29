@@ -1,6 +1,6 @@
 # Historia zmian
 
-## Po 0.3.0
+## 0.4.0 — 2026-12-29
 
 - „Jakie słowo pasuje?” pamięta odpowiedzi. Błędne zdanie wraca pierwsze w następnej rundzie, a dobre po coraz dłuższej przerwie (FSRS). Pojedyncza runda bierze najpierw błędy, potem zdania na dziś, a na końcu nowe.
 - Brakujące słowo można też wpisać. Wpisane liczy się mocniej niż wybrane, a przy samym błędzie akcentu działa ta sama zasada co w „Ćwicz”.
