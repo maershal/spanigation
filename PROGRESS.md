@@ -1812,7 +1812,7 @@ Niewykonane: TalkBack, próba na telefonie.
 [Decyzja](DECISIONS.md) 361. Przejrzano 168 zdań. 62 z nich, w 13 plikach, dostały razem 119 innych odpowiedzi w polu `alsoRight`. Zdania, przekłady, objaśnienia, dotychczasowe odpowiedzi, baza i `docs/` bez zmian.
 
 - `spanish-checker` w pierwszej rundzie odrzucił 8 ze 116 odpowiedzi. Usunięto je i dopisano 11 z jego propozycji. Druga runda, 119 odpowiedzi: bez błędów. Poza *en dónde* i częściowo *pinturas* ocena jest własna, bez otwartego źródła.
-- Zmiana pliku unieważnia zgodę na jego tekst. Do przyjęcia listy przez właściciela 13 quizów ma w tej gałęzi oznaczenie szkicu.
+- Właściciel przyjął listę 2026-12-29, więc 13 plików ma nowe skróty w `APPROVED_EXERCISES`.
 
 Wykonane w chmurze: 658 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów. Na symulowanym Androidzie (Robolectric), poza repozytorium: `GapQuizFlowTest` (26) i `GapQuizNavigationTest` (4). Jeden nowy test oczekiwał napisu, którego karta celowo nie pokazuje; po poprawieniu testu przeszedł.
 

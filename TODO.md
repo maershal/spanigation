@@ -18,7 +18,7 @@
 - [x] Lista innych poprawnych odpowiedzi do wpisywania: właściciel wybrał jej przygotowanie 2026-12-29 (decyzja 361).
 
 ## Po dodatkowych odpowiedziach (decyzja 361)
-- [ ] Właściciel przyjmuje listę 119 odpowiedzi. Dopiero potem skróty 13 plików wracają do `APPROVED_EXERCISES` i PR można scalić.
+- [x] Właściciel przyjął listę 119 odpowiedzi (2026-12-29). Skróty 13 plików są w `APPROVED_EXERCISES`.
 - [ ] Emulator: `GapQuizFlowTest`, `GapQuizNavigationTest`.
 - [ ] Decyzja właściciela: *Señora Ruiz, ¿le llevo al aeropuerto?* (grzecznościowe *leísmo*) jest teraz błędem, bo przewodnik uczy *la*.
 
