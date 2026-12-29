@@ -1756,6 +1756,15 @@ Emulator Android 17 (API 37), 2026-12-29: `StoryFlowTest` (6), `StoryNavigationT
 
 Niewykonane: TalkBack, próba na telefonie.
 
+### Odcinek 2, „Wiatraki z Consuegry” (2026-12-29)
+
+Tekst i opisy obrazków napisał Claude, obrazki właściciel zrobił w Muse. Właściciel zatwierdził tekst 2026-12-29. Dziesięć luk: pięć w *perfecto* i pięć w *indefinido*.
+
+- `spanish-checker` dwa razy, bez błędów.
+- 657 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator bez błędów.
+
+Niewykonane: testy na emulatorze (`StoryNavigationTest`, `StoryFlowTest`), TalkBack, próba na telefonie.
+
 ## Przypomnienia o nauce (N01, 2026-12-24)
 
 [Decyzje](DECISIONS.md) 238–243. Baza zostaje w wersji 7. W `docs/01-Wymagania.md` doszedł akapit i zmieniło się jedno zdanie, za zgodą właściciela. `content/` i biblioteki bez zmian. Nowe teksty nie zawierają hiszpańskiego, więc `spanish-checker` nie był potrzebny.

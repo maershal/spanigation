@@ -41,13 +41,25 @@ class StoryNavigationTest {
         waitFor(hasText("Scena 1 z 4"))
         compose.onNode(hasContentDescription("Wróć do opisu kamienia")).performClick()
         waitFor(hasText("Czytaj odcinek"))
+        openNext("Kamień 2:")
+        waitFor(hasText("Los molinos de Consuegra"))
+        tap("Czytaj odcinek")
+        waitFor(hasText("Scena 1 z 4"))
+        compose.onNode(hasContentDescription("Wróć do opisu kamienia")).performClick()
+        waitFor(hasText("Czytaj odcinek"))
         // A milestone without an episode has no link to one.
-        compose.onNode(hasContentDescription("Wróć do ścieżki nauki")).performClick()
-        val other = hasText("Kamień 3:", substring = true) and hasClickAction()
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(other)
-        compose.onNode(other).performClick()
+        openNext("Kamień 3:")
         waitFor(hasText("Rozpocznij kamień", substring = true))
         compose.onNode(hasText("Czytaj odcinek")).assertDoesNotExist()
+    }
+
+    /** From the description of one milestone to another. */
+    private fun openNext(title: String) {
+        compose.onNode(hasContentDescription("Wróć do ścieżki nauki")).performClick()
+        val milestone = hasText(title, substring = true) and hasClickAction()
+        waitFor(hasScrollToNodeAction())
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(milestone)
+        compose.onNode(milestone).performClick()
     }
 
     private fun waitFor(matcher: SemanticsMatcher) = compose.waitUntilExactlyOneExists(matcher, TIMEOUT)

@@ -1,5 +1,9 @@
 # Historia zmian
 
+## Po 0.4.0
+
+- Kamień 2 „Ścieżki nauki” ma drugi odcinek historii, „Wiatraki z Consuegry”, z lukami w *perfecto* i *indefinido*.
+
 ## 0.4.0 — 2026-12-29
 
 - Kamień 1 „Ścieżki nauki” ma pierwszy odcinek historii: cztery ilustrowane sceny z dialogami, luki z wyborem formy, tłumaczenie po stuknięciu kwestii, odsłuch i cztery pytania o treść.
