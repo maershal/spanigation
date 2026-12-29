@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-alfabet-sylaby-akcent",
+  "guideId": "alfabet-sylaby-akcent",
+  "questions": [
+    {
+      "id": "alfabet-sylaby-akcent.paraguas",
+      "es": "¿Es este ___ paraguas?",
+      "answer": "tu",
+      "distractors": ["tú", "te"],
+      "pl": "Czy to twój parasol?",
+      "whyPl": [
+        {"text": "„Twój” to "},
+        {"text": "tu", "es": true, "bold": true},
+        {"text": ", bez znaku. "},
+        {"text": "Tú", "es": true, "bold": true},
+        {"text": " ze znakiem to „ty”."}
+      ]
+    },
+    {
+      "id": "alfabet-sylaby-akcent.cafe",
+      "es": "Este café es para ___.",
+      "answer": "él",
+      "distractors": ["el"],
+      "pl": "Ta kawa jest dla niego.",
+      "whyPl": [
+        {"text": "Él", "es": true, "bold": true},
+        {"text": " ze znakiem to „on”, a po przyimku „niego”. "},
+        {"text": "El", "es": true, "bold": true},
+        {"text": " bez znaku to rodzajnik, więc musiałby po nim stać rzeczownik."}
+      ]
+    },
+    {
+      "id": "alfabet-sylaby-akcent.claro",
+      "es": "___, claro que quiero ir.",
+      "answer": "Sí",
+      "distractors": ["Si"],
+      "pl": "Tak, jasne, że chcę iść.",
+      "whyPl": [
+        {"text": "„Tak” to "},
+        {"text": "sí", "es": true, "bold": true},
+        {"text": ", ze znakiem. "},
+        {"text": "Si", "es": true, "bold": true},
+        {"text": " bez znaku to „jeśli”."}
+      ]
+    },
+    {
+      "id": "alfabet-sylaby-akcent.limon",
+      "es": "Por las mañanas tomo ___ con limón.",
+      "answer": "té",
+      "distractors": ["te"],
+      "pl": "Rano piję herbatę z cytryną.",
+      "whyPl": [
+        {"text": "„Herbata” to "},
+        {"text": "té", "es": true, "bold": true},
+        {"text": ", ze znakiem. "},
+        {"text": "Te", "es": true, "bold": true},
+        {"text": " bez znaku to „cię” albo „ci”."}
+      ]
+    },
+    {
+      "id": "alfabet-sylaby-akcent.pan",
+      "es": "¿Quieres un poco ___ de pan?",
+      "answer": "más",
+      "distractors": ["mas"],
+      "pl": "Chcesz jeszcze trochę chleba?",
+      "whyPl": [
+        {"text": "„Więcej” to "},
+        {"text": "más", "es": true, "bold": true},
+        {"text": ", ze znakiem. "},
+        {"text": "Mas", "es": true, "bold": true},
+        {"text": " bez znaku to „ale” w tekstach literackich."}
+      ]
+    },
+    {
+      "id": "alfabet-sylaby-akcent.maquina",
+      "es": "No entiendo ___ funciona esta máquina.",
+      "answer": "cómo",
+      "distractors": ["como"],
+      "pl": "Nie rozumiem, jak działa ta maszyna.",
+      "whyPl": [
+        {"text": "To pytanie ukryte w zdaniu, więc "},
+        {"text": "cómo", "es": true, "bold": true},
+        {"text": " ma znak akcentu."}
+      ]
+    },
+    {
+      "id": "alfabet-sylaby-akcent.salir",
+      "es": "Llámame ___ salgas del trabajo.",
+      "answer": "cuando",
+      "distractors": ["cuándo", "cuanto"],
+      "pl": "Zadzwoń do mnie, kiedy wyjdziesz z pracy.",
+      "whyPl": [
+        {"text": "Tu o nic nie pytasz, tylko łączysz dwie części zdania, więc "},
+        {"text": "cuando", "es": true, "bold": true},
+        {"text": " nie ma znaku."}
+      ]
+    },
+    {
+      "id": "alfabet-sylaby-akcent.llover",
+      "es": "Creo ___ mañana va a llover.",
+      "answer": "que",
+      "distractors": ["qué"],
+      "pl": "Myślę, że jutro będzie padać.",
+      "whyPl": [
+        {"text": "„Że” to "},
+        {"text": "que", "es": true, "bold": true},
+        {"text": ", bez znaku. "},
+        {"text": "Qué", "es": true, "bold": true},
+        {"text": " ze znakiem pyta „co” albo „jaki”."}
+      ]
+    },
+    {
+      "id": "alfabet-sylaby-akcent.autobus",
+      "es": "Esperamos el ___ en la plaza.",
+      "answer": "autobús",
+      "distractors": ["autobus", "autóbus"],
+      "pl": "Czekamy na autobus na placu.",
+      "whyPl": [
+        {"text": "Słowo kończy się na "},
+        {"text": "-s", "es": true, "bold": true},
+        {"text": ", a akcent pada na ostatnią sylabę, więc potrzebny jest znak: "},
+        {"text": "autobús", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "alfabet-sylaby-akcent.sabados",
+      "es": "Los ___ comemos en casa de mis padres.",
+      "answer": "sábados",
+      "distractors": ["sabados", "sabádos"],
+      "pl": "W soboty jemy obiad u moich rodziców.",
+      "whyPl": [
+        {"text": "Akcent pada na trzecią sylabę od końca, a wtedy znak jest zawsze: "},
+        {"text": "sábados", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    }
+  ]
+}

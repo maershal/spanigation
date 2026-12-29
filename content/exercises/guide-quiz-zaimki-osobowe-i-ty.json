@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-zaimki-osobowe-i-ty",
+  "guideId": "zaimki-osobowe-i-ty",
+  "questions": [
+    {
+      "id": "zaimki-osobowe-i-ty.senor",
+      "es": "Señor Molina, ¿___ hablar más despacio?",
+      "answer": "puede",
+      "distractors": ["puedes", "podéis", "pueden"],
+      "pl": "Panie Molina, czy może pan mówić wolniej?",
+      "whyPl": [
+        {"text": "„Pan” to "},
+        {"text": "usted", "es": true, "bold": true},
+        {"text": ", a z nim czasownik stoi w 3. osobie liczby pojedynczej: "},
+        {"text": "puede", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zaimki-osobowe-i-ty.chicos",
+      "es": "Chicos, ¿___ hambre?",
+      "answer": "tenéis",
+      "distractors": ["tienes", "tienen", "tenemos"],
+      "pl": "Chłopaki, jesteście głodni?",
+      "whyPl": [
+        {"text": "Mówisz na ty do kilku osób, więc w Hiszpanii "},
+        {"text": "vosotros", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "tenéis", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zaimki-osobowe-i-ty.tarjeta",
+      "es": "¿___ ustedes pagar con tarjeta?",
+      "answer": "Quieren",
+      "distractors": ["Queréis", "Quiere", "Quieres"],
+      "pl": "Czy chcą państwo zapłacić kartą?",
+      "whyPl": [
+        {"text": "Ustedes", "es": true, "bold": true},
+        {"text": " łączy się z 3. osobą liczby mnogiej: "},
+        {"text": "quieren", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "Queréis", "es": true, "bold": true},
+        {"text": " pasuje do "},
+        {"text": "vosotros", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zaimki-osobowe-i-ty.contigo",
+      "es": "Necesito hablar ___ un momento.",
+      "answer": "contigo",
+      "distractors": ["con ti", "con tú", "conmigo"],
+      "pl": "Muszę z tobą chwilę porozmawiać.",
+      "whyPl": [
+        {"text": "„Z tobą” to jedno słowo: "},
+        {"text": "contigo", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zaimki-osobowe-i-ty.perro",
+      "es": "Mi perro siempre duerme ___.",
+      "answer": "conmigo",
+      "distractors": ["con mí", "con yo", "contigo"],
+      "pl": "Mój pies zawsze śpi ze mną.",
+      "whyPl": [
+        {"text": "„Ze mną” to jedno słowo: "},
+        {"text": "conmigo", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zaimki-osobowe-i-ty.regalo",
+      "es": "¿Este regalo es para ___? ¡Muchas gracias!",
+      "answer": "mí",
+      "distractors": ["mi", "yo", "me"],
+      "pl": "Ten prezent jest dla mnie? Bardzo dziękuję!",
+      "whyPl": [
+        {"text": "Po "},
+        {"text": "para", "es": true, "bold": true},
+        {"text": " zamiast "},
+        {"text": "yo", "es": true, "bold": true},
+        {"text": " stoi "},
+        {"text": "mí", "es": true, "bold": true},
+        {"text": ", ze znakiem akcentu. "},
+        {"text": "Mi", "es": true, "bold": true},
+        {"text": " bez znaku to „mój”."}
+      ]
+    },
+    {
+      "id": "zaimki-osobowe-i-ty.boda",
+      "es": "No quiero ir a la boda sin ___.",
+      "answer": "ti",
+      "distractors": ["tú", "tí", "te"],
+      "pl": "Nie chcę iść na wesele bez ciebie.",
+      "whyPl": [
+        {"text": "Po "},
+        {"text": "sin", "es": true, "bold": true},
+        {"text": " zamiast "},
+        {"text": "tú", "es": true, "bold": true},
+        {"text": " stoi "},
+        {"text": "ti", "es": true, "bold": true},
+        {"text": ". Nigdy nie ma znaku akcentu."}
+      ]
+    },
+    {
+      "id": "zaimki-osobowe-i-ty.secreto",
+      "es": "Es un secreto entre ___.",
+      "answer": "tú y yo",
+      "distractors": ["ti y mí", "tú y mí", "ti y yo"],
+      "pl": "To tajemnica między tobą a mną.",
+      "whyPl": [
+        {"text": "Entre", "es": true, "bold": true},
+        {"text": " jest wyjątkiem: po nim zostają zwykłe "},
+        {"text": "tú", "es": true, "bold": true},
+        {"text": " i "},
+        {"text": "yo", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "zaimki-osobowe-i-ty.ensalada",
+      "es": "Yo pongo la mesa y ___ haces la ensalada.",
+      "answer": "tú",
+      "distractors": ["tu", "ti"],
+      "pl": "Ja nakrywam do stołu, a ty robisz sałatkę.",
+      "whyPl": [
+        {"text": "Przeciwstawiasz osoby, więc zaimek zostaje. "},
+        {"text": "Tú", "es": true, "bold": true},
+        {"text": " ze znakiem to „ty”, a "},
+        {"text": "tu", "es": true, "bold": true},
+        {"text": " to „twój”."}
+      ]
+    },
+    {
+      "id": "zaimki-osobowe-i-ty.profesor",
+      "es": "Ella es médica y ___ es profesor.",
+      "answer": "él",
+      "distractors": ["el", "lo"],
+      "pl": "Ona jest lekarką, a on nauczycielem.",
+      "whyPl": [
+        {"text": "Él", "es": true, "bold": true},
+        {"text": " ze znakiem to „on”. "},
+        {"text": "El", "es": true, "bold": true},
+        {"text": " bez znaku to rodzajnik."}
+      ]
+    }
+  ]
+}
