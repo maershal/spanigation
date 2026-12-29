@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "id": "historia-04",
+  "milestone": 4,
+  "titleEs": "Una frase nueva en Granada",
+  "titlePl": "Nowe zdanie w Granadzie",
+  "scenes": [
+    {
+      "id": "s1",
+      "placePl": "Punkt widokowy San Nicolás w Granadzie",
+      "lines": [
+        {
+          "id": "s1.01",
+          "speaker": "narrator",
+          "es": "Ola y Diego están en el mirador de San Nicolás, en Granada. Enfrente está la Alhambra.",
+          "pl": "Ola i Diego są na punkcie widokowym San Nicolás w Granadzie. Naprzeciwko stoi Alhambra.",
+          "gap": null
+        },
+        {
+          "id": "s1.02",
+          "speaker": "Ola",
+          "es": "¡Qué maravilla! Mañana tú y yo ___ la Alhambra por dentro.",
+          "pl": "Cudownie! Jutro ty i ja zobaczymy Alhambrę od środka.",
+          "gap": {
+            "formId": "ver.fut.1pl",
+            "answer": "veremos",
+            "whyPl": "Ola mówi o jutrze, dlatego futuro simple. Tú y yo to „my”. Ver jest w tym czasie regularne, więc końcówkę dodajemy do całego bezokolicznika: veremos."
+          }
+        },
+        {
+          "id": "s1.03",
+          "speaker": "Diego",
+          "es": "Las entradas se agotan pronto. Esta noche yo las ___ por internet.",
+          "pl": "Bilety szybko się kończą. Dziś wieczorem kupię je przez internet.",
+          "gap": {
+            "formId": "comprar.fut.1sg",
+            "answer": "compraré",
+            "whyPl": "Diego obiecuje, co zrobi wieczorem, dlatego futuro simple. Mówi o sobie: yo compraré, z akcentem na końcu."
+          }
+        },
+        {
+          "id": "s1.04",
+          "speaker": "narrator",
+          "es": "Un guitarrista ve la llave azul de Ola y se acerca. Se llama Rafa.",
+          "pl": "Gitarzysta zauważa niebieski klucz Oli i podchodzi. Ma na imię Rafa.",
+          "gap": null
+        },
+        {
+          "id": "s1.05",
+          "speaker": "Rafa",
+          "es": "¡Yo conozco esa llave! Mi abuelo os ___ su historia.",
+          "pl": "Znam ten klucz! Mój dziadek opowie wam jego historię.",
+          "gap": {
+            "formId": "contar.fut.3sg",
+            "answer": "contará",
+            "whyPl": "Rafa zapowiada, co zrobi dziadek, dlatego futuro simple. Podmiotem jest mi abuelo: contará. W tym czasie o nie zmienia się w ue."
+          }
+        },
+        {
+          "id": "s1.06",
+          "speaker": "Diego",
+          "es": "Ola, se llama Rafa... ¡Con R!",
+          "pl": "Ola, on ma na imię Rafa… Na R!",
+          "gap": null
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "placePl": "Herbaciarnia w dzielnicy Albaicín",
+      "lines": [
+        {
+          "id": "s2.01",
+          "speaker": "narrator",
+          "es": "El abuelo de Rafa se llama Manuel. Tiene una tetería en el Albaicín.",
+          "pl": "Dziadek Rafy ma na imię Manuel. Prowadzi herbaciarnię w dzielnicy Albaicín.",
+          "gap": null
+        },
+        {
+          "id": "s2.02",
+          "speaker": "Ola",
+          "es": "Perdone, ¿su nieto escribe en un cuaderno amarillo?",
+          "pl": "Przepraszam, czy pana wnuk pisze w żółtym notesie?",
+          "gap": null
+        },
+        {
+          "id": "s2.03",
+          "speaker": "Manuel",
+          "es": "¿Rafa? No, él solo escribe canciones.",
+          "pl": "Rafa? Nie, on pisze tylko piosenki.",
+          "gap": null
+        },
+        {
+          "id": "s2.04",
+          "speaker": "Manuel",
+          "es": "Yo le di mi llave a una mujer de Segovia. Pero vosotros ___ la puerta, estoy seguro.",
+          "pl": "Ja dałem swój klucz pewnej kobiecie z Segowii. Ale wy znajdziecie te drzwi, jestem pewien.",
+          "gap": {
+            "formId": "encontrar.fut.2pl",
+            "answer": "encontraréis",
+            "whyPl": "Manuel przewiduje, co się stanie, dlatego futuro simple. Mówi do dwóch osób (vosotros): encontraréis."
+          }
+        },
+        {
+          "id": "s2.05",
+          "speaker": "Diego",
+          "es": "¿Y cómo ___ nosotros qué puerta es?",
+          "pl": "A skąd będziemy wiedzieć, które to drzwi?",
+          "gap": {
+            "formId": "saber.fut.1pl",
+            "answer": "sabremos",
+            "whyPl": "Diego pyta o przyszłość i mówi „my” (nosotros). Saber ma w futuro skrócony temat sabr-: sabremos."
+          }
+        },
+        {
+          "id": "s2.06",
+          "speaker": "Manuel",
+          "es": "Las nueve ciudades os lo ___ poco a poco.",
+          "pl": "Dziewięć miast powie wam to po trochu.",
+          "gap": {
+            "formId": "decir.fut.3pl",
+            "answer": "dirán",
+            "whyPl": "Podmiotem jest las nueve ciudades, czyli „one”. Decir ma w futuro temat dir-: dirán."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "placePl": "Pokój w pensjonacie, wieczorem",
+      "lines": [
+        {
+          "id": "s3.01",
+          "speaker": "narrator",
+          "es": "Por la noche, en el hostal, Diego abre su copia del mapa.",
+          "pl": "Wieczorem w pensjonacie Diego rozkłada swoją kopię mapy.",
+          "gap": null
+        },
+        {
+          "id": "s3.02",
+          "speaker": "Ola",
+          "es": "El quinto punto es Cuenca. ¿___ frío allí?",
+          "pl": "Piąty punkt to Cuenca. Będzie tam zimno?",
+          "gap": {
+            "formId": "hacer.fut.3sg",
+            "answer": "Hará",
+            "whyPl": "O pogodzie mówimy hace frío, zawsze w trzeciej osobie liczby pojedynczej. Hacer ma w futuro temat har-: hará."
+          }
+        },
+        {
+          "id": "s3.03",
+          "speaker": "Diego",
+          "es": "Un poco. Pero tú no ___ problemas: en tu mochila hay de todo.",
+          "pl": "Trochę. Ale ty nie będziesz mieć problemów: w twoim plecaku jest wszystko.",
+          "gap": {
+            "formId": "tener.fut.2sg",
+            "answer": "tendrás",
+            "whyPl": "Diego mówi do Oli (tú) o tym, co będzie w Cuence. Tener ma w futuro temat tendr-: tendrás."
+          }
+        },
+        {
+          "id": "s3.04",
+          "speaker": "narrator",
+          "es": "Ola se ríe. Abre la mochila y saca la nota de Segovia.",
+          "pl": "Ola się śmieje. Otwiera plecak i wyjmuje kartkę z Segowii.",
+          "gap": null
+        },
+        {
+          "id": "s3.05",
+          "speaker": "Ola",
+          "es": "Diego, aquí hay una frase nueva. ¡Ayer no estaba!",
+          "pl": "Diego, tu jest nowe zdanie. Wczoraj go nie było!",
+          "gap": null
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "placePl": "Balkon pensjonatu, w nocy",
+      "lines": [
+        {
+          "id": "s4.01",
+          "speaker": "narrator",
+          "es": "Salen al balcón con la nota. La letra de la frase nueva es diferente.",
+          "pl": "Wychodzą z kartką na balkon. Nowe zdanie jest napisane innym charakterem pisma.",
+          "gap": null
+        },
+        {
+          "id": "s4.02",
+          "speaker": "Ola",
+          "es": "Aquí pone: «Vosotros no ___ la puerta. Yo sí la abriré».",
+          "pl": "Tu jest napisane: „Wy nie otworzycie tych drzwi. Za to ja je otworzę”.",
+          "gap": {
+            "formId": "abrir.fut.2pl",
+            "answer": "abriréis",
+            "whyPl": "Autor zdania przepowiada przyszłość i zwraca się do dwóch osób (vosotros): abriréis."
+          }
+        },
+        {
+          "id": "s4.03",
+          "speaker": "Diego",
+          "es": "¡Alguien ha abierto tu mochila!",
+          "pl": "Ktoś otworzył twój plecak!",
+          "gap": null
+        },
+        {
+          "id": "s4.04",
+          "speaker": "narrator",
+          "es": "En la calle, un hombre con un cuaderno amarillo los mira y se va.",
+          "pl": "Na ulicy mężczyzna z żółtym notesem patrzy na nich i odchodzi.",
+          "gap": null
+        },
+        {
+          "id": "s4.05",
+          "speaker": "Ola",
+          "es": "¡Es R.! Esta noche yo ___ la mochila debajo de la cama.",
+          "pl": "To R.! Dziś w nocy schowam plecak pod łóżkiem.",
+          "gap": {
+            "formId": "guardar.fut.1sg",
+            "answer": "guardaré",
+            "whyPl": "Ola postanawia, co zrobi w nocy, dlatego futuro simple. Mówi o sobie: yo guardaré, z akcentem na końcu."
+          }
+        },
+        {
+          "id": "s4.06",
+          "speaker": "Diego",
+          "es": "Buena idea. Mañana, la Alhambra. Y después, Cuenca.",
+          "pl": "Dobry pomysł. Jutro Alhambra. A potem Cuenca.",
+          "gap": null
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "es": "¿Qué quieren ver Ola y Diego mañana?",
+      "pl": "Co Ola i Diego chcą jutro zobaczyć?",
+      "options": [
+        "La Alhambra",
+        "Un faro",
+        "Los molinos"
+      ],
+      "correctIndex": 0,
+      "lineId": "s1.02",
+      "whyPl": "Ola mówi, że jutro zobaczą Alhambrę od środka."
+    },
+    {
+      "id": "q2",
+      "es": "¿Qué escribe Rafa?",
+      "pl": "Co pisze Rafa?",
+      "options": [
+        "Cartas",
+        "Canciones",
+        "Libros"
+      ],
+      "correctIndex": 1,
+      "lineId": "s2.03",
+      "whyPl": "Manuel wyjaśnia, że jego wnuk pisze tylko piosenki."
+    },
+    {
+      "id": "q3",
+      "es": "¿Cuál es el quinto punto del mapa?",
+      "pl": "Jaki jest piąty punkt na mapie?",
+      "options": [
+        "Sevilla",
+        "Bilbao",
+        "Cuenca"
+      ],
+      "correctIndex": 2,
+      "lineId": "s3.02",
+      "whyPl": "Ola patrzy na mapę i mówi, że piąty punkt to Cuenca."
+    },
+    {
+      "id": "q4",
+      "es": "¿Qué lleva el hombre que está en la calle?",
+      "pl": "Co ma przy sobie mężczyzna na ulicy?",
+      "options": [
+        "Una guitarra",
+        "Un cuaderno amarillo",
+        "Una llave azul"
+      ],
+      "correctIndex": 1,
+      "lineId": "s4.04",
+      "whyPl": "Narrator mówi, że mężczyzna na ulicy ma żółty notes."
+    }
+  ]
+}
