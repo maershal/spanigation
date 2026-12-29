@@ -20,6 +20,7 @@
       "es": "¿___ es la capital de Australia?",
       "answer": "Cuál",
       "distractors": ["Qué", "Cual"],
+      "alsoRight": ["Qué ciudad"],
       "pl": "Jakie miasto jest stolicą Australii?",
       "whyPl": [
         {"text": "Prosisz o wskazanie jednego z wielu miast, więc "},
@@ -46,6 +47,7 @@
       "es": "No recuerdo ___ he aparcado.",
       "answer": "dónde",
       "distractors": ["donde", "adónde"],
+      "alsoRight": ["en dónde"],
       "pl": "Nie pamiętam, gdzie zaparkowałem/zaparkowałam.",
       "whyPl": [
         {"text": "To pytanie ukryte w zdaniu, więc znak akcentu zostaje. "},
@@ -87,6 +89,7 @@
       "es": "¿Con ___ vas al concierto?",
       "answer": "quién",
       "distractors": ["quien", "qué", "cuál"],
+      "alsoRight": ["quiénes"],
       "pl": "Z kim idziesz na koncert?",
       "whyPl": [
         {"text": "Pytasz o osobę, więc "},
@@ -99,6 +102,7 @@
       "es": "___ a nadie en la playa.",
       "answer": "No vimos",
       "distractors": ["Vimos", "Vimos no"],
+      "alsoRight": ["No hemos visto"],
       "pl": "Nie widzieliśmy nikogo na plaży.",
       "whyPl": [
         {"text": "Nadie", "es": true, "bold": true},
@@ -112,6 +116,7 @@
       "es": "Mi vecino ___ a las reuniones.",
       "answer": "nunca viene",
       "distractors": ["nunca no viene", "viene nunca"],
+      "alsoRight": ["no viene nunca", "jamás viene", "no viene jamás", "nunca va", "no va nunca", "jamás va", "no va jamás", "nunca asiste", "no asiste nunca"],
       "pl": "Mój sąsiad nigdy nie przychodzi na zebrania.",
       "whyPl": [
         {"text": "Nunca", "es": true, "bold": true},

@@ -113,6 +113,7 @@
       "es": "¿___ alemán? Necesito traducir esto.",
       "answer": "Sabes",
       "distractors": ["Conoces a", "Puedes"],
+      "alsoRight": ["Hablas"],
       "pl": "Znasz niemiecki? Muszę to przetłumaczyć.",
       "whyPl": [
         {"text": "Język to umiejętność, więc "},
@@ -139,6 +140,7 @@
       "es": "Ayer ___ que Ana está embarazada.",
       "answer": "supe",
       "distractors": ["conocí", "pude"],
+      "alsoRight": ["me enteré de"],
       "pl": "Wczoraj dowiedziałem/dowiedziałam się, że Ana jest w ciąży.",
       "whyPl": [
         {"text": "Przed "},

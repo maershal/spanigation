@@ -49,6 +49,7 @@
       "es": "Por las mañanas tomo ___ con limón.",
       "answer": "té",
       "distractors": ["te"],
+      "alsoRight": ["un té", "el té"],
       "pl": "Rano piję herbatę z cytryną.",
       "whyPl": [
         {"text": "„Herbata” to "},
@@ -115,6 +116,7 @@
       "es": "Esperamos el ___ en la plaza.",
       "answer": "autobús",
       "distractors": ["autobus", "autóbus"],
+      "alsoRight": ["bus"],
       "pl": "Czekamy na autobus na placu.",
       "whyPl": [
         {"text": "Słowo kończy się na "},

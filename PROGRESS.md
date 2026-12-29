@@ -59,7 +59,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
 
 - „Ćwiczenia” w „Quizach” mają pierwszą pozycję, „Sojusznik czy zdrajca?”. Karta pokazuje polską podpowiedź i zdanie, a użytkownik decyduje, czy jej ufa, mówi zdanie i dopiero potem je odsłania. Wynik rundy nie zmienia powtórek ani celu dziennego.
-- „Jakie słowo pasuje?” pyta zdaniami z luką o brakujące słowo lub zwrot, z wyborem spośród dwóch do czterech odpowiedzi, i od razu wyjaśnia regułę. Z piętnastu przewodników otwiera się quiz do danego tematu, a z „Ćwiczeń” w „Quizach” runda z tematów dodanych do powtórek albo ze wszystkich. Słowo można wybrać lub wpisać. Zdania wracają według własnej kolejki FSRS: najpierw błędy, potem zaległe, na końcu nowe. Powtórki czasowników, statystyki i cel dzienny się nie zmieniają.
+- „Jakie słowo pasuje?” pyta zdaniami z luką o brakujące słowo lub zwrot, z wyborem spośród dwóch do czterech odpowiedzi, i od razu wyjaśnia regułę. Z piętnastu przewodników otwiera się quiz do danego tematu, a z „Ćwiczeń” w „Quizach” runda z tematów dodanych do powtórek albo ze wszystkich. Słowo można wybrać lub wpisać, a wpisana może być też inna poprawna odpowiedź z listy. Zdania wracają według własnej kolejki FSRS: najpierw błędy, potem zaległe, na końcu nowe. Powtórki czasowników, statystyki i cel dzienny się nie zmieniają.
 
 - W przewodniku z tym quizem „Powtarzaj ten temat (FSRS)” dodaje temat do powtórek. Poradnik pokazuje „Opanowane: Y z M”, znacznik na kafelku i „Powtórz gramatykę (K)”, gdy coś czeka.
 
@@ -1806,3 +1806,14 @@ Na emulatorze, na `293dbde` (2026-12-29): 267 z 267 testów z `PracticeFlowTest`
 Do rozważenia: w „Ćwicz” z otwartą klawiaturą ikona w nagłówku i napis „Z pomocą” są poza widokiem, dopóki nie przewinie się ekranu.
 
 Niewykonane: TalkBack, próba na telefonie.
+
+## Inne poprawne odpowiedzi w „Jakie słowo pasuje?” (2026-12-29)
+
+[Decyzja](DECISIONS.md) 361. Przejrzano 168 zdań. 62 z nich, w 13 plikach, dostały razem 119 innych odpowiedzi w polu `alsoRight`. Zdania, przekłady, objaśnienia, dotychczasowe odpowiedzi, baza i `docs/` bez zmian.
+
+- `spanish-checker` w pierwszej rundzie odrzucił 8 ze 116 odpowiedzi. Usunięto je i dopisano 11 z jego propozycji. Druga runda, 119 odpowiedzi: bez błędów. Poza *en dónde* i częściowo *pinturas* ocena jest własna, bez otwartego źródła.
+- Zmiana pliku unieważnia zgodę na jego tekst. Do przyjęcia listy przez właściciela 13 quizów ma w tej gałęzi oznaczenie szkicu.
+
+Wykonane w chmurze: 658 testów jednostkowych, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów. Na symulowanym Androidzie (Robolectric), poza repozytorium: `GapQuizFlowTest` (26) i `GapQuizNavigationTest` (4). Jeden nowy test oczekiwał napisu, którego karta celowo nie pokazuje; po poprawieniu testu przeszedł.
+
+Niewykonane: emulator, telefon, TalkBack.

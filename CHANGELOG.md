@@ -1,5 +1,9 @@
 # Historia zmian
 
+## Po 0.4.0
+
+- We wpisywaniu „Jakie słowo pasuje?” przyjmuje też inne poprawne odpowiedzi, np. *importa* zamiast *molesta*. 62 zdania mają razem 119 takich odpowiedzi. Po trafieniu karta mówi, że wpis też tu pasuje.
+
 ## 0.4.0 — 2026-12-29
 
 - Kamień 1 „Ścieżki nauki” ma pierwszy odcinek historii: cztery ilustrowane sceny z dialogami, luki z wyborem formy, tłumaczenie po stuknięciu kwestii, odsłuch i cztery pytania o treść.

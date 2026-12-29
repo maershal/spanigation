@@ -498,6 +498,37 @@ class GapQuizFlowTest {
         waitFor("Poprawny zapis: Qué")
     }
 
+    @Test
+    fun anotherRightAnswerIsAcceptedButNeverOffered() {
+        open(guideId = "g2")
+        val question = current(1, 1)
+        for (other in question.alsoRight) compose.onNodeWithText(other).assertDoesNotExist()
+        choose("Wpisz słowo")
+        type("Muchísimo")
+        tap("Sprawdź")
+        waitFor("Dobrze!")
+        waitFor(question.sentence)
+        waitFor("muchísimo też tu pasuje.")
+        assertEquals(1L, db.long("SELECT hits FROM grammar_reviews"))
+        restart()
+        waitFor("muchísimo też tu pasuje.")
+        assertEquals(1L, db.long("SELECT answers FROM grammar_reviews"))
+    }
+
+    @Test
+    fun accentOfAnotherRightAnswerIsNamed() {
+        settings.settings.update { it.copy(accentPolicy = AccentPolicy.STRICT) }
+        open(guideId = "g2")
+        current(1, 1)
+        choose("Wpisz słowo")
+        type("un monton")
+        tap("Sprawdź")
+        waitFor("Do powtórki")
+        waitFor("Brakuje akcentu")
+        waitFor("Poprawny zapis: un montón")
+        compose.onNodeWithText("też tu pasuje", substring = true).assertDoesNotExist()
+    }
+
     private fun typeQue() {
         open(guideId = "g3")
         current(1, 1)
@@ -602,7 +633,7 @@ class GapQuizFlowTest {
         val QUESTIONS = listOf(
             question("a", "g1", "Voy ___ casa.", "a", "Idę do domu.", "en", "de", "con"),
             question("b", "g1", "Es un secreto. ___ a nadie.", "No se lo digas", "To tajemnica.", "Se lo no digas", "No le lo digas"),
-            question("c", "g2", "Trabajo ___.", "mucho", "Dużo pracuję.", "muy", "mucha"),
+            question("c", "g2", "Trabajo ___.", "mucho", "Dużo pracuję.", "muy", "mucha").copy(alsoRight = listOf("muchísimo", "un montón")),
             question("d", "g3", "¿___ hora es?", "Qué", "Która godzina?", "Cuál", "Cómo"),
         )
     }

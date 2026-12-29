@@ -114,6 +114,7 @@
       "es": "Hace un mes que ___ en esta oficina.",
       "answer": "trabajo",
       "distractors": ["he trabajado", "trabajaré"],
+      "alsoRight": ["estoy trabajando"],
       "pl": "Pracuję w tym biurze od miesiąca.",
       "whyPl": [
         {"text": "Dalej tu pracujesz, więc "},

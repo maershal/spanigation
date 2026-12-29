@@ -46,6 +46,7 @@
       "es": "¿Os ___ salir a cenar esta noche?",
       "answer": "apetece",
       "distractors": ["apetecen", "apetecéis", "apetezco"],
+      "alsoRight": ["apetecería", "gustaría"],
       "pl": "Macie ochotę wyjść dziś wieczorem na kolację?",
       "whyPl": [
         {"text": "Podmiotem jest czynność, "},
@@ -76,6 +77,7 @@
       "es": "Nos ___ dos sillas para la cena.",
       "answer": "faltan",
       "distractors": ["falta", "faltamos", "faltáis"],
+      "alsoRight": ["hacen falta"],
       "pl": "Brakuje nam dwóch krzeseł na kolację.",
       "whyPl": [
         {"text": "Podmiotem są krzesła, więc "},
@@ -116,6 +118,7 @@
       "es": "A Luis y a mí nos gusta ___ los domingos.",
       "answer": "cocinar",
       "distractors": ["cocinamos", "cocinando", "que cocinamos"],
+      "alsoRight": ["guisar"],
       "pl": "Luis i ja lubimy gotować w niedziele.",
       "whyPl": [
         {"text": "Czynność, która się podoba, stoi w bezokoliczniku: "},
@@ -140,6 +143,7 @@
       "es": "Compramos demasiado y nos ___ tres botellas de vino.",
       "answer": "sobraron",
       "distractors": ["sobró", "sobramos"],
+      "alsoRight": ["quedaron", "han sobrado", "han quedado"],
       "pl": "Kupiliśmy/kupiłyśmy za dużo i zostały nam trzy butelki wina.",
       "whyPl": [
         {"text": "Sobrar", "es": true, "bold": true},
@@ -155,6 +159,7 @@
       "es": "¿Te ___ si abro la ventana?",
       "answer": "molesta",
       "distractors": ["molestan", "molestáis"],
+      "alsoRight": ["importa", "molestará"],
       "pl": "Będzie ci przeszkadzać, jeśli otworzę okno?",
       "whyPl": [
         {"text": "Podmiotem nie jest osoba, tylko cała sytuacja, więc 3. osoba liczby pojedynczej: "},
