@@ -2,6 +2,8 @@
 
 ## Po 0.3.0
 
+- „Dzisiaj” ma kartę „2 minuty gramatyki” z jednym krótkim ćwiczeniem, innym każdego dnia. „Wstecz” wraca z niego na „Dzisiaj”.
+- „Postępy” mają kartę „Co pamiętasz dłużej”: ile form przekroczyło w tym tygodniu 30 dni w pamięci, który czas najbardziej się poprawił i czy ubyło błędów akcentu. Najlepszą z tych wiadomości widać też na „Dzisiaj”.
 - Pozostałe osiem przewodników ma własny quiz „Jakie słowo pasuje?”: *se*, zdania z *si*, przymiotniki, rzeczowniki, pytania i przeczenia, zaimki osobowe, fałszywi przyjaciele i akcent. Razem 88 nowych zdań.
 - „Ćwicz” nie losuje już nowych form z całej biblioteki. Wybiera częste czasowniki w tych czasach, końcówkach i osobach, których jeszcze prawie nie ćwiczyłeś. Powtórki nadal mają pierwszeństwo, a „Zmień zestaw” decyduje o puli.
 - Zwykła runda zaczyna najwyżej 10 nowych form dziennie. Limit zmienia się w opcjach ćwiczeń (5, 10, 20, 30 albo bez limitu). Powtórek nie ogranicza, a „Ćwicz więcej nowych” na ekranie „Dzisiaj” pozwala go przekroczyć.

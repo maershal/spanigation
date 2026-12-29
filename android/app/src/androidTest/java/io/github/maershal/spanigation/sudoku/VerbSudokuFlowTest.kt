@@ -65,6 +65,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -98,6 +99,7 @@ class VerbSudokuFlowTest {
     private class MemorySudoku : VerbSudokuRepository {
         @Volatile var kept: DailySudokuProgress? = null
         @Volatile var isBroken = false
+        override val progress = flow { emit(kept) }
         override suspend fun load() = kept
         override suspend fun save(progress: DailySudokuProgress) {
             if (isBroken) throw IOException("Full")
