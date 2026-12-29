@@ -1,6 +1,6 @@
 # Plan historii na Ścieżce nauki
 
-Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańskiego, i Diego, jej hiszpański znajomy. Tekst odcinka 1 zaczęło Muse, a poprawił i sprawdził Claude. Od odcinka 2 tekst i opisy obrazków pisze Claude, a obrazki generuje właściciel w Muse. Plan jest roboczy, zatwierdzone są tylko teksty odcinków 1 i 2.
+Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańskiego, i Diego, jej hiszpański znajomy. Tekst odcinka 1 zaczęło Muse, a poprawił i sprawdził Claude. Od odcinka 2 tekst i opisy obrazków pisze Claude, a obrazki generuje właściciel w Muse. Plan jest roboczy, zatwierdzone są tylko teksty odcinków 1–3.
 
 1. **Segovia.** Ola przyjeżdża do Segowii, a nieznajoma kobieta zostawia jej niebieski klucz z kartką o dziewięciu miastach.
 2. **Consuegra.** Przy wiatrakach w Consuegrze Ola i Diego odkrywają, że ktoś już wcześniej szukał niebieskiego klucza.
@@ -25,3 +25,10 @@ Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańsk
 - s2: Inside a round white windmill with big wooden gears and a beam. Ola shows a blue key to Julián, who looks serious and surprised. Diego stands next to Ola.
 - s3: Inside the same windmill, at a small wooden table. A large open guest book with blank pages lies on the table. Diego happily points at an old postcard that shows a tall square stone lighthouse by the sea. Ola and Julián look at the postcard.
 - s4: Low sun in the evening in front of a white windmill. Ola and Diego stand in the centre, Ola holds the postcard, Diego shows her his phone with a blank screen. Far in the background, small, a man in a long navy coat closes a small yellow notebook with a blank cover, his face not visible.
+
+## Opisy obrazków odcinka 3
+
+- s1: Ola and Diego meet Carmen on a green headland by the sea. Behind them stands one tall square ancient stone lighthouse tower with a small lantern on top. Diego looks up at the tower with a happy face. Dark blue sea and rocks in the background.
+- s2: A cosy kitchen with a round wooden table. Ola holds out a large solid blue old-fashioned key towards Carmen, in the empty space between them, against a plain white wall. The key does not overlap anyone's clothes. Diego sits next to Ola. Through the window there is only the sea and rocks.
+- s3: The same kitchen table, seen closer. An open photo album lies in the centre. One large photo in it shows two smiling little girls and a woman holding a small yellow box. Ola points at one of the girls with a surprised face, Diego leans in, Carmen looks away towards the window with the sea.
+- s4: Evening on the coastal path, low yellow sun over the sea. Carmen stands in the centre and points along the path, Ola and Diego stand facing her and listen carefully. The square stone lighthouse with a lit lantern is in the background. No other people.

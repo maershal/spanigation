@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "id": "historia-03",
+  "milestone": 3,
+  "titleEs": "La farera de A Coruña",
+  "titlePl": "Latarniczka z A Coruñi",
+  "scenes": [
+    {
+      "id": "s1",
+      "placePl": "Przed Wieżą Herkulesa",
+      "lines": [
+        {
+          "id": "s1.01",
+          "speaker": "narrator",
+          "es": "Ola y Diego llegan a A Coruña en tren. Cerca del mar hay un faro muy antiguo.",
+          "pl": "Ola i Diego przyjeżdżają pociągiem do A Coruñi. Blisko morza stoi bardzo stara latarnia.",
+          "gap": null
+        },
+        {
+          "id": "s1.02",
+          "speaker": "Diego",
+          "es": "Cuando yo ___ pequeño, quería ser farero.",
+          "pl": "Kiedy byłem mały, chciałem zostać latarnikiem.",
+          "gap": {
+            "formId": "ser.impf.1sg",
+            "answer": "era",
+            "whyPl": "Diego opisuje, jaki był w dzieciństwie, a do opisu przeszłości służy imperfecto. Ser jest w nim nieregularny: yo era."
+          }
+        },
+        {
+          "id": "s1.03",
+          "speaker": "Ola",
+          "es": "¿En serio? ¿Y tú ___ libros sobre faros?",
+          "pl": "Naprawdę? I czytałeś książki o latarniach?",
+          "gap": {
+            "formId": "leer.impf.2sg",
+            "answer": "leías",
+            "whyPl": "Ola pyta o zwyczaj z dzieciństwa, dlatego imperfecto. Zwraca się do Diega (tú): leías."
+          }
+        },
+        {
+          "id": "s1.04",
+          "speaker": "narrator",
+          "es": "El faro se llama Torre de Hércules. Es de época romana y todavía funciona.",
+          "pl": "Latarnia nazywa się Wieża Herkulesa. Pochodzi z czasów rzymskich i nadal działa.",
+          "gap": null
+        },
+        {
+          "id": "s1.05",
+          "speaker": "narrator",
+          "es": "Una mujer mayor los saluda. Se llama Carmen.",
+          "pl": "Starsza kobieta wita się z nimi. Ma na imię Carmen.",
+          "gap": null
+        },
+        {
+          "id": "s1.06",
+          "speaker": "Carmen",
+          "es": "Yo antes ___ aquí. Cada noche encendía la luz.",
+          "pl": "Ja kiedyś tu pracowałam. Co noc zapalałam światło.",
+          "gap": {
+            "formId": "trabajar.impf.1sg",
+            "answer": "trabajaba",
+            "whyPl": "Słowa antes i cada noche mówią o dawnym zwyczaju, dlatego imperfecto. Carmen mówi o sobie: yo trabajaba."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "placePl": "Kuchnia w domu Carmen",
+      "lines": [
+        {
+          "id": "s2.01",
+          "speaker": "narrator",
+          "es": "Carmen los invita a su casa. Desde la cocina se ve el mar.",
+          "pl": "Carmen zaprasza ich do domu. Z kuchni widać morze.",
+          "gap": null
+        },
+        {
+          "id": "s2.02",
+          "speaker": "Ola",
+          "es": "Tenemos esta llave azul. Y en esta postal pone: «La farera lo sabe».",
+          "pl": "Mamy ten niebieski klucz. A na tej pocztówce jest napisane: „Latarniczka to wie”.",
+          "gap": null
+        },
+        {
+          "id": "s2.03",
+          "speaker": "Carmen",
+          "es": "La farera soy yo. Mi abuela ___ nueve llaves como esta.",
+          "pl": "Ta latarniczka to ja. Moja babcia miała dziewięć takich kluczy.",
+          "gap": {
+            "formId": "tener.impf.3sg",
+            "answer": "tenía",
+            "whyPl": "Carmen opisuje stan z przeszłości, a nie jedno zdarzenie, dlatego imperfecto. Podmiotem jest mi abuela: tenía."
+          }
+        },
+        {
+          "id": "s2.04",
+          "speaker": "Diego",
+          "es": "¿Nueve? ¿Y todas las llaves ___ la misma puerta?",
+          "pl": "Dziewięć? I wszystkie klucze otwierały te same drzwi?",
+          "gap": {
+            "formId": "abrir.impf.3pl",
+            "answer": "abrían",
+            "whyPl": "Diego pyta, do czego te klucze służyły, dlatego imperfecto. Podmiotem jest todas las llaves: abrían."
+          }
+        },
+        {
+          "id": "s2.05",
+          "speaker": "Carmen",
+          "es": "Sí. Mi hermana y yo siempre ___ por esa puerta, pero la abuela solo sonreía.",
+          "pl": "Tak. Moja siostra i ja ciągle pytałyśmy o te drzwi, ale babcia tylko się uśmiechała.",
+          "gap": {
+            "formId": "preguntar.impf.1pl",
+            "answer": "preguntábamos",
+            "whyPl": "Siempre mówi o czymś, co się powtarzało, dlatego imperfecto. Mi hermana y yo to „my”: preguntábamos, z akcentem nad pierwszym a."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "placePl": "Przy albumie ze zdjęciami",
+      "lines": [
+        {
+          "id": "s3.01",
+          "speaker": "narrator",
+          "es": "Carmen abre un álbum. En una foto hay dos niñas y una mujer con una caja.",
+          "pl": "Carmen otwiera album. Na jednym zdjęciu są dwie dziewczynki i kobieta z pudełkiem.",
+          "gap": null
+        },
+        {
+          "id": "s3.02",
+          "speaker": "Carmen",
+          "es": "Mucha gente ___ a nuestra casa y contaba su vida.",
+          "pl": "Dużo ludzi przychodziło do naszego domu i opowiadało o swoim życiu.",
+          "gap": {
+            "formId": "venir.impf.3sg",
+            "answer": "venía",
+            "whyPl": "To powtarzało się wiele razy, dlatego imperfecto. Gente znaczy „ludzie”, ale po hiszpańsku łączy się z liczbą pojedynczą: venía."
+          }
+        },
+        {
+          "id": "s3.03",
+          "speaker": "Diego",
+          "es": "¿Y quién recibía una llave?",
+          "pl": "A kto dostawał klucz?",
+          "gap": null
+        },
+        {
+          "id": "s3.04",
+          "speaker": "Carmen",
+          "es": "Solo las personas que ___ escuchar. No eran muchas.",
+          "pl": "Tylko osoby, które umiały słuchać. Nie było ich wiele.",
+          "gap": {
+            "formId": "saber.impf.3pl",
+            "answer": "sabían",
+            "whyPl": "Carmen opisuje, jakie były te osoby, dlatego imperfecto. Podmiotem jest las personas: sabían."
+          }
+        },
+        {
+          "id": "s3.05",
+          "speaker": "Ola",
+          "es": "¡Esta niña sonríe como la mujer de Segovia! ¿Quién es?",
+          "pl": "Ta dziewczynka uśmiecha się jak kobieta z Segowii! Kto to jest?",
+          "gap": null
+        },
+        {
+          "id": "s3.06",
+          "speaker": "narrator",
+          "es": "Carmen no contesta. Cierra el álbum y mira el mar.",
+          "pl": "Carmen nie odpowiada. Zamyka album i patrzy na morze.",
+          "gap": null
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "placePl": "Nad morzem, pod wieczór",
+      "lines": [
+        {
+          "id": "s4.01",
+          "speaker": "narrator",
+          "es": "Por la tarde, los tres pasean cerca del faro.",
+          "pl": "Późnym popołudniem wszyscy troje spacerują w pobliżu latarni.",
+          "gap": null
+        },
+        {
+          "id": "s4.02",
+          "speaker": "Carmen",
+          "es": "El año pasado vino un hombre. Mientras yo hablaba, él ___ en un cuaderno amarillo.",
+          "pl": "W zeszłym roku przyszedł tu pewien mężczyzna. Kiedy mówiłam, on pisał w żółtym notesie.",
+          "gap": {
+            "formId": "escribir.impf.3sg",
+            "answer": "escribía",
+            "whyPl": "Mientras łączy dwie czynności, które trwały w tym samym czasie, dlatego imperfecto. Podmiotem jest él: escribía."
+          }
+        },
+        {
+          "id": "s4.03",
+          "speaker": "Diego",
+          "es": "¡Es R.! Su frase estaba en el libro de visitas de Consuegra.",
+          "pl": "To R.! Jego zdanie było w księdze gości w Consuegrze.",
+          "gap": null
+        },
+        {
+          "id": "s4.04",
+          "speaker": "Carmen",
+          "es": "¿Vosotros ya lo ___?",
+          "pl": "Wy już go znaliście?",
+          "gap": {
+            "formId": "conocer.impf.2pl",
+            "answer": "conocíais",
+            "whyPl": "Carmen pyta o stan, który trwał już wcześniej, dlatego imperfecto. Mówi do dwóch osób (vosotros): conocíais."
+          }
+        },
+        {
+          "id": "s4.05",
+          "speaker": "Ola",
+          "es": "No, pero él también busca la puerta. En nuestro mapa, el cuarto punto es Granada.",
+          "pl": "Nie, ale on też szuka tych drzwi. Na naszej mapie czwarty punkt to Granada.",
+          "gap": null
+        },
+        {
+          "id": "s4.06",
+          "speaker": "Carmen",
+          "es": "Sí, allí estaba la cuarta llave. Él no escuchaba. Vosotros sí escucháis.",
+          "pl": "Tak, tam był czwarty klucz. On nie słuchał. A wy słuchacie.",
+          "gap": null
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "es": "¿Qué quería ser Diego de pequeño?",
+      "pl": "Kim Diego chciał zostać w dzieciństwie?",
+      "options": [
+        "Farero",
+        "Profesor",
+        "Médico"
+      ],
+      "correctIndex": 0,
+      "lineId": "s1.02",
+      "whyPl": "Diego mówi, że jako mały chłopiec chciał zostać latarnikiem."
+    },
+    {
+      "id": "q2",
+      "es": "¿Cuántas llaves tenía la abuela de Carmen?",
+      "pl": "Ile kluczy miała babcia Carmen?",
+      "options": [
+        "Una",
+        "Tres",
+        "Nueve"
+      ],
+      "correctIndex": 2,
+      "lineId": "s2.03",
+      "whyPl": "Carmen mówi, że jej babcia miała dziewięć takich kluczy."
+    },
+    {
+      "id": "q3",
+      "es": "¿Quién recibía una llave?",
+      "pl": "Kto dostawał klucz?",
+      "options": [
+        "Los turistas",
+        "Las personas que sabían escuchar",
+        "Los amigos de Diego"
+      ],
+      "correctIndex": 1,
+      "lineId": "s3.04",
+      "whyPl": "Carmen wyjaśnia, że klucz dostawały tylko osoby, które umiały słuchać."
+    },
+    {
+      "id": "q4",
+      "es": "¿De qué color era el cuaderno del hombre?",
+      "pl": "Jakiego koloru był notes mężczyzny?",
+      "options": [
+        "Azul",
+        "Blanco",
+        "Amarillo"
+      ],
+      "correctIndex": 2,
+      "lineId": "s4.02",
+      "whyPl": "Carmen pamięta, że mężczyzna pisał w żółtym notesie."
+    }
+  ]
+}
