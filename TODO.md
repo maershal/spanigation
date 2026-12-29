@@ -22,6 +22,13 @@
 - [ ] Zmierzyć start rundy na telefonie w wersji release. Na emulatorze (debug) pierwszy start po otwarciu bazy trwa ok. 1,2 s, a przed zmianą 1,3–1,6 s; budżet G02 to 1 s.
 - [ ] Właściciel, na telefonie: czy pierwsze rundy z pełnego zestawu nie są za trudne. Są w nich od razu różne czasy, także *subjuntivo* i rozkazy; „Zmień zestaw” zawęża pulę.
 
+## Po historii na Ścieżce (decyzja 360)
+- [x] Emulator: `StoryFlowTest`, `StoryNavigationTest` i `CourseFlowTest` (2026-12-29).
+- [ ] Właściciel, na telefonie: czytanie odcinka 1, odsłuch całej sceny i TalkBack.
+- [ ] Odcinek 2 (Consuegra, *perfecto* i *indefinido*): tekst i opisy obrazków są gotowe, czekają na zgodę właściciela i obrazki.
+- [ ] Zgoda na dopisek o historii w `docs/01-Wymagania.md`, wiersz „Dzisiaj” w mapie ekranów.
+- [ ] Ewentualnie zapamiętywać, które odcinki są przeczytane.
+
 ## Po spokojniejszym „Dzisiaj” i efektach (decyzje 356–357)
 - [x] Emulator: `PracticeFlowTest`, `QuizFlowTest`, `EffectsTest`, `DailyGrammarTest`, `DailyGrammarNavigationTest`, `MainActivityTest`, `SettingsRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest` (2026-12-29).
 - [ ] Zaraz po „Zakończ” „Dzisiaj” może mignąć stanem sprzed rundy. Sprawdzić na telefonie.

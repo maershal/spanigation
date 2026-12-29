@@ -62,7 +62,14 @@ private val NODE = 32.dp
 
 /** Every step of the path. Each of them can be opened, whatever has been passed before. */
 @Composable
-fun CoursePathScreen(state: CoursePathState, onOpen: (CourseStep) -> Unit, onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun CoursePathScreen(
+    state: CoursePathState,
+    onOpen: (CourseStep) -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    /** Numbers of milestones that have a story. */
+    storyMilestones: Set<Int> = emptySet(),
+) {
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.safeDrawingPadding().wrapContentWidth().widthIn(max = 560.dp).fillMaxWidth()) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), Arrangement.spacedBy(8.dp)) {
@@ -77,13 +84,13 @@ fun CoursePathScreen(state: CoursePathState, onOpen: (CourseStep) -> Unit, onBac
                     ShareBar(state.passedLevels, CourseCatalog.levels.size)
                 }
             }
-            if (state.steps != null) Steps(state.steps, state.currentIndex, onOpen)
+            if (state.steps != null) Steps(state.steps, state.currentIndex, storyMilestones, onOpen)
         }
     }
 }
 
 @Composable
-private fun Steps(steps: List<PathStep>, currentIndex: Int, onOpen: (CourseStep) -> Unit) {
+private fun Steps(steps: List<PathStep>, currentIndex: Int, storyMilestones: Set<Int>, onOpen: (CourseStep) -> Unit) {
     val list = rememberLazyListState()
     // Only when the path is opened. On the way back from a step the list stays where it was left.
     var hasScrolled by rememberSaveable { mutableStateOf(false) }
@@ -93,13 +100,14 @@ private fun Steps(steps: List<PathStep>, currentIndex: Int, onOpen: (CourseStep)
     }
     LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
         itemsIndexed(steps, key = { _, item -> item.step.id }) { index, item ->
-            StepRow(item, isFirst = index == 0, isLast = index == steps.lastIndex) { onOpen(item.step) }
+            val hasStory = item.step is CourseStep.Milestone && item.step.number in storyMilestones
+            StepRow(item, hasStory, isFirst = index == 0, isLast = index == steps.lastIndex) { onOpen(item.step) }
         }
     }
 }
 
 @Composable
-private fun StepRow(item: PathStep, isFirst: Boolean, isLast: Boolean, onClick: () -> Unit) {
+private fun StepRow(item: PathStep, hasStory: Boolean, isFirst: Boolean, isLast: Boolean, onClick: () -> Unit) {
     val line = LocalPalette.current.primary.copy(alpha = 0.25f)
     Row(
         modifier = Modifier
@@ -116,7 +124,7 @@ private fun StepRow(item: PathStep, isFirst: Boolean, isLast: Boolean, onClick: 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Node(item)
-        StepCard(item, Modifier.weight(1f), onClick)
+        StepCard(item, hasStory, Modifier.weight(1f), onClick)
     }
 }
 
@@ -152,7 +160,7 @@ private fun Node(item: PathStep) {
 }
 
 @Composable
-private fun StepCard(item: PathStep, modifier: Modifier, onClick: () -> Unit) {
+private fun StepCard(item: PathStep, hasStory: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val palette = LocalPalette.current
     val step = item.step
     val isCurrent = item.status == StepStatus.CURRENT
@@ -187,7 +195,7 @@ private fun StepCard(item: PathStep, modifier: Modifier, onClick: () -> Unit) {
                     Text(fullTitleOf(step), style = MaterialTheme.typography.titleMedium)
                     if (isCurrent) NowPill()
                 }
-                Text(detailsOf(item), style = MaterialTheme.typography.bodyMedium, color = palette.secondaryText)
+                Text(detailsOf(item, hasStory), style = MaterialTheme.typography.bodyMedium, color = palette.secondaryText)
                 if (isCurrent && step is CourseStep.Level && !item.lacksPack) {
                     Text(
                         text = stringResource(R.string.course_lesson_and_quizzes, questionsText(CourseMode.QUIZ.questions)),
@@ -215,7 +223,7 @@ private fun NowPill() {
 
 /** Examples of forms or the kind of a milestone, then the best result. */
 @Composable
-private fun detailsOf(item: PathStep) = buildAnnotatedString {
+private fun detailsOf(item: PathStep, hasStory: Boolean) = buildAnnotatedString {
     if (item.lacksPack) {
         append(stringResource(R.string.course_lacks_pack))
         return@buildAnnotatedString
@@ -223,6 +231,10 @@ private fun detailsOf(item: PathStep) = buildAnnotatedString {
     when (val step = item.step) {
         is CourseStep.Level -> append(spanish(step.examplesEs))
         is CourseStep.Milestone -> append(stringResource(R.string.course_in_sentences))
+    }
+    if (hasStory) {
+        append(" · ")
+        append(stringResource(R.string.course_with_story))
     }
     item.best?.let { best ->
         append(" · ")
