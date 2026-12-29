@@ -2,6 +2,7 @@
 
 ## Po 0.4.0
 
+- Kamień 2 „Ścieżki nauki” ma drugi odcinek historii, „Wiatraki z Consuegry”, z lukami w *perfecto* i *indefinido*.
 - We wpisywaniu „Jakie słowo pasuje?” przyjmuje też inne poprawne odpowiedzi, np. *importa* zamiast *molesta*. 62 zdania mają razem 119 takich odpowiedzi. Po trafieniu karta mówi, że wpis też tu pasuje.
 
 ## 0.4.0 — 2026-12-29
