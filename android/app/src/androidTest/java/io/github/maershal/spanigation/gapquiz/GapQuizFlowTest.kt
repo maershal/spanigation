@@ -22,6 +22,7 @@ import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -195,6 +196,47 @@ class GapQuizFlowTest {
         waitFor("Poprawne: 3 z 3")
         tap("Zakończ")
         compose.runOnIdle { assertEquals(1, finished) }
+    }
+
+    @Test
+    fun cheatSheetIsHelpBeforeTheAnswerAndFreeAfterIt() {
+        open(guideId = "g1")
+        val helped = current(1, 2)
+        cheatSheet()
+        waitFor("Ściąga otwarta przed odpowiedzią", substring = true)
+        restart()
+        waitFor("Ściąga otwarta przed odpowiedzią", substring = true)
+        closeCheatSheet()
+        waitFor("Z pomocą · wróci do powtórki")
+        assertEquals("Only an answer is stored", 0L, rows())
+        tap(helped.answer)
+        waitFor("Dobrze!")
+        assertEquals(listOf(0L, 1L, 0L), listOf("step", "answers", "hits").map { db.long("SELECT $it FROM grammar_reviews") })
+        tap("Dalej")
+
+        val alone = current(2, 2)
+        compose.onNodeWithText("Z pomocą · wróci do powtórki").assertDoesNotExist()
+        tap(alone.answer)
+        waitFor("Dobrze!")
+        cheatSheet()
+        compose.onNode(hasText("Ściąga otwarta przed odpowiedzią", substring = true)).assertDoesNotExist()
+        closeCheatSheet()
+        compose.onNodeWithText("Z pomocą · wróci do powtórki").assertDoesNotExist()
+        assertEquals(1L, db.long("SELECT hits FROM grammar_reviews WHERE questionId = '${alone.id}'"))
+        tap("Dalej")
+        waitFor("Poprawne: 2 z 2")
+        compose.onNodeWithContentDescription("Otwórz ściągę").assertDoesNotExist()
+    }
+
+    private fun cheatSheet() {
+        Thread.sleep(DOUBLE_TAP)
+        compose.onNodeWithContentDescription("Otwórz ściągę").performClick()
+        waitFor("Ściąga")
+    }
+
+    private fun closeCheatSheet() {
+        compose.onNode(hasText("Zamknij") and hasClickAction()).performClick()
+        compose.waitUntilDoesNotExist(hasText("Ściąga"), TIMEOUT)
     }
 
     @Test
@@ -484,8 +526,8 @@ class GapQuizFlowTest {
         open(
             guideId = "g2",
             reviews = object : GrammarReviewRepository by whole {
-                override suspend fun record(question: GapQuestion, answer: GapAnswer) =
-                    if (isFull) throw IOException() else whole.record(question, answer)
+                override suspend fun record(question: GapQuestion, answer: GapAnswer, isHelped: Boolean) =
+                    if (isFull) throw IOException() else whole.record(question, answer, isHelped)
             },
         )
         val question = current(1, 1)

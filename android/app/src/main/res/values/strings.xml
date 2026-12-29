@@ -321,6 +321,10 @@
     <string name="practice_show_meaning">Pokaż znaczenie</string>
     <string name="practice_accent_retry">Prawie! Sprawdź akcent i spróbuj jeszcze raz.</string>
     <string name="practice_hint">Podpowiedź</string>
+    <string name="cheat_sheet">Ściąga</string>
+    <string name="cheat_sheet_open">Otwórz ściągę</string>
+    <string name="cheat_sheet_all">Wszystkie tematy</string>
+    <string name="cheat_sheet_is_help">Ściąga otwarta przed odpowiedzią liczy się jako pomoc, więc to pytanie wróci do powtórki.</string>
     <string name="hint_no_build">Nie mamy jeszcze objaśnienia budowy tej formy.</string>
     <string name="hint_group">Czasownik na %1$s</string>
     <string name="hint_next_is_help">Następna podpowiedź pokaże, od czego zaczyna się czasownik. Karta wróci wtedy do powtórki.</string>
@@ -781,6 +785,7 @@
     <string name="sudoku_rules_rows">W wierszach jest sześć osób w pomieszanej kolejności. Każda występuje raz.</string>
     <string name="sudoku_rules_tenses">Kolumna to jeden czasownik w jednym z ośmiu czasów:</string>
     <string name="sudoku_rules_hints">Stoper nie ma limitu i staje, gdy opuszczasz ekran. Każda podpowiedź dodaje 30 sekund.</string>
+    <string name="sudoku_rules_cheat_sheet">Ściąga nie dodaje czasu, ale stoper idzie dalej.</string>
     <string name="sudoku_finished">Plansza ułożona</string>
     <string name="sudoku_result_time">Czas: %1$s</string>
     <string name="sudoku_result_hints">Podpowiedzi: %1$d</string>

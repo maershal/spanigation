@@ -46,9 +46,9 @@ class RoomGrammarReviewRepository(
     override suspend fun setTracked(guideId: String, isTracked: Boolean) =
         if (isTracked) dao.track(GrammarTrackedGuideEntity(guideId, clock.millis())) else dao.untrack(guideId)
 
-    override suspend fun record(question: GapQuestion, answer: GapAnswer): GrammarReviewState = database.withTransaction {
+    override suspend fun record(question: GapQuestion, answer: GapAnswer, isHelped: Boolean): GrammarReviewState = database.withTransaction {
         val previous = dao.review(question.id)?.toDomain()
-        GrammarReviewSchedule.next(previous, answer, today()).also { dao.put(it.toEntity(question)) }
+        GrammarReviewSchedule.next(previous, answer, today(), isHelped).also { dao.put(it.toEntity(question)) }
     }
 
     private fun today(): LocalDate = clock.instant().atZone(zone()).toLocalDate()

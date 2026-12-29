@@ -80,6 +80,9 @@ sealed interface GapQuizStep {
         val slip: AccentSlip?,
         /** Named after answering, unless the quiz was opened from it. */
         val guideId: String?,
+        /** The cheat sheet was opened before the answer, so a right one proves nothing. */
+        val isHelped: Boolean = false,
+        val isCheatSheetOpen: Boolean = false,
     ) : GapQuizStep
 
     /** [guideId] is the guide that the quiz was opened from. */
@@ -108,6 +111,10 @@ interface GapQuizActions {
     fun extraRound()
     fun useAllTopics()
     fun setTracked(guideId: String, isTracked: Boolean)
+
+    /** Before the answer it counts as help. */
+    fun openCheatSheet(questionId: String)
+    fun closeCheatSheet()
     fun retry()
 }
 
@@ -134,6 +141,8 @@ class GapQuizViewModel(
     /** Chosen by hand. Until then every question has a way of its own, see [methodOf]. */
     private var chosenMethod: GapMethod? = saved.get<String>(METHOD)?.let(GapMethod::valueOf)
     private var hasRetried = saved[RETRIED] ?: false
+    private var isHelped = saved[HELPED] ?: false
+    private var isCheatSheetOpen = saved[CHEAT_SHEET] ?: false
     private var problem: GapProblem? = null
     private var problemCount = 0
     private var isBusy = false
@@ -233,6 +242,27 @@ class GapQuizViewModel(
 
     override fun setTracked(guideId: String, isTracked: Boolean) = execute { reviews.setTracked(guideId, isTracked) }
 
+    override fun openCheatSheet(questionId: String) {
+        val current = round?.takeIf { it.current?.id == questionId && !isBusy && isSettled() } ?: return
+        // Kept before anything is shown.
+        if (current.answer == null) {
+            isHelped = true
+            saved[HELPED] = true
+        }
+        showCheatSheet(true)
+        show(current)
+    }
+
+    override fun closeCheatSheet() {
+        showCheatSheet(false)
+        round?.let(::show)
+    }
+
+    private fun showCheatSheet(isOpen: Boolean) {
+        isCheatSheetOpen = isOpen
+        saved[CHEAT_SHEET] = isOpen
+    }
+
     override fun retry() {
         if (content.value.step == GapQuizStep.Failed) load()
     }
@@ -281,7 +311,7 @@ class GapQuizViewModel(
     /** Leaving the screen does not stop the write, and a failed one leaves the question open. */
     private suspend fun grade(old: GapRound, answer: GapAnswer) {
         val question = checkNotNull(old.current)
-        val state = withContext(NonCancellable) { reviews.record(question, answer) }
+        val state = withContext(NonCancellable) { reviews.record(question, answer, isHelped) }
         states = states + (question.id to state)
         settle(old.give(answer))
     }
@@ -323,6 +353,9 @@ class GapQuizViewModel(
         if (!isKept && new.answer == null) {
             hasRetried = false
             saved[RETRIED] = false
+            isHelped = false
+            saved[HELPED] = false
+            showCheatSheet(false)
         }
         problem = null
         shownAt = TimeSource.Monotonic.markNow()
@@ -362,6 +395,8 @@ class GapQuizViewModel(
             answer = answer,
             slip = answer?.takeIf { it.method == GapMethod.TYPED }?.text?.let(question::accentSlip),
             guideId = question.guideId.takeIf { guideId == null },
+            isHelped = isHelped,
+            isCheatSheetOpen = isCheatSheetOpen,
         )
     }
 
@@ -395,6 +430,8 @@ class GapQuizViewModel(
         const val MOVING_ON = "gapMovingOn"
         const val METHOD = "gapMethod"
         const val RETRIED = "gapRetried"
+        const val HELPED = "gapHelped"
+        const val CHEAT_SHEET = "gapCheatSheet"
         const val ALL_TOPICS = "gapAllTopics"
 
         /** The same limit Android uses to tell a double tap from two taps. */

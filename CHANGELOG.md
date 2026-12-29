@@ -1,5 +1,9 @@
 # Historia zmian
 
+## Po 0.4.0
+
+- „Ściąga” w nagłówku każdego ćwiczenia: tabela końcówek, typowe nieregularności i słowa-sygnały czasu albo tabele z przewodnika, bez wychodzenia z karty. W „Ćwicz”, quizach i „Jakie słowo pasuje?” otwarta przed odpowiedzią liczy się jako pomoc, po odpowiedzi niczego nie zmienia. W zaliczeniu poziomu i w kamieniach „Ścieżki nauki” jej nie ma.
+
 ## 0.4.0 — 2026-12-29
 
 - „Jakie słowo pasuje?” pamięta odpowiedzi. Błędne zdanie wraca pierwsze w następnej rundzie, a dobre po coraz dłuższej przerwie (FSRS). Pojedyncza runda bierze najpierw błędy, potem zdania na dziś, a na końcu nowe.

@@ -51,6 +51,8 @@ import io.github.maershal.spanigation.ui.MainButton
 import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
+import io.github.maershal.spanigation.ui.cheatsheet.CheatSheetButton
+import io.github.maershal.spanigation.ui.cheatsheet.CheatTopic
 import io.github.maershal.spanigation.ui.grammar.DraftLabel
 import io.github.maershal.spanigation.ui.grammar.RelatedGuides
 import io.github.maershal.spanigation.ui.grammar.annotated
@@ -86,7 +88,10 @@ fun AllyScreen(
     // A new card and the summary start at the top of the page.
     key((step as? AllyStep.Card)?.position, step is AllyStep.Finished) {
         ScreenColumn(modifier, spacing = 12.dp) {
-            ScreenHeader(stringResource(R.string.ally_title), backLabel, onBack)
+            ScreenHeader(stringResource(R.string.ally_title), backLabel, onBack) {
+                // The guide of a card is named only with its solution.
+                if (step is AllyStep.Card) CheatSheetButton(CheatTopic.Guides)
+            }
             if (state.isDraft) DraftLabel()
             when (step) {
                 AllyStep.Loading -> Unit

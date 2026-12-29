@@ -62,6 +62,14 @@ class GrammarReviewScheduleTest {
     }
 
     @Test
+    fun rightAnswerWithHelpComesBackLikeAMistake() {
+        val long = state(4, today.plusDays(20))
+        for (previous in listOf(null, long)) for (answer in listOf(rightChoice, rightTyped, wrong)) {
+            assertEquals(GrammarReviewSchedule.next(previous, wrong, today), GrammarReviewSchedule.next(previous, answer, today, isHelped = true))
+        }
+    }
+
+    @Test
     fun rightAnswerNeverBringsTheDayCloser() {
         val far = state(5, today.plusDays(90))
         for (answer in listOf(rightChoice, rightTyped)) {

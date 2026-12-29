@@ -26,8 +26,9 @@ object GrammarReviewSchedule {
     /** How many questions not seen before a round about all chosen guides may bring. */
     const val NEW_IN_MIXED_ROUND = 5
 
-    fun next(previous: GrammarReviewState?, answer: GapAnswer, today: LocalDate): GrammarReviewState {
-        val rating = if (answer.isRight) answer.method.rating else Rating.FORGOTTEN
+    /** An answer given after help comes back like a mistake, as with verbs. */
+    fun next(previous: GrammarReviewState?, answer: GapAnswer, today: LocalDate, isHelped: Boolean = false): GrammarReviewState {
+        val rating = if (answer.isRight && !isHelped) answer.method.rating else Rating.FORGOTTEN
         val memory = Fsrs.next(previous?.memory, rating, today)
         val answers = (previous?.answers ?: 0) + 1
         val hits = previous?.hits ?: 0

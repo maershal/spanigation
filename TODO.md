@@ -569,3 +569,9 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Podłączyć zaległe powtórki gramatyki (GR03) jako pierwszy wybór karty „2 minuty gramatyki”.
 - [ ] Na telefonie właściciela: czy liczby w „Co pamiętasz dłużej” zgadzają się z odczuciem i czy „Dzisiaj” nie jest za długie.
 - [ ] Na telefonie z TalkBackiem: wiersz pod celem dnia, karta ćwiczenia i nazwa czasu w karcie postępu (hiszpański głos).
+
+## Po ściądze w ćwiczeniach
+- [x] Testy na emulatorze (2026-12-29): 267 z 267 w dziewięciu klasach.
+- [ ] Rozważyć dostęp do ściągi w „Ćwicz” bez przewijania, gdy klawiatura jest otwarta.
+- [ ] Na telefonie z TalkBackiem: fokus po otwarciu i zamknięciu ściągi oraz hiszpański głos w tabelach.
+- [ ] Właściciel: zgoda na dopisanie w `docs/01-Wymagania.md`, przy trwałej fladze pomocy: „Pomocą jest też ściąga otwarta przed odpowiedzią. W zaliczeniu poziomu i w kamieniach ściągi nie ma”.

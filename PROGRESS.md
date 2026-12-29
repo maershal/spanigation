@@ -17,6 +17,7 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 - „Podpowiedź” najpierw podaje typ zmiany i grupę czasownika, a za drugim razem początek odpowiedzi. Tylko drugi krok jest pomocą.
 - Ikona nad kartą otwiera opcje: ukryte znaczenie, zasada dla samego akcentu, tempo i samoczynne czytanie odpowiedzi, długość rundy. Bez głosu es-ES jest tam tylko rada, jak go zainstalować.
 - „Książka” na karcie pokazuje odmianę czasownika w danym czasie, budowę formy i notkę „O czasie”. Otwarta przed odpowiedzią liczy się jako pomoc, po odkryciu niczego nie zmienia.
+- „Ściąga” to ikona w nagłówku każdego ćwiczenia. Nad kartą pokazuje końcówki, typowe nieregularności i słowa-sygnały czasu albo tabele, grafiki i uwagi z przewodnika. W „Ćwicz”, quizach, „Jakie słowo pasuje?” i quizie kroku „Ścieżki nauki” otwarta przed odpowiedzią liczy się jako pomoc. W zaliczeniu poziomu i w kamieniach jej nie ma.
 - „Posłuchaj” czyta głosem es-ES działającym offline. Bez takiego głosu przycisku nie ma.
 - Każda odpowiedź i wpisywany tekst są na bieżąco zapisywane w bazie, więc przerwana runda wraca w to samo miejsce. Tekst znika z bazy, gdy przestaje być potrzebny; nieudany zapis widać na karcie i można go ponowić.
 - Talia jest zatwierdzona na podstawie raportu subagenta `spanish-checker` i działa w wersji próbnej oraz codziennej. Zgoda dotyczy tylko tego wydania; nowsze zatwierdzone aplikacja proponuje w imporcie, a sama niczego nie podmienia. Walencja i Madryt nie są wczytywane.
@@ -1751,5 +1752,27 @@ Wykonane lokalnie:
 - `spanish-checker` dwa razy. Po pierwszym odpadło 19 zdań, w tym wszystkie, w których czas miało wskazywać samo *ya*. Dwie poprawki z drugiego raportu naniesiono dokładnie według jego propozycji, bez trzeciego sprawdzenia.
 
 Na emulatorze, na `3e0e118`: 70 z 71 testów z `StarterDeckTest`, `QuizFlowTest` i `MainActivityTest`. Jeden nowy test szukał objaśnienia bez słowa „Dlaczego?”; test poprawiono. Karta na 320 dp z tekstem 200% w obu motywach się nie ucina, a jej opis po tej próbie skrócono. Na `f28545f`: 51 z 52 testów z `QuizFlowTest` i `MainActivityTest`; drugi nowy test mylił przycisk z nowym opisem i też jest poprawiony. Na `b5e6faf`: `QuizFlowTest` 31 z 31.
+
+Niewykonane: TalkBack, próba na telefonie.
+
+## Ściąga w ćwiczeniach (2026-12-29)
+
+[Decyzja](DECISIONS.md) 355. Baza, wymagania w `docs/` i treść hiszpańska bez zmian. Ściąga pokazuje tylko zatwierdzone już tabele i przewodniki, dlatego `spanish-checker` nie był potrzebny.
+
+- W „Ćwicz”, quizach i quizie kroku „Ścieżki nauki” pomoc jest zapisana, zanim ściąga cokolwiek pokaże. Ukryty czas nie jest zdradzany: otwiera się lista wszystkich czasów.
+- W „Jakie słowo pasuje?” też jest pomocą: dobra odpowiedź po ściądze wraca do powtórki jak błąd.
+- „Sojusznik czy zdrajca?”, „Domino”, Sudoku i „Krzyżówka” nie mają ocen, więc tam ściąga niczego nie zmienia. W Sudoku nie dodaje czasu, ale stoper idzie dalej.
+- W zaliczeniu poziomu i w kamieniach nie ma przycisku, a model ekranu także odmawia otwarcia.
+- Poniżej 388 dp szerokości wybór sposobu odpowiadania w „Ćwicz” ma własny wiersz (dotąd poniżej 360 dp).
+
+Wykonane lokalnie:
+- 646 testów jednostkowych po połączeniu z `main` z powtórkami gramatyki, lint, `assembleDebug` i kompilacja testów na emulator, bez błędów.
+- Na symulowanym Androidzie (Robolectric), poza repozytorium, po połączeniu z `main`: 113 ze 117 testów quizów, Ścieżki, ściągi w „Ćwicz”, ćwiczeń, Sudoku i Krzyżówki. Trzy testy stopera z `VerbSudokuFlowTest` nie przechodzą tam także na `main` z 2026-12-28 bez tej zmiany. `QuizFlowTest.permissionGivenAfterAnsweringUnlocksTheSwitch` raz przekroczył czas, a uruchomiony osobno przeszedł.
+- Po dodaniu pomocy w „Jakie słowo pasuje?”: `GapQuizFlowTest` i `CrosswordFlowTest` na Robolectric w całości.
+- Zrzuty ekranu obejrzane w jasnym i ciemnym motywie oraz na 320 dp z tekstem 200%.
+
+Na emulatorze, na `293dbde` (2026-12-29): 267 z 267 testów z `PracticeFlowTest`, `QuizFlowTest`, `CourseFlowTest`, `GapQuizFlowTest`, `AllyFlowTest`, `DominoFlowTest`, `VerbSudokuFlowTest`, `CrosswordFlowTest` i `MainActivityTest`. Ręcznie: ściąga w „Ćwicz” się przewija, „Wstecz” zamyka tylko ją, a wpisany tekst i karta zostają. „Zaliczenie” poziomu nie ma ikony.
+
+Do rozważenia: w „Ćwicz” z otwartą klawiaturą ikona w nagłówku i napis „Z pomocą” są poza widokiem, dopóki nie przewinie się ekranu.
 
 Niewykonane: TalkBack, próba na telefonie.

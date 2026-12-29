@@ -60,6 +60,9 @@ import io.github.maershal.spanigation.ui.ScreenColumn
 import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
+import io.github.maershal.spanigation.ui.cheatsheet.CheatSheet
+import io.github.maershal.spanigation.ui.cheatsheet.CheatSheetButton
+import io.github.maershal.spanigation.ui.cheatsheet.CheatTopic
 import io.github.maershal.spanigation.ui.grammar.DraftLabel
 import io.github.maershal.spanigation.ui.grammar.RelatedGuides
 import io.github.maershal.spanigation.ui.grammar.annotated
@@ -105,7 +108,12 @@ fun GapQuizScreen(
     // A new question and the summary start at the top of the page, and a new question with an empty field.
     key((step as? GapQuizStep.Question)?.question?.id, step::class) {
         ScreenColumn(spacing = 12.dp) {
-            ScreenHeader(stringResource(R.string.gap_quiz_title), backLabel, onBack)
+            ScreenHeader(stringResource(R.string.gap_quiz_title), backLabel, onBack) {
+                if (step is GapQuizStep.Question) CheatSheetButton { actions.openCheatSheet(step.question.id) }
+            }
+            if (step is GapQuizStep.Question && step.isCheatSheetOpen) {
+                CheatSheet(CheatTopic.Guide(step.question.guideId), countsAsHelp = step.answer == null, onClose = actions::closeCheatSheet)
+            }
             if (state.isDraft) DraftLabel()
             // At the top, where it is also seen above an open keyboard.
             if (state.saveFailed) SaveFailed()
@@ -206,6 +214,15 @@ private fun Question(
             WholeSentence(FilledSentence(question.before, question.answer, question.after), sentence)
         }
         Text(question.pl, textAlign = TextAlign.Center)
+    }
+    if (step.isHelped) {
+        Text(
+            text = stringResource(R.string.practice_helped),
+            color = LocalPalette.current.help,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
     if (!isTyping) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -385,6 +402,8 @@ private object NoActions : GapQuizActions {
     override fun listen(text: String) = Unit
     override fun repeatWrong() = Unit
     override fun newRound() = Unit
+    override fun openCheatSheet(questionId: String) = Unit
+    override fun closeCheatSheet() = Unit
     override fun retry() = Unit
 }
 

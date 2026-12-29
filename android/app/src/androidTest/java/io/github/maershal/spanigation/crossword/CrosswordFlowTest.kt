@@ -26,6 +26,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
@@ -166,6 +167,16 @@ class CrosswordFlowTest {
         waitFor(hasText("Dzienna · wpisane 0 z ${board.entries.size}"))
         val entry = board.entries.first()
         waitFor(row(board, 0) and hasText("${entry.word.length} liter", substring = true) and hasText("niewpisane", substring = true))
+    }
+
+    @Test
+    fun cheatSheetLeavesTheBoardAsItIs() {
+        val board = openedBoard()
+        compose.onNodeWithContentDescription("Otwórz ściągę").performClick()
+        waitFor(hasText("Ściąga"))
+        tap("Zamknij")
+        compose.waitUntilDoesNotExist(hasText("Ściąga"), TIMEOUT)
+        waitFor(hasText("Dzienna · wpisane 0 z ${board.entries.size}"))
     }
 
     @Test

@@ -90,6 +90,8 @@ import io.github.maershal.spanigation.ui.ScreenHeader
 import io.github.maershal.spanigation.ui.SideButton
 import io.github.maershal.spanigation.ui.SpanishLocale
 import io.github.maershal.spanigation.ui.TenseTile
+import io.github.maershal.spanigation.ui.cheatsheet.CheatSheetButton
+import io.github.maershal.spanigation.ui.cheatsheet.CheatTopic
 import io.github.maershal.spanigation.ui.confusion.StartNotice
 import io.github.maershal.spanigation.ui.polishPlural
 import io.github.maershal.spanigation.ui.practice.AboveKeyboard
@@ -124,7 +126,9 @@ fun CrosswordScreen(
     // Another board starts at the top of the page.
     key(state.tab, (content as? CrosswordContent.Board)?.number) {
         ScreenColumn(modifier, spacing = 12.dp) {
-            ScreenHeader(stringResource(R.string.crossword_title), backLabel, onBack)
+            ScreenHeader(stringResource(R.string.crossword_title), backLabel, onBack) {
+                if (content is CrosswordContent.Board) CheatSheetButton(CheatTopic.Tenses)
+            }
             SideBySide { itemModifier ->
                 for (tab in CrosswordTab.entries) {
                     val name = if (tab == CrosswordTab.DAILY) R.string.crossword_daily else R.string.crossword_custom

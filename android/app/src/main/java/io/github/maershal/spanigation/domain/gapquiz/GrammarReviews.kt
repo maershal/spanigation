@@ -66,14 +66,14 @@ interface GrammarReviewRepository {
     /** A guide that is no longer [isTracked] keeps what is known about its questions. */
     suspend fun setTracked(guideId: String, isTracked: Boolean)
 
-    /** Call it once for every answer. */
-    suspend fun record(question: GapQuestion, answer: GapAnswer): GrammarReviewState
+    /** Call it once for every answer. A right one given with help is no proof, see [GrammarReviewSchedule.next]. */
+    suspend fun record(question: GapQuestion, answer: GapAnswer, isHelped: Boolean = false): GrammarReviewState
 }
 
 object NoGrammarReviews : GrammarReviewRepository {
     override val reviews: Flow<GrammarReviews> = flowOf(GrammarReviews(LocalDate.ofEpochDay(0)))
     override val overview: Flow<GrammarOverview> = flowOf(GrammarOverview())
     override suspend fun setTracked(guideId: String, isTracked: Boolean) = Unit
-    override suspend fun record(question: GapQuestion, answer: GapAnswer): GrammarReviewState =
-        GrammarReviewSchedule.next(null, answer, LocalDate.ofEpochDay(0))
+    override suspend fun record(question: GapQuestion, answer: GapAnswer, isHelped: Boolean): GrammarReviewState =
+        GrammarReviewSchedule.next(null, answer, LocalDate.ofEpochDay(0), isHelped)
 }
