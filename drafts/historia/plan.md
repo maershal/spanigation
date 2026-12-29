@@ -1,6 +1,6 @@
 # Plan historii na Ścieżce nauki
 
-Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańskiego, i Diego, jej hiszpański znajomy. Tekst odcinka 1 zaczęło Muse, a poprawił i sprawdził Claude. Od odcinka 2 tekst i opisy obrazków pisze Claude, a obrazki generuje właściciel w Muse. Plan jest roboczy, zatwierdzone są tylko teksty odcinków 1–5.
+Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańskiego, i Diego, jej hiszpański znajomy. Tekst odcinka 1 zaczęło Muse, a poprawił i sprawdził Claude. Od odcinka 2 tekst i opisy obrazków pisze Claude, a obrazki generuje właściciel w Muse. Plan jest roboczy, zatwierdzone są tylko teksty odcinków 1–6.
 
 1. **Segovia.** Ola przyjeżdża do Segowii, a nieznajoma kobieta zostawia jej niebieski klucz z kartką o dziewięciu miastach.
 2. **Consuegra.** Przy wiatrakach w Consuegrze Ola i Diego odkrywają, że ktoś już wcześniej szukał niebieskiego klucza.
@@ -46,3 +46,10 @@ Jeden odcinek na kamień milowy. Bohaterowie: Ola, Polka ucząca się hiszpańsk
 - s2: Daytime. Ola and Diego walk across a long narrow iron footbridge high above a rocky gorge. Ola holds the railing and looks nervous, Diego smiles and points ahead. In front of them, on the edge of a cliff, old houses with wooden balconies hang over the gorge.
 - s3: A bright white museum room with wooden beams, daylight in the window and a view of the rocky gorge. Pilar holds an open small wooden box, the box is empty. Ola shows her a blue key the size of a hand, held low in front of a plain white wall. Diego stands behind Ola. An old open wardrobe in the background.
 - s4: Late afternoon, low yellow sun, the same iron footbridge. Diego kneels and holds a crumpled map with a surprised face, Ola stands next to him and looks at it. The map has only simple blue shapes. Far away at the end of the bridge, small, a man in a long navy coat walks away, seen from behind.
+
+## Opisy obrazków odcinka 6
+
+- s1: Noon, plain light sky. Ola and Diego sit on a stone bench in a large square with golden sandstone arcades on all sides. Diego holds a finger to his lips, his mouth visible. Ola looks up and daydreams, above her a white thought cloud with a simple half-open blue door in it. A few simple people walk far away.
+- s2: Daytime, in front of a tall golden sandstone wall with simple carved ornaments. Lucía points up at a small stone frog that sits on a stone skull, part of the carved wall, large enough to see clearly. Ola and Diego look up at the frog and smile.
+- s3: An old library in daylight, tall wooden bookshelves with plain books, a window with a view of golden sandstone buildings. Lucía shows a large old open book on a wooden table. On its pages there is only a simple drawing of a blue door, no text. Ola and Diego stand on both sides of her and look at it with surprise.
+- s4: Evening, dark navy sky with a full yellow moon. Ola, Diego and Lucía walk and talk on an old low Roman stone bridge with round arches over a calm river. Far behind them on the bridge, small, stands a man in a long navy coat with a closed yellow notebook, his face hidden in shadow. In the background a golden cathedral with a tower and a dome.

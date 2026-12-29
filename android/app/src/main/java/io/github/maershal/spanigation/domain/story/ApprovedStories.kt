@@ -10,4 +10,5 @@ val APPROVED_STORIES: Map<String, String> = mapOf(
     "historia-03" to "4e77bfbe4b2712f3dc87e953a7ca9a39a85a37926372bd946716f2dbb7e1d3a5",
     "historia-04" to "33aff0650bd4624125d38cc1e7d7fff2f1c4e5639d9b478a10f6dbe8fa500140",
     "historia-05" to "5d73f1d499cf9e039a83f5a027046a6721ad2f32fc8e02a52bccecde0985e768",
+    "historia-06" to "19782db0ae060c6714a40de2edc6c746aafb5fc7abd4210a79801ad22a4aac4e",
 )

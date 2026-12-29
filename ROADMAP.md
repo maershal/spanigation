@@ -71,7 +71,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 49. **Powtórki gramatyki (GR03).** „Jakie słowo pasuje?” z kolejką FSRS i wpisywaniem, „Powtórz gramatykę” i „Opanowane” w Poradniku ([decyzja](DECISIONS.md) 354). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela. Inne poprawne odpowiedzi do wpisywania ([decyzja](DECISIONS.md) 361) mają treść przyjętą przez właściciela.
 50. **Ściąga w ćwiczeniach.** Tabele czasów i przewodników w każdym ćwiczeniu, bez zaliczeń; przed odpowiedzią jako pomoc ([decyzja](DECISIONS.md) 355). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
 51. **Spokojniejsze „Dzisiaj” i efekty po odpowiedzi.** Długość rundy nad „Ćwicz”, mniej skrótów, płytki wpadające po kolei, wibracja i siłacz po rundzie ([decyzje](DECISIONS.md) 356–357). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
-52. **Historia na Ścieżce nauki.** Odcinki 1 „Niebieski klucz z Segowii”, 2 „Wiatraki z Consuegry”, 3 „Latarniczka z A Coruñi”, 4 „Nowe zdanie w Granadzie” i 5 „Zgubiona mapa w Cuence” przy kamieniach 1–5, z obrazkami, lukami i pytaniami ([decyzja](DECISIONS.md) 360), są w kodzie. Czekają na odbiór właściciela. Odcinki 6–9 powstaną po kolei, każdy z osobną zgodą ([plan](drafts/historia/plan.md)).
+52. **Historia na Ścieżce nauki.** Odcinki 1 „Niebieski klucz z Segowii”, 2 „Wiatraki z Consuegry”, 3 „Latarniczka z A Coruñi”, 4 „Nowe zdanie w Granadzie”, 5 „Zgubiona mapa w Cuence” i 6 „Sekret Salamanki” przy kamieniach 1–6, z obrazkami, lukami i pytaniami ([decyzja](DECISIONS.md) 360), są w kodzie. Czekają na odbiór właściciela. Odcinki 7–9 powstaną po kolei, każdy z osobną zgodą ([plan](drafts/historia/plan.md)).
 
 ## Przygotowanie treści
 
