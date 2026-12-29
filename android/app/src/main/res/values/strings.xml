@@ -146,6 +146,7 @@
     <string name="today_grammar_domino">Zmień osobę w zdaniu i znajdź, co jeszcze się przestawi.</string>
     <string name="today_grammar_ally">Czy polska podpowiedź pomoże, czy wpuści w maliny?</string>
     <string name="today_grammar_sudoku">Dzisiejsza plansza.</string>
+    <string name="today_grammar_crossword">Wpisz formy, które się krzyżują.</string>
     <string name="today_grammar_start">Zacznij</string>
     <string name="today_grammar_other">Inne ćwiczenie</string>
     <string name="cards_one">%1$d karta</string>

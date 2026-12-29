@@ -96,6 +96,8 @@ Emulator (API 37) na `fa3af24`, 181 z 181 w pierwszym przebiegu: `StatsDaoTest` 
 
 Wcześniejszy przebieg na `c877b43` dał 198 z 213. Jeden błąd był w tej zmianie (powtórzony tekst w „Postępach”) i jest poprawiony. Pozostałe 14 (klawiatura, fokus okna, czas oczekiwania) się nie powtórzyło; prawdopodobną przyczyną był komunikat systemu na przeciążonym emulatorze. W tamtym przebiegu przeszły też `EndRoundTest`, `CourseFlowTest`, testy Sudoku i nawigacji luk, Domina i „Sojusznik czy zdrajca?”. Po połączeniu z `main` na emulatorze ich nie powtórzono.
 
+Krzyżówka w rotacji karty (2026-12-29, [decyzja](DECISIONS.md) 353): 633 testy jednostkowe, lint bez błędów, `assembleDebug` i kompilacja testów na emulator. W Robolectric, poza repozytorium, przeszły `DailyGrammarNavigationTest` 2, `DailyGrammarTest` 5, `HardestFormTest` 2 i trzy klasy krzyżówki 21. Emulator (API 37) na `79f78ce`, 29 z 29 w pierwszym przebiegu: `DailyGrammarNavigationTest` 2, `DailyGrammarTest` 5, trzy klasy krzyżówki 21, `VerbSudokuNavigationTest` 1. Potem dołączono tylko `main` z PR 129. `ProgressFlowTest`, `PracticeFlowTest` i `StatsDaoTest` po dodaniu krzyżówki nie były powtarzane.
+
 Wymagające właściciela: próba na telefonie i TalkBack.
 
 ## „Dodaj wszystkie” w imporcie (2026-12-26)

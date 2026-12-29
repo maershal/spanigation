@@ -118,12 +118,13 @@ fun CrosswordScreen(
     onImport: () -> Unit,
     onResumeRound: () -> Unit,
     modifier: Modifier = Modifier,
+    @StringRes backLabel: Int = R.string.quiz_back,
 ) {
     val content = state.content
     // Another board starts at the top of the page.
     key(state.tab, (content as? CrosswordContent.Board)?.number) {
         ScreenColumn(modifier, spacing = 12.dp) {
-            ScreenHeader(stringResource(R.string.crossword_title), R.string.quiz_back, onBack)
+            ScreenHeader(stringResource(R.string.crossword_title), backLabel, onBack)
             SideBySide { itemModifier ->
                 for (tab in CrosswordTab.entries) {
                     val name = if (tab == CrosswordTab.DAILY) R.string.crossword_daily else R.string.crossword_custom

@@ -66,7 +66,7 @@ Numery etapów się nie zmieniają. W1–W6 to uzgodnione wymagania ([decyzje](D
 44. **Dobór nowych form według przydatności.** Wolne miejsca w „Ćwicz” zajmują częste czasowniki w mało ćwiczonych wzorcach ([decyzja](DECISIONS.md) 346). W kodzie, po testach i pomiarze na emulatorze. Czeka na odbiór właściciela.
 45. **Dzienny limit nowych form.** Do 10 nowych form dziennie, z wyborem w opcjach ćwiczeń ([decyzja](DECISIONS.md) 347). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
 46. **Runda na czas i rytm kart.** Rundy na 3, 5 i 10 minut dobrane do tempa, łatwe karty na początku i na końcu ([decyzje](DECISIONS.md) 348–349). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
-47. **Gramatyka dnia i dowód postępu.** Karta „2 minuty gramatyki” na „Dzisiaj” i karta „Co pamiętasz dłużej” w „Postępach” ([decyzja](DECISIONS.md) 350). W kodzie, czeka na odbiór właściciela.
+47. **Gramatyka dnia i dowód postępu.** Karta „2 minuty gramatyki” na „Dzisiaj” i karta „Co pamiętasz dłużej” w „Postępach” ([decyzje](DECISIONS.md) 350 i 353). W kodzie, czeka na odbiór właściciela.
 48. **Krzyżówka.** Dzienna i dowolna plansza 9×9 z form czasowników ([decyzja](DECISIONS.md) 351). W kodzie, po testach na emulatorze. Czeka na odbiór właściciela.
 
 ## Przygotowanie treści
