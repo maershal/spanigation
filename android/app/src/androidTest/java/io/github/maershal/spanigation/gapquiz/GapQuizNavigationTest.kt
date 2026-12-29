@@ -16,6 +16,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.MainActivity
 import io.github.maershal.spanigation.SpanigationApplication
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
+import io.github.maershal.spanigation.domain.exercises.APPROVED_EXERCISES
 import io.github.maershal.spanigation.domain.gapquiz.GapQuestion
 import io.github.maershal.spanigation.waitForFirstLoad
 import kotlinx.coroutines.runBlocking
@@ -36,21 +37,27 @@ class GapQuizNavigationTest {
     fun waitForTheLibrary() = compose.activity.waitForFirstLoad()
 
     @Test
-    fun wholeQuizOfAGuideReturnsThereAndChangesNothingInTheDatabase() {
+    fun wholeQuizOfAGuideReturnsThereAndChangesNothingInTheDatabase() = wholeQuiz("muy-czy-mucho", "Muy czy mucho")
+
+    @Test
+    fun guideAboutSeHasItsOwnQuiz() = wholeQuiz("rozne-znaczenia-se", "Różne znaczenia se")
+
+    private fun wholeQuiz(guideId: String, title: String) {
         val before = stored()
         openSection("Poradnik")
-        tap("Muy czy mucho", substring = true)
-        waitFor(hasText("Muy czy mucho") and isHeading())
+        tap(title, substring = true)
+        waitFor(hasText(title) and isHeading())
         tap("Rozpocznij quiz")
         waitFor(hasText("Jakie słowo pasuje?") and isHeading())
         for (number in 1..10) {
             waitFor(hasText("Zdanie $number z 10"))
-            tap(current("muy-czy-mucho").answer)
+            if ("guide-quiz-$guideId" !in APPROVED_EXERCISES) waitFor(hasText("Szkic do sprawdzenia"))
+            tap(current(guideId).answer)
             tap("Dalej")
         }
         waitFor(hasText("Poprawne: 10 z 10"))
         tap("Zakończ")
-        waitFor(hasText("Muy czy mucho") and isHeading())
+        waitFor(hasText(title) and isHeading())
         assertEquals(before, stored())
     }
 

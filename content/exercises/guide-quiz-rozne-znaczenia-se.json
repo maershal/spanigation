@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-rozne-znaczenia-se",
+  "guideId": "rozne-znaczenia-se",
+  "questions": [
+    {
+      "id": "rozne-znaczenia-se.dientes",
+      "es": "Mi hijo ___ los dientes antes de acostarse.",
+      "answer": "se lava",
+      "distractors": ["lava", "me lava"],
+      "pl": "Mój syn myje zęby przed pójściem spać.",
+      "whyPl": [
+        {"text": "Myje je sobie, więc potrzebny jest zaimek 3. osoby: "},
+        {"text": "se lava", "es": true, "bold": true},
+        {"text": ". Samo "},
+        {"text": "lava", "es": true, "bold": true},
+        {"text": " znaczy, że myje coś lub kogoś innego."}
+      ]
+    },
+    {
+      "id": "rozne-znaczenia-se.cartas",
+      "es": "De jóvenes, mis abuelos ___ cartas.",
+      "answer": "se escribían",
+      "distractors": ["escribían", "les escribían", "nos escribían"],
+      "pl": "W młodości moi dziadkowie pisali do siebie listy.",
+      "whyPl": [
+        {"text": "Nawzajem: on do niej, a ona do niego. W 3. osobie mówi o tym "},
+        {"text": "se", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "rozne-znaczenia-se.universidad",
+      "es": "Ana y yo ___ desde la universidad.",
+      "answer": "nos conocemos",
+      "distractors": ["se conocen", "conocemos", "os conocéis"],
+      "pl": "Ana i ja znamy się od czasów studiów.",
+      "whyPl": [
+        {"text": "Ana y yo", "es": true, "bold": true},
+        {"text": " to „my”, więc „się” to tutaj "},
+        {"text": "nos", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "Se", "es": true, "bold": true},
+        {"text": " zostaje dla 3. osoby."}
+      ]
+    },
+    {
+      "id": "rozne-znaczenia-se.fiesta",
+      "es": "Luis estaba cansado y ___ de la fiesta sin despedirse.",
+      "answer": "se fue",
+      "distractors": ["fue", "le fue"],
+      "pl": "Luis był zmęczony i wyszedł z imprezy bez pożegnania.",
+      "whyPl": [
+        {"text": "Irse", "es": true, "bold": true},
+        {"text": " to „wyjść, odejść”. Samo "},
+        {"text": "fue", "es": true, "bold": true},
+        {"text": " mówi, dokąd ktoś poszedł, np. "},
+        {"text": "fue a la fiesta", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "rozne-znaczenia-se.pelicula",
+      "es": "La película era tan aburrida que mi padre ___ a los diez minutos.",
+      "answer": "se durmió",
+      "distractors": ["durmió", "le durmió"],
+      "pl": "Film był tak nudny, że mój tata zasnął po dziesięciu minutach.",
+      "whyPl": [
+        {"text": "Dormirse", "es": true, "bold": true},
+        {"text": " to „zasnąć”. Samo "},
+        {"text": "durmió", "es": true, "bold": true},
+        {"text": " znaczy „spał”."}
+      ]
+    },
+    {
+      "id": "rozne-znaczenia-se.ventana",
+      "es": "Mi hermana siempre ___ con la ventana abierta.",
+      "answer": "duerme",
+      "distractors": ["se duerme", "le duerme"],
+      "pl": "Moja siostra zawsze śpi przy otwartym oknie.",
+      "whyPl": [
+        {"text": "Mówisz, że śpi, a nie że zasypia, więc "},
+        {"text": "dormir", "es": true, "bold": true},
+        {"text": " bez zaimka. "},
+        {"text": "Se duerme", "es": true, "bold": true},
+        {"text": " znaczy „zasypia”."}
+      ]
+    },
+    {
+      "id": "rozne-znaczenia-se.catalan",
+      "es": "En este pueblo ___ catalán.",
+      "answer": "se habla",
+      "distractors": ["habla", "se hablan"],
+      "pl": "W tym miasteczku mówi się po katalońsku.",
+      "whyPl": [
+        {"text": "Mowa o ludziach w ogóle, więc "},
+        {"text": "se", "es": true, "bold": true},
+        {"text": " i 3. osoba. Język jest jeden, dlatego "},
+        {"text": "habla", "es": true, "bold": true},
+        {"text": ", a nie "},
+        {"text": "hablan", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "rozne-znaczenia-se.pisos",
+      "es": "En esta calle ___ dos pisos.",
+      "answer": "se alquilan",
+      "distractors": ["se alquila", "alquila"],
+      "pl": "Na tej ulicy są dwa mieszkania do wynajęcia.",
+      "whyPl": [
+        {"text": "Czasownik dopasowuje się do rzeczy. Mieszkania są dwa, więc "},
+        {"text": "se alquilan", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "rozne-znaczenia-se.diccionario",
+      "es": "Julia necesitaba el diccionario, así que ___ ayer.",
+      "answer": "se lo di",
+      "distractors": ["le lo di", "lo se di"],
+      "pl": "Julia potrzebowała słownika, więc wczoraj jej go dałem/dałam.",
+      "whyPl": [
+        {"text": "Przed "},
+        {"text": "lo", "es": true, "bold": true},
+        {"text": " zaimek "},
+        {"text": "le", "es": true, "bold": true},
+        {"text": " zmienia się w "},
+        {"text": "se", "es": true, "bold": true},
+        {"text": ". Najpierw komu, potem co: "},
+        {"text": "se lo", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "rozne-znaczenia-se.movil",
+      "es": "Ayer ___ el móvil al suelo y se rompió la pantalla.",
+      "answer": "se me cayó",
+      "distractors": ["me se cayó", "me caí"],
+      "pl": "Wczoraj telefon upadł mi na podłogę i stłukł się ekran.",
+      "whyPl": [
+        {"text": "Stało się to przypadkiem: najpierw "},
+        {"text": "se", "es": true, "bold": true},
+        {"text": ", potem komu, czyli "},
+        {"text": "me", "es": true, "bold": true},
+        {"text": ", a na końcu czasownik. "},
+        {"text": "Me caí", "es": true, "bold": true},
+        {"text": " znaczy „przewróciłem się” lub „przewróciłam się”."}
+      ]
+    },
+    {
+      "id": "rozne-znaczenia-se.gasolina",
+      "es": "A mis tíos ___ la gasolina en la autopista.",
+      "answer": "se les acabó",
+      "distractors": ["se le acabó", "les se acabó", "se acabó"],
+      "pl": "Mojemu wujostwu skończyła się benzyna na autostradzie.",
+      "whyPl": [
+        {"text": "Najpierw "},
+        {"text": "se", "es": true, "bold": true},
+        {"text": ", potem komu. "},
+        {"text": "A mis tíos", "es": true, "bold": true},
+        {"text": " to kilka osób, więc "},
+        {"text": "les", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "rozne-znaczenia-se.examenes",
+      "es": "Mi hermana ___ mucho para los exámenes.",
+      "answer": "estudia",
+      "distractors": ["se estudia", "se estudian"],
+      "pl": "Moja siostra dużo się uczy do egzaminów.",
+      "whyPl": [
+        {"text": "Polskie „uczyć się” to samo "},
+        {"text": "estudiar", "es": true, "bold": true},
+        {"text": ", bez zaimka."}
+      ]
+    }
+  ]
+}

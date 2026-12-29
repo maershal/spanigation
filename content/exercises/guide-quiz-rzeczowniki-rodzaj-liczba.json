@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-rzeczowniki-rodzaj-liczba",
+  "guideId": "rzeczowniki-rodzaj-liczba",
+  "questions": [
+    {
+      "id": "rzeczowniki-rodzaj-liczba.calefaccion",
+      "es": "Tenemos ___ con la calefacción.",
+      "answer": "un problema",
+      "distractors": ["una problema", "un problemo"],
+      "pl": "Mamy problem z ogrzewaniem.",
+      "whyPl": [
+        {"text": "Problema", "es": true, "bold": true},
+        {"text": " jest męskie mimo końcówki "},
+        {"text": "-a", "es": true, "bold": true},
+        {"text": ", tak jak polski „problem”."}
+      ]
+    },
+    {
+      "id": "rzeczowniki-rodzaj-liczba.mapa",
+      "es": "¿Me dejas ___ de Madrid?",
+      "answer": "el mapa",
+      "distractors": ["la mapa", "el mapo"],
+      "pl": "Pożyczysz mi mapę Madrytu?",
+      "whyPl": [
+        {"text": "Mapa", "es": true, "bold": true},
+        {"text": " jest po hiszpańsku męska: "},
+        {"text": "el mapa", "es": true, "bold": true},
+        {"text": ". Polska „ta mapa” myli."}
+      ]
+    },
+    {
+      "id": "rzeczowniki-rodzaj-liczba.campo",
+      "es": "Hemos pasado ___ en el campo.",
+      "answer": "todo el día",
+      "distractors": ["toda la día", "todo la día"],
+      "pl": "Spędziliśmy cały dzień na wsi.",
+      "whyPl": [
+        {"text": "Día", "es": true, "bold": true},
+        {"text": " jest męskie mimo końcówki "},
+        {"text": "-a", "es": true, "bold": true},
+        {"text": ", więc "},
+        {"text": "todo", "es": true, "bold": true},
+        {"text": " i "},
+        {"text": "el", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "rzeczowniki-rodzaj-liczba.derecha",
+      "es": "Escribo con ___ derecha.",
+      "answer": "la mano",
+      "distractors": ["el mano", "la mana"],
+      "pl": "Piszę prawą ręką.",
+      "whyPl": [
+        {"text": "Mano", "es": true, "bold": true},
+        {"text": " jest żeńskie mimo końcówki "},
+        {"text": "-o", "es": true, "bold": true},
+        {"text": ". Widać to też po "},
+        {"text": "derecha", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "rzeczowniki-rodzaj-liczba.boda",
+      "es": "___ de vuestra boda son preciosas.",
+      "answer": "Las fotos",
+      "distractors": ["Los fotos", "Las fotas"],
+      "pl": "Zdjęcia z waszego ślubu są przepiękne.",
+      "whyPl": [
+        {"text": "Foto", "es": true, "bold": true},
+        {"text": " to skrót od "},
+        {"text": "fotografía", "es": true, "bold": true},
+        {"text": ", więc jest żeńska: "},
+        {"text": "la foto", "es": true, "bold": true},
+        {"text": ", "},
+        {"text": "las fotos", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "rzeczowniki-rodzaj-liczba.radio",
+      "es": "Mi abuelo escucha ___ mientras cocina.",
+      "answer": "la radio",
+      "distractors": ["el radio", "la radia"],
+      "pl": "Mój dziadek słucha radia, kiedy gotuje.",
+      "whyPl": [
+        {"text": "W Hiszpanii "},
+        {"text": "radio", "es": true, "bold": true},
+        {"text": " w tym znaczeniu jest żeńskie mimo końcówki "},
+        {"text": "-o", "es": true, "bold": true},
+        {"text": ". Polskie „radio” jest nijakie i nie pomaga."}
+      ]
+    },
+    {
+      "id": "rzeczowniki-rodzaj-liczba.colores",
+      "es": "La niña dibuja con sus ___ de colores.",
+      "answer": "lápices",
+      "distractors": ["lápizes", "lápiz"],
+      "pl": "Dziewczynka rysuje swoimi kredkami.",
+      "whyPl": [
+        {"text": "W liczbie mnogiej "},
+        {"text": "-z", "es": true, "bold": true},
+        {"text": " zmienia się w "},
+        {"text": "-ces", "es": true, "bold": true},
+        {"text": ": "},
+        {"text": "lápiz", "es": true, "bold": true},
+        {"text": ", ale "},
+        {"text": "lápices", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "rzeczowniki-rodzaj-liczba.veces",
+      "es": "He visto esa película tres ___.",
+      "answer": "veces",
+      "distractors": ["vezes", "vez"],
+      "pl": "Widziałem/widziałam ten film trzy razy.",
+      "whyPl": [
+        {"text": "Vez", "es": true, "bold": true},
+        {"text": " w liczbie mnogiej to "},
+        {"text": "veces", "es": true, "bold": true},
+        {"text": ", bo "},
+        {"text": "-z", "es": true, "bold": true},
+        {"text": " zmienia się w "},
+        {"text": "-ces", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "rzeczowniki-rodzaj-liczba.ducha",
+      "es": "___ de la ducha me despierta.",
+      "answer": "El agua fría",
+      "distractors": ["La agua fría", "El agua frío"],
+      "pl": "Zimna woda pod prysznicem mnie budzi.",
+      "whyPl": [
+        {"text": "Agua", "es": true, "bold": true},
+        {"text": " zaczyna się od akcentowanego "},
+        {"text": "a-", "es": true, "bold": true},
+        {"text": ", więc stoi przy niej "},
+        {"text": "el", "es": true, "bold": true},
+        {"text": ". Nadal jest żeńska, dlatego "},
+        {"text": "fría", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "rzeczowniki-rodzaj-liczba.jovenes",
+      "es": "Muchos ___ estudian en el extranjero.",
+      "answer": "jóvenes",
+      "distractors": ["jovenes", "jóvens"],
+      "pl": "Wielu młodych ludzi studiuje za granicą.",
+      "whyPl": [
+        {"text": "Po spółgłosce dodajesz "},
+        {"text": "-es", "es": true, "bold": true},
+        {"text": ". Akcent zostaje na tej samej sylabie, a teraz jest ona trzecia od końca, więc pojawia się znak: "},
+        {"text": "jóvenes", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    }
+  ]
+}

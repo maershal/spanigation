@@ -53,12 +53,12 @@ Ostatnia aktualizacja: 2026-12-25. **Etapy 01–07 ukończone, M1 przyjęte prze
 
 - Ikona w nagłówku „Przewodnika po czasach” zamienia listę na „Mapę czasów”: 18 czasów osobowych wokół linii „teraz”, a niżej *gerundio* i *participio*. Czasy wybrane w „Zmień zestaw” mają znacznik. Znak czasu jest też na karcie, w „Postępach” i w „Mapie opanowania”, a osoby stoją tam w siatce 2×3.
 
-- Poradnik ma dwadzieścia przewodników gramatycznych z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Pięć ma quiz z form czasowników, a siedem quiz „Jakie słowo pasuje?”. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
+- Poradnik ma dwadzieścia przewodników gramatycznych z tabelami, pułapkami i przykładami, przyjętych przez właściciela. Pięć ma quiz z form czasowników, a piętnaście quiz „Jakie słowo pasuje?”. Prowadzą do czasowników i czasów, a czasownik, notka i książka prowadzą do nich. Otwarty z rundy wraca do tej samej karty. Na końcu jest quiz z pięciu zdań. Starsza instalacja musi najpierw przyjąć w imporcie paczkę `grammar-quiz-01`.
 
 - „Przypomnienie” w „Ustawieniach” raz dziennie, o wybranej porze, pokazuje powiadomienie z liczbą dzisiejszych odpowiedzi. Milczy po osiągnięciu celu dziennego. Domyślnie jest wyłączone, a gdy telefon blokuje powiadomienia, karta mówi o tym i prowadzi do ustawień systemu.
 
 - „Ćwiczenia” w „Quizach” mają pierwszą pozycję, „Sojusznik czy zdrajca?”. Karta pokazuje polską podpowiedź i zdanie, a użytkownik decyduje, czy jej ufa, mówi zdanie i dopiero potem je odsłania. Wynik rundy nie zmienia powtórek ani celu dziennego.
-- „Jakie słowo pasuje?” pyta zdaniami z luką o zaimek, przyimek lub czasownik, z wyborem spośród dwóch do czterech odpowiedzi, i od razu wyjaśnia regułę. Z siedmiu przewodników otwiera się quiz do danego tematu, a z „Ćwiczeń” w „Quizach” runda ze wszystkich. Wynik nie zmienia powtórek ani celu dziennego.
+- „Jakie słowo pasuje?” pyta zdaniami z luką o brakujące słowo lub zwrot, z wyborem spośród dwóch do czterech odpowiedzi, i od razu wyjaśnia regułę. Z piętnastu przewodników otwiera się quiz do danego tematu, a z „Ćwiczeń” w „Quizach” runda ze wszystkich. Wynik nie zmienia powtórek ani celu dziennego.
 
 - „Domino”, druga pozycja w „Ćwiczeniach”, prosi o zmianę osoby w całym zdaniu, np. *yo* na *vosotros*. Użytkownik sam znajduje kafelki do zmiany. Sprawdzenie i podpowiedź wskazują kafelek, a nie właściwą formę.
 
@@ -112,6 +112,16 @@ Emulator na `5eee665`: `ImportFlowTest`, `StarterDeckTest`, `PackApprovalTest` i
 Po tym przebiegu przycisk „Przerwij” stoi nad tytułem paczki, żeby się nie przesuwał, a ekran nie gaśnie w trakcie dodawania. Tę zmianę sprawdzono tylko w Robolectric (`ImportFlowTest` 18 z 18).
 
 Niewykonane: telefon (w tym czas dodawania), TalkBack.
+
+## Quizy dla ośmiu pozostałych przewodników (2026-12-28)
+
+[Decyzja](DECISIONS.md) 352. Osiem plików, 88 zdań. Treść właściciel przyjął 2026-12-28. Baza, przewodniki, ekrany i siedem wcześniejszych quizów bez zmian. Opis quizu na karcie przewodnika mówi teraz ogólnie o „brakującym słowie lub zwrocie”, bo nowe quizy pytają też o przymiotniki i rzeczowniki.
+
+Wykonane w chmurze: testy jednostkowe, lint i kompilacja testów na emulator, bez błędów. `spanish-checker` przeczytał 88 pytań z każdą błędną odpowiedzią wstawioną w lukę. Wszystkie odpowiedzi z klucza były poprawne, a po uwagach zmieniono 13 pytań. Ponowna kontrola tych 13: bez uwag.
+
+Wykonane na emulatorze (Android 17, API 37), na `7f0e272`: `GapQuizNavigationTest` 3 z 3, `GapQuizFlowTest` 9 z 9 i `GrammarNavigationTest` 7 z 7. Ręcznie: cały quiz „Różne znaczenia se” oraz pierwsze pytanie w siedmiu pozostałych. Nic nie jest ucięte i nigdzie nie ma etykiety szkicu.
+
+Niewykonane: ciemny motyw i duży tekst w nowych quizach, telefon, TalkBack.
 
 ## Krzyżówka (2026-12-28)
 
