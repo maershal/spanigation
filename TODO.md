@@ -31,8 +31,8 @@
 - [x] Emulator: `StoryFlowTest`, `StoryNavigationTest` i `CourseFlowTest` (2026-12-29).
 - [ ] Właściciel, na telefonie: czytanie odcinków 1–4, odsłuch całej sceny i TalkBack.
 - [x] Odcinek 2 na emulatorze: `StoryNavigationTest` i `StoryFlowTest` (2026-12-29).
-- [ ] Odcinek 3 na emulatorze: `StoryNavigationTest` i `StoryFlowTest`.
-- [ ] Odcinek 4 na emulatorze: `StoryNavigationTest` i `StoryFlowTest`.
+- [x] Odcinek 3 na emulatorze: `StoryNavigationTest` i `StoryFlowTest` (2026-12-29).
+- [x] Odcinek 4 na emulatorze: `StoryNavigationTest` i `StoryFlowTest` (2026-12-29).
 - [ ] Odcinek 5 (Cuenca, rozkazy): tekst i opisy obrazków, potem zgoda właściciela.
 - [ ] Zgoda na dopisek o historii w `docs/01-Wymagania.md`, wiersz „Dzisiaj” w mapie ekranów.
 - [ ] Ewentualnie zapamiętywać, które odcinki są przeczytane.
