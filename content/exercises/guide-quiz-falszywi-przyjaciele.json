@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-falszywi-przyjaciele",
+  "guideId": "falszywi-przyjaciele",
+  "questions": [
+    {
+      "id": "falszywi-przyjaciele.meses",
+      "es": "Mi hermana está ___ de cinco meses.",
+      "answer": "embarazada",
+      "distractors": ["avergonzada", "constipada"],
+      "pl": "Moja siostra jest w piątym miesiącu ciąży.",
+      "whyPl": [
+        {"text": "Embarazada", "es": true, "bold": true},
+        {"text": " znaczy „w ciąży”, choć przypomina angielskie „embarrassed”. „Zawstydzona” to "},
+        {"text": "avergonzada", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "falszywi-przyjaciele.cantar",
+      "es": "Me da ___ cantar en público.",
+      "answer": "vergüenza",
+      "distractors": ["embarazada", "éxito"],
+      "pl": "Wstydzę się śpiewać publicznie.",
+      "whyPl": [
+        {"text": "„Wstydzę się” to "},
+        {"text": "me da vergüenza", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "Embarazada", "es": true, "bold": true},
+        {"text": " znaczy „w ciąży”."}
+      ]
+    },
+    {
+      "id": "falszywi-przyjaciele.emergencia",
+      "es": "___ de emergencia está al fondo del pasillo.",
+      "answer": "La salida",
+      "distractors": ["El éxito", "La firma"],
+      "pl": "Wyjście awaryjne jest na końcu korytarza.",
+      "whyPl": [
+        {"text": "„Wyjście” to "},
+        {"text": "la salida", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "El éxito", "es": true, "bold": true},
+        {"text": " przypomina angielskie „exit”, ale znaczy „sukces”."}
+      ]
+    },
+    {
+      "id": "falszywi-przyjaciele.documentos",
+      "es": "Guarda los documentos en ___.",
+      "answer": "la carpeta",
+      "distractors": ["la alfombra", "el diván"],
+      "pl": "Schowaj dokumenty do teczki.",
+      "whyPl": [
+        {"text": "La carpeta", "es": true, "bold": true},
+        {"text": " to „teczka”, choć przypomina angielskie „carpet”. „Dywan” to "},
+        {"text": "la alfombra", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "falszywi-przyjaciele.gato",
+      "es": "El gato duerme en ___ del salón.",
+      "answer": "la alfombra",
+      "distractors": ["la carpeta", "el diván"],
+      "pl": "Kot śpi na dywanie w salonie.",
+      "whyPl": [
+        {"text": "„Dywan” to "},
+        {"text": "la alfombra", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "El diván", "es": true, "bold": true},
+        {"text": " to kanapa bez oparcia, a "},
+        {"text": "la carpeta", "es": true, "bold": true},
+        {"text": " to teczka."}
+      ]
+    },
+    {
+      "id": "falszywi-przyjaciele.garganta",
+      "es": "Mi padre está ___: tose y le duele la garganta.",
+      "answer": "constipado",
+      "distractors": ["estreñido", "sensible"],
+      "pl": "Mój tata jest przeziębiony: kaszle i boli go gardło.",
+      "whyPl": [
+        {"text": "Constipado", "es": true, "bold": true},
+        {"text": " to w Hiszpanii „przeziębiony”. Angielskie „constipated” to "},
+        {"text": "estreñido", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "falszywi-przyjaciele.video",
+      "es": "Voy a ___ un vídeo con el móvil.",
+      "answer": "grabar",
+      "distractors": ["recordar", "contestar"],
+      "pl": "Nagram film telefonem.",
+      "whyPl": [
+        {"text": "„Nagrywać” to "},
+        {"text": "grabar", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "Recordar", "es": true, "bold": true},
+        {"text": " przypomina angielskie „record”, ale znaczy „pamiętać, przypominać”."}
+      ]
+    },
+    {
+      "id": "falszywi-przyjaciele.director",
+      "es": "El ___ director llegó a la empresa en mayo.",
+      "answer": "actual",
+      "distractors": ["verdadero", "antiguo"],
+      "pl": "Obecny dyrektor przyszedł do firmy w maju.",
+      "whyPl": [
+        {"text": "Actual", "es": true, "bold": true},
+        {"text": " znaczy „obecny”, jak polskie „aktualny”. Angielskie „actual” to "},
+        {"text": "verdadero", "es": true, "bold": true},
+        {"text": " albo "},
+        {"text": "real", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "falszywi-przyjaciele.trabajo",
+      "es": "Quiero ___ mi trabajo y viajar durante un año.",
+      "answer": "dejar",
+      "distractors": ["quitar", "realizar"],
+      "pl": "Chcę rzucić pracę i przez rok podróżować.",
+      "whyPl": [
+        {"text": "„Rzucić pracę” to "},
+        {"text": "dejar el trabajo", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "Quitar", "es": true, "bold": true},
+        {"text": " przypomina angielskie „quit”, ale znaczy „zdjąć, zabrać”."}
+      ]
+    },
+    {
+      "id": "falszywi-przyjaciele.dinero",
+      "es": "¿Qué ___ hacer con tanto dinero?",
+      "answer": "pretendes",
+      "distractors": ["finges", "contestas"],
+      "pl": "Co zamierzasz zrobić z taką ilością pieniędzy?",
+      "whyPl": [
+        {"text": "Pretender", "es": true, "bold": true},
+        {"text": " to „zamierzać, próbować”. „Udawać”, po angielsku „pretend”, to "},
+        {"text": "fingir", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "falszywi-przyjaciele.granada",
+      "es": "___ de Granada a Motril tiene muchas curvas.",
+      "answer": "La carretera",
+      "distractors": ["La droga", "La firma"],
+      "pl": "Droga z Granady do Motril ma dużo zakrętów.",
+      "whyPl": [
+        {"text": "„Droga” dla samochodów to "},
+        {"text": "la carretera", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "La droga", "es": true, "bold": true},
+        {"text": " znaczy „narkotyk”."}
+      ]
+    },
+    {
+      "id": "falszywi-przyjaciele.biblioteca",
+      "es": "He sacado este libro de ___.",
+      "answer": "la biblioteca",
+      "distractors": ["la librería", "la carpeta"],
+      "pl": "Wypożyczyłem/wypożyczyłam tę książkę z biblioteki.",
+      "whyPl": [
+        {"text": "La librería", "es": true, "bold": true},
+        {"text": " to „księgarnia”, choć przypomina angielskie „library”. Książki wypożycza "},
+        {"text": "la biblioteca", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    }
+  ]
+}

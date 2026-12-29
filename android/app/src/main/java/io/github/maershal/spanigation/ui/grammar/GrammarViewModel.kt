@@ -3,6 +3,10 @@ package io.github.maershal.spanigation.ui.grammar
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.content.Verb
+import io.github.maershal.spanigation.domain.gapquiz.GrammarOverview
+import io.github.maershal.spanigation.domain.gapquiz.GrammarReviewRepository
+import io.github.maershal.spanigation.domain.gapquiz.GuideReviews
+import io.github.maershal.spanigation.domain.gapquiz.NoGrammarReviews
 import io.github.maershal.spanigation.domain.grammar.GrammarBlock
 import io.github.maershal.spanigation.domain.grammar.GrammarGuide
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
@@ -32,6 +36,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -48,6 +53,12 @@ data class GrammarGuideState(
     val isRead: Boolean = false,
     /** The last change of [isRead] could not be stored. */
     val readSaveFailed: Boolean = false,
+    /** Its questions "Jakie słowo pasuje?", or null without any or until they are known. */
+    val reviews: GuideReviews? = null,
+    /** Its questions come back in the repetitions of grammar. */
+    val isTracked: Boolean = false,
+    /** The last change of [isTracked] could not be stored. */
+    val trackSaveFailed: Boolean = false,
 )
 
 sealed interface GrammarContent {
@@ -89,10 +100,12 @@ interface GrammarGuideActions {
 
     fun setRead(isRead: Boolean)
 
+    fun setTracked(isTracked: Boolean)
+
     fun retry()
 }
 
-/** One guide. With [isInRound] it offers no quiz, because it lies on top of a round. Reading it changes nothing but its own mark. */
+/** One guide. With [isInRound] it offers no quiz, because it lies on top of a round. Reading it changes nothing but its own marks. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class GrammarViewModel(
     private val guideId: String,
@@ -102,12 +115,14 @@ class GrammarViewModel(
     private val sessions: SessionRepository,
     private val speaker: Speaker,
     private val progress: GuideProgressRepository = NoGuideProgress,
+    private val reviews: GrammarReviewRepository = NoGrammarReviews,
 ) : ViewModel(), GrammarGuideActions {
     private data class Command(val opensQuiz: Boolean = false, val failed: Boolean = false)
 
     private val attempt = MutableStateFlow(0)
     private val command = MutableStateFlow(Command())
     private val readSaveFailed = MutableStateFlow(false)
+    private val trackSaveFailed = MutableStateFlow(false)
     private var busy = false
 
     private val content: Flow<GrammarContent> = attempt.flatMapLatest {
@@ -118,10 +133,16 @@ class GrammarViewModel(
         }.catch { emit(GrammarContent.Failed) }
     }
 
+    /** The guide can be read before its repetitions are known, and also when they cannot be. */
+    private val overview: Flow<GrammarOverview>
+        get() = reviews.overview.onStart { emit(GrammarOverview()) }.catch { emit(GrammarOverview()) }
+
     val state: StateFlow<GrammarGuideState> = combine(
         content, speaker.isAvailable, command, progress.readIds, readSaveFailed,
     ) { content, canListen, command, readIds, readSaveFailed ->
         GrammarGuideState(content, canListen, command.opensQuiz, command.failed, guideId in readIds, readSaveFailed)
+    }.combine(combine(overview, trackSaveFailed, ::Pair)) { state, (overview, failed) ->
+        state.copy(reviews = overview.guides[guideId], isTracked = guideId in overview.tracked, trackSaveFailed = failed)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), GrammarGuideState())
 
     private fun offers(quiz: GrammarBlock.InlineQuizRef?): Flow<QuizOffer> = when {
@@ -163,10 +184,14 @@ class GrammarViewModel(
 
     fun quizOpened() = command.update { it.copy(opensQuiz = false) }
 
-    override fun setRead(isRead: Boolean) {
+    override fun setRead(isRead: Boolean) = store(readSaveFailed) { progress.setRead(guideId, isRead) }
+
+    override fun setTracked(isTracked: Boolean) = store(trackSaveFailed) { reviews.setTracked(guideId, isTracked) }
+
+    private fun store(failed: MutableStateFlow<Boolean>, change: suspend () -> Unit) {
         viewModelScope.launch {
-            readSaveFailed.value = try {
-                progress.setRead(guideId, isRead)
+            failed.value = try {
+                change()
                 false
             } catch (e: CancellationException) {
                 throw e

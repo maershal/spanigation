@@ -175,6 +175,14 @@ class QuizPlayViewModel(
 
     override fun next(question: OccurrenceKey) = command { sessions.advance(question) }
 
+    /** The help is stored before anything is shown, as with the book. */
+    override fun openCheatSheet(question: OccurrenceKey) = command {
+        sessions.recordHelp(question)
+        mutableState.update { it.copy(cheatSheet = question) }
+    }
+
+    override fun closeCheatSheet() = mutableState.update { it.copy(cheatSheet = null) }
+
     override fun openBook(question: OccurrenceKey) = command {
         // The book covers the field, so the very last keystroke has to be stored first. If that fails,
         // the question stays with a notice of its own.
@@ -339,6 +347,7 @@ class QuizPlayViewModel(
             undoable = undoable,
             permission = permission,
             asksForTense = asksForTense,
+            guideId = cue?.guideId,
         )
     }
 

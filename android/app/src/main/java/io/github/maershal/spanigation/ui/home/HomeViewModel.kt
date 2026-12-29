@@ -3,8 +3,8 @@ package io.github.maershal.spanigation.ui.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.maershal.spanigation.domain.course.CourseSummary
-import io.github.maershal.spanigation.domain.learning.AnswerPace
 import io.github.maershal.spanigation.domain.exercises.GrammarExercise
+import io.github.maershal.spanigation.domain.learning.AnswerPace
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.domain.learning.PracticeOverview
 import io.github.maershal.spanigation.domain.learning.ProgressRepository

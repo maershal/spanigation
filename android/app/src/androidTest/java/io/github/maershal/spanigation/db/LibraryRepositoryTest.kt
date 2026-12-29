@@ -18,6 +18,7 @@ import io.github.maershal.spanigation.domain.content.PackResult
 import io.github.maershal.spanigation.domain.content.Person
 import io.github.maershal.spanigation.domain.content.Regularity
 import io.github.maershal.spanigation.domain.content.VerbCategory
+import io.github.maershal.spanigation.domain.exercises.CROSSWORD_TENSES
 import io.github.maershal.spanigation.domain.exercises.SUDOKU_PERSONS
 import io.github.maershal.spanigation.domain.library.AffectedExercise
 import io.github.maershal.spanigation.domain.library.ApprovalResult
@@ -812,6 +813,33 @@ class LibraryRepositoryTest {
         assertEquals(emptyList<String>(), db.repository.sudokuColumns(setOf(VerbCategory.FUTURE)).map { it.verbId })
         db.execute("UPDATE forms SET active = 0 WHERE id = 'hablar.pres.1sg'")
         assertEquals("Withdrawn forms do not count", listOf("comer"), columns().map { it.verbId })
+    }
+
+    @Test
+    fun crosswordTakesOneAnswerOfOneWordAndMarksWhatIsSwitchedOff() = runBlocking {
+        fun form(verb: String, category: VerbCategory, person: Person, vararg answers: String) =
+            """{"id": "${FormSlot(verb, category, person).formId}", "verbId": "$verb", "category": "${category.code}", "person": "${person.code}",
+                "answers": [${answers.joinToString { "\"$it\"" }}]}"""
+        val forms = listOf(
+            form("hablar", VerbCategory.PRESENT, Person.FIRST_SINGULAR, "hablo"),
+            form("hablar", VerbCategory.PRESENT, Person.SECOND_SINGULAR, "hablas"),
+            form("hablar", VerbCategory.PRESENT, Person.THIRD_SINGULAR, "habla", "hable"),
+            form("hablar", VerbCategory.FUTURE, Person.FIRST_PLURAL, "hablaremos"),
+            form("hablar", VerbCategory.PERFECT, Person.FIRST_SINGULAR, "he hablado"),
+            form("ir", VerbCategory.PRESENT, Person.THIRD_SINGULAR, "va"),
+            form("ir", VerbCategory.PRESENT, Person.FIRST_SINGULAR, "voy"),
+        ).joinToString()
+        db.import(pack(verbs = """{"id": "hablar", "lemma": "hablar", "pl": "mówić", "rank": 5}, {"id": "ir", "lemma": "ir", "pl": "iść"}""", forms = forms))
+        suspend fun read() = db.repository.crosswordForms(CROSSWORD_TENSES.toSet()).sortedBy { it.formId }
+        assertEquals(listOf("hablo", "hablas", "voy"), read().map { it.word })
+        assertEquals(listOf(5, 5, null), read().map { it.rank })
+        assertEquals("mówić", read().first().pl)
+        assertTrue(read().all { it.isInPractice })
+        db.repository.setInPractice(PracticeTarget.VERB, "ir", isIn = false)
+        db.repository.setInPractice(PracticeTarget.FORM, "hablar.pres.1sg", isIn = false)
+        assertEquals(listOf("hablas"), read().filter { it.isInPractice }.map { it.word })
+        db.execute("UPDATE forms SET active = 0 WHERE id = 'hablar.pres.2sg'")
+        assertEquals("Withdrawn", listOf("hablo", "voy"), read().map { it.word })
     }
 
     @Test

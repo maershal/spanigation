@@ -2,7 +2,7 @@
 
 ## Przed codziennym użyciem
 - [ ] Właściciel: kopia klucza podpisu i hasła poza komputerem. Bez nich nie da się aktualizować wersji release.
-- [ ] Podnosić `versionCode` przy każdym wydaniu release; w 0.3.0 jest 3.
+- [ ] Podnosić `versionCode` przy każdym wydaniu release; w 0.4.0 jest 4.
 - [x] Decyzja: hiszpański sprawdza subagent `spanish-checker` (reguła w CLAUDE.md).
 - [ ] Porównać formy z dle.rae.es w przeglądarce; strona blokuje automatyczny odczyt.
 - [x] Porównać formy talii z otwartymi źródłami: 72 z 72 zgodne z angielskim Wikisłownikiem i Wikidata (R01).
@@ -11,22 +11,29 @@
 - [x] Talia startowa zatwierdzona i włączona. Wersja próbna, która wczytała ją wcześniej jako przykład, zachowa stare oznaczenie do wyczyszczenia danych.
 - [ ] Opcjonalne uwagi subagenta do talii: przykład w pułapce i kontrast z *perfecto compuesto* w notce, pełniejsze znaczenia *aprender* i *conseguir*, powód pisowni *hizo*, zbieżność form *nosotros* z presente.
 
+## Po powtórkach gramatyki (decyzja 354)
+- [x] Emulator: `MigrationTest`, `RestoreTest`, `BackupTest`, `GuideHubFlowTest`, `GapQuizFlowTest`, `GapQuizNavigationTest`, `GrammarFlowTest`, `DailyGrammarNavigationTest` (2026-12-29).
+- [ ] Właściciel, na telefonie: przed aktualizacją zrobić kopię prywatną, bo baza przechodzi do wersji 12.
+- [ ] Właściciel, na telefonie: kilka rund z wpisywaniem, z klawiaturą i paskiem akcentów; z TalkBackiem, czy przed odpowiedzią nie słychać szukanego słowa.
+- [ ] Decyzja właściciela: we wpisywaniu dobra jest tylko jedna odpowiedź. W kilku zdaniach pasuje też inne słowo, np. *¿Os ___ salir a cenar?* (*apetece*, ale też *gustaría*) i *¿Te ___ si abro la ventana?* (*molesta*, ale też *importa*). Propozycja: lista dodatkowych poprawnych odpowiedzi w pliku quizu, sprawdzona przez `spanish-checker`.
+
 ## Po doborze nowych form (decyzja 346)
 - [x] Emulator: `SessionRepositoryTest`, `PracticeStorageTest`, `PracticeFlowTest` oraz pomiar startu rundy i odświeżenia „Dzisiaj” przed zmianą i po niej (2026-12-28).
 - [ ] Zmierzyć start rundy na telefonie w wersji release. Na emulatorze (debug) pierwszy start po otwarciu bazy trwa ok. 1,2 s, a przed zmianą 1,3–1,6 s; budżet G02 to 1 s.
 - [ ] Właściciel, na telefonie: czy pierwsze rundy z pełnego zestawu nie są za trudne. Są w nich od razu różne czasy, także *subjuntivo* i rozkazy; „Zmień zestaw” zawęża pulę.
 
-## Po spokojniejszym „Dzisiaj” i efektach (decyzje 351–352)
+## Po spokojniejszym „Dzisiaj” i efektach (decyzje 356–357)
 - [ ] Emulator: `PracticeFlowTest`, `QuizFlowTest`, `EffectsTest`, `DailyGrammarTest`, `DailyGrammarNavigationTest`, `MainActivityTest`, `SettingsRepositoryTest`, `StatsDaoTest`, `BackupTest`, `RestoreTest`.
 - [ ] TalkBack: wybór długości rundy, wiersz zestawu i podsumowanie z płytkami.
 - [ ] Właściciel, na telefonie: siła wibracji, tempo płytek i to, czy na „Dzisiaj” niczego nie brakuje.
 
 ## Po rundzie na czas i rytmie kart (decyzje 348–349)
-- [ ] Emulator: `SessionRepositoryTest`, `PracticeFlowTest`, `EndRoundTest`.
+- [x] Emulator: `SessionRepositoryTest`, `PracticeFlowTest`, `EndRoundTest`, `MainActivityTest` (2026-12-29).
 - [ ] Właściciel, na telefonie: czy po kilku rundach „5 min” trwa mniej więcej pięć minut.
 
 ## Po dziennym limicie nowych form (decyzja 347)
-- [ ] Testy na emulatorze: `SessionRepositoryTest`, `SettingsRepositoryTest`, `PracticeFlowTest`, `BackupTest`, `RestoreTest`, `MainActivityTest`.
+- [x] Testy na emulatorze: `SessionRepositoryTest`, `SettingsRepositoryTest`, `PracticeFlowTest`, `BackupTest`, `RestoreTest`, `MainActivityTest` (2026-12-29).
+- [ ] `MainActivityTest.restoredBackupBringsTheRoundBack` bywa za wolny na obciążonym emulatorze: czeka 90 s na kopię, a zaliczony przebieg trwał 154 s.
 - [ ] Obejrzeć „Nowe formy dziennie” w opcjach ćwiczeń i komunikat o wyczerpanym limicie na 320 dp z tekstem 200% i z TalkBackiem.
 - [ ] Właściciel, na telefonie: czy 10 nowych form dziennie to dobra liczba, obok zaległych powtórek i celu dnia.
 
@@ -526,6 +533,12 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Na telefonie z TalkBackiem: zdanie z luką, odpowiedzi i objaśnienie.
 - [ ] Nowe przewodniki, każdy od razu z quizem: *mi / mío* i *este / ese / aquel*, zwroty z *tener*, *que / quien / lo que / donde*, *conmigo* i *para mí*, liczby, godziny i daty.
 
+## Po quizach dla ośmiu pozostałych przewodników
+- [x] Właściciel przyjął 88 zdań (2026-12-28).
+- [x] Testy na emulatorze (2026-12-29): 19 z 19.
+- [ ] Zaraz po instalacji otwarty przewodnik był na emulatorze pusty przez co najmniej 48 s, bez informacji o ładowaniu, prawdopodobnie do końca zapisu biblioteki. Sprawdzić na telefonie i rozważyć napis o wczytywaniu.
+- [ ] *Entre tú y yo* nie ma w żadnym przewodniku, a *conmigo*, *contigo*, *para mí* i *sin ti* są w innych niż „Zaimki osobowe i usted”, którego quiz o nie pyta. Rozważyć krótką sekcję o zaimkach po przyimku; zmiana przewodnika wymaga nowej zgody.
+
 ## Po grafikach w przewodnikach
 - [x] Testy na emulatorze: `GrammarFlowTest` i `GrammarNavigationTest` (2026-12-26).
 - [ ] Test na emulatorze: `GuideHubFlowTest`.
@@ -540,6 +553,13 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Rozważyć dołączenie pliku `verb_sudoku` do kopii prywatnej.
 - [ ] Przy 320 dp i tekście 200% nagłówek ekranu łamie słowo „czasowników”. Dotyczy wspólnego `ScreenHeader`.
 
+## Po krzyżówce (decyzja 351)
+- [x] Testy na emulatorze: 212 z 212 (2026-12-29).
+- [x] Emulator po poprawce widoku nad klawiaturą: 21 z 21 i obie wielkości ekranu z prawdziwą klawiaturą (2026-12-29).
+- [ ] Właściciel, na telefonie: czy litery i numery w siatce są czytelne, a z otwartą klawiaturą widać aktywne hasło i pole.
+- [ ] Właściciel, z TalkBackiem: lista haseł, zmiana wyniku po „Sprawdź planszę” i hiszpański głos bezokoliczników. Nieznanych liter nie powinno być słychać.
+- [ ] Rozważyć dołączenie pliku `verb_crossword` do kopii prywatnej, razem z `verb_sudoku`.
+
 ## Po powtórkach FSRS-6
 - [x] Symulator dwóch uczniów `StudySimulation.kt` ze stałymi z `powtorki.py` (2026-12-27).
 - [x] Pełny zestaw testów na emulatorze (2026-12-27): 745 z 746, jeden pominięty z braku głosu es-ES.
@@ -548,7 +568,14 @@ W1, W2 (zwijane sekcje), W3 i W4 są w kodzie i zostały przyjęte razem z M1 (d
 - [ ] Od około 1000 powtórek rozważyć dopasowanie wag do własnej historii.
 
 ## Po gramatyce dnia i dowodzie postępu
-- [ ] Testy na emulatorze: `ProgressFlowTest`, `PracticeFlowTest`, `StatsDaoTest`, `DailyGrammarTest` i `DailyGrammarNavigationTest`.
+- [x] Podłączyć zaległe powtórki gramatyki (GR03) jako pierwszy wybór karty „2 minuty gramatyki”.
+
 - [ ] Podłączyć zaległe powtórki gramatyki (GR03) jako pierwszy wybór karty „2 minuty gramatyki”.
 - [ ] Na telefonie właściciela: czy liczby w „Co pamiętasz dłużej” zgadzają się z odczuciem i czy „Dzisiaj” nie jest za długie.
 - [ ] Na telefonie z TalkBackiem: wiersz pod celem dnia, karta ćwiczenia i nazwa czasu w karcie postępu (hiszpański głos).
+
+## Po ściądze w ćwiczeniach
+- [x] Testy na emulatorze (2026-12-29): 267 z 267 w dziewięciu klasach.
+- [ ] Rozważyć dostęp do ściągi w „Ćwicz” bez przewijania, gdy klawiatura jest otwarta.
+- [ ] Na telefonie z TalkBackiem: fokus po otwarciu i zamknięciu ściągi oraz hiszpański głos w tabelach.
+- [ ] Właściciel: zgoda na dopisanie w `docs/01-Wymagania.md`, przy trwałej fladze pomocy: „Pomocą jest też ściąga otwarta przed odpowiedzią. W zaliczeniu poziomu i w kamieniach ściągi nie ma”.

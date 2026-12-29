@@ -367,6 +367,7 @@ private fun GrammarCard(exercise: GrammarExercise, actions: HomeActions) {
         GrammarExercise.DOMINO -> R.string.domino_title to R.string.today_grammar_domino
         GrammarExercise.ALLY -> R.string.ally_title to R.string.today_grammar_ally
         GrammarExercise.SUDOKU -> R.string.sudoku_title to R.string.today_grammar_sudoku
+        GrammarExercise.CROSSWORD -> R.string.crossword_title to R.string.today_grammar_crossword
     }
     WayCard(stringResource(R.string.today_grammar), onOpen = { actions.onGrammar(exercise) }) {
         Text(stringResource(title), style = MaterialTheme.typography.titleMedium)

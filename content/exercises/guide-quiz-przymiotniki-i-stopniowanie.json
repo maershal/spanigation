@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "guide-quiz-przymiotniki-i-stopniowanie",
+  "guideId": "przymiotniki-i-stopniowanie",
+  "questions": [
+    {
+      "id": "przymiotniki-i-stopniowanie.libros",
+      "es": "Los libros de esta autora son muy ___.",
+      "answer": "interesantes",
+      "distractors": ["interesante", "interesantos"],
+      "pl": "Książki tej autorki są bardzo ciekawe.",
+      "whyPl": [
+        {"text": "Interesante", "es": true, "bold": true},
+        {"text": " kończy się na "},
+        {"text": "-e", "es": true, "bold": true},
+        {"text": ", więc ma jedną formę dla obu rodzajów. W liczbie mnogiej dodajesz tylko "},
+        {"text": "-s", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przymiotniki-i-stopniowanie.jefa",
+      "es": "Mi jefa es muy ___ y siempre llega la primera.",
+      "answer": "trabajadora",
+      "distractors": ["trabajador", "trabajadores"],
+      "pl": "Moja szefowa jest bardzo pracowita i zawsze przychodzi pierwsza.",
+      "whyPl": [
+        {"text": "Przymiotniki typu "},
+        {"text": "trabajador", "es": true, "bold": true},
+        {"text": " mają osobną formę żeńską: "},
+        {"text": "trabajadora", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przymiotniki-i-stopniowanie.companero",
+      "es": "Pablo es un ___ compañero: siempre ayuda a todos.",
+      "answer": "buen",
+      "distractors": ["bueno", "buena", "bien"],
+      "pl": "Pablo to dobry kolega: zawsze wszystkim pomaga.",
+      "whyPl": [
+        {"text": "Przed rzeczownikiem męskim w liczbie pojedynczej "},
+        {"text": "bueno", "es": true, "bold": true},
+        {"text": " skraca się do "},
+        {"text": "buen", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przymiotniki-i-stopniowanie.noticia",
+      "es": "Hemos recibido una ___ noticia.",
+      "answer": "gran",
+      "distractors": ["grande", "grandes"],
+      "pl": "Dostaliśmy wspaniałą wiadomość.",
+      "whyPl": [
+        {"text": "Przed rzeczownikiem w liczbie pojedynczej "},
+        {"text": "grande", "es": true, "bold": true},
+        {"text": " skraca się do "},
+        {"text": "gran", "es": true, "bold": true},
+        {"text": ", także w rodzaju żeńskim. Znaczy wtedy często „świetny, wspaniały”."}
+      ]
+    },
+    {
+      "id": "przymiotniki-i-stopniowanie.momento",
+      "es": "Es un ___ momento para llamar.",
+      "answer": "mal",
+      "distractors": ["malo", "mala"],
+      "pl": "To zły moment, żeby dzwonić.",
+      "whyPl": [
+        {"text": "Przed rzeczownikiem męskim w liczbie pojedynczej "},
+        {"text": "malo", "es": true, "bold": true},
+        {"text": " skraca się do "},
+        {"text": "mal", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przymiotniki-i-stopniowanie.enero",
+      "es": "Enero es el ___ mes del año.",
+      "answer": "primer",
+      "distractors": ["primero", "primera"],
+      "pl": "Styczeń to pierwszy miesiąc roku.",
+      "whyPl": [
+        {"text": "Primero", "es": true, "bold": true},
+        {"text": " traci "},
+        {"text": "-o", "es": true, "bold": true},
+        {"text": " przed rzeczownikiem męskim w liczbie pojedynczej: "},
+        {"text": "primer mes", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przymiotniki-i-stopniowanie.paella",
+      "es": "Esta paella está ___ que la de ayer.",
+      "answer": "mejor",
+      "distractors": ["más mejor", "mayor", "buena"],
+      "pl": "Ta paella jest lepsza niż wczorajsza.",
+      "whyPl": [
+        {"text": "Mejor", "es": true, "bold": true},
+        {"text": " już znaczy „lepszy” i „lepsza”, więc nie dodajesz "},
+        {"text": "más", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "Mayor", "es": true, "bold": true},
+        {"text": " znaczy „starszy” lub „większy”."}
+      ]
+    },
+    {
+      "id": "przymiotniki-i-stopniowanie.hermano",
+      "es": "Mi hermano ___ tiene diecisiete años y yo tengo veinte.",
+      "answer": "menor",
+      "distractors": ["mayor", "más menor"],
+      "pl": "Mój młodszy brat ma siedemnaście lat, a ja mam dwadzieścia.",
+      "whyPl": [
+        {"text": "O wieku rodzeństwa mówi "},
+        {"text": "menor", "es": true, "bold": true},
+        {"text": ", „młodszy”. Już jest w stopniu wyższym, więc bez "},
+        {"text": "más", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przymiotniki-i-stopniowanie.vida",
+      "es": "Fue el ___ día de mi vida.",
+      "answer": "peor",
+      "distractors": ["más peor", "malo"],
+      "pl": "To był najgorszy dzień mojego życia.",
+      "whyPl": [
+        {"text": "El peor", "es": true, "bold": true},
+        {"text": " to „najgorszy”. "},
+        {"text": "Peor", "es": true, "bold": true},
+        {"text": " nie łączy się z "},
+        {"text": "más", "es": true, "bold": true},
+        {"text": "."}
+      ]
+    },
+    {
+      "id": "przymiotniki-i-stopniowanie.examen",
+      "es": "Este examen no es ___ difícil como el anterior.",
+      "answer": "tan",
+      "distractors": ["más", "tanto", "muy"],
+      "pl": "Ten egzamin nie jest tak trudny jak poprzedni.",
+      "whyPl": [
+        {"text": "Dalej stoi "},
+        {"text": "como", "es": true, "bold": true},
+        {"text": ", więc to wzór na „tyle samo cechy”: "},
+        {"text": "tan … como", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "Tanto", "es": true, "bold": true},
+        {"text": " nie stoi przed przymiotnikiem."}
+      ]
+    },
+    {
+      "id": "przymiotniki-i-stopniowanie.metro",
+      "es": "El metro es más rápido ___ el autobús.",
+      "answer": "que",
+      "distractors": ["como", "de"],
+      "pl": "Metro jest szybsze niż autobus.",
+      "whyPl": [
+        {"text": "Polskie „niż” po "},
+        {"text": "más", "es": true, "bold": true},
+        {"text": " to "},
+        {"text": "que", "es": true, "bold": true},
+        {"text": ". "},
+        {"text": "De", "es": true, "bold": true},
+        {"text": " stawiasz przed liczbą."}
+      ]
+    },
+    {
+      "id": "przymiotniki-i-stopniowanie.amigo",
+      "es": "Carlos y yo nos conocemos desde niños. Es ___.",
+      "answer": "un viejo amigo",
+      "distractors": ["un amigo viejo"],
+      "pl": "Carlos i ja znamy się od dziecka. To mój wieloletni przyjaciel.",
+      "whyPl": [
+        {"text": "Viejo", "es": true, "bold": true},
+        {"text": " przed rzeczownikiem mówi, że przyjaźń trwa długo. "},
+        {"text": "Un amigo viejo", "es": true, "bold": true},
+        {"text": " to przyjaciel w podeszłym wieku."}
+      ]
+    }
+  ]
+}

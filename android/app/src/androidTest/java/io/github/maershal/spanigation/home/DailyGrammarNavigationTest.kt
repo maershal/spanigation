@@ -14,9 +14,12 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.maershal.spanigation.MainActivity
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.SpanigationApplication
+import io.github.maershal.spanigation.domain.exercises.CellPos
+import io.github.maershal.spanigation.domain.exercises.DailyCrossword
 import io.github.maershal.spanigation.domain.exercises.GrammarExercise
 import io.github.maershal.spanigation.domain.learning.ItemKind
 import io.github.maershal.spanigation.waitForFirstLoad
+import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
@@ -54,6 +57,18 @@ class DailyGrammarNavigationTest {
         waitFor(hasText("Dzisiaj") and isHeading())
     }
 
+    @Test
+    fun startedCrosswordOfTheDayComesFirst() {
+        // Without any words the screen replaces it with a proper board, so nothing is left for other tests.
+        val started = DailyCrossword(LocalDate.now().toEpochDay(), layout = emptyList(), shownCells = setOf(CellPos(0, 0)))
+        runBlocking { container.crossword.save(started) }
+        openExercise(compose.activity.getString(R.string.crossword_title))
+        val back = hasContentDescription("Wróć do ekranu Dzisiaj")
+        waitFor(back)
+        compose.onNode(back).performClick()
+        waitFor(hasText("Dzisiaj") and isHeading())
+    }
+
     private fun openExercise(title: String) {
         tap(hasText("2 minuty gramatyki") and hasText(title))
         waitFor(hasText(title) and isHeading())
@@ -65,6 +80,7 @@ class DailyGrammarNavigationTest {
         GrammarExercise.DOMINO -> R.string.domino_title
         GrammarExercise.ALLY -> R.string.ally_title
         GrammarExercise.SUDOKU -> R.string.sudoku_title
+        GrammarExercise.CROSSWORD -> R.string.crossword_title
     }
 
     private fun waitFor(matcher: SemanticsMatcher) = compose.waitUntilExactlyOneExists(matcher, TIMEOUT)

@@ -9,6 +9,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import io.github.maershal.spanigation.data.content.JsonContentPackReader
 import io.github.maershal.spanigation.data.db.AttemptResult
 import io.github.maershal.spanigation.data.db.CourseProgressEntity
+import io.github.maershal.spanigation.data.db.GrammarReviewEntity
+import io.github.maershal.spanigation.data.db.GrammarTrackedGuideEntity
 import io.github.maershal.spanigation.data.db.PendingRestoreEntity
 import io.github.maershal.spanigation.data.db.ReviewStateEntity
 import io.github.maershal.spanigation.data.db.SessionKind
@@ -501,6 +503,44 @@ class MigrationTest {
                 saved.saveList("Lista", listOf("hacer"))
                 assertEquals(setOf("hacer"), saved.lists.first().single().verbIds)
             }
+        } finally {
+            opened.close()
+            db.context.deleteDatabase(name)
+        }
+    }
+
+    /** Version 12 only adds the memory of grammar, empty at first. No grade and no state of a verb may change. */
+    @Test
+    fun repetitionsOfGrammarStartEmptyAfterVersion11() {
+        val name = "migration-grammar.db"
+        db.context.deleteDatabase(name)
+        val tables = listOf("verbs", "forms", "sessions", "session_occurrences", "attempts", "review_states")
+        fun SupportSQLiteDatabase.rows() = tables.associateWith { table ->
+            query("SELECT * FROM $table ORDER BY rowid").use { rows ->
+                buildList { while (rows.moveToNext()) add(List(rows.columnCount) { rows.getString(it) }) }
+            }
+        }
+        val old = helper.createDatabase(name, 11).use {
+            fillWithRounds(it, 11)
+            it.execSQL("UPDATE review_states SET stability = 2307, difficulty = 2118, lastDay = 20000")
+            it.rows()
+        }
+        assertEquals(emptyList<String>(), old.filterValues { it.isEmpty() }.keys.toList())
+        helper.runMigrationsAndValidate(name, 12, true, *SpanigationDatabase.MIGRATIONS).use { assertEquals(old, it.rows()) }
+
+        val opened = SpanigationDatabase.open(db.context, name)
+        try {
+            runBlocking {
+                val dao = opened.grammarReviewDao()
+                assertEquals(emptyList<Any>(), dao.reviews().first() + dao.trackedGuides().first())
+                val row = GrammarReviewEntity("mm-01", "muy-czy-mucho", 1, 20002, 2307, 2118, 20000, answers = 1, hits = 1)
+                dao.put(row)
+                dao.put(row.copy(answers = 2))
+                assertEquals(listOf(row.copy(answers = 2)), dao.reviews().first())
+                dao.track(GrammarTrackedGuideEntity("muy-czy-mucho", 5))
+                assertEquals(listOf("muy-czy-mucho"), dao.trackedGuides().first())
+            }
+            assertEquals(old, opened.openHelper.writableDatabase.rows())
         } finally {
             opened.close()
             db.context.deleteDatabase(name)

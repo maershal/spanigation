@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.maershal.spanigation.R
 import io.github.maershal.spanigation.ui.InfoCard
@@ -26,6 +27,8 @@ data class ExerciseEntry(
     val id: String,
     @param:StringRes val title: Int,
     @param:StringRes val summary: Int,
+    /** What waits there today, if anything does. */
+    val note: String? = null,
     val onOpen: () -> Unit,
 )
 
@@ -56,6 +59,9 @@ private fun ExerciseRow(entry: ExerciseEntry) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (entry.note != null) {
+                Text(entry.note, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+            }
         }
         Icon(
             painter = painterResource(R.drawable.ic_chevron_right),

@@ -15,9 +15,11 @@ import io.github.maershal.spanigation.data.course.RoomCoursePool
 import io.github.maershal.spanigation.data.course.RoomCourseProgressRepository
 import io.github.maershal.spanigation.data.db.SpanigationDatabase
 import io.github.maershal.spanigation.data.domino.AssetDominoRepository
+import io.github.maershal.spanigation.data.exercises.DataStoreCrosswordRepository
 import io.github.maershal.spanigation.data.exercises.DataStoreVerbSudokuRepository
 import io.github.maershal.spanigation.data.exercises.FOLDER
 import io.github.maershal.spanigation.data.gapquiz.AssetGapQuizRepository
+import io.github.maershal.spanigation.data.gapquiz.RoomGrammarReviewRepository
 import io.github.maershal.spanigation.data.grammar.AssetGrammarRepository
 import io.github.maershal.spanigation.data.grammar.DataStoreGuideProgressRepository
 import io.github.maershal.spanigation.data.learning.RoomProgressRepository
@@ -46,10 +48,12 @@ import io.github.maershal.spanigation.domain.content.ContentPackReader
 import io.github.maershal.spanigation.domain.course.CoursePool
 import io.github.maershal.spanigation.domain.course.CourseProgressRepository
 import io.github.maershal.spanigation.domain.domino.DominoRepository
+import io.github.maershal.spanigation.domain.exercises.CrosswordRepository
 import io.github.maershal.spanigation.domain.exercises.DailyGrammarPick
 import io.github.maershal.spanigation.domain.exercises.GrammarExercise
 import io.github.maershal.spanigation.domain.exercises.VerbSudokuRepository
 import io.github.maershal.spanigation.domain.gapquiz.GapQuizRepository
+import io.github.maershal.spanigation.domain.gapquiz.GrammarReviewRepository
 import io.github.maershal.spanigation.domain.grammar.GrammarRepository
 import io.github.maershal.spanigation.domain.grammar.GuideProgressRepository
 import io.github.maershal.spanigation.domain.learning.DraftKeeper
@@ -82,6 +86,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -128,6 +133,8 @@ class AppContainer(context: Context) {
     )
     val progress: ProgressRepository =
         RoomProgressRepository(database, Clock.systemUTC(), ZoneId::systemDefault, timeSignals)
+    val grammarReviews: GrammarReviewRepository =
+        RoomGrammarReviewRepository(database, gapQuizzes, Clock.systemUTC(), ZoneId::systemDefault, timeSignals)
     val drafts = DraftKeeper(sessions::saveDraft, storageScope)
 
     /** Separate, because an open quiz, a step of the path and a practice round may all have a text on its way. */
@@ -151,9 +158,18 @@ class AppContainer(context: Context) {
         DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("verb_sudoku") },
     )
 
+    /** Left out of the private backup too. */
+    val crossword: CrosswordRepository = DataStoreCrosswordRepository(
+        DataStoreSettingsRepository.createStore(storageScope) { appContext.preferencesDataStoreFile("verb_crossword") },
+    )
+
+    /** Questions of the guides chosen for repetitions that wait today. Nothing waits when they cannot be read. */
+    val waitingGrammar: Flow<Int> = grammarReviews.overview.map { it.waiting }.catch { emit(0) }.distinctUntilChanged()
+
     /** The short exercise that "Dzisiaj" proposes. */
     val dailyGrammar: Flow<GrammarExercise> = DailyGrammarPick.of(
-        timeSignals.onStart { emit(Unit) }.map { LocalDate.now().toEpochDay() }, verbSudoku.progress,
+        timeSignals.onStart { emit(Unit) }.map { LocalDate.now().toEpochDay() }, verbSudoku.progress, crossword.daily,
+        waitingGrammar.map { it > 0 },
     )
     private val roomBackup = RoomPersonalBackup(
         database, dataStoreSettings, dataStoreGuideProgress, listOf(drafts, quizDrafts, courseDrafts),

@@ -1041,6 +1041,59 @@ class PracticeFlowTest {
         compose.onNodeWithText(HELPED).assertDoesNotExist()
     }
 
+    // Cheat sheet
+
+    @Test
+    fun cheatSheetIsHelpBeforeTheAnswerAndFreeAfterIt() {
+        openRound()
+        switchMethod("Wpisuję")
+        waitFor("Sprawdź")
+        type("cons")
+        openCheatSheet()
+        waitFor("Typowe nieregularności")
+        waitFor("Ściąga otwarta przed odpowiedzią liczy się jako pomoc, więc to pytanie wróci do powtórki.")
+        assertTrue("Stored before anything is shown", question().helped)
+        closeCheatSheet()
+        waitFor(HELPED)
+        assertEquals("The text waits in the field", 1, compose.onAllNodes(hasSetTextAction() and hasText("cons")).fetchSemanticsNodes().size)
+        assertEquals(0, attempts())
+
+        tap("Nie wiem")
+        tap("Dalej")
+        waitFor("Karta 2 z 10")
+        assertFalse(question().helped)
+        tap("Nie wiem")
+        waitFor("Dalej")
+        openCheatSheet()
+        waitFor("Typowe nieregularności")
+        compose.onNode(hasText("liczy się jako pomoc", substring = true)).assertDoesNotExist()
+        closeCheatSheet()
+        assertEquals("Only the first card was helped", 1, db.long("SELECT COUNT(*) FROM attempts WHERE helped"))
+    }
+
+    @Test
+    fun cheatSheetFitsASmallScreenWithLargeText() {
+        ordinaryScreen(320, 760)
+        openRound()
+        waitFor(REVEAL)
+        openCheatSheet()
+        compose.onNodeWithText("Wszystkie tematy").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
+        waitFor("Czasy")
+        compose.onNode(hasText("Futuro simple", substring = true) and hasClickAction()).performScrollTo().performClick()
+        compose.waitUntilExactlyOneExists(hasText("Do całego bezokolicznika dodaj końcówkę.", substring = true), TIMEOUT)
+    }
+
+    private fun openCheatSheet() {
+        pause()
+        compose.onNodeWithContentDescription("Otwórz ściągę").performScrollTo().performClick()
+        waitFor("Ściąga")
+    }
+
+    private fun closeCheatSheet() {
+        compose.onNodeWithText("Zamknij").performScrollTo().performClick()
+        compose.waitUntilDoesNotExist(hasText("Ściąga"), TIMEOUT)
+    }
+
     @Test
     fun formWithoutAnExplanationSaysSo() {
         runBlocking { db.import(CONSEGUIR_PACK) }
