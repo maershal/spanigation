@@ -130,7 +130,9 @@ Szczegóły, które ustalono przy pracy:
 
 Wykonane w chmurze: testy jednostkowe po wciągnięciu `main` (645), lint, `assembleDebug` i kompilacja testów na emulator, bez błędów. Na symulowanym Androidzie (Robolectric), poza repozytorium: `GapQuizFlowTest` (23), `GapQuizNavigationTest` (4), `GuideHubFlowTest` (22), `GrammarFlowTest` (35), `GrammarNavigationTest` (7), `QuizFlowTest` (31), `RestoreTest` (26) i `BackupTest` (17), wszystkie przeszły. Klasy `MigrationTest` nie da się tam uruchomić. Zrzuty obejrzane w obu motywach i przy 320 dp z tekstem 200%.
 
-Niewykonane: emulator, telefon, TalkBack.
+Wykonane na emulatorze (Android 17, API 37), na `061906f`: 143 ze 143 testów z klas `MigrationTest` (14), `RestoreTest` (26), `BackupTest` (17), `GapQuizFlowTest` (23), `GapQuizNavigationTest` (4), `GuideHubFlowTest` (22), `GrammarFlowTest` (35) i `DailyGrammarNavigationTest` (2).
+
+Niewykonane: cały zestaw na emulatorze, telefon, TalkBack.
 
 ## Quizy dla ośmiu pozostałych przewodników (2026-12-28)
 

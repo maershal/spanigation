@@ -12,7 +12,7 @@
 - [ ] Opcjonalne uwagi subagenta do talii: przykład w pułapce i kontrast z *perfecto compuesto* w notce, pełniejsze znaczenia *aprender* i *conseguir*, powód pisowni *hizo*, zbieżność form *nosotros* z presente.
 
 ## Po powtórkach gramatyki (decyzja 354)
-- [ ] Emulator: `MigrationTest`, `RestoreTest`, `BackupTest`, `GuideHubFlowTest`, `GapQuizFlowTest`, `GapQuizNavigationTest`, `GrammarFlowTest`.
+- [x] Emulator: `MigrationTest`, `RestoreTest`, `BackupTest`, `GuideHubFlowTest`, `GapQuizFlowTest`, `GapQuizNavigationTest`, `GrammarFlowTest`, `DailyGrammarNavigationTest` (2026-12-29).
 - [ ] Właściciel, na telefonie: przed aktualizacją zrobić kopię prywatną, bo baza przechodzi do wersji 12.
 - [ ] Właściciel, na telefonie: kilka rund z wpisywaniem, z klawiaturą i paskiem akcentów; z TalkBackiem, czy przed odpowiedzią nie słychać szukanego słowa.
 - [ ] Decyzja właściciela: we wpisywaniu dobra jest tylko jedna odpowiedź. W kilku zdaniach pasuje też inne słowo, np. *¿Os ___ salir a cenar?* (*apetece*, ale też *gustaría*) i *¿Te ___ si abro la ventana?* (*molesta*, ale też *importa*). Propozycja: lista dodatkowych poprawnych odpowiedzi w pliku quizu, sprawdzona przez `spanish-checker`.
